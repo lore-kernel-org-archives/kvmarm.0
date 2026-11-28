@@ -1,74 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.80
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795880576;
-	b=X4R4ZdTpHvOddcjJoDjL4bKZXQIpf2415zZYjw+4O8FtYCYEaSB2EPJlWfqSeQxJgfJu
-	 0qbLChRu11Ue4BMY1bi5yQo2g71nuDjlLiaT3LyrAC8q512JJESlTpQgwYfUNLgxEWdeb
-	 HAiNOqNufju1gndPZ9wYsuso8Rd0VFyNNcX+c8mj/caY1QhSEr1gyKhSpkk39WLgaXjFV
-	 EbLAvU7cqWoD4uheLVlmxqhglWBa3vm/Er8/Dh6ZwKBIEn/ivTo+i1MUheZ+K/X1sIt06
-	 EwccbW4zCx4FDZrx4QAaBXVehJ/W7mT5iPwGgGw1fzICsN6fDihnqHznbpuz2wK9w3w==
+	t=1795883998;
+	b=KZndkp+X/arf8y5+NGcnlNnHp9fr1f4kVU7Q6XJmJ5hUDaCfzAfJgl2rFQyMpjVS9hme
+	 SCbCIXd2cLcDQmUzYWIMXJSnTbaHqKG8dSeCQabo2jYf1l1SF3JF1BbF2g2nTe+fkNEMX
+	 T3iHNalKKdSGsGygjnWz5dZVMCgzlr4/t/zQ7l+g6uQaH10MZe3ngcerNr6t0KG26a88n
+	 L6mvhSafVnKAgD+bkarNzcSiier2Y/7NLvTOHEz+7d11NuEhPNx+A0MPIfpls82iNvc4L
+	 bre+vNErqidCRqcL5FQpV6uaWVNzIUXVM5GrDZpbz3+DTLl4m+FfPLZz654ppCStz8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795880576;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=P8IO3vCtqvqx1aEvOuucdUp2bScFUsgMzMfZHQJjoVA=;
-	b=cJHh2p3Szcwy9v2IEIRB6B5en4C2sJzUbgiNRYjOesoxnSTvty8kgIvi0av0xc9htT/V
-	 LE4hZj8C2v4mNHAiZ6OGAxJS+6sMRwZRHXUnhaHYo7BDJwH5236p5SLYfjXIyDnLbWv9n
-	 5FqASnIMDG+q3oAVV5zrMeDV6g95WcbYLrbfxE0yQeibDmg+euI9dNvEz+WZ3RkWpymra
-	 bRa1QpK7eHVTIHPeybUrX7XyTRVCkE+b3fTW5X2fz3am3QrlsJYjuRzXAsY02Ks2vi3er
-	 MWM1YScoz20DDV6qFGXUQIcXLdh+PQLky+A7V6Fbtr9bEVV9L1Xh3ERBRDzMMPQaDUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795883998;
+	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=Xmj5oVcG3ZMhpzMx9V8DGIeVZkPO3QyI7dk0nE0g6aE=;
+	b=T10zNHO5HerJI3kc0fCqH70jvMEvXuNdssb+BjI65bv4sCgpW/Pzpo3vl9pBdwDdHJLd
+	 S5J9FmH88kNgMk9fHWt+ZinNOzB4Wg9ew0A9PzOwrBk1yFNDHir6G7ysF1pcQJnpvAkdt
+	 0j56aA8f6fnn+FrTCB9CvehupMlSZlPEHE9HH+jNAcD2dGRCiYQwHhFmnxtDH+EAM97Dm
+	 D5zLjYAGztnXZX4ucV60GVWgmtQ68wow4WSRsWlR/YzRfw6XsXnhjfXKHrKKVYbx5QwF6
+	 Rhg3YU6WmmT8p/xwm7iayJwE9g6Afbu9iDBEnG9c0CHdhleoncga6MEjG5m6XK3hlXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=EVzUFfcX;
-	arc=none smtp.remote-ip=91.218.175.80
-Received: from mta0.migadu.com (out-80.mta0.migadu.com [91.218.175.80])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="nKWFooM/";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BD67606A31C
-	for <kvmarm@lists.linux.dev>; Sat, 28 Nov 2026 15:42:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BD67606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A03C606A329;
+	Sat, 28 Nov 2026 16:39:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=EVzUFfcX
-X-Envelope-To: kvmarm@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=Gc2MBCVr0cvJC0ixGH9EG0pqsnnL2S2e3AAX4gt4HeE=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1795880573; v=1; x=1796485373;
- b=EVzUFfcXIStrgw2PuPBOpB2Wz7vBv9fMq/B32eKaFseuxBWJu+nnVCpXPaMJ3R5++5MEc9xF
- 2orHXpICWhnT4QbSwNwtslnn282SUR6O87pz+aF9ZRAnm5bNCBfM8SeSfPeH6wHZsSYO70+YeqL
- 5mfO7CsuqQx0R0bThFuyBpG0=
-X-Envelope-To: kvmarm@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 6482d69470591e88;
-	Sat, 28 Nov 2026 15:42:53 +0000
-X-Mizu-Trace-ID: 6482d69470591e88
-X-Migadu-Flow: FLOW_OUT
-From: Fuad Tabba <fuad.tabba@linux.dev>
-To: Dan Carpenter <dan@pereq.eu>
-Cc: Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nKWFooM/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 02CBB1F00897;
+	Sat, 28 Nov 2026 16:39:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795883997;
+	bh=Xmj5oVcG3ZMhpzMx9V8DGIeVZkPO3QyI7dk0nE0g6aE=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=nKWFooM/99UZc3nMM8dhy5+pchlXWnzblw1BIM6mYzA6LTHOSU1sM6pPviNuuKekm
+	 vePaUIaCuvueIrLnTbqh/J2MJIcNTNBrLs9cJYrksU+kvs4gQjhSturwzYa+PRYUq2
+	 DHlaQAG652HC86XLbpu8HyPnfJofUYY9RiolyqAAZ/MIxYtEZpqx3ZrO+UrD4g1DUd
+	 YG3NPHT0j/s1Jrp1TsaRllREXrcilKBhiixEJmB2a56KiYGCua7ZBpD3EJN5NSx8MC
+	 5IBTRkRoo4l3SJtgZGTZ91399ktjQOeTGKJsFHvU1K7WnXhIQ7ZpfTAY5uWu27O8Ge
+	 LQn10Y2qr+zug==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: Catalin Marinas <catalin.marinas@arm.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>
+Cc: linux-coco@lists.linux.dev,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Baoquan He <baoquan.he@linux.dev>,
+	Mike Rapoport <rppt@kernel.org>,
+	Pasha Tatashin <pasha.tatashin@soleen.com>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Christian K?nig <christian.koenig@amd.com>,
+	Joerg Roedel <joro@8bytes.org>,
+	Marc Zyngier <maz@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
 	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
+	Thomas Gleixner <tglx@kernel.org>,
 	Will Deacon <will@kernel.org>,
+	Russell King <linux@armlinux.org.uk>,
+	Benjamin Gaignard <benjamin.gaignard@collabora.com>,
+	Brian Starkey <Brian.Starkey@arm.com>,
+	John Stultz <jstultz@google.com>,
 	Mark Rutland <mark.rutland@arm.com>,
-	Karthik Bhargavan <karthik@pereq.eu>,
-	=?UTF-8?q?Cl=C3=A9ment=20Blaudeau?= <clement@cryspen.com>,
+	Radu Rendec <radu@rendec.net>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	Christophe Leroy <chleroy@kernel.org>,
+	Ritesh Harjani <ritesh.list@gmail.com>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H . Peter Anvin" <hpa@zytor.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	"K . Y . Srinivasan" <kys@microsoft.com>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
+	Long Li <longli@microsoft.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Vitaly Kuznetsov <vkuznets@redhat.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+	linaro-mm-sig@lists.linaro.org,
 	linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev,
-	Fuad Tabba <tabba@google.com>
-Subject: Re: [PATCH] KVM: arm64: Drop a pending MMIO access when injecting an unmasked SError
-Date: Sat, 28 Nov 2026 15:42:50 +0000
-Message-ID: <20261128154250.3059937-1-fuad.tabba@linux.dev>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261127-serror-drop-mmio-v2-v1-1-96bd01bef6d8@pereq.eu>
-References: <20261127-serror-drop-mmio-v2-v1-1-96bd01bef6d8@pereq.eu>
+	linux-media@vger.kernel.org, linux-mm@kvack.org,
+	kvmarm@lists.linux.dev, patches@lists.linux.dev
+Subject: Re: [PATCH v10 04/13] irqchip/gic-v3-its: Allocate shared tables
+ using CoCo shared memory allocator
+In-Reply-To: <awhVoDXluqpncgcd@arm.com>
+References: <20261116091137.94252-1-aneesh.kumar@kernel.org>
+ <20261116091137.94252-5-aneesh.kumar@kernel.org>
+ <awQd81MwZqi55gf8@arm.com> <yq5aa4mybbmv.fsf@kernel.org>
+ <20261124134621.GI9566@ziepe.ca> <awhVoDXluqpncgcd@arm.com>
+Date: Sat, 28 Nov 2026 22:09:33 +0530
+Message-ID: <yq5ao6b83o6y.fsf@kernel.org>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -78,50 +116,52 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 
-Hi Dan,
+Catalin Marinas <catalin.marinas@arm.com> writes:
 
-On Fri, 27 Nov 2026 17:52:37 +0000, Dan Carpenter <dan@pereq.eu> wrote:
-[...]
-> diff --git a/arch/arm64/kvm/inject_fault.c b/arch/arm64/kvm/inject_fault.c
-[...]
-> @@ -396,6 +396,13 @@ int kvm_inject_serror_esr(struct kvm_vcpu *vcpu, u64 esr)
->                 return 1;
->         }
+> On Tue, Nov 24, 2026 at 09:46:21AM -0400, Jason Gunthorpe wrote:
+>> On Tue, Nov 24, 2026 at 07:00:00PM +0530, Aneesh Kumar K.V wrote:
+>> 
+>> > Taking Jason's feedback into account, we could have the allocator
+>> > request compound pages and recover the actual allocation order with
+>> > compound_order(). That would avoid passing an order to free:
+>> > 
+>> > void *alloc_cc_shared_node(int nid, gfp_t gfp, unsigned int order);
+>> > void *alloc_cc_shared(gfp_t gfp, unsigned int order);
+>> > void free_cc_shared(void *addr);
+>> 
+>> It probably shouldn't be order here, that is hard to use. Just size_t
+>> len
+>> 
+>> And round up internally
 >
-> +       /*
-> +        * Like the emulated entry above, an unmasked SError cancels the MMIO
-> +        * access the vcpu exited on.
-> +        */
-> +       if (!(*vcpu_cpsr(vcpu) & PSR_A_BIT))
-> +               vcpu->mmio_needed = false;
+> Minor point in favour of keeping the '_pages' naming and order is that
+> it makes it more obvious what alignment is returned for code that needs
+> it like the ITS. Otherwise we can just document it, I don't have a
+> strong opinion either way (only that it's simpler than what was proposed
+> earlier).
+>
 
-This is the check I suggested on v1, but after taking a closer look I
-found an issue with the drop itself, which I missed then.
+Thanks. I'll keep the byte-based interface for now and document the
+returned alignment:
 
-With the access dropped, the vcpu runs the same instruction again with
-the vSError pending, and the instruction faults at stage 2 again. For
-the first instruction after an exception return, R_RBZYL in the ARM ARM
-states:
+void *alloc_cc_shared_node(int nid, gfp_t gfp, size_t len);
+void *alloc_cc_shared(gfp_t gfp, size_t len);
+void free_cc_shared(void *addr);
 
-  If the first instruction after the Context synchronization event
-  generates a synchronous exception, the architecture does not define
-  whether the PE takes the asynchronous exception or the synchronous
-  exception first.
+This leaves room for a kmalloc-style shared buffer cache in the future,
+where allocations could come from already-shared backing memory. Callers
+would request a byte count without needing to know the underlying
+allocation order.
 
-If the PE takes the abort first, the vcpu exits on the same access
-again and the next KVM_RUN completes it. The emulated entry isn't
-affected, since KVM emulates it before the vcpu runs.
+For now, the implementation will round up the size internally, allocate
+compound pages, and share the entire allocation. Will add this to the
+kernel doc?
 
-So I don't think the drop can be relied on, and I'd leave the code as
-it is. Could you instead make your selftest not depend on whether the
-access completes for a vcpu without EL2?
+ * Allocate a physically contiguous block of at least @len bytes, rounded
+ * up to the sharing granule and then to a power-of-two number of pages.
+ * The physical base address is aligned to the full allocation size.
+ * The entire allocation is shared and zeroed.
 
-Regarding Sashiko's finding, that isn't an issue, since NMEA doesn't
-affect a virtual SError. The description of SCTLR2_EL1.NMEA reads "This
-field has no effect on the masking of virtual and delegated SError
-interrupts."
-
-Cheers,
-/fuad
+-aneesh
