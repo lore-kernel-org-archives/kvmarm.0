@@ -1,58 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796029593;
-	b=hHlMqF7noNNIHsN+WIWJNgj91WhcS87LUG0aVvGPpcy5wqdOMTfiPbELGka9zHGDC3L/
-	 DXOsYtt85UwxZsWTgLx2qXbbTUhjvydf9j0d5gtPcxUM84zhuXHmIds281kJNxgoLRxeK
-	 TTQ/KviopwyZS4jbTytdvMA3IiVVHZWk12/VbBJg4r60yPj9erwr12KmPWCOIjBiSugRm
-	 kblMSef2z+qEx0rdOnFsjKWFL4tPa/wvaw+4rdd+JnilV+IjGKXnnmD9/rTSV8CFUi4r8
-	 e55lR+ZUT0HDp9PY1FoePv8XGiK/6WBTEt96ixETwviAWa2rBj/jY3xNFPhgKQ11dHg==
+	t=1796030779;
+	b=a+M+Id79Br2WpUfzQwY5LoOIcn0nxjRQhh1Zc4pYtZQgrbZw1pvmKtm+zRsp+xyN8Grf
+	 EnN/q8WZR7YgQ9jBuqcpzELzvxmAOFjBVjJZoPDDz9wqdLX0ZZumKLl1tp3PoSrVWEFSG
+	 aNTmR79l472MHs1/79XW2ndELHKPVaTn/pvCmlI8uAtQN1r4RTKbbt81D03nG9uFQFmZ9
+	 4E9SHYjfWGxEqTv6h7+x2G2b+Y3kdsCLc9ZBPZ4UgOZCBq5yx0w55ZQvLgj8D1SfbL7hB
+	 Di+DjAr5fMF22aedwgx6OMg2ZCNmV7u3GYN6uw3yS33yOAEKk7NdqcL1CabmTmlfeYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796029593;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=Yq2DcD3NukFdrLJ07uky9gHvtfjizVRhW0lgyaNXy6Y=;
-	b=zR+K5ItI0+9m6AAs5ywYlUmx8XXiOKCshO1WJkeYhPv+VD8wjsC5aLLdl5cDDDp4TXcQ
-	 h3Oanxcek92qz9ZrK67iuJ14a60G0l3CczJ9kkOZtkKhuyYpgel5DuUvLjrBFNeJXGXjG
-	 N4MQGGNCX0QOTVdK9iE1HaGbwvPItkfWuEBscpmSjzvR+NVKwjUCL5NIRjMlm9biGYa3b
-	 aIHnOBv7yuIqWYZLE8cVIs5+0g905gZPM9gWqegxonXSM+wu1xbvyG9SpQyik1KqvcF9O
-	 xIovuYBiPt3/wV1bYKn/vHPDXGpmxKUZ/uhzD/AE/q+hEVJNM+crL6en6vTCM0R9L4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796030779;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=GhSYMSnbmwfdV8WtY8RK3XGxc6k3FObENPFH6Z5osSY=;
+	b=SVLjFzfvRIl1N43lCNAcaNveyv9E5HIK7x2ZLoHULkygFYuxl6Q1Wj4KoOAQagV1E0uD
+	 KkeF/6TkH/AYZEFfANiXrel2kp8NwlQudCkzY/zv3HCc4fupUwduQ+X/4CwMdFkpg8G4X
+	 rGep+UmDu4G2ot4bK5aleM/QAZuW0UKqiIx2WWEebsyuRcmiAq3iAdUK8HF8naaytpwrr
+	 lZmXWwxoWL6acxuTvyBGGKuAWHdBmAB4aoA+akO9HARH453Ny1zOCll0h8eDBDU1gFwcS
+	 0HLFxx4oT97IAqxKGySQofdRyr9bSjBEPsWO+JjHPgGunea6LyBBwr5VoRlz8zg6PZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ny0EsG69;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=bGxNMOId;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CC1F606A31C;
-	Mon, 30 Nov 2026 09:06:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3662B606A330
+	for <kvmarm@lists.linux.dev>; Mon, 30 Nov 2026 09:26:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3662B606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ny0EsG69
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85B7F1F000C1;
-	Mon, 30 Nov 2026 09:06:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796029592;
-	bh=Yq2DcD3NukFdrLJ07uky9gHvtfjizVRhW0lgyaNXy6Y=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Ny0EsG69VwveuTYbA9ZvGhySl7NQ5SbT8hTTH//7BOWSEuxtEQcO1Igk0FcaBKYJi
-	 k21tL3oSboJOswHYXqNbqPhBu6DOLCSS+YUmnsQWVCYlmFW0g5q7ESRgYu8YBokvs4
-	 giWNduaZKrQsho64vLl62asxmQbPWujwLGoH7ai1Y+9YZ9DqPMIMXa5CR36ruOQafZ
-	 Sx36BoTgm5ezYwR9+k+Ox6E1wJkoVf8Q5o7V9VwoTHxsEiC4LdzeTbyTr7P2nNnrec
-	 y0PcAu6k+42TDBFG2XISPLePxui0Dsdr4z+/vWWcINtKCveGXl24BQMkN4eKUEFxEN
-	 cKk/83/uoK3DQ==
-Message-ID: <sashiko-outbox-240741@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 9/9] KVM: arm64: selftests: Test that a vcpu reset
- clears the vcpu's state
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Dan Carpenter" <dan@pereq.eu>
-Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, "Oliver Upton" <oupton@kernel.org>, "Marc
- Zyngier" <maz@kernel.org>
-In-Reply-To: <20261130-double_exception_v3-v3-9-864856664b26@pereq.eu>
-References: <20261130-double_exception_v3-v3-0-864856664b26@pereq.eu>
- <20261130-double_exception_v3-v3-9-864856664b26@pereq.eu>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 30 Nov 2026 09:06:32 +0000
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=bGxNMOId
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4b79502c27aso101865605e9.1
+        for <kvmarm@lists.linux.dev>; Mon, 30 Nov 2026 01:26:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796030777; x=1796635577; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=GhSYMSnbmwfdV8WtY8RK3XGxc6k3FObENPFH6Z5osSY=;
+        b=bGxNMOIds6KSu80tBpqxeK4lcSxER/6N4LXB0Cl0sxAy9ngiqUTA1L6lNMtjOuyl8r
+         20ITm3yxDAqf58urjZR7Qeiz7cTIm2PaRaM4mfkWktnkJsztqEUccU6MHaLj0JyddI2u
+         A+DlsYvbj4r7A5h5+P9RvSXD0LZddZy973WWHsexukYks7Zq0C3C5kqaejMoPVwEOxqC
+         HOcWhoTcykGlHGiDLIAu77ZjS5OaAOx69ETEbmuWuIgquEB0fwpcd43v0M7BRKDUZGze
+         raSCCnPUvw5NVncQPDzepVjYoJaOjux/YyOMSuDtV9Pg2J0Ob01Injyzl1yFmnxNHZ8S
+         Bl4Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796030777; x=1796635577;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=GhSYMSnbmwfdV8WtY8RK3XGxc6k3FObENPFH6Z5osSY=;
+        b=Gne/Po2A+TjarZ0x4ty/JeOS+Adsg6jVdmdXcqtp5o5gU/Qt/rp6mcXLJy3J5YEpKs
+         p9BGX650aJiI9PPPX7r1dGFIVFtPZIr8Rg8aTSzL7uxCrzcpcfoZ2NOFtS8m/TEXLeOc
+         vvdL8lv3mjoZJVBUirqjm/P90oTdGAy5HcbFR8lkL7pnHTQQ2Wts3xYZj2xf7IcaI4AY
+         O8kzfu/8lZbhm58RKEV0QOmxBQfs5pPYOp7oBg7Y/iAxur+KBWVDIIgN630LCt/JRWFK
+         Ox+pjlV00DhjoDZkEmKCZNvJFBnZQpyYiz41hrainS5ReZqYAAtYawNLXD1P5UwG3yxV
+         0fSw==
+X-Forwarded-Encrypted: i=1; AL+hErHXKR/fSc1ZDjLSVwgYwKVeF0erCSxB4J0EUUdOrCq96OsPwkgm8rvANp+qtybgrett0nbM51I=@lists.linux.dev
+X-Gm-Message-State: APuU4Z+b4yPhjtbEnRqi7ZU/5mUFvClARGdidEN0LaL5znbnmDPWEvug
+	SUK7bImIF7wWB827vP8F3qAiZQ7yJGhFgpbyP5FpqJRRZEkBwiN6OrS95ulfDvMGsA==
+X-Gm-Gg: AZFdTZeIA3lQkPIJggFuYxBaPa1XSGhr9+v+O8IrJGLacSCn615z4HwMuwGnauGfMmx
+	x9YJMiFJw6y4InpOCFMVZTg7Y9Mt9O9n/4AcGPdIcxqAvveh8EnqDzJqXfAZoImzvJvuM1le3rh
+	SwFULGNP5jOntxa2VcNaGJ1jQkXEGKW8pH/J7AO7VjYqIZ25MHfZzspIANNeg435poeWoTuaoVS
+	B7gBVOte4SoEM94AHsNchIw21gHSCVeGneC4vRlc7wMw2qWKQe4FwJ/UUPXvuIZPod1w6WJw0yn
+	46Et41DvacE7tn41wQkmyKEBK9XGIht7RrV/r1U5t0Abp8JyjVKQmcLcGsHCBWZ8Boxk1ddntfj
+	CE4wh2hxObuUDCy6vt16k3OP2Ipz5+U/CkxYvDGOt3VYu14eGL1GUBxnsdx59FRgnSJQ1eadlO2
+	V/61e2cO9C7m7X9y02sAmrDwhFLczzO+6hTmkFG+O+uTciVqr3srVr6QFsvRr9K693C0p+//pDG
+	qZTA3X5qLZT3krsM/OVeoMJfYFgkr3peKLSJA3qaSdHW37kptU+iihTuyNlOtIrcFobMg9xURkS
+	xD7up4wpMvcRnGrdekZW+HwSRhGQDSMLW2YLVZ5vRDpPk21nusfjgs83s7rzY/0XD0Nb7epvzdY
+	m+Uju7XRZJ3X3tyRr2WbF7A==
+X-Received: by 2002:a05:600c:530e:b0:4ba:eb:eb9b with SMTP id 5b1f17b1804b1-4bb8880aba2mr642776165e9.8.1796030776773;
+        Mon, 30 Nov 2026 01:26:16 -0800 (PST)
+Received: from google.com (0.182.34.34.bc.googleusercontent.com. [34.34.182.0])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6a67f1b2sm58955878f8f.25.2026.11.30.01.26.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 01:26:15 -0800 (PST)
+Date: Mon, 30 Nov 2026 09:26:12 +0000
+From: Vincent Donnefort <vdonnefort@google.com>
+To: Marc Zyngier <maz@kernel.org>
+Cc: oupton@kernel.org, kvmarm@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, joey.gouly@arm.com,
+	seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com,
+	catalin.marinas@arm.com, will@kernel.org, kernel-team@android.com,
+	fuad.tabba@linux.dev, stable@vger.kernel.org
+Subject: Re: [PATCH v1] KVM: arm64: Use CNTPCT_EL0 for hyp trace clock
+Message-ID: <aw1BNG-g5fAkN4l0@google.com>
+References: <20261127212743.1139739-1-vdonnefort@google.com>
+ <86se0lxpti.wl-maz@kernel.org>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -61,111 +100,77 @@ List-Subscribe: <mailto:kvmarm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <86se0lxpti.wl-maz@kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] KVM: arm64: selftests: test_reset() fails to test
-  NESTED_SERROR_PENDING reset
-- [Low] KVM: arm64: selftests: inaccurate register names in vcpu_reset
-  comment and log
---
+On Sat, Nov 28, 2026 at 09:34:01AM +0000, Marc Zyngier wrote:
+> On Fri, 27 Nov 2026 21:27:43 +0000,
+> Vincent Donnefort <vdonnefort@google.com> wrote:
+> > 
+> > trace_hyp_clock() reads the virtual counter (CNTVCT_EL0). Under nVHE
+> > (and pKVM without hVHE), loading a guest with a non-zero offset applies
+> > that offset to CNTVCT_EL0, corrupting the trace timestamps. Use
+> > CNTPCT_EL0 instead.
+> 
+> pKVM mandates CNTVOFF_EL2 being 0. Has that changed?
+> 
+> > 
+> > Cc: stable@vger.kernel.org
+> > Fixes: b22888917fa4 ("KVM: arm64: Sync boot clock with the nVHE/pKVM hyp")
+> > Reported-by: Fuad Tabba <fuad.tabba@linux.dev>
+> > Signed-off-by: Vincent Donnefort <vdonnefort@google.com>
+> > ---
+> >  arch/arm64/kvm/hyp/nvhe/clock.c | 2 +-
+> >  arch/arm64/kvm/hyp_trace.c      | 4 ++--
+> >  2 files changed, 3 insertions(+), 3 deletions(-)
+> > 
+> > diff --git a/arch/arm64/kvm/hyp/nvhe/clock.c b/arch/arm64/kvm/hyp/nvhe/clock.c
+> > index f3e2619db4e4..ea4412e6737c 100644
+> > --- a/arch/arm64/kvm/hyp/nvhe/clock.c
+> > +++ b/arch/arm64/kvm/hyp/nvhe/clock.c
+> > @@ -54,7 +54,7 @@ u64 trace_hyp_clock(void)
+> >  	u64 bank = smp_load_acquire(&clock->cur);
+> >  	u64 cyc, ns;
+> >  
+> > -	cyc = __arch_counter_get_cntvct() - clock->data[bank].epoch_cyc;
+> > +	cyc = __arch_counter_get_cntpct() - clock->data[bank].epoch_cyc;
+> >  
+> >  	if (likely(cyc < clock->data[bank].cyc_overflow64)) {
+> >  		ns = cyc * clock->data[bank].mult;
+> > diff --git a/arch/arm64/kvm/hyp_trace.c b/arch/arm64/kvm/hyp_trace.c
+> > index b9404496f977..06d6bd7aeac7 100644
+> > --- a/arch/arm64/kvm/hyp_trace.c
+> > +++ b/arch/arm64/kvm/hyp_trace.c
+> > @@ -510,8 +510,8 @@ int __init kvm_hyp_trace_init(void)
+> >  			per_cpu(timer_unstable_counter_workaround, cpu);
+> >  
+> >  		if (IS_ENABLED(CONFIG_ARM_ARCH_TIMER_OOL_WORKAROUND) &&
+> > -		    wa && wa->read_cntvct_el0) {
+> > -			pr_warn("hyp trace can't handle CNTVCT workaround '%s'\n", wa->desc);
+> > +		    wa && wa->read_cntpct_el0) {
+> > +			pr_warn("hyp trace can't handle CNTPCT workaround '%s'\n", wa->desc);
+> >  			return -EOPNOTSUPP;
+> >  		}
+> >  	}
+> > 
+> 
+> This is a bad idea. Virtualising the physical counter is extremely
+> expensive, while the virtual counter is basically free. On top of
+> that, nVHE is a dried up turd we shouldn't invest any effort into.
+> 
+> I can see two options: disabling trace on nVHE altogether (my
+> favourite one, because let's face it, *nobody* is using pKVM on that),
+> or reset CNTVOFF_EL2 to 0 across the read of the counter when on nVHE.
+> 
+> 	M.
+> 
+> -- 
+> Without deviation from the norm, progress is not possible.
 
-commit e0dc05479432662821477413d58658908cb2348e
-Author: Dan Carpenter <dan@pereq.eu>
+I am more than happy with nuking the nVHE support, getting rid of it should
+simplify a lot hyp_trace.c. 
 
-KVM: arm64: selftests: Test that a vcpu reset clears the vcpu's state
-
-This commit adds an arm64 KVM selftest verifying that KVM_ARM_VCPU_INIT
-resets modified registers, pending SErrors, and pending MMIO reads back to
-the state of a freshly initialized vCPU.
-
-> diff --git a/tools/testing/selftests/kvm/arm64/vcpu_reset.c b/tools/testi=
-ng/selftests/kvm/arm64/vcpu_reset.c
-> new file mode 100644
-> index 0000000000000..cdc051e4b897e
-> --- /dev/null
-> +++ b/tools/testing/selftests/kvm/arm64/vcpu_reset.c
-> @@ -0,0 +1,210 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> +/*
-> + * vcpu_reset - Test that resetting a vcpu that has run with KVM_ARM_VCP=
-U_INIT
-> + * puts it back in the state of a new vcpu.
-> + *
-> + * Before the reset, the vcpu has an MMIO read waiting for userspace and=
- a
-> + * pending SError, and userspace has written to every register it can.  =
-After
-> + * the reset, every register must match a new vcpu's, except the ones in
-> + * preserved_regs[], which must keep the value userspace wrote, and the
-> + * counters, which keep counting.  No SError may be pending, and the next
-> + * KVM_RUN must not complete the MMIO read.
-> + */
-
-[Severity: Low]
-This isn't a bug, but this comment refers to preserved_regs[] while the
-code uses is_preserved().  Also, the commit message refers to CLIDR_EL1
-and CCSIDR as counters that keep counting, whereas those are cache ID
-registers in is_preserved() and the counters are KVM_REG_ARM_TIMER_CNT and
-KVM_REG_ARM_PTIMER_CNT in is_counter().
-
-[ ... ]
-
-> +static void test_reset(bool el2)
-> +{
-> +	struct kvm_vcpu_events events =3D {};
-> +	struct regs new, before, after;
-> +	struct kvm_vcpu *vcpu, *ref;
-> +	struct kvm_vm *vm, *ref_vm;
-> +	u64 i, id;
-> +
-> +	/*
-> +	 * A new vcpu: initialised again to undo what the library set up, and
-> +	 * through its first KVM_RUN without running any code.
-> +	 */
-> +	ref_vm =3D create_vcpu(el2, &ref);
-> +	vcpu_ioctl(ref, KVM_ARM_VCPU_INIT, &ref->init);
-> +	vcpu_run_complete_io(ref);
-> +	get_regs(ref, &new);
-> +
-> +	vm =3D create_vcpu(el2, &vcpu);
-> +	virt_map(vm, MMIO_ADDR, MMIO_ADDR, 1);
-> +
-> +	vcpu_run(vcpu);
-> +	TEST_ASSERT_KVM_EXIT_REASON(vcpu, KVM_EXIT_MMIO);
-> +	TEST_ASSERT(!vcpu->run->mmio.is_write, "Expected an MMIO read");
-> +	memset(vcpu->run->mmio.data, 0x5a, sizeof(vcpu->run->mmio.data));
-> +
-> +	events.exception.serror_pending =3D true;
-> +	vcpu_events_set(vcpu, &events);
-
-[Severity: Medium]
-Does calling vcpu_events_set() after vcpu_run() leave
-NESTED_SERROR_PENDING untested when el2 is true?
-
-aarch64_vcpu_setup() sets HCR_EL2_TGE and HCR_EL2_E2H in SYS_HCR_EL2 and
-leaves PSTATE.A set, so kvm_serror_undeliverable_at_el2() returns false
-and kvm_inject_serror_esr() pends the SError in HCR_EL2_VSE rather than
-NESTED_SERROR_PENDING:
-
-arch/arm64/kvm/inject_fault.c:kvm_inject_serror_esr() {
-    ...
-	if (vcpu_is_el2(vcpu) && kvm_serror_undeliverable_at_el2(vcpu)) {
-		vcpu_set_vsesr(vcpu, esr);
-		vcpu_set_flag(vcpu, NESTED_SERROR_PENDING);
-		return 1;
-	}
-    ...
-}
-
-Because no KVM_RUN exit occurs between vcpu_events_set() and
-KVM_ARM_VCPU_INIT, kvm_nested_sync_hwstate() never runs to move
-HCR_EL2_VSE into NESTED_SERROR_PENDING, and test_reset(true) would pass
-even if kvm_reset_vcpu() failed to clear NESTED_SERROR_PENDING.  Calling
-vcpu_events_set() before vcpu_run() would let the KVM_EXIT_MMIO exit sync
-HCR_EL2_VSE into NESTED_SERROR_PENDING while PSTATE.A keeps the SError
-masked during the guest MMIO read.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130-double_exc=
-eption_v3-v3-0-864856664b26@pereq.eu?part=3D9
+-- 
+Vincent
