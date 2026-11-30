@@ -1,49 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796033744;
-	b=OaXrX2YI73c8+ht73IkasaqNbY9zu8UQTOvfXhWUfh2hczHfCoghl5KxLfOy8F5dD/Ck
-	 uyCWr9Dmid4gf2fIqhiyYASgqC0a+YsoA5Erjo5GWNM+jaQB/h01taQSczoYKqaHC27e9
-	 SzWezzWx9oIAslujX2kXiROG9GfiKCHwjdL9YVS7hCuJ4F2hsm6XRR9Elap+sq9e+eyWY
-	 aHGez0OWnA9n6eUmakogVZOP2toBYxGwQQKo1P/92Yy7ET4J9XM5RuvRCYUpiK6k6i+Ik
-	 DDTK33mRa2mO7czJXus/swpG4qbTPbznnPTl3cCC/LZi9juSI9FMIpr4yWXPaJQO9mw==
+	t=1796037320;
+	b=R6rKcRwpgXrRwklHF+wrLgzjleL/DxVAok4Ikq5IcJlaohkv0w6GiFBxDIFJr/RBm1Fw
+	 uCAy8O8nOE088Het3cN6hojGAEtzhP6JNImH4r7Jyi6AnytxF5aHz0PP1JaePjj85Mj4m
+	 /4KzZGs+ciCdmfS18VuuFm+ud9i0BVRjV1ZCrVLdOqg9ggNHVu2uZ9YOgdbG1Wvf6MJfQ
+	 xEKvE24/oxplFXS688cwp6SP5mPwGOkxnMcjoOET/+Teyz9GV9TgyehqTdM2YTcGYuL2E
+	 iW7zBCSbEvPXnv/Mi5N9nxyirLrOQslaFTjhTdF0fwPwLMe84TUK0QM7B7XRYrmUWIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796033744;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=L4XN97MWScRHUJmEQ1JgIluTlif1W4b1EvwWjPbbOTM=;
-	b=L8LItd8h2q3u5tia3EElD7rDcuCpt1nekepP4f93SQg05yhmTZcjGqPyuKr/Lg6Aw1vj
-	 DhQTLqM4Sdcu+8LMt8WpBrcPaylaFLNF+tAl5MciH1EqjPKqVkQF8DFv7wqwQSxZiRYrT
-	 1jK8609JDq7bf7uUkNPalD5mkZu/t7uDTcJVJbxr5HImVmj0kIfh/8F9A3pYOup+3CxG8
-	 5LnPtSgN/IEjkpBuHMWKhROEgVdMU3JBBXcYJ0XulUbVemWpMWqCCI0+8UZjev+dxxciW
-	 B/N/TKepC9UMbC4eD1J+snI4c4yeE2Ba87Dv0otF9bozgTpObkzU4KF8NebODe4Ig+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796037320;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
+	 X-SA-Exim-Scanned;
+	bh=s4I8CB6SQ6VWVCaEVlkVtFhPi1qVxh6MUu4Lo2QkjlA=;
+	b=I7lHgIdGTOaxFGp6b6seyTfUBZWhWoGXzNUYJa9zuGEKwmino1ubJh0OvSn53sZ27CCB
+	 ke4EeuWCof+JnJCeiFx/aiWQ2Opt/O9ptq2XrdMAVz8av12W45wgv1/yZruKj3ZzUg4G0
+	 cEgH3fsHi2E9ikbUuQOiALO7bUle+SbFEZcXtnwb72ONAQLkYjuaCQgzv6cIxay62Xcf9
+	 km6lJbLyPpyhBqpId47KCzMcogE8Avmkr/FgJ3T8P1Sc00YSHRwYobu2vf/f3YmhyKz1u
+	 QTF6Fh9pLF0bRqZtOBIiJTKIL0tj26T/LlEgAZDh7oR3+g/6u/L4B+hvZ4aNuaVC14A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=tB8LDjWU;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9EB60606A320;
-	Mon, 30 Nov 2026 10:15:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EB60606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VqQJY6PI;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97B80606A329;
+	Mon, 30 Nov 2026 11:15:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=tB8LDjWU
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id BA4C41595;
-	Mon, 30 Nov 2026 02:15:39 -0800 (PST)
-Received: from [10.57.63.145] (unknown [10.57.63.145])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id BAE853F86F;
-	Mon, 30 Nov 2026 02:15:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796033742; bh=Sr9YulUeTNerVEB7XaNfy1UUPPzICXKS+08QagY6Zh0=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=tB8LDjWUwZtFAF9VKiN9M5JAso5fUWsE4mWRS1B36hAawHHobZNUIcG95Xtyv9csJ
-	 er/FcW1lZMU8k10K1XhCNLCa5SpAQuXNIQMimD0+YuRVnC4unppVmhpI2KdsYL1R3u
-	 GhgqfHzWkbcV7WaNHqA3BTZ3Edj7qRXDuWKSZobA=
-Message-ID: <a0a93b99-6703-4397-9c4d-286299bf3a91@arm.com>
-Date: Mon, 30 Nov 2026 10:15:33 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VqQJY6PI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C7741F00896;
+	Mon, 30 Nov 2026 11:15:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796037320;
+	bh=s4I8CB6SQ6VWVCaEVlkVtFhPi1qVxh6MUu4Lo2QkjlA=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=VqQJY6PIVumEFTTH3BuhbEfdm/jjUsOiurwRauu0wS9euZEfUHP2q1aoK0YHenwTE
+	 oosB9aAbzznuG0cL+8/XTag3Oub58P5Iw34X/evs3tShvspMjbDfhtmZPEsY4L1nvl
+	 4IXs2zSoWciw+lLpI4CbHjNACu8sbcJoj2b/E7BaL3WRDCJ64MRYZ3vKocdvlfSGub
+	 j3tMaGwonwcwBCkQfJLLPvWcTVJSa4EuJFH1elaRWprtxkk8/vp1gNI11IwKvGgqxc
+	 czZ1PQ1MAOH/AguHU6D42jQZKK7ZmqisBjlDChk/XXd3uS8H91Bfid65gzNrExmIvC
+	 JJGqKF2rJOjvg==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xXzLp-00000004z8A-3RRo;
+	Mon, 30 Nov 2026 11:15:17 +0000
+Date: Mon, 30 Nov 2026 11:15:17 +0000
+Message-ID: <86jyluy3i2.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Vincent Donnefort <vdonnefort@google.com>
+Cc: oupton@kernel.org,
+	kvmarm@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	joey.gouly@arm.com,
+	seiden@linux.ibm.com,
+	suzuki.poulose@arm.com,
+	yuzenghui@huawei.com,
+	catalin.marinas@arm.com,
+	will@kernel.org,
+	kernel-team@android.com,
+	fuad.tabba@linux.dev,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v1] KVM: arm64: Use CNTPCT_EL0 for hyp trace clock
+In-Reply-To: <aw1BNG-g5fAkN4l0@google.com>
+References: <20261127212743.1139739-1-vdonnefort@google.com>
+	<86se0lxpti.wl-maz@kernel.org>
+	<aw1BNG-g5fAkN4l0@google.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -52,56 +79,89 @@ List-Subscribe: <mailto:kvmarm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 08/11] KVM: Allow architectures to reject memslot
- changes before invalidation
-To: Fuad Tabba <tabba@google.com>
-Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev,
- Suzuki K Poulose <suzuki.poulose@arm.com>,
- Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>,
- Will Deacon <will@kernel.org>, James Morse <james.morse@arm.com>,
- Oliver Upton <oliver.upton@linux.dev>, Zenghui Yu <yuzenghui@huawei.com>,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- Joey Gouly <joey.gouly@arm.com>, Alexandru Elisei
- <alexandru.elisei@arm.com>, Christoffer Dall <christoffer.dall@arm.com>,
- linux-coco@lists.linux.dev,
- Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
- Gavin Shan <gshan@redhat.com>, Shanker Donthineni <sdonthineni@nvidia.com>,
- Alper Gun <alpergun@google.com>, "Aneesh Kumar K . V"
- <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>,
- Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com,
- Lorenzo Pieralisi <lpieralisi@kernel.org>,
- Kohei Enju <enju.kohei@fujitsu.com>
-References: <20261123104233.95710-1-steven.price@arm.com>
- <20261123104233.95710-9-steven.price@arm.com>
- <CA+EHjTz54b-0pNe6qQ_=BCiRLmPEVpcjN4SNSfy3xPK_M6JsMw@mail.gmail.com>
-From: Steven Price <steven.price@arm.com>
-Content-Language: en-GB
-In-Reply-To: <CA+EHjTz54b-0pNe6qQ_=BCiRLmPEVpcjN4SNSfy3xPK_M6JsMw@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: vdonnefort@google.com, oupton@kernel.org, kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, kernel-team@android.com, fuad.tabba@linux.dev, stable@vger.kernel.org
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-On 30/11/2026 09:05, Fuad Tabba wrote:
-> Hi Suzuki,
+On Mon, 30 Nov 2026 09:26:12 +0000,
+Vincent Donnefort <vdonnefort@google.com> wrote:
 > 
-> On Mon, 23 Nov 2026 10:42:28 +0000, Steven Price <steven.price@arm.com> wrote:
->> From: Suzuki K Poulose <suzuki.poulose@arm.com>
->>
->> The next patch needs to reject changes to a realm guest_memfd memslot
->> before invalidation. KVM currently invalidates the slot and calls
-> [...]
->> Move arm64's existing pVM checks into the new hook as part of early
->> validation. pVM invalidation uses no_stage2_unmap_range(), so the realm
->> case motivates this hook. Keep resource preparation after invalidation,
+> On Sat, Nov 28, 2026 at 09:34:01AM +0000, Marc Zyngier wrote:
+> > On Fri, 27 Nov 2026 21:27:43 +0000,
+> > Vincent Donnefort <vdonnefort@google.com> wrote:
+> > > 
+> > > trace_hyp_clock() reads the virtual counter (CNTVCT_EL0). Under nVHE
+> > > (and pKVM without hVHE), loading a guest with a non-zero offset applies
+> > > that offset to CNTVCT_EL0, corrupting the trace timestamps. Use
+> > > CNTPCT_EL0 instead.
+> > 
+> > pKVM mandates CNTVOFF_EL2 being 0. Has that changed?
+> > 
+> > > 
+> > > Cc: stable@vger.kernel.org
+> > > Fixes: b22888917fa4 ("KVM: arm64: Sync boot clock with the nVHE/pKVM hyp")
+> > > Reported-by: Fuad Tabba <fuad.tabba@linux.dev>
+> > > Signed-off-by: Vincent Donnefort <vdonnefort@google.com>
+> > > ---
+> > >  arch/arm64/kvm/hyp/nvhe/clock.c | 2 +-
+> > >  arch/arm64/kvm/hyp_trace.c      | 4 ++--
+> > >  2 files changed, 3 insertions(+), 3 deletions(-)
+> > > 
+> > > diff --git a/arch/arm64/kvm/hyp/nvhe/clock.c b/arch/arm64/kvm/hyp/nvhe/clock.c
+> > > index f3e2619db4e4..ea4412e6737c 100644
+> > > --- a/arch/arm64/kvm/hyp/nvhe/clock.c
+> > > +++ b/arch/arm64/kvm/hyp/nvhe/clock.c
+> > > @@ -54,7 +54,7 @@ u64 trace_hyp_clock(void)
+> > >  	u64 bank = smp_load_acquire(&clock->cur);
+> > >  	u64 cyc, ns;
+> > >  
+> > > -	cyc = __arch_counter_get_cntvct() - clock->data[bank].epoch_cyc;
+> > > +	cyc = __arch_counter_get_cntpct() - clock->data[bank].epoch_cyc;
+> > >  
+> > >  	if (likely(cyc < clock->data[bank].cyc_overflow64)) {
+> > >  		ns = cyc * clock->data[bank].mult;
+> > > diff --git a/arch/arm64/kvm/hyp_trace.c b/arch/arm64/kvm/hyp_trace.c
+> > > index b9404496f977..06d6bd7aeac7 100644
+> > > --- a/arch/arm64/kvm/hyp_trace.c
+> > > +++ b/arch/arm64/kvm/hyp_trace.c
+> > > @@ -510,8 +510,8 @@ int __init kvm_hyp_trace_init(void)
+> > >  			per_cpu(timer_unstable_counter_workaround, cpu);
+> > >  
+> > >  		if (IS_ENABLED(CONFIG_ARM_ARCH_TIMER_OOL_WORKAROUND) &&
+> > > -		    wa && wa->read_cntvct_el0) {
+> > > -			pr_warn("hyp trace can't handle CNTVCT workaround '%s'\n", wa->desc);
+> > > +		    wa && wa->read_cntpct_el0) {
+> > > +			pr_warn("hyp trace can't handle CNTPCT workaround '%s'\n", wa->desc);
+> > >  			return -EOPNOTSUPP;
+> > >  		}
+> > >  	}
+> > > 
+> > 
+> > This is a bad idea. Virtualising the physical counter is extremely
+> > expensive, while the virtual counter is basically free. On top of
+> > that, nVHE is a dried up turd we shouldn't invest any effort into.
+> > 
+> > I can see two options: disabling trace on nVHE altogether (my
+> > favourite one, because let's face it, *nobody* is using pKVM on that),
+> > or reset CNTVOFF_EL2 to 0 across the read of the counter when on nVHE.
+> > 
+> > 	M.
+> > 
+> > -- 
+> > Without deviation from the norm, progress is not possible.
 > 
-> With the Realm memslot restrictions in patch 9 being dropped in the
-> next version, is this hook still needed? pVM invalidation doesn't
-> touch stage-2, so the pVM checks could stay in
-> kvm_arch_prepare_memory_region().
+> I am more than happy with nuking the nVHE support, getting rid of it should
+> simplify a lot hyp_trace.c. 
 
-Indeed with the memslot restrictions gone this hook isn't needed.
+Can we nuke nVHE support from pKVM entirely? ARMv8.1 was released in
+2014, and it is high time we start moving forward. ARMv8.0 HW can
+still use KVM as initially intended (without paying the cost of S2 on
+the host).
 
-Thanks,
-Steve
+	M.
 
+-- 
+Without deviation from the norm, progress is not possible.
