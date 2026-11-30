@@ -1,49 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796053280;
-	b=AnitSs2Y9cfix+iSUiQbEwASzsYYPUfWt3hjlBlF7a34OCpAtb3g/24XA4QbtoPD5NTT
-	 NnBltLoPgsHlIeklAbFYBZwoa8s9+QYCb0Xiac3sS9AvnXlEZg5NhPBZ6uNHuqFU9xFpK
-	 wvDRNiIL8aP2d/ZFWBQBTRWYebTTKJ7pSpVoTS7j/BLHKFT7oshgv7ObJrLdY1YLbJ4et
-	 aAbH2lFcrunJWCVsPe+ogqLqnwJ7h/8ubuY6aaEVfuq8x/u/VcL9Fw7k4vDmVq5dJP5Pi
-	 qKIxBat7z6QbovGqEJlwfpd7URE1AfDBltAiJkigcm0UJaTwR1JQx+bV6/6RbWK5SMQ==
+	t=1796054248;
+	b=UkmWfKQJzlC0REsR2lcgTVIiaf0geuTjse+3MU+eTk9z/v9fEKeKhnkunCuF5JVptApB
+	 BEfPyhV25CbNtC9AjZ1xi0nSHIvuA8NllnJte/sUMtuNsi1X7eVlDx+kt+YZep0XFbzih
+	 VFFrx6ueG8ujEhfTvM3QauC+p2YM39lmYGZDd2WzNIVgmoni0nTV+2gWdMyIEy0jgRddz
+	 RULn1sIydJtEOeNYA0oeLgCe5dlEwbBpbVWjkTO0IMaBfms9wC+SSs2Csz0dgkSNJ81sY
+	 eYtfDSyOdd6sGkjM8QeBsD8J1a8NFLdes/kEOrVAcihdDDjgMv5Vjl+EqPvwCjOnxbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796053280;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=+XygoXZvTCElu5fOjksYLlx1X5iuAHGiLpxEupkxd7s=;
-	b=zSTKyWVaBAaPkCqYzo3ggTIVZ2okfnuraHLIS3cJrPwGsfkvG2jy15q040x0bBS0nAo0
-	 67nX6TF2xyHSradpYAdTiBoJ5i7kF4NY9QmYcpF7BF75J8zN7pmdYBhSGRVqB1pvjqauG
-	 bUNSbBse8b+s5R0ach6Amfjy68Q9uu0QQVZJ51FSnV8KG+FmzCtDQfLRQCSSTzy5T+1JC
-	 GaCzPsQk50eNLiZzU/BTkZqqGD9hD5qX/RdqiDX58Rq35PHef2K6DO1SN2f+vSW7liEpo
-	 xznZRBY575NCzrPFMstqdaKihhBfmVWzhuQaxho6xu6KikUm4yF8EXQmDbO7CyTCgyA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796054248;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=W2s8Ljca8LmTvlQsIJYAvMyMANBmN06EuNRqvrWrugo=;
+	b=evHX1TGp2kIruU+lkmzBn+tn2OQjpTF1ycD5HXPGBPXdOV7RJWkqzrawSb1IF3gEBGDC
+	 CCvNV8jg7jUHcHqN/2cKexJ8lEfEeRYR1mVTkkO5y+4HvzbZthBMneG90+NMT3U/fPGtz
+	 oJqVkYkLtDH9MbwSy9Nj5Ua2MC0Uc1FthbDZfI+AXzJQt6BfJa5s1RgJtCTdyz/9Pjhkt
+	 j86O++qkXc+73dX9z9z7IXx8nxw3MWDmanHaj3utlJGoh+VBKgZOYgVb0tQCL8YtWxzkO
+	 S03/Gf8B4S3Ze2cxi2Vj1KKFmScivxC9uQRDaHFwDrO+UNCeMA204WZm2cHU9K8iVwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=fXBW7OLV;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1046C606A329;
-	Mon, 30 Nov 2026 15:41:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1046C606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--vdonnefort.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="AKM/TIRJ";
+	arc=none smtp.remote-ip=209.85.128.69
+Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com [209.85.128.69])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68171606A31C
+	for <kvmarm@lists.linux.dev>; Mon, 30 Nov 2026 15:57:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68171606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--vdonnefort.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=fXBW7OLV
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 8A05D1595;
-	Mon, 30 Nov 2026 07:41:16 -0800 (PST)
-Received: from [10.57.63.145] (unknown [10.57.63.145])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 84EF33F86F;
-	Mon, 30 Nov 2026 07:41:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796053279; bh=cpm+dFgip6gRnCRtC/TRNyU6YMq5jJ9WU08QsPSQA9s=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=fXBW7OLV/O2j0wMXo7l9DZsKkFmPI1NRUmh8FTeFJnJzEgFpRUYjdReQcx/vPEM+6
-	 +CpR773SuFoHnIryvMvoSq1h/tmVGLgLso1ce+7NqF1zHkH8CcJaFy3HgoycsrHzMI
-	 jozFOE11PF63eCld/A0fLiWlQxI8A+9TF3OsdHg0=
-Message-ID: <3baa0985-6e66-4c3f-ac7c-fbc313a6a584@arm.com>
-Date: Mon, 30 Nov 2026 15:41:10 +0000
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=AKM/TIRJ
+Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4a80bd45e1cso58792395e9.3
+        for <kvmarm@lists.linux.dev>; Mon, 30 Nov 2026 07:57:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796054247; x=1796659047; darn=lists.linux.dev;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=W2s8Ljca8LmTvlQsIJYAvMyMANBmN06EuNRqvrWrugo=;
+        b=AKM/TIRJ1ZHrYPylz6oDvpm8knhHWvOFtOD6kMqbCHXaP/KMVHOVLkcd5YmfFtOLIv
+         pg/trKwMm9k/p81xf8h9TauGPJoM3e6TYaxfq/HM4cfT5PblBrC+NSpTVWf0nLO9YlUJ
+         Y9pNl5kWhWw1nn6sKUeO0mf3lHV5DDIElqQOvPHFEIB/Ar7WRkI6nPWKy8Z2zgfrddIr
+         RuAHpBsRUgzDAcVuybwJWRR9hheucXmeORbX9ZG6cE3ZDX0CJAyld38omO6dc1MDojLl
+         fWU9/Xq8VYsipJ9Xrjoh3H2F0G+oJlZijuvze+bKqvJmAXVmT8bNARs7FXMeu6MMoOfz
+         9+lA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796054247; x=1796659047;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=W2s8Ljca8LmTvlQsIJYAvMyMANBmN06EuNRqvrWrugo=;
+        b=Rpfp/J620nKvreFtuDpg+kL8sXok4GIEvdKom1bM1uUOC1gUzuUesf1gAHn+8lRYof
+         Pu6vYQ7g7PFj0pZaC+ukUMkwTw1lErq2pzKoPmtlKmhw+wpWYaslKrzVIHbSqYxEQOFR
+         WGLtPMap1Gddg+eOc5zpr9iWCVrWfvlt0bISxJMyRmXMrAZKBg5ac1FQj8W4Gq6j2du+
+         bwdIZXTGt5yG7CalNWUd3DuFdBNSU7ogf6fW5QIhRQb4ZTd47HMu4GhS4Uf7mJOfzdtv
+         vhrodCMK+V+nCbgTI21oVsnJb5YRL6h6SL8W8yBUf+yZYphkTuuVfaKqgkliKOVvb7DN
+         DDXA==
+X-Forwarded-Encrypted: i=1; AL+hErEZ/6CzmJWLdh1oXJroyOCoFtFUdYvW4w/mf9K9yjiSNh+yWVtCpolPCFHn0zn21WHSSnue7CE=@lists.linux.dev
+X-Gm-Message-State: APuU4Z8ggfC3KoWwg7q5Ax8TitKnXhL90sFmM6kY7iRL8SgBQMEXCXZE
+	XIGz11mmTeCluXk1pV0GjPJ5TB3G9AT24fTfGe3WxjzlJGnEH4O4yzxvfJrkdZTTOkiqV0aLBea
+	y2IZWeIiLinSw/5BfwZ6aOA==
+X-Received: from wmcn6.prod.google.com ([2002:a05:600c:c0c6:b0:4a2:853:1e95])
+ (user=vdonnefort job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:600c:a117:b0:4bb:a5e1:7497 with SMTP id 5b1f17b1804b1-4bba5e18d83mr280129095e9.32.1796054246664;
+ Mon, 30 Nov 2026 07:57:26 -0800 (PST)
+Date: Mon, 30 Nov 2026 15:56:44 +0000
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -52,84 +75,148 @@ List-Subscribe: <mailto:kvmarm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 01/11] KVM: arm64: guest_memfd: Drop mmap requirement
- for memslots
-To: kvm@vger.kernel.org, kvmarm@lists.linux.dev
-Cc: Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>,
- Will Deacon <will@kernel.org>, James Morse <james.morse@arm.com>,
- Oliver Upton <oliver.upton@linux.dev>,
- Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu
- <yuzenghui@huawei.com>, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org, Joey Gouly <joey.gouly@arm.com>,
- Alexandru Elisei <alexandru.elisei@arm.com>,
- Christoffer Dall <christoffer.dall@arm.com>, Fuad Tabba <tabba@google.com>,
- linux-coco@lists.linux.dev,
- Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
- Gavin Shan <gshan@redhat.com>, Shanker Donthineni <sdonthineni@nvidia.com>,
- Alper Gun <alpergun@google.com>, "Aneesh Kumar K . V"
- <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>,
- Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com,
- Lorenzo Pieralisi <lpieralisi@kernel.org>,
- Kohei Enju <enju.kohei@fujitsu.com>, Ackerley Tng <ackerleytng@google.com>
-References: <20261130142534.219108-1-steven.price@arm.com>
- <20261130142534.219108-2-steven.price@arm.com>
-From: Steven Price <steven.price@arm.com>
-Content-Language: en-GB
-In-Reply-To: <20261130142534.219108-2-steven.price@arm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
+Message-ID: <20261130155710.2371874-1-vdonnefort@google.com>
+Subject: [PATCH v5 00/25] Huge mapping support for protected VMs
+From: Vincent Donnefort <vdonnefort@google.com>
+To: maz@kernel.org, oupton@kernel.org, kvmarm@lists.linux.dev, 
+	linux-arm-kernel@lists.infradead.org
+Cc: joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, 
+	yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, 
+	kernel-team@android.com, fuad.tabba@linux.dev, qperret@google.com, 
+	weilin.chang@arm.com, Vincent Donnefort <vdonnefort@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-On 30/11/2026 14:25, Steven Price wrote:
-> Arm64 rejects guest_memfd-backed memslots unless generic KVM marks
-> them KVM_MEMSLOT_GMEM_ONLY. Without in-place conversion, that flag is
-> set for mmap-capable guest_memfd files, reflecting the original arm64
-> requirement for userspace-mappable backing.
-> 
-> Realm VMs also need to bind private-only guest_memfd files, which do
-> not support mmap. Their fault path obtains PFNs directly from
-> guest_memfd through kvm_gmem_get_pfn(), without a userspace mapping.
-> Remove the memslot restriction so these files can be used by Realms.
-> Userspace remains responsible for supplying backing for shared IPAs.
-> 
-> Suggested-by: Ackerley Tng <ackerleytng@google.com>
-> Fixes: 32e200bd6e44 ("KVM: arm64: Enable support for guest_memfd backed memory")
-> Signed-off-by: Steven Price <steven.price@arm.com>
+Currently, pKVM handles stage-2 mappings and ownership tracking strictly
+at the PAGE_SIZE level. This series extends pKVM to support PMD_SIZE
+block mappings, thereby enabling Transparent Huge Pages (THP) for
+protected guests. hugetlbfs is currently unsupported as it does not
+appear as swapbacked.
 
-Suzuki and I just had a chat, and I think I might have got the wrong end
-of the stick with this patch. I think actually this patch can be dropped
-altogether. It's not needed for CCA, and I'm now not convinced it's the
-right change. But if other's disagree then please chime in!
+Summary of changes:
 
-Thanks,
-Steve
+1. Enable host stage-2 block-level annotations:
 
-> 
-> ---
-> Changes since v4:
-> - Remove the arm64 memslot check that requires mmap-capable guest_memfd;
->   Realms can use private-only guest_memfd backing.
-> ---
->  arch/arm64/kvm/mmu.c | 7 -------
->  1 file changed, 7 deletions(-)
-> 
-> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
-> index 1db10d8d6db7..40e6159f4aed 100644
-> --- a/arch/arm64/kvm/mmu.c
-> +++ b/arch/arm64/kvm/mmu.c
-> @@ -2838,13 +2838,6 @@ int kvm_arch_prepare_memory_region(struct kvm *kvm,
->  	if ((new->base_gfn + new->npages) > (kvm_phys_size(&kvm->arch.mmu) >> PAGE_SHIFT))
->  		return -EFAULT;
->  
-> -	/*
-> -	 * Only support guest_memfd backed memslots with mappable memory, since
-> -	 * there aren't any CoCo VMs that support only private memory on arm64.
-> -	 */
-> -	if (kvm_slot_has_gmem(new) && !kvm_memslot_is_gmem_only(new))
-> -		return -EINVAL;
-> -
->  	/* guest_memfd is incompatible with MTE. */
->  	if (kvm_slot_has_gmem(new) && kvm_has_mte(kvm))
->  		return -EINVAL;
+The host stage-2 being annotated with the GFN of the guest on the
+host->guest donation transitions, we allow block-level annotations to
+ensure the host stage-2 mapping size matches the guest stage-2.
+
+2. Expand ownership transition HVCs:
+
+Enable the ownership test to work with PMD_SIZE so we can test
+transitions supporting more than PAGE_SIZE.
+
+3. Implements the PKVM_HYP_REQ_SPLIT hypervisor request:
+
+Allows the hypervisor to ask the host to split a mapping. This ensures
+the guest s2, pkvm_mapping tree and host s2 are always using the same
+mapping size.
+
+4. Wires up THP support for protected VMs:
+
+Use a PMD_SIZE mapping for protected VMs whenever
+transparent_hugepage_adjust() acknowledge the presence of a huge-mapping
+in the VMM stage-1.
+
+Changelog:
+
+v5:
+  - Add missing dsb(ishst) to kvm_pgtable_stage2_annotate() (Fuad)
+  - Skip ownership selftest with a message when allocation fails (Fuad)
+  - Split host_stage2_encode_annotation() and
+    host_stage2_decode_gfn_meta() into separate patches (Fuad)
+  - Use unpin_user_folio() in __pkvm_pgtable_stage2_split() (Fuad)
+  - Align PKVM_HYP_REQ_SPLIT to PMD_SIZE in hyp (Fuad)
+  - Various comments and commit message improvements.
+  - Rebase on 7.4-rc4
+
+v4 (https://lore.kernel.org/all/20261117174403.58762-1-vdonnefort@google.com/):
+  - Pass level instead of size to kvm_pgtable_stage2_table_install(),
+    check addr alignment, and fix kernel-doc (Sashiko)
+  - Wrap host_stage2_split_gfn_meta() with host_stage2_try() (Sashiko)
+  - Drop PKVM_HYP_REQ_SPLIT from pkvm_memunshare_call() (Sashiko)
+
+v3 (https://lore.kernel.org/all/20261102204628.401871-1-vdonnefort@google.com/):
+  - Move get_page() in stage2_map_prefault_idmap() from PATCH2 to PATCH1 (Wei-Lin, Mostafa)
+  - Set map_data.phys in kvm_pgtable_stage2_annotate() (Sashiko)
+  - Propagate -EHWPOISON and -EAGAIN from pkvm_pin_user_pages() to protected_pkvm_mem_abort() (Sashiko)
+  - Fall back to PAGE_SIZE when a PMD_SIZE mapping overlaps an existing PAGE_SIZE one (Fuad)
+  - Reject !nr_pages in pfn_range_is_valid()
+  - Use mmu_invalidate_retry()
+  - Rebase on 7.4-rc1
+
+v2 (https://lore.kernel.org/all/20260911135053.146435-1-vdonnefort@google.com/):
+  - Reorder patches to make the series bisectable.
+  - Check memcache and WARN_ON if stage-2 split fails in __pkvm_host_split_guest()
+  - __pkvm_pgtable_stage2_split(): return 0 if the block is already split.
+  - kvm_pgtable_stage2_table_install() to let mem_protect handle the stage-2 splitting.
+  - Refactor fix_host_ownership() (Wei-Lin)
+  - Handle non-linear mappings in fix_host_ownership()
+  - Drop _page_ from __pkvm_host_reclaim_page_guest and __pkvm_reclaim_dying_guest_page() (Wei-Lin)
+  - Make a separate patch for hyp_poison_range() (Wei-Lin)
+  - Use folio_add_pins in __pkvm_pgtable_stage2_split() (Wei-Lin)
+  - Hold the mmap_read_lock() for transparent_hugepage_adjust() (Sashiko)
+  - Catch 2MiB fault on existing 4KiB fault (Sashiko)
+  - Add share/unshare testing of split blocks.
+  - Rebased on 7.3-rc2
+
+v1 (https://lore.kernel.org/all/20260803100904.3563942-1-vdonnefort@google.com/)
+
+Keir Fraser (1):
+  KVM: arm64: Prefault host stage-2 entries on block split
+
+Vincent Donnefort (24):
+  KVM: arm64: Propagate host stage-2 annotated entries on block split
+  KVM: arm64: Allow block-level stage-2 annotation
+  KVM: arm64: Use block-level annotations when setting up the host
+    stage-2
+  KVM: arm64: Make pKVM ownership selftest an HVC
+  KVM: arm64: Reject zero-sized ranges in pfn_range_is_valid()
+  KVM: arm64: Add a range to __pkvm_host_share/unshare_hyp()
+  KVM: arm64: Add a range to __pkvm_host_donate_guest()
+  KVM: arm64: Add a range to hyp_poison_page()
+  KVM: arm64: Add a range to __pkvm_host_reclaim_guest()
+  KVM: arm64: Add a range to __pkvm_guest_share_host()
+  KVM: arm64: Add a range to __pkvm_guest_unshare_host()
+  KVM: arm64: Handle huge mappings in
+    __pkvm_host_force_reclaim_page_guest()
+  KVM: arm64: Handle huge mappings in __pkvm_vcpu_in_poison_fault()
+  KVM: arm64: Add a range to pKVM ownership selftest
+  KVM: arm64: Warn on pKVM guest stage-2 block collapse
+  KVM: arm64: Add vcpu conduit for pkvm_hyp_req
+  KVM: arm64: Introduce kvm_pgtable_stage2_table_install()
+  KVM: arm64: Factor out host_stage2_encode_annotation()
+  KVM: arm64: Return VM handle from host_stage2_decode_gfn_meta()
+  KVM: arm64: Add __pkvm_host_split_guest HVC
+  KVM: arm64: Extend pKVM page ownership selftests to cover guest block
+    split
+  KVM: arm64: Add PKVM_HYP_REQ_SPLIT
+  KVM: arm64: Raise PKVM_HYP_REQ_SPLIT on guest to host sharing
+  KVM: arm64: Stage-2 huge mappings for protected VMs
+
+ arch/arm64/include/asm/kvm_asm.h              |  14 +-
+ arch/arm64/include/asm/kvm_hcall.h            |  10 +-
+ arch/arm64/include/asm/kvm_host.h             |  31 +
+ arch/arm64/include/asm/kvm_pgtable.h          |  13 +
+ arch/arm64/include/asm/kvm_pkvm.h             |  35 +-
+ arch/arm64/kvm/handle_exit.c                  |   3 +
+ arch/arm64/kvm/hyp/include/nvhe/mem_protect.h |  25 +-
+ arch/arm64/kvm/hyp/include/nvhe/memory.h      |   5 +
+ arch/arm64/kvm/hyp/include/nvhe/pkvm.h        |   6 +-
+ arch/arm64/kvm/hyp/nvhe/ffa.c                 |  12 +-
+ arch/arm64/kvm/hyp/nvhe/hyp-main.c            |  43 +-
+ arch/arm64/kvm/hyp/nvhe/mem_protect.c         | 598 ++++++++++++------
+ arch/arm64/kvm/hyp/nvhe/pkvm.c                |  41 +-
+ arch/arm64/kvm/hyp/nvhe/setup.c               | 165 +++--
+ arch/arm64/kvm/hyp/pgtable.c                  | 141 ++++-
+ arch/arm64/kvm/mmu.c                          | 128 ++--
+ arch/arm64/kvm/pkvm.c                         | 237 ++++++-
+ arch/arm64/kvm/trace_pkvm.h                   |   4 +-
+ 18 files changed, 1108 insertions(+), 403 deletions(-)
+
+
+base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+-- 
+2.56.1.839.g22a8290db9-goog
 
