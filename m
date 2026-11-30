@@ -1,50 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.247
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.166
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796049886;
-	b=n2SWJMECzMQ9sRNYOI/9DJu552YSYqKePW7+HML4ebdXePwQt65PeuCww4hGb2MaEVDU
-	 BU/OhPZywJlwS3u90mO9fYmrS2Cojjfar1NW/phpMMCNZHkWZyaT90Q7Y+8x2yiKCvODc
-	 avcEO3l1YevfPA+mH9k4Lxk9J8tIigV/bsX1FZ/eh9u4Wxujup5+7sUQKUlL1BehcxrOg
-	 mz5oGhZdYqHSExPEU3CjVDNymmiENEBur/ksFCpe1UFgoybdJhX6wVuHEDbdDGgILkvTR
-	 2HC/p+y6CN80x+jS1Aiaas7RuW5t7tmHgo891uXmxjdTra+mb1woDOeAImangGjBOQg==
+	t=1796049887;
+	b=CZz+xvcqV1LT0sR0wgagy0r6f8NMZBZVwohBxJkjGTl3yEW7GbaQPtKts8iUDPoxYkLb
+	 JLQo+rxUlkAsnNbVROXguSP/pL4D+EdHWhuNpW9dlt3MiDp7UYDiqY9zHe3Z5Nj8EGtA4
+	 +v/bbvDaeKrAVPE5dqNb7n7rd11n24l7eol8JIo7PqyYxQlvEphgKL9AvIX8UvtIJly3b
+	 n9m0oIOAkQdJDRf8phsEBonBAWVqqKVmIi2yazR6tvJ+ZJnCUSvqgpNnnuKIL+rhK0ydo
+	 wMwPx67WAED/E4aA0L6/Heaign+m8CH+awvE9Q4OwLtLWvPzWWasnDlHWSd/po1A2Zg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796049886;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796049887;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=aFpNB59S2VaaLzDMPOtHxuahmuPIDY9sh1xiiHlrMFM=;
-	b=HLL7YKoCtic+FxUWttBu+7m5AKLuV6+Vv652Q1AUkOe8hvkVPcu6INkzwa8cwW0KX1Rh
-	 buOKSoBV7GJUqvZcdXCkBUr4zKQRgX1CZPut+oMQKMzFbgob8XLuGW0p7J3jWXGp5dyz9
-	 aXzrxmXxN2JryofBPuBL28BtdKzPiQQrzNuhpXMZRsUlBdBb/epu1I9RPJJPL8bYR2oE3
-	 u7HBT50rgmyMMzuPj8fyMnlZo/tPljSGnce23FDLl+0cjk+3B5QaRmx8iRzhu19eUcL6S
-	 +D0jLGchydd1xXjLnja84TvQPFqgOecXO80HPJYNcb2iXB94I+9r4R8WjsMyC1IwziQ==
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=N34TyMVQ4+NFG+asyH1r2e4trilIwAwYJKVF6T6ciPQ=;
+	b=vAQjIuQL3G1S6LfvYMa8sahBRODTM/iCU8/6168OEkTtVtLFxEeIT7XPMMH9IotVk51B
+	 mQH/zdfNVloOCyV7vqmfQuj2BhfwNbPnbNftM6GRrAAxiJxubTz90a6OFNNsHG9HAdvLk
+	 C+FyU7Ly/C0vqjX3dBW/ZLQ9LfMG1pBzROvoO4RXbVUfwHjbGIeRRnD9S2dgfAMVxBZra
+	 ywvdBoFo/aqPqF94e7jPC6LTWYNECMCUuo79jmPdRjBRYzEYR+dS/DPWbo497jwpGDwxv
+	 f+1+2K5qW/ktZhUk4Rh1CuehW/aPNz8AYcjtjyI/Z8l4bG8mWa/5JlB0iDphPWss5kA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rwPGanB3;
-	arc=none smtp.remote-ip=95.215.58.247
-Received: from mta1.migadu.com (out-247.mta1.migadu.com [95.215.58.247])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="o/hPJ7M2";
+	arc=none smtp.remote-ip=91.218.175.166
+Received: from mta0.migadu.com (out-166.mta0.migadu.com [91.218.175.166])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94826606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DA51606A329
 	for <kvmarm@lists.linux.dev>; Mon, 30 Nov 2026 14:44:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94826606A320
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DA51606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rwPGanB3
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=o/hPJ7M2
 X-Envelope-To: kvmarm@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=fBPHjSuTvikkoExhVf1SfkmaY6NPXpgky+uIi2o91Qs=;
+DKIM-Signature: a=rsa-sha256; bh=SEuT4jzaw2dUWdPTmH9JlJ1U++evdLaqpiXyct8gxXM=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796049883; v=1; x=1796654683;
- b=rwPGanB3k3YbdVuaWgyWfndGqy1j5eglld8QkXxavCklz52CIAWzTDiuqfQSRjt2ZyXdfpwD
- hASdCMaLzc8+6NrE1VXLNXvbsgmOCDoJxZYvfGNXNoFHnkfRXd+yfmj5PsW7ZGKl/LH/I+GjGsM
- jVN/OpQQ5whZdoEOqPVkPY1g=
+ t=1796049884; v=1; x=1796654684;
+ b=o/hPJ7M2/+D/NoB9hxEg2U5jWI6sK7oeIYBCVF/t5/ELf2ATYP7koutdbvy1WGTj1qCFsATO
+ Z+Y4ZXhKRIlIsb4KAmFbMSOmogEjTZkWmM+NVMJixaqkpvPKi2iJkpI+UBZfpLPtT1SFxh6jqnk
+ /GvK+xm0JXJTL2SGAT1xtdgk=
 X-Envelope-To: kvmarm@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 56d878d9ca8da8b2;
-	Mon, 30 Nov 2026 14:44:43 +0000
-X-Mizu-Trace-ID: 56d878d9ca8da8b2
+Received: by smtp.migadu.com with ESMTPS id 53241e14f4c36f8e;
+	Mon, 30 Nov 2026 14:44:44 +0000
+X-Mizu-Trace-ID: 53241e14f4c36f8e
 X-Migadu-Flow: FLOW_OUT
 From: Fuad Tabba <fuad.tabba@linux.dev>
 To: Marc Zyngier <maz@kernel.org>,
@@ -60,11 +61,14 @@ Cc: Joey Gouly <joey.gouly@arm.com>,
 	Fuad Tabba <tabba@google.com>,
 	linux-arm-kernel@lists.infradead.org,
 	kvmarm@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 0/3] KVM: arm64: Fixes for a vCPU caught in a disallowed AArch32 mode
-Date: Mon, 30 Nov 2026 14:44:35 +0000
-Message-ID: <20261130144438.3176276-1-fuad.tabba@linux.dev>
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH 1/3] KVM: arm64: Don't call kvm_setup_vcpu() again once a vCPU has run
+Date: Mon, 30 Nov 2026 14:44:36 +0000
+Message-ID: <20261130144438.3176276-2-fuad.tabba@linux.dev>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261130144438.3176276-1-fuad.tabba@linux.dev>
+References: <20261130144438.3176276-1-fuad.tabba@linux.dev>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -76,48 +80,64 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi folks,
+KVM clears VCPU_INITIALIZED on a vCPU whose guest enters a disallowed
+AArch32 mode, and the VMM can initialize it again. However, with the
+flag clear, KVM_ARM_VCPU_INIT sets the vCPU up a second time with
+kvm_setup_vcpu(), as if it never ran.
 
-KVM marks a vCPU as uninitialized once its guest has entered a
-disallowed AArch32 mode, and the VMM has to call KVM_ARM_VCPU_INIT
-before it can run the vCPU again. This series fixes how
-KVM_ARM_VCPU_INIT and KVM_RUN handle such a vCPU.
+For a nested vCPU, if growing the nested MMU array fails in the second
+setup, the error path frees the VNCR page. The virtual timer's offset,
+CNTVOFF_EL2, is in that page, and the timer reads it from the freed
+page the next time the vCPU is loaded:
 
-KVM_ARM_VCPU_INIT sets the vCPU up a second time, as if it never ran.
-For a nested vCPU, this can free the VNCR page that the virtual timer
-still reads, and for any vCPU it resets MPIDR_EL1 and CLIDR_EL1 a
-second time. With the first patch, a vCPU that has run is only reset.
+  BUG: KASAN: use-after-free in timer_restore_state (arch/arm64/kvm/arch_timer.c:642)
+  [...]
+  Call trace:
+   timer_restore_state (arch/arm64/kvm/arch_timer.c:642)
+   kvm_timer_vcpu_load (arch/arm64/kvm/arch_timer.c:910)
+   vhe_vcpu_load (arch/arm64/kvm/arm.c:764)
+   kvm_arch_vcpu_load (arch/arm64/kvm/arm.c:814)
+   vcpu_load (arch/arm64/kvm/../../../virt/kvm/kvm_main.c:179)
+   kvm_arch_vcpu_ioctl_run (arch/arm64/kvm/arm.c:1426)
+   kvm_vcpu_ioctl (arch/arm64/kvm/../../../virt/kvm/kvm_main.c:4575)
 
-KVM_RUN checks that a vCPU is initialized only when the thread issuing
-it changes, so the same thread can still run the vCPU. The second
-patch makes KVM_RUN check every time. For a protected vCPU, EL2 marks
-its own copy of the vCPU but never checks it. With the third patch,
-EL2 doesn't run a vCPU that it has marked.
+When the second setup succeeds, the vCPU is reset with the flag still
+clear, and that reset overwrites what the VMM wrote to MPIDR_EL1 and
+CLIDR_EL1, which KVM must reset only once.
 
-Tested on QEMU. The KASAN report in the first patch is from a host
-booted with kvm-arm.mode=nested, with fault injection failing the
-nested MMU allocation when the VMM calls KVM_ARM_VCPU_INIT again. With
-the series, KVM_ARM_VCPU_INIT doesn't reach that allocation, MPIDR_EL1
-keeps the value that the VMM wrote, and a protected guest that enters
-AArch32 EL0 doesn't run again.
+Only set up an uninitialized vCPU that hasn't run. Reset one that has,
+as for an initialized vCPU, and set VCPU_INITIALIZED before the reset
+so that the two registers are kept.
 
-Based on Linux 7.4-rc3 (aebb727447640).
+Fixes: 469c4713d4802 ("KVM: arm64: nv: Allocate VNCR page when required")
+Fixes: e016333745c70 ("KVM: arm64: Only reset vCPU-scoped feature ID regs once")
+Cc: stable@vger.kernel.org
+Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
+---
+ arch/arm64/kvm/arm.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-Cheers,
-/fuad
-
-Fuad Tabba (3):
-  KVM: arm64: Don't call kvm_setup_vcpu() again once a vCPU has run
-  KVM: arm64: Reject KVM_RUN on a vCPU that's no longer initialized
-  KVM: arm64: Don't run a protected vCPU that was caught in AArch32
-
- arch/arm64/kvm/arm.c               | 8 +++++++-
- arch/arm64/kvm/hyp/nvhe/hyp-main.c | 4 ++++
- arch/arm64/kvm/hyp/nvhe/switch.c   | 7 +++----
- 3 files changed, 14 insertions(+), 5 deletions(-)
-
-
-base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
+diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
+index 157bf4b812020..cfaaadd97233f 100644
+--- a/arch/arm64/kvm/arm.c
++++ b/arch/arm64/kvm/arm.c
+@@ -1883,12 +1883,15 @@ static int kvm_vcpu_set_target(struct kvm_vcpu *vcpu,
+ 	if (ret)
+ 		return ret;
+ 
+-	if (!kvm_vcpu_initialized(vcpu))
++	/* A vCPU that has run is only reset even if it is no longer initialized. */
++	if (!kvm_vcpu_initialized(vcpu) && !vcpu_has_run_once(vcpu))
+ 		return __kvm_vcpu_set_target(vcpu, init);
+ 
+ 	if (kvm_vcpu_init_changed(vcpu, init))
+ 		return -EINVAL;
+ 
++	/* The reset keeps the vCPU-scoped ID registers only with the flag set. */
++	vcpu_set_flag(vcpu, VCPU_INITIALIZED);
+ 	kvm_reset_vcpu(vcpu);
+ 	return 0;
+ }
 -- 
 2.47.3
 
