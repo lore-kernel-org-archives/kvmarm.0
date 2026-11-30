@@ -1,100 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.45
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796027422;
-	b=y0+/GALWu31D7NmErvk2SHLzmV0yqQf4RjSQPD+GrwXyiGzUpMiynJw98BrkoPEDk0ps
-	 LbDxZ1ymEsZDJBcNK/c0y3izrWPz4ck7+je67Ct0GWUSSwO0Nk3ULn2qDF2o9O9z46Eyo
-	 2V7/RfU2GNmSS+xRRM96YUooHMKLh+n3xktCexZ78RVjoZ8n/3WI+A3nAe+n6GjJJ55/D
-	 b4VA4oeCeLWzuuK0o3PHNt+GMkaodS2nvFM/GBQgxWk0taaaCLyhk29LaQX4GPU/zynxv
-	 PPyHwfhhH76j378jB3/HUgXlaY5UqKi6eIVDWDbsX16WF18l2z1fl1Pr5X9xZSwICyQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796027422;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796028507;
+	b=3pBFHasHNck5PMyMf9tjoPqYEpCTsLgRJDIJlbJacMZbtcqmb2+3zkZa2WJYXP1rb9Hu
+	 Ft7Ieykcfa6dz6yD5mpYud86d8n4Qa3FNr0QJU8ZDzQj59N0yXVfBrPoGr0WahZw2EukW
+	 5MxOAZ6Oa5GAcOAcRMBSoaHDm9TDFkQHvCCNKki6wPb0/RBBQwJ2mmFJhJobiXiw9YOek
+	 sJdQ59S6Z8xp518n/SJlNjBt9wDmwmOwYReX6mYgu9UBIzuP80jJ6pMUDNcYPecWIX+4p
+	 fSdAZbVLPXDvJypied5J8pd6zJ3sKVIDOUQ2kjD+146wBoCA/+kgSLEfyK5dAZ5yv6w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796028507;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=RbHsLm/xZ5sU4tNuYyPB+W5kT+rBAEW7EBWpy/Hl574=;
-	b=dlyqzHKZoV01Tijw9fGkPLggQcbO16/xC8PmUW5L7CoZ6Nogq5pdObqzhLvBQrwsUEv/
-	 YygXQ5dRey/baBQp5V2cFcG1OwvHr803lISnNW9CYbBmNnjZ6St18jK+SI5n4UFg7yc3W
-	 jynltXBuMZhfF1DjZtMYkQl06px+J5W0+1xjBjotO8yd/xRniECTWM84sq8s5q9DOwOaK
-	 eBeVFB+ZVOCAod5nDjokcHzR9ccpo+byJrPGP6JmRxCERah+dMJWsDNJ2Thn528XXT/DN
-	 ksOM0Nyvk4TBgnTtdnpGPsVxntV3JzbbcIU+KxFrx3LsBOOBS/2oVkGOs5Viz65rb9A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=onEtiIcL;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.45
-Received: from mail-lf1-f45.google.com (mail-lf1-f45.google.com [209.85.167.45])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=au4cTEZ9XKJJeizw3eA0KgON7drUVuM5+kK0VA/8BvI=;
+	b=egW8kaA4NrJtQ7eUTA3gXvsbtxCpdbsFbYSAYKE/6n1udhHh7hKcUh6ah7UhjFF5Kptp
+	 4EKVetcFSU+SV+Tj8LvobpdrSg1TLqehmihK6xQpQhhoFuydhctxyNK1j+AGxzDVBshwz
+	 3XqgeouM5vU/v610oS8FjCzRFY/5SzLyXHEv+FINGcw6eu76jqxF4NrYiqCFl97H9I2ol
+	 Lwl12ubUEY6OXC2Qd+F8VvAc8NXNZw9YboLeatXOM0YqYl15SgtR7Wj/glXl2Vn+tYY0I
+	 0wpTFtdpaZ7EuKjRsP9S/iU1TV9IiaAsjKk8wXUeKJwNwxUk+oHAXHSVyPwkUW+GTlw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=pereq.eu;
+	spf=pass smtp.mailfrom=cryspen.com;
+	dkim=pass header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=gTuYMXHs;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8706E606A32F
-	for <kvmarm@lists.linux.dev>; Mon, 30 Nov 2026 08:30:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8706E606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F04A9606A685
+	for <kvmarm@lists.linux.dev>; Mon, 30 Nov 2026 08:48:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F04A9606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pereq.eu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cryspen.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=onEtiIcL
-Received: by mail-lf1-f45.google.com with SMTP id 2adb3069b0e04-5c35549daeaso3392e87.0
-        for <kvmarm@lists.linux.dev>; Mon, 30 Nov 2026 00:30:22 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796027421; cv=none;
-        d=google.com; s=arc-20260327;
-        b=mTA1O1PlLhCKc0sXvkO0SWPfeG32slCx7gF9AGxOlE5llgy4x1bYjnFOWJg1Uo1MaV
-         6EN0ZnrkX1mH8YHaTIHcpAmP2p5N6UX0hHOK3fxajH14MZucEh63Car6mE51MukQ6x68
-         kP0dCLMYvoZwR1ZTEBJPbOaF1RCHci+5UrDsk5iK1/WckTw4LCxNNf//toP8fsVcRUAZ
-         YIsU6CCHNbjbZTqtdjYp94MVC7ATYFtX26w6ZB71ReB8/V3GhE1d7//fTc3USMI9h1Y2
-         ELVZPjHPiTAxsqeEBJwRWYkWqwa8OIn3GMONuucpNRJCrXANsue8kSCXW8Wjdbyna91Q
-         YElw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=RbHsLm/xZ5sU4tNuYyPB+W5kT+rBAEW7EBWpy/Hl574=;
-        fh=crQkefk78ECB8pretF08089gsZkjMz7iJK4tkQCbof0=;
-        b=eojuUNVyXE+wxgrHbl+aOZMiviQMRthfrecxWcuwLyQ5M/XV0I1WHO3md3T/vvrBtN
-         KIQ6rlid55jY6lMZH0AjwX+CdXABqqIN+gOjp5cozZ0yQN7s7MaTtFR9tCajoVMG4yHm
-         veLrcjY9uWNsp0vA6EGiQmzBforUsndq9Ox8yabg5VscHyHRZ77V+dTa6XfxpscgsI8g
-         9vCLMGK9IMCbKzhplVt7nkNJO7zAqHDVPu9CrpdwuBuNCqjO32eb+Oz3oohP1yh4MERw
-         62pggfEe6jaKr3W3DAtfoXGWpk38utRF27bCiTxcVjkRfQt3nTQOwwEIZvrsKeomxyXz
-         mkXw==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=gTuYMXHs
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4a357b1c649so5788762f8f.3
+        for <kvmarm@lists.linux.dev>; Mon, 30 Nov 2026 00:48:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796027421; x=1796632221; darn=lists.linux.dev;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=RbHsLm/xZ5sU4tNuYyPB+W5kT+rBAEW7EBWpy/Hl574=;
-        b=onEtiIcLsB/fhCq3YPMVQPokBUwKQ9sTM+0EHbh/u06Mz9kBKC00BF57GgMiyZ9vgt
-         SA8gyItLiqWRrmcgml/K0bNWrvkr7/0y50ekU9AMB7Q7EO3SEOn6HbuHRByy6QJN7jkK
-         9nyGrGo9xz+y6eRB5g7ZLLD4qlPSXQarUHFZ7oCkcjcPAc86+CVyxJxAtkEw6IbXGgIw
-         rPQVUq41+F/ZccMosTw/+Z9pwfjHhooPHxaHq70LK+J+jOLYUU+uaAqDpUjZqeCanNkd
-         EKmSoLfZh2WDiRnRrmgtkJYJA725cxF5UpmJ4Ge3l779EMu1cLXl0RA5VGkvQAdICypk
-         gszA==
+        d=pereq.eu; s=google; t=1796028504; x=1796633304; darn=lists.linux.dev;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=au4cTEZ9XKJJeizw3eA0KgON7drUVuM5+kK0VA/8BvI=;
+        b=gTuYMXHsA1pCaC0RyNYE8tdpAk4r/frlF6qzZkCdJg1JNOPuqO4Nd9BaUhh1pYVAOa
+         +Nhy32i3oDM1Uo2RjV/zrl/9/D+q7UN5FtP7VXMtnxuZYeDSEP+IK++Y6vnIXrChHJnk
+         VrqA9ryr7ehTUmZufiiBAoHYlpeW8Q+xuQqpTnzyqSRpmbePM9OE0SQ8L9UNNzTk8852
+         Gvyze1qvZ4CWH2zXGY4A23GtvmF4q7RV9wedMFKaj9qhr+kulb2XclysIJympmaLWbrY
+         qyOTOdLbAo70r9GyMSiiNk/V1s15k0NK0IdvCk8iWrg/JAQ6f0q27RDadVMT+IT+bn3v
+         ATPQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796027421; x=1796632221;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+        d=1e100.net; s=20260707; t=1796028504; x=1796633304;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=RbHsLm/xZ5sU4tNuYyPB+W5kT+rBAEW7EBWpy/Hl574=;
-        b=BMdciScbsUbu5xf7VWcY6s6z3n+UUN6/mk0J0b/05Kzjlhy5jxGq4UjbCW93IS32wj
-         CbC/QdqlsNKXGe0/FN27Wf7tLCQxSZFPXrWd9zXXu9fvkD8MbAwQKe3zY2b4hpePivmq
-         uRUsOjlbhXViQLjexcFzXV4x03mxcmS9RrceWnTZ8nl6yG7glzqFQGoTs+yj/tG28o8f
-         I6wFZVINkf3ed8m1JsgxQw+xk13n3VXk66VAkhMs/rShkv5HCS+0TK0JBbe/oO8wc5t9
-         +DmqnIpEarSt/AAJfwL/U+0QxCbTwI++OBZzhNJE+BbviR5r+5w3Erf9fnG5rlQtK6g9
-         SSYw==
-X-Forwarded-Encrypted: i=1; AL+hErGH/QcXF5NKTQk+57zd7p1nl+10CJsLbOH6kzDjDbBX9Fu6mPoXpE4PAGyhKcBeDXLvbWcgYyo=@lists.linux.dev
-X-Gm-Message-State: APuU4Z9svzpO0ZwytgWTVjql7ZKhEKTZX345gP9faYmmMFC6kTdVL7z9
-	xEtUlJ0Jx1sLQThz4IGh62umEOlfW5DJNUacpO65mIkTAitqC7qrUqjTiA2PgRkvlEVwk0QmDNm
-	NS2IeUcLQyriFZe+09NTR7A6mkpiJuUrI+O5q118F
-X-Gm-Gg: AZFdTZfjkzcQ7EVP3/Y40O73d1dGjt4HN2vziuHJQ6nLXm+eFB2L5A0J1/uUEN5rmZF
-	zxhhhsebJKLZrLwpS/2L7qVZOYltiyJq72g+NlHSp74kRDwUfglmp+iTV1pR+RFz5X3V2mntSPE
-	YVy689fkhsAzM28KEQW8vy8KSang6+2VE1ww8YkcjaQUpMrrLfjnN2GEuWTk44L9GCwuRSE0xLP
-	DIYWeVJrjYCp95PcIZp1UwIL1lDwMTXX8PgJUfvYO8pMLV3KZH7p+3nUlwxb72zjuPjtNN9y65S
-	IswGplcISJynVmigJAK/erB1SnrCOTW5hZ8eykHpdVfJ0skZSK3xwmraFkNR3UcnhenvxmQOCbW
-	ho011VGjIsiHhqi/gUl3RYsjLFxQxqNB74dju0wgWGTaW29mgokN9NkmamxGn8XwWfz+ZTrrn9Y
-	8M4PSY66rGQ+L08r7r8EDLr94kYQ==
-X-Received: by 2002:a05:6512:3d1d:b0:5bf:f0fb:2c9c with SMTP id
- 2adb3069b0e04-5c1c8256cebmr1039039e87.5.1796027420241; Mon, 30 Nov 2026
- 00:30:20 -0800 (PST)
+        bh=au4cTEZ9XKJJeizw3eA0KgON7drUVuM5+kK0VA/8BvI=;
+        b=JOY1bJv9gQgG95BfWUG3HHcBpIs1YyeBsHSlHmbB/yPNqTYwsgfXWJNH17sx3qcAFx
+         GGT3peIOuaCjloPABVrlx3PUEdJAW3qM/odY/0A0fmZ2IoHuWLbm1S01I7bgmsqA5Pr5
+         uMlmm3q0Y7Z/L4TDmLmxZUDfRq/Owd2aEPuLpgt9nHpyz4Gap5GKRsQOUabPYZTEJIFt
+         thy+HLyTaHS0kVEbakbByekKxD8+alZO4S/Kjqfg5gc/wRo6yrCBelJPEr7k2x/dGH6P
+         +EmACztvvnyKghu1TyJY5usyBfOqYtcDki/8cfO1AVx3BzXx/vK1cuROI7EOGq8k4AlS
+         M5jg==
+X-Forwarded-Encrypted: i=1; AL+hErHKvbTeoyiCtY2izA77FCs7FsEttzueoQ6fABqR2xJHIyjST2UmC2abiAr3foo7aoPgtGYv1xU=@lists.linux.dev
+X-Gm-Message-State: APuU4Z+41W0QF5Oexhc+m0Fi8/bVdBDvHTcgdU0soVnpI2LWf4RP2Q4E
+	zqQmluvWjuh2nbXOeQEwRUiDeywmerKOpmfxEuUbLKDZt2GNvycjnq2mopKJo+2JSX8=
+X-Gm-Gg: AZFdTZcAQ+XrNRUAazkkR1n2DYqpQLrIn1iauVRn8MAAvbLqkz/tFs3xVnkWqwi5N0y
+	SciUIkjCYVB7udRsU9zBk186Nh9I7JE8ZZhQvCtFrRcA4t1N8rrxmtExsYaVzOzSGNIj6F0EOmG
+	XRkjsVhWQ7cqyUi9i04IW37KtwjZ7ksecnXeg4PHHhxL9Wl9ISsTwkt8LkvZGQOOqzDo+pevyRy
+	IXOMp1O9tGiC2MYPF9ximJlB1X2UyvtDJAhXbj9nMhNkv6x1zgswxzjCEc+p8VEk1JPUAVhkkFD
+	QK0IW+STaHKcJEqfRIQAke7GVpfcZNAs0mEEioidj3VZ+wU7SleU6N6q7JxElfVqxh6nw23iqEA
+	DZZ+RHOfZrBFSgI+FlLpz+gSfSdQsSjwaJ/d3pzLtV8r0Qk/jbAVTZt6r8JW8V9s+EaBc+R5IYr
+	4yoOVl2Wbt0QGICJEP2R1Vcd6QH9fvE8w9rQ3qN7eU9mrSLfDpIbwG3haSYNcyd1QkLK0S7IMRs
+	onhSH9pkiOoL0WHficjIYBLO5aw87TjSKdArF8L05fAv1dfOqcyQO97VuDV8CYq1dKkFLYuJvv3
+	gjT8SsKuituoTBNkMNtg
+X-Received: by 2002:a5d:64c9:0:b0:4a7:69c3:94d5 with SMTP id ffacd0b85a97d-4abb0e469cfmr61609724f8f.28.1796028503750;
+        Mon, 30 Nov 2026 00:48:23 -0800 (PST)
+Received: from localhost ([2c0f:3d00:6be:8900:ce5e:9212:ea4b:f30])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6ae2dd55sm61761810f8f.30.2026.11.30.00.48.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 00:48:23 -0800 (PST)
+From: Dan Carpenter <dan@pereq.eu>
+Subject: [PATCH v3 0/9] KVM: arm64: Fix kvm_reset_vcpu() and SError
+ handling for nested virt
+Date: Mon, 30 Nov 2026 11:48:12 +0300
+Message-Id: <20261130-double_exception_v3-v3-0-864856664b26@pereq.eu>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -104,40 +92,112 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261123104233.95710-1-steven.price@arm.com> <20261123104233.95710-5-steven.price@arm.com>
-In-Reply-To: <20261123104233.95710-5-steven.price@arm.com>
-From: Fuad Tabba <tabba@google.com>
-Date: Mon, 30 Nov 2026 08:30:00 +0000
-X-Gm-Features: Aa3M54qgi2JEjUd2nc1TLASUUWrcoAoW35U7grNbPn_a1ZlMi5eEGPGFwwZACFk
-Message-ID: <CA+EHjTzuPrBL496buei0gNaKgX7AYsLpbQnxGUwR+c_08U8uBw@mail.gmail.com>
-Subject: Re: [PATCH v4 04/11] KVM: arm64: Dispatch stage-2 destruction by VM flavor
-To: Steven Price <steven.price@arm.com>
-Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev, 
-	Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>, Will Deacon <will@kernel.org>, 
-	James Morse <james.morse@arm.com>, Oliver Upton <oliver.upton@linux.dev>, 
-	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	Joey Gouly <joey.gouly@arm.com>, Alexandru Elisei <alexandru.elisei@arm.com>, 
-	Christoffer Dall <christoffer.dall@arm.com>, linux-coco@lists.linux.dev, 
-	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>, Gavin Shan <gshan@redhat.com>, 
-	Shanker Donthineni <sdonthineni@nvidia.com>, Alper Gun <alpergun@google.com>, 
-	"Aneesh Kumar K . V" <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>, 
-	Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com, 
-	Lorenzo Pieralisi <lpieralisi@kernel.org>, Kohei Enju <enju.kohei@fujitsu.com>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22MQQqDMBREryJ/3YAmKrRXKUWS71hTSpR8FUG8e
+ 5N22+Ub3ryDBNFD6FYcFLF58VNIYC4F8WjDE8r3iUmXuq0qU6p+Wt0bHXbGvCS524yyVz1wg7p
+ pXU3pOUcMfv9W748fy+pe4CWnsuGsQLloA495+hfNCp3nB+o0QXuiAAAA
+X-Change-ID: 20261130-double_exception_v3-a92fc5e456b4
+To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, 
+ Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
+ Steffen Eiden <seiden@linux.ibm.com>, 
+ Suzuki K Poulose <suzuki.poulose@arm.com>, 
+ Zenghui Yu <yuzenghui@huawei.com>, 
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+ Mark Rutland <mark.rutland@arm.com>, Rusty Russell <rusty@rustcorp.com.au>, 
+ Marcelo Tosatti <mtosatti@redhat.com>, James Morse <james.morse@arm.com>, 
+ Sebastian Ott <sebott@redhat.com>, Eric Auger <eric.auger@redhat.com>, 
+ Paolo Bonzini <pbonzini@redhat.com>, 
+ Sean Christopherson <seanjc@google.com>, Shuah Khan <shuah@kernel.org>
+Cc: Dan Carpenter <dan@pereq.eu>, Karthik Bhargavan <karthik@pereq.eu>, 
+ =?utf-8?q?Cl=C3=A9ment_Blaudeau?= <clement@cryspen.com>, 
+ linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, 
+ linux-kernel@vger.kernel.org, kvm@vger.kernel.org, 
+ linux-kselftest@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>, 
+ stable@vger.kernel.org
+X-Mailer: b4 0.16.0
 
-Hi Steven,
+Our formal proof work at Pereq found a way to trigger a WARN() by
+injecting two SErrors.  That single patch evolved into 8 fixes and
+a self test.
 
-On Mon, 23 Nov 2026 10:42:24 +0000, Steven Price <steven.price@arm.com> wrote:
-> Select the stage-2 destruction functions through the VM's stage-2
-> operations. This keeps the native and pKVM paths explicit and lets a
-> Realm provide its own destruction callback when Realm stage-2
-> operations are registered.
->
-> The Realm callback will only free the root RTT pages, because RMI
-> teardown destroys the non-root RTTs separately.
+Changes in v3:
+  PATCH 1: KVM: arm64: nv: Use a vcpu request to reprogram the PMU
+  This is a new patch.  Sashiko found a sleeping in atomic bug.  Move
+  kvm_pmu_nested_transition() to a vCPU request to fix this as Oliver
+  Upton suggested.
 
-Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
+  PATCH 3: KVM: arm64: Reset SP_EL1, ELR_EL1 and SPSR_EL1 when resetting a vcpu
+  Do this in kvm_reset_vcpu_core() which is the shared helper with s390
+  as Suzuki Poulose suggested.
 
-Cheers,
-/fuad
+  PATCH 6: KVM: arm64: nv: Replace a pending SError when injecting a new one
+  Improve the commit message as Oliver requested
+
+Changes in v2:
+  Added 7 new bug fixes and a selftest.
+- Link to v2: https://lore.kernel.org/all/20261125-double_exception-v2-0-224689d8a764@pereq.eu/
+
+Included in v1:
+  [PATCH v2 7/8] KVM: arm64: nv: Re-inject a stored SError after the exit is handled
+- Link to v1: https://patch.msgid.link/20261123-double_exception-v1-1-cd82b59a232d@pereq.eu
+
+Signed-off-by: Dan Carpenter <dan@pereq.eu>
+---
+To: Marc Zyngier <maz@kernel.org>
+To: Oliver Upton <oupton@kernel.org>
+To: Fuad Tabba <fuad.tabba@linux.dev>
+To: Joey Gouly <joey.gouly@arm.com>
+To: Steffen Eiden <seiden@linux.ibm.com>
+To: Suzuki K Poulose <suzuki.poulose@arm.com>
+To: Zenghui Yu <yuzenghui@huawei.com>
+To: Catalin Marinas <catalin.marinas@arm.com>
+To: Will Deacon <will@kernel.org>
+To: Mark Rutland <mark.rutland@arm.com>
+To: Rusty Russell <rusty@rustcorp.com.au>
+To: Marcelo Tosatti <mtosatti@redhat.com>
+To: James Morse <james.morse@arm.com>
+To: Sebastian Ott <sebott@redhat.com>
+To: Eric Auger <eric.auger@redhat.com>
+To: Paolo Bonzini <pbonzini@redhat.com>
+To: Sean Christopherson <seanjc@google.com>
+To: Shuah Khan <shuah@kernel.org>
+Cc: Karthik Bhargavan <karthik@pereq.eu>
+Cc: Clément Blaudeau <clement@cryspen.com>
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: kvmarm@lists.linux.dev
+Cc: linux-kernel@vger.kernel.org
+Cc: kvm@vger.kernel.org
+Cc: linux-kselftest@vger.kernel.org
+Signed-off-by: Dan Carpenter <dan@pereq.eu>
+
+---
+Dan Carpenter (9):
+      KVM: arm64: nv: Use a vcpu request to reprogram the PMU
+      KVM: arm64: Drop an incomplete MMIO access when resetting a vcpu
+      KVM: arm64: Reset SP_EL1, ELR_EL1 and SPSR_EL1 when resetting a vcpu
+      KVM: arm64: Discard a pending SError when resetting a vcpu
+      KVM: arm64: nv: Discard nested SError in kvm_reset_vcpu()
+      KVM: arm64: nv: Replace a pending SError when injecting a new one
+      KVM: arm64: nv: Don't deliver a pending SError to the wrong guest
+      KVM: arm64: nv: Re-inject a stored SError after the exit is handled
+      KVM: arm64: selftests: Test that a vcpu reset clears the vcpu's state
+
+ arch/arm64/include/asm/kvm_emulate.h           |   9 ++
+ arch/arm64/include/asm/kvm_host.h              |   1 +
+ arch/arm64/kvm/arm.c                           |   4 +
+ arch/arm64/kvm/emulate-nested.c                |  18 ++-
+ arch/arm64/kvm/inject_fault.c                  |  10 ++
+ arch/arm64/kvm/nested.c                        |  16 +-
+ arch/arm64/kvm/reset.c                         |   5 +
+ tools/testing/selftests/kvm/Makefile.kvm       |   1 +
+ tools/testing/selftests/kvm/arm64/vcpu_reset.c | 210 +++++++++++++++++++++++++
+ 9 files changed, 262 insertions(+), 12 deletions(-)
+---
+base-commit: adcad7f4e6332cff3d6d7165f41584899f598534
+change-id: 20261130-double_exception_v3-a92fc5e456b4
+
+Best regards,
+--  
+Dan Carpenter <dan@pereq.eu>
+
