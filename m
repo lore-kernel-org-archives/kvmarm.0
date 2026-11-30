@@ -1,78 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.219
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796049054;
-	b=5ooz22FhOv5v2L+BF8qfz169YyKbscKGYYMUtIcNceoXZrKDB/VVcehTPu5O2PtZnWus
-	 VXxexRAXD0gqWBaszpYxd9yuBu2StjVIfppMts6pEpkFuuxVzXBmapgW0UOeJ634Lov4E
-	 04fb0igy/QtO2kfJsT8x76IJGBc2nTj6/1EvGCFnRbjJz45eEgZumzRKXFLqEJpBQ6Yev
-	 ZotrP0WUCfEtz6ppOoCCPOkwKiuTYCLM9HO8gkBwHJQ5wlcynEz/sNgsPdNZSbXncR7e5
-	 ql1sHonLUZ3uXo+9sQWWA/vh7N7Ps8/SSwupcfpS/nbg2c2rXwzLj6UYhNSxRacFOlg==
+	t=1796049203;
+	b=H0CaFLrEav5LWGksZz4SF1fqGtuZtYtqLu408zS20AxFOOGXvUP6saerWQSe/kQ2AQuS
+	 TtLvMNYdDirxi5PfOJawYdvDIcpobPEY76Nx6IxUUtBkGXwFuBwwDcoBz0sMUE7zqqU7b
+	 LwHt3UFYiOVH9gHl3Su9R6j317TR58/Ak1f86f0TtTUXzN0Atp2skB3rcl9Lae/OtzfB1
+	 m2zl9aAZcazfpyaovF7UdtafIunWF8ydmqsYec34ijsKYMWOMMEynKWXyxzDpYIonxpkH
+	 +2l79kVeKgBu0kntsDgCHWQggqViTQ1YW8iuFJxy9/2E0YzZhScklHSgPXkfF2p89cw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796049054;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=+TfIaXXstIp3AqBvE34fYtIJZylPoWuxLaBq6CWofpw=;
-	b=gFfytIgo4CMzIDWKQaAKd7SBdYjTuUHriKnuZtSyMLdveDOX6WyWl7z2QDhxI1Vt7vhM
-	 LP2DXcsbQLYpU5c1hL3SKIrQR8D3MfHXpwUD7REvuoWBFU+X8TdIZ02/Jimfvfh2/IMEX
-	 pRiXr6n17UDESdrRBR+meBq45h1bCBb/V9/UDYB3tUSJA1svkxmcU0dWNVoQOW5wYtvy3
-	 SUS809PSIdInbw9QhddZnhYGx+/yW0bxFJHZvmAuhbz/4Od5yf40m/KOcpICEe87M1nl8
-	 6P53/AZYdv5yvYatFrOwxHgcwNQILvNRuEOUPyXVemVmQKwqe+DCXHxP7f/VV5c72rg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796049203;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=jUuCNL0rvgtk5zxma4xiUNNjSGY3EWLqxsr5+RjpZks=;
+	b=CW0gLOm/cqVWovx4DsK6HRRtoImyRBuygJgJqnx+TmxiZO1hHyWGZ24maRk134r4Rdeq
+	 Pcnz4oluXTs/ENi4S+4r+nga0p42SyKBVvViCQqSOm3vHDg0mI22UrXDm8iiVh1YDgX3X
+	 3byik1XglfrnK9nuNrzL/oEjCXCTTOj+Qe6whPXaa20ZWsbuOj9m2vvmfoS+M9RDJXHw+
+	 GTf32Y+4m3G6J9vwQkL++u+h1DEj7QVJONWjVPkKstc6JOgdgxYummSize0xbubMRzM15
+	 v1Rldf0ZBwzXmuk/Y3shtupOy7TyraM7MZBqBi3e3gcCFMrob3lA7plP9lN0tWEzK6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="e/R1BGWH";
-	arc=none smtp.remote-ip=95.215.58.219
-Received: from mta1.migadu.com (out-219.mta1.migadu.com [95.215.58.219])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=I4wKYd85;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 446DF606A32C
-	for <kvmarm@lists.linux.dev>; Mon, 30 Nov 2026 14:30:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 446DF606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5964606A31C
+	for <kvmarm@lists.linux.dev>; Mon, 30 Nov 2026 14:33:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5964606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=e/R1BGWH
-X-Envelope-To: kvmarm@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=6WMgm9aAfDPZtJF9dJpctELJ5VdIiIiDkLePYxTUmi0=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796049051; v=1; x=1796653851;
- b=e/R1BGWHt9q0+bGbRHbW9mbsDAeUAkfKdGoHyl7fr9jVdgPwG+1+KyYaIEh2tAGciXiNRsMw
- iPhKEBFqmJHjWdBD/Bogxb1gkI6C16ZiMkMKU1j9bp5jIIYU9wZR/NmpZ4/yAUOST/QuAAyQjkQ
- taAU4HqJFR6aryb6T6l3RENM=
-X-Envelope-To: kvmarm@lists.linux.dev
-Received: by mta12.migadu.com with ESMTPS id f03428641b39d119;
-	Mon, 30 Nov 2026 14:30:47 +0000
-X-Mizu-Trace-ID: f03428641b39d119
-X-Migadu-Flow: FLOW_OUT
-From: Usama Arif <usama.arif@linux.dev>
-To: ljs@kernel.org,
-	leo.bras@arm.com,
-	maz@kernel.org,
-	oupton@kernel.org,
-	fuad.tabba@linux.dev,
-	joey.gouly@arm.com,
-	seiden@linux.ibm.com,
-	suzuki.poulose@arm.com,
-	yuzenghui@huawei.com,
-	catalin.marinas@arm.com,
-	will@kernel.org,
-	mark.rutland@arm.com,
-	kvmarm@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	riel@surriel.com,
-	shakeel.butt@linux.dev,
-	kernel-team@meta.com,
-	rkeilty@meta.com,
-	atish.patra@linux.dev,
-	dgreid@meta.com
-Cc: Usama Arif <usama.arif@linux.dev>
-Subject: [PATCH v2] KVM: arm64: Size the stage-2 memcache from kvm_mmu_cache_min_pages()
-Date: Mon, 30 Nov 2026 06:30:39 -0800
-Message-ID: <20261130143039.867874-1-usama.arif@linux.dev>
-X-Mailer: git-send-email 2.53.1
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=I4wKYd85
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bb70074ab2so111681605e9.0
+        for <kvmarm@lists.linux.dev>; Mon, 30 Nov 2026 06:33:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796049201; x=1796654001; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=jUuCNL0rvgtk5zxma4xiUNNjSGY3EWLqxsr5+RjpZks=;
+        b=I4wKYd85kvl9Rdt086lLZKcTnc9Q8+yeLd6oDK3S9mXOPV5uHYqBHZmKJ0QrZTKHKj
+         rLZS0+e8fMTo7NPnLBuqbgB8WbcCKKsOwdtC6H8C5Ny70bGwVnq0FG3QQP+Zxft+e7hR
+         T70TR7N4V4un3AziHAdvDhb18HiAX3oeZ61vgqGjgSI9mj6N3fZ8J2nx++f+nwNiHtFM
+         GfC9540iMyrzTu9JEmZA5otrFigDwj1vZ+rQW4blmOwNfkeEmYrEfcQi0R9QwEBIERir
+         94sPt67p4opfLWTN9tVs8NPt8FZLN/N4iciGlnXgW0dC6D9n1yvM4y78WiNZ8oHA3F7Y
+         MZ1w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796049201; x=1796654001;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jUuCNL0rvgtk5zxma4xiUNNjSGY3EWLqxsr5+RjpZks=;
+        b=eQp7gfVqXMtMWQLDO/cv12uAjKwIO45uoqxsa4cE64EKR9nQKKHTQ79ceBbnsz+1gI
+         jIqTZ74GH6FR+U2TZuTjUVVYn5aJv68aUOt50rtrL1Nf9+05vdKkSwtvpKvlveGglGJI
+         Mdje9Rtp9MpGYxZcdlyeiH6uEmSXU4qTkm+xRdQ1oAqzLeJoIV1IK9CVVR/iEuDTe6+f
+         VME/4ogzN1h/IfQUtvxCzkgF8P/Bo1fgjrXZ1sSzMw8lM6rQ8xf3Op+rbwJFBAXKo6ly
+         PdpI7dzAQWlZ8z7HO/Lbixs+y77RP2iN3h/2xyj2xscL8SZ0TfmOW2bjJ5Mcx0CPLUWz
+         a9dw==
+X-Forwarded-Encrypted: i=1; AL+hErFj6IJxmQoOheKJIxH5Ko/QmKiZ+Ui9LFDvVAz5ogrcSNhUpjghTEK08vPgO6opn93FUq9L4sE=@lists.linux.dev
+X-Gm-Message-State: APuU4Z96xgFUZBkWCfTH0re5CyvQ3IuqoVvI+R6m36krOh+QROiscpxj
+	V9nLEZSosHg/dPsV22TgXH+qnwfXY/N4J06vC50iEIghIIeROT3fbL0CNMZHbBM7uA==
+X-Gm-Gg: AZFdTZfHzlQk6B3HPAg38oNpI4Oh3LPOcO5RQS6i5PUtNnYoohSkpk0PHJyQXgE/VoX
+	sLqmZ2QYoWcNobqWbJsjeudwus89SyBm8a9ULw/yRUY80FmDQEibgBzk6ekpWAaQ+cwGXaR/R1X
+	TRSyNkF6IerUA8RjgifLHU96SzXIzfw7B9rXulTfcxJhVY2TnToL9Lg8hSLbtGlDiwbBhA3Ux7P
+	EXQbT7LiLra3oJofEy9qxdBJN7LD022LbM8HrL0b0hVNpVQBLQAlMZESZm/3TvSd5ONKIRWwaFt
+	xAuchE7O5DxyNg2xn8/Nz9NCBtpueXxHO4nIY1BQFcz1YEmZsFOwvX74VzRV7dlKeb9B3jZY3b7
+	pLbjFoQJjNooJlyV7bb0x9CSNku5g9ZHQ3BhHeA5GQQdhwTL8GnMkgz7jCOt3Ose9825zMuwn0I
+	+aLXdYgNaY3zzWATNymCpTm9d/AimVAM+tcn/unNfkj/fm9Iymb3EN80oIFrjBZF+JXDnSWssVU
+	fBoe2uhk6C0mvO604Y1PEbEcSGoPkgn6ugw+NPApXnxBft6XK14hcMryjB6lLn5gth7QUSC3aHZ
+	57bY4mnZyC/UjwwbLYAdZ7WkuZEzbw8Qx/Oj1rdeqhFMn1F8YYjMMw46kcEHzXBd/u5dRVGUB8x
+	BwgJ9+9gyxUAjBda0qhIVSw==
+X-Received: by 2002:a05:600c:37c6:b0:4bb:7033:c938 with SMTP id 5b1f17b1804b1-4bb888147b7mr677384115e9.14.1796049200581;
+        Mon, 30 Nov 2026 06:33:20 -0800 (PST)
+Received: from google.com (0.182.34.34.bc.googleusercontent.com. [34.34.182.0])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884b39b6sm868100595e9.12.2026.11.30.06.33.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 06:33:19 -0800 (PST)
+Date: Mon, 30 Nov 2026 14:33:16 +0000
+From: Vincent Donnefort <vdonnefort@google.com>
+To: Marc Zyngier <maz@kernel.org>
+Cc: oupton@kernel.org, kvmarm@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, joey.gouly@arm.com,
+	seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com,
+	catalin.marinas@arm.com, will@kernel.org, kernel-team@android.com,
+	fuad.tabba@linux.dev, stable@vger.kernel.org
+Subject: Re: [PATCH v1] KVM: arm64: Use CNTPCT_EL0 for hyp trace clock
+Message-ID: <aw2JLMdh447j4sB4@google.com>
+References: <20261127212743.1139739-1-vdonnefort@google.com>
+ <86se0lxpti.wl-maz@kernel.org>
+ <aw1BNG-g5fAkN4l0@google.com>
+ <86jyluy3i2.wl-maz@kernel.org>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -82,122 +103,93 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <86jyluy3i2.wl-maz@kernel.org>
 
-When fewer than kvm_mmu_cache_min_pages() pages are left, a stage-2
-fault that may need new tables refills the vCPU's memcache to
-KVM_ARCH_NR_OBJS_PER_MEMORY_CACHE, 40 on arm64. A map allocates at most
-one table per level below the preallocated root, which is
-kvm_mmu_cache_min_pages() and at most 3 pages. Only vCPU destruction
-frees the memcache, so whatever a refill leaves unused stays allocated:
-up to 2.5 MiB per vCPU with 64 KiB pages. On a 64 KiB host running 101
-VMs with 4 vCPUs and 1 GiB each, the memcaches held 986 MiB, against
-25 MiB of stage-2 tables in use.
+On Mon, Nov 30, 2026 at 11:15:17AM +0000, Marc Zyngier wrote:
+> On Mon, 30 Nov 2026 09:26:12 +0000,
+> Vincent Donnefort <vdonnefort@google.com> wrote:
+> > 
+> > On Sat, Nov 28, 2026 at 09:34:01AM +0000, Marc Zyngier wrote:
+> > > On Fri, 27 Nov 2026 21:27:43 +0000,
+> > > Vincent Donnefort <vdonnefort@google.com> wrote:
+> > > > 
+> > > > trace_hyp_clock() reads the virtual counter (CNTVCT_EL0). Under nVHE
+> > > > (and pKVM without hVHE), loading a guest with a non-zero offset applies
+> > > > that offset to CNTVCT_EL0, corrupting the trace timestamps. Use
+> > > > CNTPCT_EL0 instead.
+> > > 
+> > > pKVM mandates CNTVOFF_EL2 being 0. Has that changed?
+> > > 
+> > > > 
+> > > > Cc: stable@vger.kernel.org
+> > > > Fixes: b22888917fa4 ("KVM: arm64: Sync boot clock with the nVHE/pKVM hyp")
+> > > > Reported-by: Fuad Tabba <fuad.tabba@linux.dev>
+> > > > Signed-off-by: Vincent Donnefort <vdonnefort@google.com>
+> > > > ---
+> > > >  arch/arm64/kvm/hyp/nvhe/clock.c | 2 +-
+> > > >  arch/arm64/kvm/hyp_trace.c      | 4 ++--
+> > > >  2 files changed, 3 insertions(+), 3 deletions(-)
+> > > > 
+> > > > diff --git a/arch/arm64/kvm/hyp/nvhe/clock.c b/arch/arm64/kvm/hyp/nvhe/clock.c
+> > > > index f3e2619db4e4..ea4412e6737c 100644
+> > > > --- a/arch/arm64/kvm/hyp/nvhe/clock.c
+> > > > +++ b/arch/arm64/kvm/hyp/nvhe/clock.c
+> > > > @@ -54,7 +54,7 @@ u64 trace_hyp_clock(void)
+> > > >  	u64 bank = smp_load_acquire(&clock->cur);
+> > > >  	u64 cyc, ns;
+> > > >  
+> > > > -	cyc = __arch_counter_get_cntvct() - clock->data[bank].epoch_cyc;
+> > > > +	cyc = __arch_counter_get_cntpct() - clock->data[bank].epoch_cyc;
+> > > >  
+> > > >  	if (likely(cyc < clock->data[bank].cyc_overflow64)) {
+> > > >  		ns = cyc * clock->data[bank].mult;
+> > > > diff --git a/arch/arm64/kvm/hyp_trace.c b/arch/arm64/kvm/hyp_trace.c
+> > > > index b9404496f977..06d6bd7aeac7 100644
+> > > > --- a/arch/arm64/kvm/hyp_trace.c
+> > > > +++ b/arch/arm64/kvm/hyp_trace.c
+> > > > @@ -510,8 +510,8 @@ int __init kvm_hyp_trace_init(void)
+> > > >  			per_cpu(timer_unstable_counter_workaround, cpu);
+> > > >  
+> > > >  		if (IS_ENABLED(CONFIG_ARM_ARCH_TIMER_OOL_WORKAROUND) &&
+> > > > -		    wa && wa->read_cntvct_el0) {
+> > > > -			pr_warn("hyp trace can't handle CNTVCT workaround '%s'\n", wa->desc);
+> > > > +		    wa && wa->read_cntpct_el0) {
+> > > > +			pr_warn("hyp trace can't handle CNTPCT workaround '%s'\n", wa->desc);
+> > > >  			return -EOPNOTSUPP;
+> > > >  		}
+> > > >  	}
+> > > > 
+> > > 
+> > > This is a bad idea. Virtualising the physical counter is extremely
+> > > expensive, while the virtual counter is basically free. On top of
+> > > that, nVHE is a dried up turd we shouldn't invest any effort into.
+> > > 
+> > > I can see two options: disabling trace on nVHE altogether (my
+> > > favourite one, because let's face it, *nobody* is using pKVM on that),
+> > > or reset CNTVOFF_EL2 to 0 across the read of the counter when on nVHE.
+> > > 
+> > > 	M.
+> > > 
+> > > -- 
+> > > Without deviation from the norm, progress is not possible.
+> > 
+> > I am more than happy with nuking the nVHE support, getting rid of it should
+> > simplify a lot hyp_trace.c. 
+> 
+> Can we nuke nVHE support from pKVM entirely? ARMv8.1 was released in
+> 2014, and it is high time we start moving forward. ARMv8.0 HW can
+> still use KVM as initially intended (without paying the cost of S2 on
+> the host).
+> 
+> 	M.
+> 
+> -- 
+> Without deviation from the norm, progress is not possible.
 
-Size the memcache at twice the largest kvm_mmu_cache_min_pages() of the
-VM's stage-2s instead, so that each refill covers at least two
-worst-case maps. With NV, the vCPU's memcache also feeds the shadow
-stage-2s, and a memcache's capacity can't change once used, so record
-the largest value as each stage-2 is initialised. The VM's stage-2 is
-set up at VM creation and the first shadow stage-2s by the first
-KVM_ARM_VCPU_INIT, before any vCPU can fault, and later shadow stage-2s
-have the same size. kvm_phys_addr_ioremap()'s temporary memcache uses
-the same capacity, so arm64 no longer uses the value of
-KVM_ARCH_NR_OBJS_PER_MEMORY_CACHE.
+We need a bit of time to verify we wouldn't break any existing pKVM user, if we
+can't find any issue, we'll send a broader series.
 
-With a 48-bit IPA, the capacity is 4 pages with 16 KiB and 64 KiB pages
-and 6 with 4 KiB pages; with the default 40-bit IPA, 2 and 4. On the
-host above and on a production host also running 101 VMs with 4 vCPUs
-each, both with 64 KiB pages and 48-bit IPA VMs:
-
-                     memcaches                saved
-                     before      after
-  host above         986 MiB     81 MiB       905 MiB
-  production host    869 MiB     <= 101 MiB   >= 768 MiB
-
-A memcache now refills at most once every two tables, as a capacity of
-4 does with 4 KiB pages and a 48-bit IPA. Measured that way, per fault
-for the median vCPU, one VM at a time:
-
-                                        40           4
-  2M blocks split under dirty logging   4.9-5.1 us   4.9-5.0 us
-  1G block split, then refaulted        2.7-2.8 us   2.8 us
-  every fault allocating a table        4.0-4.1 us   3.7-4.1 us
-
-Suggested-by: Marc Zyngier <maz@kernel.org>
-Signed-off-by: Usama Arif <usama.arif@linux.dev>
----
- arch/arm64/include/asm/kvm_host.h |  2 ++
- arch/arm64/kvm/mmu.c              | 19 +++++++++++++++----
- 2 files changed, 17 insertions(+), 4 deletions(-)
-
-diff --git a/arch/arm64/include/asm/kvm_host.h b/arch/arm64/include/asm/kvm_host.h
-index 97332ffcb1300e..e96c6208686240 100644
---- a/arch/arm64/include/asm/kvm_host.h
-+++ b/arch/arm64/include/asm/kvm_host.h
-@@ -413,6 +413,8 @@ enum kvm_arm_vm_flavor {
- 
- struct kvm_arch {
- 	struct kvm_s2_mmu mmu;
-+	/* Capacity of the vCPU stage-2 memcaches */
-+	int mmu_page_cache_capacity;
- 	const struct kvm_vm_s2_ops *vm_s2_ops;
- 
- 	enum kvm_arm_vm_flavor vm_flavor;
-diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
-index 042dc53267cb36..cd0605cce45d2a 100644
---- a/arch/arm64/kvm/mmu.c
-+++ b/arch/arm64/kvm/mmu.c
-@@ -1045,7 +1045,7 @@ static void kvm_stage2_destroy(struct kvm_pgtable *pgt)
-  */
- int kvm_init_stage2_mmu(struct kvm *kvm, struct kvm_s2_mmu *mmu, unsigned long type)
- {
--	int cpu, err;
-+	int cpu, err, capacity;
- 	struct kvm_pgtable *pgt;
- 
- 	/* Initialize the VM ops for the VM instance for the first time */
-@@ -1086,6 +1086,15 @@ int kvm_init_stage2_mmu(struct kvm *kvm, struct kvm_s2_mmu *mmu, unsigned long t
- 		goto out_free_pgtable;
- 
- 	mmu->pgt = pgt;
-+
-+	/*
-+	 * The vCPU memcaches serve all of the VM's stage-2s and can't be
-+	 * resized once used, so make them cover two maps on the deepest one.
-+	 */
-+	capacity = 2 * kvm_mmu_cache_min_pages(mmu);
-+	if (capacity > kvm->arch.mmu_page_cache_capacity)
-+		kvm->arch.mmu_page_cache_capacity = capacity;
-+
- 	if (is_protected_kvm_enabled())
- 		return 0;
- 
-@@ -1317,8 +1326,9 @@ int kvm_phys_addr_ioremap(struct kvm *kvm, phys_addr_t guest_ipa,
- 	guest_ipa &= PAGE_MASK;
- 
- 	for (addr = guest_ipa; addr < guest_ipa + size; addr += PAGE_SIZE) {
--		ret = kvm_mmu_topup_memory_cache(&cache,
--						 kvm_mmu_cache_min_pages(mmu));
-+		ret = __kvm_mmu_topup_memory_cache(&cache,
-+						   kvm->arch.mmu_page_cache_capacity,
-+						   kvm_mmu_cache_min_pages(mmu));
- 		if (ret)
- 			break;
- 
-@@ -1669,10 +1679,11 @@ static void *get_mmu_memcache(struct kvm_vcpu *vcpu)
- 
- static int topup_mmu_memcache(struct kvm_s2_mmu *mmu, void *memcache)
- {
-+	int capacity = kvm_s2_mmu_to_kvm(mmu)->arch.mmu_page_cache_capacity;
- 	int min_pages = kvm_mmu_cache_min_pages(mmu);
- 
- 	if (!is_protected_kvm_enabled())
--		return kvm_mmu_topup_memory_cache(memcache, min_pages);
-+		return __kvm_mmu_topup_memory_cache(memcache, capacity, min_pages);
- 
- 	return topup_hyp_memcache(memcache, min_pages);
- }
 -- 
-2.53.1-Meta
-
+Vincent
