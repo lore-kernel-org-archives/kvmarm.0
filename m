@@ -1,74 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796054950;
-	b=nbEBWrFXCxGOAbibhnlN9nWiIrMCHXZU3DZZYtsO47dbU2aCERSHk9e8Oci+L2eChXxd
-	 GohrE7YXALs+6iZU62QtaaQUcPLGhVvyAHwAVLz0eZVFbWvgaZY0/J10BoQA2RNXxZjx3
-	 RObgi0uCRxM/T8o4AlFJFc1pRlxi5L7if1wFxHg+KXbIGZV3zbfBik1iXbE5P1iKVGUDp
-	 OytBIxFaiQaalLlhwNc6n51gfNDOUmDED2Jx6JOGmHi1hobPO0t5QYT8KcIggv8p6clKQ
-	 xF3fC64kcLXlcGGMgb3DIWplboc8qJdDRJZUWJQ05w4e7O3PPIPqheALNntrj4GmIXg==
+	t=1796056741;
+	b=y9un1SB/E2xcXN9ydUyCwKAJUI4IQ583pviYelYy3t3uBZW14MNs5k0mm1yW0nPyeDRp
+	 VHzh73FIfGA1ptQ78DjBGba4NDSuGVt+z9IamFWYyQqVf9IRuzPt4vWmPBX2MkGS9Y4Uj
+	 jLIzHSQjnROTf2JNuFuo7n35iGqtTpAfcOcg0vo//5PGA6v9Q5UAJvNWgVGRkRsTJxeJa
+	 mN6svRgztGRThTebk2eJ4CW5cm1as0yFlx6jxxpISX8j+yTaDUsUjL1/tt1YyTV8FWoYh
+	 nO0cOnbORGoDtOd0OlaY6IFvXv5LfxaF/Tm3FrysTk4RQHy6J1U1zkoi/36xnHPxQjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796054950;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=ng7JKT+d7LhusyfuKZG7g7vIxpAUFYCcvWTENnG9jvA=;
-	b=yag9tf6F/BEpOONR6k7K4bPobsH1h3xq6af6HrDGvUwFJqlu/SKUhokDe7zg+as+B+pj
-	 yaBVsPeqzdK2ghgyW/XF//CF2vcr1Abu12eEEuD5/XIz+GyOgsgF+8idZOdU1Luow+4t6
-	 JuhaBtKhvOZG0LmnYrCH2yZR209NAeQ++Om4OsTJwvHhN2hFmd/bPVKDMN+4X/17pLTDT
-	 Z+gnA9zpV1sYFPFyClfYnSZgdL56g5EUetFEEOqiFHL5hJ9r3AcEDZ/mSDSqSbnmkI7O8
-	 KEWvemGOdVI6EWBnM6WwHfnXt5h/vfFcooNXk0gg52MJdgWJFKah5twqT4wzPDq8f4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796056741;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=fi5JotIuASjwu+N4LdBCYIsqxwl9M7Zexk2W+lu1UpE=;
+	b=3PqWH0NEknmp/XevRUmy4wGEfKdo7trQ3JDTb+57Xv+xIsdQ92SDUoJo41fXJVr1Qhwb
+	 CD7R0fgHzii6psfJPN4yfXYQTtWXHZuF9+3MODWTzzkLu3pzxEUDgHrUR+jP9t0IeMoc7
+	 bLuLPArKKLnL3XTx3rms2FYo5iaatwrh2zFHKZg6GQ3fMuya03MpJfuc+PgA/bBG83bZA
+	 RiHyYiGsF+6CvV7Eh7eQRbQnZHClmINLj5iP4GV60EowcfjnAR8NOjEhN+7zjJBRLTYza
+	 5hYqi3dXJSMUOoezEoTr2ToMWJVvc4g4qJ+eEWkJUpjJChKhcdVqNcvCbz9ICiuI8og==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--tarunsahu.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=AWYiQOMp;
-	arc=none smtp.remote-ip=209.85.218.72
-Received: from mail-ej1-f72.google.com (mail-ej1-f72.google.com [209.85.218.72])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B6+WQ35t;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60C65606A327
-	for <kvmarm@lists.linux.dev>; Mon, 30 Nov 2026 16:09:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60C65606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--tarunsahu.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5296E606A32D
+	for <kvmarm@lists.linux.dev>; Mon, 30 Nov 2026 16:39:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=AWYiQOMp
-Received: by mail-ej1-f72.google.com with SMTP id a640c23a62f3a-c50657eaef0so894242166b.3
-        for <kvmarm@lists.linux.dev>; Mon, 30 Nov 2026 08:09:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796054948; x=1796659748; darn=lists.linux.dev;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ng7JKT+d7LhusyfuKZG7g7vIxpAUFYCcvWTENnG9jvA=;
-        b=AWYiQOMpuCSp+4fzZPYA/nFFfTD7JiYZOT1n7z4vMQ5dOAQWA21vijZ4B+NcH3bI1O
-         2HtgQxcruEGuoewds7YdlklDlNozaRXMPRURRN4YQXZqc0Bbofm1NtRTRol7KlyZPqvv
-         QuK1Zw8gIKW5ZxmBpzyyEI2+o6LTU6PcC1VcXWFDCY3W30paBIHUK3cepeVHdfqVkxZ6
-         3W1Las4wsY/gPSDbtLu15mxnqyle6UGSYuQkwu7aKaaaQc8smJMj/2FtZK4r5IE75D3S
-         7K8vEKrNgRJMZw2Mv49hb16lkkEwP60AEa4J2A2Z2H6bAeFBAmLtRxH9KkXOuStxHKwO
-         7Bpg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796054948; x=1796659748;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ng7JKT+d7LhusyfuKZG7g7vIxpAUFYCcvWTENnG9jvA=;
-        b=LndBsfuHT5IIt7QsO1B7TiGwHjdIxQUK9gCR1hP61ubzSZ771jvEAB9qRl8TqJw74y
-         GlMS5VUKJwjrFYhf6lEhNyImRIjtBRDEWzVU4RSc17ABj3ea7w8wDCHMv86MWZUXRHFI
-         /h2jcqOkNONUtKVPmGJr9Q9Okyc5glf8RYABTTgi+8R0jhPHrC6iG7Wo2yy1oHVkjkjr
-         0dCy2qVwdfSuq63tHCb4/Urlqb0z4H+PMFlTa6EZVivVRKRgh5jSwl2jeOAlGolNcUEF
-         0OWprsS35IG/+NH63Mse5Yfkw9Ry/nMy0tWtdeYsPaqRLntKae/Tnj5iFJN/+spaNsfb
-         eGTw==
-X-Forwarded-Encrypted: i=1; AL+hErEQpHJjz7o+4dXO3y2oxkE+LzJnRvqWUOyTi2Q3oZYjaEmBp961DPGT4qoQ+h2Sq+wMZiJJUyA=@lists.linux.dev
-X-Gm-Message-State: APuU4Z9J3eEVMRE+LxNHHVNlkmG0h4zcGxDanyY8PJxSGJwrVoETFv9T
-	MjAXgdW3U+ermH+i437q5j7dpjXuxTnSacceuYdyiUAEZmD/PT4aMzKn04vU0pywrCfpbNzY09w
-	Xvp9CMx77IsDVHh9eog==
-X-Received: from ejzr19.prod.google.com ([2002:a17:906:c293:b0:c3f:8199:7182])
- (user=tarunsahu job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:906:17c9:b0:c46:7ec3:fde7 with SMTP id a640c23a62f3a-c513a8920damr2165728166b.31.1796054947137;
- Mon, 30 Nov 2026 08:09:07 -0800 (PST)
-Date: Mon, 30 Nov 2026 16:09:06 +0000
-In-Reply-To: <2vxzh5h3wjv8.fsf@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B6+WQ35t
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C6D51F0089C;
+	Mon, 30 Nov 2026 16:39:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796056740;
+	bh=fi5JotIuASjwu+N4LdBCYIsqxwl9M7Zexk2W+lu1UpE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=B6+WQ35tUz+HGbk3/znlv8EWG7+VdyTjfn4rnn3DVImK/svC5ASQbO5hcxF3Jrj/7
+	 5UYtkWz2dpX21hd/hLGMs+B8nJ+EIC/Z/pcVzptUro2VZNZivYB4ZqxN6EcNjvKuxN
+	 OTeYI2TcQndQMmaqOxhP5jHV/7ErgH9YIzSdCiMaJ/R1oH8sHPo1nIe+bWPQ+9ZxrS
+	 aLnJJSRs4i0Ph2AZeLNGB9KrVyyHPI6tMeziWGO8M86Hs2sYd0vUNedWXfjupW1EJe
+	 oQjxpXMk7dmsQdrKoQiHKIalA8iNcT5YWix2E0sLfUKuSP5v8+LOZ6Qq91oDGGl+yv
+	 5pQhluOnnwyrw==
+Message-ID: <sashiko-outbox-241597@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 25/25] KVM: arm64: Stage-2 huge mappings for
+ protected VMs
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Vincent Donnefort" <vdonnefort@google.com>, kvmarm@lists.linux.dev
+Cc: "Oliver Upton" <oupton@kernel.org>, "Marc Zyngier" <maz@kernel.org>
+In-Reply-To: <20261130155710.2371874-26-vdonnefort@google.com>
+References: <20261130155710.2371874-1-vdonnefort@google.com>
+ <20261130155710.2371874-26-vdonnefort@google.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 30 Nov 2026 16:38:59 +0000
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -77,153 +60,107 @@ List-Subscribe: <mailto:kvmarm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-References: <20261110050202.529473-1-tarunsahu@google.com> <20261110050202.529473-8-tarunsahu@google.com>
- <2vxzh5h3wjv8.fsf@kernel.org>
-Message-ID: <9huzpkvmmhct.fsf@tarunix.c.googlers.com>
-Subject: Re: [PATCH v4 07/19] kho: vmalloc: Add the feature header
-From: tarunsahu@google.com
-To: Pratyush Yadav <pratyush@kernel.org>
-Cc: Pasha Tatashin <pasha.tatashin@soleen.com>, Mike Rapoport <rppt@kernel.org>, robin.murphy@arm.com, 
-	maz@kernel.org, will@kernel.org, David Matlack <dmatlack@google.com>, 
-	Alexander Graf <graf@amazon.com>, seanjc@google.com, jgg@nvidia.com, loganodell@google.com, 
-	arnd@arndb.de, dwmw2@infradead.org, baolu.lu@linux.intel.com, 
-	Bjorn Helgaas <bhelgaas@google.com>, oupton@kernel.org, alex@shazbot.org, 
-	gle.com@google.com, pbonzini@redhat.com, 
-	Andrew Morton <akpm@linux-foundation.org>, kevin.tian@intel.com, joro@8bytes.org, 
-	kvmarm@lists.linux.dev, linux-pci@vger.kernel.org, 
-	Pratyush Yadav <pratyush@kernel.org>, kexec@lists.infradead.org, kvm@vger.kernel.org, 
-	iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
-	skhawaja@google.com, sagis@google.com, linux-arch@vger.kernel.org, 
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
 
-Pratyush Yadav <pratyush@kernel.org> writes:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] KVM: arm64: repeated PMD locked_vm over-charge in
+  protected_pkvm_mem_abort()
+--
 
-> On Tue, Nov 10 2026, Tarun Sahu wrote:
->
->> Register struct kho_vmalloc with the KHO serialization feature header
->> mechanism to allow future additive fields or feature extensions without
->> breaking live update ABI compatibility.
->>
->> Add DECLARE_KHO_SER(kho_vmalloc, 16, 0, 0) to register the 16-byte
->> structure with 0 required and 0 optional features. Update function
->> prototypes in include/linux/kexec_handover.h to take
->> DECLARE_KHO_SER_HDR(kho_vmalloc, *fhdr) parameters, documenting which
->> registered structure the feature header belongs to while enforcing
->> compile-time type verification.
->>
->> In kho_preserve_vmalloc(), initialize the feature header with
->> kho_ser_init() and access the payload fields via kho_ser_payload().
->> In kho_restore_vmalloc(), validate incoming required features with
->> kho_ser_validate() and access payload fields via kho_ser_payload().
->> In kho_unpreserve_vmalloc(), access payload fields via kho_ser_payload().
->> The chunk page format and traversal remain unchanged.
->>
->> Update memfd_luo and test_kho to pass typed feature header pointers
->> and use kho_ser_size() for allocation sizing.
->>
->> Signed-off-by: Tarun Sahu <tarunsahu@google.com>
-> [...]
->> diff --git a/include/linux/kho/abi/memfd.h b/include/linux/kho/abi/memfd.h
->> index 7b49dd6d7e2a..b0597c438973 100644
->> --- a/include/linux/kho/abi/memfd.h
->> +++ b/include/linux/kho/abi/memfd.h
->> @@ -80,9 +80,9 @@ static_assert(!IS_ENABLED(CONFIG_64BIT) ||
->>   * @seals:     The seals present on the memfd. The seals are uABI so it is safe
->>   *             to directly use them in the ABI.
->>   * @flags:     Flags for the file. Unused flag bits must be set to 0.
->> - * @nr_folios: Number of folios in the folios array.
->> - * @folios:    Pointer to KHO vmalloc descriptor for the array of
->> - *             struct memfd_luo_folio_ser.
->> + * @nr_folios:   Number of folios in the folios array.
->> + * @folios_fhdr: Pointer to KHO vmalloc descriptor for the array of
->> + *               struct memfd_luo_folio_ser.
->>   */
->>  struct memfd_luo_ser {
->>  	u64 pos;
->> @@ -90,7 +90,7 @@ struct memfd_luo_ser {
->>  	u32 seals;
->>  	u32 flags;
->>  	u64 nr_folios;
->> -	DECLARE_KHOSER_PTR(folios, struct kho_vmalloc *);
->> +	DECLARE_KHOSER_PTR(folios_fhdr, DECLARE_KHO_SER_HDR(kho_vmalloc, *));
->
-> This doesn't _only_ point to the feature header. It points to the
-> vmalloc buffer of of folios, conceptually. So it should be called
-> "folios". Reading folios_fhdr everywhere is super confusing and hard to
-> read. Users of KHO vmalloc should be pointing to the KHO malloc
-> serialization structure, not to its headers or so on.
->
-> The feature header is an implementation detail of kho_vmalloc (same for
-> others). It should not be visible to its callers.
+commit 941a975a4322f6921d62e29967a4f68fd50e4378
+Author: Vincent Donnefort <vdonnefort@google.com>
 
+KVM: arm64: Stage-2 huge mappings for protected VMs
 
-Sounds good to me.
->
->>  };
->>  
->>  static_assert(sizeof(struct memfd_luo_ser) == 40);
->> diff --git a/kernel/liveupdate/kexec_handover.c b/kernel/liveupdate/kexec_handover.c
->> index 641a3b4c88fb..6e428df717cc 100644
->> --- a/kernel/liveupdate/kexec_handover.c
->> +++ b/kernel/liveupdate/kexec_handover.c
->> @@ -1378,20 +1378,20 @@ static void kho_vmalloc_unpreserve_chunk(struct kho_vmalloc_chunk *chunk,
->>  /**
->>   * kho_preserve_vmalloc - preserve memory allocated with vmalloc() across kexec
->>   * @ptr: pointer to the area in vmalloc address space
->> - * @preservation: placeholder for preservation metadata
->> + * @fhdr:         placeholder for preservation metadata
->>   *
->>   * Instructs KHO to preserve the area in vmalloc address space at @ptr. The
->>   * physical pages mapped at @ptr will be preserved and on successful return
->> - * @preservation will hold the physical address of a structure that describes
->> - * the preservation.
->> + * @fhdr will hold the preservation metadata.
->>   *
->>   * NOTE: The memory allocated with vmalloc_node() variants cannot be reliably
->>   * restored on the same node
->>   *
->>   * Return: 0 on success, error code on failure
->>   */
->> -int kho_preserve_vmalloc(void *ptr, struct kho_vmalloc *preservation)
->> +int kho_preserve_vmalloc(void *ptr, DECLARE_KHO_SER_HDR(kho_vmalloc, *fhdr))
->>  {
->> +	struct kho_vmalloc *vmalloc_ser;
->>  	struct kho_vmalloc_chunk *chunk;
->>  	struct vm_struct *vm = find_vm_area(ptr);
->>  	unsigned int order, flags, nr_contig_pages;
->> @@ -1404,13 +1404,18 @@ int kho_preserve_vmalloc(void *ptr, struct kho_vmalloc *preservation)
->>  	if (vm->flags & ~KHO_VMALLOC_SUPPORTED_FLAGS)
->>  		return -EOPNOTSUPP;
->>  
->> +	kho_ser_init(fhdr, kho_vmalloc);
->> +
->> +	vmalloc_ser = kho_ser_payload(fhdr, kho_vmalloc);
->> +
->>  	flags = vmalloc_flags_to_kho(vm->flags);
->>  	order = get_vm_area_page_order(vm);
->> +	vmalloc_ser->order = order;
->
-> Nit: Why is this moving around? Seems like a stray change.
->
-> Also, renaming preservation to vmalloc_ser adds a lot of noise to your
-> diff. Perhaps keep it as-is for now?
+This commit enables PMD-sized stage-2 block mappings for protected VMs
+when the backing host stage-1 mapping is a THP, falling back to a
+PAGE_SIZE donation if the PMD range overlaps an existing smaller mapping.
 
-I tried to make it clear that each structure is serialized individually.
-like every *_ser comes with a hdr.
+> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
+> index 1db10d8d6db73..df8ec7c798ddc 100644
+> --- a/arch/arm64/kvm/mmu.c
+> +++ b/arch/arm64/kvm/mmu.c
+[ ... ]
+> @@ -1893,26 +1872,83 @@ static int protected_pkvm_mem_abort(const struct =
+kvm_s2_fault_desc *s2fd)
+[ ... ]
+> +static int protected_pkvm_mem_abort(const struct kvm_s2_fault_desc *s2fd)
+> +{
+> +	struct kvm_s2_fault_vma_info s2vi =3D {};
+> +	struct kvm_vcpu *vcpu =3D s2fd->vcpu;
+> +	struct kvm_pgtable *pgt =3D s2fd->mmu->pgt;
+> +	struct mm_struct *mm =3D current->mm;
+> +	struct kvm *kvm =3D vcpu->kvm;
+> +	unsigned long unaccount;
+> +	void *hyp_memcache;
+> +	u64 size;
+> +	int ret;
+> +
+> +	hyp_memcache =3D get_mmu_memcache(vcpu);
+> +	ret =3D topup_mmu_memcache(s2fd->mmu, hyp_memcache);
+> +	if (ret)
+> +		return -ENOMEM;
+> +
+> +	ret =3D pkvm_pin_user_pages(s2fd, &s2vi);
+> +	if (ret =3D=3D -EHWPOISON || ret =3D=3D -EAGAIN)
+> +		return 0;
+> +	else if (ret)
+> +		return ret;
+> +
+> +	size =3D s2vi.vma_pagesize;
+> +
+> +	ret =3D account_locked_vm(mm, size / PAGE_SIZE, true);
+> +	if (ret)
+>  		goto unpin;
+> +
+> +	kvm_fault_lock(kvm);
+> +	if (mmu_invalidate_retry(kvm, s2vi.mmu_seq)) {
+> +		ret =3D -EAGAIN;
+> +	} else {
+> +		ret =3D pkvm_pgtable_stage2_map(pgt, gfn_to_gpa(s2vi.gfn), size,
+> +					      __pfn_to_phys(s2vi.pfn), KVM_PGTABLE_PROT_RWX,
+> +					      hyp_memcache, 0);
+> +
+> +		/* undo transparent_hugepage_adjust() and try again */
+> +		if (ret =3D=3D -E2BIG) {
+> +			u64 ipa =3D ALIGN_DOWN(s2fd->fault_ipa, PAGE_SIZE);
+> +
+> +			size =3D PAGE_SIZE;
+> +			ret =3D pkvm_pgtable_stage2_map(pgt, ipa, size,
+> +						      page_to_phys(s2vi.page),
+> +						      KVM_PGTABLE_PROT_RWX,
+> +						      hyp_memcache, 0);
+> +		}
+>  	}
+> +	kvm_fault_unlock(kvm);
+> =20
+> -	write_lock(&kvm->mmu_lock);
+> -	ret =3D pkvm_pgtable_stage2_map(pgt, gfn_to_gpa(s2vi.gfn), PAGE_SIZE,
+> -				      page_to_phys(s2vi.page), KVM_PGTABLE_PROT_RWX,
+> -				      hyp_memcache, 0);
+> -	write_unlock(&kvm->mmu_lock);
+> +	unaccount =3D (ret ? s2vi.vma_pagesize : s2vi.vma_pagesize - size) / PA=
+GE_SIZE;
+> +	account_locked_vm(mm, unaccount, false);
 
->>  
->>  	chunk = new_vmalloc_chunk(NULL);
->>  	if (!chunk)
->>  		return -ENOMEM;
->> -	KHOSER_STORE_PTR(preservation->first, chunk);
->> +	KHOSER_STORE_PTR(vmalloc_ser->first, chunk);
->>  
->>  	nr_contig_pages = (1 << order);
->>  	for (int i = 0; i < vm->nr_pages; i += nr_contig_pages) {
-> [...]
->
-> -- 
-> Regards,
-> Pratyush Yadav
+[Severity: Medium]
+Does charging s2vi.vma_pagesize before checking for overlapping stage-2
+mappings cause repeated PMD over-accounting and double mmap_write_lock(mm)
+acquisitions across a partially mapped THP range?
+
+When a 2MB guest IPA range already has at least one 4KB mapping in
+pgt->pkvm_mappings while the host stage-1 mapping is a PMD THP,
+get_user_mapping_size() still returns PMD_SIZE because donating a 4KB page
+leaves the host stage-1 PMD intact.  Each subsequent 4KB fault in that 2MB
+range charges 512 pages under mmap_write_lock(mm), hits -E2BIG in
+pkvm_pgtable_stage2_map(), falls back to PAGE_SIZE, and then takes
+mmap_write_lock(mm) a second time to uncharge 511 pages.
+
+Across the remaining faults in that 2MB range, mm->locked_vm is
+temporarily charged up to 511 + 512 =3D 1023 pages for a 512-page region,
+which can cause spurious -ENOMEM fault failures when RLIMIT_MEMLOCK is
+sized to the VM memory.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130155710.2371=
+874-1-vdonnefort@google.com?part=3D25
