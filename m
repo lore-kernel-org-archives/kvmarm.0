@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796057007;
-	b=Fh8H0iV4wgM+GESBVtoNKjiYolaOES4utzZxrV7+RLDIqDbtt6iWc5d51C/jQ/EFMaWy
-	 fcb6fvRPgZ8Ng2HRvjpuHY0BG5tG6BkfXfsIdPKSg4GwnKnrW0hvIrRMwJWZbPrVff/uf
-	 IOAokvNtUWhn4zulp+BNICCKMriq4vXKa7eDkbBM9j8HW2qW67luEtQu59ROxqLooak0P
-	 3cH77IkMq5XFa9zSl53z48sfzWblRIssP9zuIbNhad3a7CdPnLK8vz5BOtN+OTUB1sFAa
-	 SR1ISdrBex2zLvb7P006ZxrecJYDQHTEjP9mDibIFXQSwGnTHF9FjnkBULxfC3geJRg==
+	t=1796057012;
+	b=qLWXqffxOA7qMD3m4tGY4XSqhD7L7sbfv3d/BGgAf7WiJ5GLIml72esWphNdn067WXHs
+	 waRSSZw4kG44/G2+pVs9jEUyhlzZJR8M8q8C1K1UfuL4yw2WPhZ92fdNkdkSKHfi/9lB3
+	 S1AwyWFiXed/TS1lllWG/ipDjJpOb/uOzGc17Qyzimt10Q9q12VJqpQQDK+WA55GW3dto
+	 Kgxhkx8yVU3LuSxWZi8LxoiZru8eNQ2qm6UlzAxNfV4MZflzkWvFkOlQoTUuKb1khPYJn
+	 lSfJV8RMpbr0+1R2zdJs3Yiq5K8C+LyTErumactJtv7421OXpJlGUSvceH9cll/CQ/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796057007;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796057012;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=5AcvRitNM+RG2srayCx8RMCRM12wXcLJ0qMGbyHIZro=;
-	b=zG4i3zPLFoc2ibv7mfBC0YXa7MygqvXiiMjofJVnGcV+lIoEAMnGFWaJ0K3bwDkg6cM5
-	 16rmBb1grAChNCdYHdx769ag1sVhRXZWURrAcmZaNXTC9XIqkIt3XW/KcktHN8WpK8syX
-	 fPaec/4oz9+1RitF2hxKf+5WGYPqBW+5fiEd6nDlKj4Lr1F74lo8k7oxivIa6vytCwIef
-	 HNdiTCm+DG3eiQaJ0htyVMvEu9GbxbBQVKseRt0LYKfUSh0gxEvtPqyC91gdOThRqoPq8
-	 oaCDk4s4/A2I6R1EHa0nuwMpVS1ejJ9/WFHPGvfPYUO8wfBS5RlHd013aEnpdnIKxTA==
+	bh=TK7/0AKMv+OJOumlM5cxc/hZR0MuLVgxa/VQzfysvBg=;
+	b=gc/UDBHT4kaU8sE7twZyTqnaMUYBXwwgBXuTHrRHBpleR07TGCtrBpxQjsSGQ5okN5xV
+	 SnWap4bPuz9K4ufgUz1EQGpNe1QSisxeCkZNPMO+Z88yvgV1qG0ppxvA8LTOQVGqVjgEe
+	 BWgIMMFJMNvgZstSYHZTFas+xILuRYgN0MNo+URrwAZx+CG7SSoAuMUTlEjrF27xq6uaP
+	 S6DI81QDtk119vCiLeFN8UsEyvzOX2cTR5MVhL4fQuprWvcE3La/wnyAj3z+f9cpMA1vK
+	 ZcNenD2qqlF7jtYryF9UOtAWS06GNtDkjW93om+nNhqbeuBcoZmgS29F5vfzIgcogdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mAI1t2Qb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="cixj/HHs";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F822606A320;
-	Mon, 30 Nov 2026 16:43:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B31B606A329;
+	Mon, 30 Nov 2026 16:43:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mAI1t2Qb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 76DDE1F0092B;
-	Mon, 30 Nov 2026 16:43:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cixj/HHs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BBDD51F00925;
+	Mon, 30 Nov 2026 16:43:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796057006;
-	bh=5AcvRitNM+RG2srayCx8RMCRM12wXcLJ0qMGbyHIZro=;
+	s=k20260515; t=1796057011;
+	bh=TK7/0AKMv+OJOumlM5cxc/hZR0MuLVgxa/VQzfysvBg=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=mAI1t2QbvhspdEX2eaXeFd95KotbVj6N2eOX7IAMNe1zv96R7Fu7Ga6EW4DWT2zf2
-	 Da7/zbgdqjWM/+ks0mulse8ToELpVAXbE/hLOKmtt55YC+bYVw/AtLawA5HvGIIIU9
-	 BhUvoH/VExA8+EkjwkHyHps39l7eLnSmmLEisGBgzf8iQ+DJu6HfnvXKUVwjy5X9rI
-	 Jbo3YjqF0OLBVMNlTCeutE9osOUxNv1oUMUdLG1wujUa7C085MiysEz1qzZBR9GeZ8
-	 UV+0vzzD3w7t3ZxOq84oJKCfGTzjOCz28+fTpTAulzZ3ArnsvBLzO1BDnLI319ItrU
-	 po0j9a8LrO9FA==
+	b=cixj/HHsBnRdWL44ROjXXMiZZg4s1Ar8rPcvVzz5AUzvEwk0AaTPQBIVi9lTghGYT
+	 0I2OdX3pNLd/fle+h9JfAYCQD4hQOYwIVR9hwn0LecDFneIqMbiYrDt3R4laXSO7i4
+	 17jIC8rI+5ahMv8LgZgj/c4IvyY7yg45B3P940S5WN8KkRr6nUsqviUQS1Afmwjt2D
+	 ZEGikCWpZy6skf+OWga6sz1N4UOAVjuOtXj81RSDAXEgU87ThC4z5vuBd3uh6vRLdx
+	 Z8A+F8iuu42PqCPFPiqoV8pKkMpnPfDhWoKuxzQplGLroKtAaALqAka3OajBDMsqXX
+	 lA1y2t5wH/3Rg==
 From: Mark Brown <broonie@kernel.org>
-Date: Mon, 30 Nov 2026 16:35:47 +0000
-Subject: [PATCH v22 06/16] KVM: arm64: Validate GCS exception lock when
- emulating ERET
+Date: Mon, 30 Nov 2026 16:35:48 +0000
+Subject: [PATCH v22 07/16] KVM: arm64: Forward GCS exceptions to nested
+ guests
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-arm64-gcs-v22-6-80454edf47ea@kernel.org>
+Message-Id: <20261130-arm64-gcs-v22-7-80454edf47ea@kernel.org>
 References: <20261130-arm64-gcs-v22-0-80454edf47ea@kernel.org>
 In-Reply-To: <20261130-arm64-gcs-v22-0-80454edf47ea@kernel.org>
 To: Catalin Marinas <catalin.marinas@arm.com>, 
@@ -68,123 +68,60 @@ Cc: Peter Maydell <peter.maydell@linaro.org>,
  Yao Yuan <yaoyuan@linux.alibaba.com>, linux-arm-kernel@lists.infradead.org, 
  linux-doc@vger.kernel.org, kvmarm@lists.linux.dev, 
  linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Mark Brown <broonie@kernel.org>
+ Mark Brown <broonie@kernel.org>, "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3901; i=broonie@kernel.org;
- h=from:subject:message-id; bh=jhUzeiiA3GEITP7XWSlxc7GeZs7fs4nWCglp+actjHw=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLJ5l7f/fT17367OPer7Z/Nd+dHenjP/45stv7/dY/nTO
- 8tvV6U4W0cpC4MYF4OsmCJLXBb3y/qS12v4Di5sg5nDygQyhIGLUwAmwjCJkWG5wjOX3hkvCm9/
- X50on1Cd+2Fd0qLLboz3pqj9N16T0vWJ4Z/W/GVCwmG2m1WVJL1vP+yYmq+7b5GDrWn1JDO9++w
- 3JJkA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1386; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=kGJh3PnAcY54QkkflUim1sffnscxvfFHBN4ngZ3xrM8=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLJ5l7f/f7lqlmj2k2XKMrfm2GlO8pf/IDBHKHhzbMehQ
+ uujCS1zOkpZGMS4GGTFFFnisrhf1pe8XsN3cGEbzBxWJpAhDFycAjARs1uMDHt1cs7lveT073j8
+ UmqFisbxOzm5v7YUKW9fN6tt4Wb5FE6GPxwBE4o0JPZtm7H6zOOoxXMe/rl8vCfJTOWExKcHRZm
+ zfzMDAA==
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-As per DDI0487 R_TYTWB GCS adds an additional case where an illegal
-exception return can be generated. If all of:
-
- - PSTATE.EXLOCK is 0.
- - The EL is not being changed by the ERET.
- - GCSCR_ELx.EXLOCKEN is 1.
-
-are true then the return is illegal. Emulate this behaviour when
-emulating ERET for nested guests, while we're at it using the symbolic
-definition for EXLOCK in SPSR.
+For nested guests where HFGITR_EL2.nGCSSTR_EL1 is clear or when there are
+L2 GCS data check exceptions we need to forward the exception to the guest.
+Add handling to do so.
 
 Reviewed-by: Leonardo Bras <leo.bras@arm.com>
+Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 Signed-off-by: Mark Brown <broonie@kernel.org>
 ---
- arch/arm64/include/asm/kvm_nested.h | 32 ++++++++++++++++++++++++++++++++
- arch/arm64/kvm/emulate-nested.c     |  7 +++++--
- arch/arm64/kvm/hyp/vhe/switch.c     |  4 ++++
- 3 files changed, 41 insertions(+), 2 deletions(-)
+ arch/arm64/kvm/handle_exit.c | 18 +++++++++++++++---
+ 1 file changed, 15 insertions(+), 3 deletions(-)
 
-diff --git a/arch/arm64/include/asm/kvm_nested.h b/arch/arm64/include/asm/kvm_nested.h
-index 27ec73da02c6..a158de5f4f92 100644
---- a/arch/arm64/include/asm/kvm_nested.h
-+++ b/arch/arm64/include/asm/kvm_nested.h
-@@ -268,6 +268,38 @@ static inline bool kvm_auth_eretax(struct kvm_vcpu *vcpu, u64 *elr)
+diff --git a/arch/arm64/kvm/handle_exit.c b/arch/arm64/kvm/handle_exit.c
+index 9931192735d4..acd97a435910 100644
+--- a/arch/arm64/kvm/handle_exit.c
++++ b/arch/arm64/kvm/handle_exit.c
+@@ -304,12 +304,24 @@ static int handle_svc(struct kvm_vcpu *vcpu)
+ 	return 1;
  }
- #endif
  
-+#ifdef CONFIG_ARM64_GCS
-+/* See IllegalExceptionReturn() pseudocode */
-+static inline bool kvm_check_illegal_exlock_return(struct kvm_vcpu *vcpu,
-+						   u64 spsr)
-+{
-+	u64 pstate, cur_mode, target_mode;
-+
-+	if (!kvm_has_gcs(vcpu->kvm))
-+		return false;
-+
-+	if (vcpu->arch.ctxt.regs.pstate & PSR_EXLOCK_BIT)
-+		return false;
-+
-+	/* Check the EL only, ignore thread mode */
-+	pstate = vcpu->arch.ctxt.regs.pstate;
-+	cur_mode = (pstate & PSR_MODE_MASK) | PSR_MODE_THREAD_BIT;
-+	target_mode = (spsr & PSR_MODE_MASK) | PSR_MODE_THREAD_BIT;
-+
-+	if (cur_mode != target_mode)
-+		return false;
-+
-+	return vcpu_read_sys_reg(vcpu, GCSCR_EL2) & GCSCR_ELx_EXLOCKEN;
-+}
-+
-+#else
-+static inline bool kvm_check_illegal_exlock_return(struct kvm_vcpu *vcpu,
-+						   u64 spsr)
-+{
-+	return false;
-+}
-+#endif
-+
- #define KVM_NV_GUEST_MAP_SZ	(KVM_PGTABLE_PROT_SW1 | KVM_PGTABLE_PROT_SW0)
++/*
++ * We might get GCS exceptions that need to be forwarded to the
++ * hypervisor when a nested guest has HFGITR_EL2.nGCSSTR_EL1 clear, or
++ * for a GCS data check exception for a L2 guest.
++ */
+ static int kvm_handle_gcs(struct kvm_vcpu *vcpu)
+ {
+-	/* We don't expect GCS, so treat it with contempt */
+-	if (kvm_has_feat(vcpu->kvm, ID_AA64PFR1_EL1, GCS, IMP))
+-		WARN_ON_ONCE(1);
++	if (!kvm_has_gcs(vcpu->kvm)) {
++		kvm_inject_undefined(vcpu);
++		return 1;
++	}
  
- static inline u64 kvm_encode_nested_level(struct kvm_s2_trans *trans)
-diff --git a/arch/arm64/kvm/emulate-nested.c b/arch/arm64/kvm/emulate-nested.c
-index cb9bf3b9340a..c4a33f1f6ad4 100644
---- a/arch/arm64/kvm/emulate-nested.c
-+++ b/arch/arm64/kvm/emulate-nested.c
-@@ -2755,10 +2755,13 @@ static u64 kvm_check_illegal_exception_return(struct kvm_vcpu *vcpu, u64 spsr)
- 	 * - trying to return to an illegal M value
- 	 * - trying to return to a 32bit EL
- 	 * - trying to return to EL1 with HCR_EL2.TGE set
-+	 * - GCSCR_ELx.EXLOCKEN is 1 and PSTATE.EXLOCK is 0 when attempting
-+	 *   to return to the same EL.
- 	 */
- 	if (mode == PSR_MODE_EL3t   || mode == PSR_MODE_EL3h ||
- 	    mode == 0b00001         || (mode & BIT(1))       ||
- 	    (spsr & PSR_MODE32_BIT) ||
-+	    kvm_check_illegal_exlock_return(vcpu, spsr) ||
- 	    (vcpu_el2_tge_is_set(vcpu) && (mode == PSR_MODE_EL1t ||
- 					   mode == PSR_MODE_EL1h))) {
- 		u64 mask;
-@@ -2784,8 +2787,8 @@ static u64 kvm_check_illegal_exception_return(struct kvm_vcpu *vcpu, u64 spsr)
- 		spsr &= mask;
- 
- 		mask = PSR_MODE_MASK | PSR_MODE32_BIT;
--		if (kvm_has_feat(vcpu->kvm, ID_AA64PFR1_EL1, GCS, IMP))
--			mask |= BIT_ULL(34);	/* PSTATE.EXLOCK */
-+		if (kvm_has_gcs(vcpu->kvm))
-+			mask |= PSR_EXLOCK_BIT;
- 
- 		spsr |= *vcpu_cpsr(vcpu) & mask;
- 		spsr |= PSR_IL_BIT;
-diff --git a/arch/arm64/kvm/hyp/vhe/switch.c b/arch/arm64/kvm/hyp/vhe/switch.c
-index 5f7a46c4f516..12e9762e1a86 100644
---- a/arch/arm64/kvm/hyp/vhe/switch.c
-+++ b/arch/arm64/kvm/hyp/vhe/switch.c
-@@ -395,6 +395,10 @@ static bool kvm_hyp_handle_eret(struct kvm_vcpu *vcpu, u64 *exit_code)
- 		return false;
- 	}
- 
-+	/* Push GCS exception lock failures into the slow path */
-+	if (kvm_check_illegal_exlock_return(vcpu, spsr))
-+		return false;
++	if (vcpu_has_nv(vcpu)) {
++		kvm_inject_nested_sync(vcpu, kvm_vcpu_get_esr(vcpu));
++		return 1;
++	}
 +
- 	/* If ERETAx fails, take the slow path */
- 	if (esr_iss_is_eretax(esr)) {
- 		if (!(vcpu_has_ptrauth(vcpu) && kvm_auth_eretax(vcpu, &elr)))
++	WARN_ON_ONCE(1);
+ 	kvm_inject_undefined(vcpu);
+ 	return 1;
+ }
 
 -- 
 2.47.3
