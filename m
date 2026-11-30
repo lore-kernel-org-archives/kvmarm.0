@@ -1,103 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796045919;
-	b=3Mla8Rrt5BVH9zXfP2y/VUhnbT8teZw9AJQWo9NpL0w6aVtf7kmHA8X5+0UGBi8MKqM7
-	 aj+MCd/nMkwlJ/E0vHKkn767QfZkTrtyqbbwBEN+GNCyFM3s4lmlUV84J5ZoqDCt8TvZq
-	 y2R4ktriGFomCMeImOXQTEBJf1JwJtks0oWbFd72xtgNNwI3tKfPTmpLgjzS9ocWsjVB1
-	 lz9VHBDMGiZtl7ps9mPfLqbJkH20Skb4j8hSIzJSQHm8DWeVXTyJGzCV0Upd4S371TZGz
-	 vsHTPcvelWy9Q7ErOtNTbohW6pdKwrMa5GICFMxlf5tO/IEujfDjj2C9aVSVtUX7/XA==
+	t=1796048512;
+	b=Zgx0y5xhVlTbYWbZOjIe8oxUQdk16CKnnp9enkebIFGOX/95OdDZ5+YufyXnPfaeI+2A
+	 qbMQMLwvUAyVG8CziO+UCbNoQr2rmaCu0xYOAxkWv28VmeNj/9q8tJ8IJ94moww26p6ZB
+	 7CsyEzvEkJhWU/1UXfGYFcDS794NGnfF0Ye+4mhCl184tAvQNGuy1J9GhRJXlDuZWoQgD
+	 PeZzTpbF8nlRLKk9lYDbTd/gUhEeCiz24hZHu1dRclGY7RyTupXPAvM0ASISM5xiDAZG5
+	 kPB1oHCHYHpEe6icXmwX93w4w/T9XRtIaPfbjeuggMfjpilsTyyavU1nMsTgZfdLfIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796045919;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-Reinject:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=H7AYQE8QciYkagPn4//SUt6RKW5FRiv6iYOpu0DOgpY=;
-	b=C5/z06Avz8u82h3bseE08cuBiZAV+a78LBZqTz3wzH/dF1Q2nnbesE7Qr1z3IBbzZycl
-	 5nK17paovzdtR4LycT+2DObuWw5kj2rLxWaF/aAA4SGw0Tr3rkHDpr8YMDDwYCDxcQNKa
-	 8yhYATZSUsdFsnGpRDa5nB4J9GemDoRvGmSj0wc0Eq4hgcpFkYmnGwmCZ6yWcXN7abGev
-	 HBRl13qq3UAA2BLf/xHI/wYfu1Q2YyRmQe12HE4NpmsFwtbFEpsQZjMy7pROX8D9gaY+B
-	 OM8s+8kku0hDEeaN2bxjiBv4mE8HhvbHLmwHaLBfml1T0tMnWZVFtyf2HSZjixm77mA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796048512;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=hW1z4L47PO0DfSLTXdqfipqR2lR7UCj7K3VH8W4X2o0=;
+	b=vSvku9i/1Z8quBs3/NbNUlp6g/6hQkzok9HFPWJHuKpdaxJi0+N7Uk+t4DsZmDak8sBK
+	 uFinH6aiMkK+BTLDh1X2zu0qmKfNqSwfuAs+DzMIRX0ckYdBQvtHuauz2r5sM72/q+atm
+	 EEKjYThij11sYR+vlexrGIe7W54mhDaz8kaaU/7aDF3TuCXKJscMv5oJaUu7bP1GIE1OH
+	 KzFIFB2Odbi6YY4PVh4SKZZiPsuoQpe1r/I23/b0p95B45piRoK0A80H5B0V+Ol4YV5fg
+	 BPQ2dqCrdRmk1riHEklA7CylgHnp4jYa0/H2C9pkECaXepxRPRzGElM4pRll7FyMlgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=mHhpfk7z;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FdfrwtYf;
+	arc=none smtp.remote-ip=95.215.58.49
+Received: from mta1.migadu.com (out-49.mta1.migadu.com [95.215.58.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39D98606A31C
-	for <kvmarm@lists.linux.dev>; Mon, 30 Nov 2026 13:38:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39D98606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FB66606A325
+	for <kvmarm@lists.linux.dev>; Mon, 30 Nov 2026 14:21:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FB66606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=mHhpfk7z
-Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUDYeqK1645232;
-	Mon, 30 Nov 2026 13:38:07 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pp1; bh=H7AYQE8QciYkagPn4//SUt6RKW5FRi
-	v6iYOpu0DOgpY=; b=mHhpfk7zESF8attnpDSUnXG7NCQ0Mkm3uLJPv5DB1f6PBu
-	jO/+SVwaQibYAwyoLsxMqtfK26xW5E4QGAg5GVMNiEdXsuALz5+Axt2t2eyLKrUG
-	f6fh8TbMAs15LgfyuieKU8QtAdzvv8i7RJyDI5ZFVBCNCpCS4quOhONKfCfPTasx
-	lhmJgYXS1k/rRiH1QqX7855Bm/i/YaMSWV1kXfP/YJwZzPQ4m4o/lL7I4Ai0nMyZ
-	J22GeUjMH+IvzaCFisaQCNc+hN7liIWip7ORRmC61Liba+97vyCWa0tcwFwffQUr
-	qRo66KseFonXyyNEQD+t17ndki+B4s8L5i8f+KFg==
-Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pmsyyts-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 30 Nov 2026 13:38:06 +0000 (GMT)
-Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUDJmZ03100440;
-	Mon, 30 Nov 2026 13:38:05 GMT
-Received: from smtprelay04.fra02v.mail.ibm.com ([9.218.2.228])
-	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4j8bggcvgq-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 30 Nov 2026 13:38:05 +0000 (GMT)
-Received: from smtpav04.fra02v.mail.ibm.com (smtpav04.fra02v.mail.ibm.com [10.20.54.103])
-	by smtprelay04.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6AUDc3oj17891676
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 30 Nov 2026 13:38:03 GMT
-Received: from smtpav04.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 79E3420043;
-	Mon, 30 Nov 2026 13:38:03 +0000 (GMT)
-Received: from smtpav04.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 4D73320040;
-	Mon, 30 Nov 2026 13:38:02 +0000 (GMT)
-Received: from osiris (unknown [9.111.45.38])
-	by smtpav04.fra02v.mail.ibm.com (Postfix) with ESMTPS;
-	Mon, 30 Nov 2026 13:38:02 +0000 (GMT)
-Date: Mon, 30 Nov 2026 14:38:00 +0100
-From: Steffen Eiden <seiden@linux.ibm.com>
-To: Dan Carpenter <dan@pereq.eu>
-Cc: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>,
-        Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>,
-        Suzuki K Poulose <suzuki.poulose@arm.com>,
-        Zenghui Yu <yuzenghui@huawei.com>,
-        Catalin Marinas <catalin.marinas@arm.com>,
-        Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-        Rusty Russell <rusty@rustcorp.com.au>,
-        Marcelo Tosatti <mtosatti@redhat.com>,
-        James Morse <james.morse@arm.com>, Sebastian Ott <sebott@redhat.com>,
-        Eric Auger <eric.auger@redhat.com>,
-        Paolo Bonzini <pbonzini@redhat.com>,
-        Sean Christopherson <seanjc@google.com>, Shuah Khan <shuah@kernel.org>,
-        Karthik Bhargavan <karthik@pereq.eu>,
-        =?iso-8859-1?Q?Cl=E9ment?= Blaudeau <clement@cryspen.com>,
-        linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev,
-        linux-kernel@vger.kernel.org, kvm@vger.kernel.org,
-        linux-kselftest@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v3 4/9] KVM: arm64: Discard a pending SError when
- resetting a vcpu
-Message-ID: <20261130133800.20600-B-seiden@linux.ibm.com>
-References: <20261130-double_exception_v3-v3-0-864856664b26@pereq.eu>
- <20261130-double_exception_v3-v3-4-864856664b26@pereq.eu>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FdfrwtYf
+X-Envelope-To: kvmarm@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=4DesUca42Svh+9bRcmVt/qvOAVO86EEzKqADyUSNI+Q=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796048509; v=1; x=1796653309;
+ b=FdfrwtYf5ZSZ5KlZIeRXwkZ2y20/IG5hsj+m4M/IXd2T+0EjxYCyy3qpY5osuA/cpnC2590B
+ aYo8b1CqHhuscOTFQBbcDyHrNXVuo3y3/JlwTtTwcZAfO26KiYjLdPRQLpCu5OGjf+ZU0ozcBky
+ Jn+e/sHEupdqk5tIRCV8bWi8=
+X-Envelope-To: kvmarm@lists.linux.dev
+Received: by mta11.migadu.com with ESMTPS id e733805e3097b1d1;
+	Mon, 30 Nov 2026 14:21:48 +0000
+X-Mizu-Trace-ID: e733805e3097b1d1
+X-Migadu-Flow: FLOW_OUT
+From: Usama Arif <usama.arif@linux.dev>
+To: Usama Arif <usama.arif@linux.dev>
+Cc: Marc Zyngier <maz@kernel.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Leonardo Bras <leo.bras@arm.com>,
+	oupton@kernel.org,
+	fuad.tabba@linux.dev,
+	joey.gouly@arm.com,
+	seiden@linux.ibm.com,
+	suzuki.poulose@arm.com,
+	yuzenghui@huawei.com,
+	catalin.marinas@arm.com,
+	will@kernel.org,
+	mark.rutland@arm.com,
+	kvmarm@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	riel@surriel.com,
+	shakeel.butt@linux.dev,
+	kernel-team@meta.com,
+	rkeilty@meta.com,
+	atish.patra@linux.dev,
+	dgreid@meta.com
+Subject: Re: [PATCH] KVM: arm64: Reduce the stage-2 page cache on 64 KiB hosts
+Date: Mon, 30 Nov 2026 06:21:44 -0800
+Message-ID: <20261130142146.3827951-1-usama.arif@linux.dev>
+X-Mailer: git-send-email 2.53.1
+In-Reply-To: <d2b6e735-a685-4e79-bb39-2fb75ebecd09@linux.dev>
+References: 
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -107,53 +85,161 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130-double_exception_v3-v3-4-864856664b26@pereq.eu>
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-ORIG-GUID: EElTCCyarod0jqwS7HP0dMxnbO-k2GY-
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA1NCBTYWx0ZWRfX9sifdvL9z/g9
- dB4gNFeswu0+8NtvJVFzb8uNpk+3pQuZZRjmPtc5P2Fgt69lodIqya8rWk2LdpiqmBNUvZgPXW2
- RW0MSOOvSmMWcBOlVvuVw2caUWjzmpTe3YisfQdJuP8Mvsm9FwUGjt5GvD7GWwKQ4xjajInnqb0
- fI3Rl0gyzoR5Qc5gbVliGjZNzpWVNfB4z3G3CgahNiLeYX7l1jpkzLMrLIXSVn/rUQO+hytrkQS
- cERvScbbj/OU+1cW0RhquzooxJUUlZPNnkRPnEH6uk4IaVt/0dd5jaQBa6WPrTC0oZOr25aefJj
- kT+LUhI4ZCOY4bmEFL+ybVWcScnPTdBKRf2XCK3/vFNGW4aAmjIQIzeEILaY+Zy1rZh1lraH47Z
- ijjs0xijf8PssxoZsnLFdl/cNTU56/to+JqnFSRnoDiXjDeIn92yN8jKW0LjPuCEw8FajSNkThq
- DUDErDx92OCj6I78htg==
-X-Proofpoint-GUID: n76H7qdvNI8Mx_NocGEtupi_PpwPS2DF
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA1NCBTYWx0ZWRfX94JDhdGlaoGC
- whccSErb7xJZyg2qC2Find8/0Q7IFLen87bKYTJFD57Btq8HIF4BDekGmp0eQ2AVxfIyBRDxj0C
- JHNjIVCknP8rRTHIv/sIMoHawCAkDg0=
-X-Authority-Analysis: v=2.4 cv=U9cHnuru c=1 sm=1 tr=0 ts=6b0d7c3e cx=c_pps
- a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
- a=kj9zAlcOel0A:10 a=zJRp6_cAMcgA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VwQbUJbxAAAA:8
- a=9T-HPDOZAAAA:8 a=VnNF1IyMAAAA:8 a=QSgesBBaQ_ST1TijxPMA:9 a=CjuIK1q_8ugA:10
- a=PONNgiUjRR_v8ZwuZ4b9:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-11-30_04,2026-11-27_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 adultscore=0 phishscore=0 malwarescore=0 impostorscore=0
- lowpriorityscore=0 clxscore=1011 spamscore=0 priorityscore=1501 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300054
+Content-Transfer-Encoding: 8bit
 
-On Mon, Nov 30, 2026 at 11:48:16AM +0300, Dan Carpenter wrote:
-> Resetting a vcpu with the KVM_ARM_VCPU_INIT ioctl keeps a pending
-> SError.  We used to rely on vcpu_reset_hcr() to clear the SError but
-> commit f1ff3fc5209a ("KVM: arm64: unify code to prepare traps") changed
-> it to only reset HCR_EL2 before the vcpu's very first KVM_RUN.
-> 
-> If we reboot a guest while there is a pending SError then KVM delivers
-> it to the freshly booted guest.
-> 
-> Clear HCR_EL2.VSE in kvm_reset_vcpu().
-> 
-> Fixes: f1ff3fc5209a ("KVM: arm64: unify code to prepare traps")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Dan Carpenter <dan@pereq.eu>
+On Fri, 27 Nov 2026 14:28:32 +0000 Usama Arif <usama.arif@linux.dev> wrote:
 
-Reviewed-by: Steffen Eiden <seiden@linux.ibm.com>
+ 
+> With twice the minimum, each refill covers at least two worst-case
+> maps. I asked a LLM to comeup with a way to time for block splitting and pagefaults
+> and I found it reasonable, I have attached the results in the commit message.
+> 
+> Does a factor of 2 sound reasonable to everyone?
+> 
+> If this looks ok, happy to send as v2.
+> 
 
+I will send the below as v2 now, hopefully thats ok with everyone!
+
+Thanks,
+Usama
+
+> 
+> >From dad1d43f1c2dcb8ffbc8084ec19467731e8548f4 Mon Sep 17 00:00:00 2001
+> From: Usama Arif <usama.arif@linux.dev>
+> Date: Fri, 27 Nov 2026 06:07:35 -0800
+> Subject: [PATCH] KVM: arm64: Size the stage-2 memcache from
+>  kvm_mmu_cache_min_pages()
+> 
+> When fewer than kvm_mmu_cache_min_pages() pages are left, a stage-2
+> fault that may need new tables refills the vCPU's memcache to
+> KVM_ARCH_NR_OBJS_PER_MEMORY_CACHE, 40 on arm64. A map allocates at most
+> one table per level below the preallocated root, which is
+> kvm_mmu_cache_min_pages() and at most 3 pages. Only vCPU destruction
+> frees the memcache, so whatever a refill leaves unused stays allocated:
+> up to 2.5 MiB per vCPU with 64 KiB pages. On a 64 KiB host running 101
+> VMs with 4 vCPUs and 1 GiB each, the memcaches held 986 MiB, against
+> 25 MiB of stage-2 tables in use.
+> 
+> Size the memcache at twice the largest kvm_mmu_cache_min_pages() of the
+> VM's stage-2s instead, so that each refill covers at least two
+> worst-case maps. With NV, the vCPU's memcache also feeds the shadow
+> stage-2s, and a memcache's capacity can't change once used, so record
+> the largest value as each stage-2 is initialised. The VM's stage-2 is
+> set up at VM creation and the first shadow stage-2s by the first
+> KVM_ARM_VCPU_INIT, before any vCPU can fault, and later shadow stage-2s
+> have the same size. kvm_phys_addr_ioremap()'s temporary memcache uses
+> the same capacity, so arm64 no longer uses the value of
+> KVM_ARCH_NR_OBJS_PER_MEMORY_CACHE.
+> 
+> With a 48-bit IPA, the capacity is 4 pages with 16 KiB and 64 KiB pages
+> and 6 with 4 KiB pages; with the default 40-bit IPA, 2 and 4. On the
+> host above and on a production host also running 101 VMs with 4 vCPUs
+> each, both with 64 KiB pages and 48-bit IPA VMs:
+> 
+>                      memcaches                saved
+>                      before      after
+>   host above         986 MiB     81 MiB       905 MiB
+>   production host    869 MiB     <= 101 MiB   >= 768 MiB
+> 
+> A memcache now refills at most once every two tables, as a capacity of
+> 4 does with 4 KiB pages and a 48-bit IPA. Measured that way, per fault
+> for the median vCPU, one VM at a time:
+> 
+>                                         40           4
+>   2M blocks split under dirty logging   4.9-5.1 us   4.9-5.0 us
+>   1G block split, then refaulted        2.7-2.8 us   2.8 us
+>   every fault allocating a table        4.0-4.1 us   3.7-4.1 us
+> 
+> Suggested-by: Marc Zyngier <maz@kernel.org>
+> Signed-off-by: Usama Arif <usama.arif@linux.dev>
+> ---
+>  arch/arm64/include/asm/kvm_host.h  |  2 ++
+>  arch/arm64/include/asm/kvm_types.h |  1 +
+>  arch/arm64/kvm/mmu.c               | 19 +++++++++++++++----
+>  3 files changed, 18 insertions(+), 4 deletions(-)
+> 
+> diff --git a/arch/arm64/include/asm/kvm_host.h b/arch/arm64/include/asm/kvm_host.h
+> index 97332ffcb1300e..515869c190c66a 100644
+> --- a/arch/arm64/include/asm/kvm_host.h
+> +++ b/arch/arm64/include/asm/kvm_host.h
+> @@ -413,6 +413,8 @@ enum kvm_arm_vm_flavor {
+>  
+>  struct kvm_arch {
+>  	struct kvm_s2_mmu mmu;
+> +	/* Capacity of the vCPU stage-2 memcaches, see kvm_init_stage2_mmu() */
+> +	int mmu_page_cache_capacity;
+>  	const struct kvm_vm_s2_ops *vm_s2_ops;
+>  
+>  	enum kvm_arm_vm_flavor vm_flavor;
+> diff --git a/arch/arm64/include/asm/kvm_types.h b/arch/arm64/include/asm/kvm_types.h
+> index 9a126b9e2d7c99..68472a593578f3 100644
+> --- a/arch/arm64/include/asm/kvm_types.h
+> +++ b/arch/arm64/include/asm/kvm_types.h
+> @@ -2,6 +2,7 @@
+>  #ifndef _ASM_ARM64_KVM_TYPES_H
+>  #define _ASM_ARM64_KVM_TYPES_H
+>  
+> +/* Enables the generic MMU memory caches; arm64 passes its own capacity. */
+>  #define KVM_ARCH_NR_OBJS_PER_MEMORY_CACHE 40
+>  
+>  #endif /* _ASM_ARM64_KVM_TYPES_H */
+> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
+> index 042dc53267cb36..cd0605cce45d2a 100644
+> --- a/arch/arm64/kvm/mmu.c
+> +++ b/arch/arm64/kvm/mmu.c
+> @@ -1045,7 +1045,7 @@ static void kvm_stage2_destroy(struct kvm_pgtable *pgt)
+>   */
+>  int kvm_init_stage2_mmu(struct kvm *kvm, struct kvm_s2_mmu *mmu, unsigned long type)
+>  {
+> -	int cpu, err;
+> +	int cpu, err, capacity;
+>  	struct kvm_pgtable *pgt;
+>  
+>  	/* Initialize the VM ops for the VM instance for the first time */
+> @@ -1086,6 +1086,15 @@ int kvm_init_stage2_mmu(struct kvm *kvm, struct kvm_s2_mmu *mmu, unsigned long t
+>  		goto out_free_pgtable;
+>  
+>  	mmu->pgt = pgt;
+> +
+> +	/*
+> +	 * The vCPU memcaches serve all of the VM's stage-2s and can't be
+> +	 * resized once used, so make them cover two maps on the deepest one.
+> +	 */
+> +	capacity = 2 * kvm_mmu_cache_min_pages(mmu);
+> +	if (capacity > kvm->arch.mmu_page_cache_capacity)
+> +		kvm->arch.mmu_page_cache_capacity = capacity;
+> +
+>  	if (is_protected_kvm_enabled())
+>  		return 0;
+>  
+> @@ -1317,8 +1326,9 @@ int kvm_phys_addr_ioremap(struct kvm *kvm, phys_addr_t guest_ipa,
+>  	guest_ipa &= PAGE_MASK;
+>  
+>  	for (addr = guest_ipa; addr < guest_ipa + size; addr += PAGE_SIZE) {
+> -		ret = kvm_mmu_topup_memory_cache(&cache,
+> -						 kvm_mmu_cache_min_pages(mmu));
+> +		ret = __kvm_mmu_topup_memory_cache(&cache,
+> +						   kvm->arch.mmu_page_cache_capacity,
+> +						   kvm_mmu_cache_min_pages(mmu));
+>  		if (ret)
+>  			break;
+>  
+> @@ -1669,10 +1679,11 @@ static void *get_mmu_memcache(struct kvm_vcpu *vcpu)
+>  
+>  static int topup_mmu_memcache(struct kvm_s2_mmu *mmu, void *memcache)
+>  {
+> +	int capacity = kvm_s2_mmu_to_kvm(mmu)->arch.mmu_page_cache_capacity;
+>  	int min_pages = kvm_mmu_cache_min_pages(mmu);
+>  
+>  	if (!is_protected_kvm_enabled())
+> -		return kvm_mmu_topup_memory_cache(memcache, min_pages);
+> +		return __kvm_mmu_topup_memory_cache(memcache, capacity, min_pages);
+>  
+>  	return topup_hyp_memcache(memcache, min_pages);
+>  }
+> -- 
+> 2.53.1-Meta
+> 
+> 
+> 
