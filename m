@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796050537;
-	b=BfBocC3XD6lwM/rqUz9z6Fp1FrIyN/HKpRHzrbaAoG9JTT3n7VT5dP7WMTXrZyz6q+fh
-	 IVJ6By3k3TRnUyx2bY5cq/siNFT3u8cdjyTuu/woAlySZ13akz0paqY9c7B3UdBekuNZw
-	 uOingQblz/krhryxs5haH9tQnJ3gZIWm24mpocfRwbhEA4Prvc1Jw8fxWpUihvb/cW8kn
-	 8P0bVFvq8qKyRmseuFfZBw0Bd9wzjLdSYzHEYMkxQVfYoJF4bb5M/x/gpV/tdH+mOh2D+
-	 Eo2mQHF1S+9N64rcTMuG3eDjyNhoZglRbHAbY3g2TcBtPHpuwzqesihUcSCR4/Rb4og==
+	t=1796050716;
+	b=Z9t3peZoGETCbAo314OhCb/JaYc6Tk9PNCr9YV2bgKokc9V9yGQiErli/KeTCKo2jRJN
+	 AWHYo9QlkUzU14HwzGHf2fgFCzZaIrpw01459wRQqEC54eTaiFfAf5L5tdpXuelttxDS1
+	 CJtlOyBYfmvizQXN3TgME01PnUKJWaxjveRRzRw1QHNWjvY4grE2dCDf1/n5kdp1SxFZU
+	 OGyEz22erdlSeKOhFMgckMQs3K0ghm+IT7TUmHq5bfcGLJI+C2VntX47ZYD0M2EksrTpp
+	 Ln47MYopFdhH5fF5tfsmrkZeDbg/DY+KirKOvI30KPWXEymEsSq/JsdNL0fdrPoAjgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796050537;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796050716;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=ebNwH5VpXhZ4+3vj6v52VJHpQm6C2TcokOZDICK30GM=;
-	b=akkGNuekOP/B0Sj0wEa1fEVu+wEQDhHDzsB9GuGJaGHOGrPxV2FeU5NZ5MHd2mNOuvJw
-	 vpOntIuJEn00iGb/UXlbVLwXWVLmqBcAFFA0hB/4ncutXJKqCpnVhNvwt7ybFEEITb37F
-	 VLiGPfVL63AzO4UnDLGA/eXcc22fa8JvS+OuxGNmsCm4NOyRqTOy4xhMrF+esb3EC+MsE
-	 H/OFrbCFu/rCPAy7JcY97L/DJM5pXheQRVV2pT/TZbyv8tReO++7Uigr3ySKm/jjaN4Bf
-	 fjSLjXHwUnWLAo3mdEDX4T4OR9V3BZRv52a9dQv3KXcZ2g1Dk8TvY7kxtSLZh9ZbG2A==
+	bh=1nsq27iuwdLzJuLY4CgRKhYZCIc+MZP/w0aSeL9OgMs=;
+	b=fTfqzCJd8kJg7DtAUIB7URK2Ib/7+FkPyAJzUxTaPSow50mKmSRGS11+Ls85JkMc0Fwl
+	 RlR4kNI2Tq6nIROC7svFkGrsQ6aF8vfnnKkRe1XTodQ0ecm6NhYxzH3yzaruFia0VHZH2
+	 Oof3eebiWwMBpY05EW4ZHlwAxNwFQnVBS4SzpFLP4E1tyneycT8/k1fAkcaQACe/8pP5a
+	 AqDaUVj4M9D372Wq/7QmRAe+HrDxPHOnCN2pVrSCVYm8pQn0ri+Bv3+BqEI4w9Lqn4o6Z
+	 a4QokPGjQM/SFGNYAIZ5WuhOwDvWv0ACZDoVlxht2PayWBZTJMgrZikPqNvJzpElHow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bCbcvdeB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cOLcrUlS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E72B8606A327
-	for <kvmarm@lists.linux.dev>; Mon, 30 Nov 2026 14:55:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1037606A325;
+	Mon, 30 Nov 2026 14:58:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bCbcvdeB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 937A51F00A1B;
-	Mon, 30 Nov 2026 14:55:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cOLcrUlS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED8AA1F00896;
+	Mon, 30 Nov 2026 14:58:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796050536;
-	bh=ebNwH5VpXhZ4+3vj6v52VJHpQm6C2TcokOZDICK30GM=;
+	s=k20260515; t=1796050715;
+	bh=1nsq27iuwdLzJuLY4CgRKhYZCIc+MZP/w0aSeL9OgMs=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=bCbcvdeBO4eCUNRJqQuO0sNFGaKYBZJPKeCxv4U4BgbMmNYqc60nArsmfQntS0TU2
-	 oLdn+zCVF5K6SRowxweKtZ9Jdgjyuk/TQTP9k1ajUtQ4++R6KmqDbilo+VWm+bEPCj
-	 xGkdLSNwukCshWMD4L60wqUBgUIa3fnLPNvivHXzPI5ehsGvvah1E1PjYsonhf5ehM
-	 vRiEfZn2b1VqljKpajketrWn1qxsSMdbnee2QomRbD1zoS1qzp3/l/cTXyl+klOYYF
-	 M8CDktg/lp1ZSLXaHXQTuMpC9TW7HWDF88kPt5dXAqmpWKhhcUvrI90JWdFLVFUKYg
-	 3wy3FvODjCKDQ==
-Message-ID: <sashiko-outbox-241445@kernel.org>
+	b=cOLcrUlS0hIi3zbfEOpEgCpC6GF0Ex/qFJWw6bxa6GgRxPTEcqyjWSeFKO5bA8rno
+	 677yOlzmZzE1SZlUgoAYPuk0SnsK6av9Ntuj/h4Z2n9nnZUfkgOAsUsc7vgADdbJyx
+	 lBrmciPgR14M8Kx2eGOSRjM+CJnYTFXyh/wf0rIWMrLD36+OyHwNnA1EekH3SS6e9k
+	 RS/ZOlEuzslcRG735HMve2PfsrZsI/5DvZ/KC41WZoWh0Xos0byRO3nDS5ZKyQpPgZ
+	 +WMXItNIE4AfAGc9RrlF8YWHKD7lF2l1bvCpfeUeXlikFj2z6angN44DBSbvXwrcyg
+	 NGnpuAmxjYgPg==
+Message-ID: <sashiko-outbox-241450@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/3] KVM: arm64: Reject KVM_RUN on a vCPU that's no
- longer initialized
+Subject: Re: [PATCH v5 01/11] KVM: arm64: guest_memfd: Drop mmap requirement
+ for memslots
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Fuad Tabba" <fuad.tabba@linux.dev>
-Cc: kvmarm@lists.linux.dev, "Oliver Upton" <oupton@kernel.org>, "Marc
- Zyngier" <maz@kernel.org>
-In-Reply-To: <20261130144438.3176276-3-fuad.tabba@linux.dev>
-References: <20261130144438.3176276-1-fuad.tabba@linux.dev>
- <20261130144438.3176276-3-fuad.tabba@linux.dev>
+To: "Steven Price" <steven.price@arm.com>, kvm@vger.kernel.org, kvmarm@lists.linux.dev
+Cc: "Oliver Upton" <oupton@kernel.org>, "Marc Zyngier" <maz@kernel.org>
+In-Reply-To: <20261130142534.219108-2-steven.price@arm.com>
+References: <20261130142534.219108-1-steven.price@arm.com>
+ <20261130142534.219108-2-steven.price@arm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 30 Nov 2026 14:55:36 +0000
+Date: Mon, 30 Nov 2026 14:58:34 +0000
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -62,74 +61,45 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found no new issues
-in this patch, but noticed 1 related pre-existing issue it does not
-introduce:
-- [High] KVM: arm64: stolen time underflow in kvm_update_stolen_time()
-  [1]
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] KVM: arm64: inappropriate Fixes: 32e200bd6e44 tag on feature
+  prerequisite patch
 --
 
-commit bfa878fdb69c60cb82e53267508c4265191ade79
-Author: Fuad Tabba <fuad.tabba@linux.dev>
+commit ed4ff3be33a7e9e639a23bf7c8763bdcd1447922
+Author: Steven Price <steven.price@arm.com>
 
-KVM: arm64: Reject KVM_RUN on a vCPU that's no longer initialized
+> KVM: arm64: guest_memfd: Drop mmap requirement for memslots
+>
+> Arm64 rejects guest_memfd-backed memslots unless generic KVM marks
+> them KVM_MEMSLOT_GMEM_ONLY. Without in-place conversion, that flag is
+> set for mmap-capable guest_memfd files, reflecting the original arm64
+> requirement for userspace-mappable backing.
+>
+> Realm VMs also need to bind private-only guest_memfd files, which do
+> not support mmap. Their fault path obtains PFNs directly from
+> guest_memfd through kvm_gmem_get_pfn(), without a userspace mapping.
+> Remove the memslot restriction so these files can be used by Realms.
+> Userspace remains responsible for supplying backing for shared IPAs.
+>
+> Suggested-by: Ackerley Tng <ackerleytng@google.com>
+> Fixes: 32e200bd6e44 ("KVM: arm64: Enable support for guest_memfd backed m=
+emory")
+> Signed-off-by: Steven Price <steven.price@arm.com>
 
-This commit restores the kvm_vcpu_initialized() check in
-kvm_arch_vcpu_ioctl_run() so that KVM_RUN returns -ENOEXEC if a vCPU has
-been marked uninitialized after its first run.
+[Severity: Low]
+Should the Fixes: tag be dropped here?
 
-> diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
-> index cfaaadd97233f..6c2d3811f2814 100644
-> --- a/arch/arm64/kvm/arm.c
-> +++ b/arch/arm64/kvm/arm.c
-> @@ -1417,6 +1417,9 @@ int kvm_arch_vcpu_ioctl_run(struct kvm_vcpu *vcpu)
->  	struct kvm_run *run =3D vcpu->run;
->  	int ret;
-> =20
-> +	if (unlikely(!kvm_vcpu_initialized(vcpu)))
-> +		return -ENOEXEC;
-> +
->  	if (run->exit_reason =3D=3D KVM_EXIT_MMIO) {
->  		ret =3D kvm_handle_mmio_return(vcpu);
->  		if (ret <=3D 0)
-
-[Severity: High]
-This problem wasn't introduced by this patch, but can
-vcpu->arch.steal.last_steal underflow in kvm_update_stolen_time() [1]
-when a vCPU migrates to a new host thread?
-
-When a new thread runs a vCPU that has already run once,
-kvm_arch_vcpu_run_pid_change() returns early without resetting
-vcpu->arch.steal.last_steal to the new task's run_delay:
-
-arch/arm64/kvm/arm.c:kvm_arch_vcpu_run_pid_change() {
-	...
-	if (likely(vcpu_has_run_once(vcpu)))
-		return 0;
-	...
-}
-
-On the next guest entry, kvm_update_stolen_time() subtracts the previous
-thread's cached run_delay from the new thread's
-current->sched_info.run_delay:
-
-arch/arm64/kvm/pvtime.c:kvm_update_stolen_time() {
-	...
-	if (!kvm_get_guest(kvm, base + offset, steal)) {
-		steal =3D le64_to_cpu(steal);
-		vcpu->arch.steal.last_steal =3D READ_ONCE(current->sched_info.run_delay);
-		steal +=3D vcpu->arch.steal.last_steal - last_steal;
-		kvm_put_guest(kvm, base + offset, cpu_to_le64(steal));
-	}
-	...
-}
-
-If the new thread has accumulated less runqueue delay than the old thread,
-the unsigned subtraction wraps around and writes a bogus stolen_time value
-to guest memory, corrupting guest CPU time accounting.
-
-[1] https://sashiko.dev/#/bug/linux-9029bf19-3622-4a26-a158-ad236ad8cc5f
+32e200bd6e44 ("KVM: arm64: Enable support for guest_memfd backed memory")
+intentionally required kvm_memslot_is_gmem_only() because arm64 had no VMs
+supporting private-only memory.  Removing that check for Realm VMs is
+feature enablement rather than a bug fix, and the Fixes: tag can cause this
+patch to be backported to stable trees without Realm support or in-place
+conversion, allowing normal VMs to bind non-mappable private-only
+guest_memfd files and map private pages into shared stage-2 tables via
+gmem_abort().
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130144438.3176=
-276-1-fuad.tabba@linux.dev?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130142534.2191=
+08-1-steven.price@arm.com?part=3D1
