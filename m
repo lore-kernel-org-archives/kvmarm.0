@@ -1,48 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796057025;
-	b=mtVXGpS9G9c2teC4+7P/mRqf+TvnnLue8eJSjDpDALpVf7E7Cz9j9DXVoENedKulq4z+
-	 tHMHY1ueh5xz3CKK9LeODJHe9FVVhS8PeRnvfJ6WxCn7pIi9GPlotl2MZ4WB4veV87fhF
-	 ZL8a8eYyMbSydOp5ap7sW9wu+y2DYzeuGCIW2KoPA4HKUDWLwLgvvPiqJy8vEWdDhn70B
-	 VLNV3CjhHtkFo7HzQ1Sl16FqdrU+3AUBrCMFCl6zz1qwxFOC3Be2qXGoS5FUTv6Z+lMjU
-	 W4ldxZfFRNR2iAW1UClpLyXNiLdigtDB2jpZMHPKMs8EFvOCSbxKmClhi41XRLbE7tA==
+	t=1796057033;
+	b=NOxl99MdzY9yJcNcFIt8WQGSAzYVUirFMCPbh5Nd44FE/y3INvsn6G+5BRcvnuVDwsOh
+	 hRAySdB4DbBPVg9K4tpaWirFjOTbK9Kr0pnBrsuoeHCRbjnCuyT3uFuOJZ15Wpe+LU/Yp
+	 i2vrhy8hcrkF1ZzlkK98azJmpxBFJsvDoZwmRabSA/o5Cjfw6KhTyZ7CoG8gi2NxrH+UU
+	 dCwCq3yN5mch664hguaVeEe6hVWUGGsOwnKHNaBYYoJjN4m8+OxVhQIoRPP7WhxO4RB+I
+	 2KOEpp/hbD1GX9JVK/dkLsJ3w7AvAAWMQB76yN1rSicD6twd09Nma+e3VhBm2DUHDwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796057025;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796057033;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=2KpMJUF8syap4cQdOJn+2bxsl/4mZi3dx9rTloFp7Qg=;
-	b=GEH68IB1XAVYVngfEueBdnjpB3lIdxghfjDN2i0fOlI1jChIfrOiVbGmzVdGrzPiZ/V+
-	 zMs6YFHshk/wvezNEREipAblJcqUtLGLavlAUOJJKI/K7ZH839NXIeC4i0rY8l2BOVkLi
-	 5YWapjUKivRXM4AfL6Locr9gJRIBIRa/T7WRBcToyAD450B6wc0Re8mDmtObOhBMBmZ1W
-	 L0vCAtmuyfsA3roJnvGSGmLYUIQFuj9N1W99Uernw+bi+EUby1gBAOzFHzzza6KO3KXCO
-	 +oNI2T0tSU0yCY800cE3C5meskPjxSiVMU/w/buWkM4GV7DAGkAqzadtTqboxJEgUPw==
+	bh=dTjc8qGUX7OwTf63lR8kYF6Bphl0zZbKeq/QEo2Aw68=;
+	b=UtBG4W/y0pLoWdkLFMo+flo+17g93eUaU/uMJ+pftqqx40W3j/ZrB09BzEIOoXZ/BbkV
+	 RFcnc7Osq3422yxPYMSK/xzQM1blEdqGle8mm6+dPtmyRWUQXnZC7AIpRf9XN3siXMf2N
+	 ja0dUbHfpQyMLr5LzK1n9aVZ/7HB5IbVkC+oawIyLrR+KqVLdhGCJTjr0mJhcPMNwdwy5
+	 AyLVODeN+JHtZfpaeD0WXu/hQnce9cM54BUM8e5l1HCZn+mUbuhda2d5tkoudjjolZ9nM
+	 2i77gOBSP606xlTyuRaabve8KDZHbtut2BhAAhde3vCiRMHIFgN0y5E+xMIInTR9E+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="il/4k2Gp";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z7c1bzeC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C22A606A31C;
-	Mon, 30 Nov 2026 16:43:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E26F606A325;
+	Mon, 30 Nov 2026 16:43:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=il/4k2Gp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E466F1F0092C;
-	Mon, 30 Nov 2026 16:43:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z7c1bzeC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8514C1F00A1C;
+	Mon, 30 Nov 2026 16:43:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796057024;
-	bh=2KpMJUF8syap4cQdOJn+2bxsl/4mZi3dx9rTloFp7Qg=;
+	s=k20260515; t=1796057033;
+	bh=dTjc8qGUX7OwTf63lR8kYF6Bphl0zZbKeq/QEo2Aw68=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=il/4k2GpuU4TkMlvf/ahKq/GXScmCrkNR6O6geQ/GTjTuitgBNv39rh5bFRgA2T/F
-	 GyYO/GoKWBdrndYdeO1OMkUkh0dhDsmRgy8ajWt1KNneVJMk4Pmlttn9yKj7VpwzkB
-	 XEogpAysA7qPGeEdF5B/NvdoM0SNEt97W6r/fnAf86oxfwNPeeOFGk8BEYEEMeNWZp
-	 LBLb+mosgojPcnTLTcPE7ZRc6enBYzW7Phk4aDMZf3kT7UujOrWMvIImckvsQJ3mje
-	 ur+zcSEK3L65URg0rf23m6D9IC51ySIcQkQ4VdYPxOboYXv/MsPPfFjwvkr+xzGi1e
-	 /ZxI0aDIOSFGQ==
+	b=Z7c1bzeC5m0kgK+LSUD7Svf+qEfG+BU9wWOOU1YOj9Iyb5j9Mf0VJWCbgJnEu/Odn
+	 0tffVjZJ/TrwB3/WdzaaLGWY6cXZ6jj6XpDlavTsmKDiE2/OuMMFNshzK11lxv2wbP
+	 pv/QHlt7MdOafFvL/NpPA8PGL7Hxefem4Yk2KIn/+YzUH8hidCwBxdmwEP3gUYAMKp
+	 Id1j4lE6YzdtofzJ9ixtTVw7Elwz4nEqRg8ws7NoVD789t1PEIQEAKn3N5wrs7UQ2y
+	 bmX6GMc186TadXdzDMcCdWW/K0uvHxRUpHuxZS+HPweKz1r3aPPHPOB/C3NckA1Wt0
+	 eTWfXZ79D0XSQ==
 From: Mark Brown <broonie@kernel.org>
-Date: Mon, 30 Nov 2026 16:35:51 +0000
-Subject: [PATCH v22 10/16] KVM: arm64: Allow GCS to be enabled for guests
+Date: Mon, 30 Nov 2026 16:35:53 +0000
+Subject: [PATCH v22 12/16] KVM: selftests: arm64: Add GCS registers to
+ get-reg-list
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -54,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-arm64-gcs-v22-10-80454edf47ea@kernel.org>
+Message-Id: <20261130-arm64-gcs-v22-12-80454edf47ea@kernel.org>
 References: <20261130-arm64-gcs-v22-0-80454edf47ea@kernel.org>
 In-Reply-To: <20261130-arm64-gcs-v22-0-80454edf47ea@kernel.org>
 To: Catalin Marinas <catalin.marinas@arm.com>, 
@@ -67,110 +68,73 @@ Cc: Peter Maydell <peter.maydell@linaro.org>,
  Yao Yuan <yaoyuan@linux.alibaba.com>, linux-arm-kernel@lists.infradead.org, 
  linux-doc@vger.kernel.org, kvmarm@lists.linux.dev, 
  linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Mark Brown <broonie@kernel.org>
+ Mark Brown <broonie@kernel.org>, 
+ Thiago Jung Bauermann <thiago.bauermann@linaro.org>, 
+ "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3409; i=broonie@kernel.org;
- h=from:subject:message-id; bh=gUqe3YmBTqUK4N4XE9AGPc8L9kpUMxRhs0xsm611KfY=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLJ5l7fbujzyiKr/LnHn3pUdZ1RE7Q4bTX9sYLE4YHaP1
- PdtPKcOdJSyMIhxMciKKbLEZXG/rC95vYbv4MI2mDmsTCBDGLg4BWAiM2MY/pfu/Pd2yjKtpVa1
- mzcztjzUbGiauURdZuHyKQn7fI+nJ0swMnwyfnQ6bPbWv0FxEjqp4lorLOcFzD+0eMqbrNdBE86
- wGLMAAA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2467; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=G+f/IrtyL2Mlxu/ocJENshRmw7pq5HX/vxOebPVHcyg=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLJ5l3cwOfZlCV+fucR1xwbx4x+fPTNun6xrfvZKtgP/J
+ u28jdwqHaUsDGJcDLJiiixxWdwv60ter+E7uLANZg4rE8gQBi5OAZiIfTwjw/ov5462OVs/1Xx7
+ yfD+gs9L12+PunHdZ+/ctz++NFzYu+4+I8OMU9Jmf85EitXkfQz6vDopR2Z/2cc9GXVMZ6WWf88
+ OS+YEAA==
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-Now that required functionality for GCS is in place expose
-ID_AA64PFR1_EL1.GCS, allowing guests to be given the feature.
-Enforce the architectural dependency on S1PIE.
+GCS adds new registers GCSCR_ELx, GCSCRE0_EL1 and GCSPR_ELx. Add
+these to those validated by get-reg-list.
 
+Reviewed-by: Thiago Jung Bauermann <thiago.bauermann@linaro.org>
+Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 Signed-off-by: Mark Brown <broonie@kernel.org>
 ---
- arch/arm64/kvm/config.c   | 14 ++++++++++++++
- arch/arm64/kvm/nested.c   |  3 +--
- arch/arm64/kvm/sys_regs.c |  5 +++--
- 3 files changed, 18 insertions(+), 4 deletions(-)
+ tools/testing/selftests/kvm/arm64/get-reg-list.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/arch/arm64/kvm/config.c b/arch/arm64/kvm/config.c
-index 6f668148ccc1..4e9c4cbba9af 100644
---- a/arch/arm64/kvm/config.c
-+++ b/arch/arm64/kvm/config.c
-@@ -330,6 +330,12 @@ static bool feat_s1poe(struct kvm *kvm)
- 		kvm_has_feat(kvm, FEAT_HPDS));
- }
- 
-+static bool feat_gcs(struct kvm *kvm)
-+{
-+	return (kvm_has_feat(kvm, FEAT_GCS) &&
-+		kvm_has_feat(kvm, FEAT_S1PIE));
-+}
-+
- static bool feat_sme_smps(struct kvm *kvm)
- {
- 	/*
-@@ -1442,6 +1448,13 @@ static const struct reg_bits_to_feat_map id_aa64mmfr3_el1_feat_map[] = {
- static const DECLARE_IDREG_FEAT_MAP(id_aa64mmfr3_el1_desc, ID_AA64MMFR3_EL1,
- 				    id_aa64mmfr3_el1_feat_map, FEAT_AA64EL1);
- 
-+static const struct reg_bits_to_feat_map id_aa64pfr1_el1_feat_map[] = {
-+	NEEDS_FEAT(ID_AA64PFR1_EL1_GCS, feat_gcs),
-+};
-+
-+static const DECLARE_IDREG_FEAT_MAP(id_aa64pfr1_el1_desc, ID_AA64PFR1_EL1,
-+				    id_aa64pfr1_el1_feat_map, FEAT_AA64EL1);
-+
- static const struct reg_bits_to_feat_map ich_hfgrtr_feat_map[] = {
- 	NEEDS_FEAT(ICH_HFGRTR_EL2_ICC_APR_EL1 |
- 		   ICH_HFGRTR_EL2_ICC_IDRn_EL1 |
-@@ -1555,6 +1568,7 @@ void __init check_feature_map(void)
- 
- static const struct reg_feat_map_desc *idreg_feat_maps[] = {
- 	&id_aa64mmfr3_el1_desc,
-+	&id_aa64pfr1_el1_desc,
- };
- 
- static bool idreg_apply_deps(struct kvm *kvm, const struct reg_feat_map_desc *r)
-diff --git a/arch/arm64/kvm/nested.c b/arch/arm64/kvm/nested.c
-index ed10c8b41cc8..bea2816b6218 100644
---- a/arch/arm64/kvm/nested.c
-+++ b/arch/arm64/kvm/nested.c
-@@ -1857,11 +1857,10 @@ u64 limit_nv_id_reg(struct kvm *kvm, u32 reg, u64 val)
- 		break;
- 
- 	case SYS_ID_AA64PFR1_EL1:
--		/* Only support BTI, SSBS, CSV2_frac */
-+		/* Only support GCS, BTI, SSBS, CSV2_frac */
- 		val &= ~(ID_AA64PFR1_EL1_PFAR		|
- 			 ID_AA64PFR1_EL1_MTEX		|
- 			 ID_AA64PFR1_EL1_THE		|
--			 ID_AA64PFR1_EL1_GCS		|
- 			 ID_AA64PFR1_EL1_MTE_frac	|
- 			 ID_AA64PFR1_EL1_NMI		|
- 			 ID_AA64PFR1_EL1_SME		|
-diff --git a/arch/arm64/kvm/sys_regs.c b/arch/arm64/kvm/sys_regs.c
-index 3fc9e47a3c39..16311d87661b 100644
---- a/arch/arm64/kvm/sys_regs.c
-+++ b/arch/arm64/kvm/sys_regs.c
-@@ -2192,10 +2192,12 @@ static u64 sanitise_id_aa64pfr1_el1(const struct kvm_vcpu *vcpu, u64 val)
- 	      SYS_FIELD_GET(ID_AA64PFR0_EL1, RAS, pfr0) == ID_AA64PFR0_EL1_RAS_IMP))
- 		val &= ~ID_AA64PFR1_EL1_RAS_frac;
- 
-+	if (!system_supports_gcs())
-+		val &= ~ID_AA64PFR1_EL1_GCS;
-+
- 	val &= ~ID_AA64PFR1_EL1_SME;
- 	val &= ~ID_AA64PFR1_EL1_RNDR_trap;
- 	val &= ~ID_AA64PFR1_EL1_NMI;
--	val &= ~ID_AA64PFR1_EL1_GCS;
- 	val &= ~ID_AA64PFR1_EL1_THE;
- 	val &= ~ID_AA64PFR1_EL1_MTEX;
- 	val &= ~ID_AA64PFR1_EL1_PFAR;
-@@ -3403,7 +3405,6 @@ static const struct sys_reg_desc sys_reg_descs[] = {
- 				     ~(ID_AA64PFR1_EL1_PFAR |
- 				       ID_AA64PFR1_EL1_MTEX |
- 				       ID_AA64PFR1_EL1_THE |
--				       ID_AA64PFR1_EL1_GCS |
- 				       ID_AA64PFR1_EL1_MTE_frac |
- 				       ID_AA64PFR1_EL1_NMI |
- 				       ID_AA64PFR1_EL1_RNDR_trap |
+diff --git a/tools/testing/selftests/kvm/arm64/get-reg-list.c b/tools/testing/selftests/kvm/arm64/get-reg-list.c
+index 912590f9b0c2..993c137e4e4c 100644
+--- a/tools/testing/selftests/kvm/arm64/get-reg-list.c
++++ b/tools/testing/selftests/kvm/arm64/get-reg-list.c
+@@ -42,6 +42,12 @@ struct feature_id_reg {
+ static struct feature_id_reg feat_id_regs[] = {
+ 	REG_FEAT(TCR2_EL1,	ID_AA64MMFR3_EL1, TCRX, IMP),
+ 	REG_FEAT(TCR2_EL2,	ID_AA64MMFR3_EL1, TCRX, IMP),
++	REG_FEAT(GCSPR_EL0,	ID_AA64PFR1_EL1, GCS, IMP),
++	REG_FEAT(GCSPR_EL1,	ID_AA64PFR1_EL1, GCS, IMP),
++	REG_FEAT(GCSPR_EL2,	ID_AA64PFR1_EL1, GCS, IMP),
++	REG_FEAT(GCSCRE0_EL1,	ID_AA64PFR1_EL1, GCS, IMP),
++	REG_FEAT(GCSCR_EL1,	ID_AA64PFR1_EL1, GCS, IMP),
++	REG_FEAT(GCSCR_EL2,	ID_AA64PFR1_EL1, GCS, IMP),
+ 	REG_FEAT(PIRE0_EL1,	ID_AA64MMFR3_EL1, S1PIE, IMP),
+ 	REG_FEAT(PIRE0_EL2,	ID_AA64MMFR3_EL1, S1PIE, IMP),
+ 	REG_FEAT(PIR_EL1,	ID_AA64MMFR3_EL1, S1PIE, IMP),
+@@ -504,6 +510,9 @@ static __u64 base_regs[] = {
+ 	ARM64_SYS_REG(3, 0, 2, 0, 1),	/* TTBR1_EL1 */
+ 	ARM64_SYS_REG(3, 0, 2, 0, 2),	/* TCR_EL1 */
+ 	ARM64_SYS_REG(3, 0, 2, 0, 3),	/* TCR2_EL1 */
++	ARM64_SYS_REG(3, 0, 2, 5, 0),	/* GCSCR_EL1 */
++	ARM64_SYS_REG(3, 0, 2, 5, 1),	/* GCSPR_EL1 */
++	ARM64_SYS_REG(3, 0, 2, 5, 2),	/* GCSCRE0_EL1 */
+ 	ARM64_SYS_REG(3, 0, 5, 1, 0),	/* AFSR0_EL1 */
+ 	ARM64_SYS_REG(3, 0, 5, 1, 1),	/* AFSR1_EL1 */
+ 	ARM64_SYS_REG(3, 0, 5, 2, 0),	/* ESR_EL1 */
+@@ -521,6 +530,7 @@ static __u64 base_regs[] = {
+ 	ARM64_SYS_REG(3, 0, 13, 0, 5),	/* ACCDATA_EL1 */
+ 	ARM64_SYS_REG(3, 0, 14, 1, 0),	/* CNTKCTL_EL1 */
+ 	ARM64_SYS_REG(3, 2, 0, 0, 0),	/* CSSELR_EL1 */
++	ARM64_SYS_REG(3, 3, 2, 5, 1),	/* GCSPR_EL0 */
+ 	ARM64_SYS_REG(3, 3, 10, 2, 4),	/* POR_EL0 */
+ 	ARM64_SYS_REG(3, 3, 13, 0, 2),	/* TPIDR_EL0 */
+ 	ARM64_SYS_REG(3, 3, 13, 0, 3),	/* TPIDRRO_EL0 */
+@@ -742,6 +752,8 @@ static __u64 el2_regs[] = {
+ 	SYS_REG(VTTBR_EL2),
+ 	SYS_REG(VTCR_EL2),
+ 	SYS_REG(VNCR_EL2),
++	SYS_REG(GCSCR_EL2),
++	SYS_REG(GCSPR_EL2),
+ 	SYS_REG(HDFGRTR2_EL2),
+ 	SYS_REG(HDFGWTR2_EL2),
+ 	SYS_REG(HFGRTR2_EL2),
 
 -- 
 2.47.3
