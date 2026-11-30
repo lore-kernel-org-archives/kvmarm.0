@@ -1,76 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796063402;
-	b=tLhYTPEYBTO4dXQ00I47q6bdKtnnegSCHOnZsBkyZNDMAbUlXS32aKHR+1q4DGZlcfzE
-	 fPNw765/eDDb5cko68vl7leYgnm+q8hbKf+QBsRipk4TiGyEYDzqp8P9FTXfG1k8y1IkY
-	 3HW51pHDxHrLoefCIuqMOC3FJcD4PTFXVVtC6ABgezH6jpQFn2PqTJgXp21HVNhHhZ7lB
-	 hiKpZfuYOjprVBWrDHp0ToqLkUJXZrDm0ky6glzUW212B7uQBg5v4N+Vr2sXV8YDN7MAX
-	 4zd0h74H1dK0TYyy6V5GeCrzyKHxbgpe21NyhWEKxbkKN6Ks54HzMb6paAdnQ4FNlcQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796063402;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding;
-	bh=TzraQdW/D4wUYHP0l3BdHGNdMrzcOkRpDKi09QGbTv4=;
-	b=g7GiNs4GAJ8IAScyjrjhlwewROXpiQCAQE/4YnFU6SHAmLVnNnVS0KPrpMXxJCehBe0C
-	 eF0r9qyGIBe/f+v5lu3GlVU/cdEWOlnk6W0ku2qd0Mtb/KPeBhiAe3YYSOLty/VCFadNi
-	 oqZcYMRuWbq6YQhaB0PSRTYUluZqjVXAntd2s/zh4+0BHqkkx3gEgb3FrA00OSjv5SmIe
-	 sm5V896NA0eY17Z9nUExIc5I84raWQytnpXYzkgyVLXLOGVv9TRjFveZnrsKN0utOgYQP
-	 rf+HglyMgu/8pxvqxxDKVMdQ281m2maQBIulN35YG8fNcg99OV7MmGQAyIdIvP19bkQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=R+T9WQMI;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 42BDC606A32F
-	for <kvmarm@lists.linux.dev>; Mon, 30 Nov 2026 18:30:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42BDC606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.45
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796064596;
+	b=f7HQvii7JvNAzcxx2emDILxwZT2TrodiPaegzXELTbMADbVEzgAEy10qHCZh0WxoqHUs
+	 u9pVl+SxhFC5OIgr5HSFdezO20oNCTGe050pw4r0q2JFLuwnX1hYLWzys6BSTX/IPaNoF
+	 WkWHt9Zy7/bMAW14e+FKrDCZSTYH/6Dv+1S55C+1Q+T11/rYzFoSfW28par4FjslkDm0p
+	 Q21fUxiEnyLJRoem76mPg8urvIklETO41CoHuYzj75It8/EmIDaQOeAxf15gf2+vwUdV3
+	 qHD8TuMfsSvn8wdY5/1WytyD73Vn4+IlNjIjq7Uj/vtO1EzaKhhHByuzBk1PU9Rkz6A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796064596;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:In-Reply-To:References:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=gvuEUBdlnCtguS6+JFfoCzSWlGLWwZSqU6Iun+obYgM=;
+	b=n6y1qOC5r11uJSTCgrrRszZauOxJnYuSW1IBZVRf3G/yHq1dgbgfoTi7SJP+FXhDmNY8
+	 lXNHMhYaPVo1KYDBrytWo798hZLGCPbZp0bemoDiW5cdrpxzUT5Qu9x351Ccei4Q697Nh
+	 0HBphMd18FF+7en/wHoxbb8nm+LT5DVwUCsX+mDfPTjP9NwBMAk4wV0W87CYaY6byNTas
+	 iUzLiN+VY/yCnolx5DkYBZMOT9d7LsPaYrR14C9yUXLxqWmJppG6bwwK+HfFadldYf9C2
+	 9C6ehhTL8484VP8drFzxyXyTAzUr4TWM5RY153KiyLfc5yPzZSMDTEZC3DCvqckFffQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=certik.com;
+	spf=pass smtp.mailfrom=certik.com;
+	dkim=pass header.d=certik.com header.i=@certik.com header.a=rsa-sha256 header.s=google header.b=QnHIHD8j;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.45
+Received: from mail-yx1-f45.google.com (mail-yx1-f45.google.com [74.125.224.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A13E606A31C
+	for <kvmarm@lists.linux.dev>; Mon, 30 Nov 2026 18:49:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A13E606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=certik.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=certik.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=R+T9WQMI
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 3EC031595;
-	Mon, 30 Nov 2026 10:29:57 -0800 (PST)
-Received: from LeoBrasDK.cambridge.arm.com (LeoBrasDK.cambridge.arm.com [10.2.212.21])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id C93683F86F;
-	Mon, 30 Nov 2026 10:29:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796063400; bh=csxIz7e+JVyFTWjKR1n4x1WQ6+39aWC9exaqHRPW7y0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=R+T9WQMIqYip3+4maOLMBIil8cl9lr7nM8GnynsTrG+UJM0Z4m3fcNUGJD/0Srrlk
-	 o5MD+q5fPxyjE/HeLKbFI13+g9k9THfdMnz4UnkThAs311HRssA+wjccTPgsGsV+Jd
-	 d5t2P+k2OTIqZ75rvc6kfm7Acdk1s3BURLD8VlfQ=
-From: Leonardo Bras <leo.bras@arm.com>
-To: Usama Arif <usama.arif@linux.dev>
-Cc: Leonardo Bras <leo.bras@arm.com>,
-	ljs@kernel.org,
-	maz@kernel.org,
-	oupton@kernel.org,
-	fuad.tabba@linux.dev,
-	joey.gouly@arm.com,
-	seiden@linux.ibm.com,
-	suzuki.poulose@arm.com,
-	yuzenghui@huawei.com,
-	catalin.marinas@arm.com,
-	will@kernel.org,
-	mark.rutland@arm.com,
-	kvmarm@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	riel@surriel.com,
-	shakeel.butt@linux.dev,
-	kernel-team@meta.com,
-	rkeilty@meta.com,
-	atish.patra@linux.dev,
-	dgreid@meta.com
-Subject: Re: [PATCH v2] KVM: arm64: Size the stage-2 memcache from kvm_mmu_cache_min_pages()
-Date: Mon, 30 Nov 2026 18:29:48 +0000
-Message-ID: <aw3AnC5-mg-do28R@LeoBrasDK>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <73b7f0a4-9cee-4fad-ae61-667dafd035f9@linux.dev>
-References: <20261130143039.867874-1-usama.arif@linux.dev> <aw2VqAAs4yhdeqY7@LeoBrasDK> <73b7f0a4-9cee-4fad-ae61-667dafd035f9@linux.dev>
+	dkim=pass (1024-bit key, unprotected) header.d=certik.com header.i=@certik.com header.a=rsa-sha256 header.s=google header.b=QnHIHD8j
+Received: by mail-yx1-f45.google.com with SMTP id 956f58d0204a3-67da564d9f2so13990032d50.1
+        for <kvmarm@lists.linux.dev>; Mon, 30 Nov 2026 10:49:55 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796064594; cv=none;
+        d=google.com; s=arc-20260327;
+        b=oOGXRlvCWi0pF7lmzGn+I9AzvTjiyUPqyakVYh2WQGtIw7xCVEix3XAqU4zwRAuvEe
+         LT+5z6h5Rp/AWE+lRjJAfxiuLCjOcWFZQPaboW38MvPAGzsSos1Kh/YmpVgKA0rIkPcX
+         Yjbhk+2Q7Z2qcKPtV8zuuH7596qWokeGSMxN84VVXa5mJw+nlIsB4InMdN79xQUl7L9T
+         FsxXQsXJXsXCkkt7RE0WhCdWVPjqIZNcRmyMRoSljAAHI/585pvxXHB0/WKamsGQ5LfN
+         QYt6a2xhyYVgC+sMCU6+vBDm5MU4R5/FYq5IolL3r0qOGOuRbfPnjFft8awKCgrP4G7X
+         ibOQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:references:in-reply-to
+         :mime-version:dkim-signature;
+        bh=gvuEUBdlnCtguS6+JFfoCzSWlGLWwZSqU6Iun+obYgM=;
+        fh=uGOZvyrgn0IqdgrUDXnwyY5tIyvAr7ILrd/7Z0wlTM0=;
+        b=GGPP2zo8p1w9wVzFiWNVmCetq42+N39Gao37+yrR6s8Eu5SodzgxV2a3JKnBJJX8xJ
+         LO/NYOMMJiTh6gW/my3wlCFQPatPX4tQ4pNXo5OmVucL72LFb614iDwxkEsaBL6etg9a
+         XiE8vJd8vAYQyog1Xcd9vzle8oyHtwf2HMAcpMnccHKOX3bbm5U7bZPH9Y5+EajwJdHG
+         3ovHBzZCgTdBhFUcbxtnW8tzsEirKcaTPpvIdTpIm4JeqIViJRRcx6dWpk5PukDRu+Kk
+         a8vNCfhPLzPnSuno6NQ1AUM8qyKEuK7DaGhFmZdIp1vb4PEFLpQpKBNbV1YNgjxtClwa
+         CmKA==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=certik.com; s=google; t=1796064594; x=1796669394; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:references
+         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=gvuEUBdlnCtguS6+JFfoCzSWlGLWwZSqU6Iun+obYgM=;
+        b=QnHIHD8jxNkCyG7m6cctx0hgxv5XgsbdB6G+fKt3qSr6mHmHsdXLxV5txuSHe0QZMZ
+         or21Cy8PdePvpvcPEABnxVA4yWHoG0PUpAO4+wpaEHTh9uoT/B+H5X2/191fLhyhsUW7
+         CadPZQbzvOiu0CoupMHd8pDYURM6Sqejgrn5Q=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796064594; x=1796669394;
+        h=content-type:cc:to:subject:message-id:date:from:references
+         :in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=gvuEUBdlnCtguS6+JFfoCzSWlGLWwZSqU6Iun+obYgM=;
+        b=mZ8+znsF7tizouSQVJZ2emjLhpZ1xAj9/uN8aGe2N/ZzH92qZBRpRIzCv4tNK3CDX7
+         6dEX/qzObqornpxHo6jNpOFyH+g8oiHin1Z4L6SM55GB9PWW+m0NMmnUkWxo4xcpUh2F
+         G8+fRD2SQmfrDAjTZYda69yzDosjABLGIgom/Evb/1cK8NLuBeis+NZMClQcag+Wr7AD
+         qpPnrmea+KH+bPFud0Pyr/qzjdg7RvgG41LqaGkhEuakE3x0+XKcv6wYeUixzMEkeDaZ
+         ddfIcwSQ9G8y7vrhZ87LpRuquT34UaBB7w1MsmOUGWIjhjiyDa7UzeVZASq/huuT+zUT
+         6cOA==
+X-Forwarded-Encrypted: i=1; AL+hErE24U2k06hfndulogoRdH6fvw6bTDELmBmBSlpMdJHCvij8jNYDFJcGv6XJ9lrO0x1NZHlwMyw=@lists.linux.dev
+X-Gm-Message-State: APuU4Z/+ASXhlMq7N6f+eJMP9wUuEnKyQ0bAhzSv67LDleMLatMkvfid
+	djN1IxJioni+vtrUY6zfKJWxYU+PEy2sfizAcBdpr5u0OYw5aQf9v361m88CfewfdtDklgeIspz
+	g7l/nM3c6JNEnHaMEzxcoDk+ouxNUnEFMhaQoHpeMhA==
+X-Gm-Gg: AZFdTZerSBYeR3PW58g86VjQEuel+uVd4NZaqNONER4sGRB7Nj7xQPaE+wANcXci69t
+	MggDZx/zLtZFmiRsErUSmvwvW5jZX1gDnedrf265dIjEwmgYggDr7uarrGtB6CpLeTmm5cQvCRq
+	/8vGua3s5XsLq8l2mtgV+6a4+/gKbR/Eo3wAEDFeXk3gJpijAah6CqHBTjnOCWSfQPnaSB6YyVD
+	gS7sbIvBqYT0j1FKwkRLFqf6gjPVdX/dwFYnrMw2U1p7NKNCwdpvH8wWcinB9qANQn8Lq49TrrI
+	Ga6OkOhbGoaDf35LVnNf+Iu8cXcB+1JtXjomSD4vDbxg0pKGi58vfssDiBSbF7VcCzkqXLr7MK8
+	kkTNgnobFrdKCWBNzhAznB7a1bW91ADRE86m2Qc/wVztX9H7gm2qEFaM+QQKjtOWcHmMx4dlhZ+
+	oCfzWHiEq41xsZvb5OtYxV5aav6zxD6/h6wX9Jm8mz5KMMHf7sHQw8BcPLBXjs3l2gg+Di+TpUD
+	y8ytU8iNfyLiXduAbNwStvyz9YX3B/iozpS
+X-Received: by 2002:a05:690e:12c6:b0:67d:b4d7:6351 with SMTP id
+ 956f58d0204a3-67df44b86fbmr16345498d50.95.1796064594467; Mon, 30 Nov 2026
+ 10:49:54 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Mon, 30 Nov 2026 10:49:53 -0800
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -80,161 +104,109 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
+In-Reply-To: <86ik1exm5h.wl-maz@kernel.org>
+References: <20261128-vgic-66-v1-1-42c9b298dd47@certik.com> <86ik1exm5h.wl-maz@kernel.org>
+From: Dickson Wu <dickson.wu@certik.com>
+Date: Mon, 30 Nov 2026 10:49:53 -0800
+X-Gm-Features: Aa3M54rDwGRzAInxAhiQAv6xo5ZGhhZTfqsJbVRiQEzzQ5AE0LkrS-vz9_afrdA
+Message-ID: <CAFaZ9eqn8egtLDD5L-ARiYyr=Buv_8ZzYdrobdTNt7g41H=EpQ@mail.gmail.com>
+Subject: Re: [PATCH 6.6.y] KVM: arm64: vgic-v3: take an LPI reference in vgic_v3_save_pending_tables
+To: Marc Zyngier <maz@kernel.org>
+Cc: stable@vger.kernel.org, Qihang <q.h.hack.winter@gmail.com>, 
+	Oliver Upton <oupton@kernel.org>, kvmarm@lists.linux.dev, 
+	linux-arm-kernel@lists.infradead.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Mon, Nov 30, 2026 at 05:31:19PM +0000, Usama Arif wrote:
-> 
-> 
-> On 30/11/2026 07:26, Leonardo Bras wrote:
-> > On Mon, Nov 30, 2026 at 06:30:39AM -0800, Usama Arif wrote:
-> >> When fewer than kvm_mmu_cache_min_pages() pages are left, a stage-2
-> >> fault that may need new tables refills the vCPU's memcache to
-> >> KVM_ARCH_NR_OBJS_PER_MEMORY_CACHE, 40 on arm64. A map allocates at most
-> >> one table per level below the preallocated root, which is
-> >> kvm_mmu_cache_min_pages() and at most 3 pages. Only vCPU destruction
-> >> frees the memcache, so whatever a refill leaves unused stays allocated:
-> >> up to 2.5 MiB per vCPU with 64 KiB pages. On a 64 KiB host running 101
-> >> VMs with 4 vCPUs and 1 GiB each, the memcaches held 986 MiB, against
-> >> 25 MiB of stage-2 tables in use.
-> >>
-> >> Size the memcache at twice the largest kvm_mmu_cache_min_pages() of the
-> >> VM's stage-2s instead,
-> > 
-> > Why 2? New heuristic to replace the current one? :P
-> > 
-> > But really, do you have any performance numbers for 1, 2 and 4+ worst-case 
-> > block split maps? That would be good to have as a reason for picking a 
-> > multiplier.
-> > 
-> 
-> 2 is the smallest multiple that does what Marc asked for on v1, a
-> capacity that covers more than one mapping per top-up [1].
-> 
-> I put numbers in the commit message below and in [2] for using 
-> a fixed value of 40 vs 2 x kvm_mmu_cache_min_pages() and didnt see a
-> regression so didnt see a reason to test other multipliers, as that would
-> just be wasting memory without any performance benefits?
+On Mon, Nov 30, 2026 at 05:30 PM, Marc Zyngier wrote:
+> You need to add a lot more about the way you have massaged the
+> original patch and why it actually workds, because there isn't any of
+> this commit message that holds anymore.
 
-You tested for 2x, I asked if you also tested 1x, 2x, 4x, and so on.
+Agreed. 6.6 has no lpi_xa, so the upstream text describes code that
+isn't there. v2 will describe the list-based version and why it's
+safe: the reference held across the unlocked guest accesses, and how
+the next entry is picked up under lpi_list_lock before that reference
+is dropped.
 
-I am not 100% sure Marc asked for a multiple like that, but even if it was, 
-he seems to be worried about performance on block splitting and re-faulting 
-(as you tested). Having 1x, 2x and 4x at least would help us better 
-understand the kind of impact that would have.
+> Then this code was never exercised. Unfortunately, merging untested
+> code in this area is probably just as bad than leaving the bug
+> unpatched. You really want to at the very least perform a live
+> migration of a guest and verify that it works.
 
-> 
-> >> so that each refill covers at least two
-> >> worst-case maps. With NV, the vCPU's memcache also feeds the shadow
-> >> stage-2s, and a memcache's capacity can't change once used, so record
-> >> the largest value as each stage-2 is initialised. The VM's stage-2 is
-> >> set up at VM creation and the first shadow stage-2s by the first
-> >> KVM_ARM_VCPU_INIT, before any vCPU can fault, and later shadow stage-2s
-> >> have the same size. kvm_phys_addr_ioremap()'s temporary memcache uses
-> >> the same capacity, so arm64 no longer uses the value of
-> >> KVM_ARCH_NR_OBJS_PER_MEMORY_CACHE.
-> >>
-> >> With a 48-bit IPA, the capacity is 4 pages with 16 KiB and 64 KiB pages
-> >> and 6 with 4 KiB pages; with the default 40-bit IPA, 2 and 4. On the
-> >> host above and on a production host also running 101 VMs with 4 vCPUs
-> >> each, both with 64 KiB pages and 48-bit IPA VMs:
-> >>
-> >>                      memcaches                saved
-> >>                      before      after
-> >>   host above         986 MiB     81 MiB       905 MiB
-> >>   production host    869 MiB     <= 101 MiB   >= 768 MiB
-> >>
-> >> A memcache now refills at most once every two tables, as a capacity of
-> >> 4 does with 4 KiB pages and a 48-bit IPA. Measured that way, per fault
-> >> for the median vCPU, one VM at a time:	
-> >>
-> >>                                         40           4
-> >>   2M blocks split under dirty logging   4.9-5.1 us   4.9-5.0 us
-> >>   1G block split, then refaulted        2.7-2.8 us   2.8 us
-> >>   every fault allocating a table        4.0-4.1 us   3.7-4.1 us
-> >>
-> > 
-> > Would be nice to have numbers for 16k and 64k as well, as longer tables 
-> > may just in case longer tables have different impact. If you run them, 
-> > please share the numbers for the whole operation, instead of a per-fault 
-> > version, as well as which code you used to test this, so people can 
-> > reproduce if they want. 
-> > 
-> 
-> I tested above with 4K, 16K and 64K base pages and the numbers are
-> similar, i.e. no regression found.
-> 
-> Full disclosure, the benchmark was generated by LLM and I didn't
-> want to put LLM crap in reply, but I can share the raw results and
-> benchmark if you would like.
+Fair. Please drop this version. I'll only send v2 after live-migrating
+a guest with an ITS and mapped LPIs on the patched 6.6 kernel, with the
+pending tables saved and restored, and I'll say exactly what ran.
 
-I think it's now even more important that we see the tests, as the 
-LLM-generated one could be measuring stuff wrong.
+Thanks,
+Dickson
 
-Also, the results are important, mainly if they are composed with the 
-multiplier in the previous comment.  
-
-> 
-> >> Suggested-by: Marc Zyngier <maz@kernel.org>
-> >> Signed-off-by: Usama Arif <usama.arif@linux.dev>
-> >> ---
-> >>  arch/arm64/include/asm/kvm_host.h |  2 ++
-> >>  arch/arm64/kvm/mmu.c              | 19 +++++++++++++++----
-> >>  2 files changed, 17 insertions(+), 4 deletions(-)
-> >>
-> >> diff --git a/arch/arm64/include/asm/kvm_host.h b/arch/arm64/include/asm/kvm_host.h
-> >> index 97332ffcb1300e..e96c6208686240 100644
-> >> --- a/arch/arm64/include/asm/kvm_host.h
-> >> +++ b/arch/arm64/include/asm/kvm_host.h
-> >> @@ -413,6 +413,8 @@ enum kvm_arm_vm_flavor {
-> >>  
-> >>  struct kvm_arch {
-> >>  	struct kvm_s2_mmu mmu;
-> >> +	/* Capacity of the vCPU stage-2 memcaches */
-> >> +	int mmu_page_cache_capacity;
-> > 
-> > Why add a new struct member here, if you could instead use your 
-> > (MULTIPLIER * kvm_mmu_cache_min_pages(mmu) when you need it?
-> > 
-> > You are already calculating kvm_mmu_cache_min_pages() anyway, so it's just 
-> > one extra operation, see below...
-> 
-> Because a memcache has to be topped up with the same capacity every
-> time, and with NV the vCPU's memcache is topped up for more than one
-> stage-2.
-
-Ah, I see, the cache is the same based on a vcpu, and the S2_mmu depend on 
-it being either the canonical mmu or a nested one. I had previously misread 
-and thought that you were saving the capacity at the s2_mmu instead of 
-kvm_arch.
-
-I still think there is a better way of doing this, maybe calculating the 
-maximum levels a current pagesize could have.
-
-Somethink like:
-	capacity = VTCR_EL2_SL0_TO_LVLS(0b10);
-
-Since a guest never have a smaller pagesize, this could be safe, and ends 
-up being compile-time as well.
-
-[...]
-> 
-> I tried your MULTIPLIER * min_pages version under QEMU with
-> kvm-arm.mode=nested: 4K pages, an IPA limit of 52 bits, and a 40-bit
-> IPA VM whose L1 runs an L2. In all six runs, across two tests, L2's
-> first fault that needs a refill hits that WARN_ON_ONCE() and KVM_RUN
-> fails with EIO.
-
-Out of curiosity, is it fully KVM, or are you using QEMU to emulate a 
-4k-pagesize host?
-
-Is it hitting with which value for MULTIPLIER?
-Ah, you mean based in the version that multiplies  
-kvm_mmu_cache_min_pages(), yeah, as I mentioned above, you were right in 
-not using the min for that.
-
-Thanks!
-Leo
-
-
+On Mon, 30 Nov 2026 17:30:02 +0000, Marc Zyngier <maz@kernel.org> wrote:
+> On Sat, 28 Nov 2026 18:28:30 +0000,
+> Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org> wrote:
+> >
+> > From: Qihang <q.h.hack.winter@gmail.com>
+> >
+> > commit f5b8f203bfc07a5a257dff859e66d2c500f9f509 upstream.
+> >
+> > vgic_v3_save_pending_tables() iterates dist->lpi_xa using xa_for_each()
+> > and dereferences the returned struct vgic_irq in the loop body without
+> > holding a reference on the LPI.
+> >
+> > The xarray iterator only provides temporary RCU coverage while looking up
+> > the current entry. That is not sufficient for this loop body, which reads
+> > fields from struct vgic_irq and performs guest memory accesses before the
+> > iteration completes.
+> >
+> > A concurrent path can trigger this race: the irqfd cached injection path
+> > (vgic_its_inject_cached_translation) obtains a transient LPI reference
+> > via vgic_its_check_cache() without holding kvm->lock, vcpu->mutex,
+> > config_lock, or its_lock. If guest ITS DISCARD then drops the cache and
+> > ITE references under its_lock, the transient inject reference may become
+> > the final one. When vgic_put_irq() drops it, the LPI is erased from
+> > lpi_xa and freed via kfree_rcu(). Meanwhile, vgic_v3_save_pending_tables()
+> > may still hold a stale pointer obtained from the xarray iterator and
+> > dereference it after the RCU grace period completes.
+> >
+> > Fix this by re-fetching each iterated LPI via vgic_get_irq(), which takes
+> > a stable reference, and dropping it with vgic_put_irq() on all paths.
+> > This matches the pattern already used by other lpi_xa iterators in the
+> > vgic ITS code.
+> >
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Qihang <q.h.hack.winter@gmail.com>
+> > Reviewed-by: Marc Zyngier <maz@kernel.org>
+> > Link: https://patch.msgid.link/20260807025534.34125-1-q.h.hack.winter@gmail.com
+> > Signed-off-by: Oliver Upton <oupton@kernel.org>
+> > [ adapted to 6.6.y: pin each LPI under the list lock before use ]
+> > Signed-off-by: Dickson Wu <dickson.wu@certik.com>
+>
+> You need to add a lot more about the way you have massaged the
+> original patch and why it actually workds, because there isn't any of
+> this commit message that holds anymore.
+>
+> > ---
+> > This one never made it to 6.6.y. 6.12.y got it as 4000462866bc, but
+> > 6.6 still keeps LPIs on lpi_list_head rather than the lpi_xa xarray,
+> > so the upstream patch doesn't apply. The backport takes a reference on
+> > each LPI under lpi_list_lock, drops the lock for the guest memory
+> > accesses, then retakes it to step to the next entry and drop the
+> > reference with __vgic_put_lpi_locked(). That's the same idea as
+> > upstream's vgic_get_irq()/vgic_put_irq() pairing.
+> >
+> > Tested on 6.6 (e2bb30811e06): arm64 W=1 build of vgic-v3.o, base vs
+> > patched, no new warnings. Both kernels booted under QEMU TCG with KVM
+> > initialized. The KVM vgic_init selftest fails the same way on both at
+> > memslot deletion, so it doesn't cover this path, and I didn't hit the
+> > race itself. Build and boot only.
+>
+> Then this code was never exercised. Unfortunately, merging untested
+> code in this area is probably just as bad than leaving the bug
+> unpatched. You really want to at the very least perform a live
+> migration of a guest and verify that it works.
+>
+> Thanks,
+>
+> 	M.
+>
+> --
+> Without deviation from the norm, progress is not possible.
