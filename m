@@ -1,76 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796037320;
-	b=R6rKcRwpgXrRwklHF+wrLgzjleL/DxVAok4Ikq5IcJlaohkv0w6GiFBxDIFJr/RBm1Fw
-	 uCAy8O8nOE088Het3cN6hojGAEtzhP6JNImH4r7Jyi6AnytxF5aHz0PP1JaePjj85Mj4m
-	 /4KzZGs+ciCdmfS18VuuFm+ud9i0BVRjV1ZCrVLdOqg9ggNHVu2uZ9YOgdbG1Wvf6MJfQ
-	 xEKvE24/oxplFXS688cwp6SP5mPwGOkxnMcjoOET/+Teyz9GV9TgyehqTdM2YTcGYuL2E
-	 iW7zBCSbEvPXnv/Mi5N9nxyirLrOQslaFTjhTdF0fwPwLMe84TUK0QM7B7XRYrmUWIQ==
+	t=1796040216;
+	b=x2SwHMkLiaVxdaa1nB5ruC3k4RykISp4Djb9M/5lLeMky3oPUBMjKPGHsuhVd9SlI4hG
+	 Y2ZW4KjxCI3q6J4a1kXFLRIWz/115ei8fTMRBykYhihYpycKIsLyrBwE+Jscu30CBMcpn
+	 TMYItqNgGgof1TZak2OyTY3HLEObnJNq+TLFKchDaQz6n5DVF/z5AeIEQwxhkgZ3AMh0m
+	 4RRmIdulYB/eGmhXchNchRz70u0NBQe4WqZXim4Xrg9isDuOOD5MJY6rmht5DW2+Ssxz3
+	 WawqXAJQ+iokcYQ2wgioE+ABjBPjzhTewAv7hKaeCwosvrExOIKaD0xD8mkWkrVsHYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796037320;
-	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
-	 X-SA-Exim-Scanned;
-	bh=s4I8CB6SQ6VWVCaEVlkVtFhPi1qVxh6MUu4Lo2QkjlA=;
-	b=I7lHgIdGTOaxFGp6b6seyTfUBZWhWoGXzNUYJa9zuGEKwmino1ubJh0OvSn53sZ27CCB
-	 ke4EeuWCof+JnJCeiFx/aiWQ2Opt/O9ptq2XrdMAVz8av12W45wgv1/yZruKj3ZzUg4G0
-	 cEgH3fsHi2E9ikbUuQOiALO7bUle+SbFEZcXtnwb72ONAQLkYjuaCQgzv6cIxay62Xcf9
-	 km6lJbLyPpyhBqpId47KCzMcogE8Avmkr/FgJ3T8P1Sc00YSHRwYobu2vf/f3YmhyKz1u
-	 QTF6Fh9pLF0bRqZtOBIiJTKIL0tj26T/LlEgAZDh7oR3+g/6u/L4B+hvZ4aNuaVC14A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796040216;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding;
+	bh=kpLJIfTlpz4wBxLCaRDy0nbTDCDBKZxN7TI1WZryTeo=;
+	b=XEekiKPTbNpos9ePGcl7fHoEyIc/XIcldDOBPLfSwNK57imbPr2zVfqOYe8AvABFdgH6
+	 F1y2OpR2lBl59nv9JIliX+0MQKsyO7eTVfup9cRpTr5Xc29wix+Xx1de2Kif3ALWnCimI
+	 R65vAvLiilOAoDmk/UWukNUyYojbmPAXODBUbqGTdvo4Ev0cUtL6Tl2Edjhpl3FKQqOf7
+	 kY4EQZOVhqhaElplzc8S9FMv1G95QSD96/diOSHe+kJP0YqEY2chTJlNGtWRE3bCjvU8Z
+	 kYQ8RZdX1zKfIw4wIR4UA73GB/icFsclLXmE6RGfHEjNvQ9XV7g7D2tZVIoQRMr/glg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VqQJY6PI;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97B80606A329;
-	Mon, 30 Nov 2026 11:15:20 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Mhjih6Sl;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A5CCF606A31C
+	for <kvmarm@lists.linux.dev>; Mon, 30 Nov 2026 12:03:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5CCF606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VqQJY6PI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C7741F00896;
-	Mon, 30 Nov 2026 11:15:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796037320;
-	bh=s4I8CB6SQ6VWVCaEVlkVtFhPi1qVxh6MUu4Lo2QkjlA=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=VqQJY6PIVumEFTTH3BuhbEfdm/jjUsOiurwRauu0wS9euZEfUHP2q1aoK0YHenwTE
-	 oosB9aAbzznuG0cL+8/XTag3Oub58P5Iw34X/evs3tShvspMjbDfhtmZPEsY4L1nvl
-	 4IXs2zSoWciw+lLpI4CbHjNACu8sbcJoj2b/E7BaL3WRDCJ64MRYZ3vKocdvlfSGub
-	 j3tMaGwonwcwBCkQfJLLPvWcTVJSa4EuJFH1elaRWprtxkk8/vp1gNI11IwKvGgqxc
-	 czZ1PQ1MAOH/AguHU6D42jQZKK7ZmqisBjlDChk/XXd3uS8H91Bfid65gzNrExmIvC
-	 JJGqKF2rJOjvg==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xXzLp-00000004z8A-3RRo;
-	Mon, 30 Nov 2026 11:15:17 +0000
-Date: Mon, 30 Nov 2026 11:15:17 +0000
-Message-ID: <86jyluy3i2.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Vincent Donnefort <vdonnefort@google.com>
-Cc: oupton@kernel.org,
-	kvmarm@lists.linux.dev,
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Mhjih6Sl
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 9FE9D1650;
+	Mon, 30 Nov 2026 04:03:31 -0800 (PST)
+Received: from LeoBrasDK.cambridge.arm.com (LeoBrasDK.cambridge.arm.com [10.2.212.21])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 68AB13F7D8;
+	Mon, 30 Nov 2026 04:03:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796040214; bh=lbsanBmOFMTCV/luC08vrWE8KIhLhLmRM26Bo/lX9BQ=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=Mhjih6SlRrOUipgy24rCZV2UFvGcfsob9Opls0ILm9yiMlDI3so8k5SAo+WXKgQ82
+	 TezWTxA+BxrBMOYDss5SPfdvHquhEMU5VQRN0/YYsPfbpPhkshBmgEqEOPzwORvQoB
+	 WCTTKjKkuVlbCFzaW2CHHYZtT+1L/FvEFyMZh4Bw=
+From: Leonardo Bras <leo.bras@arm.com>
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: Leonardo Bras <leo.bras@arm.com>,
+	Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Christoffer Dall <christoffer.dall@linaro.org>,
+	Jintack Lim <jintack.lim@linaro.org>,
+	Wei-Lin Chang <weilin.chang@arm.com>,
 	linux-arm-kernel@lists.infradead.org,
-	joey.gouly@arm.com,
-	seiden@linux.ibm.com,
-	suzuki.poulose@arm.com,
-	yuzenghui@huawei.com,
-	catalin.marinas@arm.com,
-	will@kernel.org,
-	kernel-team@android.com,
-	fuad.tabba@linux.dev,
+	kvmarm@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Usama Arif <usama.arif@linux.dev>,
 	stable@vger.kernel.org
-Subject: Re: [PATCH v1] KVM: arm64: Use CNTPCT_EL0 for hyp trace clock
-In-Reply-To: <aw1BNG-g5fAkN4l0@google.com>
-References: <20261127212743.1139739-1-vdonnefort@google.com>
-	<86se0lxpti.wl-maz@kernel.org>
-	<aw1BNG-g5fAkN4l0@google.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+Subject: Re: [PATCH] KVM: arm64: Top up the mmu memcache on user fault for NV
+Date: Mon, 30 Nov 2026 12:03:25 +0000
+Message-ID: <aw1mDe8J1w3C6EE2@LeoBrasDK>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <awl76RV-OOU7i0xm@gremlin>
+References: <20261126-fix-nv-cache-topup-v1-1-a22c936872fe@kernel.org> <awlwTGHVjoO72YFw@LeoBrasDK> <awl76RV-OOU7i0xm@gremlin>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -79,89 +77,76 @@ List-Subscribe: <mailto:kvmarm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: vdonnefort@google.com, oupton@kernel.org, kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, kernel-team@android.com, fuad.tabba@linux.dev, stable@vger.kernel.org
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
 
-On Mon, 30 Nov 2026 09:26:12 +0000,
-Vincent Donnefort <vdonnefort@google.com> wrote:
+On Fri, Nov 27, 2026 at 01:09:11PM +0000, Lorenzo Stoakes (ARM) wrote:
+> On Fri, Nov 27, 2026 at 11:58:04AM +0000, Leonardo Bras wrote:
+> > On Thu, Nov 26, 2026 at 05:28:29PM +0000, Lorenzo Stoakes (ARM) wrote:
+> > > The S2 user fault path tops up the MMU memcache (used for page table
+> > > pre-allocation as the point at which page tables are installed may not
+> > > allocate) except when:
+> > >
+> > > * It's a permission fault AND
+> > > * dirty page logging is disabled AND
+> > > * pKVM is disabled
+> > >
+> > > At which point it is assumed no page table will be allocated.
+> > >
+> > > However nested virtualisation adds another edge case - the mapping size of
+> > > a shadow S2 is clamped to that of the guest's own S2. If the guest
+> > > hypervisor replaces a block mapping with a table, a permission fault on the
+> > > shadow block has to be mapped at PAGE_SIZE, which requires a page table to
+> > > collapse the block into.
+> >
+> > Can you please expand on how would that happen?
+> >
+> > IIUC when a guest hypervisor replaces a block mapping with a table, it
+> > calls a tlbi in the range, and L0 will trap and remove the Shadow S2 entry,
+> > then next access shouldn't be a permission but a translation fault.
+> >
+> > What am I missing?
 > 
-> On Sat, Nov 28, 2026 at 09:34:01AM +0000, Marc Zyngier wrote:
-> > On Fri, 27 Nov 2026 21:27:43 +0000,
-> > Vincent Donnefort <vdonnefort@google.com> wrote:
-> > > 
-> > > trace_hyp_clock() reads the virtual counter (CNTVCT_EL0). Under nVHE
-> > > (and pKVM without hVHE), loading a guest with a non-zero offset applies
-> > > that offset to CNTVCT_EL0, corrupting the trace timestamps. Use
-> > > CNTPCT_EL0 instead.
-> > 
-> > pKVM mandates CNTVOFF_EL2 being 0. Has that changed?
-> > 
-> > > 
-> > > Cc: stable@vger.kernel.org
-> > > Fixes: b22888917fa4 ("KVM: arm64: Sync boot clock with the nVHE/pKVM hyp")
-> > > Reported-by: Fuad Tabba <fuad.tabba@linux.dev>
-> > > Signed-off-by: Vincent Donnefort <vdonnefort@google.com>
-> > > ---
-> > >  arch/arm64/kvm/hyp/nvhe/clock.c | 2 +-
-> > >  arch/arm64/kvm/hyp_trace.c      | 4 ++--
-> > >  2 files changed, 3 insertions(+), 3 deletions(-)
-> > > 
-> > > diff --git a/arch/arm64/kvm/hyp/nvhe/clock.c b/arch/arm64/kvm/hyp/nvhe/clock.c
-> > > index f3e2619db4e4..ea4412e6737c 100644
-> > > --- a/arch/arm64/kvm/hyp/nvhe/clock.c
-> > > +++ b/arch/arm64/kvm/hyp/nvhe/clock.c
-> > > @@ -54,7 +54,7 @@ u64 trace_hyp_clock(void)
-> > >  	u64 bank = smp_load_acquire(&clock->cur);
-> > >  	u64 cyc, ns;
-> > >  
-> > > -	cyc = __arch_counter_get_cntvct() - clock->data[bank].epoch_cyc;
-> > > +	cyc = __arch_counter_get_cntpct() - clock->data[bank].epoch_cyc;
-> > >  
-> > >  	if (likely(cyc < clock->data[bank].cyc_overflow64)) {
-> > >  		ns = cyc * clock->data[bank].mult;
-> > > diff --git a/arch/arm64/kvm/hyp_trace.c b/arch/arm64/kvm/hyp_trace.c
-> > > index b9404496f977..06d6bd7aeac7 100644
-> > > --- a/arch/arm64/kvm/hyp_trace.c
-> > > +++ b/arch/arm64/kvm/hyp_trace.c
-> > > @@ -510,8 +510,8 @@ int __init kvm_hyp_trace_init(void)
-> > >  			per_cpu(timer_unstable_counter_workaround, cpu);
-> > >  
-> > >  		if (IS_ENABLED(CONFIG_ARM_ARCH_TIMER_OOL_WORKAROUND) &&
-> > > -		    wa && wa->read_cntvct_el0) {
-> > > -			pr_warn("hyp trace can't handle CNTVCT workaround '%s'\n", wa->desc);
-> > > +		    wa && wa->read_cntpct_el0) {
-> > > +			pr_warn("hyp trace can't handle CNTPCT workaround '%s'\n", wa->desc);
-> > >  			return -EOPNOTSUPP;
-> > >  		}
-> > >  	}
-> > > 
-> > 
-> > This is a bad idea. Virtualising the physical counter is extremely
-> > expensive, while the virtual counter is basically free. On top of
-> > that, nVHE is a dried up turd we shouldn't invest any effort into.
-> > 
-> > I can see two options: disabling trace on nVHE altogether (my
-> > favourite one, because let's face it, *nobody* is using pKVM on that),
-> > or reset CNTVOFF_EL2 to 0 across the read of the counter when on nVHE.
-> > 
-> > 	M.
-> > 
-> > -- 
-> > Without deviation from the norm, progress is not possible.
+> That's a great point, actually :)
 > 
-> I am more than happy with nuking the nVHE support, getting rid of it should
-> simplify a lot hyp_trace.c. 
+> But nothing really enforces that L1 does that for sure, even a bug could produce
+> that, and you really want to avoid the host getting in bother in that case.
+> 
+> (The host kernel has to behave properly no matter what guests do).
 
-Can we nuke nVHE support from pKVM entirely? ARMv8.1 was released in
-2014, and it is high time we start moving forward. ARMv8.0 HW can
-still use KVM as initially intended (without paying the cost of S2 on
-the host).
+Oh right, there can be malfunctioning guests :)
 
-	M.
+> 
+> I was able to (get claude to) repro this easily.
+> 
+> But actually I think there's another case too, even assuming everything's
+> well-behaved:
+> 
+> * vCPU B: Writes to a read-only shadow block -> permission fault, exits
+>   to the host.
+> 
+> * vCPU A: Concurrently does its break/TLBI/make on the L1 S2, replacing
+>   the block with writable pages. The TLBI clears the shadow block.
+> 
+> * vCPU B: Now handles the fault. It's still a permission fault as far as
+>   the ESR is concerned so we skip the top-up, but the L1 S2 now says
+>   page rather than block, so we go to map a page and have to allocate
+>   page table(s) for it.
+> 
+> This needs the mapping size to have changed (otherwise we just try to relax
+> permissions, which doesn't allocate) which can happen when splitting,
+> replacing pages with a THP page, etc.
+> 
+> In general I think just topping up regardless is the better route, but for
+> a backport this is the least big change to fix this.
+> 
 
--- 
-Without deviation from the norm, progress is not possible.
+Ok, fair enough.
+
+FWIW:
+Reviewed-by: Leonardo Bras <leo.bras@arm.com>
+
+Thanks!
+Leo
