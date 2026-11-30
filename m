@@ -1,72 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796057378;
-	b=5m/m3B1Fxl0kqaReDz5Gl8yUDo4JStDS89730/4sCDMBG53hLw6r8VAOE0xoACsaUf53
-	 4WE3aso/bGwEgEUnmhBS9xVwQncI6s6HCRNeRSVOTolUgGU1aCdVt22NHpiT/chvrxEw3
-	 aF2NFnH/IS1J+rm64wEwZIyso7zty6G68SXSoV5+z8Kiwp30Tfqf4gaBjUA3JV8fsuFwt
-	 MJCbXxeIjlNLPQXUK2WFyUBs+5RL5LforPYtmZQL1/Fh4ZEXBchfs4mL/nPM0N4c7y/eR
-	 BDJP7fF6UhCUlcV+5pkywt9y9ubuUhghroP9Vf8YR/+ajKL9Gbf3AmwJFrOu9FKKlvA==
+	t=1796057543;
+	b=uMBldE2egLPirOFxMQS1zxNOXGKzcrw3q7bE88D/Nsqw+Yx+BAbTVpMjDJnr68vobFuB
+	 wvaGjhRzK1ZM/I2LlvX8Zmpt0qHmTt+gr86ch5L2kisl8xu5+fMJVihWFrU+3m1sjkQJE
+	 UhMHerRZ+RRzkpcnezPAa0qC8i05d/GImGc9B55NfUO0mM+5tnHHNf+VFSCssnx61idug
+	 SiMdZvKAETX8CgNI7zCjE6J2RAjYU5fFXkc2d201rpwhcxsDWY0wJeFu02d5xT1kaAgJT
+	 mOTsKBqXs06wMVL1snDSyrxPgkvB4YDIV9ihiYIO+wlrvTV7OguHVnYqZmxb/mb5lbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796057378;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding;
-	bh=5uHPzLUg/fPvxtGICtW4IDm/eeFz0McI4aMZ/pdyjOw=;
-	b=Cxkcat9NqLihkVibG5/c6zbwd8O+QJe3SHkttfz/qQWR6dpRs7mtOiXUA3Dh4qBbDWwD
-	 fRkdx4yncgdMiWasgJMJ6QjbWsDPRdMLcdWnjmhC2GcQ5vVuVJoIydW7U/k8B8S8btl4i
-	 Nkj4wBhWnL3HXY9PUrlhdtCvd+g4KIaHfTmjfhRFupKW8ALuuC6jpEohfatw9/wiCFLKC
-	 7p2Wd+Wu1dRzKEd/jR1ZAEY/nYTsP26CtKVXaeeWiLusLYCdcSsRqRXhL8HP79dMs5Frc
-	 wAb4wFy9SVnsmO/bp7I4J7nuzrI5FQ+8dB6wYce5qOwCkEY/ugMAhjApYml/mHX1Nyw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796057543;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=QB8udzuFY2WUPywsnmZ0ymQFqoFSWuKsD7XWwNeITbg=;
+	b=bnZ62UGNuapImonrlNsrPKQjaLEUG3uE0YkDX1VyMW7WO/0PnKzTSahgmMdD0XM+hFvr
+	 SXi0+yeGVPOb3nPaeFDZPhRYd6K9DLSKQlMwYjVvksfAYi+M/NdzJnmk+otE073N2p7Xn
+	 4ZjxlCYgNi6173E5LALrwXeZod7IfaNo2Csg3rVwDhwsCTp5H4D1CVqRRM4iZy+KYKKSM
+	 7zsLc9S1qjUqXMrcVUWkNPe4chszUyXsgdcdHuVn64m0mPYtMVjZ1NeLLAMdtMXrC6B/y
+	 IzsdyWax1tF8jgM+k78UD3Dzh+r3Gu37vu8fI3WJ4YegV3SD5G5OLwvRRQ+LLnvaKlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="AHLiT9b/";
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 13B09606A31C
-	for <kvmarm@lists.linux.dev>; Mon, 30 Nov 2026 16:49:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13B09606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gj2iImJK;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65C47606A325;
+	Mon, 30 Nov 2026 16:52:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=AHLiT9b/
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 82F1D1575;
-	Mon, 30 Nov 2026 08:49:34 -0800 (PST)
-Received: from LeoBrasDK.cambridge.arm.com (LeoBrasDK.cambridge.arm.com [10.2.212.21])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id D0CF73F632;
-	Mon, 30 Nov 2026 08:49:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796057377; bh=0dvtg0IWRe5DzM53vZlBCRgx2JXs8KIggXkla52Pdhk=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=AHLiT9b/PMzSSzzXqgJkKu1TKcDmNiDACdFUyes+hlL1DQ26H92j2t83cTFugUZ5R
-	 r5ik294tcnJ54buErKItOiQPvBb5835bBDtY0sazKQC6txBG5u/14TvpUEAbMgzjky
-	 ZjBHuHUVBEjaQZc/9FzkhUM/aUo9gqm4ayyS+Vmw=
-From: Leonardo Bras <leo.bras@arm.com>
-To: Mark Brown <broonie@kernel.org>
-Cc: Leonardo Bras <leo.bras@arm.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Marc Zyngier <maz@kernel.org>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Oliver Upton <oupton@kernel.org>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Peter Maydell <peter.maydell@linaro.org>,
-	Wei-Lin Chang <weilin.chang@arm.com>,
-	Yao Yuan <yaoyuan@linux.alibaba.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-doc@vger.kernel.org,
-	kvmarm@lists.linux.dev,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v22 03/16] KVM: arm64: Manage GCS access and registers for guests
-Date: Mon, 30 Nov 2026 16:49:24 +0000
-Message-ID: <aw2pE1a1aIPOD4RY@LeoBrasDK>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261130-arm64-gcs-v22-3-80454edf47ea@kernel.org>
-References: <20261130-arm64-gcs-v22-0-80454edf47ea@kernel.org> <20261130-arm64-gcs-v22-3-80454edf47ea@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gj2iImJK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 588491F00896;
+	Mon, 30 Nov 2026 16:52:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796057543;
+	bh=QB8udzuFY2WUPywsnmZ0ymQFqoFSWuKsD7XWwNeITbg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=gj2iImJKRx9LikBtv8fpii/FVN9HovytjSICD8YUBv1OxWsGXQaH61OTw49JKE5Y1
+	 m5YMOb0D0499G/fChignVaaezaMqu1ZihZF1bVbpb93DtRsVv63mRAFXqp/L0QU5/u
+	 chPhHnqvuKD6Ir2/sWS5hXNT3aWCxFIDv+GRPpxF/MgXH6aSwFZGSlSIO7sFs9BDe0
+	 UrMQLFlxycnHlI29nfTOH60xnK+RGKeRT8yduDPykHkOCQARJVjpnawCAKyotZ+Tvb
+	 k9DcORdHnk6f1Rl+FC2PVcvNlU75XFiLsVnCN2VJohQr+SBC+A2X5S6fltrcpxXE86
+	 tsGnuMleHCj/A==
+Date: Mon, 30 Nov 2026 16:52:14 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Leonardo Bras <leo.bras@arm.com>
+Cc: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, 
+	Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
+	Steffen Eiden <seiden@linux.ibm.com>, Suzuki K Poulose <suzuki.poulose@arm.com>, 
+	Zenghui Yu <yuzenghui@huawei.com>, Catalin Marinas <catalin.marinas@arm.com>, 
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+	Christoffer Dall <christoffer.dall@linaro.org>, Jintack Lim <jintack.lim@linaro.org>, 
+	Wei-Lin Chang <weilin.chang@arm.com>, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, Usama Arif <usama.arif@linux.dev>, stable@vger.kernel.org
+Subject: Re: [PATCH] KVM: arm64: Top up the mmu memcache on user fault for NV
+Message-ID: <aw2plpf6T34llnBK@gremlin>
+References: <20261126-fix-nv-cache-topup-v1-1-a22c936872fe@kernel.org>
+ <awlwTGHVjoO72YFw@LeoBrasDK>
+ <awl76RV-OOU7i0xm@gremlin>
+ <aw1mDe8J1w3C6EE2@LeoBrasDK>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -78,28 +67,81 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
+In-Reply-To: <aw1mDe8J1w3C6EE2@LeoBrasDK>
 
-On Mon, Nov 30, 2026 at 04:35:44PM +0000, Mark Brown wrote:
-> GCS introduces a number of system registers, on systems with GCS we need
-> to context switch them and expose them to VMMs to allow guests to use
-> GCS, including forwarding of traps for the EL2 registers with nested
-> guests.
-> 
-> Since the effects of GCSCR_ELx.EXLOCKEN are not controlled by
-> HCRX_EL2.GCSEn we always load GCSCR_EL1 for guests, even if they are not
-> using GCS.
-> 
-> In order to allow guests to use GCS we also need to configure
-> HCRX_EL2.GCSEn, if this is not set GCS instructions will be noops and
-> CHKFEAT will report GCS as disabled.
-> 
-> Signed-off-by: Mark Brown <broonie@kernel.org>
+On Mon, Nov 30, 2026 at 12:03:25PM +0000, Leonardo Bras wrote:
+> On Fri, Nov 27, 2026 at 01:09:11PM +0000, Lorenzo Stoakes (ARM) wrote:
+> > On Fri, Nov 27, 2026 at 11:58:04AM +0000, Leonardo Bras wrote:
+> > > On Thu, Nov 26, 2026 at 05:28:29PM +0000, Lorenzo Stoakes (ARM) wrote:
+> > > > The S2 user fault path tops up the MMU memcache (used for page table
+> > > > pre-allocation as the point at which page tables are installed may not
+> > > > allocate) except when:
+> > > >
+> > > > * It's a permission fault AND
+> > > > * dirty page logging is disabled AND
+> > > > * pKVM is disabled
+> > > >
+> > > > At which point it is assumed no page table will be allocated.
+> > > >
+> > > > However nested virtualisation adds another edge case - the mapping size of
+> > > > a shadow S2 is clamped to that of the guest's own S2. If the guest
+> > > > hypervisor replaces a block mapping with a table, a permission fault on the
+> > > > shadow block has to be mapped at PAGE_SIZE, which requires a page table to
+> > > > collapse the block into.
+> > >
+> > > Can you please expand on how would that happen?
+> > >
+> > > IIUC when a guest hypervisor replaces a block mapping with a table, it
+> > > calls a tlbi in the range, and L0 will trap and remove the Shadow S2 entry,
+> > > then next access shouldn't be a permission but a translation fault.
+> > >
+> > > What am I missing?
+> >
+> > That's a great point, actually :)
+> >
+> > But nothing really enforces that L1 does that for sure, even a bug could produce
+> > that, and you really want to avoid the host getting in bother in that case.
+> >
+> > (The host kernel has to behave properly no matter what guests do).
+>
+> Oh right, there can be malfunctioning guests :)
+>
+> >
+> > I was able to (get claude to) repro this easily.
+> >
+> > But actually I think there's another case too, even assuming everything's
+> > well-behaved:
+> >
+> > * vCPU B: Writes to a read-only shadow block -> permission fault, exits
+> >   to the host.
+> >
+> > * vCPU A: Concurrently does its break/TLBI/make on the L1 S2, replacing
+> >   the block with writable pages. The TLBI clears the shadow block.
+> >
+> > * vCPU B: Now handles the fault. It's still a permission fault as far as
+> >   the ESR is concerned so we skip the top-up, but the L1 S2 now says
+> >   page rather than block, so we go to map a page and have to allocate
+> >   page table(s) for it.
+> >
+> > This needs the mapping size to have changed (otherwise we just try to relax
+> > permissions, which doesn't allocate) which can happen when splitting,
+> > replacing pages with a THP page, etc.
+> >
+> > In general I think just topping up regardless is the better route, but for
+> > a backport this is the least big change to fix this.
+> >
+>
+> Ok, fair enough.
+>
+> FWIW:
+> Reviewed-by: Leonardo Bras <leo.bras@arm.com>
 
+Thanks! I plan to send a v2 with unconditional topup as per the discussion with
+Usama, would you be OK with me propagating the tag to that?
 
-As per [1], feel free to add my R-b.
+>
+> Thanks!
+> Leo
 
-Thx,
-Leo
-
-[1]https://lore.kernel.org/all/aphSYqKrgUq5Qycu@LeoBrasDK/
+--
+Cheers, Lorenzo
