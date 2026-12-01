@@ -1,76 +1,147 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796129207;
-	b=1Jq5CvAGOa4eGMqn1RuiR+XxszStJNwpaBuNoJAIezNyJpo/kTjlXZ4LKL/D9svf+8x4
-	 h9ISv4BaMOmxSO19n26Eq9Pl2Pl4/45i+My266fLFgJ5AyfSzOgde5YhjRMA8OZR2G+7q
-	 gS6uBR7Hu9mQQn5poEoWpKsoYa1+b2ZZHl5IW2YlGEkPZ1hvxuQo2WII0pBguPdvq7nIY
-	 Agh0seynzPnKNT0r5wxMdh1fKYdokwMTfDs2VIgTCDh1ppdan6yLV1NVK6i1Ch5WVa9bD
-	 297wIhAqJ+5Z/0epn0sCzlQs0lmM7tJAgMCdTt84OwgTlX02jpJP4E0nDtZAFg3hciw==
+	t=1796131319;
+	b=DhZchbqRYdzswE5huiR7ZDRFDKm035gR6uxKQwaqcfzv//1xohV83navDXSOZBEm70JA
+	 wjNp+47Y5kkDUcwooJO3nqhZivUqQKZkht3RC+PrfqSF+uuHqxO4+CL0RUQveVA+uT/IB
+	 q3Sm0za06lHtChK0Q7fp2Gs7/H3TR8Qww6VU/meMSXeUXIJ7/D1zuLqPoOWhV0fate5F5
+	 Bz2hQq4Ai1oLpXZLJiehNrpbOriIqXDqvt160GJslPNXW977wiHwWWoFzCdnXkXKjLltk
+	 0UkGo1vsTc2ltv3mNb5qI8yQ1boNtkL5GUsPsBN433Wks5/rPNuNcH2xPL0lUIsjAZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796129207;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding;
-	bh=61lSarqVALYqwiAeKJg5Q7ycC5m4205EbhmvbwZzQy0=;
-	b=R5FrxH0Gcs0jdKhkNqMdxLrM/b1bONygrYNgA7JmnK/htTIz58Ppn+vUzFXcVH499OVT
-	 h9HYTHQhBXCZGqQPCv+KCW9A0LezUzmCE7Rd9mbyVwO1xUS+/aOiTnL+ybl4b0hR09ObP
-	 OaYOnbInwDpX9jpVmMphYGW+Syk8VocDU7bGbSr+yQy5NyFJ4AK668qgIP3EK9hgSSw8e
-	 ZhGYqpBqVobcCBz12/W1FpugTL1IkRS7MvgUDHL7th3UXujkRQU56PuGBGAeWxafAEV8L
-	 iVJlwNhlXFT+9Osip4T3F6LAzsFC+5nqpJZ30W9duf8GrqKuT6aTw5WtHya/y3k8ssA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796131319;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=WZ1mGEbMc/O1mLUq5FLQjGvnyRDcqjliNg3cIZlNtGI=;
+	b=NzKzbDo24cto0P9yhxUCdCLMrsMYB/K20g/+OpFjNR8m+SMLaB+iWErS1709h3nkRhNv
+	 Ba4WDTQJeM64sv5M2fr66WbRzDXgbNeMV5nVDTNdIW8EMNI0etKCx2geefJBFDh5S+iEB
+	 NzOfxUTpZCmywG7ZNsRuV3LG7gMV3UgzpCczeB+WjMIVHmW0SMV1JNZW9GZAbvFKGBC5n
+	 SQ0pYJsHYvkFxHMtLe/Ml3MgDSkisBWmISS9tKbugvVmVTwZifsgb2TTWcujSF4/WE6W0
+	 RnrHYeYDCkaY3dLGoBN53dT8LS0R1cs1LUJx3f5trlyk2cJEY4OSqT3LpzAdHbdgv9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=sM7vj4Rd;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0B1BB606A6A0
-	for <kvmarm@lists.linux.dev>; Tue,  1 Dec 2026 12:46:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B1BB606A6A0
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=none header.from=ziepe.ca;
+	spf=pass smtp.mailfrom=ziepe.ca;
+	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=eKLt5fMd;
+	arc=none smtp.remote-ip=209.85.219.41
+Received: from mail-qv1-f41.google.com (mail-qv1-f41.google.com [209.85.219.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9819606A327
+	for <kvmarm@lists.linux.dev>; Tue,  1 Dec 2026 13:21:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9819606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=sM7vj4Rd
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 51A19152B;
-	Tue,  1 Dec 2026 04:46:28 -0800 (PST)
-Received: from LeoBrasDK.cambridge.arm.com (LeoBrasDK.cambridge.arm.com [10.2.212.21])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id CE72E3F86F;
-	Tue,  1 Dec 2026 04:46:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796129191; bh=oZ9DiNLW/P39RVGtIWE5Cm6yPiwV/YI8e5xATmVCbUA=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=sM7vj4RdGOdClLDwIX6iXaRDBCUCruZRb0lAYC49Fy7/ufa9nN9nGvxD0MjM9vYUI
-	 7Gde4vkJh6ysKKlFj8K+SiLw9eSXxxhXdsRDxUTVEmKqf7PlRSS6MCPqWBVm3bJFXg
-	 6OKP5sc6ibvLUM8G4RwJ2mb4thbwalmADH/yBqK8=
-From: Leonardo Bras <leo.bras@arm.com>
-To: Usama Arif <usama.arif@linux.dev>
-Cc: Leonardo Bras <leo.bras@arm.com>,
-	ljs@kernel.org,
-	maz@kernel.org,
-	oupton@kernel.org,
-	fuad.tabba@linux.dev,
-	joey.gouly@arm.com,
-	seiden@linux.ibm.com,
-	suzuki.poulose@arm.com,
-	yuzenghui@huawei.com,
-	catalin.marinas@arm.com,
-	will@kernel.org,
-	mark.rutland@arm.com,
-	kvmarm@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	riel@surriel.com,
-	shakeel.butt@linux.dev,
-	kernel-team@meta.com,
-	rkeilty@meta.com,
-	atish.patra@linux.dev,
-	dgreid@meta.com
-Subject: Re: [PATCH v2] KVM: arm64: Size the stage-2 memcache from kvm_mmu_cache_min_pages()
-Date: Tue,  1 Dec 2026 12:46:22 +0000
-Message-ID: <aw7BnXVknDuMjEFD@LeoBrasDK>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <25bc8bdf-53b4-40ad-ad56-db71aedd0d23@linux.dev>
-References: <20261130143039.867874-1-usama.arif@linux.dev> <aw2VqAAs4yhdeqY7@LeoBrasDK> <73b7f0a4-9cee-4fad-ae61-667dafd035f9@linux.dev> <aw3AnC5-mg-do28R@LeoBrasDK> <25bc8bdf-53b4-40ad-ad56-db71aedd0d23@linux.dev>
+	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=eKLt5fMd
+Received: by mail-qv1-f41.google.com with SMTP id 6a1803df08f44-9210f2622ccso127021526d6.3
+        for <kvmarm@lists.linux.dev>; Tue, 01 Dec 2026 05:21:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=ziepe.ca; s=google; t=1796131317; x=1796736117; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=WZ1mGEbMc/O1mLUq5FLQjGvnyRDcqjliNg3cIZlNtGI=;
+        b=eKLt5fMd4Lus1a2vPytNU3mneYB+EyvsLAlEEp+nT073LfZq2/7V5l0rwWkDcvbsv9
+         MMY9G5eEHTx8OcS3/7mkMmFAWCPtMn9HJHYPKPDJRCC5Q5R6f/Rb8gaJ6/UiPPKiP3md
+         8QqkarPMNvdbq9xmrSjMK2D+POCF+QCIng+c9ytmOUKR9YX7R66JNsu+QIRQ3Yjos665
+         dN1EgXfG3QKBEPJZbFzj3UQYC3Xe/CoZwAe2fbkosV2yYs2sWOoQA6Ig3sFIJ9VAVw8B
+         lyzZuxgRK3U/cB/B5YzNw2wqBSIprHI7gssEfIyBxVwMeJvzCwW9+lDojXywmNSwHTyQ
+         8ErQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796131317; x=1796736117;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=WZ1mGEbMc/O1mLUq5FLQjGvnyRDcqjliNg3cIZlNtGI=;
+        b=SO9Uk/0tzfy7ULAkmj7trz2EfGIbOsZ84HesXqpjgdDeyn/jfk5fBpEnfaWlphMuZZ
+         c/s0ljIrDJVNkaSuBO6c7GBCRdTGU33oANUFo/KGA5oxZ8aSB1fi7BMB3HpnCCU8Q+ce
+         5wXZs/DNLy11mzBNT2b8mU7b3iPhOlF3WPL2eiPtt4X1ePTtpl9GCqUHLKYKQ80U2/bW
+         q+IA6pJI5iGZ1wIFVq3wDkXk5b4uwKUd8BbaLFEBpWzmuyZJ8qceKswJI8shPxguWzqL
+         EvnykFbF4oDmbK68VveM9BRYxL+ihan68krh40yvhTegNAE9+X6X0RDQFTvNclUKlUQX
+         ShBg==
+X-Forwarded-Encrypted: i=1; AL+hErElVFqtxXmO0sbGuPUD9TgH2azehvGw6ZPDWz/6jFUjAJLiz00+uqbaJd/UH5oY5exlXk+X9Xs=@lists.linux.dev
+X-Gm-Message-State: APuU4Z+po8g+eiJxeqyQJVOEjZdPjPjgcURbHHFKEB5jO4kvQD0Gp/8N
+	kggr1s0IsorsiUOoVRD0a8vtcmakjytloHrS8RRswaA6whlvTL3KE0sDFke5VEy8M2o=
+X-Gm-Gg: AZFdTZfyDbWAEqL0jaCy8vLmKQwP80RE3BEFSYCNf+j/66HnxEZVM7VIC9qNajxatmn
+	sI0jBihb081kq9cmXYn11BwCFgkeXgGfQKyl/PHvQQpG2zhuX1X1XROE1dL/LhiuJrGfxq1DZqJ
+	9GISM+JvrwiKlOiK3uY3txixiYmIf6kxetq0FwMEv3A8IOgbLj5IzRn2RkGvCUgXC3E13LWusG+
+	ilcxqw6ooS36ReuwzMGf6skvNFNE/itlupU6GfTXTeeDMFZjQE2uv2Dw7AIyzPsoUTlpJrCADrQ
+	C2cbG2/A8E+oQZUXsPQFdL+lNuEFVuusQGPohkhP7SpbPjE+XNGxdWAeriZlQYvxdxVtJi9i3CI
+	fQmyWtQuwQaGB4q3JJpc159kvzafKB21FKT6F2J264AEFNZb7b1psvPoIacvkKmcM150sJ1O0Rn
+	8h2z0k6VRVal7UnswSZ72cWkwOKrJg1z1SeBuxHYZgD9rxwir+wHB+gCuMvILfHCO4u4DO1SHyI
+	eYptwmZPVwLrZsGIEaJH6MnjfJtp1gqOyuApPBvHANXj4Thzp3KfiFE7uuosYh+WW/Z4aHwO1tE
+	QRGN
+X-Received: by 2002:a05:6214:2682:b0:91c:67a7:1373 with SMTP id 6a1803df08f44-92134b89818mr707056536d6.54.1796131317481;
+        Tue, 01 Dec 2026 05:21:57 -0800 (PST)
+Received: from ziepe.ca ([142.177.118.84])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921349d0e35sm323498396d6.20.2026.12.01.05.21.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 05:21:56 -0800 (PST)
+Received: from jgg by wakko with local (Exim 4.97)
+	(envelope-from <jgg@ziepe.ca>)
+	id 1xYNnw-00000000mzp-0ke5;
+	Tue, 01 Dec 2026 09:21:56 -0400
+Date: Tue, 1 Dec 2026 09:21:56 -0400
+From: Jason Gunthorpe <jgg@ziepe.ca>
+To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
+Cc: Catalin Marinas <catalin.marinas@arm.com>, linux-coco@lists.linux.dev,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Baoquan He <baoquan.he@linux.dev>, Mike Rapoport <rppt@kernel.org>,
+	Pasha Tatashin <pasha.tatashin@soleen.com>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Christian K?nig <christian.koenig@amd.com>,
+	Joerg Roedel <joro@8bytes.org>, Marc Zyngier <maz@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Thomas Gleixner <tglx@kernel.org>, Will Deacon <will@kernel.org>,
+	Russell King <linux@armlinux.org.uk>,
+	Benjamin Gaignard <benjamin.gaignard@collabora.com>,
+	Brian Starkey <Brian.Starkey@arm.com>,
+	John Stultz <jstultz@google.com>,
+	Mark Rutland <mark.rutland@arm.com>, Radu Rendec <radu@rendec.net>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	Christophe Leroy <chleroy@kernel.org>,
+	Ritesh Harjani <ritesh.list@gmail.com>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H . Peter Anvin" <hpa@zytor.com>, Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	"K . Y . Srinivasan" <kys@microsoft.com>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
+	Long Li <longli@microsoft.com>, Paolo Bonzini <pbonzini@redhat.com>,
+	Vitaly Kuznetsov <vkuznets@redhat.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+	linaro-mm-sig@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org, linux-media@vger.kernel.org,
+	linux-mm@kvack.org, kvmarm@lists.linux.dev, patches@lists.linux.dev
+Subject: Re: [PATCH v10 04/13] irqchip/gic-v3-its: Allocate shared tables
+ using CoCo shared memory allocator
+Message-ID: <20261201132156.GC1856591@ziepe.ca>
+References: <20261116091137.94252-1-aneesh.kumar@kernel.org>
+ <20261116091137.94252-5-aneesh.kumar@kernel.org>
+ <awQd81MwZqi55gf8@arm.com>
+ <yq5aa4mybbmv.fsf@kernel.org>
+ <20261124134621.GI9566@ziepe.ca>
+ <awhVoDXluqpncgcd@arm.com>
+ <yq5ao6b83o6y.fsf@kernel.org>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -82,335 +153,58 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
+In-Reply-To: <yq5ao6b83o6y.fsf@kernel.org>
 
-On Mon, Nov 30, 2026 at 08:05:32PM +0000, Usama Arif wrote:
+On Sat, Nov 28, 2026 at 10:09:33PM +0530, Aneesh Kumar K.V wrote:
+> Catalin Marinas <catalin.marinas@arm.com> writes:
 > 
+> > On Tue, Nov 24, 2026 at 09:46:21AM -0400, Jason Gunthorpe wrote:
+> >> On Tue, Nov 24, 2026 at 07:00:00PM +0530, Aneesh Kumar K.V wrote:
+> >> 
+> >> > Taking Jason's feedback into account, we could have the allocator
+> >> > request compound pages and recover the actual allocation order with
+> >> > compound_order(). That would avoid passing an order to free:
+> >> > 
+> >> > void *alloc_cc_shared_node(int nid, gfp_t gfp, unsigned int order);
+> >> > void *alloc_cc_shared(gfp_t gfp, unsigned int order);
+> >> > void free_cc_shared(void *addr);
+> >> 
+> >> It probably shouldn't be order here, that is hard to use. Just size_t
+> >> len
+> >> 
+> >> And round up internally
+> >
+> > Minor point in favour of keeping the '_pages' naming and order is that
+> > it makes it more obvious what alignment is returned for code that needs
+> > it like the ITS. Otherwise we can just document it, I don't have a
+> > strong opinion either way (only that it's simpler than what was proposed
+> > earlier).
+> >
 > 
-> On 30/11/2026 10:29, Leonardo Bras wrote:
-> > On Mon, Nov 30, 2026 at 05:31:19PM +0000, Usama Arif wrote:
-> >>
-> >>
-> >> On 30/11/2026 07:26, Leonardo Bras wrote:
-> >>> On Mon, Nov 30, 2026 at 06:30:39AM -0800, Usama Arif wrote:
-> >>>> When fewer than kvm_mmu_cache_min_pages() pages are left, a stage-2
-> >>>> fault that may need new tables refills the vCPU's memcache to
-> >>>> KVM_ARCH_NR_OBJS_PER_MEMORY_CACHE, 40 on arm64. A map allocates at most
-> >>>> one table per level below the preallocated root, which is
-> >>>> kvm_mmu_cache_min_pages() and at most 3 pages. Only vCPU destruction
-> >>>> frees the memcache, so whatever a refill leaves unused stays allocated:
-> >>>> up to 2.5 MiB per vCPU with 64 KiB pages. On a 64 KiB host running 101
-> >>>> VMs with 4 vCPUs and 1 GiB each, the memcaches held 986 MiB, against
-> >>>> 25 MiB of stage-2 tables in use.
-> >>>>
-> >>>> Size the memcache at twice the largest kvm_mmu_cache_min_pages() of the
-> >>>> VM's stage-2s instead,
-> >>>
-> >>> Why 2? New heuristic to replace the current one? :P
-> >>>
-> >>> But really, do you have any performance numbers for 1, 2 and 4+ worst-case 
-> >>> block split maps? That would be good to have as a reason for picking a 
-> >>> multiplier.
-> >>>
-> >>
-> >> 2 is the smallest multiple that does what Marc asked for on v1, a
-> >> capacity that covers more than one mapping per top-up [1].
-> >>
-> >> I put numbers in the commit message below and in [2] for using 
-> >> a fixed value of 40 vs 2 x kvm_mmu_cache_min_pages() and didnt see a
-> >> regression so didnt see a reason to test other multipliers, as that would
-> >> just be wasting memory without any performance benefits?
-> > 
-> > You tested for 2x, I asked if you also tested 1x, 2x, 4x, and so on.
+> Thanks. I'll keep the byte-based interface for now and document the
+> returned alignment:
 > 
-> Ah sorry, maybe I am confused.
+> void *alloc_cc_shared_node(int nid, gfp_t gfp, size_t len);
+> void *alloc_cc_shared(gfp_t gfp, size_t len);
+> void free_cc_shared(void *addr);
 > 
-> So the reason I am saying I only did 2x is because Marc asked for a capacity
-> that covers more than one map per top-up (so that ruled out 1x),
-> and using 2x didnt show any regression for block splitting and faults,
-> so I didnt see a reason to test for 4x as thats just allocating more memory
-> without any benefits.
+> This leaves room for a kmalloc-style shared buffer cache in the future,
+> where allocations could come from already-shared backing memory. Callers
+> would request a byte count without needing to know the underlying
+> allocation order.
 > 
+> For now, the implementation will round up the size internally, allocate
+> compound pages, and share the entire allocation. Will add this to the
+> kernel doc?
+> 
+>  * Allocate a physically contiguous block of at least @len bytes, rounded
+>  * up to the sharing granule and then to a power-of-two number of pages.
+>  * The physical base address is aligned to the full allocation size.
+>  * The entire allocation is shared and zeroed.
 
-Okay, but if he was worried about performance regression, I think it would 
-be nice to have the results for 1x as well, just to evaluate how much of a 
-regression that is.
+It is "power-of-two sharing granule" right?
 
-> > 
-> > I am not 100% sure Marc asked for a multiple like that, but even if it was, 
-> 
-> Ah no not at all, Marc just said he wants more than one map per top-up.
-> 
-> 2x was something I did. I asked if 2x made sense in [1].
-> 
-> 
-> > he seems to be worried about performance on block splitting and re-faulting 
-> > (as you tested). Having 1x, 2x and 4x at least would help us better 
-> > understand the kind of impact that would have.
-> > 
-> 
-> Sure! I have attached it below.
-> 
-> >>
-> >>>> so that each refill covers at least two
-> >>>> worst-case maps. With NV, the vCPU's memcache also feeds the shadow
-> >>>> stage-2s, and a memcache's capacity can't change once used, so record
-> >>>> the largest value as each stage-2 is initialised. The VM's stage-2 is
-> >>>> set up at VM creation and the first shadow stage-2s by the first
-> >>>> KVM_ARM_VCPU_INIT, before any vCPU can fault, and later shadow stage-2s
-> >>>> have the same size. kvm_phys_addr_ioremap()'s temporary memcache uses
-> >>>> the same capacity, so arm64 no longer uses the value of
-> >>>> KVM_ARCH_NR_OBJS_PER_MEMORY_CACHE.
-> >>>>
-> >>>> With a 48-bit IPA, the capacity is 4 pages with 16 KiB and 64 KiB pages
-> >>>> and 6 with 4 KiB pages; with the default 40-bit IPA, 2 and 4. On the
-> >>>> host above and on a production host also running 101 VMs with 4 vCPUs
-> >>>> each, both with 64 KiB pages and 48-bit IPA VMs:
-> >>>>
-> >>>>                      memcaches                saved
-> >>>>                      before      after
-> >>>>   host above         986 MiB     81 MiB       905 MiB
-> >>>>   production host    869 MiB     <= 101 MiB   >= 768 MiB
-> >>>>
-> >>>> A memcache now refills at most once every two tables, as a capacity of
-> >>>> 4 does with 4 KiB pages and a 48-bit IPA. Measured that way, per fault
-> >>>> for the median vCPU, one VM at a time:	
-> >>>>
-> >>>>                                         40           4
-> >>>>   2M blocks split under dirty logging   4.9-5.1 us   4.9-5.0 us
-> >>>>   1G block split, then refaulted        2.7-2.8 us   2.8 us
-> >>>>   every fault allocating a table        4.0-4.1 us   3.7-4.1 us
-> >>>>
-> >>>
-> >>> Would be nice to have numbers for 16k and 64k as well, as longer tables 
-> >>> may just in case longer tables have different impact. If you run them, 
-> >>> please share the numbers for the whole operation, instead of a per-fault 
-> >>> version, as well as which code you used to test this, so people can 
-> >>> reproduce if they want. 
-> >>>
-> >>
-> >> I tested above with 4K, 16K and 64K base pages and the numbers are
-> >> similar, i.e. no regression found.
-> >>
-> >> Full disclosure, the benchmark was generated by LLM and I didn't
-> >> want to put LLM crap in reply, but I can share the raw results and
-> >> benchmark if you would like.
-> > 
-> > I think it's now even more important that we see the tests, as the 
-> > LLM-generated one could be measuring stuff wrong.
-> > 
-> > Also, the results are important, mainly if they are composed with the 
-> > multiplier in the previous comment.  
-> > 
-> 
-> Sure, the tests are at [2] and [3]. You need [4] if you want to iterate
-> quickly.
-> 
-> I ran them on one Grace host (72 CPU). The minimum is the 3 pages with
-> 4K and 2 with 16K and 64K, so the capacities are:
-> 
->                40    4x    2x    1x
->   4K           40    12     6     3
->   16K, 64K     40     8     4     2
-> 
-> Each run creates 16 VMs with 4 vCPUs, one VM at a time. Each vCPU times
-> its KVM_RUN with CLOCK_MONOTONIC until the guest exits through MMIO at
-> the end of the phase, and the programs check that every store landed.
-> Each cell is the median of the 16 VMs, given as the range over 3 rounds.
-> 
->   split   kvmsplit. Each vCPU writes one page of every huge page in its
->           1 GiB share, so stage-2 maps them as blocks. Then dirty
->           logging is enabled (no eager splitting) and each vCPU writes
->           another page of every block, so each write splits a block and
->           allocates a table: 512 2M blocks per vCPU with 4K, 32 32M
->           blocks with 16K, 2 512M blocks with 64K. Time per VM: the
->           slowest vCPU's split.
->   sparse  kvmsparse. 8000 one-page memslots per vCPU, one last-level
->           table span apart, so every fault takes a table and the
->           memcache refills as often as it can. Time per VM: from the
->           first KVM_RUN to the last vCPU's exit.
-> 
->   ms per VM          40           4x           2x           1x
->   4K   split         2.59-2.82    2.60-2.68    2.60-2.66    2.65-2.68
->        sparse        31.4-32.5    30.4-31.5    30.2-31.9    30.3-32.1
->   16K  split         0.157-0.184  0.197-0.205  0.198-0.206  0.197-0.205
->        sparse        36.1-37.4    36.0-36.6    35.6-37.9    35.6-36.5
->   64K  split         0.025-0.026  0.026        0.026-0.027  0.028-0.029
->        sparse        51.9-52.3    50.2-51.6    49.8-50.8    50.4-52.4
-> 
-> The capacity makes no difference beyond the noise, down to 1x.
-> 
+And when doing the ITS conversions you'll need to min() to the
+required alignments that Mark explained.
 
-Cool!
-Just in case, I would also retest 16k split for 40, as it's the only one 
-that differs significantly from the others.
-
-I also recommend repeating the tests for a guest memory backed by 4k 
-level-1 blocks (1G), as it would stress a bit more the cache.
-
-> 
-> >>
-> >>>> Suggested-by: Marc Zyngier <maz@kernel.org>
-> >>>> Signed-off-by: Usama Arif <usama.arif@linux.dev>
-> >>>> ---
-> >>>>  arch/arm64/include/asm/kvm_host.h |  2 ++
-> >>>>  arch/arm64/kvm/mmu.c              | 19 +++++++++++++++----
-> >>>>  2 files changed, 17 insertions(+), 4 deletions(-)
-> >>>>
-> >>>> diff --git a/arch/arm64/include/asm/kvm_host.h b/arch/arm64/include/asm/kvm_host.h
-> >>>> index 97332ffcb1300e..e96c6208686240 100644
-> >>>> --- a/arch/arm64/include/asm/kvm_host.h
-> >>>> +++ b/arch/arm64/include/asm/kvm_host.h
-> >>>> @@ -413,6 +413,8 @@ enum kvm_arm_vm_flavor {
-> >>>>  
-> >>>>  struct kvm_arch {
-> >>>>  	struct kvm_s2_mmu mmu;
-> >>>> +	/* Capacity of the vCPU stage-2 memcaches */
-> >>>> +	int mmu_page_cache_capacity;
-> >>>
-> >>> Why add a new struct member here, if you could instead use your 
-> >>> (MULTIPLIER * kvm_mmu_cache_min_pages(mmu) when you need it?
-> >>>
-> >>> You are already calculating kvm_mmu_cache_min_pages() anyway, so it's just 
-> >>> one extra operation, see below...
-> >>
-> >> Because a memcache has to be topped up with the same capacity every
-> >> time, and with NV the vCPU's memcache is topped up for more than one
-> >> stage-2.
-> > 
-> > Ah, I see, the cache is the same based on a vcpu, and the S2_mmu depend on 
-> > it being either the canonical mmu or a nested one. I had previously misread 
-> > and thought that you were saving the capacity at the s2_mmu instead of 
-> > kvm_arch.
-> > 
-> > I still think there is a better way of doing this, maybe calculating the 
-> > maximum levels a current pagesize could have.
-> > 
-> > Somethink like:
-> > 	capacity = VTCR_EL2_SL0_TO_LVLS(0b10);
-> > 
-> > Since a guest never have a smaller pagesize, this could be safe, and ends 
-> > up being compile-time as well.
-> > 
-> 
-> Agree that a host-wide value would be nicer: it drops the struct member
-> and the reasoning about when the shadow stage-2s are initialised, and
-> it can be compile-time. SL0 = 0b10 isn't the deepest stage-2 with 16K
-> pages, though: with LPA2 and a 52-bit IPA it has 4 levels (SL0 =
-> 0b11).
-> 
-> How about we size the cache for the deepest stage-2 KVM can
-> create, the one for a 52-bit IPA? No stage-2 can be deeper: neither a
-> VM's IPA nor the shadow stage-2s' can exceed kvm_ipa_limit, and
-> kvm_ipa_limit is at most 52 bits.
-
-I think it makes sense, but using plain 52 here would not be great if this 
-get to increase in the future. What if we use get_kvm_ipa_limit() instead?
-It's not built-time, but it's __ro_after_init.
-
-
-> 
-> Something like below maybe?
-> 
-> diff -urN a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
-> --- a/arch/arm64/kvm/mmu.c	2026-11-17 16:28:54.000000000 -0800
-> +++ b/arch/arm64/kvm/mmu.c	2026-11-30 11:39:13.490652336 -0800
-> @@ -1289,6 +1289,9 @@
->  				    kvm_host_pa, mc);
->  }
->  
-> +/* Two maps on the deepest stage-2, which has a 52-bit IPA */
-> +#define KVM_MMU_CACHE_CAPACITY	(2 * (stage2_pgtable_levels(52) - 1))
-> +
-
-If your results show the same performance for 1x, why we care about using 
-2x here? 
-
-Maybe something like
-#define KVM_MMU_CACHE_CAPACITY() (stage2_pgtable_levels(get_kvm_ipa_limit()) - 1)
-
-Adding a multiplier here would be ok if it has better performance.
-
->  /**
->   * kvm_phys_addr_ioremap - map a device range to guest IPA
->   *
-> @@ -1317,8 +1320,8 @@
->  	guest_ipa &= PAGE_MASK;
->  
->  	for (addr = guest_ipa; addr < guest_ipa + size; addr += PAGE_SIZE) {
-> -		ret = kvm_mmu_topup_memory_cache(&cache,
-> -						 kvm_mmu_cache_min_pages(mmu));
-> +		ret = __kvm_mmu_topup_memory_cache(&cache, KVM_MMU_CACHE_CAPACITY,
-> +						   kvm_mmu_cache_min_pages(mmu));
->  		if (ret)
->  			break;
->  
-> @@ -1672,7 +1675,7 @@
->  	int min_pages = kvm_mmu_cache_min_pages(mmu);
->  
->  	if (!is_protected_kvm_enabled())
-> -		return kvm_mmu_topup_memory_cache(memcache, min_pages);
-> +		return __kvm_mmu_topup_memory_cache(memcache, KVM_MMU_CACHE_CAPACITY, min_pages);
->  
->  	return topup_hyp_memcache(memcache, min_pages);
->  }
-
-Yeah, that's the idea :)
-
-> 
-> That's 6 with 4K and 16K pages and 4 with 64K. VMs whose stage-2 has
-> fewer levels keep a few more pages per vCPU than this current revision
-> though.
-> 
-> 
-> > [...]
-> >>
-> >> I tried your MULTIPLIER * min_pages version under QEMU with
-> >> kvm-arm.mode=nested: 4K pages, an IPA limit of 52 bits, and a 40-bit
-> >> IPA VM whose L1 runs an L2. In all six runs, across two tests, L2's
-> >> first fault that needs a refill hits that WARN_ON_ONCE() and KVM_RUN
-> >> fails with EIO.
-> > 
-> > Out of curiosity, is it fully KVM, or are you using QEMU to emulate a 
-> > 4k-pagesize host?
-> 
-> 
-> QEMU emulates the host. I don't have hardware with FEAT_NV2, so L0 is a
-> 4K kernel booted with kvm-arm.mode=nested in qemu-system-aarch64 with
-> TCG (-cpu max, virtualization=on). Only the NV tests ran that way,
-> the numbers above are from the Grace host.
-> 
-
-Ah, I see your point.
-The issue is that QEMU TCG is not really great for gathering performance 
-numbers :(
-
-I can try running the tests for you in a NV2-enabled machine, if that's ok 
-:)
-
-> > 
-> > Is it hitting with which value for MULTIPLIER?
-> > Ah, you mean based in the version that multiplies  
-> > kvm_mmu_cache_min_pages(), yeah, as I mentioned above, you were right in 
-> > not using the min for that.
-> 
-> Any multiplier hits it, because the VM's stage-2 and the
-> shadow ones have different kvm_mmu_cache_min_pages(), 2 and 3 there.
-
-All right, let's instead use the stage2_pgtable_levels approach from above, 
-with   
-
-> 
-> > 
-> > Thanks!
-> > Leo
-> 
-> 
-> [1] https://lore.kernel.org/all/d2b6e735-a685-4e79-bb39-2fb75ebecd09@linux.dev/
-> [2] https://gist.github.com/uarif1/8c52fd4c1fc6f82e8fb5eb1a1ff25411
-> [3] https://gist.github.com/uarif1/43164a1c3767aefff38ab5ed558919e6
-> [4] https://gist.github.com/uarif1/ca0edf254a28ca1b246a6054c40016e6
-> 
-
-Thanks!
-Leo
+Jason
