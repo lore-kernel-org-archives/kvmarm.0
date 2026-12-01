@@ -1,74 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796135450;
-	b=CmBN7pAcBkDHw2SjDydY3KwIFKQFZacJ0oCQQ+A2CW+TpZlwNI8SA71Hmu6RdrLr1Gim
-	 dTOGx98jiiU1HgLd19891caE2g5QkzCJUcKZlnEunMUFMBADfruVQhF0yDQzq+fdh3iTs
-	 lCtEwh5wt6qjSNZtA66QqyxhkSTt4FOYgZO9BxdxjJoGzp6mBV+qRajdsU+nllVB/gveG
-	 Cjw8ZnSp+1UnzKTvk8kAa84GhI5+wYDfobsmkJG8HZY9Mz8sAKPIjugDEnN3S4Ftp8RFO
-	 DN3ZJUMMKSyxsL9DW3JxRvbV71Kt6qZlvDWU/+wZ8e4rft9s3+uhVjH+IG0l+N0xHvA==
+	t=1796135925;
+	b=BIni1majOeydLhuLOwlcDkv8KMKI1TVuh6EaSDiC8Jnh8715JDZHhApHVtfCQq6AgTRM
+	 WqqBRjYpVccW6CgEoUm/47CiAsfNgOVGP8ridcCZOZaPoFPkyBJtoOAmTFk2L1VY4RGiI
+	 p9UQVtRUL0OyjWU8QCUOPqeU4DM4yhQDe8DJxqGqVlBYcZebgkX4O3DVBefdUP+eaKLFr
+	 7OFsY+COD1xnjL1gbEJGTGDTs2nTq5d3pEI7oVN2mxjkEhNGqq6eFhm0dh+89vJdA+9cW
+	 v6dVXjtBsnjoN0pkDBUKVsWy7H0gVGO6wMsJGxMtWy15CTiBatx7czloa+pbJ00yvMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796135450;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding;
-	bh=vnfD49j41H4kZEhXaV74CKS8onsJ6EJQheGCgj2jmGA=;
-	b=wd+SN8exZEb65pNPUzJQSfoYpHQKt1XbxLnlJdhQmF2PKi8cavC32OcHRPNIyG9A8nEI
-	 aHbs5GN8LPixL41DeoXZMLSuDFYJzMBOAtjYXCR7gUbuWZhsGjZpgbIlvJh1zTU7kJDsU
-	 90a98uwpbnkrfOuheqIaD2isrAaJZG0zGtBUGjIL6afV1tcoNXj8MTn8XiX108AdOmyX4
-	 B4AbfVKCtofIpCGbTQrQiozp4XiL3vcJmZln69V0SMWpZKrIwOi11txISumSNAFNK8f3Y
-	 hUn49QTnvotwGGTy9jqOQiNr/SbQwkp1bqLYeJIfGHR3QsrXc/r4IskVtRX/JfI21iw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796135925;
+	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=N6FBsZPF8qG81vsCbEQnuIqgUxLgr4Urw/u58RJSqeI=;
+	b=X6SOyW0RmIhPWGzkglRdXlUF1nRqoDPGvDiUlVEboAaHf4u2Tqfjnhow5wW7nuPPtCe5
+	 TACtqSvRW2hbXDAS39mw0pgcfMCHJnbn2Jxi3gJ4QOOhOvtsBGdmRBsiKx/8FPVq4JNMJ
+	 8nNSIwPTnjNodcZHGsGIMaKngA3DkqsoZ9ISMN69LH2MsnXKbmgw3mewPA+44aEAEYMQa
+	 MH6VfL3o+/t2H67+XG2KY4ZaEW831yTPlzRrp1O3J8pMXD2AUsPiZFUK7Y05v+f/5BOOM
+	 8is1ZeF7MZRop6ouqYfOR02JebbFNFqWeijlC0a1Cr+6Crs9HvpKFkbYPelFj1plQQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=MK4om0NT;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A374C606A320
-	for <kvmarm@lists.linux.dev>; Tue,  1 Dec 2026 14:30:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A374C606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JNEJ0xFl;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37859606A31A;
+	Tue,  1 Dec 2026 14:38:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=MK4om0NT
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 08CD9152B;
-	Tue,  1 Dec 2026 06:30:46 -0800 (PST)
-Received: from LeoBrasDK.cambridge.arm.com (LeoBrasDK.cambridge.arm.com [10.2.212.21])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id E728C3F86F;
-	Tue,  1 Dec 2026 06:30:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796135448; bh=v22feSMb5MUkcAGm5Brq5CNKIPlcoKLNdIFjWeS67RQ=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=MK4om0NTOywg4fSOldd++tG++VXoB2vSBKgx8wA76YFnsoYSfPrg+Wj52ZcXeiT4E
-	 QX5Obznb2tjyFuQZ4wOg1oPHlOQUESIShXHR/TqCjmrjKErukNgixHq1tRHSM4dXya
-	 3WjXKBmqRafoeidED93IDyCcDpcoxEc90sQohqZw=
-From: Leonardo Bras <leo.bras@arm.com>
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: Leonardo Bras <leo.bras@arm.com>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JNEJ0xFl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6731E1F00926;
+	Tue,  1 Dec 2026 14:38:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796135924;
+	bh=N6FBsZPF8qG81vsCbEQnuIqgUxLgr4Urw/u58RJSqeI=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=JNEJ0xFl3uW+jiXvVSXhv7NQJWuWZiW2rckcU7WhW3ImICaVN+IvHS6TCJzSHq8yO
+	 h5ILqmUERdUYP7vhhN2itxROWYxsO1+QD4gq2QLaoy2gcFisQRqOuBN8uvjO+8yxBo
+	 GH59rBzqrAPi4KqkHmazajbIJ0sQLxCMQ7D3oODrQ31lHqzFqzsiJGa+bcuc7Xzhb9
+	 g1+nLqQlGqV38itBIemPyO0DJzMto2He0CUwOahripq087Cg6KhiFd9nZr3kkH2dtZ
+	 P+HU8PnVCzQQRuVfldThacoTp8xFY6ZNtyAxfZKLfMtv9nj45TiNKXneDctfP/+lE0
+	 rOpXpvKxlln8A==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: Jason Gunthorpe <jgg@ziepe.ca>
+Cc: Catalin Marinas <catalin.marinas@arm.com>,
+	linux-coco@lists.linux.dev,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Baoquan He <baoquan.he@linux.dev>,
+	Mike Rapoport <rppt@kernel.org>,
+	Pasha Tatashin <pasha.tatashin@soleen.com>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Christian K?nig <christian.koenig@amd.com>,
+	Joerg Roedel <joro@8bytes.org>,
 	Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
 	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
+	Thomas Gleixner <tglx@kernel.org>,
 	Will Deacon <will@kernel.org>,
+	Russell King <linux@armlinux.org.uk>,
+	Benjamin Gaignard <benjamin.gaignard@collabora.com>,
+	Brian Starkey <Brian.Starkey@arm.com>,
+	John Stultz <jstultz@google.com>,
 	Mark Rutland <mark.rutland@arm.com>,
-	Christoffer Dall <christoffer.dall@linaro.org>,
-	Jintack Lim <jintack.lim@linaro.org>,
-	Wei-Lin Chang <weilin.chang@arm.com>,
+	Radu Rendec <radu@rendec.net>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	Christophe Leroy <chleroy@kernel.org>,
+	Ritesh Harjani <ritesh.list@gmail.com>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H . Peter Anvin" <hpa@zytor.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	"K . Y . Srinivasan" <kys@microsoft.com>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
+	Long Li <longli@microsoft.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Vitaly Kuznetsov <vkuznets@redhat.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+	linaro-mm-sig@lists.linaro.org,
 	linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Usama Arif <usama.arif@linux.dev>,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] KVM: arm64: Top up the mmu memcache on user fault for NV
-Date: Tue,  1 Dec 2026 14:30:29 +0000
-Message-ID: <aw7aBZ-WHK6VY0bl@LeoBrasDK>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <aw2plpf6T34llnBK@gremlin>
-References: <20261126-fix-nv-cache-topup-v1-1-a22c936872fe@kernel.org> <awlwTGHVjoO72YFw@LeoBrasDK> <awl76RV-OOU7i0xm@gremlin> <aw1mDe8J1w3C6EE2@LeoBrasDK> <aw2plpf6T34llnBK@gremlin>
+	linux-media@vger.kernel.org, linux-mm@kvack.org,
+	kvmarm@lists.linux.dev, patches@lists.linux.dev
+Subject: Re: [PATCH v10 04/13] irqchip/gic-v3-its: Allocate shared tables
+ using CoCo shared memory allocator
+In-Reply-To: <20261201132156.GC1856591@ziepe.ca>
+References: <20261116091137.94252-1-aneesh.kumar@kernel.org>
+ <20261116091137.94252-5-aneesh.kumar@kernel.org>
+ <awQd81MwZqi55gf8@arm.com> <yq5aa4mybbmv.fsf@kernel.org>
+ <20261124134621.GI9566@ziepe.ca> <awhVoDXluqpncgcd@arm.com>
+ <yq5ao6b83o6y.fsf@kernel.org> <20261201132156.GC1856591@ziepe.ca>
+Date: Tue, 01 Dec 2026 20:08:21 +0530
+Message-ID: <yq5a5wxd5an6.fsf@kernel.org>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -78,85 +117,78 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 
-On Mon, Nov 30, 2026 at 04:52:14PM +0000, Lorenzo Stoakes (ARM) wrote:
-> On Mon, Nov 30, 2026 at 12:03:25PM +0000, Leonardo Bras wrote:
-> > On Fri, Nov 27, 2026 at 01:09:11PM +0000, Lorenzo Stoakes (ARM) wrote:
-> > > On Fri, Nov 27, 2026 at 11:58:04AM +0000, Leonardo Bras wrote:
-> > > > On Thu, Nov 26, 2026 at 05:28:29PM +0000, Lorenzo Stoakes (ARM) wrote:
-> > > > > The S2 user fault path tops up the MMU memcache (used for page table
-> > > > > pre-allocation as the point at which page tables are installed may not
-> > > > > allocate) except when:
-> > > > >
-> > > > > * It's a permission fault AND
-> > > > > * dirty page logging is disabled AND
-> > > > > * pKVM is disabled
-> > > > >
-> > > > > At which point it is assumed no page table will be allocated.
-> > > > >
-> > > > > However nested virtualisation adds another edge case - the mapping size of
-> > > > > a shadow S2 is clamped to that of the guest's own S2. If the guest
-> > > > > hypervisor replaces a block mapping with a table, a permission fault on the
-> > > > > shadow block has to be mapped at PAGE_SIZE, which requires a page table to
-> > > > > collapse the block into.
-> > > >
-> > > > Can you please expand on how would that happen?
-> > > >
-> > > > IIUC when a guest hypervisor replaces a block mapping with a table, it
-> > > > calls a tlbi in the range, and L0 will trap and remove the Shadow S2 entry,
-> > > > then next access shouldn't be a permission but a translation fault.
-> > > >
-> > > > What am I missing?
-> > >
-> > > That's a great point, actually :)
-> > >
-> > > But nothing really enforces that L1 does that for sure, even a bug could produce
-> > > that, and you really want to avoid the host getting in bother in that case.
-> > >
-> > > (The host kernel has to behave properly no matter what guests do).
-> >
-> > Oh right, there can be malfunctioning guests :)
-> >
-> > >
-> > > I was able to (get claude to) repro this easily.
-> > >
-> > > But actually I think there's another case too, even assuming everything's
-> > > well-behaved:
-> > >
-> > > * vCPU B: Writes to a read-only shadow block -> permission fault, exits
-> > >   to the host.
-> > >
-> > > * vCPU A: Concurrently does its break/TLBI/make on the L1 S2, replacing
-> > >   the block with writable pages. The TLBI clears the shadow block.
-> > >
-> > > * vCPU B: Now handles the fault. It's still a permission fault as far as
-> > >   the ESR is concerned so we skip the top-up, but the L1 S2 now says
-> > >   page rather than block, so we go to map a page and have to allocate
-> > >   page table(s) for it.
-> > >
-> > > This needs the mapping size to have changed (otherwise we just try to relax
-> > > permissions, which doesn't allocate) which can happen when splitting,
-> > > replacing pages with a THP page, etc.
-> > >
-> > > In general I think just topping up regardless is the better route, but for
-> > > a backport this is the least big change to fix this.
-> > >
-> >
-> > Ok, fair enough.
-> >
-> > FWIW:
-> > Reviewed-by: Leonardo Bras <leo.bras@arm.com>
-> 
-> Thanks! I plan to send a v2 with unconditional topup as per the discussion with
-> Usama, would you be OK with me propagating the tag to that?
-> 
+Jason Gunthorpe <jgg@ziepe.ca> writes:
 
-Sure, an even better idea, as it simplifies things :)
-I suppose it won't negatively impact throughput, but it would be nice to 
-see some numbers. (it can be even faster :))
+> On Sat, Nov 28, 2026 at 10:09:33PM +0530, Aneesh Kumar K.V wrote:
+>> Catalin Marinas <catalin.marinas@arm.com> writes:
+>> 
+>> > On Tue, Nov 24, 2026 at 09:46:21AM -0400, Jason Gunthorpe wrote:
+>> >> On Tue, Nov 24, 2026 at 07:00:00PM +0530, Aneesh Kumar K.V wrote:
+>> >> 
+>> >> > Taking Jason's feedback into account, we could have the allocator
+>> >> > request compound pages and recover the actual allocation order with
+>> >> > compound_order(). That would avoid passing an order to free:
+>> >> > 
+>> >> > void *alloc_cc_shared_node(int nid, gfp_t gfp, unsigned int order);
+>> >> > void *alloc_cc_shared(gfp_t gfp, unsigned int order);
+>> >> > void free_cc_shared(void *addr);
+>> >> 
+>> >> It probably shouldn't be order here, that is hard to use. Just size_t
+>> >> len
+>> >> 
+>> >> And round up internally
+>> >
+>> > Minor point in favour of keeping the '_pages' naming and order is that
+>> > it makes it more obvious what alignment is returned for code that needs
+>> > it like the ITS. Otherwise we can just document it, I don't have a
+>> > strong opinion either way (only that it's simpler than what was proposed
+>> > earlier).
+>> >
+>> 
+>> Thanks. I'll keep the byte-based interface for now and document the
+>> returned alignment:
+>> 
+>> void *alloc_cc_shared_node(int nid, gfp_t gfp, size_t len);
+>> void *alloc_cc_shared(gfp_t gfp, size_t len);
+>> void free_cc_shared(void *addr);
+>> 
+>> This leaves room for a kmalloc-style shared buffer cache in the future,
+>> where allocations could come from already-shared backing memory. Callers
+>> would request a byte count without needing to know the underlying
+>> allocation order.
+>> 
+>> For now, the implementation will round up the size internally, allocate
+>> compound pages, and share the entire allocation. Will add this to the
+>> kernel doc?
+>> 
+>>  * Allocate a physically contiguous block of at least @len bytes, rounded
+>>  * up to the sharing granule and then to a power-of-two number of pages.
+>>  * The physical base address is aligned to the full allocation size.
+>>  * The entire allocation is shared and zeroed.
+>
+> It is "power-of-two sharing granule" right?
+>
+> And when doing the ITS conversions you'll need to min() to the
+> required alignments that Mark explained.
+>
 
-Thanks!
-Leo
+Yes, the allocation size is a power-of-two multiple of the sharing
+granule, since the sharing granule is itself a power-of-two multiple of
+PAGE_SIZE. However, is that the clearest way to document it? The code
+does:
+
+	cc_shared_round_size(len, &size);
+	order = get_order(size);
+	page = alloc_pages(gfp, order);
+
+Would it be clearer to describe the returned alignment in terms of
+PAGE_SIZE and the resulting order?
+
+The ITS code already sizes its requests assuming that the allocator
+returns memory aligned to the allocation size. Since the new allocator
+preserves that guarantee, I thought those requests would continue to
+meet the ITS alignment requirements.
+
+-aneesh
