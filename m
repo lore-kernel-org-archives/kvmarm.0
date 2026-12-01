@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796157912;
-	b=T8Zw0KmESX9i0TXxVq5gQVFpJxmiGq42StgJ1PYQwofBeLjr6lHnD0vaRFZV6A2r2x8q
-	 xnYaXLIX9jTmFWtKKqNH7zH/c4upn39bLMvDK34nBcJXRpu/k92eEnahSpat2S9eJ22Yf
-	 TFuNiNmKAUVsWm9Xiu5B1gCloSeeQ01Mcc/+tBl2qH+aM+bd1NE2UTpLOH8Hj+JIZMRVI
-	 7+KUQDos0prF4ua4eMpfq8IxGiObmYvr91jbEmIt09sGtSarTa4A5tM3/ydNQPtUtD8Cc
-	 aW6cXbYM6wjGntm2hrPrx3m1aSVdQxOLngKcQi4n1ZQQT/d5SDQcwWdZiylY8WaEThA==
+	t=1796157911;
+	b=kcsdg5HA/LBGBR7xTan4I5Q4z4DNuyn73uEC1yzeVxSU0JG12BzuTb/JdbEM9KK/0yZl
+	 9uHyCNjWZbSwqo5HxWVKTeE7j1m5/tUzVm8HuSRdguIkDFY2HwETNgUNQ4heBqLCOubbs
+	 6JMuGFj43TYQXbqoHUjgZizIe6rIMnXzKB8bz5g4PAp8//CHBIv8fuhOdFwJ59ZlcirZd
+	 OpHRaZXXszJixjIHMOHzwbc5fgHX9i2MFH6Zo63x96+hhKSsGQ0YYBAXVfHca+G097xrv
+	 0CSG4Zuq0vGls/0opaUdv9rYFAnOokWOENlXtaXqAPPn2dWNmpSzyDhk0e0EubYLH7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796157912;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796157911;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=CbeKPdHQv8EExWQdgxCtrY5t1SX0qIcrzsKuN0OPn68=;
-	b=eyW2thC2YSASYDMh+2joprsSGcj+pNX/ekodPsgWc4gr5vIDi1vH8lAzy46QlB13+jYG
-	 3FVc57T4iOaQJxxdeTBlaD4fJxgHWgOEHbVxT4z64NMHE4LVC8h16EHyn3ROyM/v0oI1R
-	 iBEIV2OfJNNYnClNQghaeeh490RbY9n2suWMPBUvcoflbHBNWxcG+sbuzAY+NVgWju9U3
-	 LDHhlwiYNMJeqb1sl77Uea1Vxrp75MofFoImPKBswNOeiePYPxM6lds0knCs7gNWWRz1n
-	 h5XBCgFH6syEWW/UEK8V/VeAXI8U94s27pnMeIbM9LyZObFPsYWLZEgrOwuXdd7LmCA==
+	bh=z59oSzyUCuzcgC6ejc3BszidvxHERBW9cK1w0dD6PlM=;
+	b=H1SgaV4gZyiMWF5+40St8GBV/Jf2X6V1kIx1NkOhwHr8lh2Rrz1aSKY9tyJPMb9LguKn
+	 omo+j6rID1qXZrVGa40/flh8Zn0uIrzqg26z8upnaK8cosrkJWDEQ2nke/IT+PQ6JKT7P
+	 g0wjxlTbBY9ry+d5xQBSxgu2AwAeMjtMjmC049kMFxE4k8FTj6NN05qIieMnp7SI6cWy5
+	 8j0i+H31jLXPHUbyzHLJLZitBl1eqvkLRborSPvIwQhgaElVpKMP6WJw5L5CXaCE9Q0n0
+	 fsOxUFWiVvZu1t9ClniXSh3+Z7HLs8/C1FrCDOm9kQW7OXUnlZBf0P/grtHKpvW2ZxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DupJUu39;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MCw5V4f7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AAEE606A6A8;
-	Tue,  1 Dec 2026 20:45:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2211606A327;
+	Tue,  1 Dec 2026 20:45:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DupJUu39
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7700E1F0089A;
-	Tue,  1 Dec 2026 20:45:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MCw5V4f7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 687721F00923;
+	Tue,  1 Dec 2026 20:45:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796157911;
-	bh=CbeKPdHQv8EExWQdgxCtrY5t1SX0qIcrzsKuN0OPn68=;
+	s=k20260515; t=1796157910;
+	bh=z59oSzyUCuzcgC6ejc3BszidvxHERBW9cK1w0dD6PlM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DupJUu39ZvV6ZJ6an+tU7wupaLAvKu0Ts2+18Jb/xyBceA5bWs1WO1Mi0u9ZBd/Ua
-	 TJ6TJuagvLgtIo4sca1e+Wta4V8E3RivT87OqCwPyJj3dbqPKtGhFvZBwn6aPddWWh
-	 xg4oS1tgXJ8vDCRTjdZ2feXiY4gEjiiLIhtOXIOU/dSO0UY7UcqagURLEGQ+ZMTajq
-	 XwM7XoTQzFc1kKaSNqcu5kmETLSi2xgjKqKHOCi9N7VoSlpmmmzdfBpGkS092+2snB
-	 Z1b4CWTUkEqf9R/r6RhdZTKtNAIecq3aBXuEDn5SzpnLZKKYxtIlxtWdjYkiWIK0eq
-	 hnsVl3IWcWVAQ==
+	b=MCw5V4f7cP1BBIvJ73o4iD1aYkUf2EYgpAAlN0h3an+JNMEjtvtF+9LVUniOMirY8
+	 +jQOROFZlAtjOQiM2dhnenQixbBrF6fy66Hh+e/NH4B6nHqB/gaZAvO+t/PA57X4lS
+	 wnhuQIDb2aOdlRuoo3Dbkjwtma+aNEybMz0yF1c/3nGWDkynYINRQvXNSP2n/gsv6f
+	 nt9C9Ardwb3hZc8YMNvUlSlnv2W9kWi2rK0SE0sM8iTOgkTESxBH91uzNRJQxR8LwU
+	 GYzqrDAgjmy34X6fS5h/UMqpZyZA2mvLKAvV8zZvwC8C4o33Uf5nq3kWTsT6JD3fzh
+	 QOH1rgReFKkZw==
 From: Oliver Upton <oupton@kernel.org>
 To: Marc Zyngier <maz@kernel.org>,
 	Oliver Upton <oupton@kernel.org>,
@@ -69,9 +69,9 @@ Cc: Fuad Tabba <fuad.tabba@linux.dev>,
 	linux-kernel@vger.kernel.org,
 	asahi@lists.linux.dev,
 	linux-perf-users@vger.kernel.org
-Subject: [PATCH 4/4] irqchip/apple-aic: Work around FIQ storms upon vPMU counter overflow
-Date: Tue,  1 Dec 2026 12:45:02 -0800
-Message-ID: <20261201204502.1813335-5-oupton@kernel.org>
+Subject: [PATCH 2/4] perf kvm stat: Add new 'ARM_EXCEPTION_FIQ' exception type
+Date: Tue,  1 Dec 2026 12:45:00 -0800
+Message-ID: <20261201204502.1813335-3-oupton@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261201204502.1813335-1-oupton@kernel.org>
 References: <20261201204502.1813335-1-oupton@kernel.org>
@@ -86,87 +86,33 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Apple's PMU appears to behave strangely in that the FIQ line level is
-dependent on the event filter bits as well as the value of HCR_EL2.TGE.
-This manifests as an FIQ storm when using the vPMU in sampling mode
-inside of a KVM guest. Those FIQs are no longer pending by the time KVM
-unmasks interrupts after changing TGE as the host event filters are
-cleared.
-
-Work around the issue by leaning into the crappiness of the underlying
-hardware: pend an FIQ that will actually be taken by queueing a
-self-IPI for the current CPU.
+Align the tools definition with the corresponding kernel definition.
 
 Signed-off-by: Oliver Upton <oupton@kernel.org>
 ---
- drivers/irqchip/irq-apple-aic.c | 33 +++++++++++++++++++++++++++++++--
- 1 file changed, 31 insertions(+), 2 deletions(-)
+ tools/perf/util/kvm-stat-arch/arm64_exception_types.h | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/irqchip/irq-apple-aic.c b/drivers/irqchip/irq-apple-aic.c
-index 4a3141d9f914..9d658a6e21c3 100644
---- a/drivers/irqchip/irq-apple-aic.c
-+++ b/drivers/irqchip/irq-apple-aic.c
-@@ -554,6 +554,14 @@ static void aic_fiq_eoi(struct irq_data *d)
- 		 ARCH_TIMER_CTRL_IT_STAT)) ==                                  \
- 	 (ARCH_TIMER_CTRL_ENABLE | ARCH_TIMER_CTRL_IT_STAT))
+diff --git a/tools/perf/util/kvm-stat-arch/arm64_exception_types.h b/tools/perf/util/kvm-stat-arch/arm64_exception_types.h
+index bf827f19ace0..7dafd0fc941e 100644
+--- a/tools/perf/util/kvm-stat-arch/arm64_exception_types.h
++++ b/tools/perf/util/kvm-stat-arch/arm64_exception_types.h
+@@ -10,6 +10,7 @@
+ #define ARM_EXCEPTION_EL1_SERROR	1
+ #define ARM_EXCEPTION_TRAP		2
+ #define ARM_EXCEPTION_IL		3
++#define ARM_EXCEPTION_FIQ		4
+ /* The hyp-stub will return this for any kvm_call_hyp() call */
+ #define ARM_EXCEPTION_HYP_GONE		HVC_STUB_ERR
  
-+static bool aic_cpu_pmu_fiq_firing(void)
-+{
-+	u64 pmcr0 = read_sysreg_s(SYS_IMP_APL_PMCR0_EL1);
-+
-+	return FIELD_GET(PMCR0_IMODE, pmcr0) == PMCR0_IMODE_FIQ &&
-+	       pmcr0 & PMCR0_IACT;
-+}
-+
- static void __exception_irq_entry aic_handle_fiq(struct pt_regs *regs)
- {
- 	/*
-@@ -597,8 +605,7 @@ static void __exception_irq_entry aic_handle_fiq(struct pt_regs *regs)
- 						  AIC_FIQ_HWIRQ(AIC_TMR_EL02_VIRT));
- 	}
+@@ -18,6 +19,7 @@
+ 	{ARM_EXCEPTION_EL1_SERROR,	"SERROR"	},	\
+ 	{ARM_EXCEPTION_TRAP,		"TRAP"		},	\
+ 	{ARM_EXCEPTION_IL,		"ILLEGAL"	},	\
++	{ARM_EXCEPTION_FIQ,		"FIQ"		},	\
+ 	{ARM_EXCEPTION_HYP_GONE,	"HYP_GONE"	}
  
--	if ((read_sysreg_s(SYS_IMP_APL_PMCR0_EL1) & (PMCR0_IMODE | PMCR0_IACT)) ==
--			(FIELD_PREP(PMCR0_IMODE, PMCR0_IMODE_FIQ) | PMCR0_IACT))
-+	if (aic_cpu_pmu_fiq_firing())
- 		generic_handle_domain_irq(aic_irqc->hw_domain,
- 					  AIC_FIQ_HWIRQ(AIC_CPU_PMU_P));
- 
-@@ -925,6 +932,25 @@ static struct gic_kvm_info vgic_info __initdata = {
- 	.no_hw_deactivation	= true,
- };
- 
-+static void aic_fixup_guest_fiq_exception(void)
-+{
-+	lockdep_assert_irqs_disabled();
-+
-+	/*
-+	 * The line level of the PMU appears to evaluate the event filter bits
-+	 * (dependent on HCR_EL2.TGE) in addition to the counter overflow state.
-+	 * So for PMU events that exclude the host, such as those used for a vPMU,
-+	 * the CPU takes an FIQ exception to EL2 which is no longer pending by the
-+	 * time KVM unmasks interrupts.
-+	 *
-+	 * Abuse the absence of a proper irqchip behind the FIQ line and queue a
-+	 * self-IPI. aic_handle_fiq() will walk all FIQ sources and detect the
-+	 * overflowed PMU.
-+	 */
-+	if (aic_cpu_pmu_fiq_firing())
-+		aic_ipi_send_fast(smp_processor_id());
-+}
-+
- static void build_fiq_affinity(struct aic_irq_chip *ic, struct device_node *aff)
- {
- 	int i, n;
-@@ -1112,6 +1138,9 @@ static int __init aic_of_ic_init(struct device_node *node, struct device_node *p
- 
- 		vgic_info.maint_irq = irq_create_fwspec_mapping(&mi);
- 		WARN_ON(!vgic_info.maint_irq);
-+
-+		if (static_branch_likely(&use_fast_ipi))
-+			vgic_info.fixup_fiq_exception = aic_fixup_guest_fiq_exception;
- 	}
- 
- 	vgic_set_kvm_info(&vgic_info);
+ /* Per asm/esr.h */
 -- 
 2.47.3
 
