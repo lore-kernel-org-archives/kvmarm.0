@@ -1,74 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796140934;
-	b=zzxEzCcFSdrbZE9+3iaahgw5azvO9Fgyh1czLUZsV9lLrubHouR4JVTge4zL2HhIIiii
-	 2kIGp1Ai6twWhSLVewm3bV3WnIBekRubKfzHKQyKgpztFIEEM4BjX3/4Rm+Uef9zAenda
-	 8e5uUVgunWxddCPD3fXBVUfPxpQ47wl6MV7e1JD8RZOAP2uNgk/ByRRjiDWwMkWTqdw7R
-	 jIC977OR9B13njeyhf1+nUpkm0C/K0jlJUkCRLZETcBEGoSN5iw5EJuMzJyfKl1SEWQrb
-	 ugbWmJGPwHW2cFRRr8um9+d5tfz7OmoEgzlc1Hma7B5zlG19reF6ME3kCkZsiQAoLfg==
+	t=1796141084;
+	b=Tsn4cEPiF/OOC4m1oD3jxNpZKHzh56nXHXULi1/zZIwVZXHh0TRxswWCjxWUjzjRB9A0
+	 vFRp1JklZxzystMf8L25bjagScQ0Lfi9t00gGCt8tcI7tPHkR2lMxyGqT9npNda/O+lmf
+	 CtdcxrxXi33NJGVVRnm0nJPeC33rRHSJcMulc22ofLcoj/mtMFanaISbxCJlAFQpSdtb4
+	 i4oopI3KA6Inp7LRQhWEUTbRhBp0NvHX6XSv4Ifa9EX28kmTkRblvHuzNMg2iqhOPBsv6
+	 ds164LaI4eNmBN5iFflhXJRPMrkmoMpdqFDQha6KNQjOFVo4WfPwjykq38YLRkkoyrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796140934;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding;
-	bh=iTbtF7KLTIao5yl/vGCaKQT2LL0t2rTSXud3CdYgX0M=;
-	b=noVWtP3N4YRxDzclKOsRE1Lz4bM6EwmKZQ6+CgE/hNrTsfJ13+1j8u+/TMg/rSgnsI7S
-	 ohcH42Ku//AG15E8Z4q+2HM/N42ugoXRIMG9Ty6J5kXTVLn1lgReR6jCtbhTZ21ULG2w9
-	 uIaC+OAFxTVioOSoKn215Si8WYSIzr7W7Ain0PXwmui8TeppiW25crQn2iibSv5kOmkiT
-	 iegN+LeudITJ1xTZQTu9GpQaHihI/ToV0sluT3nJKflXIaFVf710OjfnmYye/sl6OV6w2
-	 tw+iGwlSg56UAbKjyWQ9g+I6pmO0/AHjyYZo76MsH1+CBxlqWaN6GBW4Wu7NSaYz6rg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796141084;
+	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=MidEpAiy5lgZFmG3TCwvRMS2/tLPLO/0gpP78lOl/gA=;
+	b=vMJtWuiTuYu2lmZ4Dy6qS1GT+6atxVXljnduV5SGnfyiLNpARZAnWwjI0guck9VZfKGT
+	 avEZFc3IGcg9DbllPYSamXS7ZAp4yDKz6Wh3M2pj0ux1yEOJx7NR7fKty/6eXTfc2cK7n
+	 k0TohVWgi+Fum2uBOHkX6AUYQXXVN13M5Or0IHwO5+SDCxstn4N5CUlb537B0OSJsYfjW
+	 Lb01X9kNx/4SydtWWi2uJmDtGntRmvw8lhP9zPqoiVegYl+E3JFCMnympz5b4uFik/+Bg
+	 RX8BFFNGQ/TtMBwsl9RAfmtrIbMaDY0DZ/UKKhtClHd4ZOFWrx9pGLjqPvfRmBjCV8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=bpKhh3nS;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8DF12606A320
-	for <kvmarm@lists.linux.dev>; Tue,  1 Dec 2026 16:02:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DF12606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l8FkKPG2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E219606A331;
+	Tue,  1 Dec 2026 16:04:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=bpKhh3nS
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 8302C152B;
-	Tue,  1 Dec 2026 08:02:09 -0800 (PST)
-Received: from LeoBrasDK.cambridge.arm.com (LeoBrasDK.cambridge.arm.com [10.2.212.21])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id C5AD03F7D8;
-	Tue,  1 Dec 2026 08:02:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796140932; bh=09tyU7qE/4te+b/nCD9jox49VqxOBj2ZJBa8vMX4eWU=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=bpKhh3nS0tlINSnK6pT5TC66JLpJCKva2wSUn8WHaBfT1SIiL19EoJRA+qSb/7FNy
-	 Xwow+G0G49sMeQB05kerQkBJUp57jdrK0WRh0+cpgY5i+Mj6nvXLdr7D8TJ987VaQH
-	 GeZB4ZG9Q06ZL76HeGBx1ZdA00kwlrBe3WmfEDRM=
-From: Leonardo Bras <leo.bras@arm.com>
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: Leonardo Bras <leo.bras@arm.com>,
-	Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l8FkKPG2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C8D71F000C1;
+	Tue,  1 Dec 2026 16:04:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796141083;
+	bh=MidEpAiy5lgZFmG3TCwvRMS2/tLPLO/0gpP78lOl/gA=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=l8FkKPG2i+dzTNxkvpdqt62GSry5VMbB/ndBY+gN3k+yjvcGAOcJVjFsfxraPLmVM
+	 lXJCCTv19cJ5xxgZwVph/lEA/71GUS8nOK18N1vAqEieWJOkCSWr0lp5DRD9CQ1WFj
+	 7WLKahjBRtEl2BxsNctQBwC8znxU3CONZfus9+uoIixet2E22Gy8S1V8A+fVs7VmcI
+	 8R9zkr3XUq689SIm4hoOLhlwuvnwILLGQ/hLw0+rNgQbXbJsjn/EybOyhVaOGVdL/F
+	 Yq0wlnbBZ+EFeHNJbqxvQYCl4vVNkT1lLoQ1TLh84ZUbGkbEjMfX54yv1eForTCBq2
+	 7YTTVsvRaHdyA==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: linux-coco@lists.linux.dev
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	Baoquan He <baoquan.he@linux.dev>,
+	Mike Rapoport <rppt@kernel.org>,
+	Pasha Tatashin <pasha.tatashin@soleen.com>,
+	Pratyush Yadav <pratyush@kernel.org>,
 	Catalin Marinas <catalin.marinas@arm.com>,
+	Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Joerg Roedel <joro@8bytes.org>,
+	Marc Zyngier <maz@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Thomas Gleixner <tglx@kernel.org>,
 	Will Deacon <will@kernel.org>,
+	Russell King <linux@armlinux.org.uk>,
+	Benjamin Gaignard <benjamin.gaignard@collabora.com>,
+	Brian Starkey <Brian.Starkey@arm.com>,
+	John Stultz <jstultz@google.com>,
 	Mark Rutland <mark.rutland@arm.com>,
-	Christoffer Dall <christoffer.dall@linaro.org>,
-	Jintack Lim <jintack.lim@linaro.org>,
-	Wei-Lin Chang <weilin.chang@arm.com>,
+	Radu Rendec <radu@rendec.net>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	Christophe Leroy <chleroy@kernel.org>,
+	Ritesh Harjani <ritesh.list@gmail.com>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H . Peter Anvin" <hpa@zytor.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	"K . Y . Srinivasan" <kys@microsoft.com>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
+	Long Li <longli@microsoft.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Vitaly Kuznetsov <vkuznets@redhat.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+	linaro-mm-sig@lists.linaro.org,
 	linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Usama Arif <usama.arif@linux.dev>,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] KVM: arm64: Top up the mmu memcache on user fault for NV
-Date: Tue,  1 Dec 2026 16:02:07 +0000
-Message-ID: <aw7vT-B0rd2Uslu2@LeoBrasDK>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <aw7rJOsiwosVoKse@gremlin>
-References: <20261126-fix-nv-cache-topup-v1-1-a22c936872fe@kernel.org> <awlwTGHVjoO72YFw@LeoBrasDK> <awl76RV-OOU7i0xm@gremlin> <aw1mDe8J1w3C6EE2@LeoBrasDK> <aw2plpf6T34llnBK@gremlin> <aw7aBZ-WHK6VY0bl@LeoBrasDK> <aw7rJOsiwosVoKse@gremlin>
+	linux-media@vger.kernel.org, linux-mm@kvack.org,
+	kvmarm@lists.linux.dev, patches@lists.linux.dev
+Subject: Re: [PATCH v10 02/13] mm: Zero memory during shared memory transitions
+In-Reply-To: <20261116091137.94252-3-aneesh.kumar@kernel.org>
+References: <20261116091137.94252-1-aneesh.kumar@kernel.org>
+ <20261116091137.94252-3-aneesh.kumar@kernel.org>
+Date: Tue, 01 Dec 2026 21:34:20 +0530
+Message-ID: <yq5a33sh56nv.fsf@kernel.org>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -78,32 +113,70 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 
-On Tue, Dec 01, 2026 at 03:53:53PM +0000, Lorenzo Stoakes (ARM) wrote:
-> On Tue, Dec 01, 2026 at 02:30:29PM +0000, Leonardo Bras wrote:
-> > Sure, an even better idea, as it simplifies things :)
-> 
-> Thanks :)
-> 
-> > I suppose it won't negatively impact throughput, but it would be nice to
-> > see some numbers. (it can be even faster :))
-> 
-> I think in general we're fairly safe in terms of any perf impact since the topup
-> only tops up if you need to, and assuming further page table mapping that is
-> going to happen at some point in any case.
-> 
-> And in any case, the conditional is now wrong (it was hidden in the 40 magic
-> number before), and I'm not sure it's possible to reasonably add another
-> expression to the if().
-> 
-> I will try to get some numbers though regardless and see if there's anything
-> impactful there!
+"Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org> writes:
 
-Since it will be testing for less stuff, I suppose it will be actually 
-faster :P
+> Architectures need to zero memory at different points in a private-to-shared
+> transition. For example, pKVM must clear memory before sharing it, while Arm
+> CCA can only clear it after the RSI transition has completed.
+>
+> Make zeroing an implicit property of set_memory_decrypted(). Each architecture
+> or platform performs the clear at the safe point in its transition. TDX
+> clears memory after the private-to-shared conversion succeeds in the finish
+> callback. AMD clears memory in its finish callback after the page-table
+> update, TLB flush, and hypervisor notification, including for SEV-SNP. This
+> zeros the final shared mapping without adding a flag to
+> set_memory_decrypted() or threading it through architecture-specific callbacks.
+>
+> Keep allocations on platforms without memory encryption on the ordinary page
+> allocator path so the original GFP constraints, including __GFP_ZERO, remain
+> intact. Remove post-transition memset() calls that are now redundant and
+> explicitly clear allocations on paths where no transition occurs.
+>
+> This intentionally makes every private-to-shared transition destructive;
+> callers can no longer use set_memory_decrypted() to preserve existing contents.
+>
 
-Thanks!
-Leo
+Could the x86 and s390 maintainers please review this change?
+
+>
+> Cc: Catalin Marinas <catalin.marinas@arm.com>
+> Cc: Will Deacon <will@kernel.org>
+> Cc: Mark Rutland <mark.rutland@arm.com>
+> Cc: Madhavan Srinivasan <maddy@linux.ibm.com>
+> Cc: Michael Ellerman <mpe@ellerman.id.au>
+> Cc: Nicholas Piggin <npiggin@gmail.com>
+> Cc: Christophe Leroy (CS GROUP) <chleroy@kernel.org>
+> Cc: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+> Cc: Shrikanth Hegde <sshegde@linux.ibm.com>
+> Cc: Alexander Gordeev <agordeev@linux.ibm.com>
+> Cc: Gerald Schaefer <gerald.schaefer@linux.ibm.com>
+> Cc: Heiko Carstens <hca@linux.ibm.com>
+> Cc: Vasily Gorbik <gor@linux.ibm.com>
+> Cc: Christian Borntraeger <borntraeger@linux.ibm.com>
+> Cc: Sven Schnelle <svens@linux.ibm.com>
+> Cc: Thomas Gleixner <tglx@kernel.org>
+> Cc: Ingo Molnar <mingo@redhat.com>
+> Cc: Borislav Petkov <bp@alien8.de>
+> Cc: Dave Hansen <dave.hansen@linux.intel.com>
+> Cc: x86@kernel.org
+> Cc: H. Peter Anvin <hpa@zytor.com>
+> Cc: Kiryl Shutsemau <kas@kernel.org>
+> Cc: Rick Edgecombe <rick.p.edgecombe@intel.com>
+> Cc: K. Y. Srinivasan <kys@microsoft.com>
+> Cc: Haiyang Zhang <haiyangz@microsoft.com>
+> Cc: Wei Liu <wei.liu@kernel.org>
+> Cc: Dexuan Cui <decui@microsoft.com>
+> Cc: Long Li <longli@microsoft.com>
+> Cc: Paolo Bonzini <pbonzini@redhat.com>
+> Cc: Vitaly Kuznetsov <vkuznets@redhat.com>
+> Cc: Andy Lutomirski <luto@kernel.org>
+> Cc: Peter Zijlstra <peterz@infradead.org>
+> Cc: Marek Szyprowski <m.szyprowski@samsung.com>
+> Cc: Robin Murphy <robin.murphy@arm.com>
+> Cc: Andrew Morton <akpm@linux-foundation.org>
+> Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
+
+ [ ... 506 lines skipped ... ] 
+
