@@ -1,79 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796113825;
-	b=pOE3fOBnfARVpC9A0WvZ3ZIKk/SORNs73YQmJCJzvfMqS4Z4nCqyzbuLHC7L7D6jn/jQ
-	 Szu6kY8kzzuvqDd2LpxMjdWWqsR2x56WAZTniEfjB5v9gbh+6Gy4LNWIo1YXBDuFVt4zH
-	 NMI916aGJio1C6zhe8YgG397fNtBWnTvpOZD5+8BQ6HddfzaKeoWQ7y8SdG/vPOFBA97P
-	 M1aBWIJkSTxMDhJF1TYuXuZtc+XTpXfHeWxak4in89j2dJOvK81bVBUUUEQrVnEzvOYTV
-	 DijCI+e9foxj1YoY5iqDtnu1f8U6Coo7mGJPwMyeuKrSzD153kx0L7//e3PAyhCVy0A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796113825;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Q1YSOcyPav8YpaHePMalUSx1OWVXI+ju2RyUSccIXWw=;
-	b=aSlid/3b6wLKzQZ29PHykdgwS4BnWemACOnCI/6pZ143JWWXLOxBeCySWE5l5yhxMWg0
-	 sibX2cSMN2OrgCvW/ikyNurjWDaVbG6jwpbgG7n0/F4OaDbr/rEsv8A3HrO+et5G2DhxP
-	 XQFbMpH8Ix/x5AQPMvRwH9deZl3UFIqMT6ByoISLLGScEH3qXm1YKckKToYRSU/XdIrkn
-	 +N3zI4yvEdvFxonLv4axCAMyj9Qc6xyUkAjqeHdhqc2eNLoDRWgFH9x6ghNoch0yE7FcR
-	 yBTrO1TT4IOz1tDbh7LQXAuGJ9Pm0Zyt3X17NjiSBAK273lbgJ99bxX/Nz2g6tKgBpg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ZV/Ev+3E";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AA06606A320;
-	Tue,  1 Dec 2026 08:30:25 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796115453;
+	b=QRWHx9bdesmkbvVbhkvyqMti4JPTL096BbKnH5Iec6DTPIifej2/f3YEt8/3QG/w442w
+	 vDrchnuWfDS+WAWHD0RYGSc4OyPcQqkPhqD5pyURVk4I6nFBY5KpA0eWX2oI8TdIAmTSV
+	 7GO86WxKGia9HVOH53L8bbm+HwNQ2573MLKuBSyvM2LQzxTTtQyRkNwju0kafd8qabYPT
+	 mrw5XzMZXVE+KdOs8/sOicQ4FgWUzKV07TOFx3//sDPZCrG0yjQVOC1AVbsGRUv4/Pdni
+	 ssEdA6fhxWb4t0CNt0R0GwsNo4Av8H2Clf5oy7zKo5budsf90e92Oi8nfrIAuKAph7g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796115453;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=QFs758BNDbkXW8Y2BGcc9fOM9tMxuQMIFTMbTl/MQFQ=;
+	b=4smGT/P6YHauZnJk4vraeRzLrjjarDloBPkEkJRrtwfVuQmCsgzE6C45OPlAmc+qiA0f
+	 zpYmrpkQi40VMS6cqHLA0T13g4kU6iLJoJNuQdgwNXBsPL1DM/R0D1A/zeXWLPsmj/Yr3
+	 9TuEcVYwbIuxXpVbpoNn8guUA74G90xWrCoWPDvtIXtm78LoAn2oIb03fJOS5pxZ+wK9I
+	 ZO6Rei/Fky2x45VbjAeNZDisYsHv5dRIcYcWlVWBKy5+X1ECvcrBudZRP5UX/a+VlVmE5
+	 YLR8nyzM/OsttMzvehgdaDJY/eUqBINgGOZVrZD+484jJ6V/mNY9EQtMxEjF00LoKIA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=kMHY9UbH;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9E4C4606A325
+	for <kvmarm@lists.linux.dev>; Tue,  1 Dec 2026 08:57:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E4C4606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZV/Ev+3E
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796113824;
-	b=xa5EgIywq/x7RxAHD/f9lcrEgDx7fVM+jVFHjCgUHLIMw5nv2Z6Z3MPE4QlH+/tASaMG
-	 aUTxBM6qNFFzqbCpSHDei33qxekC0UAQDSNoAFSOy/3sHt+7zwkXdxqbhrpjSPQo+RADo
-	 LXVlg/7IEsKn39byFERSn5efq24wNAMAd99RXzdp0UjI7jHgWZ9Jx2wxC0oIZpIIcABbJ
-	 3wvcKB8Zr5s3ZnlpLiXHnARAZEZQZC5ZP1J/RmdLzB1bEezX5CVVZ0FETMG3KBuGUc1m/
-	 T9z+DSP10O31dU/MAYZtI55D3cVxeXCF/go6TCH4HvFpl3oaZCuQGI++wd/uCYTaQow==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796113824;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Q1YSOcyPav8YpaHePMalUSx1OWVXI+ju2RyUSccIXWw=;
-	b=YHSsqOt7ss/Dj6cVu+owvrjihJ2q3DjNVyJTb209wHnGzNxUM+t4hJ/yrY4F9l00qKeM
-	 15IXt+Gh3KDixP/O+AOllMcF5SckAkSDCmdI+3OxKBrhCvhVpq8PP0tY8Ognc3d+6gPKn
-	 Azufy6FJxt5Tmnlc+zmIioWFjH0TQKpdJJvBtZphF+9d+pn6V7wzFsovcfj6KqpqCVu9Q
-	 gK2qnD6r+uQye7Lbn3KqUEUyhygAi1eB62YjChWX/9fooFVFOLJe+g4oMJwhFLq9BGiiU
-	 WrNRsPRX2HVbx6Oz5Uumk7tTsKPS0DrepSwRMLaWRF3fia7hEIvYTJJT6EafwoMaIew==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 81E0A1F00898;
-	Tue,  1 Dec 2026 08:30:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796113824;
-	bh=Q1YSOcyPav8YpaHePMalUSx1OWVXI+ju2RyUSccIXWw=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ZV/Ev+3EBfn5rbQYkEvR4d40422SRDq3AW77TKgSU5YJRoH6IjTTwrd3M/hyekHyC
-	 aEBKUNQgPrspwPCUYWVl2GRlJaVj4O4STJhN/2BV+eUfdgVNKZCpXtg2/9dfZ8yX7q
-	 Uni96NEpyRqt5xb7a9ZY/3C+8dsf9kQ6QNd5iFfVprB7IF+hs9EZoBaNSTQKuFKpc3
-	 80JIF5oQYbD2zBmnrthQko7+xkgAIFTikn3fP4ja8tX+LsPnTo/U8SKWWRvINQXa0W
-	 QRpX3cW8yPKg9DNkPFnFNdKe9QIVNddEWjT0IEjB9QpW0JMde3EOQvRfvR91Ycf4S9
-	 nWBBPhAC+OuiQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0DC034EC6F;
-	Tue,  1 Dec 2026 08:30:14 +0000 (UTC)
-From: Raffaele Tranfaglia via B4 Relay <devnull+raffaele.tranfaglia.gmail.com@kernel.org>
-Date: Tue, 01 Dec 2026 08:30:11 +0000
-Subject: [PATCH 2/2] KVM: arm64: selftests: Test redistributor region
- indices above 255
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=kMHY9UbH
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 2D86814BF;
+	Tue,  1 Dec 2026 00:57:29 -0800 (PST)
+Received: from thinkpad-e142931.arm.com (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id B555C3F86F;
+	Tue,  1 Dec 2026 00:57:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796115452; bh=pdeJjGsPJU4PpyPhhVrQdE/NVkTdbfiyMigrjicyak0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=kMHY9UbHVLFmaWzP3fEBdEtJi5QETTyKezg9rpVlQOmDrrXBVeVaUL8EuO+HEfDdq
+	 2Yq2R048jaUbTBcdkSOjT82pESMQAgeBwWV85Oxy7nzqx6Al15IZChgWQnRMKrYnXh
+	 l0fo6grbaEi29sm9k3EAJAF/HwhCOOW0QUgEtSu4=
+Date: Tue, 1 Dec 2026 08:57:16 +0000
+From: Wei-Lin Chang <weilin.chang@arm.com>
+To: Aashish Sharma <aashish@aashishsharma.net>, 
+	Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>
+Cc: Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
+	Steffen Eiden <seiden@linux.ibm.com>, Suzuki K Poulose <suzuki.poulose@arm.com>, 
+	Zenghui Yu <yuzenghui@huawei.com>, Catalin Marinas <catalin.marinas@arm.com>, 
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+	Ricardo Koller <ricarkol@google.com>, Shaoqin Huang <shahuang@redhat.com>, 
+	Gavin Shan <gshan@redhat.com>, kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v2] KVM: arm64: Do not free split_page_cache in
+ kvm_arch_flush_shadow_all()
+Message-ID: <c2tvglbejn3qtwzipopfqiysy3io3mszzfzhb3xnlgmelfp4bi@hxjig5x6jm7s>
+References: <20261130221638.3810805-1-aashish@aashishsharma.net>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -83,84 +66,127 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-vgic-rdist-index-v1-2-1a2264239600@gmail.com>
-References: <20261201-vgic-rdist-index-v1-0-1a2264239600@gmail.com>
-In-Reply-To: <20261201-vgic-rdist-index-v1-0-1a2264239600@gmail.com>
-To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, 
- Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
- Steffen Eiden <seiden@linux.ibm.com>, 
- Suzuki K Poulose <suzuki.poulose@arm.com>, 
- Zenghui Yu <yuzenghui@huawei.com>, 
- Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
- Mark Rutland <mark.rutland@arm.com>, Eric Auger <eric.auger@redhat.com>, 
- Christoffer Dall <christoffer.dall@arm.com>, 
- Paolo Bonzini <pbonzini@redhat.com>, 
- Sean Christopherson <seanjc@google.com>, Shuah Khan <shuah@kernel.org>
-Cc: linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, 
- linux-kernel@vger.kernel.org, kvm@vger.kernel.org, 
- linux-kselftest@vger.kernel.org, 
- Raffaele Tranfaglia <raffaele.tranfaglia@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796113813; l=2104;
- i=raffaele.tranfaglia@gmail.com; s=20261011; h=from:subject:message-id;
- bh=be5TfSDZpCG7mo6o9M/ZFcgh3pZYxjgqFpaD4tyos18=;
- b=mRD2NOdvGGo0GEIoV5ogmRZeAG2QRY90F06IylhY2+gtD1mfC5TLV9e+Ld20ryXxDCN6Zxn1S
- B8UWsiAV/MjA0ZOsAUw4kZ/jYCciNk2FWfzOVLi3JHOyYb3msEnr6Yi
-X-Developer-Key: i=raffaele.tranfaglia@gmail.com; a=ed25519;
- pk=mweuSGNM6vguCTdqa+aiHwMXdgk70suj2wolzCp6XGM=
-X-Endpoint-Received: by B4 Relay for raffaele.tranfaglia@gmail.com/20261011
- with auth_id=1160
-X-Original-From: Raffaele Tranfaglia <raffaele.tranfaglia@gmail.com>
-Reply-To: raffaele.tranfaglia@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130221638.3810805-1-aashish@aashishsharma.net>
 
-From: Raffaele Tranfaglia <raffaele.tranfaglia@gmail.com>
+On Mon, Nov 30, 2026 at 02:16:38PM -0800, Aashish Sharma wrote:
+> kvm_arch_flush_shadow_all() is called from the MMU notifier ->release()
+> callback, which can run concurrently from __mmu_notifier_release() and
+> mmu_notifier_unregister() when the last mm and KVM fd references are
+> dropped at the same time. Calling kvm_uninit_stage2_mmu() there invokes
+> kvm_mmu_free_memory_cache() without locking, which is not thread-safe
+> and can double-free split_page_cache.
+> 
+> Remove kvm_uninit_stage2_mmu() and call kvm_free_stage2_pgd() directly
+> in kvm_arch_flush_shadow_all() and on the kvm_arch_init_vm() error path
+> (where split_page_cache is still empty). Keep freeing both the stage-2
+> PGD and split_page_cache in kvm_arch_destroy_vm(), which runs once after
+> mmu_notifier_unregister() completes and all VM references are gone (see
+> commit a3ca3bfd01b7 ("KVM: arm64: Destroy stage-2 page-table in
+> kvm_arch_destroy_vm()")).
+> 
+> Fixes: e7bf7a490c68 ("KVM: arm64: Split huge pages when dirty logging is enabled")
+> Cc: <stable@vger.kernel.org> # 6.6.x: a3ca3bfd01b7: KVM: arm64: Destroy stage-2 page-table in kvm_arch_destroy_vm()
+> Cc: <stable@vger.kernel.org> # 6.6.x
+> Suggested-by: Wei-Lin Chang <weilin.chang@arm.com>
+> Signed-off-by: Aashish Sharma <aashish@aashishsharma.net>
 
-Check that KVM_VGIC_V3_ADDR_TYPE_REDIST_REGION uses the whole 12-bit
-index field: registering the first region with index 256 must fail with
--EINVAL, and reading the characteristics of the non-existent region 256
-must fail with -ENOENT. Before the fix, index 256 aliased index 0 in
-both cases.
+*Facepalm*
+Sorry, I forgot to think about the backport and made this complex.
+However v1 won't apply to 6.6.x either because of nested.
 
-Signed-off-by: Raffaele Tranfaglia <raffaele.tranfaglia@gmail.com>
----
- tools/testing/selftests/kvm/arm64/vgic_init.c | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+With this maybe we can take the v2 first, then provide the fix for
+earlier versions later.
 
-diff --git a/tools/testing/selftests/kvm/arm64/vgic_init.c b/tools/testing/selftests/kvm/arm64/vgic_init.c
-index 5a30f3cb039b..5752ddedbaf8 100644
---- a/tools/testing/selftests/kvm/arm64/vgic_init.c
-+++ b/tools/testing/selftests/kvm/arm64/vgic_init.c
-@@ -274,6 +274,13 @@ static void subtest_v3_redist_regions(struct vm_gic *v)
- 	TEST_ASSERT(ret && errno == EINVAL,
- 		    "attempt to register the first rdist region with index != 0");
- 
-+	/* The index field is 12 bits wide: 256 must not alias index 0. */
-+	addr = REDIST_REGION_ATTR_ADDR(2, 0x200000, 0, 256);
-+	ret = __kvm_device_attr_set(v->gic_fd, KVM_DEV_ARM_VGIC_GRP_ADDR,
-+				    KVM_VGIC_V3_ADDR_TYPE_REDIST_REGION, &addr);
-+	TEST_ASSERT(ret && errno == EINVAL,
-+		    "attempt to register the first rdist region with index 256");
-+
- 	addr = REDIST_REGION_ATTR_ADDR(2, 0x201000, 0, 1);
- 	ret = __kvm_device_attr_set(v->gic_fd, KVM_DEV_ARM_VGIC_GRP_ADDR,
- 				    KVM_VGIC_V3_ADDR_TYPE_REDIST_REGION, &addr);
-@@ -346,6 +353,12 @@ static void subtest_v3_redist_regions(struct vm_gic *v)
- 				    KVM_VGIC_V3_ADDR_TYPE_REDIST_REGION, &addr);
- 	TEST_ASSERT(ret && errno == ENOENT, "read characteristics of non existing region");
- 
-+	addr = REDIST_REGION_ATTR_ADDR(0, 0, 0, 256);
-+	ret = __kvm_device_attr_get(v->gic_fd, KVM_DEV_ARM_VGIC_GRP_ADDR,
-+				    KVM_VGIC_V3_ADDR_TYPE_REDIST_REGION, &addr);
-+	TEST_ASSERT(ret && errno == ENOENT,
-+		    "read characteristics of non existing region #256");
-+
- 	addr = 0x260000;
- 	kvm_device_attr_set(v->gic_fd, KVM_DEV_ARM_VGIC_GRP_ADDR,
- 			    KVM_VGIC_V3_ADDR_TYPE_DIST, &addr);
+For the patch:
+Reviewed-by: Wei-Lin Chang <weilin.chang@arm.com>
 
--- 
-2.56.0
+Thanks,
+Wei-Lin Chang
 
-
+> ---
+> Changes in v2:
+> - Remove kvm_uninit_stage2_mmu() completely (including its prototype in
+>   kvm_mmu.h) and inline its remaining callers, as suggested by Wei-Lin
+>   Chang.
+> - Drop the inaccurate claim in the commit message that VM ioctls can
+>   race with ->release() (pointed out by Wei-Lin Chang).
+> - Link to v1: https://lore.kernel.org/all/20261124224959.685002-1-aashish@aashishsharma.net/
+> 
+>  arch/arm64/include/asm/kvm_mmu.h | 1 -
+>  arch/arm64/kvm/arm.c             | 5 +++--
+>  arch/arm64/kvm/mmu.c             | 6 ------
+>  arch/arm64/kvm/nested.c          | 2 +-
+>  4 files changed, 4 insertions(+), 10 deletions(-)
+> 
+> diff --git a/arch/arm64/include/asm/kvm_mmu.h b/arch/arm64/include/asm/kvm_mmu.h
+> index 32392abf2e21..69de28228c7f 100644
+> --- a/arch/arm64/include/asm/kvm_mmu.h
+> +++ b/arch/arm64/include/asm/kvm_mmu.h
+> @@ -189,7 +189,6 @@ void kvm_stage2_wp_range(struct kvm_s2_mmu *mmu, phys_addr_t addr, phys_addr_t e
+>  
+>  void stage2_unmap_vm(struct kvm *kvm);
+>  int kvm_init_stage2_mmu(struct kvm *kvm, struct kvm_s2_mmu *mmu, unsigned long type);
+> -void kvm_uninit_stage2_mmu(struct kvm *kvm);
+>  void kvm_free_stage2_pgd(struct kvm_s2_mmu *mmu);
+>  int kvm_phys_addr_ioremap(struct kvm *kvm, phys_addr_t guest_ipa,
+>  			  phys_addr_t pa, unsigned long size, bool writable);
+> diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
+> index 157bf4b81202..9dfa1a81e5c2 100644
+> --- a/arch/arm64/kvm/arm.c
+> +++ b/arch/arm64/kvm/arm.c
+> @@ -303,7 +303,7 @@ int kvm_arch_init_vm(struct kvm *kvm, unsigned long type)
+>  	return 0;
+>  
+>  err_uninit_mmu:
+> -	kvm_uninit_stage2_mmu(kvm);
+> +	kvm_free_stage2_pgd(&kvm->arch.mmu);
+>  	kvm_destroy_nested(kvm);
+>  err_free_cpumask:
+>  	free_cpumask_var(kvm->arch.supported_cpus);
+> @@ -354,7 +354,8 @@ void kvm_arch_destroy_vm(struct kvm *kvm)
+>  	if (is_protected_kvm_enabled())
+>  		pkvm_destroy_hyp_vm(kvm);
+>  
+> -	kvm_uninit_stage2_mmu(kvm);
+> +	kvm_free_stage2_pgd(&kvm->arch.mmu);
+> +	kvm_mmu_free_memory_cache(&kvm->arch.mmu.split_page_cache);
+>  	kvm_destroy_mpidr_data(kvm);
+>  
+>  	kfree(kvm->arch.sysreg_masks);
+> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
+> index 1db10d8d6db7..8610c9d091c1 100644
+> --- a/arch/arm64/kvm/mmu.c
+> +++ b/arch/arm64/kvm/mmu.c
+> @@ -1117,12 +1117,6 @@ int kvm_init_stage2_mmu(struct kvm *kvm, struct kvm_s2_mmu *mmu, unsigned long t
+>  	return err;
+>  }
+>  
+> -void kvm_uninit_stage2_mmu(struct kvm *kvm)
+> -{
+> -	kvm_free_stage2_pgd(&kvm->arch.mmu);
+> -	kvm_mmu_free_memory_cache(&kvm->arch.mmu.split_page_cache);
+> -}
+> -
+>  static void stage2_unmap_memslot(struct kvm *kvm,
+>  				 struct kvm_memory_slot *memslot)
+>  {
+> diff --git a/arch/arm64/kvm/nested.c b/arch/arm64/kvm/nested.c
+> index 4d83281a7a28..2440ad9fed87 100644
+> --- a/arch/arm64/kvm/nested.c
+> +++ b/arch/arm64/kvm/nested.c
+> @@ -1472,7 +1472,7 @@ void kvm_arch_flush_shadow_all(struct kvm *kvm)
+>  		if (!WARN_ON(atomic_read(&mmu->refcnt)))
+>  			kvm_free_stage2_pgd(mmu);
+>  	}
+> -	kvm_uninit_stage2_mmu(kvm);
+> +	kvm_free_stage2_pgd(&kvm->arch.mmu);
+>  }
+>  
+>  /*
+> 
+> base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+> -- 
+> 2.56.1.911.g883d8bcb20-goog
+> 
