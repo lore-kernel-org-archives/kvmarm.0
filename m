@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796157910;
-	b=HMG0ob/XzXB1O2XwmsRZGG1gB2WcNtD6/eDzfZKRReuIOvrE/LTShC5eveobRsY4iWee
-	 Jm9hsC/ma7N1K66Bn6kyoimc9X6iMZqmzJvNCpwZmNygG2Nrdna6n9BpiTbvSjBcw/OkR
-	 e2NY3qYuxNcr+qt1Cnemxyrq/eyazDXz3TlXHGRKLlcjd0sCFrJ6Euc72lgkBLOn2j0H3
-	 MIRdv21t8WYo0r3BJt8UFsrD2capODOCySAzpYOoTt9f0iVBR5Nd+GMZgKG3P5Puosnay
-	 dsP2hYDHGh53Bmms7CaMtNtYx53jVyDdzWzAv2117vErkBquD6yntqiNA7/2c4M6ZRQ==
+	b=d5Q+w4cPDo/PNqkEEZtoudbTgCQIUxvrBYbuqyDejOZoUykjDo5pPLYvu9gksSpAsG04
+	 WN+Oy11QnXD/WMQ7bM5WuNUJtMa6AwygikxzhXVhz7SxJAa4QY0V8GVjo3/4OUQNpPyma
+	 T4MkthGiLYVixIJrmSJ3k5iKmtkQ+iuh+hdSbtGZJGGDEKAwBhm7WfInVuKGfqh6ECriw
+	 CVFJiNTdKIuC5Hri34vuYLWSd5n/Mz71bQTRQuHE8quH4TXvDsLNIxxCVP90SPYxt/Pc8
+	 uaQGm3OOclgG5lU5snQ4xVP4FbDpX0C8m4Nm+tPX0nIJ1zno3m95gGVvljAjbPfgvLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796157910;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=YfWOWX0NBlZYv0GkI2WVTxHccskh6v9enc8LmHtTotQ=;
-	b=E0BuxDxArrnNGc+wmIWYfO0owoA1tdbaDVlrXsBhYNKWundYPl3eBXh4BRgjcBui3iOM
-	 1+XRBR+zL/G5X9F8GPL8P5FAZJWiokVCSglJI4tOThwnMqoDlXygLW1TE3+NZpRKmR8tq
-	 nUc/+aDu2euFe960Uit0oKcnRPej4huILplpI41dk3l3oiP6QpIvq6XRvHq3p9u36a2vH
-	 vhGRxZknUH5bCf7GtbSevlyK0wMoglPnbTIPHjgan3ny7R6Rc14V1VDUnVuVkeeEommYA
-	 HvKbv4hKZdv5o39EYzJZ93G2ByH6BGB5OtKLxfrmJOrNTpsoOsoSSGLhK+70dQCQ/Vg==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=GFOVGNruKHT0YKo1tl7eqjCDom6aOavqPJV8Rb3Cr8w=;
+	b=O39o9VyVyQqW4cyLlRuOWufx+B7aTJLRh3bcH90i/UHEZUp8YeiBRgasSk9URLrPC/1f
+	 MKYDNQUxuoUUjeH2LpLKRgd3iyH6QJS7jooKNsv4pHhlNZJuGIrNu4yZ6jX2QSp4BXFEz
+	 PS88urFXPmqYicdGRmZrXqK5v0TWMr9lfM6x+WBID01qYziTBMRUNaUNLN/VGwF/TN3rP
+	 i+BvbtaLfSgavBU6wSgiXkUFxvH9yihZ6lRfkCJnF/ZvNQ9WEJtRAaoGWIjp8+PWDfKEL
+	 5N4kCJzZ+EVOJONt0fYOSYvqKZzCF9WmGk5Zp7gxL2g/678a63djY2xUPrJrRrc+ZIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wn69Pmg4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lBeLXXLb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A77E606A330;
-	Tue,  1 Dec 2026 20:45:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C45E606A32E;
+	Tue,  1 Dec 2026 20:45:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wn69Pmg4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B0621F00893;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lBeLXXLb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD1E51F00924;
 	Tue,  1 Dec 2026 20:45:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796157909;
-	bh=YfWOWX0NBlZYv0GkI2WVTxHccskh6v9enc8LmHtTotQ=;
-	h=From:To:Cc:Subject:Date;
-	b=Wn69Pmg4RRW/141NN95Xairsvs7ah1Sbg3YoXnnufMbI4jZ20NQE9YNqxNAl6QIfE
-	 SiNerYq1eiV7UvBx5nCf/UCvL+87+iQRZQu/h3/XUFO1xxapRZMH8coDx+FK6H0645
-	 XktSSrEYSCFCegdJOpiwxzLqrDVtU3D76xif1Xn0b2cQJNl1mLZMekBMnWY7fTDhj/
-	 rZ7I+z6cXL4/ybBIo1kqPXykisA2njiBBuU8vOgcSoTY930rkKXZgyOmiLYDyvtFFQ
-	 a+xGktheo4XUfv1OvKSlkdIT2MDWI/Y8RgzixfD+kcaGIXwFelK8n9Zhavc1XC0zO6
-	 Xj4IuIs099lcQ==
+	s=k20260515; t=1796157910;
+	bh=GFOVGNruKHT0YKo1tl7eqjCDom6aOavqPJV8Rb3Cr8w=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=lBeLXXLbd5MKy872HL/0rMqcwUVTdPqQmWGVBDkHVVY5EzsFydzGqnMwYwtV7i4CG
+	 hhZgKoRlUOegaZ0qlzaIQzuHmLBNMm7OnS7SywKCGYTRVKbHh0tr3ip+NGyBxu5VsB
+	 ivgrIedhUB3cFylUnrEB4KVghUhDMwz8agxAIXpDj/d4njIfq4pSPTorV6TfqrgcvV
+	 2rMdSAGPDcwt+jmOFPb85jlOlV55BC2T8/tr8SmiKO+CDhwFxyeOXv2q0tcEmcp92W
+	 v1LzS3tlTYxOlP9QZhawyhamgfmRSRy8SioBCDnxPU6/bC0BN0qdBQ+f8JgF3t74qp
+	 TzlkyuoJqbi4w==
 From: Oliver Upton <oupton@kernel.org>
 To: Marc Zyngier <maz@kernel.org>,
 	Oliver Upton <oupton@kernel.org>,
@@ -69,10 +69,12 @@ Cc: Fuad Tabba <fuad.tabba@linux.dev>,
 	linux-kernel@vger.kernel.org,
 	asahi@lists.linux.dev,
 	linux-perf-users@vger.kernel.org
-Subject: [PATCH 0/4] KVM: arm64: Fixes for guest-only PMU event overflows on Apple Silicon
-Date: Tue,  1 Dec 2026 12:44:58 -0800
-Message-ID: <20261201204502.1813335-1-oupton@kernel.org>
+Subject: [PATCH 1/4] KVM: arm64: Track IRQ and FIQ exceptions separately
+Date: Tue,  1 Dec 2026 12:44:59 -0800
+Message-ID: <20261201204502.1813335-2-oupton@kernel.org>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261201204502.1813335-1-oupton@kernel.org>
+References: <20261201204502.1813335-1-oupton@kernel.org>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -84,47 +86,157 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A rather annoying detail of the Apple CPU PMU is that the FIQ appears to
-depend on the event filter configuration / value of HCR_EL2.TGE. Events
-that filter out the host ELs do not appear to drive the FIQ line when
-HCR_EL2.TGE=1.
+Use separate exception codes for IRQs and FIQs so KVM can apply an
+FIQ-specific workaround on broken hardware.
 
-This manifests when using the vPMU for sampling inside of a KVM guest,
-as the overflowed PMU generates a storm of FIQs that are no longer
-pending by the time interrupts are unmasked.
+Signed-off-by: Oliver Upton <oupton@kernel.org>
+---
+ arch/arm64/include/asm/kvm_asm.h        | 12 ++++++++----
+ arch/arm64/kvm/arm.c                    |  2 +-
+ arch/arm64/kvm/handle_exit.c            |  1 +
+ arch/arm64/kvm/hyp/entry.S              |  6 ++++++
+ arch/arm64/kvm/hyp/hyp-entry.S          |  6 +++++-
+ arch/arm64/kvm/hyp/include/hyp/switch.h |  4 ++--
+ arch/arm64/kvm/hyp/nvhe/hyp-main.c      |  2 ++
+ 7 files changed, 25 insertions(+), 8 deletions(-)
 
-This series performs a rather disgusting hack to work around the issue,
-forcing a pending FIQ by performing a self-IPI when exiting due to a FIQ
-and the PMU is in an interrupt condition. The mitigation works on all
-implementations that support PMUv3 traps as the 'fast' IPI feature (IPIs
-taken as a FIQ) long predates vPMU support.
-
-Applies to 7.4-rc3, tested with various perf record invocations in an L1
-KVM guest.
-
-Oliver Upton (4):
-  KVM: arm64: Track IRQ and FIQ exceptions separately
-  perf kvm stat: Add new 'ARM_EXCEPTION_FIQ' exception type
-  KVM: arm64: Let the irqchip provide a fixup for FIQs taken to EL2
-  irqchip/apple-aic: Work around FIQ storms upon vPMU counter overflow
-
- arch/arm64/include/asm/kvm_asm.h              | 12 ++++---
- arch/arm64/kvm/arm.c                          |  5 ++-
- arch/arm64/kvm/handle_exit.c                  |  1 +
- arch/arm64/kvm/hyp/entry.S                    |  6 ++++
- arch/arm64/kvm/hyp/hyp-entry.S                |  6 +++-
- arch/arm64/kvm/hyp/include/hyp/switch.h       |  4 +--
- arch/arm64/kvm/hyp/nvhe/hyp-main.c            |  2 ++
- arch/arm64/kvm/vgic/vgic-init.c               |  6 ++++
- arch/arm64/kvm/vgic/vgic.h                    |  9 +++++
- drivers/irqchip/irq-apple-aic.c               | 33 +++++++++++++++++--
- include/kvm/arm_vgic.h                        |  4 +++
- include/linux/irqchip/arm-vgic-info.h         |  3 ++
- .../kvm-stat-arch/arm64_exception_types.h     |  2 ++
- 13 files changed, 83 insertions(+), 10 deletions(-)
-
-
-base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
+diff --git a/arch/arm64/include/asm/kvm_asm.h b/arch/arm64/include/asm/kvm_asm.h
+index abda476e023d..6c9103e29e9e 100644
+--- a/arch/arm64/include/asm/kvm_asm.h
++++ b/arch/arm64/include/asm/kvm_asm.h
+@@ -12,15 +12,18 @@
+ #include <asm/virt.h>
+ #include <asm/sysreg.h>
+ 
+-#define ARM_EXIT_WITH_SERROR_BIT  31
+-#define ARM_EXCEPTION_CODE(x)	  ((x) & ~(1U << ARM_EXIT_WITH_SERROR_BIT))
+-#define ARM_EXCEPTION_IS_TRAP(x)  (ARM_EXCEPTION_CODE((x)) == ARM_EXCEPTION_TRAP)
+-#define ARM_SERROR_PENDING(x)	  !!((x) & (1U << ARM_EXIT_WITH_SERROR_BIT))
++#define ARM_EXIT_WITH_SERROR_BIT  	31
++#define ARM_EXCEPTION_CODE(x)	  	((x) & ~(1U << ARM_EXIT_WITH_SERROR_BIT))
++#define ARM_EXCEPTION_IS_TRAP(x)  	(ARM_EXCEPTION_CODE((x)) == ARM_EXCEPTION_TRAP)
++#define ARM_EXCEPTION_IS_INTERRUPT(x)	((ARM_EXCEPTION_CODE((x)) == ARM_EXCEPTION_IRQ) || \
++					 (ARM_EXCEPTION_CODE((x)) == ARM_EXCEPTION_FIQ))
++#define ARM_SERROR_PENDING(x)	  	!!((x) & (1U << ARM_EXIT_WITH_SERROR_BIT))
+ 
+ #define ARM_EXCEPTION_IRQ	  0
+ #define ARM_EXCEPTION_EL1_SERROR  1
+ #define ARM_EXCEPTION_TRAP	  2
+ #define ARM_EXCEPTION_IL	  3
++#define ARM_EXCEPTION_FIQ	  4
+ /* The hyp-stub will return this for any kvm_call_hyp() call */
+ #define ARM_EXCEPTION_HYP_GONE	  HVC_STUB_ERR
+ 
+@@ -28,6 +31,7 @@
+ 	{ARM_EXCEPTION_IRQ,		"IRQ"		},	\
+ 	{ARM_EXCEPTION_EL1_SERROR, 	"SERROR"	},	\
+ 	{ARM_EXCEPTION_TRAP, 		"TRAP"		},	\
++	{ARM_EXCEPTION_FIQ,		"FIQ"		},	\
+ 	{ARM_EXCEPTION_HYP_GONE,	"HYP_GONE"	}
+ 
+ /*
+diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
+index 157bf4b81202..a6123defd7e6 100644
+--- a/arch/arm64/kvm/arm.c
++++ b/arch/arm64/kvm/arm.c
+@@ -1547,7 +1547,7 @@ int kvm_arch_vcpu_ioctl_run(struct kvm_vcpu *vcpu)
+ 		 * context synchronization event) is necessary to ensure that
+ 		 * pending interrupts are taken.
+ 		 */
+-		if (ARM_EXCEPTION_CODE(ret) == ARM_EXCEPTION_IRQ) {
++		if (ARM_EXCEPTION_IS_INTERRUPT(ret)) {
+ 			local_irq_enable();
+ 			isb();
+ 			local_irq_disable();
+diff --git a/arch/arm64/kvm/handle_exit.c b/arch/arm64/kvm/handle_exit.c
+index 9931192735d4..c0b5c6460ded 100644
+--- a/arch/arm64/kvm/handle_exit.c
++++ b/arch/arm64/kvm/handle_exit.c
+@@ -459,6 +459,7 @@ int handle_exit(struct kvm_vcpu *vcpu, int exception_index)
+ 
+ 	switch (exception_index) {
+ 	case ARM_EXCEPTION_IRQ:
++	case ARM_EXCEPTION_FIQ:
+ 		return 1;
+ 	case ARM_EXCEPTION_EL1_SERROR:
+ 		return 1;
+diff --git a/arch/arm64/kvm/hyp/entry.S b/arch/arm64/kvm/hyp/entry.S
+index 9709905f21b5..7d38bae49d31 100644
+--- a/arch/arm64/kvm/hyp/entry.S
++++ b/arch/arm64/kvm/hyp/entry.S
+@@ -48,7 +48,13 @@ alternative_else_nop_endif
+ 	// synchronization event so that callers don't need ISBs for anything
+ 	// that would usually be synchronized by the ERET.
+ 	isb
++
++	// Both a FIQ and IRQ could be pending. Arbitrarily give precedence
++	// to reporting a pending FIQ.
+ 	mov	x0, #ARM_EXCEPTION_IRQ
++	mov	x2, #ARM_EXCEPTION_FIQ
++	tst	x1, #ISR_EL1_F
++	csel	x0, x2, x0, ne
+ 	ret
+ 
+ 1:
+diff --git a/arch/arm64/kvm/hyp/hyp-entry.S b/arch/arm64/kvm/hyp/hyp-entry.S
+index 03f97d71984c..66fd9e78ad25 100644
+--- a/arch/arm64/kvm/hyp/hyp-entry.S
++++ b/arch/arm64/kvm/hyp/hyp-entry.S
+@@ -80,11 +80,15 @@ el1_trap:
+ 	b	__guest_exit
+ 
+ el1_irq:
+-el1_fiq:
+ 	get_vcpu_ptr	x1, x0
+ 	mov	x0, #ARM_EXCEPTION_IRQ
+ 	b	__guest_exit
+ 
++el1_fiq:
++	get_vcpu_ptr	x1, x0
++	mov	x0, #ARM_EXCEPTION_FIQ
++	b	__guest_exit
++
+ el1_error:
+ 	get_vcpu_ptr	x1, x0
+ 	mov	x0, #ARM_EXCEPTION_EL1_SERROR
+diff --git a/arch/arm64/kvm/hyp/include/hyp/switch.h b/arch/arm64/kvm/hyp/include/hyp/switch.h
+index e0c55644224c..900515ac99cb 100644
+--- a/arch/arm64/kvm/hyp/include/hyp/switch.h
++++ b/arch/arm64/kvm/hyp/include/hyp/switch.h
+@@ -923,11 +923,11 @@ static inline void synchronize_vcpu_pstate(struct kvm_vcpu *vcpu)
+ static inline bool __fixup_guest_exit(struct kvm_vcpu *vcpu, u64 *exit_code,
+ 				      const exit_handler_fn *handlers)
+ {
+-	if (ARM_EXCEPTION_CODE(*exit_code) != ARM_EXCEPTION_IRQ)
++	if (!ARM_EXCEPTION_IS_INTERRUPT(*exit_code))
+ 		vcpu->arch.fault.esr_el2 = read_sysreg_el2(SYS_ESR);
+ 
+ 	if (ARM_SERROR_PENDING(*exit_code) &&
+-	    ARM_EXCEPTION_CODE(*exit_code) != ARM_EXCEPTION_IRQ) {
++	    !ARM_EXCEPTION_IS_INTERRUPT(*exit_code)) {
+ 		u8 esr_ec = kvm_vcpu_trap_get_class(vcpu);
+ 
+ 		/*
+diff --git a/arch/arm64/kvm/hyp/nvhe/hyp-main.c b/arch/arm64/kvm/hyp/nvhe/hyp-main.c
+index 179d7c8277b8..c12a0d68862f 100644
+--- a/arch/arm64/kvm/hyp/nvhe/hyp-main.c
++++ b/arch/arm64/kvm/hyp/nvhe/hyp-main.c
+@@ -732,6 +732,7 @@ static void flush_hyp_vcpu(struct pkvm_hyp_vcpu *hyp_vcpu)
+ 
+ 	switch (ARM_EXCEPTION_CODE(hyp_vcpu->exit_code)) {
+ 	case ARM_EXCEPTION_IRQ:
++	case ARM_EXCEPTION_FIQ:
+ 	case ARM_EXCEPTION_EL1_SERROR:
+ 	case ARM_EXCEPTION_IL:
+ 		break;
+@@ -787,6 +788,7 @@ static void sync_hyp_vcpu(struct pkvm_hyp_vcpu *hyp_vcpu, u32 exit_reason)
+ 
+ 	switch (ARM_EXCEPTION_CODE(exit_reason)) {
+ 	case ARM_EXCEPTION_IRQ:
++	case ARM_EXCEPTION_FIQ:
+ 		break;
+ 	case ARM_EXCEPTION_TRAP:
+ 		/* SError pending: not handled at EL2, the guest replays it. */
 -- 
 2.47.3
 
