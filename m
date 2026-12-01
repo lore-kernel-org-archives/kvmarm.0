@@ -1,91 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796090023;
-	b=iCX9xbkLT6pFUrLBiFD4zDbLbE8dVTzKrctXlHDx8m9BKgp6+YnioSzsEezZH+DTZAaJ
-	 Eu88qH/HSEgNhjYFJ9RZ9yy0Yhe6zi51FgCHodzQKtpls6HQ//WxgVPt3aCvQz5gO2yvx
-	 hq6KpL9roFz5P8jlLRCjgYSQJwFPpQcJUOR9WG5vyLgMp/ng6ZrjP0sHE59vIRdFxBSHU
-	 WJUvZdMGHWh045QxW5M8jmTIrFAy1MG5srlBqTzT0fefyKe51kbFSq7Sglf+uu72yCzMd
-	 FZwIBFdW8lcDkfpxih35zPxMdjXIqGXu8JnNUMNlSLBZBSOSajKNLxWtr17g293VZQw==
+	t=1796090027;
+	b=CCBwZ1T5mktUikDGAW/0pddKFSSItfCv/C0iDQZBLYFREcX2rq6JKdp+qj/A7RJO2gvA
+	 avtV+GHdLp6N9E7YFhScTga/2FHC21Ua+WKm8w/5CREJr1vU8qc/uyLOAiMOyAxceHbS0
+	 VJyeR08Yo6CRFqsVGsavCEVaqF02PcaPgQNp/yDP91DwTMle2wbrgADpxvTQCqHi24uRe
+	 vbK75CWQHQmna1wfW+OeLefDdNfnXXQFi69WePD29jidiAbdc16LrFrg4CLMJMH4RjA97
+	 Sf0bQ0CClGTLY87etARvo3MG5OKGoMp9ialZOq5knjOtsw0ZRI5uGGWZDJmKjcdFICg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796090023;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796090027;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=GTuw5FhnfKgITCbE36ctRGJXrOPJ+LwCHenJyn+0b6I=;
-	b=o0eVlIigow4hGPBZWKbkGV6bamMPnIO498CKwkLSpeehBxXaUKk64uDWmk4+TXygnKj3
-	 IdQIY4b8/ch9lTaO67fc0gr1gbV7H527crn0Q/AsSliIGEdJGMAyC9gIwkc7iQ+OwyvRZ
-	 k8kQYIAUkalrbGWBPgv9pYCpL60UtpB9syUF6KkeASLCi+hi4dLrNlja3dHsWB32nkWIS
-	 P5DKj3xXTkMX4tBg3BpaLgSj/NhU8QcfWTB7TBSLkx8x3pAuMPQGNaYDMrWfPaNt/GryC
-	 ycfg33nhMW9LXQFGPxpMN1VHOyEYXbDRUvFV6KMTI14JnGiZJTbMyYb/q2mCBp1zsKg==
+	bh=ZtQl3iNbA/t6+k0iqSObjgY6IPVRuQVREJeFIc6SU+k=;
+	b=dSUVfGSDNN1pRj5gDStELNeUSBItODTl7uKyAJoCe72bM8nusOUpwvXnmEaCatyTIqb8
+	 U2D6/oG8898HEw+06w3NPLxVKqycclG0q/lxcTBH0tGFOB/FRzvMQm2uqUZmMuWRuqR0u
+	 cYl8w2EIRzews0yRCQbQGFLodnv4tkzOQwHrjtNySGRqoeAIb9CbPqxxoUfw46mNRjXqy
+	 OcnLgcekbt58KIijtpXBrCWi3wl4YeLskwsRV15BzYfD6qYGGL7PbhDGHq5eZ0d/1RzyC
+	 8VYGbVkDnKHF45DY/0Hc1ggqYJ7STIkpdfbOQIbRVUfeM6+jmVIH4KYK9znFOu5mfkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pq5GGE23;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WPz9AGIW;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 180D7606A327
-	for <kvmarm@lists.linux.dev>; Tue,  1 Dec 2026 01:53:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 180D7606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CD5B606A31A
+	for <kvmarm@lists.linux.dev>; Tue,  1 Dec 2026 01:53:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CD5B606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pq5GGE23
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bb6ba3b244so115015055e9.3
-        for <kvmarm@lists.linux.dev>; Mon, 30 Nov 2026 17:53:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WPz9AGIW
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bbcb9bccf6so6429695e9.1
+        for <kvmarm@lists.linux.dev>; Mon, 30 Nov 2026 17:53:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796090021; x=1796694821; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1796090026; x=1796694826; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=GTuw5FhnfKgITCbE36ctRGJXrOPJ+LwCHenJyn+0b6I=;
-        b=Pq5GGE233i5uq9+ePB4eJnNBQ3LvXRcZHjRg2mDwpFDzzHrX/+zqLMvq9Haibsi+xq
-         xmGDJfW9QZRqYyiIPCwVUQ9FDESdeOXAUtStTrVOkR7nl0v/0mIELpYo27jYiUHT0XOv
-         Gfpk+tbQG1Ug8Td40rSyapBWJsu9ijhEYgKhYmkXsyF43qum865ssRwsaVNG3rzTTOfk
-         fOeDX5poJ05kZf0I0nEbdluX8oFiaxN6rVRAwLw86cLRWCjXdCB+Eym3MlVP5ZsdT7Qa
-         PYelrJfEl8Z2BBGQ/uAZU7n4cFx3SccPYgzHWhVPm8Y/xoahREWpPXs3ugEaruP25iSI
-         yLrw==
+        bh=ZtQl3iNbA/t6+k0iqSObjgY6IPVRuQVREJeFIc6SU+k=;
+        b=WPz9AGIWGJDRqi6Uf4Br/h3pQT4lupSZ96Ew8XmGx5jBkkO4bWI5juflFI8Hxp+NwO
+         Tbxrxh0PbktbRac5EKp9ahEFZK9amDCl1T4G0MA6SiE4WTY4OPSKHG50RZLJWWo4U+Qz
+         RVL0nPDQ+8M0eFNyR4gO6M3ZVjGXi+3Wzbz6Yvx2xcMdq+W5YJHSMd1qvis3TFpDsPTb
+         HYDV9osdD5RbOo3oPK3h65gumqegHIlfwbcUEPMbEgenTRTWuja8SWLBgnHBCviAyG8C
+         oNzmnFwdFGm+bzdVF4FtoCylIX45EXW+kR7oJIpnouy1g2XY/SZ4FDSmyDQPjsEzgNV5
+         mMbw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796090021; x=1796694821;
+        d=1e100.net; s=20260707; t=1796090026; x=1796694826;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=GTuw5FhnfKgITCbE36ctRGJXrOPJ+LwCHenJyn+0b6I=;
-        b=p6CzH0i3C3xrnDOmx+0iNqS0gBwhHNGKxfpCMZDRZsmyyXo/w1UDkJaE9pVLgdbsPK
-         eSr87OSJgqWH57O+VLQHEKcw7E+OgYRRn/+lGBvppKSkYVnnxxGw7LRYFFHXKEqiuFhY
-         74oADbwZ8EbeuouGGgD7r5QHP/3kI6SgdoGiOtyUCvs/F04SkIF+mzNmhPHds9Jpm5+9
-         ncRK79XKpws2MP8p3qtivvJmKlGqYAo5MmsQ/0bP6EvFII4Sz5HFZ5ABYXUP/3HJHJs5
-         VudzIMPRp96bmXj58GbvRRAZIcOsAjf4cyYJHqJHMz7B8HGHvSzRU04GHsCsLTNs0k+Q
-         x4Cw==
-X-Forwarded-Encrypted: i=1; AL+hErFcZo0bsyVM5OH5/cLhTlLGqk42GlV0qvHMqptV55NzedBOJ51KJ79doz56p2/FIbzNauqFQUk=@lists.linux.dev
-X-Gm-Message-State: APuU4Z8GmjxuSZpcg/poJLYQkvy12+eFr8M6tZL2LFXCxC5n21Rtwu1r
-	QEth5Icn9UxkUTLoYlLZoiM+g5wCpYwWCtc6uIPnt75MzXBMj2J4Ix4W
-X-Gm-Gg: AZFdTZcWUMJ8AICp96d1PkKDmhLPXwmkGHp0NUU6207oLAXWTEpIE0zmcZ3jM72hKvI
-	vB2npNhtfs2nwwdbfr3bBlH9ITz6lgxLdRkRdfsCNy2vWRpjiX3k1cnXmyTHBSXgLx5gZi87wGn
-	8Lm/CjopoLLhGl7pJiB8+9rwfCtcom69IFBN8D/mQqqm/qRhOIjyzR5sGjf6q6Cof9bVtZ9m9QR
-	rqRLgHxvbRr8VNRY14sMNey6Hmwh4Jkn5CtYlGn8TbKsuNlBgDZzZTbQyh6kAzOYK8J5EMsU4pd
-	eTLjjO8SS5MkyovPYUTLlWiH5arWjG9ImxZL67z5OtOXBA2AAqKXftZarZ2RFPCDszH1q9UqjpW
-	0cYGEhrqUGPlxdyy7y/jPMTGdEa/z4DjH5hx0NaJyJL/znIHGrIT/yrZJaaBY+vqfmDun6HRwvf
-	ecsjRiF7euUBDhfVq16fyBTBAKAj6r8st+UlshFUpEhffcP+TmgCl2bQwgXHeaiUchZOV+AHsCC
-	Fbtzrsrq0ScoN+EggCnRg1lDQvjazeuXIlBCW6rJbJ7B9VRe/AkaNaBt3hQNVqqmHzZdv4C99PW
-	RMDow6lf37UGcQKNBSVWjSadoP1gM9/BezPRcjU=
-X-Received: by 2002:a05:600c:4e0d:b0:4bb:69b2:d3b3 with SMTP id 5b1f17b1804b1-4bb8881eea5mr697423585e9.27.1796090021418;
-        Mon, 30 Nov 2026 17:53:41 -0800 (PST)
+        bh=ZtQl3iNbA/t6+k0iqSObjgY6IPVRuQVREJeFIc6SU+k=;
+        b=kd0RqJ9Gx/0fxiIDHLY5uLuKbrtlL9u1JpAmx0Dn5WVJ+avYOgwKmcJCqFVkRYx77p
+         b8f+seZlE4HE+lMpqq+JVpZ+b3g8J2oRkArKx3PV0usI9K/YVfC7H4mzjkiX441+XY5a
+         ukp99cImenTcuNSBPPafgoFxfdFof1wdJXom3vA0TtSeBsptzlpBrNvmAYMBc+5Ztoyy
+         dIk47cfhMwxr8c6CV0ENxfj1xO8GjtQrjKOqjrTvUY+5aYnFaGiWHYBksIX/+oimt/Xc
+         a2oEgMq2yEhx+Vpi5mhK+fwmeKulfNe2GdT+r87lgJB9O6TrFqvug6LzBUgk6tdCmLJk
+         D9OA==
+X-Forwarded-Encrypted: i=1; AL+hErFOdnVRRXT7T+hNa2cBaE/FTIx9yz5AcgjHDSUDRRcZtcmWS9uxvjAxMjZRXKcokBodfs0h7SA=@lists.linux.dev
+X-Gm-Message-State: APuU4Z+POnJ3YWPuAB58pPjYgs56IlSC2DrA65PQ8IqJ5Bg0vZlpJ47m
+	OEja1hO5MW++ap75fwU7Xua4tjNwSzunT4IqcLKYB8zI4QHYMVoaFq6J
+X-Gm-Gg: AZFdTZdxK8yN7eKqUcVx9vnj/iWJZlZZEo+OyGtOeiAPLaOiZbzo2ZzDJjpGOQk7CRj
+	NXvMzy+u1iN59VTriPB7m1KMq8eXxVf4tAUOiRgISjcS3W6wXk2TFuVvISQr58W1T4S5P3FGExU
+	aYkTCEvQiJrf3+XgmUu78gBpKGJuSPyaFd5bcqBw0IX6vnQ9kl71UmreEqMEGyRxrUOfbo9qPli
+	ilI3PaNpcPLESNqz5SDyV27xrOF4b239kY6xCzy7hZVt8QwMMctxig71abMyQvSbqLU/6MZnwCq
+	gxHbMkDCbPpxxtu8Af1N0gfbtaj3Lj1gRpBBc3b3VDYAgpLo77G3k/sGrc+uTx7bHMtRLV56JpF
+	Yfa76NOwwL9u+virLCPEoA3myPTxiohpln8x2XZjbVCbuqb1983Hkl70g3F+wPy5/YI4t3joCF3
+	9/9Pm9258T3Fn/LlT3mKP6B/1RJy5O6bISdi1dDjghbDy6ryhb+61R5hqemNWRYjqywBx4ka6Jq
+	g/sRm40EPtZxNkCAvQwcM/Pfr5+/mcTHmyxoi2fx7vxnpoDAIJ4WZMH3ukCiBb5qhyT9d4E1+sy
+	2/qDuhD0C+R3pL4RWtrDjBTZTxgoy8plyRTI1w==
+X-Received: by 2002:a05:600c:e553:b0:4bb:9457:3c93 with SMTP id 5b1f17b1804b1-4bb94573c9amr489521835e9.2.1796090025583;
+        Mon, 30 Nov 2026 17:53:45 -0800 (PST)
 Received: from NULL.Home.net ([2001:8a0:7280:4000:12d:c3b9:cecc:8966])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884911e3sm1199037055e9.6.2026.11.30.17.53.40
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884911e3sm1199037055e9.6.2026.11.30.17.53.44
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 17:53:40 -0800 (PST)
+        Mon, 30 Nov 2026 17:53:45 -0800 (PST)
 From: Eric Curtin <ericcurtin17@gmail.com>
 To: linux-arm-kernel@lists.infradead.org
-Cc: Ryan Roberts <ryan.roberts@arm.com>,
+Cc: Eric Curtin <eric.curtin@docker.com>,
 	Catalin Marinas <catalin.marinas@arm.com>,
 	Will Deacon <will@kernel.org>,
 	Mark Rutland <mark.rutland@arm.com>,
-	Ard Biesheuvel <ardb@kernel.org>,
-	Ilias Apalodimas <ilias.apalodimas@linaro.org>,
 	Marc Zyngier <maz@kernel.org>,
 	Oliver Upton <oupton@kernel.org>,
 	Fuad Tabba <fuad.tabba@linux.dev>,
@@ -93,11 +91,10 @@ Cc: Ryan Roberts <ryan.roberts@arm.com>,
 	Steffen Eiden <seiden@linux.ibm.com>,
 	Suzuki K Poulose <suzuki.poulose@arm.com>,
 	Zenghui Yu <yuzenghui@huawei.com>,
-	linux-efi@vger.kernel.org,
 	kvmarm@lists.linux.dev
-Subject: [RFC PATCH v2 33/43] arm64: Determine THREAD_SIZE at boot time
-Date: Tue,  1 Dec 2026 01:52:05 +0000
-Message-ID: <20261201015240.1017259-34-ericcurtin17@gmail.com>
+Subject: [RFC PATCH v2 36/43] arm64: Convert remaining page-size switches to if/else
+Date: Tue,  1 Dec 2026 01:52:08 +0000
+Message-ID: <20261201015240.1017259-37-ericcurtin17@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261201015240.1017259-1-ericcurtin17@gmail.com>
 References: <20261201015240.1017259-1-ericcurtin17@gmail.com>
@@ -112,226 +109,228 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Ryan Roberts <ryan.roberts@arm.com>
+From: Eric Curtin <eric.curtin@docker.com>
 
-With vmapped stacks THREAD_SIZE depends on PAGE_SIZE, because stacks are
-allocated at page granularity, so the decision cannot be made until the
-page size has been selected at boot.
+With boot-time page size selection PMD_SIZE, PUD_SIZE, PAGE_SIZE and the
+CONT_*_SIZE values are not constants, so they cannot be case labels in a
+switch statement, and PAGE_SHIFT cannot be used in a preprocessor
+conditional.
 
-Define THREAD_SHIFT in terms of the runtime PAGE_SHIFT, and add
-THREAD_SHIFT_MIN/MAX, THREAD_SIZE_MIN/MAX and THREAD_ALIGN_MAX for code
-that needs constants. Also add per page size THREAD_SHIFT_4K/16K/64K for
-assembly. The linker script and EFI_KIMG_ALIGN use THREAD_ALIGN_MAX,
-IRQ_STACK_SIZE uses THREAD_SIZE_MIN and the EFI runtime stack assertion
-checks THREAD_SIZE_MIN.
+Convert the remaining switches on those sizes to if/else chains in
+__flush_hugetlb_tlb_range(), __set_ptes_anysz(),
+__ptep_get_and_clear_anysz() and __ptep_set_access_flags_anysz(). In the
+nVHE hypervisor, replace the "#if PAGE_SHIFT < 16" selection of the
+fixblock slot with a HAS_FIXBLOCK C expression, so that
+create_fixblock() and hyp_fixblock_map()/unmap() choose at run time
+between the fixblock and the fixmap. Align __bss_pgtbl to PAGE_SIZE_MAX
+so that statically allocated page tables are aligned for any selectable
+page size.
 
-entry.S needs THREAD_SHIFT as an immediate to check for stack overflow
-before any register has been clobbered. With
-CONFIG_ARM64_BOOT_TIME_PAGE_SIZE it uses one alternative per page size,
-all of which are NOPs until alternatives are patched, so overflow
-checking is skipped until the boot CPU has been patched. head.S obtains
-the stack size with the new get_task_size macro.
-
-Signed-off-by: Ryan Roberts <ryan.roberts@arm.com>
 Signed-off-by: Eric Curtin <eric.curtin@docker.com>
-(cherry picked from commit e8bcfb01d50df36bc8cb0083dae7633fd208b5cd)
+(cherry picked from commit e39ee24baa88970efb2d8cc4f088715f28a6001f)
 ---
- arch/arm64/include/asm/assembler.h |  5 ++++
- arch/arm64/include/asm/efi.h       |  2 +-
- arch/arm64/include/asm/memory.h    | 40 ++++++++++++++++++++++++------
- arch/arm64/kernel/efi.c            |  2 +-
- arch/arm64/kernel/entry.S          | 14 ++++++++++-
- arch/arm64/kernel/head.S           |  3 ++-
- arch/arm64/kernel/vmlinux.lds.S    |  4 +--
- arch/arm64/kvm/hyp/nvhe/hyp.lds.S  |  2 +-
- 8 files changed, 57 insertions(+), 15 deletions(-)
+ arch/arm64/include/asm/hugetlb.h | 15 ++++++---------
+ arch/arm64/include/asm/linkage.h |  2 +-
+ arch/arm64/include/asm/pgtable.h | 24 ++++++++----------------
+ arch/arm64/kvm/hyp/nvhe/mm.c     | 30 ++++++++++++++----------------
+ arch/arm64/mm/fault.c            | 12 ++++--------
+ 5 files changed, 33 insertions(+), 50 deletions(-)
 
-diff --git a/arch/arm64/include/asm/assembler.h b/arch/arm64/include/asm/assembler.h
-index e55c4094a2a5..eac670152123 100644
---- a/arch/arm64/include/asm/assembler.h
-+++ b/arch/arm64/include/asm/assembler.h
-@@ -902,4 +902,9 @@ alternative_cb_end
- 	get_tg0 \val
- 	value_for_page_size \val, \val, (~(SZ_4K-1)), (~(SZ_16K-1)), (~(SZ_64K-1))
- 	.endm
-+
-+	.macro	get_task_size, val
-+	get_tg0 \val
-+	value_for_page_size \val, \val, (1 << THREAD_SHIFT_4K), (1 << THREAD_SHIFT_16K), (1 << THREAD_SHIFT_64K)
-+	.endm
- #endif	/* __ASM_ASSEMBLER_H */
-diff --git a/arch/arm64/include/asm/efi.h b/arch/arm64/include/asm/efi.h
-index e8a9783235cb..3ac0d8fb0677 100644
---- a/arch/arm64/include/asm/efi.h
-+++ b/arch/arm64/include/asm/efi.h
-@@ -68,7 +68,7 @@ void arch_efi_call_virt_teardown(void);
-  * kernel need greater alignment than we require the segments to be padded to.
-  */
- #define EFI_KIMG_ALIGN	\
--	(SEGMENT_ALIGN > THREAD_ALIGN ? SEGMENT_ALIGN : THREAD_ALIGN)
-+	(SEGMENT_ALIGN > THREAD_ALIGN_MAX ? SEGMENT_ALIGN : THREAD_ALIGN_MAX)
- 
- /*
-  * On arm64, we have to ensure that the initrd ends up in the linear region,
-diff --git a/arch/arm64/include/asm/memory.h b/arch/arm64/include/asm/memory.h
-index 05a8efc6810d..716f346bd618 100644
---- a/arch/arm64/include/asm/memory.h
-+++ b/arch/arm64/include/asm/memory.h
-@@ -112,23 +112,46 @@
- 
- #define DIRECT_MAP_PHYSMEM_END	__pa(PAGE_END - 1)
- 
--#define MIN_THREAD_SHIFT	(14 + KASAN_THREAD_SHIFT)
-+#define IDEAL_THREAD_SHIFT	(14 + KASAN_THREAD_SHIFT)
- 
- /*
-  * VMAP'd stacks are allocated at page granularity, so we must ensure that such
-  * stacks are a multiple of page size.
-  */
--#if (MIN_THREAD_SHIFT < PAGE_SHIFT)
--#define THREAD_SHIFT		PAGE_SHIFT
-+#define THREAD_SHIFT							\
-+	(IDEAL_THREAD_SHIFT < PAGE_SHIFT ? PAGE_SHIFT : IDEAL_THREAD_SHIFT)
-+#if (IDEAL_THREAD_SHIFT < PAGE_SHIFT_MIN)
-+#define THREAD_SHIFT_MIN	PAGE_SHIFT_MIN
- #else
--#define THREAD_SHIFT		MIN_THREAD_SHIFT
-+#define THREAD_SHIFT_MIN	IDEAL_THREAD_SHIFT
+diff --git a/arch/arm64/include/asm/hugetlb.h b/arch/arm64/include/asm/hugetlb.h
+index d038ff14d16c..b8487e8c9cf8 100644
+--- a/arch/arm64/include/asm/hugetlb.h
++++ b/arch/arm64/include/asm/hugetlb.h
+@@ -73,20 +73,17 @@ static inline void __flush_hugetlb_tlb_range(struct vm_area_struct *vma,
+ 					     unsigned long stride,
+ 					     tlbf_t flags)
+ {
+-	switch (stride) {
+ #ifndef __PAGETABLE_PMD_FOLDED
+-	case PUD_SIZE:
++	if (stride == PUD_SIZE) {
+ 		__flush_tlb_range(vma, start, end, PUD_SIZE, 1, flags);
+-		break;
++		return;
++	}
  #endif
--
--#if THREAD_SHIFT >= PAGE_SHIFT
--#define THREAD_SIZE_ORDER	(THREAD_SHIFT - PAGE_SHIFT)
-+#if (IDEAL_THREAD_SHIFT < PAGE_SHIFT_MAX)
-+#define THREAD_SHIFT_MAX	PAGE_SHIFT_MAX
-+#else
-+#define THREAD_SHIFT_MAX	IDEAL_THREAD_SHIFT
+-	case CONT_PMD_SIZE:
+-	case PMD_SIZE:
++	if (stride == CONT_PMD_SIZE || stride == PMD_SIZE) {
+ 		__flush_tlb_range(vma, start, end, PMD_SIZE, 2, flags);
+-		break;
+-	case CONT_PTE_SIZE:
++	} else if (stride == CONT_PTE_SIZE) {
+ 		__flush_tlb_range(vma, start, end, PAGE_SIZE, 3, flags);
+-		break;
+-	default:
++	} else {
+ 		__flush_tlb_range(vma, start, end, PAGE_SIZE, TLBI_TTL_UNKNOWN, flags);
+ 	}
+ }
+diff --git a/arch/arm64/include/asm/linkage.h b/arch/arm64/include/asm/linkage.h
+index d1f7a16729d2..2eb3c0f933e3 100644
+--- a/arch/arm64/include/asm/linkage.h
++++ b/arch/arm64/include/asm/linkage.h
+@@ -45,6 +45,6 @@
+ 
+ #define _THIS_IP_ ({ unsigned long __ip; asm volatile("adr %0, ." : "=r" (__ip)); __ip; })
+ 
+-#define __bss_pgtbl __section(".bss..pgtbl") __aligned(PAGE_SIZE)
++#define __bss_pgtbl __section(".bss..pgtbl") __aligned(PAGE_SIZE_MAX)
+ 
  #endif
-+#if (IDEAL_THREAD_SHIFT < ARM64_PAGE_SHIFT_4K)
-+#define THREAD_SHIFT_4K		ARM64_PAGE_SHIFT_4K
-+#else
-+#define THREAD_SHIFT_4K		IDEAL_THREAD_SHIFT
-+#endif
-+#if (IDEAL_THREAD_SHIFT < ARM64_PAGE_SHIFT_16K)
-+#define THREAD_SHIFT_16K	ARM64_PAGE_SHIFT_16K
-+#else
-+#define THREAD_SHIFT_16K	IDEAL_THREAD_SHIFT
-+#endif
-+#if (IDEAL_THREAD_SHIFT < ARM64_PAGE_SHIFT_64K)
-+#define THREAD_SHIFT_64K	ARM64_PAGE_SHIFT_64K
-+#else
-+#define THREAD_SHIFT_64K	IDEAL_THREAD_SHIFT
-+#endif
-+
-+#define THREAD_SIZE_ORDER						\
-+	(PAGE_SHIFT < THREAD_SHIFT ? THREAD_SHIFT - PAGE_SHIFT : 0)
+diff --git a/arch/arm64/include/asm/pgtable.h b/arch/arm64/include/asm/pgtable.h
+index c625fe7f8452..7cdff90a3b7e 100644
+--- a/arch/arm64/include/asm/pgtable.h
++++ b/arch/arm64/include/asm/pgtable.h
+@@ -635,21 +635,17 @@ static inline void __set_ptes_anysz(struct mm_struct *mm, unsigned long addr,
+ {
+ 	unsigned long stride = pgsize >> PAGE_SHIFT;
  
- #define THREAD_SIZE		(UL(1) << THREAD_SHIFT)
-+#define THREAD_SIZE_MIN		(UL(1) << THREAD_SHIFT_MIN)
-+#define THREAD_SIZE_MAX		(UL(1) << THREAD_SHIFT_MAX)
+-	switch (pgsize) {
+-	case PAGE_SIZE:
++	if (pgsize == PAGE_SIZE) {
+ 		page_table_check_ptes_set(mm, addr, ptep, pte, nr);
+-		break;
+-	case PMD_SIZE:
++	} else if (pgsize == PMD_SIZE) {
+ 		page_table_check_pmds_set(mm, addr, (pmd_t *)ptep,
+ 					  pte_pmd(pte), nr);
+-		break;
+ #ifndef __PAGETABLE_PMD_FOLDED
+-	case PUD_SIZE:
++	} else if (pgsize == PUD_SIZE) {
+ 		page_table_check_puds_set(mm, addr, (pud_t *)ptep,
+ 					  pte_pud(pte), nr);
+-		break;
+ #endif
+-	default:
++	} else {
+ 		VM_WARN_ON(1);
+ 	}
  
- /*
-  * By aligning VMAP'd stacks to 2 * THREAD_SIZE, we can detect overflow by
-@@ -136,8 +159,9 @@
-  * assembly.
-  */
- #define THREAD_ALIGN		(2 * THREAD_SIZE)
-+#define THREAD_ALIGN_MAX	(2 * THREAD_SIZE_MAX)
+@@ -1360,19 +1356,15 @@ static inline pte_t __ptep_get_and_clear_anysz(struct mm_struct *mm,
+ {
+ 	pte_t pte = __pte(xchg_relaxed(&pte_val(*ptep), 0));
  
--#define IRQ_STACK_SIZE		THREAD_SIZE
-+#define IRQ_STACK_SIZE		THREAD_SIZE_MIN
+-	switch (pgsize) {
+-	case PAGE_SIZE:
++	if (pgsize == PAGE_SIZE) {
+ 		page_table_check_pte_clear(mm, address, pte);
+-		break;
+-	case PMD_SIZE:
++	} else if (pgsize == PMD_SIZE) {
+ 		page_table_check_pmd_clear(mm, address, pte_pmd(pte));
+-		break;
+ #ifndef __PAGETABLE_PMD_FOLDED
+-	case PUD_SIZE:
++	} else if (pgsize == PUD_SIZE) {
+ 		page_table_check_pud_clear(mm, address, pte_pud(pte));
+-		break;
+ #endif
+-	default:
++	} else {
+ 		VM_WARN_ON(1);
+ 	}
  
- #define OVERFLOW_STACK_SIZE	SZ_4K
- 
-diff --git a/arch/arm64/kernel/efi.c b/arch/arm64/kernel/efi.c
-index 6f34aef3d04e..70967fe828ef 100644
---- a/arch/arm64/kernel/efi.c
-+++ b/arch/arm64/kernel/efi.c
-@@ -246,7 +246,7 @@ bool efi_runtime_fixup_exception(struct pt_regs *regs, const char *msg)
+diff --git a/arch/arm64/kvm/hyp/nvhe/mm.c b/arch/arm64/kvm/hyp/nvhe/mm.c
+index 83b74c5223c3..ede688d8a5f1 100644
+--- a/arch/arm64/kvm/hyp/nvhe/mm.c
++++ b/arch/arm64/kvm/hyp/nvhe/mm.c
+@@ -391,15 +391,12 @@ static int create_fixmap_slot(u64 addr, u64 cpu)
+ 	return kvm_pgtable_walk(&pkvm_pgtable, addr, PAGE_SIZE, &walker);
  }
  
- /* EFI requires 8 KiB of stack space for runtime services */
--static_assert(THREAD_SIZE >= SZ_8K);
-+static_assert(THREAD_SIZE_MIN >= SZ_8K);
+-#if PAGE_SHIFT < 16
+-#define HAS_FIXBLOCK
++#define HAS_FIXBLOCK	(PAGE_SHIFT < 16)
+ static struct hyp_fixmap_slot hyp_fixblock_slot;
+ static DEFINE_HYP_SPINLOCK(hyp_fixblock_lock);
+-#endif
  
- static int __init arm64_efi_rt_init(void)
+ static int create_fixblock(void)
  {
-diff --git a/arch/arm64/kernel/entry.S b/arch/arm64/kernel/entry.S
-index 6c03468ae0dd..4f13e48cb497 100644
---- a/arch/arm64/kernel/entry.S
-+++ b/arch/arm64/kernel/entry.S
-@@ -62,7 +62,19 @@
+-#ifdef HAS_FIXBLOCK
+ 	struct kvm_pgtable_walker walker = {
+ 		.cb	= __create_fixmap_slot_cb,
+ 		.flags	= KVM_PGTABLE_WALK_LEAF,
+@@ -409,6 +406,9 @@ static int create_fixblock(void)
+ 	phys_addr_t phys;
+ 	int ret, i;
+ 
++	if (!HAS_FIXBLOCK)
++		return 0;
++
+ 	/* Find a RAM phys address, PMD aligned */
+ 	for (i = 0; i < hyp_memblock_nr; i++) {
+ 		phys = ALIGN(hyp_memory[i].base, PMD_SIZE);
+@@ -435,31 +435,29 @@ static int create_fixblock(void)
+ 	hyp_spin_unlock(&pkvm_pgd_lock);
+ 
+ 	return ret;
+-#else
+-	return 0;
+-#endif
+ }
+ 
+ void *hyp_fixblock_map(phys_addr_t phys, size_t *size)
+ {
+-#ifdef HAS_FIXBLOCK
++	if (!HAS_FIXBLOCK) {
++		*size = PAGE_SIZE;
++		return hyp_fixmap_map(phys);
++	}
++
+ 	*size = PMD_SIZE;
+ 	hyp_spin_lock(&hyp_fixblock_lock);
+ 	return fixmap_map_slot(&hyp_fixblock_slot, phys) + offset_in_page(phys);
+-#else
+-	*size = PAGE_SIZE;
+-	return hyp_fixmap_map(phys);
+-#endif
+ }
+ 
+ void hyp_fixblock_unmap(void)
+ {
+-#ifdef HAS_FIXBLOCK
++	if (!HAS_FIXBLOCK) {
++		hyp_fixmap_unmap();
++		return;
++	}
++
+ 	fixmap_clear_slot(&hyp_fixblock_slot);
+ 	hyp_spin_unlock(&hyp_fixblock_lock);
+-#else
+-	hyp_fixmap_unmap();
+-#endif
+ }
+ 
+ int hyp_create_fixmap(void)
+diff --git a/arch/arm64/mm/fault.c b/arch/arm64/mm/fault.c
+index b22736853fcd..0880f6456b49 100644
+--- a/arch/arm64/mm/fault.c
++++ b/arch/arm64/mm/fault.c
+@@ -253,19 +253,15 @@ int __ptep_set_access_flags_anysz(struct vm_area_struct *vma,
+ 	 * flush_tlb_fix_spurious_fault().
  	 */
- 	add	sp, sp, x0			// sp' = sp + x0
- 	sub	x0, sp, x0			// x0' = sp' - x0 = (sp + x0) - x0 = sp
--	tbnz	x0, #THREAD_SHIFT, 0f
-+#ifdef CONFIG_ARM64_BOOT_TIME_PAGE_SIZE
-+alternative_if ARM64_USE_PAGE_SIZE_4K
-+	tbnz	x0, #THREAD_SHIFT_4K, 0f
-+alternative_else_nop_endif
-+alternative_if ARM64_USE_PAGE_SIZE_16K
-+	tbnz	x0, #THREAD_SHIFT_16K, 0f
-+alternative_else_nop_endif
-+alternative_if ARM64_USE_PAGE_SIZE_64K
-+	tbnz	x0, #THREAD_SHIFT_64K, 0f
-+alternative_else_nop_endif
-+#else
-+	tbnz	x0, #THREAD_SHIFT_MAX, 0f	// THREAD_SHIFT in asm
-+#endif
- 	sub	x0, sp, x0			// x0'' = sp' - x0' = (sp + x0) - sp = x0
- 	sub	sp, sp, x0			// sp'' = sp' - x0 = (sp + x0) - x0 = sp
- 	b	el\el\ht\()_\regsize\()_\label
-diff --git a/arch/arm64/kernel/head.S b/arch/arm64/kernel/head.S
-index 3641e638b31e..6bccecb1be91 100644
---- a/arch/arm64/kernel/head.S
-+++ b/arch/arm64/kernel/head.S
-@@ -198,7 +198,8 @@ SYM_CODE_END(preserve_boot_args)
- 	msr	sp_el0, \tsk
- 
- 	ldr	\tmp1, [\tsk, #TSK_STACK]
--	add	sp, \tmp1, #THREAD_SIZE
-+	get_task_size \tmp2
-+	add	sp, \tmp1, \tmp2
- 	sub	sp, sp, #PT_REGS_SIZE
- 
- 	stp	xzr, xzr, [sp, #S_STACKFRAME]
-diff --git a/arch/arm64/kernel/vmlinux.lds.S b/arch/arm64/kernel/vmlinux.lds.S
-index 31e398bdc983..89a60e07dc52 100644
---- a/arch/arm64/kernel/vmlinux.lds.S
-+++ b/arch/arm64/kernel/vmlinux.lds.S
-@@ -81,11 +81,11 @@
- #define RO_EXCEPTION_TABLE_ALIGN	4
- #define RUNTIME_DISCARD_EXIT
- 
-+#include <asm/memory.h>
- #include <asm-generic/vmlinux.lds.h>
- #include <asm/cache.h>
- #include <asm/kernel-pgtable.h>
- #include <asm/kexec.h>
--#include <asm/memory.h>
- #include <asm/page.h>
- 
- #include "image.h"
-@@ -325,7 +325,7 @@ SECTIONS
- 
- 	_data = .;
- 	_sdata = .;
--	RW_DATA(L1_CACHE_BYTES, PAGE_SIZE_MAX, THREAD_ALIGN)
-+	RW_DATA(L1_CACHE_BYTES, PAGE_SIZE_MAX, THREAD_ALIGN_MAX)
- 
- 	HYPERVISOR_DATA_SECTION
- 
-diff --git a/arch/arm64/kvm/hyp/nvhe/hyp.lds.S b/arch/arm64/kvm/hyp/nvhe/hyp.lds.S
-index 69b8fdbc977e..fc0f543ba76d 100644
---- a/arch/arm64/kvm/hyp/nvhe/hyp.lds.S
-+++ b/arch/arm64/kvm/hyp/nvhe/hyp.lds.S
-@@ -7,9 +7,9 @@
-  */
- 
- #include <asm/hyp_image.h>
-+#include <asm/memory.h>
- #include <asm-generic/vmlinux.lds.h>
- #include <asm/cache.h>
--#include <asm/memory.h>
- 
- SECTIONS {
- 	HYP_SECTION(.idmap.text)
+ 	if (dirty) {
+-		switch (pgsize) {
+-		case PAGE_SIZE:
++		if (pgsize == PAGE_SIZE) {
+ 			level = 3;
+-			break;
+-		case PMD_SIZE:
++		} else if (pgsize == PMD_SIZE) {
+ 			level = 2;
+-			break;
+ #ifndef __PAGETABLE_PMD_FOLDED
+-		case PUD_SIZE:
++		} else if (pgsize == PUD_SIZE) {
+ 			level = 1;
+-			break;
+ #endif
+-		default:
++		} else {
+ 			level = TLBI_TTL_UNKNOWN;
+ 			WARN_ON(1);
+ 		}
