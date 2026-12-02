@@ -1,71 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796170323;
-	b=u0vXKfAvqCayO9KLvA7eWrmwix5/ZpiHivgCGz1rcKpss8Ct9uptxJv3UXfchOKtdel0
-	 g82m4JJr9AwgeidXf6PN2/OEOvnslfsMV+TTvcO+juNgWKBrJtE8VS41ZwFHF/CEUP2wW
-	 /17PvQ6zkCje+iSKvyGqaPyV9doqu+3QAxm/PVYR9lGiosQo/Esy5vgVNtl49BTcVOZtr
-	 HgzkL1JYoRGjmVwYhe1/UDDOmXyrCmkDFVK5FKvevrar+GtPYZvR4gPW6UpImKisGXnE6
-	 oCa6fG5hdQT3QurDj0N3VJe7AcMspYjx4E8LPfn5KO0H0KzvY+fg4e4p6WJrdrYIZMg==
+	t=1796170361;
+	b=f1vkfPovx4356afDR3obaFsj7aN8VBBhoJgRFiS/xj5dTSxI7o4BI/2l3jfs1vEHaci5
+	 nmeHzW2zUJO4WXou90nCK+fSSayYAnrtwKj3ljPcrOirKH4284l1/+FNuvHKxxU3gLn7k
+	 QhRVw6jeRZxkvxppXKZsUhQFRQEqPMBhMhkZ7HP3Bzx/4poBvxkK4/l+sRwEwsYgZ1vl2
+	 ibT9ifMF6Dg1fkeuDS13gnvydx4SP96WVDcHY9xgygOaIneOmc4U8KwOg/CemyriLetM0
+	 AJHEbFowvRR4CR8lR+2u2JbzXMF5X/JRNnDdZY0qdxF/mVq+QhkndW6QQLLmLn6JRfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796170323;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=akLFcGgGWNqTjizj/J1w9UY3KA3+jv7PmERtebTwBoM=;
-	b=5tu/tVA6LVKkkphKAQgu++nsmqsi6qlyYpnrwOVm7P2EyGg5Uarcrq2StmR7+q8R55+0
-	 8Z/v/KieB4u6Tq3ZeLXZS/80i3qLWDK39Z/yjkhhWJ2+L5mo9Q3nmhforMeI2qaFkwcs+
-	 IozBWjxWuAS/VafRquDlB28eznt/3z2fU1jQrRRS01HzYCgqzicxVVLo/MyWQngt9DdSn
-	 k/vjBmmbv9by1xqByVv7WGzqqNK0161DbPCxxa0RXoZrTd857P7M+K+sKo37UgHy8sPt3
-	 kMAxixnbmlJAzpfA0dk/28N2yz10UDmUZBaLJohNsNuDLlXUG0GD6OJrk1P7lxvyGvA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796170361;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=Dn+8X4MUNSGVIP4XX/nDhMIjgeILxPHtfyQry+puaFs=;
+	b=uECNcpl0ecDhGAUHRgPEgS9HHU9N7WF+TtKDzHxomVjOurAGjT4CO6qD94O1m2mYW5U4
+	 0rSsHi+3M7F15pMk1xVZlLfxNtqtcuvb61beh/H7LmZyAxDutPD5Av6vXPMnUe2zuxQ/r
+	 LcZaOenFpjtRh0Pf3+XvxSHSi+mu8IicDSPB47v6IwNs9HaJFAW+K2Bg3IzMcOxoeOgWR
+	 xvMwexdxD6hBXjQ5x0GEAWgGnzA74r7dwgKMzw2k/gl2GSdWNkMTfe42YeIj+xHFSfilw
+	 rDGPSLKNItGGiKhtyFJrZhfVP2Pi6gHBdJX0y9x2IBZUUOtioEGpqP/XL0KQm1kf6MA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ytmus4DL;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QIyOagrj;
+	arc=none smtp.remote-ip=209.85.167.197
+Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71931606A31A;
-	Wed,  2 Dec 2026 00:12:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DCD0606A31A
+	for <kvmarm@lists.linux.dev>; Wed,  2 Dec 2026 00:12:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DCD0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ytmus4DL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A998A1F00896;
-	Wed,  2 Dec 2026 00:12:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796170323;
-	bh=akLFcGgGWNqTjizj/J1w9UY3KA3+jv7PmERtebTwBoM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Ytmus4DL+LvxzpyYXPfPLaU3us6fOLTx6EOjQBzrwIuQzNoitGXAhc34gnwIrvhIV
-	 1q3pyYbQPPiwZt36GXAxzVHWySikLZLBslDqSFdkzv99ro1Yfn/X4B/bFKjZczoLVf
-	 hjbuj52CAacLNERdXRovVvtzFJZQopQKisuyZXaxf4ve1QmZ4D35i9oi17RVSGlimX
-	 Bt8wNU5LkFam0EeUcJ3OXyHCinSUlxI6KUtV53686bvPbexwfqXNNL2y7s52WaO63o
-	 WxNLl5XMj0Jdr+wz0QEuPY7amZFlDVC5jNQJWyBRS8VjrEwhlgQibF1qPMnERPcM0H
-	 HcMZLm/scHGYw==
-Date: Tue, 1 Dec 2026 16:12:01 -0800
-From: Oliver Upton <oupton@kernel.org>
-To: Colton Lewis <coltonlewis@google.com>
-Cc: Marc Zyngier <maz@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Jonathan Corbet <corbet@lwn.net>, Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	James Clark <james.clark@linaro.org>,
-	Alexandru Elisei <alexandru.elisei@arm.com>,
-	Mingwei Zhang <mizhang@google.com>,
-	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
-	kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
-	kvm@vger.kernel.org, linux-perf-users@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v10 04/33] KVM: arm64: Use nr_pmu_counters in
- kvm_pmu_implemented_counter_mask()
-Message-ID: <aw9iUehGO1w7zQ1J@kernel.org>
-References: <20261119185215.632334-1-coltonlewis@google.com>
- <20261119185215.632334-5-coltonlewis@google.com>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QIyOagrj
+Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-4c55ba309c2so14259478b6e.1
+        for <kvmarm@lists.linux.dev>; Tue, 01 Dec 2026 16:12:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796170360; x=1796775160; darn=lists.linux.dev;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Dn+8X4MUNSGVIP4XX/nDhMIjgeILxPHtfyQry+puaFs=;
+        b=QIyOagrjuw1VXMPBeHQ1nSwT3Sf2FIMx3ANtx+ktt3qw4YIOcEckhhXhuvstFKJ99h
+         TdHBveZ5OzDRNaqxG8P/7f328QCaHmIf9++6LOabqeguPa3j6pqSpfVHJQQ5enZb6r0T
+         aRSAbnljeLt4M0dDnSjOSor922P3kCWsY8d972EyQw9yCkagxTk24Wg5RYsHp3pYfauq
+         9VPb/oodQZ+qbiAbjE50wt2LXUHQ9H5UVIeMpG7R7ZKqTPtypvh611wR2XvYLS/h5tRX
+         ofr6QJ08ibnr8WBtbWftccA0UszBOpLJeClG0h6CV2D+gdM5QKVzcFh3Kaph4/NcG+3H
+         pvqQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796170360; x=1796775160;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Dn+8X4MUNSGVIP4XX/nDhMIjgeILxPHtfyQry+puaFs=;
+        b=d6KmqmLYK1lMWzS6JDStKxonsfClDLqmbStKj6MMegEjnP3onxcQF0RmQzRJUUYE0F
+         VINHPEG8v0oXZbB6OUskHobL7C3Lj79weSLKwwDrIQCbDiBa4/Te9mORvvfiBAptAusR
+         X/CKaZdbZnm4lFVPbxOkMrNsl5luEsp2tGMveSMCnhkCT0eRAh1B19KUQ3pkcRwsG6PY
+         L4TBkdubDWMnhUfJoUNrqqjAGExeTyQoroOJOb45ZdiqpMfzopbM6gn28PPoIPfWOQU4
+         GQ0zt+JPM3KN4yJfb4Qw1CSnlwHGVYSAUubJ1wojaK3rMneMMg1Hrrdj5RM6XuvJW7Ov
+         iABA==
+X-Forwarded-Encrypted: i=1; AL+hErGNlxXOj3YPJ6xalkhSB2sbyLUjWZZjIHyiwZ5ELjhWeRfocsQM9MEps6RYKehte8k8w3i2yfA=@lists.linux.dev
+X-Gm-Message-State: APuU4Z9mVP4sV5Ni/taRe2Fa+YuMh3gT4vU1jArLXmvcYLvj4t3StBdl
+	NskU9oiy+TK3pi0/d2PcNC0fdWaLejeITSPqSrTsru8qrL6OcLFnPuhUGR3a5GIE3uoPDxHsgnC
+	3aS8U/ZRI08fiHSkpOs0Ol3cbaw==
+X-Received: from iocow25-n1.prod.google.com ([2002:a05:6602:c5d9:10b0:9e9:eb8f:d448])
+ (user=coltonlewis job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6808:244e:b0:53b:87e5:8c95 with SMTP id 5614622812f47-57a0ba52c9fmr37135189b6e.37.1796170359821;
+ Tue, 01 Dec 2026 16:12:39 -0800 (PST)
+Date: Wed,  2 Dec 2026 00:10:52 +0000
+In-Reply-To: <n4ii5ih6szqxjklqxbqzun3bjd4saku3aqqvhq4wf4kq3dipoo@3r2j3exwocw5>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -74,121 +78,54 @@ List-Subscribe: <mailto:kvmarm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261119185215.632334-5-coltonlewis@google.com>
+Mime-Version: 1.0
+References: <20261123232647.3733149-1-coltonlewis@google.com>
+ <20261123232647.3733149-2-coltonlewis@google.com> <867bi2z87n.wl-maz@kernel.org>
+ <20261124202215.3731849-1-coltonlewis@google.com> <87a4my7yhg.wl-maz@kernel.org>
+ <20261124221616.4155034-1-coltonlewis@google.com> <n4ii5ih6szqxjklqxbqzun3bjd4saku3aqqvhq4wf4kq3dipoo@3r2j3exwocw5>
+X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
+Message-ID: <20261202001239.2291312-1-coltonlewis@google.com>
+Subject: Re: [PATCH v2 1/2] KVM: arm64: nv: Discard undersized TTL hints in compute_tlb_inval_range()
+From: Colton Lewis <coltonlewis@google.com>
+To: Wei-Lin Chang <weilin.chang@arm.com>, Marc Zyngier <maz@kernel.org>
+Cc: Colton Lewis <coltonlewis@google.com>, Oliver Upton <oupton@kernel.org>, 
+	Joey Gouly <joey.gouly@arm.com>, Suzuki K Poulose <suzuki.poulose@arm.com>, 
+	Zenghui Yu <yuzenghui@huawei.com>, Fuad Tabba <fuad.tabba@linux.dev>, 
+	Steffen Eiden <seiden@linux.ibm.com>, Catalin Marinas <catalin.marinas@arm.com>, 
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, Dan Carpenter <dan@pereq.eu>, 
+	kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
+	kvm@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Hi Colton,
+On Wed, 25 Nov 2026 09:56:18 +0000,
+Wei-Lin Chang <weilin.chang@arm.com> wrote:
+> For the other option, how can we recognize when a tracking entry can be
+> safely removed?
+> i.e. No more shadow mapping in the tracked nipa range.
+>
+> We don't even know for certain what shadow mappings exist in the first
+> place.
 
-On Thu, Nov 19, 2026 at 06:51:46PM +0000, Colton Lewis wrote:
-> kvm_pmu_implemented_counter_mask() returns the bitmask of all counters
-> implemented by the VM (0..N-1 and PMCCNTR_EL0). Previously it extracted
-> N from kvm_vcpu_read_pmcr(vcpu), which commit 600f6fa5c90c ("KVM: arm64:
-> Let kvm_vcpu_read_pmcr() return an EL-dependent value for PMCR_EL0.N")
-> changed to substitute MDCR_EL2.HPMN for PMCR_EL0.N whenever
-> vcpu_has_nv(vcpu) && !vcpu_is_el2(vcpu).
-> 
-> As a result, when kvm_vcpu_reload_pmu() services KVM_REQ_RELOAD_PMU
-> while the vCPU is at vEL1 or vEL0 (for example, when entering a nested
+Every tracked range [nested_start, nested_start + map_size - 1] is
+aligned to a single host stage-2 granule size (PAGE_SIZE, PMD_SIZE, or
+PUD_SIZE), so it corresponds to one PTE slot in mmu->pgt at the level
+matching map_size.
 
-vEL1 and vEL0 aren't real things. The only virtual EL that we have is
-vEL2, i.e. running software at EL1 under the impression that it actually
-EL2.
+Under write_lock(&kvm->mmu_lock) after kvm_pgtable_stage2_unmap(), a
+single kvm_pgtable_get_leaf(mmu->pgt, nested_start, &pte, &level, 0)
+shows whether anything remains under that slot:
 
-The patch otherwise looks fine.
+- !kvm_pte_valid(pte) && kvm_granule_size(level) >= map_size: the PTE
+  at (or above) that level is invalid, so neither a block mapping nor a
+  child table exists anywhere in the tracked range. Safe to remove.
+- kvm_granule_size(level) < map_size: a child table is still linked
+  there (for example page mappings under dirty logging or partial
+  -EAGAIN mappings), so sibling entries may remain live. Keep the
+  tracking entry.
+- kvm_pte_valid(pte): a live mapping still covers nested_start. Keep it.
 
-Thanks,
-Oliver
+Because stage2_unmap_walker() unlinks an empty child table in
+KVM_PGTABLE_WALK_TABLE_POST, that child table also reaches the first
+case once all of its leaf mappings are unmapped.
 
-> guest after an L1 MDCR_EL2 update), kvm_pmu_implemented_counter_mask()
-> omits HPMN..N-1 and kvm_vcpu_reload_pmu() wipes L1's hypervisor counter
-> bits in PMOVSSET_EL0, PMINTENSET_EL1, and PMCNTENSET_EL0.
-> 
-> Fix this in three parts:
-> - Read vcpu->kvm->arch.nr_pmu_counters directly in
->   kvm_pmu_implemented_counter_mask() so the VM-wide implemented mask is
->   independent of the vCPU's current exception level.
-> - Use kvm_pmu_accessible_counter_mask(vcpu) & ~BIT(ARMV8_PMU_CYCLE_IDX)
->   for PMCR_EL0.P event counter resets instead of open-coding the
->   subtraction of kvm_pmu_hyp_counter_mask(vcpu) below EL2.
-> - Mask trapped reads in access_pmcnten(), access_pminten(), and
->   access_pmovs() with kvm_pmu_accessible_counter_mask(vcpu) (matching
->   existing write masking) so retained hypervisor counter bits in
->   HPMN..N-1 read as zero at EL1 and EL0.
-> 
-> Fixes: 600f6fa5c90c ("KVM: arm64: Let kvm_vcpu_read_pmcr() return an EL-dependent value for PMCR_EL0.N")
-> Fixes: 9a1c58cfefb0 ("KVM: arm64: nv: Adjust range of accessible PMCs according to HPMN")
-> Signed-off-by: Colton Lewis <coltonlewis@google.com>
-> ---
->  arch/arm64/kvm/pmu-emul.c | 5 +----
->  arch/arm64/kvm/pmu.c      | 2 +-
->  arch/arm64/kvm/sys_regs.c | 6 +++---
->  3 files changed, 5 insertions(+), 8 deletions(-)
-> 
-> diff --git a/arch/arm64/kvm/pmu-emul.c b/arch/arm64/kvm/pmu-emul.c
-> index ea5908df42890..9eff208547746 100644
-> --- a/arch/arm64/kvm/pmu-emul.c
-> +++ b/arch/arm64/kvm/pmu-emul.c
-> @@ -446,12 +446,9 @@ void kvm_pmu_handle_pmcr(struct kvm_vcpu *vcpu, u64 val)
->  		kvm_pmu_set_counter_value(vcpu, ARMV8_PMU_CYCLE_IDX, 0);
->  
->  	if (val & ARMV8_PMU_PMCR_P) {
-> -		unsigned long mask = kvm_pmu_implemented_counter_mask(vcpu) &
-> +		unsigned long mask = kvm_pmu_accessible_counter_mask(vcpu) &
->  				     ~BIT(ARMV8_PMU_CYCLE_IDX);
->  
-> -		if (!vcpu_is_el2(vcpu))
-> -			mask &= ~kvm_pmu_hyp_counter_mask(vcpu);
-> -
->  		for_each_set_bit(i, &mask, 32)
->  			kvm_pmu_set_pmc_value(kvm_vcpu_idx_to_pmc(vcpu, i), 0, true);
->  	}
-> diff --git a/arch/arm64/kvm/pmu.c b/arch/arm64/kvm/pmu.c
-> index 567de460205a0..dbbe219ac874f 100644
-> --- a/arch/arm64/kvm/pmu.c
-> +++ b/arch/arm64/kvm/pmu.c
-> @@ -852,7 +852,7 @@ u8 kvm_arm_pmu_get_pmuver_limit(void)
->  
->  u64 kvm_pmu_implemented_counter_mask(struct kvm_vcpu *vcpu)
->  {
-> -	u64 val = FIELD_GET(ARMV8_PMU_PMCR_N, kvm_vcpu_read_pmcr(vcpu));
-> +	u64 val = vcpu->kvm->arch.nr_pmu_counters;
->  
->  	if (val == 0)
->  		return BIT(ARMV8_PMU_CYCLE_IDX);
-> diff --git a/arch/arm64/kvm/sys_regs.c b/arch/arm64/kvm/sys_regs.c
-> index 04947bfbd0ee5..6e8bc4618870d 100644
-> --- a/arch/arm64/kvm/sys_regs.c
-> +++ b/arch/arm64/kvm/sys_regs.c
-> @@ -1359,7 +1359,7 @@ static bool access_pmcnten(struct kvm_vcpu *vcpu, struct sys_reg_params *p,
->  
->  		kvm_pmu_reprogram_counter_mask(vcpu, val);
->  	} else {
-> -		p->regval = __vcpu_sys_reg(vcpu, PMCNTENSET_EL0);
-> +		p->regval = __vcpu_sys_reg(vcpu, PMCNTENSET_EL0) & mask;
->  	}
->  
->  	return true;
-> @@ -1383,7 +1383,7 @@ static bool access_pminten(struct kvm_vcpu *vcpu, struct sys_reg_params *p,
->  			/* accessing PMINTENCLR_EL1 */
->  			__vcpu_rmw_sys_reg(vcpu, PMINTENSET_EL1, &=, ~val);
->  	} else {
-> -		p->regval = __vcpu_sys_reg(vcpu, PMINTENSET_EL1);
-> +		p->regval = __vcpu_sys_reg(vcpu, PMINTENSET_EL1) & mask;
->  	}
->  
->  	return true;
-> @@ -1463,7 +1463,7 @@ static bool access_pmovs(struct kvm_vcpu *vcpu, struct sys_reg_params *p,
->  			/* accessing PMOVSCLR_EL0 */
->  			__vcpu_rmw_sys_reg(vcpu, PMOVSSET_EL0, &=, ~(p->regval & mask));
->  	} else {
-> -		p->regval = __vcpu_sys_reg(vcpu, PMOVSSET_EL0);
-> +		p->regval = __vcpu_sys_reg(vcpu, PMOVSSET_EL0) & mask;
->  	}
->  
->  	return true;
-> -- 
-> 2.56.1.708.g77570a6a1d-goog
-> 
-> 
+I will send v3 with this check shortly.
