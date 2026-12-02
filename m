@@ -1,101 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796207358;
-	b=BDBtPoi+iXbfJwe4LYFVc8mLVHoI3rrYxu/stdV1sjOe9GV4UkgX+qtg5O47JCIVsA2b
-	 sbhR4RgJHjAz+ikt8YVqtPXGMhoj96QR1hISr/j/O2ihTVA5Sa5FH275HoQY6A6f3UrAk
-	 1vCmhqs1BhceEIxgCmCS3VOSUxiKbE6gINS9aKKQ0FmwKartEbZ/o0Ys3ZzqEYIxipL7R
-	 xWIcQze47vXJ68YwNzEvx0vlj+jGtpqWq3UN4IUf46OX0E1jdTSCmYU3JxeCD0ejiU3mF
-	 L4CYRp5R45cT8/x4QA3tFEdphYZbhg62Z5Wy/0SZqcAgI47y3CKDr34aurYVnCuZ+lQ==
+	t=1796211019;
+	b=xFffPJlOt509yiQw1XfWXMhZUmhQCyD+FuUVgxTkbJqX6OcCzeBngrm29S+wJ1DW3LLk
+	 y84O6xhW4pglKXM3YZrYeSXML8FNA9QiUMvLcqaPQQ7Ire4ALaJh7p2HQZCyz9iZUMVAt
+	 mm6zYkeXiKnZ1n7gTns67YWbyd1QJ0xYqhJz/oBoBvx902iC2E2M5RNmJuGE4v+RF7WV6
+	 Fe4f4F80haJyrUYy1hcoIrKvY+De1FosiNT9DbbWK+3gkm/cjMrJAdG9lM/ZevotUsato
+	 dND45KMvXWwiWi/FQ2g9GMPnJq1KQmZR4I/BBUBIstRL1nkkmkNe//aTL3Gfo1xAJDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796207358;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=rEdraa+5r0SuVSPt35CK5AhLJ4xkpTpb4qwRVRaazd4=;
-	b=tWNZfBAa5jyElan2Bxvb5IZbH63XfUDTCAVW4kcshOlj4XF+m585OBfyaIBBxU+xm2hT
-	 OMwcrx+ohAKXE5aATBPklQYsEqQ4p6mgQaR4JCoJUZgDx0ZxDCa2ZKqbzt3mDdHlh9dkH
-	 iag+9lOL0UTE1O5gQ7Y5TvpCaQ6/qvfRcIsoHSEudKd58fp6PH2xnocQLxmJYrf64CApC
-	 D8+lF7egWYFWHYW0Cl9et3t2jH3Y2iTVeJXDhNLBQjb+mgeSS6+3tmi2jWdj8tYhL4Y1b
-	 7geekaq1t/kWgnMLLtlxEGlZZ5BUzOZ/hYrvwIzs3InpDgob0xTuq/fZucnrQy7dmwQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796211019;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:User-Agent:MIME-Version:Content-Type;
+	bh=V+FqVW89saVuc58kFcBHkOWxVgAUpozhPMkpHITF5Mw=;
+	b=EM9CTW8QfTMNEeuiaa3dFtZjWdV1mINFTeL2uRGRZTcc5MGZBLeHHq5AQmJ6B0hSmCOc
+	 CwSJ8/ukk67Lqc9Ka+yklQkEwcdacUvE4wjR0fB71HpJh9NFIsHztW1E63L/igWaMbz8E
+	 muS1Mg5GC5kzPjEloEljVpCtqQ1ZAV20/GHgGH8J7B/cYidphISopTb3/MLTcYQwrtELu
+	 OxhTTF7iM9RAQX21apTYYV4gxsKN/Ljfp3WkvPtYnqIH5Y+fZmvJoc2grgi7/LyMJOe0O
+	 Qp6hCQYMi3xlrthnVCLf09d/JzLSdJu6O5jkBw/7ibbelFOva7mx/l6feUi+UJLrIZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FaEZXmb8;
-	arc=none smtp.remote-ip=209.85.208.50
-Received: from mail-ed1-f50.google.com (mail-ed1-f50.google.com [209.85.208.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iibytONu;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD0EA606A32A
-	for <kvmarm@lists.linux.dev>; Wed,  2 Dec 2026 10:29:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD0EA606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 651BC606A322;
+	Wed,  2 Dec 2026 11:30:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FaEZXmb8
-Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6b8c60e0d39so16287908a12.2
-        for <kvmarm@lists.linux.dev>; Wed, 02 Dec 2026 02:29:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796207356; x=1796812156; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=rEdraa+5r0SuVSPt35CK5AhLJ4xkpTpb4qwRVRaazd4=;
-        b=FaEZXmb8Pt+gMP2PsHusFaPXL7sEcx0t7BV6DMpCzNvBWfLOER7yzSppt3OIalYLUR
-         MSMeUE6W8Zji7r/HtxCN3mARjqyGWSv+cMP4ACeEuB2wnp3B5wu0V6HX00Ww9nW/LuUs
-         S4/rEx1u9faN5tGgEcJcua8TPz3ko+Ox0bnYBRRmmoe7228+75XWYIGOfJFF+D/df8Te
-         amL+EqlqM0TM3OgNpJfi0MJzr6Xo71b7fTV/lsYsyQcji0voihRrIUFEYhGB6+8gWc+r
-         lIpdI6cBosjngOLl9r/gbHUaJZFDw2Oij4AmUiosYtQTK9Q5OUffB5MDZJwzDskOyHW9
-         QYUA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796207356; x=1796812156;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=rEdraa+5r0SuVSPt35CK5AhLJ4xkpTpb4qwRVRaazd4=;
-        b=hS3zORWEvOJHO1Hazwgl33GifYUR53O7zLrIc6XN4PRsnV3hshQJmzE3ofs5OaWYsm
-         HkPBa4jJ8EhyZaUhUuoc0c+RCO1OEFARw23PjWLspOwwN/Z9+aGd7x08uIsSvY5FDDXc
-         UaJB33OtlVh2p8jFCHS9qIsRZCGjRWnQPhwmk7thvl14qqhk9OlXP2pZpqHOA9iEIo6S
-         u40pfKszrkw7lVkQG7DnTPpi8AUhMB5xoedpuHHSV9F85zOT564pjbpDOILy6/N1NOWk
-         m0TOPemwbxFbWyWT6slMgiu29hhrLQ1GafB3QTuXWb+4dPzv5pztxFYPT7Ms6LP6ZY3L
-         I70A==
-X-Forwarded-Encrypted: i=1; AL+hErFvuIfvbujyKJn7aB69hDjMaFrQmGw7u5AGXt5XDo0oJR4xCPQN5RQJM6iI4eB/7IMpOsRxVrQ=@lists.linux.dev
-X-Gm-Message-State: APuU4Z8JATkYpVr5O8//ixx9/7aq98ozFov5JqUjzkYXImul48kLwiLj
-	aoD6A2mpcgydwCmZ/5MlYFt53jOWc/49TYCZbLAXH58bn2jHjS0eaLlwRfm76KAlBLX9VQ6y4Mg
-	+S1GhSg==
-X-Gm-Gg: AZFdTZfDZOOTUC57EmNnhX4jiwxkVcO6sP2hxurTuwvb1w6Qf8nDWMX9E7wyLFWmk6F
-	LWL4CggsielOix8Q66rB9TbWY6BpSH1sY9gvvGtXGdOOk/PReRW1qYtdYb3B2txBPCUAwZH73AX
-	I8EVz0NuzhrX5Vqa/boDsRru5C3wsgf+3r4qJDX3XUWkl+fRbLjXD+bqZdBGG4r3fk7btnM0Y3V
-	ZQt6MXT7uFqNI6lAFfejdIxLgo4ZgJECniYqkX8A4ytxpXmKlkSpmrIK7ORHy0CgoUarD0J0KG7
-	OeC6yZNYVKSXWIdiiwxNVynUmDuLwJ96vGwMewaRuLLV+FNEoI+t+XZV9zCJBB/Huat6rRoneVf
-	/Jnv7jPpYlFKNOPDaIckPuGZ2/w2rE31TYPIsfjwZbgAKccjWrCQUM+EftumJeMVWDzcFFcp3Mj
-	yFLQkH/PLkeJpDk3G6wPYmXcYVboNngUB7mc3KXhUcqKMyiShTDnMxRwbzGdsvmt57OmlCb7vhc
-	LxVfa8ikr1vr9oiGdxbo5+hYdMkfKbGTSHoOu8gX2+UPgxNQvQQ71R5UbSNI0azfWU9+lRB2u6n
-	nXdqYlrKfw8w5e1VZwL6lE0FoGZ/MbmLL3Pdqneixn+gzmfoHl6cxd7EoR+VrraPi2+C+yT2j4B
-	buCFAk5VrAnQMlBsPwpiuN7q5QMwCQxRKkWx7DUn1cQ==
-X-Received: by 2002:a05:6402:617:b0:6bb:7b26:d01a with SMTP id 4fb4d7f45d1cf-6bb7b26d542mr10495679a12.11.1796207355620;
-        Wed, 02 Dec 2026 02:29:15 -0800 (PST)
-Received: from google.com (0.182.34.34.bc.googleusercontent.com. [34.34.182.0])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6ba36e362bdsm16598014a12.5.2026.12.02.02.29.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 02:29:15 -0800 (PST)
-Date: Wed, 2 Dec 2026 10:29:11 +0000
-From: Vincent Donnefort <vdonnefort@google.com>
-To: Oliver Upton <oupton@kernel.org>
-Cc: maz@kernel.org, kvmarm@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org, joey.gouly@arm.com,
-	seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com,
-	catalin.marinas@arm.com, will@kernel.org, kernel-team@android.com,
-	fuad.tabba@linux.dev, qperret@google.com, weilin.chang@arm.com,
-	Keir Fraser <keirf@google.com>
-Subject: Re: [PATCH v5 01/25] KVM: arm64: Prefault host stage-2 entries on
- block split
-Message-ID: <aw_y908RvlnWvitt@google.com>
-References: <20261130155710.2371874-1-vdonnefort@google.com>
- <20261130155710.2371874-2-vdonnefort@google.com>
- <aw54llFXNzDrtnTP@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iibytONu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C37DD1F00893;
+	Wed,  2 Dec 2026 11:30:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796211018;
+	bh=V+FqVW89saVuc58kFcBHkOWxVgAUpozhPMkpHITF5Mw=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=iibytONuqkcWi1MH99GPwnkAzSgXmGtJ91h6Qq8HbRmYM6XNlPlwoMn6/Tuj6/bj7
+	 w1ZGxDW+kpXolC3uc7gX7hLuApjh35UPZebgsz2L1DVYG8wTYhBM2f0wHTQWtP3Eca
+	 dQ4RIw8vvgcENHqoiQSSDW+T8u1szJ9RWjjBiSNkR71zxmAr2s9bB+kF9kXg8xShYj
+	 m5Tk8KXeTnEgpqYVcut6fWBMkJmmCyqXEKN0pLA7wHSHzahY5E3SPc9mKd1I6QmzVd
+	 h5iXJU/pt6qMc0olHDDasg4oBKUSPHDUAr7i978XE4J4T814YcYv8xlyzamJRJbnw1
+	 H6kT+c6cISVXw==
+From: Pratyush Yadav <pratyush@kernel.org>
+To: tarunsahu@google.com
+Cc: Pratyush Yadav <pratyush@kernel.org>,  Pasha Tatashin
+ <pasha.tatashin@soleen.com>,  Mike Rapoport <rppt@kernel.org>,
+  robin.murphy@arm.com,  maz@kernel.org,  will@kernel.org,  David Matlack
+ <dmatlack@google.com>,  Alexander Graf <graf@amazon.com>,
+  seanjc@google.com,  jgg@nvidia.com,  loganodell@google.com,
+  arnd@arndb.de,  dwmw2@infradead.org,  baolu.lu@linux.intel.com,  Bjorn
+ Helgaas <bhelgaas@google.com>,  oupton@kernel.org,  alex@shazbot.org,
+  gle.com@google.com,  pbonzini@redhat.com,  Andrew Morton
+ <akpm@linux-foundation.org>,  kevin.tian@intel.com,  joro@8bytes.org,
+  kvmarm@lists.linux.dev,  linux-pci@vger.kernel.org,
+  kexec@lists.infradead.org,  kvm@vger.kernel.org,  iommu@lists.linux.dev,
+  linux-arm-kernel@lists.infradead.org,  skhawaja@google.com,
+  sagis@google.com,  linux-arch@vger.kernel.org,  linux-mm@kvack.org,
+  linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 18/19] mm: memfd_luo: Add feature header to struct
+ memfd_luo_folio_ser
+In-Reply-To: <9huzpkvk3stu.fsf@tarunix.c.googlers.com> (tarunsahu@google.com's
+	message of "Wed, 02 Dec 2026 10:00:45 +0000")
+References: <20261110050202.529473-1-tarunsahu@google.com>
+	<20261110050202.529473-19-tarunsahu@google.com>
+	<2vxz8q2fwhqj.fsf@kernel.org> <9huzpkvk3stu.fsf@tarunix.c.googlers.com>
+Date: Wed, 02 Dec 2026 11:30:11 +0000
+Message-ID: <2vxzbj73vs1o.fsf@kernel.org>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -105,79 +74,74 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <aw54llFXNzDrtnTP@kernel.org>
+Content-Type: text/plain
 
-On Mon, Nov 30, 2026 at 11:34:46PM -0800, Oliver Upton wrote:
-> Hi Vincent,
-> 
-> On Mon, Nov 30, 2026 at 03:56:45PM +0000, Vincent Donnefort wrote:
-> > +	pa = ALIGN_DOWN(ctx->addr, kvm_granule_size(ctx->level));
-> > +	for (i = 0; i < PTRS_PER_PTE; ++i, ++ptep, pa += kvm_granule_size(ctx->level + 1)) {
-> > +		kvm_pte_t pte = kvm_init_valid_leaf_pte(pa, block_pte, ctx->level + 1);
-> > +
-> > +		/*
-> > +		 * Skip ptes in the range being modified by the caller if we're
-> > +		 * installing last level entries. Otherwise, we need to
-> > +		 * temporarily put in a valid mapping to make sure the
-> > +		 * prefaulting logic is triggered on the next
-> > +		 * stage2_map_walk_leaf(). This adds an unnecessary TLBI as
-> > +		 * we'll presumably re-break the freshly installed block, but
-> > +		 * that should happen very infrequently.
-> > +		 */
-> > +		if ((ctx->level < (KVM_PGTABLE_LAST_LEVEL - 1)) ||
-> > +		    (pa < ctx->addr) || (pa >= ctx->end)) {
-> > +			*ptep = pte;
-> > +			if (counted)
-> > +				ctx->mm_ops->get_page(ptep);
-> > +		}
-> 
-> So the aim of doing a custom split function rather than reusing
-> kvm_pgtable_stage2_split() is eliding the temporary mappings? I'd
-> rather we have a single implementation of "replace block with fully
-> mapped table".
-> 
-> Thanks,
-> Oliver
+On Wed, Dec 02 2026, tarunsahu@google.com wrote:
 
-Alright, let me try something. I should be able to reuse most of
-kvm_pgtable_stage2_split(). 
+> Pratyush Yadav <pratyush@kernel.org> writes:
+>
+>> On Tue, Nov 10 2026, Tarun Sahu wrote:
+>>
+>>> Precede each serialized folio entry in the preserved memfd folio array
+>>> with struct kho_ser_hdr via DECLARE_KHO_SER so future per-folio memfd
+>>> features can append fields to struct memfd_luo_folio_ser without breaking
+>>> compatibility between adjacent kernels.
+>>>
+>>> Allocate the preserved folio array using kho_ser_size(memfd_luo_folio_ser)
+>>> per entry and initialize each entry feature header in
+>>> memfd_luo_preserve_folios(). On the incoming path in
+>>> memfd_luo_discard_folios() and memfd_luo_retrieve_folios(), validate each
+>>> entry feature header with kho_ser_validate() and advance between entries
+>>> using fhdr->size so entries written with a different feature layout are
+>>> traversed accurately.
+>>
+>> No. The flags in each folio entry is a part of memfd's ABI. These flags
+>> don't have an ABI of their own. If the layout of memfd_luo_folio_ser
+>> changes, it goes in the memfd_luo_ser flags.
+>>
+>> Doubling the memory needed to preserve a memfd is not acceptable.
+>
+> Based on recent discussion in hypervisor liveupdate meeting, we decided to omit
+> the kho_ser_hdr for collection entries and we will handle any changes to
+> their ABI by their parent structure. So for pci_dev_ser changes will be
+> handled by pci_ser feature header. and similarly memfd_luo_folio_ser
+> changes will be handled by memfd_luo_ser which is aligning with your
+> comment above.
+>
+> I want to discuss on this approach, same I raised here [1]
+>
+> collection entry that are allocated by kho_block can easily be
+> deserialized as kho block layer has entry_size that is also handed over
+> by previous kernel hence the current kernel can deserialize those
+> entries based on entry_size. There are no problem in this. (even
+> rollback is safe as well)
+>
+> Collection entries that are allocated by kho_vmalloc, are part of an
+> array which resides inside a folio of order (= # of folios * sizeof(memfd_luo_folio_ser)).
+> During time of deserialization, kho_restore_vmalloc will just give the
+> array of pages (a folio) that should be deserialized in array of
+> collection entry which is memfd_luo_folio_ser, direct type cast with +1
+> in loop will not work as the size of memfd_luo_folio_ser might differ
+> across kernel. So, Like I suggested to have collection entry size in the
+> parent structure (folio_ser_entry_size) is acceptable design here?
+
+ABI contract should be to _not_ change the size of memfd_luo_folio_ser
+at all. It is always 16 bytes, and if you need more, you need to make a
+breaking ABI change (that is, a required flag).
+
+>
+> struct memfd_luo_ser {
+>
+>        ...
+>        <kho_vmalloc ptr>
+>        u64 folio_ser_entry_size;
+
+No, I'd much rather we do a feature flag as a follow up if we need this.
+All this is going to go away with KHO map [0] anyway, so not really a
+problem worth solving right now.
+
+[0] https://lore.kernel.org/kexec/20261116134013.1636689-6-pratyush@kernel.org/
 
 -- 
-Vincent
-
-> 
-> > +	}
-> > +}
-> > +
-> >  static int stage2_map_walk_leaf(const struct kvm_pgtable_visit_ctx *ctx,
-> >  				struct stage2_map_data *data)
-> >  {
-> >  	struct kvm_pgtable_mm_ops *mm_ops = ctx->mm_ops;
-> > +	struct kvm_pgtable *pgt = data->mmu->pgt;
-> >  	kvm_pte_t *childp, new;
-> >  	int ret;
-> >  
-> > @@ -1053,6 +1095,9 @@ static int stage2_map_walk_leaf(const struct kvm_pgtable_visit_ctx *ctx,
-> >  	if (!childp)
-> >  		return -ENOMEM;
-> >  
-> > +	if (pgt->flags & KVM_PGTABLE_S2_IDMAP)
-> > +		stage2_map_prefault_idmap(ctx, childp);
-> > +
-> >  	if (!stage2_try_break_pte(ctx, data->mmu)) {
-> >  		mm_ops->put_page(childp);
-> >  		return -EAGAIN;
-> > @@ -1151,6 +1196,7 @@ int kvm_pgtable_stage2_annotate(struct kvm_pgtable *pgt, u64 addr, u64 size,
-> >  		return -EINVAL;
-> >  
-> >  	ret = kvm_pgtable_walk(pgt, addr, size, &walker);
-> > +	dsb(ishst);
-> >  	return ret;
-> >  }
-> >  
-> > -- 
-> > 2.56.1.839.g22a8290db9-goog
-> > 
-> > 
+Regards,
+Pratyush Yadav
