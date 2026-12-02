@@ -1,74 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.253
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796205648;
-	b=tG+EzHYstkCAjOpfuYRrDKN1m1nZEc+pxYeL1TelpfOrCAttiyPW9qB+GmVHUiUGUC2p
-	 cBgJ4NT77WBGGcQsfxTcAipw1k5x15CI/6Y/BVkryxvujEwctuwjBkgRTnt3++4DS8Yio
-	 rvjHs+xd/IjoOpjAis3AIiJT+B7NVZc5grV8mKzYdlDHe4Dhvdi1Nj5CpRN0Q50TySN7r
-	 LEdDdrivqCLWZJizwIylZ33V/q6VSROU2oWwWU9BLd1KhQCa96OtU6eejE2t7RjI1wOpb
-	 2g85gKnG/80epqsU/cQ2PNsIJ2X9d6GMJiL6Ijvc471nm1dh4u3NeegCw80tSB0D6Tw==
+	t=1796205969;
+	b=dkpBdQ/JQlbT4uoAmXblcUBMn0HU6A1/i6NujBzPjWb7ncyLlZj9IoKI+2IJzhR6Heq8
+	 ia9px2UeiXf0IC+dt2oLYJV6G2SaRQQVYfNoTXHZ5KIv5DoCdJOACryBFfAxEQ1DZVvSZ
+	 3pEfmLAdx22KVMBD1nHoUgSy0cv89pYOwP6JpTLVsa7ovZ59RDtRArNjeHLl/cWZYX2zg
+	 Hf8faLeTc9UhGV0E0JnWWssb9TK+l1oyASgQf6If3WmenhUPDsufuNPR0e31n52SCk086
+	 hON7V6RgnXY7rktZ6PvFZ7y0vuwMkiZ0SL43HjP4P+zM0vBz3/K17IeeC58ANz7pUPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796205648;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=72U8IwQG90LcjDLWJFDfQqzlREXg4vPSgzJSwrS5OnM=;
-	b=XVXzH4uGpG3egI7AHEizkSz8EJQywhnQazkv/gVBmBrJ20VujOjKR81TIK5PM08oz2ca
-	 x5n1IjTA1lo0m0N9wjeWis+riCjGzjCJhsIpkp5Rbe1nJm4JDU65hUYRPsVDx+X+rQmiw
-	 uF8L3HihqkxqM6kQOWZ5AHBVOXeRoSyG1vAWFNHZXGzhx6JhHW/tgaLFqJeJJjwtCQXPm
-	 DLZ+jOFpKLAhFbRDHHPv8VEiOaUMW5e7UHdA51vhDZWU2iuJGMMNVR+zcaAPxByUJNOZa
-	 +9pvp/HrflZpZnh3mPZ7EG8zmQogSfaz2Q/6JkTSPb+X20kKMLvtHv7/nbtGHBs9juw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796205969;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=8xhgWbG3u6GhrFgsaXMN2wQZlKeMhq5mEJOSqTN5OTs=;
+	b=1vIiAuDvBXgf4Y5sil8N5o8U/DINeNlyOpPYI1iE1lMfA2f1vBxYzg7gPsTdFfS0+tEu
+	 VA/8BBrmkURw36/LyRH6+C2qRwFAhyIZlCYXwP8LiAFrssgljHmz+eYjUQuCq9A4DMRyy
+	 enD73xqQoGdf0GZAUYX4p/ApSIL7dVlB0YCJgJcEFCETLtRHzBj/HPMs89fS/xXlUwxOf
+	 HYGBx7oKCkbWl/GCelDt5cbZdHM6Bp1N02tZEgjHZxQqSbGBBK19hKGrF9Nj1BMTHn30B
+	 pd/kspYBpEs2355cYCO/ywBbLeRo5/ztJSHERaZscgzKav/R6psGfqY2gNmsdCtTF8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--tarunsahu.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IgXA+bw0;
-	arc=none smtp.remote-ip=209.85.218.72
-Received: from mail-ej1-f72.google.com (mail-ej1-f72.google.com [209.85.218.72])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=WbbjedSu;
+	arc=none smtp.remote-ip=91.218.175.253
+Received: from mta0.migadu.com (out-253.mta0.migadu.com [91.218.175.253])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3EE4606A335
-	for <kvmarm@lists.linux.dev>; Wed,  2 Dec 2026 10:00:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3EE4606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--tarunsahu.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 457C5606A325
+	for <kvmarm@lists.linux.dev>; Wed,  2 Dec 2026 10:06:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 457C5606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IgXA+bw0
-Received: by mail-ej1-f72.google.com with SMTP id a640c23a62f3a-c50657eaef0so1082330766b.3
-        for <kvmarm@lists.linux.dev>; Wed, 02 Dec 2026 02:00:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796205646; x=1796810446; darn=lists.linux.dev;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=72U8IwQG90LcjDLWJFDfQqzlREXg4vPSgzJSwrS5OnM=;
-        b=IgXA+bw0bQKR1/V8k5EQUGBK8ZdJNViauj12bYH7akJRB8NRE2AegFOhIhM61H4oHA
-         mkciKsmjr6m85H/lZ+JGOu6DGzmpwu3HZX+dkUO9lkDnd+VmjBpeoJup5jC00fkdlxw+
-         TlWD/Djj/EET7nQonbe1ltf8AVTVq90vMeVow4RIpV6Ihk7tPV/l0B4iHkOwflrDjPzf
-         w44+UgVHEDvvWHg5auKWrilEiLiXn6JGKdX73RNGEli4udKDqq9Z5m4eeDtldbxKcITq
-         pEF46th36d9rL0O2/ipOpxe66FZ9rGcr/xk5m5YTZQfyQnoXACiNo+adLUvy6q03mTlO
-         7Z9w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796205646; x=1796810446;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=72U8IwQG90LcjDLWJFDfQqzlREXg4vPSgzJSwrS5OnM=;
-        b=hpcRmTMbQnGvjxvbZo2Yu7AfPkmFWZg6LE5mt6tvRg1LJ1pZHCcEyVBQRuQmZ7jdXs
-         0vF2R1LNKEP8fZELLLojE+zH7BCHYwRaqxPUhgV/qKBscLZQ+ehRhxI+lSzMFU+4w9RW
-         VxX1czcP3YGSpS/zwuXkiA1tMpyym1KAypy1FGxmCpeX0D6levl/mq284ZX49PAgvHVA
-         YBPDXpuJyGAJgbrjkDFiXIg9Gj/bc2GQO8c8mJ0fz7FNDiVTPv/tKppPTl/RTxHjMu6U
-         DbH0pi/65FJ60uuhzNI/kJc4Fl2CoaEJpig7WX7UxxAmFTuiT6ahw7aEBHBelU7M0gv+
-         GLnQ==
-X-Forwarded-Encrypted: i=1; AL+hErHX5DCp7rSdcXshD4a1xjzuu3vNP+Def3CpklMbAMcc9sZ4cEagNJQoqalLyrWVOBQ1nBpunDQ=@lists.linux.dev
-X-Gm-Message-State: APuU4Z8gNCz2l+YS3oIQiFbzw9jkoMfDwORNqld9pKPoaVkVRWfrY/Aj
-	SG+7knIOuMn2TaVfHYmlWt6yhaFKVwEqjzwJFsPDIYTwX6bnGyVS//luzPYnccvN1pluI6ogCxN
-	9nPMZk6rLhAKhKgzpuw==
-X-Received: from ejde23.prod.google.com ([2002:a17:906:817:b0:c3f:cc01:4b71])
- (user=tarunsahu job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:906:17c9:b0:c46:7ec3:fde7 with SMTP id a640c23a62f3a-c513a8920damr2531560266b.31.1796205645960;
- Wed, 02 Dec 2026 02:00:45 -0800 (PST)
-Date: Wed, 02 Dec 2026 10:00:45 +0000
-In-Reply-To: <2vxz8q2fwhqj.fsf@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=WbbjedSu
+X-Envelope-To: kvmarm@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=t+3tDBHxb2MOa4zJAyt6WA1Wi/wHy370oed8Pf5B6QM=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796205966; v=1; x=1796810766;
+ b=WbbjedSuqdwxgukILSkiP9vn40YkNJM40rDZeNxcDZMH7GbVquQ9KmL52bq7vZV7bVlqe0/A
+ 63sBxI8E0bakbzG4yPgNlrfpL7WzaWV7mkvzcek0VPSpYVSkE7iX9cMlkr09F3V+OpImZaFZNI4
+ TjE8/2wYrbdPpuiBqD/VGb2I=
+X-Envelope-To: kvmarm@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id d7dfce392a96da8d;
+	Wed, 02 Dec 2026 10:06:05 +0000
+X-Mizu-Trace-ID: d7dfce392a96da8d
+X-Migadu-Flow: FLOW_OUT
+From: Fuad Tabba <fuad.tabba@linux.dev>
+To: Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>
+Cc: kvmarm@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Sascha Bischoff <sascha.bischoff@arm.com>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Fuad Tabba <tabba@google.com>
+Subject: [PATCH v2] KVM: arm64: gic-v5: Limit IRS_IDR2.ID_BITS to 16 bits
+Date: Wed,  2 Dec 2026 10:05:59 +0000
+Message-ID: <20261202100559.1607674-1-fuad.tabba@linux.dev>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -77,88 +72,59 @@ List-Subscribe: <mailto:kvmarm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-References: <20261110050202.529473-1-tarunsahu@google.com> <20261110050202.529473-19-tarunsahu@google.com>
- <2vxz8q2fwhqj.fsf@kernel.org>
-Message-ID: <9huzpkvk3stu.fsf@tarunix.c.googlers.com>
-Subject: Re: [PATCH v4 18/19] mm: memfd_luo: Add feature header to struct memfd_luo_folio_ser
-From: tarunsahu@google.com
-To: Pratyush Yadav <pratyush@kernel.org>
-Cc: Pasha Tatashin <pasha.tatashin@soleen.com>, Mike Rapoport <rppt@kernel.org>, robin.murphy@arm.com, 
-	maz@kernel.org, will@kernel.org, David Matlack <dmatlack@google.com>, 
-	Alexander Graf <graf@amazon.com>, seanjc@google.com, jgg@nvidia.com, loganodell@google.com, 
-	arnd@arndb.de, dwmw2@infradead.org, baolu.lu@linux.intel.com, 
-	Bjorn Helgaas <bhelgaas@google.com>, oupton@kernel.org, alex@shazbot.org, 
-	gle.com@google.com, pbonzini@redhat.com, 
-	Andrew Morton <akpm@linux-foundation.org>, kevin.tian@intel.com, joro@8bytes.org, 
-	kvmarm@lists.linux.dev, linux-pci@vger.kernel.org, 
-	Pratyush Yadav <pratyush@kernel.org>, kexec@lists.infradead.org, kvm@vger.kernel.org, 
-	iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
-	skhawaja@google.com, sagis@google.com, linux-arch@vger.kernel.org, 
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Pratyush Yadav <pratyush@kernel.org> writes:
+KVM limits a GICv5 guest to 16 ID bits, but a userspace write to
+IRS_IDR2 accepts an ID_BITS as large as the host IRS's. Without
+two-level IST support in the host IRS, KVM backs the guest's LPI IST
+with a single kzalloc(), which warns and fails once the IST is larger
+than KMALLOC_MAX_SIZE.
 
-> On Tue, Nov 10 2026, Tarun Sahu wrote:
->
->> Precede each serialized folio entry in the preserved memfd folio array
->> with struct kho_ser_hdr via DECLARE_KHO_SER so future per-folio memfd
->> features can append fields to struct memfd_luo_folio_ser without breaking
->> compatibility between adjacent kernels.
->>
->> Allocate the preserved folio array using kho_ser_size(memfd_luo_folio_ser)
->> per entry and initialize each entry feature header in
->> memfd_luo_preserve_folios(). On the incoming path in
->> memfd_luo_discard_folios() and memfd_luo_retrieve_folios(), validate each
->> entry feature header with kho_ser_validate() and advance between entries
->> using fhdr->size so entries written with a different feature layout are
->> traversed accurately.
->
-> No. The flags in each folio entry is a part of memfd's ABI. These flags
-> don't have an ABI of their own. If the layout of memfd_luo_folio_ser
-> changes, it goes in the memfd_luo_ser flags.
->
-> Doubling the memory needed to preserve a memfd is not acceptable.
+Reject more than 16 ID bits. Userspace writes to IRS_IDR2 are new in
+this cycle, so no release has them.
 
-Based on recent discussion in hypervisor liveupdate meeting, we decided to omit
-the kho_ser_hdr for collection entries and we will handle any changes to
-their ABI by their parent structure. So for pci_dev_ser changes will be
-handled by pci_ser feature header. and similarly memfd_luo_folio_ser
-changes will be handled by memfd_luo_ser which is aligning with your
-comment above.
+Fixes: 71091136d1452 ("KVM: arm64: gic-v5: Handle userspace accesses to IRS MMIO region")
+Suggested-by: Sascha Bischoff <sascha.bischoff@arm.com>
+Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
+---
 
-I want to discuss on this approach, same I raised here [1]
+Notes:
+    v2:
+    - Reject more than 16 ID bits, as Sascha suggested, and drop v1's
+      KMALLOC_MAX_SIZE check. With 16 ID bits a linear IST is at most
+      1MB.
+    
+    v1: https://lore.kernel.org/r/20261126100023.1286902-1-fuad.tabba@linux.dev
+    
+    Tested on FVP, VHE and nVHE hosts, with and without two-level IST
+    support in the IRS. The vgic_v5 selftest passes. A reproducer that
+    sets ID_BITS to 24 and restores an IST that wide hits the kzalloc()
+    warning without this patch. With the patch, the reproducer's
+    IRS_IDR2 writes with an ID_BITS of 17 or more are rejected.
+    
+    Based on Linux 7.4-rc3 (aebb727447640).
 
-collection entry that are allocated by kho_block can easily be
-deserialized as kho block layer has entry_size that is also handed over
-by previous kernel hence the current kernel can deserialize those
-entries based on entry_size. There are no problem in this. (even
-rollback is safe as well)
+ arch/arm64/kvm/vgic/vgic-irs-v5.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-Collection entries that are allocated by kho_vmalloc, are part of an
-array which resides inside a folio of order (= # of folios * sizeof(memfd_luo_folio_ser)).
-During time of deserialization, kho_restore_vmalloc will just give the
-array of pages (a folio) that should be deserialized in array of
-collection entry which is memfd_luo_folio_ser, direct type cast with +1
-in loop will not work as the size of memfd_luo_folio_ser might differ
-across kernel. So, Like I suggested to have collection entry size in the
-parent structure (folio_ser_entry_size) is acceptable design here?
+diff --git a/arch/arm64/kvm/vgic/vgic-irs-v5.c b/arch/arm64/kvm/vgic/vgic-irs-v5.c
+index f73349c02656c..7a615895d997d 100644
+--- a/arch/arm64/kvm/vgic/vgic-irs-v5.c
++++ b/arch/arm64/kvm/vgic/vgic-irs-v5.c
+@@ -648,6 +648,10 @@ static int vgic_v5_mmio_uaccess_write_irs(struct kvm_vcpu *vcpu, gpa_t addr,
+ 		    vgic_v5_irs_ist_id_bits(&irs_caps))
+ 			return -EINVAL;
+ 
++		/* We limit the CPU interface to 16 ID bits, so match that here */
++		if (FIELD_GET(GICV5_IRS_IDR2_ID_BITS, val) > 16)
++			return -EINVAL;
++
+ 		/* Min LPI ID bits must be greater than or equal to the HW */
+ 		if (FIELD_GET(GICV5_IRS_IDR2_MIN_LPI_ID_BITS, val) <
+ 		    vgic_v5_irs_min_lpi_id_bits(&irs_caps))
 
-struct memfd_luo_ser {
+base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
+-- 
+2.47.3
 
-       ...
-       <kho_vmalloc ptr>
-       u64 folio_ser_entry_size;
-}
-
-~Tarun
-
-[1]: https://lore.kernel.org/all/9huzmrrbpb7w.fsf@tarunix.c.googlers.com/
-
->
-> [...]
->
-> -- 
-> Regards,
-> Pratyush Yadav
