@@ -1,86 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796243196;
-	b=IRKQmzeI84fKtLzOdg3jxRaFcYRtvGfG4Gh1Wsc5c/rTVAgwQGgnqRa1InufZo0TtDDF
-	 W1RnSCAO8eyCYYrkUWAh8cEmLTu+bmkJ6oAWMmzavchJsVSyrZUUcc3Dcca3GfNtXwPfn
-	 U1N8/kYYLt2PGhIkK3YyGVM+1vCoaWlDGpa3XYVq/7uF66nO2duItdzR9APC5f+xnwydS
-	 V4b5nT3nYzfr0hUF61zcbEhij12ltn3XCfq8o4F6oNXoIE5o7brlUTRJNXReVcP2vPfdn
-	 3MGUINFIuiY649Vrxnk7rDvJQT9wZ2AJ7hN7nFXbk/5HkwSuO3rm38x245tuu+HipYg==
+	t=1796244167;
+	b=rEpsDZiSGcjsFplA5ck+z0+m03J4oVMr8bHqxr9VOY6GT+791gbI2BdCGyT0ImgTJTub
+	 HTatCBpwX5ZiG6kAI6EFJfM0BCUxFMqeTap0Po/c9Ahva3qtR+CTVXtk8g6Jt2rYgmh62
+	 wwK5Gu+RbBGKAK0EVTp+5FxHWvKdrzgFigIQnvzlsHhx6hjnVvhH3MwcG49Ca4wlXmYFW
+	 xI13B1kPeeyThnC4nbsZ7/By/GuGxumUdAkx44GLvGjmmLdgibRCJvpHF7ZhrLRkF7JCi
+	 5FhId7Z2XXtHEl3xtRrms02pxZ9Ipg2k4HzDEYpxuqiwJN7leJQLyysrvwInTFvr3sA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796243196;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796244167;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
 	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=A/28dTi8XFhp1lF0jJwUmA+ra+sNVFCaSWz6rq915nw=;
-	b=imNeI1KfIdl9rWrdjw2UXg+LcfSSBmUy1jW4kj11Kc92DLszNN3D4M7O/nhlvft8F5mi
-	 LXP46jlIRfw93iD/zi5P/Ajmf4jCXCTHHNCkB9/IYyXCF1yS+Oa7vEtQ0V1YlsufigEZf
-	 FcyTLzq169nNcsvZ1ci5kw+x4QDzfvi/ItSiI3ZyHWTAx8+E424wtp7PwTSoR3x73tvVK
-	 U/3HONBMj/lxiMKQ+xFLcps26UBjYYUITQYCCYRFtpc1ihLZ6AypX793AzWaq/PSscP9O
-	 pa6vziZ+GVjp4qQnNtu+cG8l/aaiQDQw/lnmbtFmr9+ocW3OMNgDCelXm9MPnW8TrYQ==
+	bh=JxWXUUPofOnwQrv//LTxTWDmOcXHROG3qppRmxaIe7o=;
+	b=XVQ2WPt1kPI9zOTCNXjRxQEHduEapDots93VuLLNo02KFeyoEoivDvABAPqdEqb5//g3
+	 AqX+2mTGDK53/j0DFMlaUdrBGBFggy6cT+QpnZB5jQ8xk3VZfDGzEMbG6UyIW5qSzUxaI
+	 z+hHkPOmJVNQbZuhJBzbXClutLCdmEhWFBEkM+hPmwu5hlglY5TJTShVKeBaKlkzjmVdv
+	 Ue7tNKSeTbGr4CTID6jfk5nN/uS2ytSdLriynsLWVb0P3SqJX5j+yzaV5Uh89cTt2Q/wB
+	 FFU3AyWB3cIyRqQXsrfmfXQAd/O4hyLQdwqTb814VWFxoD3+v2fBjxUmoHWlA8CW2EA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Naq0sZ11;
-	arc=none smtp.remote-ip=209.85.221.46
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=JuxcpBd3;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAAC9606A33E
-	for <kvmarm@lists.linux.dev>; Wed,  2 Dec 2026 20:26:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAAC9606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E640E606A32D
+	for <kvmarm@lists.linux.dev>; Wed,  2 Dec 2026 20:42:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E640E606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Naq0sZ11
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4c8fef0a906so1931338f8f.1
-        for <kvmarm@lists.linux.dev>; Wed, 02 Dec 2026 12:26:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=JuxcpBd3
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bb9d8e8e90so104444855e9.3
+        for <kvmarm@lists.linux.dev>; Wed, 02 Dec 2026 12:42:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796243194; x=1796847994; darn=lists.linux.dev;
+        d=google.com; s=20260707; t=1796244165; x=1796848965; darn=lists.linux.dev;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=A/28dTi8XFhp1lF0jJwUmA+ra+sNVFCaSWz6rq915nw=;
-        b=Naq0sZ11N0YQ4hN7ef6qZ/YY7QF4K4BKGbB4f3XWeiGQVm1ozC8tHOTJcdlKRj+OMA
-         ccKtjnqKTQNRd8wdHV9RNZUH0N1zkqqv0Mf8odoVzMJ+nX5WDCIJblTdqPc1f4J+wWy1
-         VhAOewdpzQFRa/vrUzSLhFRoneifCgvrYR/BuQb/w4e8O99ZmznBXfZg2wqRGJaBPIze
-         ahJRSEYlVcFr2uq5XuWjye3w9RIgv/cGFvuYW7cOAb0H3CxrB3tOuRcoEh1F9gEu5+Sb
-         SG6v9GC47+6/rmkQXltTyWUQ0UeeExRvJM8GpI1PIWWlKu98tihnsLBP1ZdE3hH8qzVY
-         P4jQ==
+        bh=JxWXUUPofOnwQrv//LTxTWDmOcXHROG3qppRmxaIe7o=;
+        b=JuxcpBd3bprKVo8mNqVVc+ekpXoL6i4UOkRdYGT3DAIWof78OvYtcPpQ5WKWS5Qp4I
+         TH64UxrPUkvdJSYGkyYeTxZjEslFJD7rAvxPhv2IuNIkORBCkKLXxS0aClwX+9KTcJNE
+         pSGm5t+tmPhYns8qmLSSFqJYUNAIrCpYmg5ecmLVXD1r9Qjc9+mFrEbm9qIJumiYskvz
+         WRYp/JrrerBhgFh1NQesVitBBjPlqLwSt7tPdrFVS3CEOOjlTPe7Yp8LNTgrkZS9tJem
+         QBUTbikH3KgnKePjYCFwplEJKU2b1lmrhMZmYUn9wEjJJW8bOVU1na6J9dDhNIusbOdj
+         M8Kw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796243194; x=1796847994;
+        d=1e100.net; s=20260707; t=1796244165; x=1796848965;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=A/28dTi8XFhp1lF0jJwUmA+ra+sNVFCaSWz6rq915nw=;
-        b=GiIVYi6GAs0IY6GMHN5LeYoFMqSR9s6TXsr24FPLWxel3WeFvXHzZuRDtwLxz8wCSt
-         c/vtE8oal2CO76S3ex1xWdCOoAGi2xYR780xTKxlZPcrlW94soREmeSbdqC5Z/AJpbHX
-         u4ul8g7PLDfYgopmP6Vj3sS6EKZXJZGoYoH4RnLUTovGnfuvzQfuItwo3Q5mh01y08t1
-         SM+c9xbOWxCk1kT7E8yLA818VOw2tykn7M2HfZUu8RAwKGsBd2bRgadatFLsgbD39xYW
-         wbwvTUOUxgJBleAJOv/BjUxg+t6kjvwt5QzuABOvCOuqgLHdztJL8KzyTntd2ZTLIik+
-         qWnA==
-X-Forwarded-Encrypted: i=1; AL+hErHrgnuypyNJWHO+OPWLRbAf4eig3TslGK1JMVf6o+LPU6KSMEC+s6rAMPpRJelTtIM2tVbfvDI=@lists.linux.dev
-X-Gm-Message-State: APuU4Z8tz4IBI2tt9gDNeu88akgU5E1bvOJf5bFPWu791mqMvfdUvkok
-	2dZgHj5hQg27LHqpVb7ZRm8UvS8wmA0oSSG5/1+VOxdGY6prblXBFlQJVmCfa8utkA==
-X-Gm-Gg: AZFdTZc+NxSGXNpX9S0sdCoUj+qEJMv+qqFEWjup/9M3ya10Pi5XiyCgYwqf9FM/fDH
-	UdeQSnG1MPdOI+wCXqAC5aDbk65SyadAcKfZAFBellm5zV0rfQi2OOoi32zNqCLnsDnSP0p7ZfW
-	HAmkRo2EPNbsVIou0XoF9YxdHPWxeESuYEu5YHQeVOS2RK+0BOk+KHDipkCRlkPpSVkIJEJeoZf
-	kjooZ/Fg5jq8VNtukMMBXTX/WHoEMbDkRcLMhipdWhEhWv0mv6bvc2OMxMBnBdBbxemd7dAq6dK
-	d4UQX7pc4fXrDoRXsDiwSC1U+xPlHWpaxbT1h8viMmu9t9hKYimvTA3cKEV02Jk2lNqbVNI1E//
-	KfdxSd7OSGBaE/0JSvAWU+yg9kgqAK5PtI97QIf7NX77VzUXa9KfIJFfyHGImCnx6d93TnlVVUd
-	cscYj4uEs9Il+9lUC3WHIjyqgiBjTOiIhi3vAvtitL1RGaMN7yedU/nmAxm/ImVvlasf9RzcZbD
-	AGiLMAn3eXyxKTPGvNjxIOjENFZXeEEXJ7TdldIoAa+yTGOBlOGFCpfb44ryfn2rykbzMsFkz3M
-	IDFsuwAM4bQmVMhEnvQOHyLbTQOXdXWBUL+nJ1BQkM0nXaLDgo7VUEEaZ5SL4X3tP0ORgxBR5sc
-	0PVfhYlamwcjBHwoHIPBj
-X-Received: by 2002:a5d:5e8f:0:b0:48f:bf71:2ad9 with SMTP id ffacd0b85a97d-4abb400bcb1mr84155054f8f.41.1796243193533;
-        Wed, 02 Dec 2026 12:26:33 -0800 (PST)
+        bh=JxWXUUPofOnwQrv//LTxTWDmOcXHROG3qppRmxaIe7o=;
+        b=xiVhkT5n2/5bDamuyzTPQXPvnC6HmccMtnyad6qlefRavpZzE51Kmdr7zsVEzrg54u
+         oVyO4pjrusxNUji3tGUsj6owjgn6F6w0lHx9WxR1rYbpW95XEvZCecRocOMZ3xD6V7zO
+         4XeyDdO2OBnyN2LNtQ3TkXiMEr3bZ3wyPNGD+WOPee7Z06c77eqsGFIXvIlp3jZbn5wF
+         ADzw+76aF5+PXpjV3WdUvZIY8Ds+5ZrjWwb0YA9f5IYYfDQOLNuL7tawWB6ZVuVg38MD
+         u2KwOSfg3+JgeHhDz71Za9eaMOQIS1fGnK5FInj4yxInOyDlpddvpAv67yeSGootHlOq
+         JffQ==
+X-Forwarded-Encrypted: i=1; AL+hErGonNeH6XKH5CnOQNBDKh36F0j0CF8ZwQTaX/rtGmCvlqpWsZ2YMBGKeEUt2FkfFTo0KSaCXpA=@lists.linux.dev
+X-Gm-Message-State: APuU4Z9o4gg8NriZfFT8J0dJZyzNkkAPTFoMljZJEZvlilz6B2czUIRl
+	K0UlZthuJKQTnekvwqCR/4s8c5FRpyPUYosiJMReDgF6f9FTqG82V21P9m8hQgH3vg==
+X-Gm-Gg: AZFdTZcoFnB7cPcXcIvuF3t22B2GKsm5bNHxlB49XX5XgKRY8bCLV14Fi5ySn57fb+L
+	hTo/rVC5C574lVx6dA3GIS/WAt5QhCP01JLghzWY1OV0jAOyWZCqJgSC9dMqDnb7KDf75hIJTe2
+	k+o42RIi7INR/pbJW4VpJTOtc9cZIhdcqIweLhv5qkoKuxfIUZcRuvM3JqlE8MfLlVM1yqHllKr
+	QfadhEe5sPv2w/VOWigBzO2CEjfi8A6jnsuEyGtr/39dDHco5mM3YbaLynjtzBc/DYE+ZDqNVqy
+	9yM6dacvYeMWIrwNJeWxF1VScW2FdsAiWp1sJe/NJGNxO8Oq0WyFZK2G+Qhz4k4ImND3fwO4PRG
+	ceofy9+/YqO3iIpHEZxVvrwZoN3DPfEDEs6oDm/y80FA2RDGmKxdPMzDgzW0WDdbxQX2cHsPpBe
+	ZG9aHuPo0MQB96vgn9gQybupH9b403VA60GDYBJalu43sU62HVu9fpTKeiBA5uKImijXy+pecz2
+	no5NFm5ew0K3CjG1lFJY/1kQlbF1MV56hdRNpcv8ltbaTCDCGEbBxLF8DFzbp/e2Y8f83AjigXr
+	ZTPslNYZ09EEuiYpN/q7mTpEj/KiWlZ6o6FgQu6Wxl/s7fHGOKRy1jdkX/jTEMnrj2peuNQ76qD
+	WpxjGjdBvJZbPIP/z0UXK2ANTymi86qGx8IsvALq+vw==
+X-Received: by 2002:a05:600c:5246:b0:4a7:9006:b176 with SMTP id 5b1f17b1804b1-4bb887fe892mr862902315e9.7.1796244164847;
+        Wed, 02 Dec 2026 12:42:44 -0800 (PST)
 Received: from google.com (0.182.34.34.bc.googleusercontent.com. [34.34.182.0])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4cd29a369c1sm5256439f8f.57.2026.12.02.12.26.32
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b110c50sm77836280f8f.37.2026.12.02.12.42.44
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 12:26:32 -0800 (PST)
-Date: Wed, 2 Dec 2026 20:26:29 +0000
+        Wed, 02 Dec 2026 12:42:44 -0800 (PST)
+Date: Wed, 2 Dec 2026 20:42:41 +0000
 From: Vincent Donnefort <vdonnefort@google.com>
 To: Fuad Tabba <fuad.tabba@linux.dev>
 Cc: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>,
@@ -94,11 +94,11 @@ Cc: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>,
 	Steffen Eiden <seiden@linux.ibm.com>, Fuad Tabba <tabba@google.com>,
 	kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
 	kvm@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 2/3] KVM: arm64: Align the pKVM selftest VM's stage-2
- PGD
-Message-ID: <axB-9fPGRG6W-XeZ@google.com>
+Subject: Re: [PATCH v2 3/3] KVM: arm64: Honour the requested IPA size under
+ pKVM
+Message-ID: <axCCwQqUs0TEN7MS@google.com>
 References: <20261105075606.367005-1-fuad.tabba@linux.dev>
- <20261105075606.367005-3-fuad.tabba@linux.dev>
+ <20261105075606.367005-4-fuad.tabba@linux.dev>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -110,61 +110,149 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261105075606.367005-3-fuad.tabba@linux.dev>
+In-Reply-To: <20261105075606.367005-4-fuad.tabba@linux.dev>
 
-On Thu, Nov 05, 2026 at 07:56:05AM +0000, Fuad Tabba wrote:
-> With CONFIG_NVHE_EL2_DEBUG, pKVM init sets up a selftest VM whose PGD is
-> the start of its 32-page block. That block is the first allocation out
-> of the hyp reserve, which falls back to page alignment when its
-> PMD-aligned allocation fails (512M on a 64K host).
+On Thu, Nov 05, 2026 at 07:56:06AM +0000, Fuad Tabba wrote:
+> pKVM gives every VM the host's IPA limit, whatever size the VMM
+> requested with KVM_VM_TYPE_ARM_IPA_SIZE, so the vgic_init selftest fails
+> on any pKVM host whose limit exceeds 40 bits: the addresses it expects a
+> 40-bit VM to reject are in range. EL2 also sizes the guest's stage 2
+> from the host stage 2's VTCR, which on a 64K kernel built for 48-bit PAs
+> on a 52-bit part is 48 bits where the limit is 52. KVM_RUN then returns
+> -ERANGE on the guest's first access to a memslot above 2^48 that the
+> host accepted.
 > 
-> A PGD of concatenated tables must be naturally aligned, or the VM's pool
-> never coalesces it into a block hyp_alloc_pages() can return. So when
-> the reserve isn't aligned to the PGD's size, the allocation in
-> guest_s2_zalloc_pages_exact() fails and pKVM init panics. A 64K host
-> with a 44-bit PA has a four-page PGD, and on a 1G QEMU VM the reserve
-> landed at 0x7fae0000.
+> Have EL2 take the IPA size from the VM's VTCR, the one the host sized
+> the donated PGD from, and drop the host-side override, so the request
+> is checked and honoured as on any other host. A VMM passing the default
+> type then gets 40 bits, and -EINVAL on a host whose limit is below 40,
+> as without pKVM. EL2 rejects a size below 32 bits or beyond the host's
+> IPA limit, which kvm_hyp_init_symbols() copies to EL2 before the host
+> drops its privileges.
 > 
-> Take the aligned pages inside the block instead. The pages either side
-> of it go to the memcache and the pool. The PGD is at most 16 pages, so
-> it always fits.
-> 
-> Fixes: 48d5645072930 ("KVM: arm64: Extend pKVM selftest for np-guests")
+> Fixes: 60dfe093ec13 ("KVM: arm64: Instantiate guest stage-2 page-tables at EL2")
 > Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
 > ---
->  arch/arm64/kvm/hyp/nvhe/pkvm.c | 6 +++++-
->  1 file changed, 5 insertions(+), 1 deletion(-)
+>  arch/arm64/include/asm/kvm_hyp.h |  1 +
+>  arch/arm64/kvm/arm.c             |  1 +
+>  arch/arm64/kvm/hyp/nvhe/pkvm.c   | 20 ++++++++++++++++----
+>  arch/arm64/kvm/mmu.c             |  4 +---
+>  4 files changed, 19 insertions(+), 7 deletions(-)
 > 
+> diff --git a/arch/arm64/include/asm/kvm_hyp.h b/arch/arm64/include/asm/kvm_hyp.h
+> index b0e42be3d9eef..8cffdf614af46 100644
+> --- a/arch/arm64/include/asm/kvm_hyp.h
+> +++ b/arch/arm64/include/asm/kvm_hyp.h
+> @@ -154,6 +154,7 @@ extern u64 kvm_nvhe_sym(id_aa64smfr0_el1_sys_val);
+>  
+>  extern unsigned long kvm_nvhe_sym(__icache_flags);
+>  extern unsigned int kvm_nvhe_sym(kvm_arm_vmid_bits);
+> +extern u32 kvm_nvhe_sym(kvm_ipa_limit);
+>  extern enum mitigation_state kvm_nvhe_sym(spectre_v2_state);
+>  extern enum mitigation_state kvm_nvhe_sym(spectre_v4_state);
+>  extern enum mitigation_state kvm_nvhe_sym(spectre_bhb_state);
+> diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
+> index 157bf4b812020..81262193ffaca 100644
+> --- a/arch/arm64/kvm/arm.c
+> +++ b/arch/arm64/kvm/arm.c
+> @@ -2836,6 +2836,7 @@ static void kvm_hyp_init_symbols(void)
+>  	kvm_nvhe_sym(id_aa64smfr0_el1_sys_val) = read_sanitised_ftr_reg(SYS_ID_AA64SMFR0_EL1);
+>  	kvm_nvhe_sym(__icache_flags) = __icache_flags;
+>  	kvm_nvhe_sym(kvm_arm_vmid_bits) = kvm_arm_vmid_bits;
+> +	kvm_nvhe_sym(kvm_ipa_limit) = get_kvm_ipa_limit();
+>  
+>  	kvm_nvhe_sym(spectre_v2_state) = arm64_get_spectre_v2_state();
+>  	kvm_nvhe_sym(spectre_v4_state) = arm64_get_spectre_v4_state();
 > diff --git a/arch/arm64/kvm/hyp/nvhe/pkvm.c b/arch/arm64/kvm/hyp/nvhe/pkvm.c
-> index 03e530e15b4a2..820baf9ff74a2 100644
+> index 820baf9ff74a2..0cbe15b15d08b 100644
 > --- a/arch/arm64/kvm/hyp/nvhe/pkvm.c
 > +++ b/arch/arm64/kvm/hyp/nvhe/pkvm.c
-> @@ -847,10 +847,14 @@ struct pkvm_hyp_vcpu *init_selftest_vm(void *virt)
->  {
->  	struct hyp_page *p = hyp_virt_to_page(virt);
->  	unsigned long min_pages, seeded = 0;
-> +	void *pgd;
->  	int i;
+> @@ -30,6 +30,8 @@ unsigned long __icache_flags;
+>  /* Used by kvm_get_vttbr(). */
+>  unsigned int kvm_arm_vmid_bits;
 >  
->  	selftest_vm.kvm.arch.mmu.vtcr = host_mmu.arch.mmu.vtcr;
-> -	WARN_ON(kvm_guest_prepare_stage2(&selftest_vm, virt));
+> +u32 kvm_ipa_limit;
+
+Nit: I think we have __ro_after_init in the hypervisor.
+
 > +
-> +	/* A concatenated PGD must be naturally aligned for the pool to coalesce it. */
-> +	pgd = PTR_ALIGN(virt, kvm_pgtable_stage2_pgd_size(selftest_vm.kvm.arch.mmu.vtcr));
-> +	WARN_ON(kvm_guest_prepare_stage2(&selftest_vm, pgd));
+>  unsigned int kvm_host_sve_max_vl;
 >  
->  	/*
->  	 * Mirror pkvm_refill_memcache() for the share/donate pre-checks;
+>  /*
+> @@ -505,7 +507,8 @@ static void unpin_host_vcpus(struct pkvm_hyp_vcpu *hyp_vcpus[],
+>  }
+>  
+>  static void init_pkvm_hyp_vm(struct kvm *host_kvm, struct pkvm_hyp_vm *hyp_vm,
+> -			     unsigned int nr_vcpus, pkvm_handle_t handle)
+> +			     unsigned int nr_vcpus, pkvm_handle_t handle,
+> +			     u64 vtcr)
+>  {
+>  	struct kvm_s2_mmu *mmu = &hyp_vm->kvm.arch.mmu;
+>  	int idx = vm_handle_to_idx(handle);
+> @@ -525,7 +528,7 @@ static void init_pkvm_hyp_vm(struct kvm *host_kvm, struct pkvm_hyp_vm *hyp_vm,
+>  	/* VMID 0 is reserved for the host */
+>  	atomic64_set(&mmu->vmid.id, idx + 1);
+>  
+> -	mmu->vtcr = host_mmu.arch.mmu.vtcr;
+> +	mmu->vtcr = vtcr;
+>  	mmu->arch = &hyp_vm->kvm.arch;
+>  	mmu->pgt = &hyp_vm->pgt;
+>  }
+> @@ -908,6 +911,8 @@ int __pkvm_init_vm(struct kvm *host_kvm, void __kern *pgd_hva)
+>  	unsigned int nr_vcpus;
+>  	pkvm_handle_t handle;
+>  	void *pgd = NULL;
+> +	u32 phys_shift;
+> +	u64 vtcr;
+>  	int ret;
+>  
+>  	ret = hyp_pin_shared_mem(host_kvm, host_kvm + 1);
+> @@ -926,8 +931,15 @@ int __pkvm_init_vm(struct kvm *host_kvm, void __kern *pgd_hva)
+>  		goto err_unpin_kvm;
+>  	}
+>  
+> +	phys_shift = VTCR_EL2_IPA(READ_ONCE(host_kvm->arch.mmu.vtcr));
+> +	if (phys_shift < ARM64_MIN_PARANGE_BITS || phys_shift > kvm_ipa_limit) {
+> +		ret = -EINVAL;
+> +		goto err_unpin_kvm;
+> +	}
+> +
+> +	vtcr = kvm_get_vtcr(id_aa64mmfr0_el1_sys_val, id_aa64mmfr1_el1_sys_val, phys_shift);
+>  	vm_size = pkvm_get_hyp_vm_size(nr_vcpus);
+> -	pgd_size = kvm_pgtable_stage2_pgd_size(host_mmu.arch.mmu.vtcr);
+> +	pgd_size = kvm_pgtable_stage2_pgd_size(vtcr);
+>  	if (!IS_ALIGNED((unsigned long)pgd_hva, pgd_size)) {
+>  		ret = -EINVAL;
+>  		goto err_unpin_kvm;
+> @@ -945,7 +957,7 @@ int __pkvm_init_vm(struct kvm *host_kvm, void __kern *pgd_hva)
+>  	if (!pgd)
+>  		goto err_free_hyp_vm;
+>  
+> -	init_pkvm_hyp_vm(host_kvm, hyp_vm, nr_vcpus, handle);
+> +	init_pkvm_hyp_vm(host_kvm, hyp_vm, nr_vcpus, handle, vtcr);
+>  
+>  	ret = kvm_guest_prepare_stage2(hyp_vm, pgd);
+>  	if (ret)
+> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
+> index 1db10d8d6db73..861d10983d0d0 100644
+> --- a/arch/arm64/kvm/mmu.c
+> +++ b/arch/arm64/kvm/mmu.c
+> @@ -972,9 +972,7 @@ static int kvm_init_ipa_range(struct kvm_s2_mmu *mmu, unsigned long type)
+>  	u32 phys_shift;
+>  
+>  	phys_shift = KVM_VM_TYPE_ARM_IPA_SIZE(type);
+> -	if (is_protected_kvm_enabled()) {
+> -		phys_shift = kvm_ipa_limit;
+> -	} else if (phys_shift) {
+> +	if (phys_shift) {
+>  		if (phys_shift > kvm_ipa_limit ||
+>  		    phys_shift < ARM64_MIN_PARANGE_BITS)
+>  			return -EINVAL;
 > -- 
 > 2.47.3
 > 
 
-I believe the patch from the THPs series where I make this selftest an HVC and
-allocate that memory with __get_free_pages() [1] fixes this issue.
-
-If this one doesn't get backported, perhaps this isn't necessary?
-
-[1] https://lore.kernel.org/all/20261130155710.2371874-6-vdonnefort@google.com/
+Reviewed-by: Vincent Donnefort <vdonnefort@google.com>
 
 -- 
 Vincent
