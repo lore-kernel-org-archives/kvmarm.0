@@ -1,62 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.164
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796223432;
-	b=bw/RWyWgEhO6WQJ8JZ9hpJPkXmyrOiUcIJmJe5WjLdAsLOOV1zXQm3p1v8d6vWfUt286
-	 S8PsBvssgR14EQqOMWrlBgYSCUkNoFdwczbC3htX03+GbfqRjxEGTqSqLyTyjnjavGN/T
-	 iRNRR6a8z7oJhcksYutDao6ezFEyjrumUQvDfmjBlp9JtO8YhiPEo9dFGzIGEiZ0V+IQ7
-	 qEYZBbKGgv9wtfTCNAZL2xfkurLQZ3DORd4iPVnBp2ok22oiiIVaEm0B8EkXsRBj95cUa
-	 5EBDUG3lTZ579YCZoru3m4WPlLBiZmZiszIaRXHfgQA6lu6v01BgvgrF1+BezXB3SaQ==
+	t=1796224012;
+	b=U5M1hHNpGDekjSB3nF0ZEViqxySwG8W+I7Mi/qI+Wes6LaiqydXoPoMuHu3NnvE45V12
+	 WloxvQzxkAkwQYIq84lkjzmocwUmHMnZVbH8Ia17bdTckeAE/cItYZMEk58MEGx14SStb
+	 peH2wfKhLNZP0JRgfDmg2Ln7+ye5rU+kaGIHRrbs58kl2j53Qp4UWZ0aWufU/pUVavXRT
+	 qSyvlhXrteNkiiUhZXqXb3hMoSIJBoCCy5/hraA/gGiAPABwbrMi0phbXzirmMGEzsaI+
+	 JDeQqqd7nhGVfEJ9dNgHjz3pv24lktn/uSV0HqNtryA4KqXA1vpLA70JPidZRXXuqvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796223432;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=UG1df1p/40ef7h5pyAWcmT8fc2oeFwspTj6Cq1idPKI=;
-	b=GdgWVwLMEcBBmEJH8evhFZtgvDSbqRSSbgKifREV9433Sc/EUFFnKiwtVXEfmlB4q7uX
-	 hI+KHgdIsDN00SkeWzGcHrgj6mHFMT2iOOiwIUmFde6vZAoKVwH8cOeieHm8WRHhnymcX
-	 IcopP4sZYLcnP+Vf4uhDWoqA5ZJ/uX+3ZVOXh/Jn6Yep2b2NB5ObkI2d7ME6I3zqm90tD
-	 GC+OfZ62/5KggEOW2101pwGyJLPF1K5uajxqmrA3/xVF/dWv0HKL9ryXSXT3QvNdVwyhj
-	 +3mSWDG7iOKoxhbpn9D4SFpuxGL0dRDP4lmCTHtFTp+OGdZ+slDQkC3lmtRaqJCxu4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796224012;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=r3hd9mzSOW30nQaSEc1veQx9FnWAmg6LJviwhdSzUEM=;
+	b=rBdVRnFuBS+ZX+lYzLSpN6vntjDfe+r0XM6jMgrybUqPvq5GctXLzX9zAZ6HEvmnivHf
+	 94Vwj85ITwRexFyRqnIGctmO3+0AtP76x7ItqAio0rZk9Iszav0TslxB9q8iM4KCfUD4O
+	 Y2CJ7xTMieooXxlKCToj4UwC1Go0TOrmPGVRgx2ZDatA/f62GRF4UFVgYO9YPe8/RY6uO
+	 gG5U0S/8SQ7kgiNkcWRYo4Yl9t4U+nQUEqWZc27ifAdXOiW2RWeliVvJ5s0J3asAGe83V
+	 bx9W6KRXfPtEqkK13rxQHDoPKBOkl4BDlKEoxqcstCSDnW/p72vdy8FCWan47MT2Wog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wEUDHivp;
-	arc=none smtp.remote-ip=95.215.58.164
-Received: from mta1.migadu.com (out-164.mta1.migadu.com [95.215.58.164])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XQCNe7QH;
+	arc=none smtp.remote-ip=198.175.65.21
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62496606A32E
-	for <kvmarm@lists.linux.dev>; Wed,  2 Dec 2026 14:57:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62496606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0191606A32A;
+	Wed,  2 Dec 2026 15:06:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0191606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wEUDHivp
-X-Envelope-To: kvmarm@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=XDacL/ldpbXTKr1UItDPSgKz92oSwp4ZvwbANJ51pOM=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796223429; v=1; x=1796828229;
- b=wEUDHivpqxXYeI/0Qgu7keZ7aSCn67w5egK1GHI0ik0UJzDCbqeZIWKNCQWMj4WfhtlHUp0q
- afuLHvES1PmaZRehXIBVbXH+tpZZ4g3ODHe5AWxdi8wkpDT1HXg+JS25Hi1OvYBebIHgRiG+Vmb
- rAyUGebuMXebaMGhQ40MX9wI=
-X-Envelope-To: kvmarm@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id d02447514f5054fd;
-	Wed, 02 Dec 2026 14:57:09 +0000
-X-Mizu-Trace-ID: d02447514f5054fd
-X-Migadu-Flow: FLOW_OUT
-Received: by mail-lf1-f43.google.com with SMTP id 2adb3069b0e04-5c35549daeaso6614e87.0
-        for <kvmarm@lists.linux.dev>; Wed, 02 Dec 2026 06:57:04 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFsvK/natGIeUUeNFtyhS/aOtgvEfchLkaBTzYzV/W5FCutW58ZFq47+O5X6lBVGM/ZpNUiJs8=@lists.linux.dev
-X-Gm-Message-State: APuU4Z+qSv8yBGL4fNwE27tKV1jLTVKvQdJb7kIwiabMsyHvNJ/0aZde
-	OMV8XbagUVDM0XTRHida1SmE8NQtdlqQz0ln/Asx0wnVVgksn2EsjzDsT8ZqfPHh/32qwfzh63e
-	FijMMdYfTT96iCpWt6N6gK9fewIAO0YjkDFhosahj
-X-Received: by 2002:a05:6512:b94:b0:5c1:a93b:13c2 with SMTP id
- 2adb3069b0e04-5c36e1c3c52mr155550e87.6.1796223424030; Wed, 02 Dec 2026
- 06:57:04 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XQCNe7QH
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796224012; x=1827760012;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=r3hd9mzSOW30nQaSEc1veQx9FnWAmg6LJviwhdSzUEM=;
+  b=XQCNe7QHnyLeLcqJsTqannpSdQPFMmJzD6GHEIwfiakJjw4HrCINqUpR
+   AkrcIlsq8bQ7npAwaP30a8Di1cwnG/7UinBbZsVXSCkG9Q9ZzGWOpgEuK
+   yzw5sm16oaKDcs43PCmzRdy8dkhLoQT5dhLQ9aMjyka17iWsriv9mkCyb
+   ri28yESGaizjCSF/vmwFm0THD2DJkCPbd3yFzJYof8UP8aUDXOxSv2xRw
+   wSTaEyUXbTKURcDjjZvvhaSuxl/pKZEOECvug9LpXbS5f91UktrV6Ha8U
+   DG0SrU+ymKJ4mjxzCHTmFOmYOQzIoVcUo+NtpTHiaWEmaiiIWTRf1eocB
+   w==;
+X-CSE-ConnectionGUID: dg8jWNE6SxOuw6J9mfQhsA==
+X-CSE-MsgGUID: QESGaN7IRbyAueY/XnIF7w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5257160"
+X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
+   d="scan'208";a="5257160"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 07:06:51 -0800
+X-CSE-ConnectionGUID: kEdWp1CAQTiOhwaqvrQCCQ==
+X-CSE-MsgGUID: VL7W0YKGQ5Olsdwi0eH2eA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
+   d="scan'208";a="15302745"
+Received: from sghuge-mobl2.amr.corp.intel.com (HELO [10.125.108.33]) ([10.125.108.33])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 07:06:46 -0800
+Message-ID: <dc5bc322-0967-47d2-b279-464abd706e22@intel.com>
+Date: Wed, 2 Dec 2026 07:06:44 -0800
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -66,49 +73,99 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261130144438.3176276-1-fuad.tabba@linux.dev>
- <20261130144438.3176276-4-fuad.tabba@linux.dev> <86bj73ye5h.wl-maz@kernel.org>
-In-Reply-To: <86bj73ye5h.wl-maz@kernel.org>
-From: Fuad Tabba <fuad.tabba@linux.dev>
-Date: Wed, 2 Dec 2026 14:56:27 +0000
-X-Gmail-Original-Message-ID: <CA+EHjTyV8473MprAkwG6F3sBXZU7ooMvsS-M4=CbBHu5Q43e6w@mail.gmail.com>
-X-Gm-Features: Aa3M54pWzEBHxgWNBpNskGdNDbuW5ZYugeiTzHjr9fXRk7q9QmsWjXAxSXnXsqE
-Message-ID: <CA+EHjTyV8473MprAkwG6F3sBXZU7ooMvsS-M4=CbBHu5Q43e6w@mail.gmail.com>
-Subject: Re: [PATCH 3/3] KVM: arm64: Don't run a protected vCPU that was
- caught in AArch32
-To: Marc Zyngier <maz@kernel.org>
-Cc: Oliver Upton <oupton@kernel.org>, Joey Gouly <joey.gouly@arm.com>, 
-	Steffen Eiden <seiden@linux.ibm.com>, Suzuki K Poulose <suzuki.poulose@arm.com>, 
-	Zenghui Yu <yuzenghui@huawei.com>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
-	Vincent Donnefort <vdonnefort@google.com>, linux-arm-kernel@lists.infradead.org, 
-	kvmarm@lists.linux.dev, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v11 00/23] coco: guest: Add a shared-granule allocator for
+ host-shared memory
+To: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
+ linux-coco@lists.linux.dev
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+ Catalin Marinas <catalin.marinas@arm.com>,
+ =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
+ Marc Zyngier <maz@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>,
+ Robin Murphy <robin.murphy@arm.com>, Steven Price <steven.price@arm.com>,
+ Sumit Semwal <sumit.semwal@linaro.org>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>, Will Deacon <will@kernel.org>,
+ "T.J. Mercier" <tjmercier@google.com>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>, Heiko Carstens
+ <hca@linux.ibm.com>, Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>, Kiryl Shutsemau <kas@kernel.org>,
+ Rick Edgecombe <rick.p.edgecombe@intel.com>,
+ Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
+ Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
+ Dexuan Cui <decui@microsoft.com>, Andy Lutomirski <luto@kernel.org>,
+ Peter Zijlstra <peterz@infradead.org>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+ Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+ dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+ linaro-mm-sig@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
+ linux-media@vger.kernel.org, linux-mm@kvack.org, kvmarm@lists.linux.dev,
+ patches@lists.linux.dev
+References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
+From: Dave Hansen <dave.hansen@intel.com>
+Content-Language: en-US
+Autocrypt: addr=dave.hansen@intel.com; keydata=
+ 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
+In-Reply-To: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hi Marc,
+On 12/2/26 01:54, Aneesh Kumar K.V (Arm) wrote:
+> This series tightens the alignment requirements for buffers that are shared
+> between confidential-computing guests and the host, and adds a common
+> allocator for host-shared memory.
 
-On Wed, 02 Dec 2026 14:02:02 +0000, Marc Zyngier <maz@kernel.org> wrote:
-[...]
-> This is yet another weird difference in behaviour that is visible from
-> userspace. Also, once a vcpu is "unrunnable", the whole guest is
-> pretty much dead (I can't see how it is going to recover from a vcpu
-> being gone).
->
-> I wonder if we should promote the "red-handed" behaviour to being a
-> case of kvm_vm_dead(). This would solve all our problems once and for
-> all.
+Thanks for splitting things out. So, serious question here: Have you,
+Aneesh, the human, gone and looked through this series?
 
-I'll do that in v2, for both protected and non-protected vCPUs.
+Because, I suspect that you want me, Dave, the human to go through
+these.
 
-I'll also drop the first two patches, since KVM would no longer clear
-VCPU_INITIALIZED on a vCPU that has run, unless you'd like to keep the
-first one for stable.
-
-> The other solution is of course to wipe AArch32 support altogether.
->
->         M. (tempted...)
-
-First nVHE, now AArch32. You're on a roll... off with their heads!
-
-Cheers,
-/fuad
+There's already quite an asymmetry between submitter bandwidth and
+reviewer bandwidth. If you're not looking at these, in detail, before
+they go out the door but you expect me to do so, I'm not sure wor that
+could possible work.
