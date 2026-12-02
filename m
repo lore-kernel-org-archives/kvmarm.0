@@ -1,80 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221966;
-	b=oiCgk08bJJU0Br53EBHza3o61qUXTmaPjMD9uc4z2FC0SwTK/adAtL1ZHHY3WYDfwcbm
-	 KQzfNpA1HALB7oTBKJ3HWn4AiEHF/u9o+ZaGJBe/faVdx4tHdPN/kPaY6TlZZhhWq+pYc
-	 Xuse9RGlS9giUqD8OHAMTK6V52+ZdSNAoAwm6lKCPYiCgAgUKVTPjPhMz27iPnO1wMEnS
-	 buY21X9f6vCFa/rmOhdlOo3ASdhBLQg6W3C2mYpiwR54sJKvG1cpm45KxPSTaW2ihVctU
-	 yy559GNd20F8bBN/B4XvJDkGimf1rSYNHcXqLmKwg2DZQ/AI8CLzrZi14eGeP/6QlNw==
+	t=1796222097;
+	b=VYpc0q2+SQNY3ryOAwEkh9TUok6f56ICiV1/G5cweuwnI3TXHOlJ5+mLvYMKLwnPX/92
+	 iwwI80iv6g3ynsXXhoCs5zoAzmRrbC9D8gQ+IBWZnt//+uaJgpimh6ZbvFlILYF+ksvDm
+	 Ob3L1PWC8iyLVS/nYcz650ArPg7gIlcBz/eEcTWl2Js7Ev6sf7ang/Lb7YzlLxZZxn8z5
+	 W5R9bCJOT8vFlQ2pCuJz8I1ss2SBHCHcuecHxxLuNsoGLuXoPpbNT9t05mhcZ66SmNif4
+	 VifSQswGOyq3sekJwBktbNHkeVAwA2E5VDk1gbUJewSs5iD8Ge4Kc1glFu/kKbzuDfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221966;
-	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
-	 X-SA-Exim-Scanned;
-	bh=jJKVjJdfk0wPhSh6nGxz0njTeNSCMOi87B3Ek7fioQ8=;
-	b=pFVpkBVlYLgT6Z7k4A8/nSwXPuovWPXLAJOfXUnN7S+/0UkUt1mGIvShub25R33O5YX4
-	 JnUSRc8g85Pws8GQIG+FkaOtAaN0L1qSo7kokQjnJNxsbnf4DDXBbctBCCKGq/DqX/0WY
-	 A3bCFlTXCHQGlESNezbYkXnUnY4xJD4qLtFzgIqye4JDCxr0M6hoFEm37RotbuptPZ32o
-	 O3qplyZHdmUQ3/LuNRpJUnYeoVH8xlB+DX9jI7F58qlYz5Vn2v5B2ivixRNdzD2TjzrUC
-	 gGvGqNN8+2B4+GSWoUEqJA75esKuVKkM4AuruVCzQa4DIW1x36MLi0vGaiG4BxPJ48A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796222097;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=/wRoQKzEmWPnTdNTId1Gv43sloZPgD4TLm6l5u+SvjE=;
+	b=LK3LZG/7BZI/CbtX4tMewN1Ydcd9SuOLWvkpZevFRBybA45GlE4Awyj9Mq474lflFEkk
+	 hMNCd2hbWrk/t18hgKzqIwkqzjYXmOi7Yx9iuu8Wgi78VEqwQNxrLuM79GvNm8uFVpKLQ
+	 lGrSahehfr6EHYgn2VmtaBXos0oR3Lv6E6XVFy5rwIIipbUFFjAyWbABX+XV+/sNl2jqZ
+	 C3UKUrX0xVl44iIG5cSJRcmzbysHuoOOQFff9jy6ik1t3VAhwam6cK1+nZQPLokjVfoxk
+	 kQ6C3jeEHWpQxoxrUUmVoOCmjfHjo3LWzWY7bfc5dG4j0AfENC9CRZg+EhVeTNtDh5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KnL7nppT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PPMWdy+z;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADFE9606A31A;
-	Wed,  2 Dec 2026 14:32:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F008606A322;
+	Wed,  2 Dec 2026 14:34:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KnL7nppT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D4B51F00893;
-	Wed,  2 Dec 2026 14:32:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PPMWdy+z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BDD7E1F000C1;
+	Wed,  2 Dec 2026 14:34:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796221966;
-	bh=jJKVjJdfk0wPhSh6nGxz0njTeNSCMOi87B3Ek7fioQ8=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=KnL7nppTWRVmrBMX91le+nNYWqbux/U66ghtTgGERcwULYTZoYSM/OcrZwIraHYqQ
-	 vI04uN4adNpYKo0AOy25JLzpOubJX/5dtUfQ1gC9qrNRbt5i3u8Tvh2szu7ZSPHW2n
-	 AUpV2lOEYu8Hz17Djg214x9UKCNBRbL0Z6x+Vroua5MbU8GdiDebxe2wbQbQ5Bv6Zl
-	 SVsPUhR7AnJuy6Mcocwz9XK12wij1+mcm19wEBna9FosrMaPUL+anUlwwsTx+luGPD
-	 z06Nct5uoi+qsjoi/kOXaubDesGuh4SxI3axk7pBTTTCVmUufLlwgx3TtjdJEYzRwB
-	 dBqwAWQ1SZpQg==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xYlNz-000000069WK-4665;
-	Wed, 02 Dec 2026 14:32:44 +0000
-Date: Wed, 02 Dec 2026 14:32:43 +0000
-Message-ID: <86a4mnycqc.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Jia He <justin.he@arm.com>
-Cc: oupton@kernel.org,
-	fuad.tabba@linux.dev,
-	joey.gouly@arm.com,
-	seiden@linux.ibm.com,
-	suzuki.poulose@arm.com,
-	yuzenghui@huawei.com,
-	catalin.marinas@arm.com,
-	will@kernel.org,
-	mark.rutland@arm.com,
-	pbonzini@redhat.com,
-	seanjc@google.com,
-	shuah@kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev,
-	kvm@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 4/4] KVM: arm64: nv: Allow the L1 VNCR page in cacheable PFNMAP memory
-In-Reply-To: <20261128011447.3588988-5-justin.he@arm.com>
-References: <20261128011447.3588988-1-justin.he@arm.com>
-	<20261128011447.3588988-5-justin.he@arm.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	s=k20260515; t=1796222097;
+	bh=/wRoQKzEmWPnTdNTId1Gv43sloZPgD4TLm6l5u+SvjE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=PPMWdy+z95qrShm9N1Sn/HIoxO1Nw7yzE/B4IGVMN5a/kBpePmehYIIy5cxcsNNE6
+	 uVWz3Z0tyPAdZRXVi17c+JrCEQtv5rNvRQgngSWnR1yU9+us4cpnwZcfvwiuXcphwC
+	 Ko9vKSm2Hi+26q1tLFRnebdkjNFMc/a0DKLoi1CJAaDURnxP13k3xRf6S/Bh8h28q6
+	 C1gZz4I0A+otu/BmvIeKE7ELGXEYd/OnXkFIPUm6bA/9DSdvpfb+wyST0ZHiPzGhtM
+	 UcNwTjguJvnAFkw+oX58VNvetsTu6Bj4tEzEB4dJ2J1YLD2MElPLhuW7/9MzJ47f57
+	 Kq/lz/ol5a4xQ==
+Message-ID: <sashiko-outbox-245965@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 10/12] KVM: s390: arm64: Integrate guest timer
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Steffen Eiden" <seiden@linux.ibm.com>
+Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, linux-s390@vger.kernel.org, "Oliver
+ Upton" <oupton@kernel.org>, "Marc Zyngier" <maz@kernel.org>, "Heiko
+ Carstens" <hca@linux.ibm.com>, "Vasily Gorbik" <gor@linux.ibm.com>, "Alexander
+ Gordeev" <agordeev@linux.ibm.com>, "Christian Borntraeger" <borntraeger@linux.ibm.com>
+In-Reply-To: <20261202-smccc-v1-10-48340e2737b6@linux.ibm.com>
+References: <20261202-smccc-v1-0-48340e2737b6@linux.ibm.com>
+ <20261202-smccc-v1-10-48340e2737b6@linux.ibm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 14:34:56 +0000
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -83,159 +62,53 @@ List-Subscribe: <mailto:kvmarm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: justin.he@arm.com, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, pbonzini@redhat.com, seanjc@google.com, shuah@kernel.org, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, kvm@vger.kernel.org, linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-On Sat, 28 Nov 2026 01:14:47 +0000,
-Jia He <justin.he@arm.com> wrote:
-> 
-> kvm_translate_vncr() refuses any PFN that isn't memory and injects an
-> SEA into the guest hypervisor. That is stricter than what the stage-2
-> fault path allows (kvm_s2_fault_pin_pfn()): a VM_PFNMAP or VM_MIXEDMAP
-> VMA whose host stage-1 attributes are cacheable is mapped cacheable at
-> stage-2 when FWB and DIC are present, and the guest can use such memory
-> as RAM (e.g. device memory that it onlines as a NUMA node). If the guest
-> then picks a page of that memory as the VNCR page of one of its own
-> guests, it takes an SEA as soon as it enters that guest.
-> 
-> For VM_PFNMAP and VM_MIXEDMAP VMAs, relax the check to match the stage-2
-> fault path, and remove the FIXME added by commit 4bd7dbe0b224 ("KVM:
-> arm64: nv: Inject SEA if guest VNCR isn't normal memory"). Look up the
-> VMA, and allow the PFN if the VMA is a cacheable VM_PFNMAP or
-> VM_MIXEDMAP one and the system supports cacheable PFNMAP at stage-2. No
-> linear mapping is required, because VNCR accesses use the EL2 fixmap and
-> require no cache maintenance.
-> 
-> Get the HVA with gfn_to_hva_memslot_prot(), as kvm_handle_guest_abort()
-> does. gfn_to_hva_memslot() returns KVM_HVA_ERR_RO_BAD for a read-only
-> memslot, and the VMA lookup would then fail. A VNCR page in a read-only
-> memslot is valid and is mapped read-only since commit 2684e02bac41
-> ("KVM: arm64: nv: Respect read-only PFN when mapping L1 VNCR").
-> 
-> mmu_invalidate_seq is sampled before the PFN is faulted in, so a VMA
-> change after the lookup is caught by the mmu_invalidate_retry() check
-> that follows, as for the PFN itself.
-> 
-> Tested on a host with FEAT_FGT, FWB and DIC, with an L1 whose whole RAM
-> is a cacheable PFNMAP (host RAM withheld with mem= and handed to the VMM
-> by a test driver with remap_pfn_range()) starting an L2 guest
-> hypervisor. Without the patch, L2 repeatedly takes an SEA at the same PC
-> and fails to boot. With the patch, L2 boots successfully.
-> 
-> The read-only case was tested on a Neoverse-N2 host. The guest
-> hypervisor's VNCR page is in a cacheable PFNMAP registered as a
-> read-only memslot, and a nested context reads VTTBR_EL2. When the HVA
-> is looked up with gfn_to_hva_memslot(), the guest hypervisor takes an
-> SEA. With this patch, the read returns the contents of the VNCR page.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] KVM: s390: arm64: duplicate sae_block.gpto store in
+  kvm_timer_vcpu_load()
+--
 
-Same as for patch #1: these two paragraphs are better kept either in
-the cover letter. Keep the commit message on point.
+commit 2c2f682fb98375d172d67f251dc234fab2444a6f
+Author: Steffen Eiden <seiden@linux.ibm.com>
 
->
-> Signed-off-by: Jia He <justin.he@arm.com>
-> ---
->  arch/arm64/include/asm/kvm_mmu.h |  2 ++
->  arch/arm64/kvm/mmu.c             |  2 +-
->  arch/arm64/kvm/nested.c          | 38 +++++++++++++++++++++++++++-----
->  3 files changed, 35 insertions(+), 7 deletions(-)
-> 
-> diff --git a/arch/arm64/include/asm/kvm_mmu.h b/arch/arm64/include/asm/kvm_mmu.h
-> index 32392abf2e21..e59c6603b137 100644
-> --- a/arch/arm64/include/asm/kvm_mmu.h
-> +++ b/arch/arm64/include/asm/kvm_mmu.h
-> @@ -385,6 +385,8 @@ static inline void kvm_fault_unlock(struct kvm *kvm)
->  		read_unlock(&kvm->mmu_lock);
->  }
->  
-> +bool kvm_vma_is_cacheable(struct vm_area_struct *vma);
+KVM: s390: arm64: Integrate guest timer
+
+This commit hooks the guest timer into the vCPU lifecycle and resets both
+timers on vCPU reset.
+
+> diff --git a/arch/s390/kvm/arm64/arch_timer.c b/arch/s390/kvm/arm64/arch_=
+timer.c
+> index f5b486afc2ad7..f30e6bab3f0c7 100644
+> --- a/arch/s390/kvm/arm64/arch_timer.c
+> +++ b/arch/s390/kvm/arm64/arch_timer.c
+> @@ -173,6 +173,8 @@ void kvm_timer_vcpu_load(struct kvm_vcpu *vcpu)
+> =20
+>  	kvm_timer_unblocking(vcpu);
+> =20
+> +	vcpu->arch.sae_block.gpto =3D vcpu->kvm->arch.epd;
 > +
->  /*
->   * ARM64 KVM relies on a simple conversion from physaddr to a kernel
->   * virtual address (KVA) when it does cache maintenance as the CMO
-> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
-> index 1db10d8d6db7..cbd563ba4dd9 100644
-> --- a/arch/arm64/kvm/mmu.c
-> +++ b/arch/arm64/kvm/mmu.c
-> @@ -1639,7 +1639,7 @@ static bool kvm_vma_mte_allowed(struct vm_area_struct *vma)
->  	return vma->vm_flags & VM_MTE_ALLOWED;
->  }
->  
-> -static bool kvm_vma_is_cacheable(struct vm_area_struct *vma)
-> +bool kvm_vma_is_cacheable(struct vm_area_struct *vma)
->  {
->  	switch (FIELD_GET(PTE_ATTRINDX_MASK, pgprot_val(vma->vm_page_prot))) {
->  	case MT_NORMAL_NC:
-> diff --git a/arch/arm64/kvm/nested.c b/arch/arm64/kvm/nested.c
-> index 523d71d4df13..d3b77ed53ef6 100644
-> --- a/arch/arm64/kvm/nested.c
-> +++ b/arch/arm64/kvm/nested.c
-> @@ -1553,6 +1553,37 @@ static u64 read_vncr_el2(struct kvm_vcpu *vcpu)
->  	return (u64)sign_extend64(__vcpu_sys_reg(vcpu, VNCR_EL2), 48);
->  }
->  
-> +/*
-> + * Allow a non-memory PFN only if it comes from a cacheable VM_PFNMAP or
-> + * VM_MIXEDMAP VMA and the system supports cacheable PFNMAP at stage-2. The
-> + * VMA is looked up after the PFN has been faulted in: the caller must check
-> + * mmu_invalidate_retry() against a sequence count sampled before the
-> + * fault-in.
-> + */
+>  	for (int timerid =3D 0; timerid < nr_timers(vcpu); timerid++) {
+>  		ctxt =3D vcpu_get_timer(vcpu, timerid);
+>  		ctxt->loaded =3D true;
+> diff --git a/arch/s390/kvm/arm64/arm.c b/arch/s390/kvm/arm64/arm.c
+> index cbc760043a45b..7964848f37dda 100644
+> --- a/arch/s390/kvm/arm64/arm.c
+> +++ b/arch/s390/kvm/arm64/arm.c
+[ ... ]
+> @@ -263,6 +268,7 @@ void kvm_arch_vcpu_load(struct kvm_vcpu *vcpu, int cp=
+u)
+>  	lasrm(&vcpu->arch.save_area);
+> =20
+>  	vcpu->arch.sae_block.gpto =3D vcpu->kvm->arch.epd;
+> +	kvm_timer_vcpu_load(vcpu);
 
-This applies to normal mapping as well, doesn't it? We already have
-the non-gmem path doing VMA lookups, so this seems rather superfluous.
-Unless this is covering something else?
+[Severity: Low]
+This isn't a bug, but kvm_timer_vcpu_load() sets vcpu->arch.sae_block.gpto
+to vcpu->kvm->arch.epd even though its only caller, kvm_arch_vcpu_load(),
+already does the same assignment on the line right before calling
+kvm_timer_vcpu_load().  Could one of the two assignments be dropped?
 
-> +static bool vncr_pfn_is_cacheable(struct kvm_memory_slot *memslot, gfn_t gfn,
-> +				  kvm_pfn_t pfn)
-> +{
-> +	struct vm_area_struct *vma;
-> +	unsigned long hva;
-> +	bool ret = false;
-> +
-> +	if (pfn_is_map_memory(pfn))
-> +		return true;
-> +
-> +	if (!kvm_supports_cacheable_pfnmap())
-> +		return false;
-> +
-> +	hva = gfn_to_hva_memslot_prot(memslot, gfn, NULL);
-> +
-> +	mmap_read_lock(current->mm);
-> +	vma = vma_lookup(current->mm, hva);
-> +	if (vma && (vma->vm_flags & (VM_PFNMAP | VM_MIXEDMAP)))
-> +		ret = kvm_vma_is_cacheable(vma);
-> +	mmap_read_unlock(current->mm);
-> +
-> +	return ret;
-> +}
-> +
->  static int kvm_translate_vncr(struct kvm_vcpu *vcpu, bool *is_gmem)
->  {
->  	struct kvm_memory_slot *memslot;
-> @@ -1625,12 +1656,7 @@ static int kvm_translate_vncr(struct kvm_vcpu *vcpu, bool *is_gmem)
->  		writable = !(memslot->flags & KVM_MEM_READONLY);
->  	}
->  
-> -	/*
-> -	 * FIXME: This check is too restrictive as KVM allows cacheable memory
-> -	 * attributes for PFNMAP VMAs that have cacheable attributes in host
-> -	 * stage-1.
-> -	 */
-> -	if (!pfn_is_map_memory(pfn)) {
-> +	if (!vncr_pfn_is_cacheable(memslot, gfn, pfn)) {
->  		kvm_release_faultin_page(vcpu->kvm, page, true, false);
->  		fail_s1_walk(&vt->wr, ESR_ELx_FSC_EXTABT, false);
->  		return -EINVAL;
-
-Otherwise looks OK to me.
-
-Thanks,
-
-	M.
-
--- 
-Without deviation from the norm, progress is not possible.
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202-smccc-v1-0=
+-48340e2737b6@linux.ibm.com?part=3D10
