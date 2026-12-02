@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796172611;
-	b=PKWsGJKWA/iH85ANvm+f/m8blr8OeWBKW4LnQCWRfVhsaFq+Thj1p3POXhpVHUKhZbmx
-	 cS1OQAnd+qkUrXyd3IP6iNXcpBMUSWVm5/uUmWZQwHE6DVYARc3mLe2IGcSoQl+bxqx42
-	 6jXev2xPF1GralUkJHelE+0Ote61KXALRBwatTOBSl7R2Wb4ak6DO4Dw5PfQqe8+WsRYn
-	 0rhl+ZgGNLwORrUCtjZtHstv670R8JobCLRNmVpVVEvwgbV+8IZNBoUuVVAUlTA3pTh7p
-	 dTDSVpKzMNUpQ/CrkJIskBO+ZovU1A6eOggD8ySlodXMNezMJLxtu6nYdTKNgJUDh3A==
+	t=1796173685;
+	b=vZ5tknDlyvr8+fffwZejPh3XAIJpq0+ShK+IOYHm/9LZR8JGwtRsd4JC9YVwU9HAsMLW
+	 UPpHT+sEg0nh7MD7maqt2g0rhaRdtJyB2h9K9FNx5FF9SAnb2NPkvphKZsovufAgm1oFH
+	 StqU7QyOChCZEK2qYeKuZMZ+b7uWLefkYOXLClpA1VrRwpD39vjXH/ZA7K/t/rWg9tpAJ
+	 kHoHcJHF6+C34ts/VFvBA/DYkBVsK6dOMY3fV6bnnz9SizchDpFxvT7a5+e8DbFU1cvFn
+	 FKcBJ9SRVqpmNBCw5RYGC8GOnuLlEJ14wLDv1s/OTsOw09nA+PBBjeTM83C5Nxb3I7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796172611;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796173685;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=J2UxnGzsHon4L9GLboxJ478UlQu1UXmVkp8ai6i6PVM=;
-	b=azuRJ0h0JT7A/ua9D3KVoz421WM4bdn8B0PXBPtzNSCPk+CEfHEwBqsRUf2sp71UAZMg
-	 7Shs+uJBOFFR/+AZ7XJ+hhZVd0HBzMiB2208twMcippdzpaT/Tl/w81xsSUIeriTLHxXc
-	 R/IkujWxrIn/ffLSsbaILghk8AfvRZlkpqaJoCVrmNWx2WK31IxYsvvSs1MWW9UrvxFIh
-	 52FxfFjVVWQ7ew70GNX/d096KhXxGvOSPElXNYIf8LPCnm5tWBRNtqsfbaRH+bsa6BDPC
-	 vCNVEWdNoeftAaBEDL1K2df31FzkkbeB2DoIcSMdUSvlcs+OnREhDY15UOKTsLyRhXg==
+	bh=+RJmWhDhsVp+dARFm2Li7RnXWeem0OafcN1suYSrX3Y=;
+	b=eaXkl2rzEQaFrNms7eZFgtRN70wNz/bnLNW2DhlXKAzTvj9U51RFja/PgVpFeLA7MZKq
+	 00dtnOIccMabbzP+ab/ZnQBnJ9qRLDOSFKyEULsSDPbOQEZM+ffffyKN+FmigMs3nzf66
+	 AwR3wOevIoONJsRG1vVZ6vpfiEToc0ywt94UCOUC4vSVnbdvxIFKZ3aiC85FJ+A5iikcE
+	 NVTZcaFHadO1JI5ZrRBLZMrOtxkc/CPqROifpPJaTqQhJO6ojdcCzWZGOG/Qg4T6lOQqc
+	 SKNyCap0T1/BXMJUUP4eb0YbeNbCmxSXV6/40sg8t76WPyR++Z9UpP0vBhnuxlM00LA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UYhzrE7a;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LYXJgZCd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF991606A31A;
-	Wed,  2 Dec 2026 00:50:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15435606A322;
+	Wed,  2 Dec 2026 01:08:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UYhzrE7a
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1380B1F00893;
-	Wed,  2 Dec 2026 00:50:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LYXJgZCd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5ACFE1F00897;
+	Wed,  2 Dec 2026 01:08:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796172611;
-	bh=J2UxnGzsHon4L9GLboxJ478UlQu1UXmVkp8ai6i6PVM=;
+	s=k20260515; t=1796173684;
+	bh=+RJmWhDhsVp+dARFm2Li7RnXWeem0OafcN1suYSrX3Y=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=UYhzrE7abL0mVLbhVx1lfh8Lk2+UACKJGI6cly9y7bvYcf6R31IW75g14padRrqgs
-	 QFJrss6/3pBTvBXlCE19fgeRmuRvQsXxftzAF/Y8AAOiIygPsguRiw8lDDXtnc6Vor
-	 zBNU1WkpprB8SfxjvSXyUAZQaovj2E+gTu0MdxIdLOrcqmvKYFm0SM0fE0AfAd5ezj
-	 RtX563hd3iFK5J/GDC/JBAtSR2ji1BaU3Syg8Ihalo8D6y67iFYnBPc4DI4+hCxuYM
-	 p/tVFq5lnOhe3uqY6LNSGBuAERDqZNAMf3SQAr6GiApkRmZnAFputXAllJPryQ70K/
-	 izx9aiK5VmhrA==
-Date: Tue, 1 Dec 2026 16:50:09 -0800
+	b=LYXJgZCdON9CtxDk97vV9JWOkScOA+s32j7o2hKG35s4uBCXQm8nPuvl6Q0TvClRl
+	 XXrqAshvYaoTrvmASKELoI2YP45YoTNieSU8DoiSXQI04zCJfpF0JqQo8ZjiyaaHcO
+	 HC7HYt2k3PLykHcnQ8MVrGsySWxUTnFaaNNsVrwEmlIpsaQBvb/1Df3BrUSF5uDJdN
+	 oRudDGWRXgRyPgyexeFIn0GEOttfXXPy+Zt5Lld18f1dStYJYQ3K3flW2WY+8QbgZA
+	 s5shYCrGf/pNkXp5qZl2KfsTN+w5McqSpqc6vr1UZL33CxdGXR9hP4jlNkDIrS4Ivg
+	 +JvQcMoNkKbYQ==
+Date: Tue, 1 Dec 2026 17:08:03 -0800
 From: Oliver Upton <oupton@kernel.org>
 To: Colton Lewis <coltonlewis@google.com>
 Cc: Marc Zyngier <maz@kernel.org>,
@@ -61,10 +61,10 @@ Cc: Marc Zyngier <maz@kernel.org>,
 	kvm@vger.kernel.org, linux-perf-users@vger.kernel.org,
 	linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v10 12/33] KVM: arm64: Set up FGT for Partitioned PMU
-Message-ID: <aw9rQfH3OEoPPKMg@kernel.org>
+Subject: Re: [PATCH v10 13/33] KVM: arm64: Make __vcpu_rmw_sys_reg() atomic
+Message-ID: <aw9vcwVL6DE1bGAV@kernel.org>
 References: <20261119185215.632334-1-coltonlewis@google.com>
- <20261119185215.632334-13-coltonlewis@google.com>
+ <20261119185215.632334-14-coltonlewis@google.com>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -76,98 +76,53 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261119185215.632334-13-coltonlewis@google.com>
+In-Reply-To: <20261119185215.632334-14-coltonlewis@google.com>
 
-On Thu, Nov 19, 2026 at 06:51:54PM +0000, Colton Lewis wrote:
-> +static void __compute_hdfgrtr(struct kvm_vcpu *vcpu)
-> +{
-> +	__compute_fgt(vcpu, HDFGRTR_EL2);
-> +
-> +	if (kvm_pmu_is_partitioned(vcpu->kvm)) {
-> +		u64 set = HDFGRTR_EL2_PMOVS |
-> +			  HDFGRTR_EL2_PMCCFILTR_EL0 |
-> +			  HDFGRTR_EL2_PMEVTYPERn_EL0 |
-> +			  HDFGRTR_EL2_PMCEIDn_EL0 |
-> +			  HDFGRTR_EL2_PMMIR_EL1;
-> +
-> +		if (is_hyp_ctxt(vcpu) &&
-> +		    (__vcpu_sys_reg(vcpu, MDCR_EL2) & MDCR_EL2_TPM))
-> +			set |= HDFGRTR_EL2_PMUSERENR_EL0;
-> +
-> +		*vcpu_fgt(vcpu, HDFGRTR_EL2) |= set & ~hdfgrtr_masks.res0;
+On Thu, Nov 19, 2026 at 06:51:55PM +0000, Colton Lewis wrote:
+> Use try_cmpxchg_local() in __vcpu_rmw_sys_reg() so read-modify-write
+> updates to vCPU system registers are atomic with respect to local
+> interrupts and GICv3 pseudo-NMIs. This prevents lost updates when a PMU
+> overflow handler (which may run as a pseudo-NMI that is not masked by
+> local_irq_save()) updates PMOVSSET_EL0 concurrently with vCPU register
+> accesses.
+> 
+> Signed-off-by: Colton Lewis <coltonlewis@google.com>
+> ---
+>  arch/arm64/include/asm/kvm_host.h | 14 ++++++++------
+>  1 file changed, 8 insertions(+), 6 deletions(-)
+> 
+> diff --git a/arch/arm64/include/asm/kvm_host.h b/arch/arm64/include/asm/kvm_host.h
+> index 89683a690828e..103c25001c0d2 100644
+> --- a/arch/arm64/include/asm/kvm_host.h
+> +++ b/arch/arm64/include/asm/kvm_host.h
+> @@ -1313,12 +1313,14 @@ u64 kvm_vcpu_apply_reg_masks(const struct kvm_vcpu *, enum vcpu_sysreg, u64);
+>  #define __vcpu_rmw_sys_reg(v, r, op, val)				\
+>  	do {								\
+>  		const struct kvm_cpu_context *ctxt = &(v)->arch.ctxt;	\
+> -		u64 __v = ctxt_sys_reg(ctxt, (r));			\
+> -		__v op (val);						\
+> -		if (vcpu_has_nv((v)) && (r) >= __SANITISED_REG_START__)	\
+> -			__v = kvm_vcpu_apply_reg_masks((v), (r), __v);	\
+> -									\
+> -		ctxt_sys_reg(ctxt, (r)) = __v;				\
+> +		u64 __old = READ_ONCE(ctxt_sys_reg(ctxt, (r)));		\
+> +		u64 __new;						\
+> +		do {							\
+> +			__new = __old;					\
+> +			__new op (val);					\
+> +			if (vcpu_has_nv((v)) && (r) >= __SANITISED_REG_START__)	\
+> +				__new = kvm_vcpu_apply_reg_masks((v), (r), __new); \
+> +		} while (!try_cmpxchg_local(__ctxt_sys_reg(ctxt, (r)), &__old, __new)); \
 
-There's no reason to use the RES0 mask. If one of the FGT bits you set
-depends on a feature that's not present in hardware then it's up to
-*hardware* to ignore the value.
+Urgh, my strong preference is that we avoid upgrading all RMW patterns
+to atomics. I'm guessing you only need this for the overflow flags?
+
+If that's the case then we should just special-case the handling of the
+overflow flags, stuffing them in an atomic that can be drained from the
+vCPU outside of an IRQ.
+
+You'd need to make sure those flags are architectural before re-entering
+the guest or vcpu_put().
 
 Thanks,
 Oliver
-
-> +	}
-> +}
-> +
->  static void __compute_hdfgwtr(struct kvm_vcpu *vcpu)
->  {
->  	__compute_fgt(vcpu, HDFGWTR_EL2);
->  
->  	if (is_hyp_ctxt(vcpu))
->  		*vcpu_fgt(vcpu, HDFGWTR_EL2) |= HDFGWTR_EL2_MDSCR_EL1;
-> +
-> +	if (kvm_pmu_is_partitioned(vcpu->kvm)) {
-> +		u64 set = HDFGWTR_EL2_PMOVS |
-> +			  HDFGWTR_EL2_PMCCFILTR_EL0 |
-> +			  HDFGWTR_EL2_PMEVTYPERn_EL0;
-> +
-> +		if (is_hyp_ctxt(vcpu))
-> +			set |= HDFGWTR_EL2_PMUSERENR_EL0;
-> +
-> +		*vcpu_fgt(vcpu, HDFGWTR_EL2) |= set & ~hdfgwtr_masks.res0;
-> +	}
-> +}
-> +
-> +static void __compute_hdfgrtr2(struct kvm_vcpu *vcpu)
-> +{
-> +	__compute_fgt(vcpu, HDFGRTR2_EL2);
-> +
-> +	if (kvm_pmu_is_partitioned(vcpu->kvm)) {
-> +		*vcpu_fgt(vcpu, HDFGRTR2_EL2) &=
-> +			~(HDFGRTR2_EL2_nPMICFILTR_EL0 |
-> +			  HDFGRTR2_EL2_nPMICNTR_EL0) | hdfgrtr2_masks.res1;
-> +	}
-> +}
-> +
-> +static void __compute_hdfgwtr2(struct kvm_vcpu *vcpu)
-> +{
-> +	__compute_fgt(vcpu, HDFGWTR2_EL2);
-> +
-> +	if (kvm_pmu_is_partitioned(vcpu->kvm)) {
-> +		*vcpu_fgt(vcpu, HDFGWTR2_EL2) &=
-> +			~(HDFGWTR2_EL2_nPMICFILTR_EL0 |
-> +			  HDFGWTR2_EL2_nPMICNTR_EL0) | hdfgwtr2_masks.res1;
-> +	}
->  }
->  
->  static void __compute_ich_hfgrtr(struct kvm_vcpu *vcpu)
-> @@ -1828,7 +1880,7 @@ void kvm_vcpu_load_fgt(struct kvm_vcpu *vcpu)
->  	__compute_fgt(vcpu, HFGRTR_EL2);
->  	__compute_hfgwtr(vcpu);
->  	__compute_fgt(vcpu, HFGITR_EL2);
-> -	__compute_fgt(vcpu, HDFGRTR_EL2);
-> +	__compute_hdfgrtr(vcpu);
->  	__compute_hdfgwtr(vcpu);
->  	__compute_fgt(vcpu, HAFGRTR_EL2);
->  
-> @@ -1836,8 +1888,8 @@ void kvm_vcpu_load_fgt(struct kvm_vcpu *vcpu)
->  		__compute_fgt(vcpu, HFGRTR2_EL2);
->  		__compute_fgt(vcpu, HFGWTR2_EL2);
->  		__compute_fgt(vcpu, HFGITR2_EL2);
-> -		__compute_fgt(vcpu, HDFGRTR2_EL2);
-> -		__compute_fgt(vcpu, HDFGWTR2_EL2);
-> +		__compute_hdfgrtr2(vcpu);
-> +		__compute_hdfgwtr2(vcpu);
->  	}
->  
->  	if (cpus_have_final_cap(ARM64_HAS_GICV5_CPUIF)) {
-> -- 
-> 2.56.1.708.g77570a6a1d-goog
-> 
