@@ -1,82 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796201828;
-	b=xAvbaShWQ0XPqmIru+cUIYUepmbZ33gOs/Chcz5GPAJgtYlKCTMOxQa+gxJCyAQeIuHg
-	 ljIh6XgxiZuLoxseFp4fn4dFBz57sqN53xkGGJVLupJSCX0oqCKsfXSrUuOh+0860Hyg9
-	 EdEAT36Z7MJ/Hwu7N7jGn+iV8W/73/nmpZ4U60ita+is0BKZ1TDVmMFJJYD8VLwu1Dq4/
-	 E3AMS3T9lENllAgkFShZ8JfksDZjgTmshGPfUtOOZfcnZ67gE32PfKwo2Y8Ccw9Z66pCo
-	 Dh0/JghsO9ZmNATmJikDZMscBd8+mw9VqJs46deirrnDBsYZBTfip6XSk2JjjzWRElQ==
+	t=1796202183;
+	b=IjnDkzRPBX0toUPVvImf5yu267Bu4RKqyhfSpKfmlUCdxHyeKrFAdtYwgeTrOyeUeR1O
+	 FdzuhxZa8jFWcRH9Zc60ylpHn1AqKJOFZf/lNCVacGgViOeoA6RNj0zdAcvRaGh7W5cuj
+	 IsIHdNiL/wIe835jjGZonjRKeiLh4f3C2/4TOZJ6gTZa974JgCbrRhpc48Obrh/eGr3x5
+	 DwPk68nKrXP9cih2Q8zGRAVgOVlpXahGdU7mEl82S8iHkph/ZGbkd3VHz72hNVmFABFiG
+	 Ia8vku1LRlBqrZ7GihnasdAyzVZeed2DPyguzUhRoKiov88ZlQQZdzk2WeSiLyf6G+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796201828;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=spNgCHwmzZAzl1mZGl/F49y934cLmk82M74iN9pzy/I=;
-	b=SrUkkvQzt/u5V2KM3jn4j21FnYuGrKFyWKuDzXjySWkss26V8HPCBSvQUEMJyWVUqaSh
-	 oPrkJSyQPipn/hJtawdKHP4hsF9ux0lx2L+6yT6gnvtYS9hibaQZI9haWjFdPp+ea7Gx/
-	 0Jjgb0mR8TvlWdvhZeh268B+7zT5Uz5EzKXUqeLS8gwk3ZSBcE/CAsa73aN0NkXzwk+Vy
-	 WSUK5O0+DwtKQp6te/ZjX63J4eZGg4b1dl5e/S+8kBVKJoKdgKpjG7T5QG6hk7s6ql3bj
-	 NqB9d47uQJT6djxKIyD9NdiqOXGDIzz+vIFXlxQK9l+6M7iNbKWsKqLDBiotfC/2XlQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796202183;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:
+	 X-SA-Exim-Mail-From:X-SA-Exim-Scanned;
+	bh=eZue3mAhWCpLKF+B7Zv8V04hllif+Qth0swcsuJc5Ng=;
+	b=4zgIj6Myan1bTlgu6yJdG/MULBx2JOjH+zGlTC0E6feA9glctbM9eG7vKR7TwwS03XcZ
+	 rV3ViV4d9myjT5RkcjKOtZi5Snh4McSXsRcmWR3d6hxASXo6CIkBiyfiNXvN1JYHZJ0up
+	 T2+URxibhlil4V6E5Vr1H4s5NnEpEEOdgEx5lR5vbqzv7U9Q6t+exwBgV256ZgxIWqT3O
+	 fLsrAPEKikxF7iPoTajnyxyjKKo1Rce01nra0rnkD5krTe12+bqTNkAKNEOrQbw+j/oaS
+	 DXL3p4MPqzzqAX1QJQ3wNivqzGLzadbAB4rp9LpvS1UM7NMfAI/N/O5jR4OWNZOS74w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=OKuH3JL6;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BOi1iHex;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25345606A31A;
-	Wed,  2 Dec 2026 08:57:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25345606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D4D4606A31A;
+	Wed,  2 Dec 2026 09:03:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=OKuH3JL6
-Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B274cSH2398155;
-	Wed, 2 Dec 2026 08:56:04 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=spNgCH
-	wmzZAzl1mZGl/F49y934cLmk82M74iN9pzy/I=; b=OKuH3JL6j5xy+xOXMD8Tik
-	TeKLGtwL6QiHGPuDJkM2dpYokJ5kQGI9C/F7UDe8ScNqH/1NgcG9GjSxT2LfdpYa
-	e+eWHIKB2sRr5ZnrI5yse3I1qUFRQa628gCQkdvsJzhqEBkGJODUfGRzeIJ+L1UV
-	0/B1uoUpZKw3chVCxjY/hMkNyf6RbSDvUxb3VK1lLxrCJH9KQcE8j2+y00836KOV
-	RcH0pbVbngk5GqMz1b+CYFoO7Iwib+8ZKEtrVMbse/eX55f3Y1v/NvVvrMj/BxCh
-	EsnPxnsg0Zxx2jFO/q5ehkn1+wj829I+s+g7qGIX7sLUsgOFR166OdYtoVsf+04w
-	==
-Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pmt8uxt-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 08:56:03 +0000 (GMT)
-Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B26nIHW3858173;
-	Wed, 2 Dec 2026 08:56:02 GMT
-Received: from smtprelay04.fra02v.mail.ibm.com ([9.218.2.228])
-	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4ja2uv2qxt-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 08:56:02 +0000 (GMT)
-Received: from smtpav04.fra02v.mail.ibm.com (smtpav04.fra02v.mail.ibm.com [10.20.54.103])
-	by smtprelay04.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B28tt5U29688532
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 2 Dec 2026 08:55:56 GMT
-Received: from smtpav04.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id D827F20067;
-	Wed,  2 Dec 2026 08:55:55 +0000 (GMT)
-Received: from smtpav04.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id BF5B12004F;
-	Wed,  2 Dec 2026 08:55:54 +0000 (GMT)
-Received: from [9.68.16.159] (unknown [9.68.16.159])
-	by smtpav04.fra02v.mail.ibm.com (Postfix) with ESMTP;
-	Wed,  2 Dec 2026 08:55:54 +0000 (GMT)
-Message-ID: <b7b1e0b6-05fb-4ede-a1a4-1fb5ffde7a8b@linux.ibm.com>
-Date: Wed, 2 Dec 2026 09:55:54 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BOi1iHex
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3612B1F00893;
+	Wed,  2 Dec 2026 09:03:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796202183;
+	bh=eZue3mAhWCpLKF+B7Zv8V04hllif+Qth0swcsuJc5Ng=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=BOi1iHexve1TcOxqVi9uQmgdfT0YAPdGTh17l+LUxEFMbSdqv0CEBpFYje83Ew8de
+	 W6AFggyh3tpbs7JxYcBbvrvuTyH4ottd5f0e5TyBU4hTTrx+ezukWKMWsnJjimHQ+s
+	 RFLro7mzYXN4LvpWM2VmgufL+ZF9fcTTsN/ZJfCUDt6d/AlmuLbh9tz7c42yyiJfQR
+	 MrhxUAWZotdnqM74cTjqSy9XEuP67qp28EiR3Op6xhoDmBUDbHZ2Tc+3OasE6+b5pU
+	 yxzPFfxELFSZsIi2lL1M1c4ZoSVnvDvdYdL7/nPhXIZqwFMW5iJRH3KSO8fhb8FtkS
+	 V68NEoVd0rwBg==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xYgEu-0000000600b-3yqO;
+	Wed, 02 Dec 2026 09:03:01 +0000
+Date: Wed, 02 Dec 2026 09:03:00 +0000
+Message-ID: <86fqwgxdff.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Brad Fitzpatrick <bradfitz@tailscale.com>
+Cc: Oliver Upton <oupton@kernel.org>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	linux-arm-kernel@lists.infradead.org,
+	kvmarm@lists.linux.dev,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] KVM: arm64: GICv3: Keep active LPIs in the LRs
+In-Reply-To: <CAMkNuKBqUQfxujoOxJ5VEUCmJx8km5YyX1jFVJoDQswr2Gju1g@mail.gmail.com>
+References: <20261126-bradfitz-kvm_lpi_active-v1-1-9ff28176bf66@tailscale.com>
+	<86y0agx9om.wl-maz@kernel.org>
+	<CAMkNuKA0ogr-1pkL8Zg+cS_pwsF37mL=He7V-XowhvtUpWL5DA@mail.gmail.com>
+	<CAMkNuKBqUQfxujoOxJ5VEUCmJx8km5YyX1jFVJoDQswr2Gju1g@mail.gmail.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -85,124 +80,81 @@ List-Subscribe: <mailto:kvmarm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v10 02/13] mm: Zero memory during shared memory
- transitions
-To: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
-        linux-coco@lists.linux.dev
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-        Baoquan He <baoquan.he@linux.dev>, Mike Rapoport <rppt@kernel.org>,
-        Pasha Tatashin <pasha.tatashin@soleen.com>,
-        Pratyush Yadav <pratyush@kernel.org>,
-        Catalin Marinas <catalin.marinas@arm.com>,
-        =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
-        Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
-        Marc Zyngier <maz@kernel.org>,
-        Marek Szyprowski <m.szyprowski@samsung.com>,
-        Robin Murphy <robin.murphy@arm.com>,
-        Steven Price <steven.price@arm.com>,
-        Sumit Semwal <sumit.semwal@linaro.org>,
-        Suzuki K Poulose <suzuki.poulose@arm.com>,
-        Thomas Gleixner
- <tglx@kernel.org>, Will Deacon <will@kernel.org>,
-        Russell King <linux@armlinux.org.uk>,
-        Benjamin Gaignard <benjamin.gaignard@collabora.com>,
-        Brian Starkey <Brian.Starkey@arm.com>,
-        John Stultz <jstultz@google.com>, Mark Rutland <mark.rutland@arm.com>,
-        Radu Rendec <radu@rendec.net>, "T.J. Mercier" <tjmercier@google.com>,
-        Madhavan Srinivasan <maddy@linux.ibm.com>,
-        Michael Ellerman <mpe@ellerman.id.au>,
-        Nicholas Piggin <npiggin@gmail.com>,
-        Christophe Leroy <chleroy@kernel.org>,
-        Ritesh Harjani
- <ritesh.list@gmail.com>,
-        Shrikanth Hegde <sshegde@linux.ibm.com>,
-        Alexander Gordeev <agordeev@linux.ibm.com>,
-        Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-        Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
-        Sven Schnelle <svens@linux.ibm.com>, Ingo Molnar <mingo@redhat.com>,
-        Borislav Petkov <bp@alien8.de>,
-        Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-        "H . Peter Anvin" <hpa@zytor.com>, Kiryl Shutsemau <kas@kernel.org>,
-        Rick Edgecombe
- <rick.p.edgecombe@intel.com>,
-        "K . Y . Srinivasan" <kys@microsoft.com>,
-        Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
-        Dexuan Cui <decui@microsoft.com>, Long Li <longli@microsoft.com>,
-        Paolo Bonzini <pbonzini@redhat.com>,
-        Vitaly Kuznetsov <vkuznets@redhat.com>,
-        Andy Lutomirski <luto@kernel.org>,
-        Peter Zijlstra <peterz@infradead.org>, dri-devel@lists.freedesktop.org,
-        iommu@lists.linux.dev, linaro-mm-sig@lists.linaro.org,
-        linux-arm-kernel@lists.infradead.org, linux-media@vger.kernel.org,
-        linux-mm@kvack.org, kvmarm@lists.linux.dev, patches@lists.linux.dev
-References: <20261116091137.94252-1-aneesh.kumar@kernel.org>
- <20261116091137.94252-3-aneesh.kumar@kernel.org>
-Content-Language: en-US
-From: Christian Borntraeger <borntraeger@linux.ibm.com>
-In-Reply-To: <20261116091137.94252-3-aneesh.kumar@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-ORIG-GUID: 10i3VDPe3pJhFIHfEtc-jOpnMqP5Pxtt
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDAzNCBTYWx0ZWRfX7etrvizCsX4h
- K1hikU2K/0xrVFcv8rHDjKFOjWidN4KLsQ3CTu7SuD0vxaLH7liYqxiGlkMA1JTYWp98Rl6hKLm
- nvG5EJ/G5weABmxtZPMKrqAIoJs/GWVyI+DoBDvfSVWeLImJUxA1jqBZtWcX4yM+qEHVkXrVpS5
- p4bsolN52Az2nhOO+j0IqvtYwKWwtst2MNvZwUQwI+cWYPXE5ySgLe6cfiVep33FXCDnzg/Q3Vf
- 08rapd6/ZBmmHpLFoaV1c41YaPUCw6IxLVe62v5IJiMpv0xfLLh+JVfKYRnLmuDipJZ0gIdmwcJ
- a8EN6GYyNtfqfPbSWxjzPUzCOJv4TBQpg0GpRv459pu073msCD1HsITu49t5rEOsqPXHCwHRtsH
- 2TAKwH4ZqlvrCaQPKS8aQrHgyE0OQGruYWwNulsOoesCHrugOZfel0ev3ZhDvvGieXD3WQX77F2
- hy3Gd4wDstx35iQh9LQ==
-X-Proofpoint-GUID: RhXoBCJpc0whtapR92P6aGtGte9-I4n5
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDAzNCBTYWx0ZWRfX9T3/EhEeBCDK
- 88MquWpADeGSLc8DXIIBatXna6CiNM+EWEe9vrsYOjN0U+BEToISpo7Ev/3gfo5Kdk96mX92xpi
- iPhwEpamsuYIi7Ljc/7JPSFFZ51WO58=
-X-Authority-Analysis: v=2.4 cv=U9cHnuru c=1 sm=1 tr=0 ts=6b0fdd24 cx=c_pps
- a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VnNF1IyMAAAA:8
- a=95sBkpiFIwu-DRD_llIA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 adultscore=0 phishscore=0 malwarescore=0 impostorscore=0
- lowpriorityscore=0 clxscore=1011 spamscore=0 priorityscore=1501 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020034
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: bradfitz@tailscale.com, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, stable@vger.kernel.org
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-Am 16.11.26 um 10:11 schrieb Aneesh Kumar K.V (Arm):
-[..]
+On Wed, 02 Dec 2026 05:27:40 +0000,
+Brad Fitzpatrick <bradfitz@tailscale.com> wrote:
+>=20
+> On Thu, Nov 26, 2026 at 3:15=E2=80=AFPM Brad Fitzpatrick <bradfitz@tailsc=
+ale.com> wrote:
+> >
+> > On Thu, Nov 26, 2026 at 12:45=E2=80=AFAM Marc Zyngier <maz@kernel.org> =
+wrote:
+> > >
+> > > Hi Brad,
+> > >
+> > > On Thu, 26 Nov 2026 01:42:04 +0000,
+> > > Brad Fitzpatrick via B4 Relay <devnull+bradfitz.tailscale.com@kernel.=
+org> wrote:
+> > > >
+> > > > From: Brad Fitzpatrick <bradfitz@tailscale.com>
+> > > >
+> > > > Since commit 73c9726975af ("KVM: arm64: GICv3: Drop LPI active state
+> > > > when folding LRs"), the active state of a virtual LPI is discarded =
+on
+> > > > every exit. If the guest has acknowledged an LPI but not yet EOI'd =
+it
+> > > > when an exit happens, the LPI is then pruned from the ap_list, and =
+the
+> > > > guest's subsequent EOI targets an INTID that is not in any LR. KVM =
+then
+> > > > relies on the virtual CPU interface performing the priority drop
+> > > > regardless.
+> > > >
+> > > > That doesn't hold for Apple's emulated GICv3 interface, as exposed =
+by
+> > > > macOS Virtualization.framework to a Linux guest running with nested
+> > > > virtualization (M3 and later, e.g. "tart run --nested"). There, an =
+EOI
+> > > > of a vLPI that has no LR leaves the corresponding ICH_AP1R0_EL2 bit=
+ set.
+> > > > The running priority of the vCPU stays at the LPI's priority foreve=
+r,
+> > > > and since Linux uses the same priority for all of its interrupts,
+> > > > nothing is ever delivered to that vCPU again. The nested guest's CPU
+> > > > spins on WFI, with KVM seeing pending interrupts and waking it up o=
+ver
+> > > > and over (about 30k WFI exits per second), while the guest itself
+> > > > reports a hard lockup on that CPU. With a 2-vCPU Debian guest, this
+> > > > happens within the first minute of boot, every time.
+> > >
+> > > [...]
+> > >
+> > > This is a known bug on Apple HW running MacOS, which has been reported
+> > > a number of times to Apple (both directly and through hypervisor
+> > > vendors), and resulted in a deafening silence.
+>=20
+> To close this thread, I heard from contacts at Apple that it's fixed
+> in macOS 27.2, which I've confirmed (in macOS 27.2.1). The tests in
+> https://github.com/bradfitz/pve-on-macos-nested-virt-fix now pass. I
+> now see VM firmware version 2167.0.0.0.0. And Proxmox (Debian) boots
+> under macOS and started a nested Linux guest as well now.
 
-> diff --git a/arch/s390/mm/init.c b/arch/s390/mm/init.c
-> index be7e009e7b59..fdacd9380286 100644
-> --- a/arch/s390/mm/init.c
-> +++ b/arch/s390/mm/init.c
-> @@ -129,6 +129,13 @@ int set_memory_encrypted(unsigned long vaddr, int numpages)
->   int set_memory_decrypted(unsigned long vaddr, int numpages)
->   {
->   	int i;
-> +
-> +	/*
-> +	 * uv_set_shared() exposes existing contents to the host; see the data
-> +	 * leakage warning in share() in asm/uv.h. Clear private data first.
-> +	 */
-> +	memset((void *)vaddr, 0, (size_t)numpages << PAGE_SHIFT);
-> +
->   	/* make specified pages shared (swiotlb, dma_alloca) */
->   	for (i = 0; i < numpages; ++i) {
->   	
-	uv_set_shared(virt_to_phys((void *)vaddr));
-s390 parts look sane.
+Ah, that's excellent news! I'm glad they finally addressed it.
 
-Acked-by: Christian Borntraeger <borntraeger@linux.ibm.com>
+> (with same proxmox versions that failed prior)
+>=20
+> Sorry for the distraction!
 
-This is the right order to memset before share if we want to guarantee that the memory
-does not expose things on s390.
-The only side effect could be double zeroing., e.g. the default swiotlb pool gets
-an extra memset (memblock already zeroed it). Should not matter I guess.
+Not at all, thank you for letting us know!
 
-All users are basically dma and swiotlb users and then device drivers like virtio
-use dma_alloc_coherent and do not call set_memory_decrypted directly.
+	M.
+
+--=20
+Without deviation from the norm, progress is not possible.
