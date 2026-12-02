@@ -1,58 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796170808;
-	b=AXA43oyXLiR/Amfqrit7Y0v9rCGGOcanT1Tak/+lAXnmY3QA6r4arnmDQFv2lglm6FfZ
-	 NBYl7S7KW7ySXa5z2i1sSmM+HTHRKKLj58XNBZisL/oOzba/dlGbcr5fI5jT0oOCQvgIe
-	 Yto11C+ls9sRc59MMjVfHN9+NOrRiXtVzBFPdEo1zwFWuTxwbiSPR55xdOb5oXa3q7s6/
-	 GBzXypNcmMwtMX0n6Are/7HImh/30NKg2dpLvpfhayzpeSrcp2LbqiqJKswVzFkFBZz59
-	 yd7lcYgO9zTJpoHVQBkXwOMh32CvIJ1mzkaIK5SfxBu4Iyb5BhMn3ukVzqpFVXnWSdA==
+	t=1796172172;
+	b=ZYLj8u/FH8dhBiqTVimKDwhPP+INQgX8dTZi37QvjCa9OEKysX7bN97mv5JB882W7T0b
+	 HXMXeephMB9HnyrF2EL04oyD4fUKATxJTHtT1EIn7Gu/+RdDVoeULZ87LqRYZ73ICEPpY
+	 WRjwNahcR2KSP7phuQyT2583ppQa/yQDZ5kkSzRYHSf7YUCpI0M9ipHfkcrpWvnqbkULI
+	 7dUOMfRFaJKFxsOy8yCuOmZgMdjp3zrZQ02nSN6RGQUaV0+0p7N7FpriIrfwbB93zbbQp
+	 oI99C0yoSDlD3rBqbOFfcV3SbCnxC7fpWWUgE4J7HozRp/hzNU28nGVLKPQfA8fgnfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796170808;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=J7PxziAz2CKQGF27w+afTPrk5a8I9OS/FnLzxOKEC2Q=;
-	b=Eysxi2tGjnPXPIPd7yOrWkoBB1wv4VMlTtrQeKp3fR3+ftlebAQn0hYt84egiEgIGe1I
-	 LdMam8CrTVhSoEHXHrFFF9qd26n2rIg7Y83FyRb6um0iTOCgSTVxTE242KoXAZgIdtPZY
-	 DclSJxQZki+K3+vH5yr/pLkK1JFFsfNcWCG6XenSApqxyWdYbz59aS5hjD8BJ8mVfxy8m
-	 LqzzpAXi7eai3c3pWYKZsyGcHSDQixBlAV3RwSV40uErTLTN9XOUD10RjQkElckaEkIz3
-	 hNvdpFaKBXCFtEh2p0962PogBmov66qWNHbS1Y/Q1l6gTnogSF77AHuh8htYx1xgt5w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796172172;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=+qmifNe+whiKhc6SYRCoQg4L89Y6Jn5/ysKe0SVmVCI=;
+	b=L8OmClB9jH9TPzsGMAOA7Lsql2cFz9tdi+1Nyru/ShUmcA+t7PP4MNpavDyA8LzQnCxO
+	 Z97slnNKtp46uuxYf/3HbMABmyyDo2aVl4rYa+eMsndKebaLRdXX9Xr/i0/gxEW2U90en
+	 v3wJ2qt8PNj6Tvo0g+HYH79I8AyJCWq2wYYMukbbBBYyUPLqdlFqrlxfGR7/sXIx+wpUg
+	 ErB/pP2jR1MICPFhpx4OELf6KK8j0KP2Wx4PPG/9t5ZHtjFY2yD9QQzkOHkiaWlWRZ6b1
+	 I6jvaNP5HPg8hBjabZWvA/q3vdNxDGcXimxOTMp/Dg1A6CVKCmBAjMFmobvgwkRROPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="FjDCd/3p";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=T69mlhOW;
+	arc=none smtp.remote-ip=209.85.214.178
+Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0CC1606A339;
-	Wed,  2 Dec 2026 00:20:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CEC0606A322
+	for <kvmarm@lists.linux.dev>; Wed,  2 Dec 2026 00:42:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CEC0606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FjDCd/3p
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 033411F0093B;
-	Wed,  2 Dec 2026 00:20:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796170808;
-	bh=J7PxziAz2CKQGF27w+afTPrk5a8I9OS/FnLzxOKEC2Q=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=FjDCd/3pN5fxKmAGyZwDLv5PO73fNVBQPiOeOdj8jL1OFBFB+09h1SuigcPsv2Joj
-	 y5TABhhoWNy3eo5LsK6t8VNhgcg/EzH3frzBCr8ACT0P+Q7iyxm6xEUI58h7iJn666
-	 GwURjP3XcBlXOGhEBmPMuR3mRYm4xhKf27pmT+iOXJP37AzpwUuwd60OTtQBHxhHvW
-	 j6ynAvT63gRFdJkLAjbu/zJAgoIHI5ykIfWOrF02FlLUPc854Vu6xE02JCfMtQfEoN
-	 vqk8GssPhW8rebMmAUln5FkTpynR4gN9e1A+IpgnIz1EL6fdKQseFVgefxpXQfno9T
-	 YuBJxrxN6N+Kw==
-Message-ID: <sashiko-outbox-244488@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 2/2] KVM: arm64: nv: Avoid duplicate guest stage-2
- mapping entries
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Colton Lewis" <coltonlewis@google.com>
-Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, "Oliver Upton" <oupton@kernel.org>, "Marc
- Zyngier" <maz@kernel.org>
-In-Reply-To: <20261202001335.2306714-3-coltonlewis@google.com>
-References: <20261202001335.2306714-1-coltonlewis@google.com>
- <20261202001335.2306714-3-coltonlewis@google.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 00:20:07 +0000
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=T69mlhOW
+Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f146d5607aso15145ad.0
+        for <kvmarm@lists.linux.dev>; Tue, 01 Dec 2026 16:42:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796172171; x=1796776971; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=+qmifNe+whiKhc6SYRCoQg4L89Y6Jn5/ysKe0SVmVCI=;
+        b=T69mlhOWuw36v4V3ulc0lGkBqx7ANN/EwhCx5w4cwAWM/FPR6FF9dHKeegWddJ1SgX
+         09g1mrCYJmpiurOuVnGUVEiv/OhjO663gvs6ePV+i01M0TIlAowWmguM3d6Nd6N2LaJD
+         BaKa8Ph07IMnx4v+YGBaWCRH85myg8PuXGNasFH1w5h+3cPxWFfJOnik2VL82lM3Og3u
+         5h+eeWDK1IZ5WpcFVKyPDEvhXyHvmTYz/nixnWpjKC+KMGPAXCxkwF95dXovi7vUmYLo
+         94EzixOeFDKVkFp/ixgP+ranDBah9a4M+bPZ7TDybuckZGSxvqDcwsVLOEQ0BkSAFPBs
+         fRBQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796172171; x=1796776971;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+qmifNe+whiKhc6SYRCoQg4L89Y6Jn5/ysKe0SVmVCI=;
+        b=raIXlKxYaOI6sZuHuwxHw5EWz2d1bLhL/qV4jig2un4DA7qwFNEofSZhbuffZQeNM3
+         e6lhLLdvf+Gl7c2tGk8/TiSUv666TJOm6P849jYIMDgCmwd5L6uayKsLVACwfCOBYdnI
+         JZamUsTgAUu8/oRU7uDmyNtJQEpjvQJ5TczhMcKGZKAsfSGQBpelJM95RXWNXZGJHMrj
+         7B1za0NyvnYIl9GTqYtRhHJubPQeOtFELX7fdfT5FDSYXw/rES4BDs9lhBvv/Xg/a5X6
+         fAVjaECdrzpEWQ+Bixss4Q9IY3fgFvhvg4KpgLQ+U/0kBTrEnhGy4EAm2KQqSZJF7H/Q
+         UoGA==
+X-Forwarded-Encrypted: i=1; AL+hErHPD+zoOSCa8NVKDnjnLOypQi7D0Ou8swhAxcRq35KgdrDpRXMB6ZO+yWxoFwpqnlyzlYiL9XM=@lists.linux.dev
+X-Gm-Message-State: APuU4Z/O5rJ1FRD4fBmoZWoDujAKx2cxPgEu6eNS7/O8hjhSBqECF0Tc
+	azJERRNr6EmWfGn02DWRVTt4EU8KEbNiN8KWGMP+WgCVmi4I82HrT1WXIFgpa5qqSA==
+X-Gm-Gg: AZFdTZei2ldJftsV/1Dnqmy0oHH3hJIT9QrtRawXYTgH0ZL9Dsx/ygbKiHSLk1a1v4x
+	H648DeZd2/DjiOfChD0PUqChnsvhEPEV4PqgZM3QYKoRIBhXKD2TeSql8AHYQma6H4euX2CtQse
+	qTuAdFVIDXm5U2lfGKR8HqvtFqnv69ibX9ujOJ4KRd+JPxK9YAGUuk7TEuQwSbNhnfug/OiekBX
+	+heWmynd7Iwtll3p+LkLkvS+WZ2IGJcOWNQ32RZDCQRY3efuRlBLSDQMFMflTMJkWOI98/FffHx
+	Sv4GCBtWMY6+4zD00lX4OmyEeeJp8P5R1RU8dmc9jaAqGHV9A5zJRHz8+DM72NXIS/NLaLS0ES2
+	2hmZXbnLIHTMyH8f0KxZk52yG5x+4QiVNM9SYMYeKfx4xKMQMd67+JgsnsRHq90BzDMb8vHKvSe
+	cY+y1kqwbRTFuFx8O1gG6kjrUvlKbWRJroK0NGUFy6QGlWCcvhqlEBRvK21xvuBqp8xbDlihG74
+	Nn3wDqQAkUEAQeFxLWGu0/WsKgMVwq9UJURDlK+QXogYinIBNb3/MRu+AGMCo/3Sba8H7r7fHTi
+	Ki0q3ZkTrAy2sd6Rir0e4VsNOyVgaCc6n+BBoa0mvvQKFy/rZSzXI3mYcK+1+ZQ9DibGNh0zAny
+	qwKkEwk0ZWW3LU1vMbH8P
+X-Received: by 2002:a17:902:f705:b0:2e9:5a0b:9f3 with SMTP id d9443c01a7336-2f179e87feamr536635ad.7.1796172170958;
+        Tue, 01 Dec 2026 16:42:50 -0800 (PST)
+Received: from google.com (25.75.145.34.bc.googleusercontent.com. [34.145.75.25])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cde6d06ee37sm19897733a12.28.2026.12.01.16.42.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 16:42:49 -0800 (PST)
+Date: Wed, 2 Dec 2026 00:42:47 +0000
+From: Samiullah Khawaja <skhawaja@google.com>
+To: Tarun Sahu <tarunsahu@google.com>
+Cc: Pasha Tatashin <pasha.tatashin@soleen.com>, 
+	Mike Rapoport <rppt@kernel.org>, robin.murphy@arm.com, maz@kernel.org, will@kernel.org, 
+	David Matlack <dmatlack@google.com>, Alexander Graf <graf@amazon.com>, seanjc@google.com, 
+	jgg@nvidia.com, loganodell@google.com, arnd@arndb.de, dwmw2@infradead.org, 
+	baolu.lu@linux.intel.com, Bjorn Helgaas <bhelgaas@google.com>, oupton@kernel.org, 
+	alex@shazbot.org, gle.com@google.com, pbonzini@redhat.com, 
+	Andrew Morton <akpm@linux-foundation.org>, kevin.tian@intel.com, joro@8bytes.org, kvmarm@lists.linux.dev, 
+	linux-pci@vger.kernel.org, Pratyush Yadav <pratyush@kernel.org>, kexec@lists.infradead.org, 
+	kvm@vger.kernel.org, iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
+	sagis@google.com, linux-arch@vger.kernel.org, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 05/19] kho: Add feature header for fine-grained ABI
+ compatibility
+Message-ID: <aw9YIAbHd9zpuRKM@google.com>
+References: <20261110050202.529473-1-tarunsahu@google.com>
+ <20261110050202.529473-6-tarunsahu@google.com>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -61,36 +107,54 @@ List-Subscribe: <mailto:kvmarm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii; format=flowed
+Content-Disposition: inline
+In-Reply-To: <20261110050202.529473-6-tarunsahu@google.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] KVM: arm64: nv: missing Fixes trailer for
-  kvm_record_guest_s2_mapping() fix
---
-
-commit 529876ab2bddccb2258e29269f467dd215036eb5
-Author: Colton Lewis <coltonlewis@google.com>
-
-> KVM: arm64: nv: Avoid duplicate guest stage-2 mapping entries
+On Tue, Nov 10, 2026 at 05:01:48AM +0000, Tarun Sahu wrote:
+>Serialized structures in KHO and Live Update Orchestrator currently rely
+>on whole-structure compatibility strings or monolithic version fields to
+>validate handed-over state across kexec. Any change to a serialized
+>structure, even an optional additive field, requires bumping the
+>compatibility string or version number and breaks live update between
+>adjacent kernels.
 >
-> kvm_record_guest_s2_mapping() unconditionally inserts a new entry into
-> both guest_s2_mappings interval trees. Parallel stage-2 faults on the
-> same IPA or retries after -EAGAIN can therefore insert identical
-> entries for the same nested and canonical IPA range.
+>Introduce a generic feature header (struct kho_ser_hdr) for serialized
+>binary structures in include/linux/kho/abi/feature.h. Each subsystem
+>groups the fields of its serialized structure under feature indices,
+>starting with index 0 for base fields. When a subsystem adds a new
+>capability, it appends new fields to the end of its payload structure
+>under a new feature index. Retired fields are kept in place so existing
+>field offsets never shift; if the type or format of a field needs to
+>change, the existing field and feature are kept intact until retired and
+>a new feature index with an appended field of the new type is added.
+>Only when a change requires a complete break in the serialized layout or
+>semantics that feature flags cannot handle, a new handler or format can
+>be introduced with an incremented version number.
 >
-> Check mmu->guest_s2_mappings under guest_s2_tracking_lock before
-> inserting, and free the new entry if an identical one is already
-> present.
+>Each feature belongs to either a required feature space or an optional
+>feature space. Both spaces are numbered independently starting from 0.
+>In the serialized header, required features occupy the first nr_required
+>bits, followed immediately by nr_optional bits for optional features:
 >
-> Signed-off-by: Colton Lewis <coltonlewis@google.com>
+>  struct kho_ser_hdr {
+>          __u32 size;
+>          __u16 nr_required;
+>          __u16 nr_optional;
+>          __aligned_u64 flags[];
+>  };
+>
+>A set bit indicates that the feature is present in the payload. The
+>truth table for deserialization:
+>
+>  Source bit       Target            Action
+>  Not set          -                 Accept: feature absent
+>  Optional set     unknown or known  Accept: ignore or use the data
 
-[Severity: Low]
-This fixes the unconditional interval-tree insertion in
-kvm_record_guest_s2_mapping().  Should the commit message include:
+A real world example would be really helpful to understand this. What
+does optional mean here? If the bit is unknown to the next kernel, how
+does it decided to ignore it.
 
-  Fixes: c2778d14cd2f ("KVM: arm64: nv: Track guest stage-2 mapping creatio=
-n")
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202001335.2306=
-714-1-coltonlewis@google.com?part=3D2
+Thanks,
+Sami
