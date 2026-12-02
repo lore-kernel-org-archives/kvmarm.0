@@ -1,75 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796170361;
-	b=f1vkfPovx4356afDR3obaFsj7aN8VBBhoJgRFiS/xj5dTSxI7o4BI/2l3jfs1vEHaci5
-	 nmeHzW2zUJO4WXou90nCK+fSSayYAnrtwKj3ljPcrOirKH4284l1/+FNuvHKxxU3gLn7k
-	 QhRVw6jeRZxkvxppXKZsUhQFRQEqPMBhMhkZ7HP3Bzx/4poBvxkK4/l+sRwEwsYgZ1vl2
-	 ibT9ifMF6Dg1fkeuDS13gnvydx4SP96WVDcHY9xgygOaIneOmc4U8KwOg/CemyriLetM0
-	 AJHEbFowvRR4CR8lR+2u2JbzXMF5X/JRNnDdZY0qdxF/mVq+QhkndW6QQLLmLn6JRfA==
+	t=1796170417;
+	b=G9R/NKLcmsgiCC0sIl7z30UGYcX7MTX7DH6F+1afb/lcUbhs8tV2DdgzUdaVLwLNzjFV
+	 QBppbPIq8KPD0DeF61KQdclejDOdrmRM2SsOjXSREGZNDXOxC2pcUKDoLF2PY6XD/4c2H
+	 5tpN9ro6oji+ijhMmEDNSQfL2Z5ODSc3/gSsTFIwTJUVg3itBWR4Sy4Xm5+/8TmMFdjZ8
+	 20OstQEZIFr+VbLe7QEZ3GO1/j8OmXftuyVcu4Ncl7WrgG/HN8xBheiPeitr0H1zeY2me
+	 o5bCkZnl5Ety1BzwxrIOb3RCvXvkdm6CTyqlVpSCp+QogVjEM8qgs/2p2b4u/b59Hqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796170361;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796170417;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=Dn+8X4MUNSGVIP4XX/nDhMIjgeILxPHtfyQry+puaFs=;
-	b=uECNcpl0ecDhGAUHRgPEgS9HHU9N7WF+TtKDzHxomVjOurAGjT4CO6qD94O1m2mYW5U4
-	 0rSsHi+3M7F15pMk1xVZlLfxNtqtcuvb61beh/H7LmZyAxDutPD5Av6vXPMnUe2zuxQ/r
-	 LcZaOenFpjtRh0Pf3+XvxSHSi+mu8IicDSPB47v6IwNs9HaJFAW+K2Bg3IzMcOxoeOgWR
-	 xvMwexdxD6hBXjQ5x0GEAWgGnzA74r7dwgKMzw2k/gl2GSdWNkMTfe42YeIj+xHFSfilw
-	 rDGPSLKNItGGiKhtyFJrZhfVP2Pi6gHBdJX0y9x2IBZUUOtioEGpqP/XL0KQm1kf6MA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=6ubN7lpVy5IhYSvhZOUjx0AkeER6q/clQ4Gug0ifQPg=;
+	b=IeWsEvhs8uUVCL1EZRxez4JXP7XhLDPlZgVNLgcQIKf8bn/Sl7Dm+QKAKenxNz0yt/Lr
+	 w4Oz1TSk8IUWSJDcIuTtVioSAxK4QgCRX0FeC0qtf6T3vWCbUUoo0SCOL7vdgeTqT1Qfi
+	 4/QNy6RTkxPyPoE8TAoGOdHmlZScBSNhgswaOEC1jLvsO7qyXqQMeUtPBK/sydDfIOI/B
+	 zeHJ+KzeDn4rJPkboss2ub53xxGMl6xY9aKbnVR2xdILxHhMXFOr/opexWgePgxZTMi7y
+	 gcKgqBkZ1CAqx2Ru3A8jubPbgscuP4RGc+41T1i8Tl59WnkyrJyno56jHaTCVNMA3ww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QIyOagrj;
-	arc=none smtp.remote-ip=209.85.167.197
-Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=doH6jrVx;
+	arc=none smtp.remote-ip=209.85.167.198
+Received: from mail-oi1-f198.google.com (mail-oi1-f198.google.com [209.85.167.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DCD0606A31A
-	for <kvmarm@lists.linux.dev>; Wed,  2 Dec 2026 00:12:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DCD0606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD5C6606A327
+	for <kvmarm@lists.linux.dev>; Wed,  2 Dec 2026 00:13:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD5C6606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QIyOagrj
-Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-4c55ba309c2so14259478b6e.1
-        for <kvmarm@lists.linux.dev>; Tue, 01 Dec 2026 16:12:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=doH6jrVx
+Received: by mail-oi1-f198.google.com with SMTP id 5614622812f47-4c7f887ac6bso20815378b6e.3
+        for <kvmarm@lists.linux.dev>; Tue, 01 Dec 2026 16:13:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796170360; x=1796775160; darn=lists.linux.dev;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Dn+8X4MUNSGVIP4XX/nDhMIjgeILxPHtfyQry+puaFs=;
-        b=QIyOagrjuw1VXMPBeHQ1nSwT3Sf2FIMx3ANtx+ktt3qw4YIOcEckhhXhuvstFKJ99h
-         TdHBveZ5OzDRNaqxG8P/7f328QCaHmIf9++6LOabqeguPa3j6pqSpfVHJQQ5enZb6r0T
-         aRSAbnljeLt4M0dDnSjOSor922P3kCWsY8d972EyQw9yCkagxTk24Wg5RYsHp3pYfauq
-         9VPb/oodQZ+qbiAbjE50wt2LXUHQ9H5UVIeMpG7R7ZKqTPtypvh611wR2XvYLS/h5tRX
-         ofr6QJ08ibnr8WBtbWftccA0UszBOpLJeClG0h6CV2D+gdM5QKVzcFh3Kaph4/NcG+3H
-         pvqQ==
+        d=google.com; s=20260707; t=1796170416; x=1796775216; darn=lists.linux.dev;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=6ubN7lpVy5IhYSvhZOUjx0AkeER6q/clQ4Gug0ifQPg=;
+        b=doH6jrVxQjDAfIXuJuaqWOHWyDmMyaQxuVOyBsXHE+0XIMWpYIwelfRIpveCYJ1Kao
+         trhWasYErca6W9LEkQdJyIP6gNxrEjjFP7WxbS3v81F44ctlPBavjmEy7U9mqXB5TynY
+         4Iag5CzsAsNd165cShWTjYcqdJfkX75NSqTj9+FFRMI7541j3NpvZcZUh1kXuMMdhpzk
+         IVZi847xhkJeTJunJJ2RmrjfGjeWW6WJy8S2bKLVvn8UeNEl27ulKBL+wN4QssvbYoqD
+         ZCvUJqwUCAATeUp3wT6NqvxbgLN2NsO1uOxedrsPgbanz+EUUjataK7we9hLo7pfL9/5
+         xWRQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796170360; x=1796775160;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Dn+8X4MUNSGVIP4XX/nDhMIjgeILxPHtfyQry+puaFs=;
-        b=d6KmqmLYK1lMWzS6JDStKxonsfClDLqmbStKj6MMegEjnP3onxcQF0RmQzRJUUYE0F
-         VINHPEG8v0oXZbB6OUskHobL7C3Lj79weSLKwwDrIQCbDiBa4/Te9mORvvfiBAptAusR
-         X/CKaZdbZnm4lFVPbxOkMrNsl5luEsp2tGMveSMCnhkCT0eRAh1B19KUQ3pkcRwsG6PY
-         L4TBkdubDWMnhUfJoUNrqqjAGExeTyQoroOJOb45ZdiqpMfzopbM6gn28PPoIPfWOQU4
-         GQ0zt+JPM3KN4yJfb4Qw1CSnlwHGVYSAUubJ1wojaK3rMneMMg1Hrrdj5RM6XuvJW7Ov
-         iABA==
-X-Forwarded-Encrypted: i=1; AL+hErGNlxXOj3YPJ6xalkhSB2sbyLUjWZZjIHyiwZ5ELjhWeRfocsQM9MEps6RYKehte8k8w3i2yfA=@lists.linux.dev
-X-Gm-Message-State: APuU4Z9mVP4sV5Ni/taRe2Fa+YuMh3gT4vU1jArLXmvcYLvj4t3StBdl
-	NskU9oiy+TK3pi0/d2PcNC0fdWaLejeITSPqSrTsru8qrL6OcLFnPuhUGR3a5GIE3uoPDxHsgnC
-	3aS8U/ZRI08fiHSkpOs0Ol3cbaw==
-X-Received: from iocow25-n1.prod.google.com ([2002:a05:6602:c5d9:10b0:9e9:eb8f:d448])
+        d=1e100.net; s=20260707; t=1796170416; x=1796775216;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=6ubN7lpVy5IhYSvhZOUjx0AkeER6q/clQ4Gug0ifQPg=;
+        b=Nibu+mZsodDG6sYfuLAsz2q6MX43YM4i6lx87GkZ4bzwOGxWij7xH3MxFNB9XnalPm
+         7KBdYigxX2Jp0rB0ULU2icXB7ShQVlrjXbp5hBlveYHvUu880B1Jb5xe9n+ojgsABvVA
+         j/+gLv0/oxfEWt3PCZ55pjIeg01aJ9p3yAuHKl3s9SDptMF5cDrcEeZPn/cdM7L0ovvD
+         5IaY7VxC+0kHk/ZGUG8dIoIW8OseitAYjYmWZ2qywgkFbrw/6H92dwv4vjC+tbZ/IVwW
+         FgICCPDc7TgqE9Wm/W1ZmiWAf0vcZTOk4/iiem0BtdYD2xpOhD1+Xxjoa6iouEg7auW9
+         Dwfg==
+X-Forwarded-Encrypted: i=1; AL+hErFigcI3czFq50bazbtzSH79gMSEzveLG13JJA5tswzznlyZbItdJaLs8ysGvtViOPWscAMPAdk=@lists.linux.dev
+X-Gm-Message-State: APuU4Z9LJKK0IKNWyliuL8YzFHYjOPyHXdZOLVqD9r2tSjhgXU9X0Efz
+	XnmUK41PNlRIqSOofwQ3+KVgZP/jFYNZwNasZeT/ooAW2fDvC1DoR8d3f1r23ALIMpouReirJpA
+	0oXXelhBJzD0AQNBcvgSzC5gtNg==
+X-Received: from ilben14-n1.prod.google.com ([2002:a05:6e02:510e:10b0:516:ba98:55b6])
  (user=coltonlewis job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6808:244e:b0:53b:87e5:8c95 with SMTP id 5614622812f47-57a0ba52c9fmr37135189b6e.37.1796170359821;
- Tue, 01 Dec 2026 16:12:39 -0800 (PST)
-Date: Wed,  2 Dec 2026 00:10:52 +0000
-In-Reply-To: <n4ii5ih6szqxjklqxbqzun3bjd4saku3aqqvhq4wf4kq3dipoo@3r2j3exwocw5>
+ 2002:a05:6808:319b:b0:4f5:eaac:5173 with SMTP id 5614622812f47-57a0b84fa3dmr35022035b6e.57.1796170415520;
+ Tue, 01 Dec 2026 16:13:35 -0800 (PST)
+Date: Wed,  2 Dec 2026 00:13:33 +0000
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -79,53 +76,63 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 Mime-Version: 1.0
-References: <20261123232647.3733149-1-coltonlewis@google.com>
- <20261123232647.3733149-2-coltonlewis@google.com> <867bi2z87n.wl-maz@kernel.org>
- <20261124202215.3731849-1-coltonlewis@google.com> <87a4my7yhg.wl-maz@kernel.org>
- <20261124221616.4155034-1-coltonlewis@google.com> <n4ii5ih6szqxjklqxbqzun3bjd4saku3aqqvhq4wf4kq3dipoo@3r2j3exwocw5>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261202001239.2291312-1-coltonlewis@google.com>
-Subject: Re: [PATCH v2 1/2] KVM: arm64: nv: Discard undersized TTL hints in compute_tlb_inval_range()
+Message-ID: <20261202001335.2306714-1-coltonlewis@google.com>
+Subject: [PATCH v3 0/2] KVM: arm64: nv: Fix stale and duplicate guest S2
+ tracking entries
 From: Colton Lewis <coltonlewis@google.com>
-To: Wei-Lin Chang <weilin.chang@arm.com>, Marc Zyngier <maz@kernel.org>
-Cc: Colton Lewis <coltonlewis@google.com>, Oliver Upton <oupton@kernel.org>, 
-	Joey Gouly <joey.gouly@arm.com>, Suzuki K Poulose <suzuki.poulose@arm.com>, 
-	Zenghui Yu <yuzenghui@huawei.com>, Fuad Tabba <fuad.tabba@linux.dev>, 
-	Steffen Eiden <seiden@linux.ibm.com>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, Dan Carpenter <dan@pereq.eu>, 
-	kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
-	kvm@vger.kernel.org, linux-kernel@vger.kernel.org
+To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>
+Cc: Wei-Lin Chang <weilin.chang@arm.com>, Fuad Tabba <fuad.tabba@linux.dev>, 
+	Joey Gouly <joey.gouly@arm.com>, Steffen Eiden <seiden@linux.ibm.com>, 
+	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
+	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, kvmarm@lists.linux.dev, 
+	linux-arm-kernel@lists.infradead.org, kvm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-On Wed, 25 Nov 2026 09:56:18 +0000,
-Wei-Lin Chang <weilin.chang@arm.com> wrote:
-> For the other option, how can we recognize when a tracking entry can be
-> safely removed?
-> i.e. No more shadow mapping in the tracked nipa range.
->
-> We don't even know for certain what shadow mappings exist in the first
-> place.
+When kvm_pgtable_stage2_unmap_tracked() is called with a size smaller
+than a tracked block mapping (such as from a TLBI RIPAS2E1IS range or a
+TLBI IPAS2E1IS with a 4kB TTL hint on a 2MB block),
+kvm_pgtable_stage2_unmap() clears the entire block in the shadow stage-2
+page table while kvm_remove_guest_s2_mappings() leaves its stale
+tracking entry behind in guest_s2_mappings.
 
-Every tracked range [nested_start, nested_start + map_size - 1] is
-aligned to a single host stage-2 granule size (PAGE_SIZE, PMD_SIZE, or
-PUD_SIZE), so it corresponds to one PTE slot in mmu->pgt at the level
-matching map_size.
+Patch 1 checks nested_start in the shadow page table with
+kvm_pgtable_get_leaf() on partial overlaps in
+kvm_remove_guest_s2_mappings() and removes the tracking entry once no
+valid PTE or child table remains at its tracked granule size, leaving
+compute_tlb_inval_range() untouched so this series is independent of
+Marc's sub-page TTL fix [1].
 
-Under write_lock(&kvm->mmu_lock) after kvm_pgtable_stage2_unmap(), a
-single kvm_pgtable_get_leaf(mmu->pgt, nested_start, &pte, &level, 0)
-shows whether anything remains under that slot:
+Patch 2 avoids inserting identical duplicate entries in
+kvm_record_guest_s2_mapping().
 
-- !kvm_pte_valid(pte) && kvm_granule_size(level) >= map_size: the PTE
-  at (or above) that level is invalid, so neither a block mapping nor a
-  child table exists anywhere in the tracked range. Safe to remove.
-- kvm_granule_size(level) < map_size: a child table is still linked
-  there (for example page mappings under dirty logging or partial
-  -EAGAIN mappings), so sibling entries may remain live. Keep the
-  tracking entry.
-- kvm_pte_valid(pte): a live mapping still covers nested_start. Keep it.
+Tool-generated content:
+- Initial bug discovery: automated LLM-assisted audit of the arm64
+  nested stage-2 tracking code.
+- Patch and text drafting: interactive Gemini session (patches, commit
+  messages, and cover letter).
 
-Because stage2_unmap_walker() unlinks an empty child table in
-KVM_PGTABLE_WALK_TABLE_POST, that child table also reaches the first
-case once all of its leaf mappings are unmapped.
+Changes since v2:
+- Drop the compute_tlb_inval_range() changes and return to the v1
+  kvm_remove_guest_s2_mappings() approach (Marc Zyngier).
+- Simplify the Patch 1 commit message and comments per v1 review
+  (Wei-Lin Chang).
 
-I will send v3 with this check shortly.
+Link to v1: https://lore.kernel.org/r/20261119185105.626343-1-coltonlewis@google.com
+Link to v2: https://lore.kernel.org/r/20261123232647.3733149-1-coltonlewis@google.com
+[1] https://lore.kernel.org/r/20261123182312.4842-1-maz@kernel.org
+
+Colton Lewis (2):
+  KVM: arm64: nv: Remove unmapped guest stage-2 mapping entries
+  KVM: arm64: nv: Avoid duplicate guest stage-2 mapping entries
+
+ arch/arm64/kvm/nested.c | 66 +++++++++++++++++++++++++++++++++++++----
+ 1 file changed, 61 insertions(+), 5 deletions(-)
+
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+-- 
+2.56.1.911.g883d8bcb20-goog
+
