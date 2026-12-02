@@ -1,70 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796211187;
-	b=ekrVs6kg65LBUrAqBurjNgA5dkgWQIXcJ6ApIbdBIfkKxlzPQWNxMrkePrHZNA/6HcSB
-	 MjuipgjzkeVIiOhe2kY340wy/YXxNuKxn1loPf31scPOvhwmYC9U8X1W9iVWHi3UbqFHo
-	 ZePuUCE6XOBqljnM8khGSWIGWEpv7cDTr7UC5IklFdH776mJwq8ihmJ41XzsNfS9KqSi1
-	 Pv/fZgD6fLlzwv4271VoAJgp5QYwSrnNjS7pgX7DeOYqJd/oU6eB8X+pmDvklcSk4kdOu
-	 bTXrqbkchIB/SyyJGVC9GW9Zeo936AJFBwGIkVZfYFMGJYE9WjGX9ceum3H1xXU5IUA==
+	t=1796212178;
+	b=L+8qrbF4jZ0kgavxm6O8y8mDvE0ZilAQGuhi/R3Vj+JzV8PTzv2SFHIYWHqOX+AqUhvF
+	 4ebTOLBZFAlL2Tc5t0k9PTC9YhKhlsH7154km6KRbYZCI5OrcOL2ZSMRDJFwh+MZ5mQcj
+	 1c8DpwHsInVG1Az3ccZ3DtF1Umg/wRgJOQLsyCkdzHc4aA0tid1EUMFdpTyr7g26N8/I/
+	 UVJtskGJqi3m6FD6vIdWL4n3VyxB4mmo4zTNBHuVQalHosZVGvzbvc5WVsqL1331UJVSv
+	 KjverA+TxUDQEwlXOYCwwFA8Ppnee5gdoqj2Kcdpsp3DHOs7GR0RgwfnK5hr9eikcmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796211187;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:User-Agent:MIME-Version:Content-Type;
-	bh=acqk7hdofjtIuzK+K6r4xJtY+td5A74q3zdcmze/G+4=;
-	b=jjg60sS2I8scv0BkMbSTLqt/yPQSVPnfXbYDVKujTLfIHqk6XkZnbuqHvRpHlnJBsihA
-	 h5jVOrViB4/5GlaAx6Dk18Ds/C601lAMesLB8+pWpziCj9uEkXxvg2nMuLDC/n+dX/72b
-	 3R679LNJbEVfscTP6khk12NCfA+Za0oh0Eo05MGdWBaKIcE6bZbYzw/3Bl/vAuVDcHQeH
-	 5k8tpDyInOmA6u+6pWBNZcSZaMckRxG8sMsFC179ViRxFo0Lad00veKC6wjS+VRnxg8CP
-	 G3B6IO+CFkZjtBP91mIlkFaH49l/ig1AkxRbaPtpR6mBA0sfk5AfL7hHVyG/AUBnBlw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796212178;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=/mlRp0x4Nv/gTV4EnNeKr6RoKg1t/SDB6BDr6uhexdc=;
+	b=YgtN/r7Ja61BgA07in62JA/AlR5PjhA1N6a72bpIFZxJ04Iyu4vfI39ZYb05e58qj5sT
+	 RE9hJHZClqhc7DxqVTkb43b9sMp1wL1pc2kwthwrTX+rM/NZvYdI125HbQ0mP2RyW/Ojk
+	 TotCLLIiEONEV6SmnI/aU9x9F51Ya4AEeZth0ipw/ADQ6a4BEPO2AOpLkUcCk6jey6IGE
+	 DOgOhitqu5vOYwAPZhM6LX0ERZlHgPCypnOSj6rJLkR0nRsSokJMhSSJGHYJgEuv8kXZ1
+	 JnVyR+pdfIkeIg1k6qz7t53EdEcDQXzcKKLwQaB6tVUTQMXblf339ygFQe+ke1UAEaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="B/FJsJ+g";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F4C4606A322;
-	Wed,  2 Dec 2026 11:33:06 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="HlK/iCFz";
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6FBD4606A329;
+	Wed,  2 Dec 2026 11:49:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FBD4606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B/FJsJ+g
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 255091F00899;
-	Wed,  2 Dec 2026 11:32:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796211186;
-	bh=acqk7hdofjtIuzK+K6r4xJtY+td5A74q3zdcmze/G+4=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=B/FJsJ+gpH0K0umZk21R0xffjzAf/nmFcfDzy1dWEfGXzjgIgYCALuc5TgHI+0t+b
-	 IN7uaUYl5KeY2u3gfIhUmVv5hTuXkjRMWAqgF2YOs2ws9VjfAPi3oO8lOluD9TH5jx
-	 /atp2Kw5RXY5uaDrkL0FY3mnZnUpQ7S2Yqw2tRk0s1wCt0PAYiytyIUSzGCTrSKpPd
-	 aOmXkZS4pDHnWswrAZCUwq5EckZdJBTSqnoQ1judYEYHO2b38T4xRuKjC6LjCGBKqM
-	 s5z8CdJPoB9KU5Dqldqtvgwtn9xBHhsOev4qUIvXSo5PUhLHLymWbX9EKMKgfbqxyn
-	 PiRXAYn7AlKmg==
-From: Pratyush Yadav <pratyush@kernel.org>
-To: tarunsahu@google.com
-Cc: Pratyush Yadav <pratyush@kernel.org>,  Pasha Tatashin
- <pasha.tatashin@soleen.com>,  Mike Rapoport <rppt@kernel.org>,
-  robin.murphy@arm.com,  maz@kernel.org,  will@kernel.org,  David Matlack
- <dmatlack@google.com>,  Alexander Graf <graf@amazon.com>,
-  seanjc@google.com,  jgg@nvidia.com,  loganodell@google.com,
-  arnd@arndb.de,  dwmw2@infradead.org,  baolu.lu@linux.intel.com,  Bjorn
- Helgaas <bhelgaas@google.com>,  oupton@kernel.org,  alex@shazbot.org,
-  gle.com@google.com,  pbonzini@redhat.com,  Andrew Morton
- <akpm@linux-foundation.org>,  kevin.tian@intel.com,  joro@8bytes.org,
-  kvmarm@lists.linux.dev,  linux-pci@vger.kernel.org,
-  kexec@lists.infradead.org,  kvm@vger.kernel.org,  iommu@lists.linux.dev,
-  linux-arm-kernel@lists.infradead.org,  skhawaja@google.com,
-  sagis@google.com,  linux-arch@vger.kernel.org,  linux-mm@kvack.org,
-  linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 05/19] kho: Add feature header for fine-grained ABI
- compatibility
-In-Reply-To: <9huzse0imhob.fsf@tarunix.c.googlers.com> (tarunsahu@google.com's
-	message of "Mon, 30 Nov 2026 16:02:12 +0000")
-References: <20261110050202.529473-1-tarunsahu@google.com>
-	<20261110050202.529473-6-tarunsahu@google.com>
-	<2vxzo6bbwlqv.fsf@kernel.org> <9huzse0imhob.fsf@tarunix.c.googlers.com>
-Date: Wed, 02 Dec 2026 11:32:58 +0000
-Message-ID: <2vxz7bhrvrx1.fsf@kernel.org>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=HlK/iCFz
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 0E6F81682;
+	Wed,  2 Dec 2026 03:49:35 -0800 (PST)
+Received: from [10.57.53.204] (unknown [10.57.53.204])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 7066A3F7D8;
+	Wed,  2 Dec 2026 03:49:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796212177; bh=QpeYVi9fM/LoaZyBb6FhExLHVFrnrwvNt6pAHFrR/x8=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=HlK/iCFzvJ+U3/7gTfTocL+/8wn5YkPoRxLbwcPIZAtghnUF+mTnFD8xpIR/MV5BM
+	 9xsTe8Cd+5HOT7a4fey71+NsM0DWrTvTtmKbKAVWRsF03XK2qJNHN2b5s33cOuDrkB
+	 dz5HgJ1+X1vDyQbguCTpQ1ukUJsUjVwJ7AQkBDII=
+Message-ID: <cd9f627d-00d6-4355-bc7e-db792bd3dd8c@arm.com>
+Date: Wed, 2 Dec 2026 11:49:29 +0000
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -74,31 +53,70 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 07/11] KVM: arm64: CCA: Add Realm RTT mapping and
+ invalidation helpers
+To: Suzuki K Poulose <suzuki.poulose@arm.com>, kvm@vger.kernel.org,
+ kvmarm@lists.linux.dev
+Cc: Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>,
+ Will Deacon <will@kernel.org>, James Morse <james.morse@arm.com>,
+ Oliver Upton <oliver.upton@linux.dev>, Zenghui Yu <yuzenghui@huawei.com>,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ Joey Gouly <joey.gouly@arm.com>, Alexandru Elisei
+ <alexandru.elisei@arm.com>, Christoffer Dall <christoffer.dall@arm.com>,
+ Fuad Tabba <tabba@google.com>, linux-coco@lists.linux.dev,
+ Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
+ Gavin Shan <gshan@redhat.com>, Shanker Donthineni <sdonthineni@nvidia.com>,
+ Alper Gun <alpergun@google.com>, "Aneesh Kumar K . V"
+ <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>,
+ Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com,
+ Lorenzo Pieralisi <lpieralisi@kernel.org>,
+ Kohei Enju <enju.kohei@fujitsu.com>
+References: <20261130142534.219108-1-steven.price@arm.com>
+ <20261130142534.219108-8-steven.price@arm.com>
+ <54c43dbb-1f39-4bd9-986c-e4bfe71d118d@arm.com>
+From: Steven Price <steven.price@arm.com>
+Content-Language: en-GB
+In-Reply-To: <54c43dbb-1f39-4bd9-986c-e4bfe71d118d@arm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Mon, Nov 30 2026, tarunsahu@google.com wrote:
-
-> Pratyush Yadav <pratyush@kernel.org> writes:
-[...]
->>> +#define KHO_SER_NR_FLAGS(nr_required, nr_optional) \
->>> +	DIV_ROUND_UP((__u32)(nr_required) + (__u32)(nr_optional), 64)
+On 01/12/2026 23:15, Suzuki K Poulose wrote:
+> On 30/11/2026 14:25, Steven Price wrote:
+>> Add the RMI RTT creation and unmap helpers needed by CCA Realm stage-2
+>> memory operations. REC exit handling and guest requested RIPAS changes
+>> follow in the vCPU series.
 >>
->> That's not number of flags, that the number of bits in the bitmap.
->> Reading KHO_SER_NR_FLAGS() would make me think this is just nr_required
->> + nr_optional.
->
-> I could think three name
->
-> KHO_SER_FLAGS_SIZE
-> KHO_SER_FLAGS_LEN
 
-This one sounds the best to me.
-
-> KHO_SER_FLAGS_WORDS
->
-> which one is more clearer?
 [...]
 
--- 
-Regards,
-Pratyush Yadav
+>> +
+>> +void kvm_realm_unmap_range_filter(struct kvm *kvm, unsigned long start,
+>> +                  unsigned long size, bool may_block,
+>> +                  enum kvm_gfn_range_filter attr_filter)
+>> +{
+>> +    /*
+>> +     * MMU notifier callbacks only invalidate shared mappings, which can
+>> +     * fall back to unmapping a larger block if an atomic split fails.
+>> +     * Private invalidation uses a local cache instead of the eager
+>> split
+>> +     * cache protected by slots_lock.
+>> +     */
+>> +    struct kvm_mmu_memory_cache cache = { .gfp_zero = __GFP_ZERO };
+> 
+> Is it better to keep a cache in struct realm that can be used here
+> instead of the local cache ? That could be reused for RMI_POPULATE
+> and even SET_RIPAS.
+
+The benefit of the local cache is it avoids locking issues. We drop
+mmu_lock to allocate pages so that doesn't help coordinate a shared
+cache, and holding it makes using another lock tricky without causing
+lock ordering issues. SET_RIPAS already makes use of the vCPU cache and
+RMI_POPULATE doesn't currently use a cache.
+
+So a local cache is certainly much easier to reason about and without
+evidence of it causing performance issues I'd be keen to keep it this way.
+
+Thanks,
+Steve
+
