@@ -1,59 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.164
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796223289;
-	b=a82vvWMBLhxY1F9qd2Uv4BFnZuQf3zZTsDAIhcxLWi9MrjA83mVRBZ0pk6+mqjTXNHJQ
-	 CTXdlFzJtq7KJrBs1PuwvJ5NBm9Q+zcJNmQABIv1ty/x9SDs6dDeDVSDzBypqBQR5qOlu
-	 sDl0hfos4mpOiiOmmXL3w6JHPmCTEwTLxYrYx/Ckqtx+gufIHsGsCEzr+Jx4VPBUyiJM7
-	 OyBFVG1EmENfj/9k9HX4kE7y1GjZ2r/gIVHfRV8cWeQBVkkc+FKcbvOinZIn6F54T8KID
-	 FL8YYHzOphp2dG2UZz1LZJQY7ymQqn81+OKNg1s5WkVFPvJp2dnXqfR7NcNbkugAcfw==
+	t=1796223432;
+	b=bw/RWyWgEhO6WQJ8JZ9hpJPkXmyrOiUcIJmJe5WjLdAsLOOV1zXQm3p1v8d6vWfUt286
+	 S8PsBvssgR14EQqOMWrlBgYSCUkNoFdwczbC3htX03+GbfqRjxEGTqSqLyTyjnjavGN/T
+	 iRNRR6a8z7oJhcksYutDao6ezFEyjrumUQvDfmjBlp9JtO8YhiPEo9dFGzIGEiZ0V+IQ7
+	 qEYZBbKGgv9wtfTCNAZL2xfkurLQZ3DORd4iPVnBp2ok22oiiIVaEm0B8EkXsRBj95cUa
+	 5EBDUG3lTZ579YCZoru3m4WPlLBiZmZiszIaRXHfgQA6lu6v01BgvgrF1+BezXB3SaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796223289;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=dYlo2TLg39758rOtea4dhPrLLrnqmEad64GY3iSh0yM=;
-	b=K2xnnvfRoQBN7OUqxv3lrhmaOvNiiqw4tgFp11hyDTIqtdj0BrFh4PazZikQYRN1BWFB
-	 GHCkiJ+qDf34TWzGstAx6gMSvLgIoTTVlHkgj+r2TFC+5HPAIedZrFYf2Jr3ICm7SDRZM
-	 tPdSbzijRsaJzrBeCxUFj6mMJvH5S+ZLnT/QdM0x2TRdzR+tz/pggj0dRDkZWkLsZ+D6p
-	 kTYH2ls7bI5Ck98CND6u6KBp1i9Hohwd206HSPeyIJvRLjJcSxMPxfBhuGiAHH8T+8BXe
-	 4fS9LLe3pRnE4J5+8OC3UANHCHihwt9boQvLT5khlxluBTuAuDM4Cp2pobZdExsJsrQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796223432;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type;
+	bh=UG1df1p/40ef7h5pyAWcmT8fc2oeFwspTj6Cq1idPKI=;
+	b=GdgWVwLMEcBBmEJH8evhFZtgvDSbqRSSbgKifREV9433Sc/EUFFnKiwtVXEfmlB4q7uX
+	 hI+KHgdIsDN00SkeWzGcHrgj6mHFMT2iOOiwIUmFde6vZAoKVwH8cOeieHm8WRHhnymcX
+	 IcopP4sZYLcnP+Vf4uhDWoqA5ZJ/uX+3ZVOXh/Jn6Yep2b2NB5ObkI2d7ME6I3zqm90tD
+	 GC+OfZ62/5KggEOW2101pwGyJLPF1K5uajxqmrA3/xVF/dWv0HKL9ryXSXT3QvNdVwyhj
+	 +3mSWDG7iOKoxhbpn9D4SFpuxGL0dRDP4lmCTHtFTp+OGdZ+slDQkC3lmtRaqJCxu4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ui+F5eKT;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wEUDHivp;
+	arc=none smtp.remote-ip=95.215.58.164
+Received: from mta1.migadu.com (out-164.mta1.migadu.com [95.215.58.164])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06B05606A697;
-	Wed,  2 Dec 2026 14:54:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62496606A32E
+	for <kvmarm@lists.linux.dev>; Wed,  2 Dec 2026 14:57:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62496606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ui+F5eKT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EAC2C1F00A21;
-	Wed,  2 Dec 2026 14:54:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796223288;
-	bh=dYlo2TLg39758rOtea4dhPrLLrnqmEad64GY3iSh0yM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Ui+F5eKTBc6ESnT2NpEtc5XhZytpM3kFSEw30/IGFLlW5mOle2zZXv/8V4KZeANqg
-	 VjvdcOTrFTx+3zGTFVgsrE0bJbs3DBsvCorfH2LHo08uTMXd/wIySvyvQpq0e51bBu
-	 i6DRx29Fs5W/Zyan9+5aDObYty5e08dqNhQQ8eJXbW8k1MgGOPHiIzd3e5ES4VO8Qd
-	 AUVgshFdRYnppbNPDdHGMAFj71ClBRPRQssI2IivXnJuw/FmiqIW2mIP/jxNiqEd8V
-	 BZUMCiguFeIHmEjDs+2LqzvvQjo9HPOlHj6QWqdba/iBB1Q0+liKi2BuLe5NTAlmqn
-	 s8vPkosEzWHFA==
-Message-ID: <sashiko-outbox-246014@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 12/12] KVM: s390: arm64: Add IRQ line
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Steffen Eiden" <seiden@linux.ibm.com>
-Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, linux-s390@vger.kernel.org, "Oliver
- Upton" <oupton@kernel.org>, "Marc Zyngier" <maz@kernel.org>, "Heiko
- Carstens" <hca@linux.ibm.com>, "Vasily Gorbik" <gor@linux.ibm.com>, "Alexander
- Gordeev" <agordeev@linux.ibm.com>, "Christian Borntraeger" <borntraeger@linux.ibm.com>
-In-Reply-To: <20261202-smccc-v1-12-48340e2737b6@linux.ibm.com>
-References: <20261202-smccc-v1-0-48340e2737b6@linux.ibm.com>
- <20261202-smccc-v1-12-48340e2737b6@linux.ibm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 14:54:47 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wEUDHivp
+X-Envelope-To: kvmarm@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=XDacL/ldpbXTKr1UItDPSgKz92oSwp4ZvwbANJ51pOM=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796223429; v=1; x=1796828229;
+ b=wEUDHivpqxXYeI/0Qgu7keZ7aSCn67w5egK1GHI0ik0UJzDCbqeZIWKNCQWMj4WfhtlHUp0q
+ afuLHvES1PmaZRehXIBVbXH+tpZZ4g3ODHe5AWxdi8wkpDT1HXg+JS25Hi1OvYBebIHgRiG+Vmb
+ rAyUGebuMXebaMGhQ40MX9wI=
+X-Envelope-To: kvmarm@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id d02447514f5054fd;
+	Wed, 02 Dec 2026 14:57:09 +0000
+X-Mizu-Trace-ID: d02447514f5054fd
+X-Migadu-Flow: FLOW_OUT
+Received: by mail-lf1-f43.google.com with SMTP id 2adb3069b0e04-5c35549daeaso6614e87.0
+        for <kvmarm@lists.linux.dev>; Wed, 02 Dec 2026 06:57:04 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFsvK/natGIeUUeNFtyhS/aOtgvEfchLkaBTzYzV/W5FCutW58ZFq47+O5X6lBVGM/ZpNUiJs8=@lists.linux.dev
+X-Gm-Message-State: APuU4Z+qSv8yBGL4fNwE27tKV1jLTVKvQdJb7kIwiabMsyHvNJ/0aZde
+	OMV8XbagUVDM0XTRHida1SmE8NQtdlqQz0ln/Asx0wnVVgksn2EsjzDsT8ZqfPHh/32qwfzh63e
+	FijMMdYfTT96iCpWt6N6gK9fewIAO0YjkDFhosahj
+X-Received: by 2002:a05:6512:b94:b0:5c1:a93b:13c2 with SMTP id
+ 2adb3069b0e04-5c36e1c3c52mr155550e87.6.1796223424030; Wed, 02 Dec 2026
+ 06:57:04 -0800 (PST)
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -62,74 +65,50 @@ List-Subscribe: <mailto:kvmarm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+References: <20261130144438.3176276-1-fuad.tabba@linux.dev>
+ <20261130144438.3176276-4-fuad.tabba@linux.dev> <86bj73ye5h.wl-maz@kernel.org>
+In-Reply-To: <86bj73ye5h.wl-maz@kernel.org>
+From: Fuad Tabba <fuad.tabba@linux.dev>
+Date: Wed, 2 Dec 2026 14:56:27 +0000
+X-Gmail-Original-Message-ID: <CA+EHjTyV8473MprAkwG6F3sBXZU7ooMvsS-M4=CbBHu5Q43e6w@mail.gmail.com>
+X-Gm-Features: Aa3M54pWzEBHxgWNBpNskGdNDbuW5ZYugeiTzHjr9fXRk7q9QmsWjXAxSXnXsqE
+Message-ID: <CA+EHjTyV8473MprAkwG6F3sBXZU7ooMvsS-M4=CbBHu5Q43e6w@mail.gmail.com>
+Subject: Re: [PATCH 3/3] KVM: arm64: Don't run a protected vCPU that was
+ caught in AArch32
+To: Marc Zyngier <maz@kernel.org>
+Cc: Oliver Upton <oupton@kernel.org>, Joey Gouly <joey.gouly@arm.com>, 
+	Steffen Eiden <seiden@linux.ibm.com>, Suzuki K Poulose <suzuki.poulose@arm.com>, 
+	Zenghui Yu <yuzenghui@huawei.com>, Catalin Marinas <catalin.marinas@arm.com>, 
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+	Vincent Donnefort <vdonnefort@google.com>, linux-arm-kernel@lists.infradead.org, 
+	kvmarm@lists.linux.dev, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] KVM: s390: arm64: non-atomic hcr_el2 RMW races with
-  vcpu_interrupt_line()
---
+Hi Marc,
 
-commit d464d208b63e74e278a80c66b1b80eba93db96f6
-Author: Andreas Grapentin <gra@linux.ibm.com>
+On Wed, 02 Dec 2026 14:02:02 +0000, Marc Zyngier <maz@kernel.org> wrote:
+[...]
+> This is yet another weird difference in behaviour that is visible from
+> userspace. Also, once a vcpu is "unrunnable", the whole guest is
+> pretty much dead (I can't see how it is going to recover from a vcpu
+> being gone).
+>
+> I wonder if we should promote the "red-handed" behaviour to being a
+> case of kvm_vm_dead(). This would solve all our problems once and for
+> all.
 
-KVM: s390: arm64: Add IRQ line
+I'll do that in v2, for both protected and non-protected vCPUs.
 
-This commit implements KVM_IRQ_LINE support for arm64 guests on s390
-with a userspace interrupt controller, exposing KVM_CAP_ARM_USER_IRQ,
-updating kvm_arch_vcpu_runnable(), and preserving HCR_EL2 interrupt lines
-across vCPU resets.
+I'll also drop the first two patches, since KVM would no longer clear
+VCPU_INITIALIZED on a vCPU that has run, unless you'd like to keep the
+first one for stable.
 
-> diff --git a/arch/s390/kvm/arm64/reset.c b/arch/s390/kvm/arm64/reset.c
-> index feec5009d2cbc..891fe4b4fc168 100644
-> --- a/arch/s390/kvm/arm64/reset.c
-> +++ b/arch/s390/kvm/arm64/reset.c
-[ ... ]
-> @@ -105,12 +105,14 @@ void kvm_reset_vcpu(struct kvm_vcpu *vcpu)
->  	kvm_timer_vcpu_reset(vcpu);
-> =20
->  	/* Reset special registers */
-> -	vcpu_reset_hcr(vcpu);
->  	vcpu_reset_hcrx(vcpu);
->  	vcpu_reset_cptr(vcpu);
->  	vcpu_reset_cnthctl(vcpu);
->  	vcpu_reset_icc(vcpu);
-> =20
-> +	/* Discard a pending SError */
-> +	vcpu->arch.hcr_el2 &=3D ~HCR_EL2_VSE;
+> The other solution is of course to wipe AArch32 support altogether.
+>
+>         M. (tempted...)
 
-[Severity: Medium]
-Can this non-atomic read-modify-write on vcpu->arch.hcr_el2 race with
-vcpu_interrupt_line() and drop a concurrent HCR_EL2_VI or HCR_EL2_VF
-update?
+First nVHE, now AArch32. You're on a roll... off with their heads!
 
-KVM_IRQ_LINE is a VM ioctl that runs without vcpu->mutex and updates
-HCR_EL2_VI and HCR_EL2_VF in vcpu->arch.hcr_el2 via test_and_set_bit()
-and test_and_clear_bit().  Both kvm_reset_vcpu() here and
-kvm_arch_vcpu_load() -> vcpu_set_pauth_traps() modify vcpu->arch.hcr_el2
-with plain bitwise operations:
-
-arch/s390/kvm/arm64/arm.c:vcpu_set_pauth_traps() {
-	if (vcpu_has_ptrauth(vcpu))
-		vcpu->arch.hcr_el2 |=3D (HCR_EL2_API | HCR_EL2_APK);
-}
-
-CPU0                              CPU1
-kvm_arch_vcpu_load()
-  vcpu_set_pauth_traps()
-    tmp =3D vcpu->arch.hcr_el2
-                                  kvm_vm_ioctl_irq_line()
-                                    vcpu_interrupt_line()
-                                      test_and_set_bit(..., hcr)
-    vcpu->arch.hcr_el2 =3D
-      tmp | HCR_EL2_API | ...  <-- overwrites HCR_EL2_VI/VF
-
-When CPU0 writes back the stale value during vcpu_load() or a PSCI
-CPU_ON reset, the guest can miss an asserted interrupt (for example when
-waking from WFI) or keep a deasserted line asserted.  Using atomic bit
-operations on vcpu_hcr(vcpu) (or setting static trap bits such as
-HCR_EL2_API | HCR_EL2_APK in vcpu_reset_hcr()) would avoid clobbering
-concurrent VI/VF updates.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202-smccc-v1-0=
--48340e2737b6@linux.ibm.com?part=3D12
+Cheers,
+/fuad
