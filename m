@@ -1,90 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.92.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796218258;
-	b=0lQnrYN8/5tCWQbAQ6qGLveB/r2fTv99Kdj8QXyijkoCQ7o+Q0A72Mhvz1ZMwKLYhD29
-	 OfFlB6mcmMy4N824hZU1WUXHkH1kqgzD3kg/TNpFAGoypQG2aiJM9fvtywHGBwRaYuqdr
-	 jNli5aHJnMQcMi5efUHK4IxH6BHXWAbncGUDCP3qKyInX1PyIVM34J4oSi9JabAbjsBrV
-	 uu40+tM/fHXi07lhag7BLdZ6hxx3hTLy+7kU0LM9+44bugyQnQGnZbfrK5v2SjU52VsLq
-	 loSmhenlA7o5lAZ95ZCcw3ygHVgLvwvpX50H2rt196C6M2rVBDh+0B1baNRneywz6rg==
+	t=1796218733;
+	b=PscF7on/4vYfcQrwYiUw7K2u5NM3rvda2x+lAmNEet230p4E3UlZaTtWfjBJYEhd6EhX
+	 yAhEid5lUHU3BOQ1V015DB35TYQv4lrP+k+F3V9GOAc0fGWAz8DzsHbIWh3mZbdSKejEj
+	 91MaU1Xr1HJaAW6XcipH8XGyUm+2be4CVYyr7T1fkwZmOVPMqSu/H74vU6qgWnC5JGrAc
+	 1TSfbYXzIB0bZA0a1dDRtJMGkHnPVnsTMuzp+91sCJvVnRKFPzsX0Z+FdigX6kmA1zxGu
+	 /oIlYA8mUnzC+2uLpZBQRGDH2umkUBK6CUeiBxpMFWkUlttgrgfIDktrUlPaAdO8Kfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796218258;
-	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
-	 X-SA-Exim-Scanned;
-	bh=UtEd2CrJgJmu4q8RrFinVAuztUYFtp8TbPz98ZYl3JQ=;
-	b=mhQbJTuk+S11fbzska2LEHHjoMkNJGl2cfuOnB74HyWKLHJMlEpK23wBPDSpOGJ+AKzL
-	 oLn8D/ScRcJtTXvlqxzOASgZc1AuO5wPlY3WvcMX2maKicZeSzRPKG9S1xBlF+9UOD3p0
-	 0UxdaSVa/u74WUcJYYMtybnd1E7lLHkzb30VnEBm1+4f6hHvvOYJiV9BXgwXg9RNMSwne
-	 7/OCxzLQ1+Aw2xB0GHA9wLmWxx0KQAj55aWpfAmiNz6gdyWxhY9zVbwHTJlwNOg61FUcZ
-	 ZGsbFu9x0uScDVmzNyp5VFQPtYj/TFAp209pQ70oQ0pAjb+nkNVhYis/kOCWS9b8+dA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796218733;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=CQdr3v+4g70ZZ/fTZPh5KMVibea0/TyHmcFE82SfJNE=;
+	b=L2f6EPH8318BQT/z/N3BHM743ac/tSyOsbXsCS7jcKJCOhuCeqOkjABAsgKQB++AnTpq
+	 fgk+Axo/WYmu9BURg7x6M3gxy0OXsYs4xjta2tjcWeQ9z7s7SfqdMVjzQH1OoWdLh29qc
+	 lOOc6OKbJnTd2G/ibv1ikavjGSrZeUr5A2bJ/LHb+PiTuJrNfG5p2KHwgTULpjNET0zIO
+	 zrvr61ySNDpO9cER+TII7n615QALAlodmIqrLHiWH+Q8FpiR2ENN53qPqXU+R9fwDWwbQ
+	 4Zq5sTMrE2zRGToKIubXQYC+MyKTLLHlADPykg+aRCt9e7YTF7PEyLYj1tJsJUt9Lfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HONSmpaD;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=e5aK2TiI;
+	arc=none smtp.remote-ip=90.155.92.199
+Received: from desiato.infradead.org (desiato.infradead.org [90.155.92.199])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DC32606A31A;
-	Wed,  2 Dec 2026 13:30:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03FDB606A325;
+	Wed,  2 Dec 2026 13:38:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03FDB606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HONSmpaD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 02EE81F00897;
-	Wed,  2 Dec 2026 13:30:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796218258;
-	bh=UtEd2CrJgJmu4q8RrFinVAuztUYFtp8TbPz98ZYl3JQ=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=HONSmpaDCW1Kv9WV9bFP+NKBj+/DAxyS09EZbkNU5nqeC2IaiElB8ZCNGpQkx/6Xc
-	 eapPE46lqm1U2hE5Z7kY7vw9DK7aNEAoitePWbFI+18kK+bucpPNSZv1f1UT7LSWmp
-	 UtIDUF9cf9LEE3QyLyZAT9aJRknfLrc40y1RR3JEoSIWIlyD44icx0NntFVNDPYhxE
-	 pySQQ9SyX6ClnrGVMrokMG+lEyjhVYulnFZFl77fjSue01KA75NILKgs3r9e+gM1Kt
-	 oDfJFzHM809cKKFTOscm1VSVVqC/B4MK8aeYNe4sOj/pAoTrslK21tbydLKtPU9rqm
-	 VfTg1/Zc6aC4Q==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xYkQB-000000067ta-1Xc1;
-	Wed, 02 Dec 2026 13:30:55 +0000
-Date: Wed, 02 Dec 2026 13:30:54 +0000
-Message-ID: <86cxrjyfld.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Oliver Upton <oupton@kernel.org>
-Cc: Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Sven Peter <sven@kernel.org>,
-	Janne Grunau <j@jannau.net>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Neal Gompa <neal@gompa.dev>,
-	Radu Rendec <radu@rendec.net>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	asahi@lists.linux.dev,
-	linux-perf-users@vger.kernel.org
-Subject: Re: [PATCH 1/4] KVM: arm64: Track IRQ and FIQ exceptions separately
-In-Reply-To: <20261201204502.1813335-2-oupton@kernel.org>
-References: <20261201204502.1813335-1-oupton@kernel.org>
-	<20261201204502.1813335-2-oupton@kernel.org>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=e5aK2TiI
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=CQdr3v+4g70ZZ/fTZPh5KMVibea0/TyHmcFE82SfJNE=; b=e5aK2TiIpqwl78ltauNwF9W/Ef
+	G1JI4dFGCwvhxh8pDPf7xncSyTESYjxUSK1Pc/x5szxNjpEAos+nMK/LaJ4nenbhqfAZch71BU7VU
+	yU0O4HDX+0cFZE/dV7WDZHJ5lYqWwWIC//2Nl6fCTJvO6mlMLPauoJdo0GfmGW3sZN/Ha5i6SO/ed
+	6pv45CFKNL38E+HFADbixyPHS+TDll12nPy6HSfXxZKPQ8JuYb3Ueg+OshalTcJ2HQrFvsUxPDHKO
+	ClUaCJOrDpobjP3pyI9sWa4S+HPiVGB78T/ACBViU7Lm9O5b8PfVDoXercfb3c/sNu0adA/RRXhY3
+	S2m4hl6w==;
+Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
+	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xYkXd-0000000CKJw-1LNJ;
+	Wed, 02 Dec 2026 13:38:37 +0000
+Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
+	id 1C5D630045A; Wed, 02 Dec 2026 14:38:35 +0100 (CET)
+Date: Wed, 2 Dec 2026 14:38:35 +0100
+From: Peter Zijlstra <peterz@infradead.org>
+To: Ian Rogers <irogers@google.com>
+Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+	linux-arch@vger.kernel.org, jpoimboe@kernel.org,
+	rostedt@goodmis.org, mingo@redhat.com, tglx@kernel.org,
+	bp@alien8.de, dave.hansen@linux.intel.com, x86@kernel.org,
+	catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com,
+	linux-arm-kernel@lists.infradead.org, pjw@kernel.org,
+	palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr,
+	linux-riscv@lists.infradead.org, acme@kernel.org,
+	namhyung@kernel.org, linux-perf-users@vger.kernel.org,
+	mhiramat@kernel.org, ast@kernel.org, daniel@iogearbox.net,
+	andrii@kernel.org, bpf@vger.kernel.org, nathan@kernel.org,
+	llvm@lists.linux.dev, nsc@kernel.org, linux-kbuild@vger.kernel.org,
+	ojeda@kernel.org, rust-for-linux@vger.kernel.org, ardb@kernel.org,
+	linux-efi@vger.kernel.org, maz@kernel.org, oupton@kernel.org,
+	kvmarm@lists.linux.dev, shuah@kernel.org,
+	linux-kselftest@vger.kernel.org, indu.bhagat@oracle.com,
+	jremus@linux.ibm.com, wnliu@google.com, dylanbhatch@google.com
+Subject: Re: [RFC PATCH v2 00/30] unwind: Minimal DWARF CFI unwinding for
+ user and kernel space
+Message-ID: <20261202133835.GJ2883950@noisy.programming.kicks-ass.net>
+References: <20261125061523.1540234-1-irogers@google.com>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -93,48 +81,38 @@ List-Subscribe: <mailto:kvmarm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: oupton@kernel.org, catalin.marinas@arm.com, will@kernel.org, sven@kernel.org, j@jannau.net, tglx@kernel.org, peterz@infradead.org, mingo@redhat.com, acme@kernel.org, namhyung@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, mark.rutland@arm.com, neal@gompa.dev, radu@rendec.net, alexander.shishkin@linux.intel.com, jolsa@kernel.org, irogers@google.com, adrian.hunter@intel.com, james.clark@linaro.org, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, linux-kernel@vger.kernel.org, asahi@lists.linux.dev, linux-perf-users@vger.kernel.org
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261125061523.1540234-1-irogers@google.com>
 
-On Tue, 01 Dec 2026 20:44:59 +0000,
-Oliver Upton <oupton@kernel.org> wrote:
+On Tue, Nov 24, 2026 at 10:14:53PM -0800, Ian Rogers wrote:
+> Overview
+> ========
+> 
+> This RFC v2 series introduces Minimal DWARF Call Frame Information (CFI)
+> stack unwinding in the Linux kernel for both user-space deferred
+> callchains (unwind_user / PERF_RECORD_CALLCHAIN_DEFERRED) and
+> kernel-space stack traces (stacktrace.h / HAVE_RELIABLE_STACKTRACE)
+> across x86-64, ARM64, and RISC-V, paired with an optional standalone C
+> build-time .eh_frame minifier (scripts/min_eh_frame.c).
+> 
+> It enables reliable stack unwinding across kernel and user-space
+> binaries compiled with or without frame pointers (-fomit-frame-pointer),
+> without introducing duplicate .sframe sections in user-space ELF files
+> or requiring new compiler, assembler, or dynamic-loader formats.
 
-[...]
 
-> diff --git a/arch/arm64/kvm/hyp/entry.S b/arch/arm64/kvm/hyp/entry.S
-> index 9709905f21b5..7d38bae49d31 100644
-> --- a/arch/arm64/kvm/hyp/entry.S
-> +++ b/arch/arm64/kvm/hyp/entry.S
-> @@ -48,7 +48,13 @@ alternative_else_nop_endif
->  	// synchronization event so that callers don't need ISBs for anything
->  	// that would usually be synchronized by the ERET.
->  	isb
-> +
-> +	// Both a FIQ and IRQ could be pending. Arbitrarily give precedence
-> +	// to reporting a pending FIQ.
->  	mov	x0, #ARM_EXCEPTION_IRQ
-> +	mov	x2, #ARM_EXCEPTION_FIQ
-> +	tst	x1, #ISR_EL1_F
-> +	csel	x0, x2, x0, ne
+>  - x86-64 (arch/x86/kernel/unwind_dwarf.c & stacktrace.c): Unwinds
+>    vmlinux and RCU module .eh_frame tables, recovers CFA-keyed
+>    ftrace_graph and rethook return addresses, sets state->error on any
+>    missing or invalid FDE, and rejects stacks containing in-kernel
+>    pt_regs boundaries in arch_stack_walk_reliable() (matching
+>    CONFIG_FRAME_POINTER because inline asm such as pushf; pop adjusts
+>    %rsp without .cfi_adjust_cfa_offset across preemption).
 
-I think this has the potential of going wrong on an NMI capable
-platform.  Not that we support that yet, but it is around the corner.
-I also wonder if we should simply re-encode the exception types to
-better align with ISR_EL1. In any case, something like:
+I'm thinking we very much to not want .eh_frame unwinding for kernel
+space on x86_64. There is no interest in adding .cfi annotations to the
+asm files and even less interest in chasing toolchain bugs in this area.
 
-	orr	x1, x1, x1, lsr #(ISR_EL1_FS_SHIFT - ISR_EL1_F_SHIFT)
-	tst	x1, #ISR_EL1_F
-	csel	x0, x2, x0, ne
-
-should do the trick.
-
-Thanks,
-
-	M.
-
--- 
-Without deviation from the norm, progress is not possible.
+ORC works and is fully under our own control.
