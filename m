@@ -1,88 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796206149;
-	b=IlKwc3NTPe26d3oODlqdlYoHT6CGH1KH1dr6usyQeYAX/Vj2VBBHpSEr0WpZDecT28dC
-	 kSvV86+gHfCECtUbINJakSdwNSBG8em+g0eUi+4LFHcTBaMMDtX59gCC3+wD5PBBztCDd
-	 3QrBj0ZBDcWvbh0ii54/LlHHcwC5kDUr76yf4sD43SH5ERwNfQ480wKcdilLhkWB9+kwA
-	 VoamhvvcXI2Wnn7vtaCf+O06E9uzI/LEVrhDv9C59aHE+UTnfs6AlG0YU7zHertQ9XFMl
-	 BkiUghKRXrhtPLhAEtkxjqqNZngrVtRZnxjUKt8Zz1PXMjTYAxCxHC7y7NUD7jKPRgg==
+	t=1796206152;
+	b=2jX1t7r0p+0L6vT7AdcB6cNZ8M11mjSEzAxLNM44w0/9/i4cuIMYathMV2K0+83APS//
+	 dMPQdY4wGJpHAjFKLMyqDVIdKris0fjC+kd0YfGRzviDqAQRvMpVXuBpE0I6l/ePieL17
+	 stjG8YhfvAZBgBjxgjZAGwe9ls319Zd1XQ2k1U0GiDnAnzSAEB9myT6az/Gla4+cXZxAC
+	 0gDZ74Nre40fo75iEVPG0ZXPJaiILAtJ7Jkug26Mj4rGkvQh6yR7p7S0wMes/yue2ALsS
+	 aSt30wyTy60jgs8SPhsCDe1tHVFw7qUtWI+/zaSJN7NizguaToUZeLisx9AizQ9/SHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796206149;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796206152;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=psEWMDtbK/VEnWlI7cGkj3njVmGtbz4cdV2wNJVv0u4=;
-	b=Zsoqovkim5u9v9yFpUdFBu8eIeAWOHsKMBeZQY9RZmApAZ9OxxsMc/3v+EYsq4ll23+w
-	 pBHzXClGM6ciNoI88tmEF2ADpxUNkv/moLbxXxrk2bvpwfC2BQNBwjP4Fh8xkGmhOubz7
-	 67Artx2t8Gjym/JEBXvGx72PM8XNfdIBohMkGvlHPrSsiwk4aT9MIxmRLYvllrL/7sv0f
-	 LEpF2uAhejKI+ssXtov0SXPSe21F+9TDG6sWEe8l3t1hrwRkcy8h2eoMiBgU1dNvR+8N3
-	 H6EAiQZvucRhgctdc2nmPuSQ47nxgN71XMoDtS6uILZx2BVgg7gaQkQHiY5M4/K2xUg==
+	bh=top+HnOpM+4RH0scm4jzna/HFUR/dd44kXQf3BTGLP4=;
+	b=iL1my9BiOHKvFOIoNytG2vT1Da031Nii+/owOnKoLVk7RC7/N5RUNnOgS0PmIj//xBYQ
+	 vWdNTEchtHDAN7dGFNvxgKu8/5nOfS4YSYDVuXgTKlS5/vbHPAFPsuyQdHO4dBgiB2/Gg
+	 KQI3NyPkGzmXqTaiw3Rj8Fav+fPjhn3ojW/yQFk/b7tECZjyIvliowAwVSdE8uOhbmbqB
+	 vRlEsfX7niXYN/cpDRI/mGYITVfl5aunuOQ2aASl0Rgl8nO9lJI/VS9D7TSIelYIJxqEs
+	 F5jnWgU5uz/MOjGqa5Be/OuakvirerBmkXNyEJ5AccgB0rPGp/5Boi4rgep+zLgsd6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=pereq.eu;
 	spf=pass smtp.mailfrom=cryspen.com;
-	dkim=pass header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=f71ASeXE;
-	arc=none smtp.remote-ip=209.85.221.42
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	dkim=pass header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=a2LGhxpT;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75986606A323
-	for <kvmarm@lists.linux.dev>; Wed,  2 Dec 2026 10:09:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75986606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F8A7606A69C
+	for <kvmarm@lists.linux.dev>; Wed,  2 Dec 2026 10:09:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F8A7606A69C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pereq.eu
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cryspen.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=f71ASeXE
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4c4b8e58c9aso2380411f8f.0
-        for <kvmarm@lists.linux.dev>; Wed, 02 Dec 2026 02:09:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=a2LGhxpT
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4a5177d78c7so132674725e9.2
+        for <kvmarm@lists.linux.dev>; Wed, 02 Dec 2026 02:09:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=pereq.eu; s=google; t=1796206148; x=1796810948; darn=lists.linux.dev;
+        d=pereq.eu; s=google; t=1796206151; x=1796810951; darn=lists.linux.dev;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=psEWMDtbK/VEnWlI7cGkj3njVmGtbz4cdV2wNJVv0u4=;
-        b=f71ASeXE2tD2fqFACSiA/EWE3FD16upumzpBIVC5tVPK9hfGlClS10sB2bKpIqtrQM
-         COLDajVXJ6FQFO3NPShYFvJowQ7nsoEC9lk7qK3hd+UOzSu6v8CMzfVktsVc0RGWV34D
-         404K6gI01xeRg4PUXhWNToujn2FTZBbOouIzDF02bnKLg1HRtqc67XcFtsgO47MDw+7g
-         Pz/jGJhQq7A7myn4JrL3lySeDnxdopmTLRKtxCaeZCdzVlkvkU/W5UB5q6FhaJyu446S
-         aCx+SGoYCniZDXxrywAn5E8ET4BjTZorWNNwB9YqPx18aZrx2MnvBQ18QHA07k6Hsfy2
-         JTmA==
+        bh=top+HnOpM+4RH0scm4jzna/HFUR/dd44kXQf3BTGLP4=;
+        b=a2LGhxpTqnnawi4g/Ew4CK625/E++bslPciXPszWNgCM7zMAGGKFI393150hVDCNxV
+         KQXDR1kcvr2fzaJZffDKa/ibSa3CrsZJdkQ+UDrP7Eg3DrKcCLkIqnlJCBTKIzm59zrh
+         HAh7YCGUGEg0cia/0BXXkWtfzJDkS+Ny5fXDuyoSAZBQYFLTyY1VGQ1dh8dbnS1K9RaO
+         lSL87vh3/U30VTPcvVVnv3Qtpb6z/V/TpZZRCT/tWEbWOy7IqnSL3OTo7inoqsqENI6R
+         tWSBDo/gr858P8e/oWqvdzD3c3SCpqQ4r0KhwRmMq3cF5cYAu4YpvSMTxHJFP+dTHGDi
+         ej1Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796206148; x=1796810948;
+        d=1e100.net; s=20260707; t=1796206151; x=1796810951;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=psEWMDtbK/VEnWlI7cGkj3njVmGtbz4cdV2wNJVv0u4=;
-        b=hDRx1a5xrp1j0tz2HXjcGlrhWPzCHnRjigVe+FyneY15obWf4PR6sR2AsfBnSyLiIH
-         fx6bqazmBVvktNntMOIq+f/69WsTkehFOMD3o+Nd8NzaOyAyNERJPKdT3satW6H5BOwn
-         UDMaVP5OwATNOtbfEJMdVZ8IbeVZ8D+5CuXlLezNu8cbdJ20hUb/wAgUVqIAOx4MdBMh
-         MBV8Mw9XTX0H5fAvn5yT0M0Vw7+TaS/L9/WPKrNIzDNRSCHQScx7Yq461cnTIvEEqnBE
-         khXxH4NTvXDg0l74ZEzdVsO5AIXFxICo+TS63zTzogIngT1NN4fmP3D0xcw9tQvetdU4
-         ZcqA==
-X-Forwarded-Encrypted: i=1; AL+hErGMrCz32lbGKBlPHkgDG2qaHfYcj62ZpWgiN7jZdkF3Um2ICaYjIDXlm9ex3vCQK7vG2NmSoNc=@lists.linux.dev
-X-Gm-Message-State: APuU4Z/oBUn9rYrMIs/rDpees2FtPk8yAcDwnwgL4ubOF8s9ZW6XfBnD
-	CbmY09ghnUD1PcLJIEr8vMHsfzFEgmph8McpqO6GFWLa97rzfW7WkuC7yhrLHfn3hQq49wawZfG
-	jdUDZvN1hRw==
-X-Gm-Gg: AZFdTZeluqz+noKj2Dlv9wn0WtoV/kGD1kWaroLouvxuxbCSFWUlUtI5/2LnpeNR/6T
-	1lNR/17gxapkbQvk3EOfRjpa4vpi7NZlWsLS/ic2f0fYzSEHT0MqmpUET5yUQgay4NeAEDSR1/Z
-	FGJtXEbEC5ECsUfx9PEoLpYsXOkP4lem8hoKERXR2wQQZvFvdv/oPIW2h7KeMkAzgOzhU3Uwz9d
-	kNcRLm6evZIevuPCuasLPBQl2Gg7oXoaVPhxDQv5tWX1HNi0NKc3sjjG0NE0xSJyYBwZexPrUBa
-	+UlIEf3PTEGN3uwsscSwtFmI19A7gJ8/RME8a46g49fJYeMe+C2jNTihmSGcjbF8FFtZLsEFyA9
-	jCP+rXjjuRfgekEdL9vhRsh4DnINX4XG1EwCEyDJefObcUPubuC0twPDA9/IqDR9RmfA1UgxOoN
-	wKX3+9dF2ryNApa9MfUM7ZkAjHE1Y35zF1YX6Qf59opkKdnkIcbNHC0G4JcsDE7OLm48KyN2rp4
-	Dfc6R97Xai33QW3Ml17ktUUJUeYA0g7yJvNbJtSwgjPmK/Qpq6ZuaN8waXW6HW0urk/1HVvx1G/
-	bBlmtCedKKP40tOk47Q=
-X-Received: by 2002:a05:600c:4e8e:b0:4ba:59fa:510e with SMTP id 5b1f17b1804b1-4bb8893014dmr795998525e9.23.1796206147796;
-        Wed, 02 Dec 2026 02:09:07 -0800 (PST)
+        bh=top+HnOpM+4RH0scm4jzna/HFUR/dd44kXQf3BTGLP4=;
+        b=L0fJwVSOBCJEz3LBxK0rX89ZUs+TDQ06vLY1+VJmcgDGIHPcrahMSzMLxxFNyd415U
+         CNo5eECsI0XORGvBVeUO14XObodAO+G2bQv8c3IG80FN8RK5IyxEjXElvZp8/9oxVPbn
+         HT6lKjMVXL2qYkeMlj9cwAuq9LTMF31JSSvZlSPqmO6S+sfHi7ZOW7nL7Ue4KKZACmGw
+         aUjo0ofwYtZ0z3k2y5ffTOW3kKUDEmfT2iHVrpIAizp5BIbBa79RjY+5gFTZiejztwMp
+         BKvTuehUkm68/IjQu8rR0pRdPw1VuNT/rd19QuKaFr0KtwegvaRD94+9ITkXp9dz9scA
+         s3dA==
+X-Forwarded-Encrypted: i=1; AL+hErHCoAf6/wTZ9MWsbJI8tfXXvmW2Y5SZXmCye+ujVsu0NgoAO4Qdzhdc8qfZ2fKEjWFcQZw9kv0=@lists.linux.dev
+X-Gm-Message-State: APuU4Z8d3AGKDSC7Vx/qexq3tPG4ZrU9jQtYZ/BAJGA7Vgmp4hwHzGG/
+	Obf/u18HVvPzsPSg/jIcmjG0DpBDk8qA73cGntXl7dinos584L1JfXvrO/xfo1We8VwNEZMkXvk
+	2xDuelKg5Sw==
+X-Gm-Gg: AZFdTZebRaUnR2oQv1hpS7OB5JOJIvihqbFIE+oIdjpDqcFrdn428xZwhRaX24uYsrh
+	Wj+1ImXQkfRcav+yIttAoYHWaMNS3Z0jwpHzgKy+LujsJOZUYL+GYvUl89OW6PQ3uXa0SLBCSwG
+	+D9d4It2Dxxj0nUYvkYj+bCssnYHVMue1W0B5vcaubvSrqIDUosM+W6r7l8LUqMUActr173/g9C
+	aaiwHOgmbfEx8Xru+N2MflAnhi7lvKA0tG/mWlHQZIq0113jh0+5nTmYX5W/k8mTHWHwjhWbOK2
+	68Kp6liywQfUe9FInkx3m2+eJfQiQ3OQDkkCUJeLLK0ab+4cP4bWiCjRdY0NEYpMn/lBcpVq1zP
+	1q12SGlorPzbwD5RxO4N9/xP1psAs4WXzJoMjM8Ccy2+Ze8m1NvaQAhJEI2gmCTjQCr3IerXMTp
+	VPve829m7GF1AtXbIHUDtuF1ZvgQWpPnvhmu2l+s8EWFnN+ZWKdfu76nxaIdXu4O6cdCnNNuLIc
+	oJMiIYxBPmJBCJmPu6gNd4ZGdcdPuxh5O0AhlsX1IFkSBskXu/PzpSVWeRJnKrpbQrmcH9uqsG2
+	uYynRQhqUOBGbnSp+XwDE9fO38jpLC0ARwyKhI5/
+X-Received: by 2002:a05:600c:3491:b0:4a2:c2b:a91b with SMTP id 5b1f17b1804b1-4bb8880014dmr826995955e9.10.1796206150652;
+        Wed, 02 Dec 2026 02:09:10 -0800 (PST)
 Received: from localhost ([2c0f:3d00:6be:8900:ce5e:9212:ea4b:f30])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6c61e53asm84168493f8f.59.2026.12.02.02.09.06
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6baa3882sm74870925f8f.49.2026.12.02.02.09.09
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 02:09:07 -0800 (PST)
+        Wed, 02 Dec 2026 02:09:10 -0800 (PST)
 From: Dan Carpenter <dan@pereq.eu>
-Date: Wed, 02 Dec 2026 13:08:56 +0300
-Subject: [PATCH v4 1/5] KVM: arm64: nv: Fix AT emulation for TCR2_EL1
+Date: Wed, 02 Dec 2026 13:08:57 +0300
+Subject: [PATCH v4 2/5] KVM: arm64: Load no-access permissions when S1PIE
+ or S1POE is hidden
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -94,7 +95,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-nv-tcr2-v4_send-v4-1-6baf9cfdae8e@pereq.eu>
+Message-Id: <20261202-nv-tcr2-v4_send-v4-2-6baf9cfdae8e@pereq.eu>
 References: <20261202-nv-tcr2-v4_send-v4-0-6baf9cfdae8e@pereq.eu>
 In-Reply-To: <20261202-nv-tcr2-v4_send-v4-0-6baf9cfdae8e@pereq.eu>
 To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, 
@@ -110,198 +111,162 @@ Cc: Karthik Bhargavan <karthik@pereq.eu>,
  Dan Carpenter <dan@pereq.eu>, stable@vger.kernel.org
 X-Mailer: b4 0.16.0
 
-Arm provides an AT instruction that translates a virtual address the way
-the MMU would and returns the result.  We emulate this instruction by
-setting up the state and calling the actual AT instruction.  There is a
-bug in how the TCR2_EL1 permission bits are handled.
+A VMM can offer FEAT_TCR2 to a guest but hide FEAT_S1PIE or FEAT_S1POE,
+for example to keep the VM migratable.
 
-The TCR2_EL1 register has bits which turn on permission indirection (PIE)
-and permission overlays (POE).  When these bits are set, the AT
-instruction reads the permissions stored in permission registers PIR_EL1,
-PIRE0_EL1, POR_EL1 and POR_EL0.  If you have the right features and
-permissions then the return value from the AT instruction has bit that is
-0 if the access is allowed or 1 if it would fault.
+But the complication is that the guest can still write to the PIE, POE
+and E0POE bits in TCR2_EL1, and when those bits are set the CPU uses
+the permission registers.  So the guest runs with the permissions that
+another VM left in PIR_EL1, PIRE0_EL1 and POR_EL1, or with the VMM's
+POR_EL0.  By checking which accesses fault, the guest can work out
+another VM's permission settings.  This is a kind of small information
+leak.
 
-The bug is that the current code assumes that if the VM doesn't have
-the feature then the host doesn't have it either, and isn't necessarily
-true.  The host can have the features but disable them for a guest.  The
-way the current code is written, if the VM doesn't have the features then
-KVM doesn't bother to load the TCR2_EL1 or the permission registers, but
-uses whatever was left there previously.
+Currently, KVM doesn't save or load PIR_EL1, PIRE0_EL1, POR_EL1 and
+POR_EL0 for a guest where S1PIE or S1POE is hidden.  After this patch,
+KVM switches these registers whenever the CPU has the feature, even for
+a guest that doesn't have it: PIR_EL1, PIRE0_EL1 and POR_EL1 when the
+vcpu is loaded and put, and POR_EL0, which the VMM uses, on every guest
+entry and exit.  For a guest that doesn't have the feature, KVM loads 0
+instead of the guest's value.  A permission of 0 allows no access, so if
+the guest sets PIE, POE or E0POE anyway, the accesses all fault and the
+information leak is gone.
 
-The impact of this information leak is very small.  It's hard to imagine
-how knowing someone else's permission bits is useful to an attacker.
-Claude suggests that potentially two guests could set up a secret
-back channel where they communicate by flipping their permissions on and
-off.  :)
-
-Fix this by clearing the PIE and POE bits in effective_tcr2() when the
-VM doesn't have those features, and load the result into TCR2_EL1
-whenever the CPU has TCR2, not only when the VM has it.
-
-When the AT runs on the guest hypervisor's own registers, in
-__kvm_at_s1e2() and __kvm_at_s1e01_fast(), use the new load_guest_tcr2()
-function to load the guest's TCR2_EL2 for the AT and restore the
-original value afterwards.  If the VM doesn't have the PIE and POE
-features, those bits of TCR2_EL2 are RES0 because
-kvm_vcpu_apply_reg_masks() clears them.
-
-There is a closely related bug in __kvm_at_s1e01_fast().  Here the issue
-is that KVM is performing an AT command for a guest hypervisor but the
-POR_EL0 isn't loaded, so we use the VMM's.  This bug is triggered when
-the guest hypervisor runs with HCR_EL2.{E2H,TGE} = {1,1}.  Fix this by
-loading the guest's POR_EL0 before the AT and restoring the VMM's value
-afterwards.
-
-Fixes: 477e89cabb14 ("KVM: arm64: nv: Add basic emulation of AT S1E{0,1}{R,W}")
-Fixes: 23e7a34c8397 ("KVM: arm64: Add AT fast-path support for S1PIE")
-Fixes: 846c993df982 ("KVM: arm64: Add POE save/restore for AT emulation fast-path")
+Fixes: 58627b722ee2 ("KVM: arm64: Make PIR{,E0}_EL1 UNDEF if S1PIE is not advertised to the guest")
+Fixes: b86c9bea6349 ("KVM: arm64: Save/restore POE registers")
 Cc: stable@vger.kernel.org
 Signed-off-by: Dan Carpenter <dan@pereq.eu>
 ---
-v3: Re-write commit message
-    Add a new fix for the guest's POR_EL0 when HCR_EL2.{E2H,TGE} = {1,1}
-    and add a new Fixes tag for that.
-
-    Btw, Marc the zeros in the load_guest_tcr2() don't come from the
-    reset value, they're actually set in tcr2_el2_feat_map[] so that
-    should re-assure you.  :)  Update that comment.
-
-v2: Restore the original TCR2 at the end as pointed out by Sashiko.
-    Cleanup the code based on Marc's review.
-    Clear the guest's TCR2 in effective_tcr2().
+v3: Load no-access permissions instead of trapping TCR_EL1 and TCR2_EL1
+    writes, as Marc suggested.  This also covers nested virtualization, so
+    the follow-up patch for it is gone.
 ---
- arch/arm64/kvm/at.c | 55 ++++++++++++++++++++++++++++++++++++++++++++++++++---
- 1 file changed, 52 insertions(+), 3 deletions(-)
+ arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h | 40 ++++++++++++++++++++++--------
+ arch/arm64/kvm/hyp/vhe/sysreg-sr.c         | 15 +++++++----
+ 2 files changed, 40 insertions(+), 15 deletions(-)
 
-diff --git a/arch/arm64/kvm/at.c b/arch/arm64/kvm/at.c
-index 30d8f062b2c2..893bf88f2f75 100644
---- a/arch/arm64/kvm/at.c
-+++ b/arch/arm64/kvm/at.c
-@@ -91,11 +91,18 @@ static enum trans_regime compute_translation_regime(struct kvm_vcpu *vcpu, u32 o
- static u64 effective_tcr2(struct kvm_vcpu *vcpu, enum trans_regime regime)
- {
- 	if (regime == TR_EL10) {
-+		u64 val;
-+
- 		if (vcpu_has_nv(vcpu) &&
- 		    !(__vcpu_sys_reg(vcpu, HCRX_EL2) & HCRX_EL2_TCR2En))
- 			return 0;
+diff --git a/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h b/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
+index 4a008c8a696b..ca9c2f6ae5da 100644
+--- a/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
++++ b/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
+@@ -17,6 +17,7 @@
+ #include <asm/kvm_mmu.h>
  
--		return vcpu_read_sys_reg(vcpu, TCR2_EL1);
-+		val = vcpu_read_sys_reg(vcpu, TCR2_EL1);
-+		if (!kvm_has_s1pie(vcpu->kvm))
-+			val &= ~TCR2_EL1_PIE;
-+		if (!kvm_has_s1poe(vcpu->kvm))
-+			val &= ~(TCR2_EL1_POE | TCR2_EL1_E0POE);
-+		return val;
- 	}
+ static inline bool ctxt_has_s1poe(struct kvm_cpu_context *ctxt);
++static inline u64 ctxt_s1poe_val(struct kvm_cpu_context *ctxt, u64 val);
+ static inline bool ctxt_has_accdata(struct kvm_cpu_context *ctxt);
  
- 	return vcpu_read_sys_reg(vcpu, TCR2_EL2);
-@@ -1384,6 +1391,23 @@ static int handle_at_slow(struct kvm_vcpu *vcpu, u32 op, u64 vaddr, u64 *par)
- 	return 0;
+ static inline struct kvm_vcpu *ctxt_to_vcpu(struct kvm_cpu_context *ctxt)
+@@ -60,7 +61,7 @@ static inline void __sysreg_save_common_state(struct kvm_cpu_context *ctxt)
+ 	*ctxt_mdscr_el1(ctxt)	= read_sysreg(mdscr_el1);
+ 
+ 	// POR_EL0 can affect uaccess, so must be saved/restored early.
+-	if (ctxt_has_s1poe(ctxt))
++	if (system_supports_poe())
+ 		ctxt_sys_reg(ctxt, POR_EL0)	= read_sysreg_s(SYS_POR_EL0);
+ }
+ 
+@@ -117,6 +118,21 @@ static inline bool ctxt_has_s1poe(struct kvm_cpu_context *ctxt)
+ 	return kvm_has_s1poe(kern_hyp_va(vcpu->kvm));
  }
  
 +/*
-+ * Load the guest's TCR2_EL2 and return the original TCR2 so we can restore
-+ * it after running the AT command.
++ * A guest can turn on TCR2_EL1.PIE, POE or E0POE even when the feature is
++ * hidden from it.  Give it permissions of 0, which allow no access, instead
++ * of whatever another context left in the registers.
 + */
-+static u64 load_guest_tcr2(struct kvm_vcpu *vcpu)
++static inline u64 ctxt_s1pie_val(struct kvm_cpu_context *ctxt, u64 val)
 +{
-+	u64 orig = read_sysreg_el1(SYS_TCR2);
-+
-+	/*
-+	 * TCR2 features are not always exposed to the guests.  If they
-+	 * aren't exposed then the bits are RES0.
-+	 */
-+	write_sysreg_el1(vcpu_read_sys_reg(vcpu, TCR2_EL2), SYS_TCR2);
-+
-+	return orig;
++	return ctxt_is_guest(ctxt) && !ctxt_has_s1pie(ctxt) ? 0 : val;
 +}
 +
- /*
-  * Return the PAR_EL1 value as the result of a valid translation.
-  *
-@@ -1397,7 +1421,9 @@ static u64 __kvm_at_s1e01_fast(struct kvm_vcpu *vcpu, u32 op, u64 vaddr)
++static inline u64 ctxt_s1poe_val(struct kvm_cpu_context *ctxt, u64 val)
++{
++	return ctxt_is_guest(ctxt) && !ctxt_has_s1poe(ctxt) ? 0 : val;
++}
++
+ static inline bool ctxt_has_ras(struct kvm_cpu_context *ctxt)
  {
- 	struct mmu_config config;
- 	struct kvm_s2_mmu *mmu;
-+	bool swap_tcr2 = false, swap_por_el0 = false;
- 	bool fail, mmu_cs;
-+	u64 orig_tcr2, orig_por_el0;
- 	u64 par;
+ 	struct kvm_vcpu *vcpu;
+@@ -161,12 +177,12 @@ static inline void __sysreg_save_el1_state(struct kvm_cpu_context *ctxt)
+ 	if (ctxt_has_tcrx(ctxt)) {
+ 		ctxt_sys_reg(ctxt, TCR2_EL1)	= read_sysreg_el1(SYS_TCR2);
  
- 	par = SYS_PAR_EL1_F;
-@@ -1437,8 +1463,9 @@ static u64 __kvm_at_s1e01_fast(struct kvm_vcpu *vcpu, u32 op, u64 vaddr)
- 	write_sysreg_el1(vcpu_read_sys_reg(vcpu, TTBR1_EL1),	SYS_TTBR1);
- 	write_sysreg_el1(vcpu_read_sys_reg(vcpu, TCR_EL1),	SYS_TCR);
- 	write_sysreg_el1(vcpu_read_sys_reg(vcpu, MAIR_EL1),	SYS_MAIR);
-+	if (cpus_have_final_cap(ARM64_HAS_TCR2))
-+		write_sysreg_el1(effective_tcr2(vcpu, TR_EL10), SYS_TCR2);
- 	if (kvm_has_tcr2(vcpu->kvm)) {
--		write_sysreg_el1(vcpu_read_sys_reg(vcpu, TCR2_EL1), SYS_TCR2);
- 		if (kvm_has_s1pie(vcpu->kvm)) {
- 			write_sysreg_el1(vcpu_read_sys_reg(vcpu, PIR_EL1), SYS_PIR);
- 			write_sysreg_el1(vcpu_read_sys_reg(vcpu, PIRE0_EL1), SYS_PIRE0);
-@@ -1452,6 +1479,17 @@ static u64 __kvm_at_s1e01_fast(struct kvm_vcpu *vcpu, u32 op, u64 vaddr)
- 	__load_stage2(mmu);
+-		if (ctxt_has_s1pie(ctxt)) {
++		if (cpus_have_final_cap(ARM64_HAS_S1PIE)) {
+ 			ctxt_sys_reg(ctxt, PIR_EL1)	= read_sysreg_el1(SYS_PIR);
+ 			ctxt_sys_reg(ctxt, PIRE0_EL1)	= read_sysreg_el1(SYS_PIRE0);
+ 		}
  
- skip_mmu_switch:
-+	if (!mmu_cs && vcpu_has_nv(vcpu) &&
-+	    cpus_have_final_cap(ARM64_HAS_TCR2)) {
-+		swap_tcr2 = true;
-+		orig_tcr2 = load_guest_tcr2(vcpu);
-+	}
-+	if (!mmu_cs && vcpu_has_nv(vcpu) && kvm_has_s1poe(vcpu->kvm)) {
-+		swap_por_el0 = true;
-+		orig_por_el0 = read_sysreg_s(SYS_POR_EL0);
-+		write_sysreg_s(vcpu_read_sys_reg(vcpu, POR_EL0), SYS_POR_EL0);
-+	}
-+
- 	/* Temporarily switch back to guest context */
- 	write_sysreg_hcr(vcpu->arch.hcr_el2);
- 	isb();
-@@ -1485,6 +1523,11 @@ static u64 __kvm_at_s1e01_fast(struct kvm_vcpu *vcpu, u32 op, u64 vaddr)
- 	if (!fail)
- 		par = read_sysreg_par();
- 
-+	if (swap_tcr2)
-+		write_sysreg_el1(orig_tcr2, SYS_TCR2);
-+	if (swap_por_el0)
-+		write_sysreg_s(orig_por_el0, SYS_POR_EL0);
-+
- 	write_sysreg_hcr(HCR_HOST_VHE_FLAGS);
- 
- 	if (mmu_cs)
-@@ -1544,7 +1587,7 @@ int __kvm_at_s1e2(struct kvm_vcpu *vcpu, u32 op, u64 vaddr)
- 	 * switching context behind everybody's back, disable interrupts...
- 	 */
- 	scoped_guard(write_lock_irqsave, &vcpu->kvm->mmu_lock) {
--		u64 val, hcr;
-+		u64 val, hcr, orig_tcr2;
- 		bool fail;
- 
- 		val = hcr = read_sysreg(hcr_el2);
-@@ -1554,6 +1597,9 @@ int __kvm_at_s1e2(struct kvm_vcpu *vcpu, u32 op, u64 vaddr)
- 		if (!vcpu_el2_e2h_is_set(vcpu))
- 			val |= HCR_EL2_NV | HCR_EL2_NV1;
- 
-+		if (cpus_have_final_cap(ARM64_HAS_TCR2))
-+			orig_tcr2 = load_guest_tcr2(vcpu);
-+
- 		write_sysreg_hcr(val);
- 		isb();
- 
-@@ -1577,6 +1623,9 @@ int __kvm_at_s1e2(struct kvm_vcpu *vcpu, u32 op, u64 vaddr)
- 		if (!fail)
- 			par = read_sysreg_par();
- 
-+		if (cpus_have_final_cap(ARM64_HAS_TCR2))
-+			write_sysreg_el1(orig_tcr2, SYS_TCR2);
-+
- 		write_sysreg_hcr(hcr);
- 		isb();
+-		if (ctxt_has_s1poe(ctxt))
++		if (system_supports_poe())
+ 			ctxt_sys_reg(ctxt, POR_EL1)	= read_sysreg_el1(SYS_POR);
  	}
+ 	ctxt_sys_reg(ctxt, ESR_EL1)	= read_sysreg_el1(SYS_ESR);
+@@ -222,8 +238,9 @@ static inline void __sysreg_restore_common_state(struct kvm_cpu_context *ctxt)
+ 	write_sysreg(*ctxt_mdscr_el1(ctxt),  mdscr_el1);
+ 
+ 	// POR_EL0 can affect uaccess, so must be saved/restored early.
+-	if (ctxt_has_s1poe(ctxt))
+-		write_sysreg_s(ctxt_sys_reg(ctxt, POR_EL0),	SYS_POR_EL0);
++	if (system_supports_poe())
++		write_sysreg_s(ctxt_s1poe_val(ctxt, ctxt_sys_reg(ctxt, POR_EL0)),
++			       SYS_POR_EL0);
+ }
+ 
+ static inline void __sysreg_restore_user_state(struct kvm_cpu_context *ctxt)
+@@ -263,13 +280,16 @@ static inline void __sysreg_restore_el1_state(struct kvm_cpu_context *ctxt,
+ 	if (ctxt_has_tcrx(ctxt)) {
+ 		write_sysreg_el1(ctxt_sys_reg(ctxt, TCR2_EL1),	SYS_TCR2);
+ 
+-		if (ctxt_has_s1pie(ctxt)) {
+-			write_sysreg_el1(ctxt_sys_reg(ctxt, PIR_EL1),	SYS_PIR);
+-			write_sysreg_el1(ctxt_sys_reg(ctxt, PIRE0_EL1),	SYS_PIRE0);
++		if (cpus_have_final_cap(ARM64_HAS_S1PIE)) {
++			write_sysreg_el1(ctxt_s1pie_val(ctxt, ctxt_sys_reg(ctxt, PIR_EL1)),
++					 SYS_PIR);
++			write_sysreg_el1(ctxt_s1pie_val(ctxt, ctxt_sys_reg(ctxt, PIRE0_EL1)),
++					 SYS_PIRE0);
+ 		}
+ 
+-		if (ctxt_has_s1poe(ctxt))
+-			write_sysreg_el1(ctxt_sys_reg(ctxt, POR_EL1),	SYS_POR);
++		if (system_supports_poe())
++			write_sysreg_el1(ctxt_s1poe_val(ctxt, ctxt_sys_reg(ctxt, POR_EL1)),
++					 SYS_POR);
+ 	}
+ 	write_sysreg_el1(ctxt_sys_reg(ctxt, ESR_EL1),	SYS_ESR);
+ 	write_sysreg_el1(ctxt_sys_reg(ctxt, AFSR0_EL1),	SYS_AFSR0);
+diff --git a/arch/arm64/kvm/hyp/vhe/sysreg-sr.c b/arch/arm64/kvm/hyp/vhe/sysreg-sr.c
+index 0c4ef1ce32ae..b06d85cb085a 100644
+--- a/arch/arm64/kvm/hyp/vhe/sysreg-sr.c
++++ b/arch/arm64/kvm/hyp/vhe/sysreg-sr.c
+@@ -133,15 +133,20 @@ static void __sysreg_restore_vel2_state(struct kvm_vcpu *vcpu)
+ 	}
+ 
+ 	if (ctxt_has_tcrx(&vcpu->arch.ctxt)) {
++		struct kvm_cpu_context *ctxt = &vcpu->arch.ctxt;
++
+ 		write_sysreg_el1(__vcpu_sys_reg(vcpu, TCR2_EL2), SYS_TCR2);
+ 
+-		if (ctxt_has_s1pie(&vcpu->arch.ctxt)) {
+-			write_sysreg_el1(__vcpu_sys_reg(vcpu, PIR_EL2), SYS_PIR);
+-			write_sysreg_el1(__vcpu_sys_reg(vcpu, PIRE0_EL2), SYS_PIRE0);
++		if (cpus_have_final_cap(ARM64_HAS_S1PIE)) {
++			write_sysreg_el1(ctxt_s1pie_val(ctxt, __vcpu_sys_reg(vcpu, PIR_EL2)),
++					 SYS_PIR);
++			write_sysreg_el1(ctxt_s1pie_val(ctxt, __vcpu_sys_reg(vcpu, PIRE0_EL2)),
++					 SYS_PIRE0);
+ 		}
+ 
+-		if (ctxt_has_s1poe(&vcpu->arch.ctxt))
+-			write_sysreg_el1(__vcpu_sys_reg(vcpu, POR_EL2), SYS_POR);
++		if (system_supports_poe())
++			write_sysreg_el1(ctxt_s1poe_val(ctxt, __vcpu_sys_reg(vcpu, POR_EL2)),
++					 SYS_POR);
+ 	}
+ 
+ 	write_sysreg_el1(__vcpu_sys_reg(vcpu, ESR_EL2),		SYS_ESR);
 
 -- 
 2.53.0
