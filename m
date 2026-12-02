@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796211019;
-	b=xFffPJlOt509yiQw1XfWXMhZUmhQCyD+FuUVgxTkbJqX6OcCzeBngrm29S+wJ1DW3LLk
-	 y84O6xhW4pglKXM3YZrYeSXML8FNA9QiUMvLcqaPQQ7Ire4ALaJh7p2HQZCyz9iZUMVAt
-	 mm6zYkeXiKnZ1n7gTns67YWbyd1QJ0xYqhJz/oBoBvx902iC2E2M5RNmJuGE4v+RF7WV6
-	 Fe4f4F80haJyrUYy1hcoIrKvY+De1FosiNT9DbbWK+3gkm/cjMrJAdG9lM/ZevotUsato
-	 dND45KMvXWwiWi/FQ2g9GMPnJq1KQmZR4I/BBUBIstRL1nkkmkNe//aTL3Gfo1xAJDQ==
+	t=1796211187;
+	b=ekrVs6kg65LBUrAqBurjNgA5dkgWQIXcJ6ApIbdBIfkKxlzPQWNxMrkePrHZNA/6HcSB
+	 MjuipgjzkeVIiOhe2kY340wy/YXxNuKxn1loPf31scPOvhwmYC9U8X1W9iVWHi3UbqFHo
+	 ZePuUCE6XOBqljnM8khGSWIGWEpv7cDTr7UC5IklFdH776mJwq8ihmJ41XzsNfS9KqSi1
+	 Pv/fZgD6fLlzwv4271VoAJgp5QYwSrnNjS7pgX7DeOYqJd/oU6eB8X+pmDvklcSk4kdOu
+	 bTXrqbkchIB/SyyJGVC9GW9Zeo936AJFBwGIkVZfYFMGJYE9WjGX9ceum3H1xXU5IUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796211019;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796211187;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
 	 Date:Message-ID:User-Agent:MIME-Version:Content-Type;
-	bh=V+FqVW89saVuc58kFcBHkOWxVgAUpozhPMkpHITF5Mw=;
-	b=EM9CTW8QfTMNEeuiaa3dFtZjWdV1mINFTeL2uRGRZTcc5MGZBLeHHq5AQmJ6B0hSmCOc
-	 CwSJ8/ukk67Lqc9Ka+yklQkEwcdacUvE4wjR0fB71HpJh9NFIsHztW1E63L/igWaMbz8E
-	 muS1Mg5GC5kzPjEloEljVpCtqQ1ZAV20/GHgGH8J7B/cYidphISopTb3/MLTcYQwrtELu
-	 OxhTTF7iM9RAQX21apTYYV4gxsKN/Ljfp3WkvPtYnqIH5Y+fZmvJoc2grgi7/LyMJOe0O
-	 Qp6hCQYMi3xlrthnVCLf09d/JzLSdJu6O5jkBw/7ibbelFOva7mx/l6feUi+UJLrIZg==
+	bh=acqk7hdofjtIuzK+K6r4xJtY+td5A74q3zdcmze/G+4=;
+	b=jjg60sS2I8scv0BkMbSTLqt/yPQSVPnfXbYDVKujTLfIHqk6XkZnbuqHvRpHlnJBsihA
+	 h5jVOrViB4/5GlaAx6Dk18Ds/C601lAMesLB8+pWpziCj9uEkXxvg2nMuLDC/n+dX/72b
+	 3R679LNJbEVfscTP6khk12NCfA+Za0oh0Eo05MGdWBaKIcE6bZbYzw/3Bl/vAuVDcHQeH
+	 5k8tpDyInOmA6u+6pWBNZcSZaMckRxG8sMsFC179ViRxFo0Lad00veKC6wjS+VRnxg8CP
+	 G3B6IO+CFkZjtBP91mIlkFaH49l/ig1AkxRbaPtpR6mBA0sfk5AfL7hHVyG/AUBnBlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iibytONu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="B/FJsJ+g";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 651BC606A322;
-	Wed,  2 Dec 2026 11:30:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F4C4606A322;
+	Wed,  2 Dec 2026 11:33:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iibytONu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C37DD1F00893;
-	Wed,  2 Dec 2026 11:30:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B/FJsJ+g
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 255091F00899;
+	Wed,  2 Dec 2026 11:32:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796211018;
-	bh=V+FqVW89saVuc58kFcBHkOWxVgAUpozhPMkpHITF5Mw=;
+	s=k20260515; t=1796211186;
+	bh=acqk7hdofjtIuzK+K6r4xJtY+td5A74q3zdcmze/G+4=;
 	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=iibytONuqkcWi1MH99GPwnkAzSgXmGtJ91h6Qq8HbRmYM6XNlPlwoMn6/Tuj6/bj7
-	 w1ZGxDW+kpXolC3uc7gX7hLuApjh35UPZebgsz2L1DVYG8wTYhBM2f0wHTQWtP3Eca
-	 dQ4RIw8vvgcENHqoiQSSDW+T8u1szJ9RWjjBiSNkR71zxmAr2s9bB+kF9kXg8xShYj
-	 m5Tk8KXeTnEgpqYVcut6fWBMkJmmCyqXEKN0pLA7wHSHzahY5E3SPc9mKd1I6QmzVd
-	 h5iXJU/pt6qMc0olHDDasg4oBKUSPHDUAr7i978XE4J4T814YcYv8xlyzamJRJbnw1
-	 H6kT+c6cISVXw==
+	b=B/FJsJ+gpH0K0umZk21R0xffjzAf/nmFcfDzy1dWEfGXzjgIgYCALuc5TgHI+0t+b
+	 IN7uaUYl5KeY2u3gfIhUmVv5hTuXkjRMWAqgF2YOs2ws9VjfAPi3oO8lOluD9TH5jx
+	 /atp2Kw5RXY5uaDrkL0FY3mnZnUpQ7S2Yqw2tRk0s1wCt0PAYiytyIUSzGCTrSKpPd
+	 aOmXkZS4pDHnWswrAZCUwq5EckZdJBTSqnoQ1judYEYHO2b38T4xRuKjC6LjCGBKqM
+	 s5z8CdJPoB9KU5Dqldqtvgwtn9xBHhsOev4qUIvXSo5PUhLHLymWbX9EKMKgfbqxyn
+	 PiRXAYn7AlKmg==
 From: Pratyush Yadav <pratyush@kernel.org>
 To: tarunsahu@google.com
 Cc: Pratyush Yadav <pratyush@kernel.org>,  Pasha Tatashin
@@ -55,15 +55,15 @@ Cc: Pratyush Yadav <pratyush@kernel.org>,  Pasha Tatashin
   linux-arm-kernel@lists.infradead.org,  skhawaja@google.com,
   sagis@google.com,  linux-arch@vger.kernel.org,  linux-mm@kvack.org,
   linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 18/19] mm: memfd_luo: Add feature header to struct
- memfd_luo_folio_ser
-In-Reply-To: <9huzpkvk3stu.fsf@tarunix.c.googlers.com> (tarunsahu@google.com's
-	message of "Wed, 02 Dec 2026 10:00:45 +0000")
+Subject: Re: [PATCH v4 05/19] kho: Add feature header for fine-grained ABI
+ compatibility
+In-Reply-To: <9huzse0imhob.fsf@tarunix.c.googlers.com> (tarunsahu@google.com's
+	message of "Mon, 30 Nov 2026 16:02:12 +0000")
 References: <20261110050202.529473-1-tarunsahu@google.com>
-	<20261110050202.529473-19-tarunsahu@google.com>
-	<2vxz8q2fwhqj.fsf@kernel.org> <9huzpkvk3stu.fsf@tarunix.c.googlers.com>
-Date: Wed, 02 Dec 2026 11:30:11 +0000
-Message-ID: <2vxzbj73vs1o.fsf@kernel.org>
+	<20261110050202.529473-6-tarunsahu@google.com>
+	<2vxzo6bbwlqv.fsf@kernel.org> <9huzse0imhob.fsf@tarunix.c.googlers.com>
+Date: Wed, 02 Dec 2026 11:32:58 +0000
+Message-ID: <2vxz7bhrvrx1.fsf@kernel.org>
 User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
@@ -76,71 +76,28 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain
 
-On Wed, Dec 02 2026, tarunsahu@google.com wrote:
+On Mon, Nov 30 2026, tarunsahu@google.com wrote:
 
 > Pratyush Yadav <pratyush@kernel.org> writes:
->
->> On Tue, Nov 10 2026, Tarun Sahu wrote:
+[...]
+>>> +#define KHO_SER_NR_FLAGS(nr_required, nr_optional) \
+>>> +	DIV_ROUND_UP((__u32)(nr_required) + (__u32)(nr_optional), 64)
 >>
->>> Precede each serialized folio entry in the preserved memfd folio array
->>> with struct kho_ser_hdr via DECLARE_KHO_SER so future per-folio memfd
->>> features can append fields to struct memfd_luo_folio_ser without breaking
->>> compatibility between adjacent kernels.
->>>
->>> Allocate the preserved folio array using kho_ser_size(memfd_luo_folio_ser)
->>> per entry and initialize each entry feature header in
->>> memfd_luo_preserve_folios(). On the incoming path in
->>> memfd_luo_discard_folios() and memfd_luo_retrieve_folios(), validate each
->>> entry feature header with kho_ser_validate() and advance between entries
->>> using fhdr->size so entries written with a different feature layout are
->>> traversed accurately.
->>
->> No. The flags in each folio entry is a part of memfd's ABI. These flags
->> don't have an ABI of their own. If the layout of memfd_luo_folio_ser
->> changes, it goes in the memfd_luo_ser flags.
->>
->> Doubling the memory needed to preserve a memfd is not acceptable.
+>> That's not number of flags, that the number of bits in the bitmap.
+>> Reading KHO_SER_NR_FLAGS() would make me think this is just nr_required
+>> + nr_optional.
 >
-> Based on recent discussion in hypervisor liveupdate meeting, we decided to omit
-> the kho_ser_hdr for collection entries and we will handle any changes to
-> their ABI by their parent structure. So for pci_dev_ser changes will be
-> handled by pci_ser feature header. and similarly memfd_luo_folio_ser
-> changes will be handled by memfd_luo_ser which is aligning with your
-> comment above.
+> I could think three name
 >
-> I want to discuss on this approach, same I raised here [1]
->
-> collection entry that are allocated by kho_block can easily be
-> deserialized as kho block layer has entry_size that is also handed over
-> by previous kernel hence the current kernel can deserialize those
-> entries based on entry_size. There are no problem in this. (even
-> rollback is safe as well)
->
-> Collection entries that are allocated by kho_vmalloc, are part of an
-> array which resides inside a folio of order (= # of folios * sizeof(memfd_luo_folio_ser)).
-> During time of deserialization, kho_restore_vmalloc will just give the
-> array of pages (a folio) that should be deserialized in array of
-> collection entry which is memfd_luo_folio_ser, direct type cast with +1
-> in loop will not work as the size of memfd_luo_folio_ser might differ
-> across kernel. So, Like I suggested to have collection entry size in the
-> parent structure (folio_ser_entry_size) is acceptable design here?
+> KHO_SER_FLAGS_SIZE
+> KHO_SER_FLAGS_LEN
 
-ABI contract should be to _not_ change the size of memfd_luo_folio_ser
-at all. It is always 16 bytes, and if you need more, you need to make a
-breaking ABI change (that is, a required flag).
+This one sounds the best to me.
 
+> KHO_SER_FLAGS_WORDS
 >
-> struct memfd_luo_ser {
->
->        ...
->        <kho_vmalloc ptr>
->        u64 folio_ser_entry_size;
-
-No, I'd much rather we do a feature flag as a follow up if we need this.
-All this is going to go away with KHO map [0] anyway, so not really a
-problem worth solving right now.
-
-[0] https://lore.kernel.org/kexec/20261116134013.1636689-6-pratyush@kernel.org/
+> which one is more clearer?
+[...]
 
 -- 
 Regards,
