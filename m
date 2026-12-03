@@ -1,49 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796338287;
-	b=qfBbgz2fNfoJsPPv7w6IeW3JNttd9RXIilf+taLmvhWziOR5BRhFG7VaTnSUZ6y8sqRC
-	 ov/rquwRTMdvCMg30Z/TB763AT56m3qLoU7+jOLGygPiVyqIpbTyUslSZHq3SgxhjCnWD
-	 B71SuAFwsuDEP+fxTGAZdRyvOhSQCqgnWgd7Ni6zca9sPJFjs5dntp9+64w1uj41Cm7hT
-	 VrEHTk6Zq3t694ZAzyCLR5zaa5Jtw+7EmFmBm0JmZIQDrRp7nvIf9vlSfLHaEgQTHWOBk
-	 fdSVz9u6acm+oApLnJl5KXZIgrrMxE0/jeS9wzBjOHg+2jv1oNXbep8y/moIhWX3Mnw==
+	t=1796339156;
+	b=AJDuD33McNCTGZ/AmOJ+KCVHa+jC5xdYWpNAD1ZM2lEkYgSisD6S3tkyfmrFSDR0TE5C
+	 BIvOqnP1LpM/7uIJ30HbzPaO61wifWVXKl3KZXTUQODXXn2v7k+p+woyB/4ZrXzn/C19x
+	 0YdfZqKYB3sC+e2kbjJIcnHKWHpHA4H7w3zsR9u6qN2Gek2Y0rCJ7D7JxokwHIO8AWue6
+	 kOjlulXyGS2C2YFQXUf5Q/4oQ3qsNFtc1qAEKQFddzKMkG4mKAQ0IODDiDbpTdW79JbFA
+	 FNJ4jfQlK58jR7fL4BHx0qtc3tmK+81XjAwNKF69vgLjrZjA7HWCdKA5uoZ9gwkPvAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796338287;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=EMHHjxhnkjCc0c4Zqu6sQMCxHzZoGIMY5rDt4ubTSks=;
-	b=WhBTBkoN20iMLUv0InUDob4ChAb/MTpK/q9wY3g265T0GE1ZKb97IOOgq9shpCkMnsaS
-	 /f9Av9wg5Of2MBWVNvKs/PBFOGYAx7qZJcJ/tiq4i6anhJAybqr1fD2nTXPwF75+74cCT
-	 4j2yQawlDM7kvF52DTaBrqO3ZSj8cRywoz+qiaPD0Ib99NuyBf/MMfITsm4ZABH83d3wO
-	 9kwXpS1DfZd7vAk9xBhjGcjKKcEGLf+5Jpb65y7B31Aa0rXTrsg0A0kz+dvP2pGL5D7Ft
-	 htIKygQJIIVTzj4Ac6IExczk/1+mjGcTP0KhZEh6LExirJalOGle4zPY+uhjJZMCpDA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796339156;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=VZGQ/GyB5CwOuAhQ/Zg9aT4Rhc62Zm5H1K5Gs/MHbbE=;
+	b=Lch7CUoKRBvrr1Khf0lNpDYj+YZYwUn9hnyeVZfLMdQmz5NJQXXbw0QxugTbndHO/314
+	 quxm1Mu5+Zk+spR2fvqFjpnk3Sy5q9bTZk8r5O+O9vUiQXQ0gaq2S0E8J9d72appF8hqJ
+	 nrgkbiejWySkN7OTs3Yae97shzN7lm+kkYygpDv0sEI3kkNniOAXYIiDMJKhAAIbQPYBp
+	 fHE0OuSuVtZwsHjv9WTGhhzTHrpJcE3UM3iPOjlFJsgJyv8cbRw+NvP/16adcZQynhjsm
+	 SFcXOvONwZLQDRVgUzIXpjpsoJmp0l71XCWjCMnUeYPxREu8Y8iOl1M2125Ef5cKTFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=HqPlfEvp;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id AA7EE606A32C;
-	Thu,  3 Dec 2026 22:51:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA7EE606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XqBBma0C;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A3CF606A322;
+	Thu,  3 Dec 2026 23:05:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=HqPlfEvp
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id B27501477;
-	Thu,  3 Dec 2026 14:51:15 -0800 (PST)
-Received: from [10.57.33.131] (unknown [10.57.33.131])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id DF7253F7D8;
-	Thu,  3 Dec 2026 14:51:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796338278; bh=EhyAAXq6dB5nS+jseEPtIrjljqqU7/VT2A0QRghZVWQ=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=HqPlfEvpsdoV3aGMZd2vv9PvIQy83brpS59WQynT8ZRMJSxxq7yvWs/E2FF95NhcR
-	 /8wk+hd5kKClXztm9MqFwSjv/ju/zCuN6Fe0JvYM5UvRUQ7RIhFCpqJ3y7At2SGtRL
-	 27RlHrpQqZjlvNDlh6ptAmP43LVz9c4jaLM37Vp0=
-Message-ID: <b58dd64c-58fa-47e8-b9f5-649b806e890c@arm.com>
-Date: Thu, 3 Dec 2026 22:51:14 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XqBBma0C
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C8C9F1F000C2;
+	Thu,  3 Dec 2026 23:05:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796339156;
+	bh=VZGQ/GyB5CwOuAhQ/Zg9aT4Rhc62Zm5H1K5Gs/MHbbE=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=XqBBma0CRZbSxpc5VAZiIyIoJe9kT4RiXSGMMJOO2sY8ng2uheelaEIngv/yvayJ2
+	 PRYlRQ2GHpJm+jWsWtBf2VqsNgZy3doi+IAD4Y8dy4TIFB2cg8qe9w21zPOkN5kdnU
+	 miLIQD5cXBI0TklQzB1HAvKX4iz4cKadjhEapcmxpa8Ou+it85RvTSWiw61cKRoB8w
+	 As8cwWEeKoV8D8JxGWtI08hcGDF0i9GflGutipomhXtCjX0XBzReEr4LcSrrShBSMb
+	 RF4puQdDS9Yn06zj+kCTfdi4mOj5/jN665gLVE9+QIKzK8j6ofkIBE3oXD855HwTBn
+	 WgL+7MtRBAc9A==
+From: Oliver Upton <oupton@kernel.org>
+To: Marc Zyngier <maz@kernel.org>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Andreas Grapentin <gra@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Janosch Frank <frankja@linux.ibm.com>,
+	Claudio Imbrenda <imbrenda@linux.ibm.com>,
+	David Hildenbrand <david@kernel.org>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Friedrich Welter <fritz@linux.ibm.com>,
+	Gautam Gala <ggala@linux.ibm.com>,
+	Hariharan Mari <hari55@linux.ibm.com>,
+	Hendrik Brueckner <brueckner@linux.ibm.com>,
+	Nico Boehr <nrb@linux.ibm.com>,
+	Ulrich Weigand <Ulrich.Weigand@de.ibm.com>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Steffen Eiden <seiden@linux.ibm.com>
+Cc: Oliver Upton <oupton@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
+	kvmarm@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	kvm@vger.kernel.org,
+	linux-s390@vger.kernel.org,
+	Nina Schoetterl-Glausch <nsg@linux.ibm.com>,
+	Jens Remus <jremus@linux.ibm.com>
+Subject: Re: (subset) [PATCH v4 00/25] KVM: s390: arm64: System Registers
+Date: Thu,  3 Dec 2026 15:05:53 -0800
+Message-ID: <179633874508.2758552.6348810893886804231.b4-ty@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261127-sysreg-v4-0-a6318d18aab5@linux.ibm.com>
+References: <20261127-sysreg-v4-0-a6318d18aab5@linux.ibm.com>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -53,219 +90,54 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/1] firmware: arm_rmm: Delay RMM activation
-Content-Language: en-GB
-To: sashiko-reviews@lists.linux.dev
-Cc: kvmarm@lists.linux.dev, Oliver Upton <oupton@kernel.org>,
- Marc Zyngier <maz@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
- Will Deacon <will@kernel.org>, Gavin Shan <gshan@redhat.com>
-References: <20261203190500.429721-1-suzuki.poulose@arm.com>
- <20261203190500.429721-2-suzuki.poulose@arm.com>
- <sashiko-outbox-248492@kernel.org>
-From: Suzuki K Poulose <suzuki.poulose@arm.com>
-In-Reply-To: <sashiko-outbox-248492@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 
-On 03/12/2026 19:23, sashiko-bot@kernel.org wrote:
- > Thank you for your contribution! Sashiko AI review found 4 potential
- > issues to consider:
- > - [High] firmware: arm_rmm: rmm_activate() bypasses kexec and kdump RMM
- >    guard
- > - [High] firmware: arm_rmm: rmm_activate() races with hibernation and
- >    /dev/snapshot
- > - [Medium] firmware: arm_rmm: rmi_init_memory() lacks mem_hotplug_lock
- >    at runtime
- > - [Medium] firmware: arm_rmm: rmi_init_metadata() fails on hotplugged
- >    movable/offline RAM
- > --
- >
- > commit 3e173959956ecb18d9c76645df94a185af047180
- > Author: Suzuki K Poulose <suzuki.poulose@arm.com>
- >
- > firmware: arm_rmm: Delay RMM activation
- >
- > This commit delays RMM activation from subsys_initcall(arm64_init_rmi) to
- > an on-demand rmm_activate() call serialized by rmm_mutex, leaving 
-boot-time
- > initialization to version negotiation, feature reading, and 
-configuration.
- >
- >> diff --git a/drivers/firmware/arm_rmm/rmi.c 
-b/drivers/firmware/arm_rmm/rmi.c
- >> index 77255a90e0a65..8e53d4ff9ade7 100644
- >> --- a/drivers/firmware/arm_rmm/rmi.c
- >> +++ b/drivers/firmware/arm_rmm/rmi.c
- >
- > [ ... ]
- >
- >> @@ -1081,23 +1084,10 @@ static int rmi_init_memory(void)
- >>   	return register_memory_notifier(&rmi_memory_nb);
- >>   }
- >>
- >> -static int __init arm64_init_rmi(void)
- >> +static int rmm_do_activate(void)
- >>   {
- >>   	int ret;
- >>
- >> -	/* If we can't agree on the RMI ABI version, don't proceed further */
- >> -	ret = rmi_check_version();
- >> -	if (ret)
- >> -		return ret;
- >> -
- >> -	ret = rmi_read_features();
- >> -	if (ret)
- >> -		return ret;
- >> -
- >> -	ret = rmi_configure();
- >> -	if (ret)
- >> -		return ret;
- >> -
- >>   	/* Activate the RMM */
- >>   	struct rmi_sro_state *sro __free(kfree) = kmalloc_obj(*sro);
- >>   	if (!sro)
- >
- > [Severity: Medium]
- > Can rmi_init_memory() race with memory hotplug now that rmm_do_activate()
- > runs it at runtime?
- >
- > On arm64 (CONFIG_ARCH_KEEP_MEMBLOCK=y), __add_memory_resource() updates
- > memblock.memory under mem_hotplug_lock, while rmi_init_metadata() 
-walks it
- > with for_each_mem_region() without holding get_online_mems():
- >
- > CPU0                                CPU1
- > rmm_do_activate()
- >    rmi_init_memory()
- >      rmi_init_metadata()
- >        for_each_mem_region(r)
- >          rmi_prepare_memory(...)
- >                                      __add_memory_resource()
- >                                        mem_hotplug_begin()
- >                                        memblock_add_node(...)
- >                                          memblock_double_array()
- >                                            kfree(old_array)
- >        r++ / dereference r           <-- use-after-free
- >
- > Because for_each_mem_region() also re-reads memblock.memory.regions on
- > each iteration, comparing the old pointer against the new array bounds
- > results in an out-of-bounds walk.
- > > Separately, memory hot-added and onlined via online_pages() between
- > rmi_init_metadata() and register_memory_notifier(&rmi_memory_nb) misses
- > MEM_GOING_ONLINE and bypasses rmi_prepare_memory().  Holding
- > get_online_mems() / put_online_mems() across both calls in
- > rmi_init_memory() would close both races.
- >
+On Fri, 27 Nov 2026 15:22:03 +0100, Steffen Eiden wrote:
+> Add system register handling for KVM/arm64 on s390. Share KVM/arm64
+> code, introduce ARM guest management functions for s390 hosts, and
+> implement host system register & exception handling.
+> 
+> This is the second series on the way to arm64 guests on s390. The first
+> series laid the KVM foundation (basic module, vCPU run, simple page
+> faults) and is included in v7.4. This series builds the system register
+> layer on top and closes the biggest of the remaining gaps towards a
+> functional guest support.
+> 
+> [...]
 
-Ack
+Next time around, can you please base your patches an rc tag? That's
+usually how we handle patches in the kvmarm tree.
 
- > [Severity: Medium]
- > Does running rmi_init_metadata() at runtime regress systems with memory
- > hot-added before rmm_activate() is called?
- >
- > On arm64, __add_memory_resource() inserts hotplugged and driver-managed
- > memory (such as CXL or DAX kmem) into memblock.memory even when it stays
- > offline or is onlined into ZONE_MOVABLE.  Commit 06898e5320b5 ("firmware:
- > arm_rmm: hotplug: Skip memory added to ZONE_MOVABLE") exempted
- > ZONE_MOVABLE ranges in rmi_memory_notifier(), but rmi_init_metadata()
- > only skips memblock_is_nomap(r) and calls rmi_prepare_memory() on every
- > other memblock.memory region.
- >
- > If any pre-activation offline or ZONE_MOVABLE region lacks RMM fine
- > granule tracking or firmware-managed L1 GPTs, rmi_prepare_memory() fails
- > and rmm_activate() clears rmm_ready_for_activation, permanently disabling
- > RMM for the rest of the boot.
- >
- >> @@ -1123,6 +1113,54 @@ static int __init arm64_init_rmi(void)
- >>   	/* Mark the RMM is usable */
- >>   	WRITE_ONCE(arm64_rmi_is_available, true);
- >>   	pr_info("RMI configured\n");
- >> +	return 0;
- >> +}
- >> +
- >> +
- >> +/*
- >> + * rmm_activate - Activate the RMM if it is usable.
- >> + *
- >> + * Returns 0 on success. i.e., when the RMM has been activated (or 
-is already
- >> + * ACTIVE).
- >> + */
- >> +int rmm_activate(void)
- >> +{
- >> +	int ret;
- >> +
- >> +	guard(mutex)(&rmm_mutex);
- >> +
- >> +	if (!READ_ONCE(rmm_ready_for_activation))
- >> +		return -ENXIO;
- >> +	if (READ_ONCE(arm64_rmi_is_available))
- >> +		return 0;
- >> +	if (READ_ONCE(arm64_rmm_active))
- >> +		return -ENXIO;
- >> +	ret = rmm_do_activate();
- >> +	if (ret)
- >> +		rmm_ready_for_activation = false;
- >> +	return ret;
- >> +}
- >> +EXPORT_SYMBOL_GPL(rmm_activate);
- >
- > [Severity: High]
- > Can rmm_activate() bypass the kexec and kdump guard when an image is
- > preloaded before RMM activation?
+Christian, I've pushed a topic branch out for everything going
+through kvmarm for you to take into s390. Let me know if you need
+anything else from my end.
 
-  We expect the users, KVM to activate at boot. On arm64,
-KVM is always builtin. The PCI TSM IDE driver, not sure if that can
-be built as a module and can be used without KVM. Anyways, I can
-make this safe by using something like a refcount on RMM activation
-"blockers"
+git://git.kernel.org/pub/scm/linux/kernel/git/oupton/linux.git kvm-arm64/sysregs-s390
 
+Applied to next, thanks!
 
-Suzuki
+[01/25] KVM: arm64: Route VM ID register accesses through helpers
+        https://git.kernel.org/kvmarm/kvmarm/c/41787ce90104
+[02/25] KVM: arm64: Refactor idreg caching into dedicated structure
+        https://git.kernel.org/kvmarm/kvmarm/c/47c2f45631cc
+[03/25] KVM: arm64: Extract number of sys_reg_desc into a constant
+        https://git.kernel.org/kvmarm/kvmarm/c/b82cf2ec0c50
+[04/25] arm64: sysreg: Convert OSLSR to automatic register generation
+        https://git.kernel.org/kvmarm/kvmarm/c/4441f11a5ae9
+[05/25] arm64: vdso: Define ARM64_S390_COMMON=1 for all vdso builds
+        https://git.kernel.org/kvmarm/kvmarm/c/49a53572b2c5
+[06/25] arm64: Prepare headers for sysreg sharing with s390
+        https://git.kernel.org/kvmarm/kvmarm/c/40e9057890e3
+[07/25] arm64: Share system register related headers and functions with s390
+        https://git.kernel.org/kvmarm/kvmarm/c/c84b5a5230eb
+[08/25] KVM: s390: arm64: Prepare for sharing arm64 SVE and ftr-reg code
+        https://git.kernel.org/kvmarm/kvmarm/c/f93928782085
+[09/25] KVM: arm64: Prepare sys_regs.c for sharing with s390
+        https://git.kernel.org/kvmarm/kvmarm/c/a6593a50c287
+[10/25] KVM: arm64: Share system register code with s390
+        https://git.kernel.org/kvmarm/kvmarm/c/150b1095045a
 
-
- >
- > Commit fe4a24613bc2 ("arm64: Block hibernate and kexec while RMM is
- > active") only checks is_rmm_active() in machine_kexec_prepare() at image
- > load time.  With activation delayed past boot, kdump.service (or 
-kexec -l)
- > can load kexec_crash_image or kexec_image while arm64_rmm_active is still
- > false.  Because rmm_activate() neither synchronizes with kexec_trylock()
- > nor checks for loaded images, and kernel_kexec() / __crash_kexec() /
- > machine_kexec() never re-check is_rmm_active(), entering the preloaded
- > kernel with active RMM and delegated Realm PAS pages will cause fatal
- > Granule Protection Faults.
- >
- > There is also a concurrent race between unlocked is_rmm_active() in
- > machine_kexec_prepare() and rmm_do_activate(), which donates granules in
- > SMC_RMI_RMM_ACTIVATE before setting arm64_rmm_active to true.
- >
- > [Severity: High]
- > Does rmm_activate() race with hibernation and /dev/snapshot now that
- > arm64_rmm_active can transition to true at runtime?
- >
- > arch_hibernation_available() returns !is_rmm_active(), but hibernate()
- > checks hibernation_available() once before lock_system_sleep(),
- > pm_sleep_fs_sync(), and freeze_processes(), and never re-checks it before
- > hibernation_snapshot():
- >
- > CPU0                                CPU1
- > hibernate()
- >    hibernation_available() -> true
- >    lock_system_sleep()
- >    pm_sleep_fs_sync()
- >                                      rmm_activate()
- >                                        SMC_RMI_RMM_ACTIVATE
- >                                        arm64_rmm_active = true
- >    hibernation_snapshot()            <-- fatal GPF on Realm PAS pages
- >
- > Similarly, snapshot_open() checks hibernation_available() only when
- > /dev/snapshot is opened, so a subsequent SNAPSHOT_CREATE_IMAGE or
- > SNAPSHOT_ATOMIC_RESTORE ioctl proceeds after rmm_activate() has already
- > donated or delegated pages.  Synchronizing rmm_activate() with
- > lock_system_sleep() / hibernation_in_progress() (or a PM notifier for
- > PM_HIBERNATION_PREPARE and PM_RESTORE_PREPARE) would prevent RMM
- > activation from overlapping hibernation.
- >
+--
+Best,
+Oliver
