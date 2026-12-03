@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796289872;
-	b=rE9JWiFsXMUGemoVeSuPdwz2lUJLjYc6F4WNRCjq+gOYwWSVCSuBCehPTlshSjITKZyM
-	 f4kEbHnJv6NxI5+uTN1KpQGB+rygqsFiez18+f23svCnfbZSQhgy3CsziShkT5iyzrl5U
-	 LqPwS+06JD8eXvvTbG0gM7ogQBiEXOXSz3Jac4+/AdpifAQCBdmErG92Lz7V58RNN0hPb
-	 hB3X8BWznMreRg6Wt8mDxXaA7+J3U8FwUOhPnq0vFdBQCSjqAnY5L78sneSnXdp+UcXPo
-	 Er2dod2Ow/1metoR4usr9lMIcs1g7OKosDdeeA4KcQpPtDXpSfe5XzuJaRAZBJ24dOg==
+	t=1796290566;
+	b=rzekcimK+FRhktyJpTv8o0rGqcMshhBG9VfKXVic9hUT4nvmDaqooXEecuhU4kztp1gr
+	 hDRxBGux23wVlqhKiH99UN5rnK5ghtp5N6I61BcZXTQFk63pzvD7MUqFLUhyeEr9hzyNS
+	 +/eggS0OvzlF9oeX3COnJoQ6EhCtQr3shDMbvSpLL9BSKnEmlhnKEbzWPgznei14UCwx5
+	 Hc6u90zUsla2iQQxuMPHbY0EQuF5BomvF/bAyS/8mi+Jq4qa3cRHdzobDRMT3CXjD05FL
+	 bjEfGJyayujgmg1X2BRdPW577MrYcY6niUCHU2iCho6TwWuAsYVNHyU0TWadJ4TsphQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796289872;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796290566;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=KFWjxDQvLyGcYgiE5mQdQgKWG3HqTZy8mO/CbAnZQfc=;
-	b=qQZJgec5mjTAer+3xJ6x9HVVcB0SyD84kg70+4CYRUTj+TAdaGB5fDcrLlj41ECTaPAe
-	 oGBWZuk8qnvuncf4FVHxU/reobE6n6MybxYSi4wEiIkWCessSpyenALE55zVtGc5r5EO0
-	 rWL8LtqhtowQURCmhfUzkf6blxEm2k7I7vo+BhgSsKHlIE9nZEACEwCw8baUk9bLMrrqM
-	 ksD0W5DHPy0/AeeKXCePzmimAV2HeGMIoiIiAG8XJ7K51ii8oon1NqCz8AoE8aJ0RObP3
-	 976XtFj7tWu+ydEllXkV5nKrFhbi2oQi+SD7Jnn3434oVOmxhsqEZZMV53noZQkHjpA==
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=L66Fe0WHiHa7QR5gMz3B1ZQMDN4OTGgU+stWV53c1D4=;
+	b=ax+MQ/ITt/2AsDATQDKDHeGooQId2DVH1XnnmbhRNsx8YglT7BNtPpbm5avHf9NJEHgG
+	 81L/aKkaSHWOU1sBBZyahctAP6oOnKFSAuxWs/ZJE9XR/KFb+LRuRVla8AaR31GI8BWwX
+	 k47zr0AedwRISQ5F9w0PXwnl1nZGDeuFSLK42v00OOYkImE9SA76r+iHSv65plXPcV57G
+	 tIDvGzDDzc4ynXDZnaNnyFpVcgyYdDUr6sY3BditKUzBqwCuPuE1DgHoUkflp1MvnXZAw
+	 29W2tEEIo0Cov6697J0cE3KIhhbDO2Kr6u4yTfIlszWmbfL3lrv/3c+MXm8NPhHxELw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=lK46zaho;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Rv4cUHQG;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 605FE606A322;
-	Thu,  3 Dec 2026 09:24:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 605FE606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B75C8606A322;
+	Thu,  3 Dec 2026 09:36:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B75C8606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=lK46zaho
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Rv4cUHQG
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 4D77B1516;
-	Thu,  3 Dec 2026 01:24:27 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id C5B5B1516;
+	Thu,  3 Dec 2026 01:36:01 -0800 (PST)
 Received: from [10.0.128.193] (e122027.cambridge.arm.com [10.0.128.193])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 910AD3F7D8;
-	Thu,  3 Dec 2026 01:24:22 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 60AD83F7D8;
+	Thu,  3 Dec 2026 01:36:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796289870; bh=Rc/FwDt4eRZx+5f4aR/vcMVgyfDlmaJ5X7bvd1juEvc=;
+	t=1796290564; bh=TJxqXTl7QvEDJ+zr+OtqVx1Pnnrr4zCfgOUElnPC6Kc=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=lK46zahogXSxXKWMBXLmg1QYjA1A3/3kBaP+LzzyfoLZHr+S2KrStG0F7Zc1gZU6h
-	 CYXcxsDWknRnaSvi04JSlKYkFbe51V8QtaDWDw/Iy39WHZaxDpzCzyrjI96ArymcMg
-	 Idgx1Woy98ppjUa8DDqqwHA65PISk+VB3pGxyhWo=
-Message-ID: <89d7e4e1-cf29-456a-af25-c78484bb15e4@arm.com>
-Date: Thu, 3 Dec 2026 09:24:20 +0000
+	b=Rv4cUHQGFK7wIDqVVWuxUVg+4qrRJXqpDyAhf/uMF0acmUeYiTvLbmhWfSYuS7asU
+	 e5JTYT4HNsx+JQR2sVp90bet4/YPq8dPeApS9QRUrfSCnVLzeynGxHReayB+MuS12I
+	 DhDaPtzOALLFMxz6dVmDvciaBcpkbRIREZ8SoqsE=
+Message-ID: <eccd164c-ebd8-4667-b56c-ab3f40485557@arm.com>
+Date: Thu, 3 Dec 2026 09:35:57 +0000
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -54,68 +54,134 @@ List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 00/11] KVM: arm64: CCA: Prepare Realm memory management
-To: Kohei Enju <enju.kohei@fujitsu.com>
-Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev,
- Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>,
- Will Deacon <will@kernel.org>, James Morse <james.morse@arm.com>,
- Oliver Upton <oliver.upton@linux.dev>,
- Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu
- <yuzenghui@huawei.com>, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org, Joey Gouly <joey.gouly@arm.com>,
- Alexandru Elisei <alexandru.elisei@arm.com>,
- Christoffer Dall <christoffer.dall@arm.com>, Fuad Tabba <tabba@google.com>,
- linux-coco@lists.linux.dev,
- Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
- Gavin Shan <gshan@redhat.com>, Shanker Donthineni <sdonthineni@nvidia.com>,
- Alper Gun <alpergun@google.com>, "Aneesh Kumar K . V"
- <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>,
- Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com,
- Lorenzo Pieralisi <lpieralisi@kernel.org>
+Subject: Re: [PATCH v5 10/11] KVM: arm64: CCA: Support runtime faulting of
+ memory
+To: sashiko-reviews@lists.linux.dev, kvm@vger.kernel.org,
+ kvmarm@lists.linux.dev
+Cc: Oliver Upton <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>
 References: <20261130142534.219108-1-steven.price@arm.com>
- <aw-gmEGDyoOgs5ek@FCCLS0092175.localdomain>
-From: Steven Price <steven.price@arm.com>
+ <20261130142534.219108-11-steven.price@arm.com>
+ <sashiko-outbox-241452@kernel.org>
 Content-Language: en-GB
-In-Reply-To: <aw-gmEGDyoOgs5ek@FCCLS0092175.localdomain>
+From: Steven Price <steven.price@arm.com>
+In-Reply-To: <sashiko-outbox-241452@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 02/12/2026 04:45, Kohei Enju wrote:
-> On 11/30 14:25, Steven Price wrote:
->> This series adds the memory management plumbing for CCA, building on the
->> basic RMM support [1]. Thanks to everyone who reviewed and tested the
->> earlier versions.
->>
->> The patches introduce internal Realm VM state, prepare Realm stage-2
->> setup and teardown, and provide RTT mapping and invalidation helpers.
->> Realm memslots are restricted to the lower half of the IPA space because
->> the protected and shared halves alias each other. The final patch
->> connects the helpers to KVM's stage-2 MMU operations.
->>
->> This is the memory management portion of the larger Realm host series.
->> Realm descriptor creation, REC entry and exit, activation, and the new
->> uAPI follow in the integration stack. This series alone does not enable
->> Realm creation.
->>
->> The integration branch [2] includes Realm creation, REC entry and exit,
->> and the remaining host support on top of this series. The MM branch [3]
->> contains just this series.
+On 30/11/2026 14:58, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [High] KVM: arm64: block mapping over child RTT fails in
+>   realm_map_unprotected()
+> --
 > 
-> Hi Steve,
+> commit 23c673437d9940025385704ad240e79450d0dcaa
+> Author: Steven Price <steven.price@arm.com>
 > 
-> I've tested the v5 integration branch on our real hardware, and I
-> haven't seen any issues so far.
+> KVM: arm64: CCA: Support runtime faulting of memory
 > 
-> For the series:
-> Tested-by: Kohei Enju <enju.kohei@fujitsu.com>
+> This commit adds runtime stage-2 fault handling for Realm VMs, mapping
+> private guest_memfd pages into the protected IPA range via the RMM and
+> shared guest_memfd or userspace-backed memslot pages into the unprotected
+> IPA range.
+> 
+>> diff --git a/arch/arm64/kvm/rmi.c b/arch/arm64/kvm/rmi.c
+>> index 4690df0a5d29a..ce1e7f9a8011c 100644
+>> --- a/arch/arm64/kvm/rmi.c
+>> +++ b/arch/arm64/kvm/rmi.c
+>> @@ -478,6 +478,273 @@ void kvm_realm_unmap_range_filter(struct kvm *kvm, unsigned long start,
+>>  	}
+>>  }
+>>  
+>> +static unsigned long addr_range_desc(struct realm *realm,
+>> +				     unsigned long ipa, unsigned long phys,
+>> +				     unsigned long size, unsigned long state)
+>> +{
+>> +	unsigned long count = 1;
+>> +	unsigned long out;
+>> +	int rmi_size;
+>> +
+>> +	for (rmi_size = KVM_PGTABLE_LAST_LEVEL - realm->start_level;
+>> +	     rmi_size >= 0; rmi_size--) {
+>> +		unsigned long entry_size = rmi_addr_block_size_to_bytes(rmi_size);
+>> +
+>> +		if (size >= entry_size && IS_ALIGNED(ipa, entry_size) &&
+>> +		    IS_ALIGNED(phys, entry_size))
+>> +			break;
+>> +	}
+> 
+> [ ... ]
+> 
+>> +static int realm_map_unprotected(struct kvm *kvm,
+>> +				 unsigned long ipa,
+>> +				 kvm_pfn_t pfn,
+>> +				 unsigned long size,
+>> +				 enum kvm_pgtable_prot prot,
+>> +				 struct kvm_mmu_memory_cache *memcache,
+>> +				 phys_addr_t *mapped_top)
+>> +{
+> 
+> [ ... ]
+> 
+>> +	while (ipa < ipa_top) {
+>> +		unsigned long range_desc = addr_range_desc(realm, ipa, phys,
+>> +							   ipa_top - ipa,
+>> +							   RMI_OP_MEM_UNDELEGATED);
+>> +		unsigned long call_top = ipa + RMI_ADDR_RANGE_COUNT(range_desc) *
+>> +			rmi_addr_block_size_to_bytes(RMI_ADDR_RANGE_BLOCK_SIZE(range_desc));
+>> +		unsigned long out_top;
+>> +
+>> +		ret = rmi_rtt_unprot_map(rd, ipa, call_top, flags, range_desc,
+>> +					 &out_top);
+>> +		if (ret < 0)
+>> +			return ret;
+>> +
+>> +		if (ret) {
+>> +			/* Create missing RTTs and retry */
+>> +			int level = RMI_RESULT_DATA_LEVEL(ret);
+>> +			int req_level = KVM_PGTABLE_LAST_LEVEL -
+>> +				RMI_ADDR_RANGE_BLOCK_SIZE(range_desc);
+>> +
+>> +			if (RMI_RESULT_STATUS(ret) == RMI_BLOCKED)
+>> +				return -EAGAIN;
+>> +			if (RMI_RESULT_STATUS(ret) != RMI_ERROR_RTT ||
+>> +			    ++retries > KVM_PGTABLE_LAST_LEVEL + 2 ||
+>> +			    level < realm->start_level)
+>> +				return -ENXIO;
+>> +
+>> +			/* Replace an existing mapping to update its permissions. */
+>> +			if (level >= req_level) {
+>> +				realm_unmap_shared_range(kvm, ipa, ipa_top, false,
+>> +							 memcache);
+>> +				continue;
+>> +			}
+> 
+> [Severity: High]
+> Can realm_map_unprotected() fail with -ENXIO when installing a block
+> mapping over an IPA range that already has a deeper child RTT table?
+> 
+> When realm_s2_fault_map() promotes mapping_size to PMD_SIZE for a THP
+> (for example, on a write fault or after khugepaged collapse in a 2MB
+> range where a 4KB page was previously faulted in), addr_range_desc()
+> selects a block mapping at req_level = 2.  Because a level 3 RTT table
+> already exists, rmi_rtt_unprot_map() fails with RMI_ERROR_RTT and returns
+> level >= req_level.
+> 
+> realm_unmap_shared_range() only calls rmi_rtt_unprot_unmap() to clear
+> leaf entries and does not destroy or fold the empty child RTT table.
+> Each retry therefore attempts the same level 2 block mapping over the
+> still-present table entry until retries exceeds KVM_PGTABLE_LAST_LEVEL + 2
+> and KVM_RUN fails with -ENXIO.
+> 
 
-Thanks!
+This has been raised internally to get some clarification on. The
+intention is that rmi_rtt_unprot_map() would not fail in this case (it
+would instead map the entries at level 3). There's an RMM patch to align
+with this behaviour here:
 
-> I'd also like to review the series if time permits, but unfortunately
-> I've only had enough bandwidth for testing so far :D
-
-No worries - having someone test this on real hardware is very valuable.
+https://review.trustedfirmware.org/c/TF-RMM/tf-rmm/+/57412
 
 Thanks,
 Steve
+
 
