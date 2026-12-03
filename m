@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796295505;
-	b=Y6WkvThZIYEztSYhGQfRh1kjQ1XWvIW0eY46PkrhwAsERhLITtE6H67ObvIplpnLOIR7
-	 14VR7cHbUSMfgbSNUlvvOlGNif1W3zWl6SfFMPZec3QDSVcE/Wgl72JyQkqJ7jCc2Aq6D
-	 LEz3iZGEVBhvSVEukFCP05xhojemrosocZMCiewnSlQSL60rqRXAxoT5tlFDxcq1NXBAN
-	 0L36wu/ugtcbronD10BeMDn+BnLgzy4B/0KPnz+JybpqDm0UKI5JOfaos/CMtxMR6Dq3b
-	 sDtPMcw2JcbzqpZ/kPWYKC15nm3oJz5kng9NyQThkaHKYP9Agjklk56eFq4weBm5bVg==
+	t=1796295511;
+	b=HQNJGm8H9+5McEVRHk/ycVjxCnfyL/IJbRshMtRTR/YzuKhh1NdGhrCStc30Ke0KrLX9
+	 xGq/VjLN9yYzeeGinPA88wg4LMrKKsafPG23RPVu3BhfxV6y/QmyJI50+gW2yPBse6bwa
+	 w6TOaKzJ8ZW4KtmeMh/3pDOcV5RlmXZ+4fK2mUKS5FoqfXDGk5ejhUeVhMJtktfu/F+DD
+	 PhFqgi/IKFWJ/oe2LbLjGA3EBQZF6fm6sQof9gH/nRAnp4aLiGoYRqwxOWFoboPP2bKDQ
+	 BYG7SEa9x/6dz5h1AB4+UW3XOWzo94bl1MOr51XBuC3bITlp80ZqDAvPEYiYjJIvdWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796295505;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796295511;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
 	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=R4xUseo6bSNVqnrdVCLflv/mUxvSM6eONAcRMKedAQs=;
-	b=P7KbQPHAuwlZe5MS1wsPd7Hv3xlHCeHOsAYtNhBMiQ4YJTk8YVOGpgxfGkuzI9JVKSvF
-	 usqOnOq0TRMoM+u+peSGzrr/D0GSJJowTffL2m41DMWe5oGwOAlrKOoMSazkTcNGetLE7
-	 ijNl8g9DSwv3BPvcjKXHw019+HovVmwEJbYGO/jgJ3/asJ004y1hpexzyf3qPlae+Jx2e
-	 PU+SUWQmqqhHjDwhDhAPHeICTnJbnFvUsizQYUeMm3ig+HnuBTIsn7kvBP57rcF9xGF6Z
-	 06YPpMktzbXBrLFH7ykCXJ/E0gYWvTWlG8XKjmXr7fndAntMUNotqfL+NF/NBGNbPxg==
+	bh=4Lp7ZW8J64ICiVpLClumxoxf3Zg+dHdAwNNecQocHO8=;
+	b=5aD+sYxb2F17R/CEpY9dAIkTdhuPaIUWXCr2VWS7x2L1wV/o5lVLlXuCWIgsk+fP/P2+
+	 7jsE/26R/qMz9tmXc6cXgFUYMiHHD599lsIpYZM3I3io7KQ2//5XYLSRPyhMXk9/Aho9g
+	 Sdo4/TKYRucfshiB2NZsiMAkvBLj8IUiK0W9KmDYESaJ9SjlGcB5X2F9RcFCKC+luvhBF
+	 zCcwciuhTosXQRPiLe25xKqlWjrZ0f1x5r3MJ7nRlKcNx9uquRF7aeyOgQk63DDn4oCAx
+	 SmCAwN2+brCopTOJVux7CqKEfvkPIF6fTlZJ8v7FfTf6rUm6Kpzw+qxvNkZeHdi/5Fw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=eE4EQV8R;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=jFWoDIy1;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A8148606A322
-	for <kvmarm@lists.linux.dev>; Thu,  3 Dec 2026 10:58:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8148606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 21084606A33E
+	for <kvmarm@lists.linux.dev>; Thu,  3 Dec 2026 10:58:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21084606A33E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=eE4EQV8R
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=jFWoDIy1
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 2CB591516;
-	Thu,  3 Dec 2026 02:58:21 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 994F61477;
+	Thu,  3 Dec 2026 02:58:27 -0800 (PST)
 Received: from entos-yitian-01.Arm.com (unknown [10.168.196.233])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 470D23F86F;
-	Thu,  3 Dec 2026 02:58:18 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 808383F86F;
+	Thu,  3 Dec 2026 02:58:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796295503; bh=nNO9wLgXkRaag3/N+nWG9Okn1rYWlO2NBr1iKmEwFzk=;
+	t=1796295510; bh=gJQ8p+i2KKlxw/ot5zevr33Usf3bB+aHRTMWC5igFNY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=eE4EQV8RgB6fQCkgS2LcZ+nZnhUrlcx9i+37xQQlEG/7iDO4WjAy6houe5bvGqoTm
-	 TOtn0ML/bAhHqaEdmcKBRN8pd7FjY3tZywfnrOiWc4oEdsJJ2ambl/F+kVzS20eNml
-	 6VI/L1Yw9G/IJZQIFSIFk9D8psBrxUypIy+pBuaM=
+	b=jFWoDIy1WzBzl1jsGYN3WyuWLhpnh/x1WRWbyBe0EXSmBumLx2KMe2WvOXAesIxZB
+	 YFF3jKkYwn2JT5QqX8OpUrP3Har9VXjSFczot4ob1BhzxlgNuXu04QOwPAGgW7TYde
+	 l4spkkhda4A1iuP+dEVUb0UtGZbniQQcHOz7prOE=
 From: Jia He <justin.he@arm.com>
 To: Marc Zyngier <maz@kernel.org>,
 	Oliver Upton <oupton@kernel.org>
@@ -62,10 +62,11 @@ Cc: Jia He <justin.he@arm.com>,
 	kvm@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Sashiko <sashiko-bot@kernel.org>
-Subject: [PATCH v4 1/4] KVM: arm64: nv: Locate the VNCR page in the host page from its PA
-Date: Thu,  3 Dec 2026 10:58:02 +0000
-Message-Id: <20261203105805.165749-2-justin.he@arm.com>
+	Sashiko <sashiko-bot@kernel.org>,
+	Yuan Yao <yaoyuan@linux.alibaba.com>
+Subject: [PATCH v4 2/4] KVM: arm64: nv: Inject an SEA when the VNCR walk cannot set the AF
+Date: Thu,  3 Dec 2026 10:58:03 +0000
+Message-Id: <20261203105805.165749-3-justin.he@arm.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261203105805.165749-1-justin.he@arm.com>
 References: <20261203105805.165749-1-justin.he@arm.com>
@@ -80,128 +81,39 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The VNCR area is 4K aligned. On a host with 16K or 64K pages, KVM
-maps the host page containing the VNCR area at a fixmap address.
-__compute_hcr() currently takes the offset within that page from the
-guest's VNCR_EL2, which holds a VA.
+With TCR_EL2.HA set and AF clear, the VNCR stage-1 walk tries to
+update the leaf descriptor. If the table is in a read-only memslot,
+__kvm_at_swap_desc() returns -EPERM and walk_s1() records an SEA on
+the table walk. The VNCR walk uses the EL2&0 regime, so nested stage-2
+permissions do not enter into this case.
 
-The guest hypervisor can use a smaller EL2 stage-1 granule than the
-host page size. This is possible with nested stage-2 disabled
-(HCR_EL2.VM clear), or with a nested stage-2 granule at least as large
-as the host page. The VA and PA offsets can then differ, and VNCR
-accesses land in the wrong 4K area.
+kvm_handle_vncr_abort() ignores -EPERM and re-enters the guest, which
+takes the same abort again. Handle -EPERM and inject the recorded SEA.
 
-Keep the translated offset in the cached HPA. Align the HPA when
-installing the fixmap and use its offset when programming VNCR_EL2.
+On Neoverse-N2 the unpatched case took about 1.3 million exits in five
+seconds. With the fix the guest received a level-3 table-walk SEA.
 
 Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/all/sashiko-outbox-232440@kernel.org/
-Fixes: 73e1b621b25d ("KVM: arm64: nv: Program host's VNCR_EL2 to the fixmap address")
+Closes: https://lore.kernel.org/all/sashiko-outbox-230439@kernel.org/
+Fixes: bff8aa213dee ("KVM: arm64: Implement HW access flag management in stage-1 SW PTW")
+Reviewed-by: Yuan Yao <yaoyuan@linux.alibaba.com>
 Signed-off-by: Jia He <justin.he@arm.com>
 ---
- arch/arm64/include/asm/kvm_nested.h | 20 ++++++++++++++++++++
- arch/arm64/kvm/hyp/vhe/switch.c     |  7 +++++--
- arch/arm64/kvm/nested.c             | 24 +++---------------------
- 3 files changed, 28 insertions(+), 23 deletions(-)
+ arch/arm64/kvm/nested.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/arch/arm64/include/asm/kvm_nested.h b/arch/arm64/include/asm/kvm_nested.h
-index 0f899addafa8..4b0057413229 100644
---- a/arch/arm64/include/asm/kvm_nested.h
-+++ b/arch/arm64/include/asm/kvm_nested.h
-@@ -430,6 +430,26 @@ int __kvm_find_s1_desc_level(struct kvm_vcpu *vcpu, u64 va, u64 ipa,
- 			     int *level);
- 
- /* VNCR management */
-+struct vncr_tlb {
-+	/* The guest's VNCR_EL2 */
-+	u64			gva;
-+	struct s1_walk_info	wi;
-+	struct s1_walk_result	wr;
-+
-+	/* Host physical address of the 4K VNCR page. */
-+	u64			hpa;
-+	bool			hpa_writable;
-+
-+	/* -1 when not mapped on a CPU */
-+	atomic_t		cpu;
-+
-+	/*
-+	 * true if the TLB is valid. Can only be changed with the
-+	 * mmu_lock held.
-+	 */
-+	bool			valid;
-+};
-+
- int kvm_vcpu_allocate_vncr_tlb(struct kvm_vcpu *vcpu);
- int kvm_handle_vncr_abort(struct kvm_vcpu *vcpu);
- void kvm_handle_s1e2_tlbi(struct kvm_vcpu *vcpu, u32 inst, u64 val);
-diff --git a/arch/arm64/kvm/hyp/vhe/switch.c b/arch/arm64/kvm/hyp/vhe/switch.c
-index 3f2390a13173..c6aab5940376 100644
---- a/arch/arm64/kvm/hyp/vhe/switch.c
-+++ b/arch/arm64/kvm/hyp/vhe/switch.c
-@@ -94,8 +94,11 @@ static u64 __compute_hcr(struct kvm_vcpu *vcpu)
- 		if (guest_hcr & HCR_EL2_NV) {
- 			u64 va = __fix_to_virt(vncr_fixmap(smp_processor_id()));
- 
--			/* Inherit the low bits from the actual register */
--			va |= __vcpu_sys_reg(vcpu, VNCR_EL2) & GENMASK(PAGE_SHIFT - 1, 0);
-+			/*
-+			 * Inherit the offset within the fixmap page from the PA
-+			 * obtained after translating the guest's VA.
-+			 */
-+			va |= offset_in_page(vcpu->arch.vncr_tlb->hpa);
- 			write_sysreg_s(va, SYS_VNCR_EL2);
- 
- 			/* Force NV2 in case the guest is forgetful... */
 diff --git a/arch/arm64/kvm/nested.c b/arch/arm64/kvm/nested.c
-index 4d83281a7a28..ff78d2784db5 100644
+index ff78d2784db5..867bcdd69382 100644
 --- a/arch/arm64/kvm/nested.c
 +++ b/arch/arm64/kvm/nested.c
-@@ -19,25 +19,6 @@
- #include "sys_regs.h"
- #include "vgic/vgic.h"
- 
--struct vncr_tlb {
--	/* The guest's VNCR_EL2 */
--	u64			gva;
--	struct s1_walk_info	wi;
--	struct s1_walk_result	wr;
--
--	u64			hpa;
--	bool			hpa_writable;
--
--	/* -1 when not mapped on a CPU */
--	atomic_t		cpu;
--
--	/*
--	 * true if the TLB is valid. Can only be changed with the
--	 * mmu_lock held.
--	 */
--	bool			valid;
--};
--
- /*
-  * Ratio of live shadow S2 MMU per vcpu. This is a trade-off between
-  * memory usage and potential number of different sets of S2 PTs in
-@@ -1643,7 +1624,7 @@ static int kvm_translate_vncr(struct kvm_vcpu *vcpu, bool *is_gmem)
- 		}
- 
- 		vt->gva = va;
--		vt->hpa = pfn << PAGE_SHIFT;
-+		vt->hpa = (pfn << PAGE_SHIFT) | offset_in_page(vt->wr.pa);
- 		vt->hpa_writable = writable;
- 		vt->valid = true;
- 		atomic_set(&vt->cpu, -1);
-@@ -1805,7 +1786,8 @@ static void kvm_map_l1_vncr(struct kvm_vcpu *vcpu)
- 	 */
- 	if (pgprot_val(prot) != pgprot_val(PAGE_NONE)) {
- 		atomic_set(&vt->cpu, smp_processor_id());
--		__set_fixmap(vncr_fixmap(atomic_read(&vt->cpu)), vt->hpa, prot);
-+		__set_fixmap(vncr_fixmap(atomic_read(&vt->cpu)),
-+			     vt->hpa & PAGE_MASK, prot);
- 		host_data_set_flag(L1_VNCR_MAPPED);
- 	}
- }
+@@ -1718,6 +1718,7 @@ int kvm_handle_vncr_abort(struct kvm_vcpu *vcpu)
+ 	case -EINVAL:
+ 	case -ENOENT:
+ 	case -EACCES:
++	case -EPERM:
+ 		/*
+ 		 * Translation failed, inject the corresponding
+ 		 * exception back to EL2.
 -- 
 2.34.1
 
