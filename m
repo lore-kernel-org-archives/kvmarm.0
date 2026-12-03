@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796292988;
-	b=LgJVJFfTIgftk2KN0w84ZChUYUcPGYyIfsnymQGZo4hASX1rii0Ad4Mo0kfr65E3PJ/p
-	 XPw371OU4FLd2PX2W3UR7o0BgD2e5zTDoEUGjK+7oWOB2laT2oMqVBIQuZMulKTBpLBsD
-	 cicdixnpwyBDRMAg0poOjfls2CtxoeabVvE1Gg0AF9GUj8dPOk/dAcMu7UVArKKqU5/Y8
-	 7EOqdk0km/Ceh5XWITMKKfuJwbuxiPu4EHsQ1JKO0NDAaVA/XCDh3CDKSHvaJklbKJ4Qw
-	 zQay3+gm3qEGvOLqfosqulHUxE0Iu0C6yy214H42uqoSpHzQJBPNv5tBtsVYWYkK+kA==
+	t=1796293197;
+	b=Mly2O0vKear1KTWqEXTl/rkzAL1XLB+h+/67ST/zb3gfm4EQgyBJ0R8Uvg3poZfUzg8K
+	 BLtA9fCvW9Mpf6ho8jyfqFekTElOnPcHMC8/RBKItcC/MmQVoIAoHxafqrcB6FOI4uytQ
+	 l8Zc87YTOx4UzPDAf19RtZViwvT4eUa5tEiFC9lkxO/sRsHwpLX+T/wf7fZPgdYVZxe+H
+	 QNcAkY3Oq1Xo3i0hH++zqhx1SHrGt01ttPJQ8KIe0JwTBm0E2Hn3bqNsd2Gwg9NYC1UdC
+	 G4Cqw6yWEORfiFO+BphvL9cWquroPn/1uLZXz3XbzcZ6ByknHBWE3dM2lgTZo/V+hYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796292988;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796293197;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=Hv7OTMFELz1OFakGEYxEb+Zu7kV7qAxAMRhWV66f7oY=;
-	b=HpL8lihEwNSxaK9z8/o8hgtCJ1UVfPCZn2p4YAXZnGjvUrPMFiuJbwCUY+1Ex7iN9uGm
-	 cTmGKUB4qhj73BJ+k4GnRxa/dnNC/a9CqwRiESgCBocxUGwBvrzN9o2vXvgDqTqtgeJd6
-	 Ct/kC4ObDbZcejy4BNcZNh8zYsWIK251myrILPNK4mXmuM6Tdgacy+NdLFcxr5AolbZbJ
-	 YbbeQD4oBRySRWSpR9roV4wlxESXYah9H5bNGXOiszwgjn5TuKDkdwdMbxC+MhuzcXLBu
-	 DbOA4aoL1DCfLv/EyxEJFZlNHHSTrPJjcvebUAGmFG97VWRKv+kcqZwhG7zgQuhZOPw==
+	bh=tFzeY6Sp8jCDN7cmiUcIUl/gkpue9jX84IUTl3MFu9M=;
+	b=n2hyAVayI4dA15rn0fWbyF8+LifwhGsc93i3GMhC9ZLVso1bSEgSM4LWZpfuAls7USzy
+	 GN9JvI2KZ0aXt1iItwR0MkI0WBNTiGIle9eezcHga8NBn3f1rSlVVIWsHhaC3q+3QM2u6
+	 XyKskmDIx/8Uq9YKSvzsvFtmAtWT0eUwzb9AZTo29CN8Ijetr4ez5/KwLXK13/IeIaGcw
+	 o3jPRcGWG/nRksDqP+eFUZKOTXlXsZNfOGQw/1RokSeKr6ysWhEQNCopRlScp0JKsPevI
+	 L3okREqw19gJB1cUQu5ll5V+rzaC4kbTGatRMCD/bSH92/VDwHOtN+5tdl1E4s+nfyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b9J7q8Ve;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PofTw53o;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C026606A32C;
-	Thu,  3 Dec 2026 10:16:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60472606A32C;
+	Thu,  3 Dec 2026 10:19:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b9J7q8Ve
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C86171F0089A;
-	Thu,  3 Dec 2026 10:16:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PofTw53o
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B031C1F000C1;
+	Thu,  3 Dec 2026 10:19:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796292988;
-	bh=Hv7OTMFELz1OFakGEYxEb+Zu7kV7qAxAMRhWV66f7oY=;
+	s=k20260515; t=1796293196;
+	bh=tFzeY6Sp8jCDN7cmiUcIUl/gkpue9jX84IUTl3MFu9M=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=b9J7q8VecZDoNN/+QWp8argBfVed/kYlJi2yfY0vMlLRsaKyqQWXiiT260kwvFnCd
-	 YL6jRYrh8HCI4SLfLU2XLewHoeqcPyKBg+HnSuy7KfIrKDYAF8+aGPt44tiAqlYD/N
-	 fI3Qy438hxGQokgFOrNXdsaOYjz49LOeIoW/TBSeI6idsYe6aESa78hROFhthsLSiB
-	 EhXwjBuN0B5j587nCXIPdgS2tKNXueY78qaCr+TfGFqCx4Vp8CMQwVBpHoXrWQTny7
-	 PhsmK6PKG8Mo61QftNLGWSTrO3fKnj2+vprUFCaI5z9CLJL29NEc67ph89x/TRylCA
-	 ZPCSYO9ttLj5g==
-Message-ID: <sashiko-outbox-247556@kernel.org>
+	b=PofTw53oDT4ENcWX+GWlXm6AO8v4rRiNaVvbv90+3uK6Cu7PTqRD5MUKCgiuV73l3
+	 aR/im77yfwOcBFDUQTAScB3mibNVGAmWGLk5B3D9d1FWZauLkoUSm73xvlgwD5OnCa
+	 R0V3jnginLYvKbthHlwYrCBrkkA6+qE7Y+zTpfX0jQlF6yvmLziXsSIwNSHOBQaU3e
+	 u8iJDcbBEw/dLcsiYv/SanEDEZMbwKF1V0WzuKVKI1vJCYAB6B/85NVvApekz4/7zt
+	 82oGd3AytAE2h4VjsIcgwkfB6iPq8Lj6Fj3Yd6pB8U62B0BVxQzwsscaQThEM1NOx2
+	 Q2rJzY6x0haCg==
+Message-ID: <sashiko-outbox-247564@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 1/4] arm64: kvm: save and restore ACCDATA_EL1 if used
- by host
+Subject: Re: [PATCH v3 3/4] arm64: add HWCAP3_LS64_ACCDATA
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Arnd Bergmann" <arnd@kernel.org>
 Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, "Oliver Upton" <oupton@kernel.org>, "Marc
  Zyngier" <maz@kernel.org>
-In-Reply-To: <20261203095703.655796-2-arnd@kernel.org>
+In-Reply-To: <20261203095703.655796-4-arnd@kernel.org>
 References: <20261203095703.655796-1-arnd@kernel.org>
- <20261203095703.655796-2-arnd@kernel.org>
+ <20261203095703.655796-4-arnd@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 10:16:27 +0000
+Date: Thu, 03 Dec 2026 10:19:56 +0000
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -62,78 +61,136 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Low] KVM: arm64: ctxt_has_accdata() skips guest feature check for
-  host context
-- [Low] KVM: arm64: host ACCDATA_EL1 exposure if LS64_ACCDATA exists
-  without FGT/HCX
+- [Critical] arm64: NULL mm dereference in ls64_accdata_thread_switch()
+  on task exit
+- [Medium] arm64: HWCAP3_LS64_ACCDATA advertised without
+  CONFIG_ARM64_LS64_ACCDATA
+- [Low] arm64: elf_hwcaps.rst overstates SIGBUS scope and uses >=3D
+  convention
+- [Low] arm64: elf_hwcaps.rst unconfirmed st64bv0 bits 31:0 overwrite
+  claim
 --
 
-commit e99c2c724dcc1601daf22519f4aeb9ec876d3278
+commit f0a6f157224e6ac0c0f369c507739103758e5747
 Author: Arnd Bergmann <arnd@arndb.de>
 
-arm64: kvm: save and restore ACCDATA_EL1 if used by host
+arm64: add HWCAP3_LS64_ACCDATA
 
-This commit updates ctxt_has_accdata() so KVM saves and restores the host's
-ACCDATA_EL1 register when the hardware supports ARM64_HAS_LS64_ACCDATA and
-CONFIG_ARM64_LS64_ACCDATA is enabled.
+This commit exposes FEAT_LS64_ACCDATA to userspace via HWCAP3_LS64_ACCDATA
+and /proc/cpuinfo, and documents its semantics in elf_hwcaps.rst.
 
-> diff --git a/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h b/arch/arm64/kvm/=
-hyp/include/hyp/sysreg-sr.h
-> index 4a008c8a696ba..43c020ca3d8d5 100644
-> --- a/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
-> +++ b/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
-> @@ -143,10 +143,14 @@ static inline bool ctxt_has_accdata(struct kvm_cpu_=
-context *ctxt)
->  {
->  	struct kvm_vcpu *vcpu;
+Link: https://www.kernel.org/doc/html/v7.3/arch/x86/sva.html#enqcmd
+
+> diff --git a/Documentation/arch/arm64/elf_hwcaps.rst b/Documentation/arch=
+/arm64/elf_hwcaps.rst
+> index f60ca5612daa4..f56b38e4349b6 100644
+> --- a/Documentation/arch/arm64/elf_hwcaps.rst
+> +++ b/Documentation/arch/arm64/elf_hwcaps.rst
+> @@ -478,6 +478,17 @@ HWCAP3_SVE_LUT6
+>      Functionality implied by ID_AA64PFR0_EL1.SVE =3D=3D 0b0001 and
+>      ID_AA64ISAR2_EL1.LUT =3D=3D 0b0010.
 > =20
-> -	/* The host never uses ACCDATA_EL1 */
-> -	if (!cpus_have_final_cap(ARM64_HAS_LS64_ACCDATA) || !ctxt_is_guest(ctxt=
-))
-> +	/* The hardware does not support ACCDATA_EL1 */
-> +	if (!cpus_have_final_cap(ARM64_HAS_LS64_ACCDATA))
->  		return false;
-> =20
-> +	/* host only cares if SVA is enabled */
-> +	if (!ctxt_is_guest(ctxt))
-> +		return IS_ENABLED(CONFIG_ARM64_LS64_ACCDATA);
+> +HWCAP3_LS64_ACCDATA
+> +    Functionality implied by ID_AA64ISAR1_EL1.LS64 >=3D 0b0011.
+> +    Note that the function of instruction st64bv0 requires support
+> +    by CPU, system and target (device) memory location and a matching
+> +    device driver.  HWCAP3_LS64_ACCDATA implies the support of CPU only.
+> +    The kernel uses ACCDATA_EL1 to supply the Process Address Space ID
+> +    (PASID) of the calling process. The CPU replaces bits [31:0] of the
+> +    64-byte store data with this value. st64bv0 can only be used after
 
 [Severity: Low]
-Should this fall through to the guest kvm_has_feat() check instead of
-returning early for the host context?
+This rests on an arm64 architectural detail that could not be confirmed
+from the kernel source: does st64bv0 transmit ACCDATA_EL1[31:0] as
+separate transaction metadata alongside the 64-byte store payload rather
+than overwriting bits [31:0] of the 64-byte store data?
 
-When running a guest without FEAT_LS64_ACCDATA (such as a pKVM protected
-VM), guest ACCDATA_EL1 accesses are trapped and HCRX_EL2_EnAS0 is clear.
-Returning early causes KVM to save and restore the unchanged host
-SYS_ACCDATA_EL1 on every nVHE/pKVM world switch and VHE vCPU load/put.
+If so, this documentation would mislead userspace about how to lay out
+its 64-byte st64bv0 work descriptors.
 
-Returning false only when !ctxt_is_guest(ctxt) &&
-!IS_ENABLED(CONFIG_ARM64_LS64_ACCDATA) and falling through to
-kvm_has_feat() would avoid those accesses and match the sibling
-ctxt_has_*() helpers in this header.
-
-> +
->  	vcpu =3D ctxt_to_vcpu(ctxt);
->  	return kvm_has_feat(kern_hyp_va(vcpu->kvm), ID_AA64ISAR1_EL1, LS64, LS6=
-4_ACCDATA);
->  }
+> +    a device driver has bound the process address space to a device that
+> +    supports this instruction.  Any other I/O access raises SIGBUS with
+> +    si_code =3D=3D BUS_OBJERR.
 
 [Severity: Low]
-Can a CPU implement FEAT_LS64_ACCDATA without implementing FEAT_FGT or
-FEAT_HCX?  This question rests on an ARM64 architecture detail that could
-not be confirmed from the kernel source.
+Does this overstate when SIGBUS with si_code =3D=3D BUS_OBJERR is raised?
 
-If so, entering a guest without FEAT_LS64_ACCDATA leaves the host's live
-SVA PASID in SYS_ACCDATA_EL1, since __sysreg_restore_user_state() skips
-writing it when ctxt_has_accdata(guest_ctxt) is false.
+Only trapped st64bv0 instructions inject SIGBUS/BUS_OBJERR in
+do_el0_other(), not general I/O accesses.  Furthermore, once
+try_enable_st64bv0() sets SCTLR_EL1_EnAS0 for a thread, it is not
+cleared on iommu_sva_unbind_device(), so later st64bv0 accesses by that
+thread to unbound or unsupported mappings no longer trap to
+do_el0_other() and are not guaranteed to raise SIGBUS.
 
-Because ACCDATA_EL1 trapping in __activate_traps_hfgxtr() is gated on
-ARM64_HAS_FGT and HCRX_EL2.EnAS0 in __activate_traps_common() is gated on
-ARM64_HAS_HCX, the guest could read or use the host's ACCDATA_EL1 value
-without trapping to EL2.
+Also, ID_AA64ISAR1_EL1.LS64 >=3D 0b0011 is the only entry in this file
+using >=3D instead of the idreg.field =3D=3D val convention described in
+Section 2.
+
+[ ... ]
+
+> diff --git a/arch/arm64/kernel/cpufeature.c b/arch/arm64/kernel/cpufeatur=
+e.c
+> index 866385b490eb7..8f874e344e52d 100644
+> --- a/arch/arm64/kernel/cpufeature.c
+> +++ b/arch/arm64/kernel/cpufeature.c
+> @@ -3223,6 +3223,7 @@ static const struct arm64_cpu_capabilities arm64_el=
+f_hwcaps[] =3D {
+>  	HWCAP_CAP(ID_AA64ISAR1_EL1, DGH, IMP, CAP_HWCAP, KERNEL_HWCAP_DGH),
+>  	HWCAP_CAP(ID_AA64ISAR1_EL1, I8MM, IMP, CAP_HWCAP, KERNEL_HWCAP_I8MM),
+>  	HWCAP_CAP(ID_AA64ISAR1_EL1, LS64, LS64, CAP_HWCAP, KERNEL_HWCAP_LS64),
+> +	HWCAP_CAP(ID_AA64ISAR1_EL1, LS64, LS64_ACCDATA, CAP_HWCAP, KERNEL_HWCAP=
+_LS64_ACCDATA),
+
+[Severity: Medium]
+As reported by Catalin Marinas on v2 [1], should this entry and
+system_supports_ls64_accdata() be gated on CONFIG_ARM64_LS64_ACCDATA?
+
+With CONFIG_IOMMU_SVA=3Dy and CONFIG_ARM64_LS64_ACCDATA=3Dn, in-tree SVA
+drivers such as uacce still bind via iommu_sva_bind_device() without
+checking CONFIG_ARM64_LS64_ACCDATA, while userspace sees
+HWCAP3_LS64_ACCDATA set with no way to tell that kernel ACCDATA_EL1
+support is compiled out.  Issuing st64bv0 then unconditionally fails
+with SIGBUS (BUS_OBJERR) in try_enable_st64bv0().
+
+Guarding both the arm64_elf_hwcaps[] entry with #ifdef
+CONFIG_ARM64_LS64_ACCDATA and system_supports_ls64_accdata() with
+IS_ENABLED(CONFIG_ARM64_LS64_ACCDATA) would match the other
+Kconfig-gated EL0 features in this table.
+
+[Severity: Critical]
+Once userspace discovers HWCAP3_LS64_ACCDATA and executes st64bv0, can
+ls64_accdata_thread_switch() dereference a NULL next->mm on task exit?
+
+In commit "arm64: dynamically enable st64bv0 for SVA",
+try_enable_st64bv0() sets SCTLR_EL1_EnAS0 in current->thread.sctlr_user,
+which is never cleared on exit.  During do_exit(), exit_mm() sets
+current->mm =3D NULL before sleepable teardown steps such as exit_files().
+If the exiting task sleeps or is preempted and later scheduled back in,
+__switch_to() calls ls64_accdata_thread_switch():
+
+arch/arm64/kernel/process.c:ls64_accdata_thread_switch() {
+	if (!(next->thread.sctlr_user & SCTLR_EL1_EnAS0))
+		return;
+
+	pasid =3D mm_get_enqcmd_pasid(next->mm);
+	if (pasid !=3D IOMMU_PASID_INVALID)
+		write_sysreg_s(pasid, SYS_ACCDATA_EL1);
+}
+
+mm_get_enqcmd_pasid() unconditionally dereferences mm->iommu_mm, causing
+a kernel NULL pointer dereference inside __switch_to() with interrupts
+disabled and the runqueue lock held.  Any unprivileged user with access to
+an SVA device can panic the kernel by running st64bv0 and exiting.
+
+Similarly, ls64_accdata_suspend_exit() in arch/arm64/kernel/suspend.c
+passes current->mm to mm_get_enqcmd_pasid() without checking for NULL,
+and writes the result to SYS_ACCDATA_EL1 without checking for
+IOMMU_PASID_INVALID.
+
+[1] https://lore.kernel.org/r/aw26TP1HH-oo1kjf@arm.com
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203095703.6557=
-96-1-arnd@kernel.org?part=3D1
+96-1-arnd@kernel.org?part=3D3
