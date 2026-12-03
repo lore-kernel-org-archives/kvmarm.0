@@ -1,56 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796320168;
-	b=Bm+NN770GE5xE4e/u//MoRnYVT4+Qx0OWhrryTvbFnCfdIOWr2OPycOlxNZcCGkelxZp
-	 ULmb6W4IVS9E86e5LYZ3NI9ZdHccNammo+xLXtD8oafoGrhHnOQ8WKjxXWbAp1K4ygpXM
-	 Ed7Hwi/XOsh60HfZHEkfcrNHhpA23NIBoDbDw8AmMfYIt879JvArGYO+V1yxP4zcLUKJi
-	 CRktVRrikMffJan4xGJlxWNlqTmQJP+IUKgJX1g7g9FmsxC6abqqwrbUkApngyPxJkKrx
-	 apN2ymI5L65kNNJjOFR1pQl6+dmHyUeshZrAbJp/eMyvLY1fp0Uts5yWScq7mtjhIZA==
+	t=1796322416;
+	b=IHHueffS4LZM7lBsGA2Vp89A98hzJXK9k+Ti+DsYndhijBZkoQDWFH57Y/SjF5n41Dal
+	 0OiUeXKDnoFBaf+Vn4WUjNmFdGROdlOMIdioMOC/q3fbVD3BsrdILw4vayXg/4TtO9sLS
+	 Lw6x/0/OkhwMfbaIjLeEJOKXXOyRF12HHCXrRgFwEQI25t7kbddjyHKRJ+6nN+nloB+4e
+	 dv8Jd39yVos2oKiHmyx/QkF1FvKcMkuGB7U/HfNfuJYOYh6MPc9ki/GKgdDTYqOTI9+RP
+	 gDxTl9oLk7Qw5/7gD9X/nVq9AWmgM1Fppm0qcWzMHyBrQy4UxFYjLjpsppi1AIhqyKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796320168;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=AxxZ9npPE63M54Jdm+pmkrBQSZuwSnr8OqqAA0KQI9o=;
-	b=DlQLK9lmetQ57FLKvshj5pn72ezuf4DDVLtP/KSe3Qkqj5Rkrk6D0qISwYd/erY8svEp
-	 7b6mwsBHc0KGG9vTaoF3xw/TW+dLGwofurnj/xDHYvK8g8upjUZZ6fF/9tssILAbDB9Ns
-	 0y8gNyZG//lJIKzYVbbmk2EJWjbvwC+KD8caxj7u7T4eB4Y7rXlmk6BKOy5Xb0D0EEhYN
-	 I1/wD7cevZ8/XS4gaEWBb6hvVa430gcAkYtlBVUtEPYsfQGF9ZKkFFDafqxMmVmP1DO9J
-	 p9FsV1jsG8hcwmVH6aU2EIf1N7tptmBBTpfZK9HBjZdO869CHICaIFUGWp/lO8aA9Zw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796322416;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=mvDJ4eBVE2HO8VRrQZnMKX6ipreCNaZ92Ao9d46hd8A=;
+	b=gVXNQtniRCNE0XV7TkWlE4/ETWZZjAbX3sVq+isAO/kjSUP8Pcg1JdCDJY79mh2qB4Ov
+	 Ni9f5hUAX5Xq8cLZXef75rUU27IOCQfE5r0FIgjHYzfxdOHtcHiBFk/Cyzi1R1YhV+kyT
+	 aqXuu5GZOLm4tHWXHIdqIl/FhD7fPCGQQWa9rn1Z9SKH6//WqKHM1Me8xwnhS5n2iK/Fl
+	 S8nH6Sn3TyL0yEPm5QKyprWfxfFms5fSEqLpEcXv9XnuGdoyX4Vs+zYgg4M0Qc02P+3kK
+	 dwsh8k2EQ3uDw6N8+pxhdou1WY0WFYbo/7iwABpHT06HAYiJWk43Hsmj5stO6252GzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TRRuLuEy;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--tarunsahu.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="OcJGK/E4";
+	arc=none smtp.remote-ip=209.85.221.70
+Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com [209.85.221.70])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C731D606A683
-	for <kvmarm@lists.linux.dev>; Thu,  3 Dec 2026 17:49:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22FB9606A330
+	for <kvmarm@lists.linux.dev>; Thu,  3 Dec 2026 18:26:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22FB9606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--tarunsahu.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TRRuLuEy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EFF171F000C1;
-	Thu,  3 Dec 2026 17:49:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796320168;
-	bh=AxxZ9npPE63M54Jdm+pmkrBQSZuwSnr8OqqAA0KQI9o=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=TRRuLuEyBXtRw+x/mNrkqbrf7737gh0JnAa8TgqsmAkp+yCrW9uo+av+I70nmaHB1
-	 4Zg5CV4hRlU7SZtKYGGqCFqUx7umoZ2/wfcVCpEQjX2UlVKuYiUKXD8kUzV93twrOm
-	 1dMJ/r1OF0XHXlitGF4ocfaUvgUHhMWOmK0fnzFFDyJAo0AaXWYqe3ro7LKX1HW+el
-	 bZu+m21kGi1E2yH7t3zh+Tn6wDvQY9K2val+H5LLrNVSsKX5XwT5GM67LyfBsVEq8n
-	 kNZcdHE7hBdLOze9vxIpfVmMTkaPC0zDYx+9crmXFU77mbEV6leYzGc8E7HzaFhLHj
-	 M8PhSuDFOyytQ==
-Message-ID: <sashiko-outbox-248304@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 20/24] KVM: arm64: Add __pkvm_host_split_guest HVC
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Vincent Donnefort" <vdonnefort@google.com>, kvmarm@lists.linux.dev
-Cc: "Oliver Upton" <oupton@kernel.org>, "Marc Zyngier" <maz@kernel.org>
-In-Reply-To: <20261203115209.1690207-21-vdonnefort@google.com>
-References: <20261203115209.1690207-1-vdonnefort@google.com>
- <20261203115209.1690207-21-vdonnefort@google.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 17:49:27 +0000
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OcJGK/E4
+Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-4aa0500c979so98373f8f.2
+        for <kvmarm@lists.linux.dev>; Thu, 03 Dec 2026 10:26:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796322414; x=1796927214; darn=lists.linux.dev;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=mvDJ4eBVE2HO8VRrQZnMKX6ipreCNaZ92Ao9d46hd8A=;
+        b=OcJGK/E4dBB/Zft0NrOH07AUdrm6BfTEdzLt3vSm5Ph5GOMHJDewbkDN23nnSQSjx8
+         DD4zpMbUC2W+ijT0WzkN996RL5OOo23WLbi7dYwECTehVxpG9lOk/wCX7Vf3ucib3xQl
+         iEbbsNhC/um0nl5kMgGyC/xlQuWNpYUmdrvAxeM4tsS6sKb9MiYZRWFoaCOTztLMHIp0
+         pXmunJ8fvi+26nM23M/ZKLhy4g32V7FBbqHaWsW6iUkFbeQ8rmMZjEMb1BFSMJBq7D9V
+         9sRYsJCbF1AzjVZ79pHpnU+z8b1+1zR58sHNH26B/DpudV9Gg1LtApFefRXB/I7zu4Az
+         YNZQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796322414; x=1796927214;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=mvDJ4eBVE2HO8VRrQZnMKX6ipreCNaZ92Ao9d46hd8A=;
+        b=fy53TzYWoT1k/oZUVxCQILGP4RgNH+3J8gsvUjQl+PwuH4ZaKoPx12kSq2z1SMOYpr
+         N5I+PkZz9PH7sG9UGkhHFZNbu7QweAc2kkkNKpcGudD4oiQW2qRg6vvHXTQbulzyNly4
+         FxRv/wrWSDImmNsUXcAY+RxSB6AVRv1U37ZjQAMBdi9vbyXURjXdnLkmVSmCvJCnZfZ6
+         Wiw52YdIH3NVGUcoxIg9gkqN8d+xBbf6Bga20n3+pjQ+aZvvlCwhL6WT/du0tQ4+6LOC
+         acNi/qJMogcOtyTfcnwhpaW2PbHf6TEn5KKgbRjELs7ZQot5XLl8K4XCGOGTcJlAt2Xm
+         dU8A==
+X-Forwarded-Encrypted: i=1; AL+hErHuL7H4PtLgZqP7DGS64xLoUiAQaFXN/adtAGTcQ7FQBtk+mGbzdhshrfHxYFYiQ2yEpQBiRFg=@lists.linux.dev
+X-Gm-Message-State: APuU4Z/7/141h6etxYym9W+iqMvOxvlgm56EFjSKqA+hcRUlEU/LC5PC
+	ZI/oX04WoefjVkAwQIulp4+VEoSeb5VqIKoR29i7yAkB0JKT0uYge9YqZLF/97rP/tSqSkxGIO6
+	kQBcH5XmpBog89WuFPg==
+X-Received: from wrhm4.prod.google.com ([2002:a05:6000:1804:b0:4b8:1610:67ea])
+ (user=tarunsahu job=prod-delivery.src-stubby-dispatcher) by
+ 2002:adf:e014:0:10b0:48f:bcdf:6f7d with SMTP id ffacd0b85a97d-4abb3c37b20mr66869884f8f.34.1796322414143;
+ Thu, 03 Dec 2026 10:26:54 -0800 (PST)
+Date: Thu, 03 Dec 2026 18:26:53 +0000
+In-Reply-To: <20261115203413.eaa54fcba43adc22@chrisdown.name>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -59,117 +77,69 @@ List-Subscribe: <mailto:kvmarm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
+Mime-Version: 1.0
+References: <20261110050202.529473-1-tarunsahu@google.com> <20261110050202.529473-15-tarunsahu@google.com>
+ <20261115203413.eaa54fcba43adc22@chrisdown.name>
+Message-ID: <9huza4mmnrte.fsf@tarunix.c.googlers.com>
+Subject: Re: [PATCH v4 14/19] liveupdate: Add feature header to struct luo_flb_ser
+From: tarunsahu@google.com
+To: Chris Down <chris@chrisdown.name>
+Cc: Pasha Tatashin <pasha.tatashin@soleen.com>, Mike Rapoport <rppt@kernel.org>, robin.murphy@arm.com, 
+	maz@kernel.org, will@kernel.org, David Matlack <dmatlack@google.com>, 
+	Alexander Graf <graf@amazon.com>, seanjc@google.com, jgg@nvidia.com, loganodell@google.com, 
+	arnd@arndb.de, dwmw2@infradead.org, baolu.lu@linux.intel.com, 
+	Bjorn Helgaas <bhelgaas@google.com>, oupton@kernel.org, alex@shazbot.org, 
+	gle.com@google.com, pbonzini@redhat.com, 
+	Andrew Morton <akpm@linux-foundation.org>, kevin.tian@intel.com, joro@8bytes.org, 
+	kvmarm@lists.linux.dev, linux-pci@vger.kernel.org, 
+	Pratyush Yadav <pratyush@kernel.org>, kexec@lists.infradead.org, kvm@vger.kernel.org, 
+	iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
+	skhawaja@google.com, sagis@google.com, linux-arch@vger.kernel.org, 
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Low] KVM: arm64: __pkvm_host_split_guest() skips guest page state
-  check
-- [Low] KVM: arm64: left-shift overflow on inputs in
-  __pkvm_host_split_guest()
-- [Low] KVM: arm64: premature mc->nr_pages check in
-  __pkvm_host_split_guest()
---
+Chris Down <chris@chrisdown.name> writes:
 
-commit c0a936c062694cf8e366e1ea2cfe5c0af145f622
-Author: Vincent Donnefort <vdonnefort@google.com>
+> Hi Tarun,
+>
+> Tarun Sahu writes:
+>>+	for (u64 i = 0; i < fh->header_ser->count;
+>>+	     i++, fhdr = (void *)fhdr + fhdr->size) {
+>>+		struct luo_flb_ser *ser;
+>>+
+>>+		err = kho_ser_validate(fhdr, luo_flb_ser);
+>>+		if (err)
+>>+			return err;
+>
+> I think there's a problem with returning this error as it is. For an
+> unknown required feature kho_ser_validate() returns -EOPNOTSUPP, but
+> callers of liveupdate_flb_get_incoming() already take -EOPNOTSUPP to mean
+> that live update is disabled. pci_liveupdate_flb_get_incoming() returns
+> NULL for it, so instead of panicking, PCI carries on as if nothing was
+> preserved, even though those devices may still be doing DMA.
 
-KVM: arm64: Add __pkvm_host_split_guest HVC
+That's good point. After looking at the error tabe, Does -EPROTO sounds
+good when kho_ser_validate fails?
 
-This commit adds the __pkvm_host_split_guest host hypercall and its EL2
-implementation to split a PMD block mapping in a protected VM's stage-2
-page table along with the corresponding host stage-2 GFN metadata.
+>
+>  From a quick test with an outgoing kernel hacked to set an unknown
+> required bit on its luo_flb_ser entries, that is what happens after the
+> kexec, in that the PCI FLB is never retrieved and boot carries on.
+>
+> Could you validate the entries once in luo_flb_setup_incoming() instead?
+> They are all written with the same header by luo_flb_serialize(), so
+> there's no need to check them on every lookup. Going by the code, a
+> failure there would panic through luo_restore_fail(), like a bad
+> luo_flb_header_ser already does. If the per-entry headers end up going
+> away as David suggested, then this check goes away with them, of course.
+>
+As per the recent decision, collection entries will not have their own
+header instead they will rely on their parents header. And this
+validation per entry will be dropped.
 
-> diff --git a/arch/arm64/kvm/hyp/nvhe/mem_protect.c b/arch/arm64/kvm/hyp/n=
-vhe/mem_protect.c
-> index d94e1d94d9953..118f92472299d 100644
-> --- a/arch/arm64/kvm/hyp/nvhe/mem_protect.c
-> +++ b/arch/arm64/kvm/hyp/nvhe/mem_protect.c
+Thanks
+Tarun
 
-[ ... ]
-
-> @@ -1783,6 +1831,55 @@ int __pkvm_host_mkyoung_guest(u64 gfn, struct pkvm=
-_hyp_vcpu *vcpu)
->  	return 0;
->  }
-> =20
-> +int __pkvm_host_split_guest(u64 gfn, u64 nr_pages, struct pkvm_hyp_vcpu =
-*vcpu)
-> +{
-> +	struct kvm_hyp_memcache *mc =3D &vcpu->vcpu.arch.stage2_mc;
-> +	struct pkvm_hyp_vm *vm =3D pkvm_hyp_vcpu_to_hyp_vm(vcpu);
-> +	u64 size =3D nr_pages << PAGE_SHIFT;
-> +	u64 ipa =3D hyp_pfn_to_phys(gfn);
-> +	kvm_pte_t pte, *table;
-> +	phys_addr_t phys;
-> +	s8 level;
-> +	int ret;
-> +
-> +	if (!mc->nr_pages)
-> +		return -ENOMEM;
-
-[Severity: Low]
-Is this upfront mc->nr_pages check needed here?  Checking it before
-validating the arguments and guest PTE returns -ENOMEM instead of
--EINVAL, -ENOENT, or -E2BIG when stage2_mc is empty, and also rejects
-the split even when vm->pool already has free pages.
-
-Since kvm_pgtable_stage2_create_unlinked() allocates before either page
-table is modified, and guest_s2_zalloc_page() tries vm->pool before
-falling back to stage2_mc, dropping this check would preserve error
-precedence and allow reusing pooled pages.
-
-> +
-> +	if (size !=3D PMD_SIZE || !IS_ALIGNED(ipa, PMD_SIZE))
-> +		return -EINVAL;
-
-[Severity: Low]
-Can the left shifts on nr_pages and gfn silently truncate out-of-range
-host HVC inputs?  Non-zero bits in the upper PAGE_SHIFT bits wrap
-modulo 2^64, allowing invalid arguments to pass these checks and split
-an aliased PMD block instead of returning -EINVAL.
-
-Comparing nr_pages directly against PMD_SIZE >> PAGE_SHIFT (as in
-__guest_check_transition_size()) and checking hyp_phys_to_pfn(ipa) =3D=3D g=
-fn
-would avoid the truncation.
-
-> +
-> +	level =3D KVM_PGTABLE_LAST_LEVEL - 1;
-> +
-> +	host_lock_component();
-> +	guest_lock_component(vm);
-> +
-> +	ret =3D get_valid_guest_pte(vm, ipa, size, &pte, &phys);
-> +	if (ret)
-> +		goto unlock;
-> +
-> +	table =3D kvm_pgtable_stage2_create_unlinked(&vm->pgt, kvm_pte_to_phys(=
-pte), level,
-> +						   kvm_pgtable_stage2_pte_prot(pte),
-> +						   mc, true);
-> +	if (IS_ERR(table)) {
-> +		ret =3D PTR_ERR(table);
-> +		goto unlock;
-> +	}
-> +
-> +	ret =3D host_stage2_try(host_stage2_split_gfn_meta, phys, ipa, size, vm=
-);
-
-[Severity: Low]
-Should __pkvm_host_split_guest() verify that guest_get_page_state(pte, ipa)
-is PKVM_PAGE_OWNED before allocating the unlinked table and calling
-host_stage2_split_gfn_meta()?
-
-For a PMD block in PKVM_PAGE_SHARED_OWNED state, __pkvm_guest_share_host()
-leaves a valid PMD in both vm->pgt and host_mmu.pgt.  Passing that valid
-host PTE from host_stage2_split_gfn_meta() to host_stage2_decode_gfn_meta()
-hits WARN_ON(kvm_pte_valid(pte)) and panics EL2.
-
-Today only __pkvm_ownership_selftest() shares a PMD_SIZE block from a
-protected VM, so this is host-kernel-only for now, but checking the guest
-page state first avoids the EL2 panic and prevents it from becoming
-guest-triggerable once huge-page guest memshare is enabled.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203115209.1690=
-207-1-vdonnefort@google.com?part=3D20
+> Thanks!
+>
+> Chris
