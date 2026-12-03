@@ -1,92 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796303216;
-	b=z1L9r+GP7lWIzskO+TRbSPlh7cPnoVI3dr+jFN9rDtaHlGj60ZY3YtkV2o2gdOiVlyAh
-	 dIfnPh7WP2H/xNP1Vg+n8CTTDyJBh9uAKHylQ3iJPznV3hdKpYa0VpLDIVzVXE9oPBUaI
-	 or2c9CEfDP3mpxlqk3iR0soyR/kgqbL8P0+CkWFLKS4fh71I8b1Y3sC2SAu0hGIo5nZSL
-	 h+OLNJYIbITvAR/xSpZRcewbDbsTlHI8UWG27dSpm4VJ6yoTZtZeeSeJkJPpSU8xJaaf7
-	 qbcE5GF/xRF3/R3HZbfxTxePqoy6SFLwo6pNIdwhukMeqm3GuInAqb7Qyzxyg6xWWIA==
+	t=1796303611;
+	b=YFq1NTLd67HV98Da1szI6J23g0xRio2VH7i5YEY/GQS2lwYQxF6AfyRateU8qeN5dDuw
+	 0hzZ/QFT3STiuAReyWfKcP9POatatuS0hYBjtO+wwaNAqFFp55alMWKVwpbEYHrSDvGJb
+	 tuGinHmWmwoXQFYydHYDC/qq2Nij6z5m1ss91XVlTT+jhEK+SJUNDVp7u1IH5W7koF/44
+	 9Cn1QeZjuz2zUdufJ+e6NsOTKChxcdhZoEiC62Ah1nvN+zNcfDlAz271tHM77WmOcA2ZB
+	 WolkRd5BlIbLK67eHj/laRYpri6QEZUlc8t96UTR4z0A7srrS35EtukDYh++jalM7xg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796303216;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:X-TM-AS-GCONF:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=SZlCXqeNGWTfrAK8hXmJO8teqLNglhwE7R8tktu7Y+A=;
-	b=o1piNAyQMYK8ipJsB03K94aJ5XqRy/YNu0nWQ2cfm3DLVak8RZ0BDQ4aHra6j3lRGal8
-	 LzN5Bwdz+8Ku+YryF1Zu9WRKKD62RRIMuvmItZjQZUqkDMwIdX/n7QSfprEbV88SCjnBz
-	 i8oXhzwhumo/EUk11bF+HEkDmtlNl/J1E2sUSe7OLIEwrCXUFq9fpCCJ92bkk5PYOouMs
-	 m/rcdLjy0ntp5JsGkkxQeo9TgNKxBFFLQPsAF54RESjrYZgb51kqO2UcFbDmYWdRWqvWD
-	 1vRnEPmBCd6nVxLLhQWGb85nxWgKb2CvNlP0YuW4kNpHgTqgGJpxFjWKhTZFxrJ00Ag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796303611;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 Content-Language:From:In-Reply-To:Content-Transfer-Encoding:
+	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
+	 X-CMS-RootMailID:References;
+	bh=JaYo9ESGT9lUrYa+nuqn/scUpo1lr9JxmKtDNueSu0Q=;
+	b=jBluq15gv4IOHCIEiXzI5dRXr2/0TkDnlBBBuVXFcpHxvumHPH3WImyhNE8ariohJuwN
+	 swVWnrHg/8YTfEs2N0BRkPauoPNUgtyPviDkgDBHJric1+MSzDqJ3a5lGnVydtFVLaMLm
+	 zezDqmVtyNNdxCN8ibrQSwo2CVvopT0BYcpRCrZHO3kZCG6o6JJLIYAYq5M+TWFnZ2w7M
+	 W8v+qMRUumI//8c8WxmQy3MvQlLEE7/3kLrtITlmxaiiMeg+y1WQLpfXkDQZAvP1cxYXB
+	 CpeUGL3P5lg3r/7SQ5jlLTDZ99SU5RgIOn1kNBydcitovtA64TXPZ5hYQP/xUgEaDiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=DjVBsy7C;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=FOPuJOA2;
+	arc=none smtp.remote-ip=210.118.77.12
+Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E4BE606A32C;
-	Thu,  3 Dec 2026 13:06:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E4BE606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B85FC606A32C;
+	Thu,  3 Dec 2026 13:13:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B85FC606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=DjVBsy7C
-Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3AYviT3132126;
-	Thu, 3 Dec 2026 13:06:51 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=SZlCXq
-	eNGWTfrAK8hXmJO8teqLNglhwE7R8tktu7Y+A=; b=DjVBsy7CnT++cFMNVS3tm6
-	DwhmT2vosTmyaGNQjeqIeAe5s4xzbWfMq8weFpONsExFAg6PvzUx70rFz44lFrvi
-	LamtkUlGHLSvwZPxby7krI1KpNqWkR8sFaeB1jkcBtZWnrih/iQdPN8VnapdGtef
-	Ix9beEKgKAoXG9KUwDUdLl1IzBlnV87NCjDr8NammsP5vLhyBbebyyT0GiU5hJ6R
-	63ZZ0H7j8WNZqGEMVr3m9aFW+n954wwRf/b4SPl+buyuXQ6wVdEYs3Zx2ZdqZekh
-	ABNDjhJ3qlNzIcPRPgTTea/3Cx2G2W7KV+jzdbK/qlFFK2MoIjUx3SVjoPmmtsBw
-	==
-Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jan7uvyqe-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 03 Dec 2026 13:06:50 +0000 (GMT)
-Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3AJKJj289311;
-	Thu, 3 Dec 2026 13:06:50 GMT
-Received: from smtprelay02.fra02v.mail.ibm.com ([9.218.2.226])
-	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jb5a1gux5-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Thu, 03 Dec 2026 13:06:50 +0000 (GMT)
-Received: from smtpav03.fra02v.mail.ibm.com (smtpav03.fra02v.mail.ibm.com [10.20.54.102])
-	by smtprelay02.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B3D6kmD56295914
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Thu, 3 Dec 2026 13:06:46 GMT
-Received: from smtpav03.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 4D2832004B;
-	Thu,  3 Dec 2026 13:06:46 +0000 (GMT)
-Received: from smtpav03.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 22D7F20040;
-	Thu,  3 Dec 2026 13:06:46 +0000 (GMT)
-Received: from osiris (unknown [9.68.29.29])
-	by smtpav03.fra02v.mail.ibm.com (Postfix) with ESMTPS;
-	Thu,  3 Dec 2026 13:06:46 +0000 (GMT)
-Date: Thu, 3 Dec 2026 14:06:44 +0100
-From: Steffen Eiden <seiden@linux.ibm.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, linux-s390@vger.kernel.org,
-        Oliver Upton <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>,
-        Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
-        Alexander Gordeev <agordeev@linux.ibm.com>,
-        Christian Borntraeger <borntraeger@linux.ibm.com>
-Subject: Re: [PATCH v4 10/25] KVM: arm64: Share system register code with s390
-Message-ID: <20261203130644.97472-A-seiden@linux.ibm.com>
-References: <20261127-sysreg-v4-0-a6318d18aab5@linux.ibm.com>
- <20261127-sysreg-v4-10-a6318d18aab5@linux.ibm.com>
- <sashiko-outbox-237571@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=FOPuJOA2
+Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
+	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261203131327euoutp0269651030c3c48ccf1420ffb435e2df06~twJ0isGSr1917619176euoutp02G;
+	Thu,  3 Dec 2026 13:13:27 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261203131327euoutp0269651030c3c48ccf1420ffb435e2df06~twJ0isGSr1917619176euoutp02G
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1796303607;
+	bh=JaYo9ESGT9lUrYa+nuqn/scUpo1lr9JxmKtDNueSu0Q=;
+	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
+	b=FOPuJOA2ubCcICSb8mzurJdXV5UhWhtIpI/luSIA5bQ0AAY/4jPxfGa3H37FxIbRd
+	 lq068i8dtS6cZmEHRfffLeiZplyONIaw8vHXEdj0lRJ+yInMKOn0Hp6fgYC6AtjAFK
+	 1r6WgT4UTMzC1KjprmZ9kZmOJLyQKlcf9rSHJznc=
+Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
+	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
+	20261203131327eucas1p1c2a7bc05113edd5464dbb44162b75322~twJ0S7rWL1909219092eucas1p1P;
+	Thu,  3 Dec 2026 13:13:27 +0000 (GMT)
+Received: from [106.210.134.192] (unknown [106.210.134.192]) by
+	eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
+	20261203131322eusmtip289d153dc65ddb108a15136dfaa8a2cab~twJvagisF2363823638eusmtip2T;
+	Thu,  3 Dec 2026 13:13:21 +0000 (GMT)
+Message-ID: <c70f20e8-ae51-490f-b85a-03dc73acb930@samsung.com>
+Date: Thu, 3 Dec 2026 14:13:21 +0100
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -96,91 +64,330 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
+User-Agent: Betterbird (Windows)
+Subject: Re: [PATCH v11 15/23] dma-contiguous: Derive shared alignment from
+ DMA attributes
+To: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
+	linux-coco@lists.linux.dev
+Cc: Andrew Morton <akpm@linux-foundation.org>, Catalin Marinas
+	<catalin.marinas@arm.com>, =?UTF-8?Q?Christian_K=C3=B6nig?=
+	<christian.koenig@amd.com>, Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel
+	<joro@8bytes.org>, Marc Zyngier <maz@kernel.org>, Robin Murphy
+	<robin.murphy@arm.com>, Steven Price <steven.price@arm.com>, Sumit Semwal
+	<sumit.semwal@linaro.org>, Suzuki K Poulose <suzuki.poulose@arm.com>, Will
+	Deacon <will@kernel.org>, "T.J. Mercier" <tjmercier@google.com>, Madhavan
+	Srinivasan <maddy@linux.ibm.com>, Heiko Carstens <hca@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>, Sven Schnelle
+	<svens@linux.ibm.com>, Dave Hansen <dave.hansen@linux.intel.com>, Kiryl
+	Shutsemau <kas@kernel.org>, Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>, Ingo
+	Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, Haiyang Zhang
+	<haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>, Dexuan Cui
+	<decui@microsoft.com>, Andy Lutomirski <luto@kernel.org>, Peter Zijlstra
+	<peterz@infradead.org>, Alexander Gordeev <agordeev@linux.ibm.com>, Gerald
+	Schaefer <gerald.schaefer@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
+	x86@kernel.org, dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+	linaro-mm-sig@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
+	linux-media@vger.kernel.org, linux-mm@kvack.org, kvmarm@lists.linux.dev,
+	patches@lists.linux.dev
+Content-Language: en-US
+From: Marek Szyprowski <m.szyprowski@samsung.com>
+In-Reply-To: <20261202095446.2029567-16-aneesh.kumar@kernel.org>
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-237571@kernel.org>
-X-TM-AS-GCONF: 00
-X-Authority-Analysis: v=2.4 cv=Vvy2kO2n c=1 sm=1 tr=0 ts=6b11696b cx=c_pps
- a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
- a=8nJEP1OIZ-IA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VwQbUJbxAAAA:8
- a=c92rfblmAAAA:8 a=VnNF1IyMAAAA:8 a=eeWqwkmxeoLAeJay37IA:9 a=3ZKOabzyN94A:10
- a=wPNLvfGTeEIA:10 a=GvGzcOZaWPEFPQC_NcjD:22
-X-Proofpoint-GUID: K2gRX-WFqfYum8EvwOvm5JgG2TwMJlwE
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA1MiBTYWx0ZWRfX5j2AaNM88cL5
- 2YYyzCIqAloyZGWkcD6kPdZ0OGYfwVY4YW9i4SLHNd3O0yQEHnC87wVfEnkoiIWvsLqcVC28PxS
- cywJ39cpXFwt6Ac8ZKD7MubqQWUBYMg=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA1MiBTYWx0ZWRfX4yJtIdMAdf+o
- 535QlSQRD+ZZWYH1qA2wZSrVYswyTmDYhsQnajeO6721jsNSvz5QO7TfKk3EtSBVbsTsqYZg8HB
- lOs/5GdGmBdUYgGKFHL65RKi8ggvswZwg1t+mpfAhgL5cGVTDPL4dYB8PiK//tclJydY0FqyC1v
- ysI+S70CQJ9wMrgzQWdTLCI/fagiLp+nuGj8giLgwvmnTZuMkn8AOrrjjzXC3FGiVkNPuJc1fez
- ymgzg2nKC0TL97Dnt5zV+pS5UgaTFoxRkwl8tpCWnMUVzvkfCL88/4SHGqgbpV8UCvZ6jBrfrjn
- S8/WyRFYvd7ZMOiLwkv3YyG4Aj4N++WXShsiTajKvyDRH/nQshdOT1BeCmZjaxZOwhdveda0hLr
- CHkCnV9HaFumHVGjqVu11UghZuBD/S97cSONlpdHoxdqazc3cjvP9cGsT9jdt0PMWj+RcsvR6Wn
- DHvuii2YPK4FIu6EvEA==
-X-Proofpoint-ORIG-GUID: K2gRX-WFqfYum8EvwOvm5JgG2TwMJlwE
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-03_03,2026-12-02_07,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 adultscore=0 priorityscore=1501 spamscore=0 impostorscore=0
- phishscore=0 clxscore=1015 lowpriorityscore=0 suspectscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612030052
+X-CMS-MailID: 20261203131327eucas1p1c2a7bc05113edd5464dbb44162b75322
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-RootMTR: 20261202095833eucas1p2ce446fc9ff49bb38124133a1604e4e2d
+X-EPHeader: CA
+X-CMS-RootMailID: 20261202095833eucas1p2ce446fc9ff49bb38124133a1604e4e2d
+References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
+	<CGME20261202095833eucas1p2ce446fc9ff49bb38124133a1604e4e2d@eucas1p2.samsung.com>
+	<20261202095446.2029567-16-aneesh.kumar@kernel.org>
 
-On Fri, Nov 27, 2026 at 02:36:02PM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] KVM: arm64: piecemeal sys_regs.c sharing and mixed PAuth/SVE
->   changes
-> --
-> 
-> commit 674857ecf2e2398c1a40ecd629858a2ef61bc1be
-> Author: Steffen Eiden <seiden@linux.ibm.com>
-> 
-> KVM: arm64: Share system register code with s390
-> 
-> This commit wraps selected system register helpers, pointer authentication
-> checks, and SVE register definitions in ARM64_S390_COMMON guards so they
-> can be compiled into the s390 KVM implementation for arm64 guests.
-> 
-
-...
-
-> 
-> [Severity: Medium]
-> As reported by Marc Zyngier on v2 [1], why does this patch slice
-> arch/arm64/kvm/sys_regs.c into nine scattered ARM64_S390_COMMON blocks
-> instead of sharing the file and sys_reg_descs as a whole through state
-> access indirection?
+On 02.12.2026 10:54, Aneesh Kumar K.V (Arm) wrote:
+> Confidential-computing shared DMA allocations require CMA backing memory
+> to be aligned to the architecture shared-memory granule. Passing explicit
+> alignment orders through the DMA allocation stack exposes this derived
+> constraint to callers and requires separate preferred and mandatory values.
 >
+> The DMA core already records whether an allocation needs shared backing in
+> __DMA_ATTR_ALLOC_CC_SHARED. Pass allocation attributes to the DMA-contiguous
+> entry points and derive the mandatory alignment there before calling CMA.
+> Preserve the existing alignment clamping for ordinary allocations, while
+> rejecting shared allocations whose granule exceeds CONFIG_CMA_ALIGNMENT so
+> callers can fall back to the page allocator.
 
-Sharing the table is not possible at this point in time. s390 does not
-have all the required infrastructure available. But we will be able to
-share this in the future. 
+Do we really need to pass the information about required alignment to every
+low-level allocator? I think that all low-level allocator obey the common rule
+that the buffer is aligned to the nearest power-of-2 larger/equal to the
+requested size.
+
+IMHO it would be much easier to ensure that the caller simply aligns the
+requested buffer sizeÂ to the shared-memory granule size?
 
 
-> Leaving sys_reg_descs, kvm_reset_sys_regs(), kvm_handle_sys_reg(),
-> arm64_check_features(), and finalize_sys_regs() outside the shared sections
-> causes commit "KVM: s390: arm64: Implement arm system register managing
-> infrastructure" to duplicate the architectural system register table and
-> core handling logic in arch/s390/kvm/arm64/sys_regs.c.
+> Cc: Robin Murphy <robin.murphy@arm.com>
+> Cc: Will Deacon <will@kernel.org>
+> Cc: Marek Szyprowski <m.szyprowski@samsung.com>
+> Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
+> ---
+>  arch/arm/mm/dma-mapping.c   |  5 ++--
+>  drivers/iommu/dma-iommu.c   |  2 +-
+>  include/linux/dma-map-ops.h |  9 +++----
+>  kernel/dma/contiguous.c     | 47 ++++++++++++++++++++++++++++---------
+>  kernel/dma/direct.c         |  2 +-
+>  kernel/dma/ops_helpers.c    |  2 +-
+>  kernel/dma/pool.c           |  2 +-
+>  kernel/kexec_file.c         |  3 ++-
+>  8 files changed, 50 insertions(+), 22 deletions(-)
 >
+> diff --git a/arch/arm/mm/dma-mapping.c b/arch/arm/mm/dma-mapping.c
+> index fb2eb0ed7bb8..22888880b832 100644
+> --- a/arch/arm/mm/dma-mapping.c
+> +++ b/arch/arm/mm/dma-mapping.c
+> @@ -398,7 +398,8 @@ static void *__alloc_from_contiguous(struct device *dev, size_t size,
+>  	struct page *page;
+>  	void *ptr = NULL;
+>  
+> -	page = dma_alloc_from_contiguous(dev, count, order, gfp & __GFP_NOWARN);
+> +	page = dma_alloc_from_contiguous(dev, count, order, 0,
+> +					 gfp & __GFP_NOWARN);
+>  	if (!page)
+>  		return NULL;
+>  
+> @@ -866,7 +867,7 @@ static struct page **__iommu_alloc_buffer(struct device *dev, size_t size,
+>  		unsigned long order = get_order(size);
+>  		struct page *page;
+>  
+> -		page = dma_alloc_from_contiguous(dev, count, order,
+> +		page = dma_alloc_from_contiguous(dev, count, order, 0,
+>  						 gfp & __GFP_NOWARN);
+>  		if (!page)
+>  			goto error;
+> diff --git a/drivers/iommu/dma-iommu.c b/drivers/iommu/dma-iommu.c
+> index 78742aeba932..2d2781910740 100644
+> --- a/drivers/iommu/dma-iommu.c
+> +++ b/drivers/iommu/dma-iommu.c
+> @@ -1646,7 +1646,7 @@ static void *iommu_dma_alloc_pages(struct device *dev, size_t size,
+>  	struct page *page = NULL;
+>  	void *cpu_addr;
+>  
+> -	page = dma_alloc_contiguous(dev, alloc_size, gfp);
+> +	page = dma_alloc_contiguous(dev, alloc_size, gfp, 0);
+>  	if (!page) {
+>  		cpu_addr = alloc_pages_exact_nid(node, alloc_size, gfp);
+>  		if (!cpu_addr)
+> diff --git a/include/linux/dma-map-ops.h b/include/linux/dma-map-ops.h
+> index afaf2c12189b..7a83942a10f3 100644
+> --- a/include/linux/dma-map-ops.h
+> +++ b/include/linux/dma-map-ops.h
+> @@ -99,10 +99,11 @@ int __init dma_contiguous_reserve_area(phys_addr_t size, phys_addr_t base,
+>  		phys_addr_t limit, struct cma **res_cma, bool fixed);
+>  
+>  struct page *dma_alloc_from_contiguous(struct device *dev, size_t count,
+> -				       unsigned int order, bool no_warn);
+> +		unsigned int order, unsigned long attrs, bool no_warn);
+>  bool dma_release_from_contiguous(struct device *dev, struct page *pages,
+>  				 int count);
+> -struct page *dma_alloc_contiguous(struct device *dev, size_t size, gfp_t gfp);
+> +struct page *dma_alloc_contiguous(struct device *dev, size_t size,
+> +				  gfp_t gfp, unsigned long attrs);
+>  void dma_free_contiguous(struct device *dev, struct page *page, size_t size);
+>  
+>  void dma_contiguous_early_fixup(phys_addr_t base, unsigned long size);
+> @@ -125,7 +126,7 @@ static inline int dma_contiguous_reserve_area(phys_addr_t size,
+>  	return -ENOSYS;
+>  }
+>  static inline struct page *dma_alloc_from_contiguous(struct device *dev,
+> -		size_t count, unsigned int order, bool no_warn)
+> +		size_t count, unsigned int order, unsigned long attrs, bool no_warn)
+>  {
+>  	return NULL;
+>  }
+> @@ -136,7 +137,7 @@ static inline bool dma_release_from_contiguous(struct device *dev,
+>  }
+>  /* Use fallback alloc() and free() when CONFIG_DMA_CMA=n */
+>  static inline struct page *dma_alloc_contiguous(struct device *dev, size_t size,
+> -		gfp_t gfp)
+> +		gfp_t gfp, unsigned long attrs)
+>  {
+>  	return NULL;
+>  }
+> diff --git a/kernel/dma/contiguous.c b/kernel/dma/contiguous.c
+> index 90937dc7c627..cb777c71ee38 100644
+> --- a/kernel/dma/contiguous.c
+> +++ b/kernel/dma/contiguous.c
+> @@ -39,6 +39,7 @@
+>  
+>  #include <asm/page.h>
+>  
+> +#include <linux/cc_shared.h>
+>  #include <linux/memblock.h>
+>  #include <linux/err.h>
+>  #include <linux/sizes.h>
+> @@ -357,19 +358,31 @@ int __init dma_contiguous_reserve_area(phys_addr_t size, phys_addr_t base,
+>   * dma_alloc_from_contiguous() - allocate pages from contiguous area
+>   * @dev:   Pointer to device for which the allocation is performed.
+>   * @count: Requested number of pages.
+> - * @align: Requested alignment of pages (in PAGE_SIZE order).
+> + * @align: Preferred alignment of pages (in PAGE_SIZE order).
+> + * @attrs: DMA allocation attributes.
+>   * @no_warn: Avoid printing message about failed allocation.
+>   *
+>   * This function allocates memory buffer for specified device. It uses
+>   * device specific contiguous memory area if available or the default
+>   * global one. Requires architecture specific dev_get_cma_area() helper
+>   * function.
+> + *
+> + * The preferred alignment is capped at CONFIG_CMA_ALIGNMENT. The internal
+> + * shared-allocation attribute requires at least the architecture shared
+> + * granule alignment and fails if that exceeds the CMA alignment limit.
+>   */
+>  struct page *dma_alloc_from_contiguous(struct device *dev, size_t count,
+> -				       unsigned int align, bool no_warn)
+> +		unsigned int align, unsigned long attrs, bool no_warn)
+>  {
+> -	if (align > CONFIG_CMA_ALIGNMENT)
+> -		align = CONFIG_CMA_ALIGNMENT;
+> +	unsigned int required_align = 0;
+> +
+> +	if (attrs & __DMA_ATTR_ALLOC_CC_SHARED)
+> +		required_align = get_order(cc_shared_granule_size());
+> +
+> +	if (required_align > CONFIG_CMA_ALIGNMENT)
+> +		return NULL;
+> +
+> +	align = min(max(align, required_align), CONFIG_CMA_ALIGNMENT);
+>  
+>  	return cma_alloc(dev_get_cma_area(dev), count, align, no_warn);
+>  }
+> @@ -390,10 +403,9 @@ bool dma_release_from_contiguous(struct device *dev, struct page *pages,
+>  	return cma_release(dev_get_cma_area(dev), pages, count);
+>  }
+>  
+> -static struct page *cma_alloc_aligned(struct cma *cma, size_t size, gfp_t gfp)
+> +static struct page *cma_alloc_aligned(struct cma *cma, size_t size, gfp_t gfp,
+> +				      unsigned int align)
+>  {
+> -	unsigned int align = min(get_order(size), CONFIG_CMA_ALIGNMENT);
+> -
+>  	return cma_alloc(cma, size >> PAGE_SHIFT, align, gfp & __GFP_NOWARN);
+>  }
+>  
+> @@ -402,6 +414,7 @@ static struct page *cma_alloc_aligned(struct cma *cma, size_t size, gfp_t gfp)
+>   * @dev:   Pointer to device for which the allocation is performed.
+>   * @size:  Requested allocation size.
+>   * @gfp:   Allocation flags.
+> + * @attrs: DMA allocation attributes.
+>   *
+>   * tries to use device specific contiguous memory area if available, or it
+>   * tries to use per-numa cma, if the allocation fails, it will fallback to
+> @@ -412,8 +425,11 @@ static struct page *cma_alloc_aligned(struct cma *cma, size_t size, gfp_t gfp)
+>   * there is no need to waste CMA pages for that kind; it also helps reduce
+>   * fragmentations.
+>   */
+> -struct page *dma_alloc_contiguous(struct device *dev, size_t size, gfp_t gfp)
+> +struct page *dma_alloc_contiguous(struct device *dev, size_t size,
+> +				  gfp_t gfp, unsigned long attrs)
+>  {
+> +	unsigned int required_align = 0;
+> +	unsigned int align = get_order(size);
+>  #ifdef CONFIG_DMA_NUMA_CMA
+>  	int nid = dev_to_node(dev);
+>  #endif
+> @@ -421,8 +437,17 @@ struct page *dma_alloc_contiguous(struct device *dev, size_t size, gfp_t gfp)
+>  	/* CMA can be used only in the context which permits sleeping */
+>  	if (!gfpflags_allow_blocking(gfp))
+>  		return NULL;
+> +
+> +	if (attrs & __DMA_ATTR_ALLOC_CC_SHARED)
+> +		required_align = get_order(cc_shared_granule_size());
+> +
+> +	if (required_align > CONFIG_CMA_ALIGNMENT)
+> +		return NULL;
+> +
+> +	align = min(max(align, required_align), CONFIG_CMA_ALIGNMENT);
+>  	if (dev->cma_area)
+> -		return cma_alloc_aligned(dev->cma_area, size, gfp);
+> +		return cma_alloc_aligned(dev->cma_area, size, gfp, align);
+> +
+>  	if (size <= PAGE_SIZE)
+>  		return NULL;
+>  
+> @@ -431,7 +456,7 @@ struct page *dma_alloc_contiguous(struct device *dev, size_t size, gfp_t gfp)
+>  		struct cma *cma = dma_contiguous_numa_area[nid];
+>  		struct page *page;
+>  		if (cma) {
+> -			page = cma_alloc_aligned(cma, size, gfp);
+> +			page = cma_alloc_aligned(cma, size, gfp, align);
+>  			if (page)
+>  				return page;
+>  		}
+> @@ -440,7 +465,7 @@ struct page *dma_alloc_contiguous(struct device *dev, size_t size, gfp_t gfp)
+>  	if (!dma_contiguous_default_area)
+>  		return NULL;
+>  
+> -	return cma_alloc_aligned(dma_contiguous_default_area, size, gfp);
+> +	return cma_alloc_aligned(dma_contiguous_default_area, size, gfp, align);
+>  }
+>  
+>  /**
+> diff --git a/kernel/dma/direct.c b/kernel/dma/direct.c
+> index 4d05817d6245..77ada1f92ca6 100644
+> --- a/kernel/dma/direct.c
+> +++ b/kernel/dma/direct.c
+> @@ -125,7 +125,7 @@ static struct page *__dma_direct_alloc_pages(struct device *dev, size_t size,
+>  	WARN_ON_ONCE(!PAGE_ALIGNED(size));
+>  
+>  	gfp |= dma_direct_optimal_gfp_mask(dev, &phys_limit);
+> -	page = dma_alloc_contiguous(dev, size, gfp);
+> +	page = dma_alloc_contiguous(dev, size, gfp, 0);
+>  	if (page) {
+>  		if (dma_coherent_ok(dev, page_to_phys(page), size) &&
+>  		    (allow_highmem || !PageHighMem(page)))
+> diff --git a/kernel/dma/ops_helpers.c b/kernel/dma/ops_helpers.c
+> index 5cdf3f60cf47..11453e5ee0d3 100644
+> --- a/kernel/dma/ops_helpers.c
+> +++ b/kernel/dma/ops_helpers.c
+> @@ -66,7 +66,7 @@ struct page *dma_common_alloc_pages(struct device *dev, size_t size,
+>  	struct page *page;
+>  	phys_addr_t phys;
+>  
+> -	page = dma_alloc_contiguous(dev, size, gfp);
+> +	page = dma_alloc_contiguous(dev, size, gfp, 0);
+>  	if (!page) {
+>  		void *va = alloc_pages_exact_nid(dev_to_node(dev), size, gfp);
+>  
+> diff --git a/kernel/dma/pool.c b/kernel/dma/pool.c
+> index 5e8cf12e8222..088149b99103 100644
+> --- a/kernel/dma/pool.c
+> +++ b/kernel/dma/pool.c
+> @@ -99,7 +99,7 @@ static int atomic_pool_expand(struct dma_gen_pool *dma_pool, size_t pool_size,
+>  		pool_size = 1 << (PAGE_SHIFT + order);
+>  		if (cma_in_zone(gfp))
+>  			page = dma_alloc_from_contiguous(NULL, 1 << order,
+> -							 order, false);
+> +							 order, 0, false);
+>  		if (!page)
+>  			page = alloc_pages(gfp | __GFP_NOWARN, order);
+>  	} while (!page && order-- > 0);
+> diff --git a/kernel/kexec_file.c b/kernel/kexec_file.c
+> index b668ce8d68ee..5bcba818f046 100644
+> --- a/kernel/kexec_file.c
+> +++ b/kernel/kexec_file.c
+> @@ -702,7 +702,8 @@ static int kexec_alloc_contig(struct kexec_buf *kbuf)
+>  	if (kbuf->image->type == KEXEC_TYPE_CRASH)
+>  		return -EPERM;
+>  
+> -	p = dma_alloc_from_contiguous(NULL, nr_pages, get_order(kbuf->buf_align), true);
+> +	p = dma_alloc_from_contiguous(NULL, nr_pages,
+> +				      get_order(kbuf->buf_align), 0, true);
+>  	if (!p)
+>  		return -ENOMEM;
+>  
 
-Some of this core handling logic needs to refer to s390 logic or we do
-not have the proper infrastructure in place.
+Best regards
+-- 
+Marek Szyprowski, PhD
+Samsung R&D Institute Poland
 
-> In addition, bundling kvm_has_full_ptr_auth() in arch/arm64/kvm/arm.c and
-> SVE helpers in arch/arm64/kvm/guest.c into this commit mixes unrelated
-> pointer authentication and SVE changes (including moving ARM64_S390_COMMON
-> markers added earlier in commit "KVM: arm64: Share arm64 code with s390")
-> with system register sharing.
-
-This would add more sharing commit churn than required.
-
-> 
-> [1] https://lore.kernel.org/r/87o6ehmkzz.wl-maz@kernel.org
-> 
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261127-sysreg-v4-0-a6318d18aab5@linux.ibm.com?part=10
