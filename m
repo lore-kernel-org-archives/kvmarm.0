@@ -1,71 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796324729;
-	b=GOalErVyErfChrD0CDMuv/IQOHw/M+LZcMtvzCtxpjhoy3plAO5Hy4FFamuu3aj6941W
-	 BmFTypd2CAXNA+AZviBDmU1XEIdmA/SJH760tRDvt934HWC6sRvZMtKyIuO5pOC+9Yxzg
-	 CMNNspkM02TWyCbH4xaFiopY+WmhTWFc1CTVDMKS5koFPAswqNXm4tU5+lMsldt52KAkb
-	 VCBgq3jgQ7yyvUHk8viL5F9eRHQ2KS3kzJSGGEuJtORN5PLIoYyWTAiJWKwxSq7oDjgfP
-	 /cbqGFrGa7Tyx5biokv7iwGTGEuTxYrrZYCqupEHdrytzi00EmWh6JGsOPWa0UyaM+g==
+	t=1796325182;
+	b=MEEqeQiS2KV6nIBvJow0FThEYGTJlKBlUh+fWspnnuqL65Td2axZlZyVN8ozQ9SJxvt1
+	 R3y2o4wkPVU/NzfSh3VD5lFr1L/tGOBe2mtFX16v6SVXHzcmRMC4Yvp7WDmOdOlQQe762
+	 K8SsDLyetWw2fHFoiRrXEY0KGMka5BveCKajjzGe5fQ1k7x97g4xRFS8TpOHRzSoflzbS
+	 fsi+t/w0pJgvxscTEnUIWPhFGiwFGrXLxJdjjkDe9exGWAuM4Z8B7R9QoEl7B8val9qze
+	 UFPuwUAmHwT/M2aaVmAU0yswv6bwtssF/28efN5EZPqSdWWSysqh4FqIDS0m02KWe4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796324729;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=EFAlqPd4MqPtbWe6zI7zXBtWP0ry9nGMFlCogK0OLyE=;
-	b=Z/JgxPKCbuNEbd+scc164vd1vBrPiaOVxRTbzi/QA7F+ayeeTyVRrf+nDlUSZYbsKu/f
-	 97ekbC3IlVIUvYhreoiKYum10nvXvGhqdxv73IuZrDsglMeohd1+pkddkbc4O6+fqur6V
-	 8z1C314dloKuunOXJYkl4FPo5fz6zhc1Lr6sa0N+GqMK34+X99aMxbT4uYEkdYMGU7aDY
-	 VhTF7AXNrccBl6JFSOHnfUMp5DMb3w6SQZ1y5xa4uA/ozUqiEtH5LMCXi/IcoS+qdadhl
-	 2JS81BGh6PLdcirOrozhIQZeGogvANPAICl7zKJ5TOHV/yFCQy0vnu9wiDbSPcyb5ew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796325182;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=i2EQog5sPZ6g9oNWZvlHBsTV6LY5BF0gV3A/lAVIiMo=;
+	b=Nihta0T5l8dWp1CzsYjgGrnQwWqPnyJ6HQvb5qy0PucTtSzi0VLlmKyVJcpCK1OLsQBA
+	 2Ak5Ywn/cLgqFqQg8cXTC+zRtdk2u/+IQLsCYtpp8e7lOJkH2xt8Bi3zWHqtrdeW28IZx
+	 KlDnIBcPcwlNMQ9k50/myNs/DQXjsReH/gJlSB7sZ/eaQfUibfluRwKfB4Z0AL4GEmSw0
+	 vuwNTn7197L7D3jzSgAlbrnaAtovKj23s/fqNbVNUl35+UPxaV8ldlS5wGs1TYiPdVite
+	 Qin2H5y3jZGVOKf1/TZ6e8Jx4BhYamFGB+jiZRF2MOUHlwsJcVyFJvsgQqTeS5U9YEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=LhM59tmC;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 75D4B606A68A;
-	Thu,  3 Dec 2026 19:05:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75D4B606A68A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="DUZAK/Jv";
+	arc=none smtp.remote-ip=209.85.161.69
+Received: from mail-oo1-f69.google.com (mail-oo1-f69.google.com [209.85.161.69])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F12060A260C
+	for <kvmarm@lists.linux.dev>; Thu,  3 Dec 2026 19:13:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F12060A260C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=LhM59tmC
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id F159014BF;
-	Thu,  3 Dec 2026 11:05:25 -0800 (PST)
-Received: from ewhatever.cambridge.arm.com (ewhatever.cambridge.arm.com [10.2.197.99])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 1ECC03F632;
-	Thu,  3 Dec 2026 11:05:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796324728; bh=kiTWs4Ww5oSpkzSNvqGwTtpCLdejuQoK7WFic7egFSE=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=LhM59tmCjFePML/sjU3LxqYhZgGba/di0Mnuldk9c3HtoR0QeoIAl207QsDG5ph8j
-	 nX/HjNRjcOjIz1gjQFmdKXNCcXYnxq9u/OgvIJN/SiGBpxQXceUf9NmcYomSsraduZ
-	 CxZZpwSwsfD1dPwAyuYrg219Q81GksqsZTxVqPxY=
-From: Suzuki K Poulose <suzuki.poulose@arm.com>
-To: linux-arm-kernel@lists.infradead.org
-Cc: linux-kernel@vger.kernel.org,
-	catalin.marinas@arm.com,
-	will@kernel.org,
-	sudeep.holla@arm.com,
-	maz@kernel.org,
-	steven.price@arm.com,
-	aneesh.kumar@kernel.org,
-	gshan@redhat.com,
-	jonathan.cameron@oss.qualcomm.com,
-	kvmarm@lists.linux.dev,
-	oupton@kernel.org,
-	linux-coco@lists.linux.dev,
-	alpergun@google.com,
-	sdonthineni@nvidia.com,
-	lpieralisi@kernel.org,
-	Suzuki K Poulose <suzuki.poulose@arm.com>
-Subject: [PATCH 1/1] firmware: arm_rmm: Delay RMM activation
-Date: Thu,  3 Dec 2026 19:05:00 +0000
-Message-ID: <20261203190500.429721-2-suzuki.poulose@arm.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261203190500.429721-1-suzuki.poulose@arm.com>
-References: <20261203190500.429721-1-suzuki.poulose@arm.com>
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=DUZAK/Jv
+Received: by mail-oo1-f69.google.com with SMTP id 006d021491bc7-6df538053fcso67628eaf.3
+        for <kvmarm@lists.linux.dev>; Thu, 03 Dec 2026 11:13:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796325181; x=1796929981; darn=lists.linux.dev;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=i2EQog5sPZ6g9oNWZvlHBsTV6LY5BF0gV3A/lAVIiMo=;
+        b=DUZAK/JvB3HW5tMMu74MXcHCsKZ0SD7g9YrVZ4KDMA2LsihjYYF2U6vjV0pb3Jm0n7
+         mfm8g9CLvrI7kwUJcEH+2TzcMRSTunH7+wnM+Y1eryojubtSC2aPBmgfAKfAf09Vfe7C
+         KeR7A9eHUQACQjtLrx74HBCT+vJuDjAwUq1KDZOCxnlhVOV+CUs3KSte0Nh+FBg2xWRV
+         3PGAC4ZMFGSUFvspFGqGNUtqqPy6IkzoM/F9nq2DXLLLoVlUo7dqXCiepdN0AnP5g859
+         a+haPlpEnDTyqQFSasdeqJjvGKQIKMDp2A8GJRjOJHaFhfusHmegNwRaUbA640hLLqL3
+         UOhQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796325181; x=1796929981;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=i2EQog5sPZ6g9oNWZvlHBsTV6LY5BF0gV3A/lAVIiMo=;
+        b=qJHFpV+bB2HDij7v3YOdl5PLKwNQ9K2LeXFGRXKNfAQBGPuDn1TjsqyhfmRyC6L8ex
+         Jxv3KCJHSP3FTtp3pz/Rswy8XFKNmcHCgm7yHPnoYYyRbs61rTJNmCdWXqYywCI2wjbE
+         FRJyqJgSv/ezzCbyxge8qKGiVxLRzk3v+/y0BmuCv1tlFUm2kbhVQDaZh4AKGU3vKC48
+         0PrCdeZV3Lo9E56P4neSlN1cgoE9S0F8vjicXJmyLzVKOIRRXqEvGCN6St3E8N8vCVko
+         ySU20v5tje5/Omde5SZHLvmgU5QD2MKyNQy8yNc35ZKo/IdocXvNHFIv+3T2ghnRHSa2
+         BFKw==
+X-Forwarded-Encrypted: i=1; AL+hErEwzyKsHti9DVs3hBQaCeHZ2UAyMJQ95ImOYRiq54QD+vRYlhwq3OTzz2woxCdQ0w5RF8MJux4=@lists.linux.dev
+X-Gm-Message-State: APuU4Z+/D3k1co3dQAQ+Na+D8cBvaVK+bSX3+J2Q3U1YMsbTe5wIpg/5
+	AK35GbPASZcWeIl7nl7mDwBiEOlxDYQfiotA3GzMFwvEAehxhsQsHhYuCoYuCOIQkQkrYHwX2/d
+	RQFMztKE7hs+DV5Tmha3RPKy2nw==
+X-Received: from ilbdx21-n2.prod.google.com ([2002:a05:6e02:4215:20b0:53a:fdcd:cad6])
+ (user=coltonlewis job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6820:250c:b0:6cd:3fdc:5ff9 with SMTP id 006d021491bc7-71b395c5a83mr31735502eaf.74.1796325181179;
+ Thu, 03 Dec 2026 11:13:01 -0800 (PST)
+Date: Thu,  3 Dec 2026 19:13:00 +0000
+In-Reply-To: <aw9wtWT-fnfK8UDP@kernel.org>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -74,141 +78,40 @@ List-Subscribe: <mailto:kvmarm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <20261119185215.632334-1-coltonlewis@google.com>
+ <20261119185215.632334-16-coltonlewis@google.com> <aw9wtWT-fnfK8UDP@kernel.org>
+X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
+Message-ID: <20261203191300.2262975-1-coltonlewis@google.com>
+Subject: Re: [PATCH v10 15/33] KVM: arm64: Construct mdcr_el2 in a local
+ variable in kvm_arm_setup_mdcr_el2()
+From: Colton Lewis <coltonlewis@google.com>
+To: Oliver Upton <oupton@kernel.org>
+Cc: Colton Lewis <coltonlewis@google.com>, Marc Zyngier <maz@kernel.org>, 
+	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, Peter Zijlstra <peterz@infradead.org>, 
+	Ingo Molnar <mingo@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>, 
+	Russell King <linux@armlinux.org.uk>, Jonathan Corbet <corbet@lwn.net>, 
+	Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
+	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
+	Shuah Khan <skhan@linuxfoundation.org>, James Clark <james.clark@linaro.org>, 
+	Alexandru Elisei <alexandru.elisei@arm.com>, Mingwei Zhang <mizhang@google.com>, 
+	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>, kvmarm@lists.linux.dev, 
+	linux-arm-kernel@lists.infradead.org, kvm@vger.kernel.org, 
+	linux-perf-users@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Right now, we configure and activate the RMM at boot. This is not ideal
-if there are no users for it (e.g, KVM is not enabled in CCA mode with
-kvm-arm.mode=rmm). This disables useful features, like kexec reboot and
-hibernation. Delay the RMM activation and leave it to a user (KVM or
-PCI TSM which may use RMM as the TSM for IDE setup). Use an rmm_mutex
-to serialize the activation requests.
+Oliver Upton <oupton@kernel.org> writes:
 
-Suggested-by: Catalin Marinas <catalin.marinas@arm.com>
-Signed-off-by: Suzuki K Poulose <suzuki.poulose@arm.com>
----
- drivers/firmware/arm_rmm/rmi.c | 68 ++++++++++++++++++++++++++--------
- include/linux/arm-rmi-cmds.h   |  1 +
- 2 files changed, 54 insertions(+), 15 deletions(-)
+> On Thu, Nov 19, 2026 at 06:51:57PM +0000, Colton Lewis wrote:
+>> Construct the new MDCR_EL2 value in a local variable before writing it
+>> once to vcpu->arch.mdcr_el2. This avoids exposing intermediate states in
+>> vcpu->arch.mdcr_el2 to interrupt or NMI handlers that may inspect it,
+>> and simplifies upcoming Partitioned PMU modifications to MDCR_EL2.
+>
+> Is this actually necessary? The number of PMCs is fixed for the lifetime
+> of the VM.
 
-diff --git a/drivers/firmware/arm_rmm/rmi.c b/drivers/firmware/arm_rmm/rmi.c
-index 77255a90e0a6..8e53d4ff9ade 100644
---- a/drivers/firmware/arm_rmm/rmi.c
-+++ b/drivers/firmware/arm_rmm/rmi.c
-@@ -15,9 +15,12 @@
- 
- /* RMM v2.0 defines RmiFeatureRegister0 to RmiFeatureRegister4. */
- static unsigned long rmi_feat_reg_cache[5] __ro_after_init;
-+static bool rmm_ready_for_activation;
- static bool arm64_rmm_active;
- static bool arm64_rmi_is_available;
- 
-+static DEFINE_MUTEX(rmm_mutex);
-+
- /* is_rmm_active: Returns if the RMM is ACTIVE */
- bool is_rmm_active(void)
- {
-@@ -804,7 +807,7 @@ static int rmi_rmm_config_set(unsigned long cfg_ptr)
- 	return regs.a0;
- }
- 
--static int rmi_configure(void)
-+static int __init rmi_configure(void)
- {
- 	unsigned long granule_feature;
- 	unsigned long granule_size;
-@@ -1081,23 +1084,10 @@ static int rmi_init_memory(void)
- 	return register_memory_notifier(&rmi_memory_nb);
- }
- 
--static int __init arm64_init_rmi(void)
-+static int rmm_do_activate(void)
- {
- 	int ret;
- 
--	/* If we can't agree on the RMI ABI version, don't proceed further */
--	ret = rmi_check_version();
--	if (ret)
--		return ret;
--
--	ret = rmi_read_features();
--	if (ret)
--		return ret;
--
--	ret = rmi_configure();
--	if (ret)
--		return ret;
--
- 	/* Activate the RMM */
- 	struct rmi_sro_state *sro __free(kfree) = kmalloc_obj(*sro);
- 	if (!sro)
-@@ -1123,6 +1113,54 @@ static int __init arm64_init_rmi(void)
- 	/* Mark the RMM is usable */
- 	WRITE_ONCE(arm64_rmi_is_available, true);
- 	pr_info("RMI configured\n");
-+	return 0;
-+}
-+
-+
-+/*
-+ * rmm_activate - Activate the RMM if it is usable.
-+ *
-+ * Returns 0 on success. i.e., when the RMM has been activated (or is already
-+ * ACTIVE).
-+ */
-+int rmm_activate(void)
-+{
-+	int ret;
-+
-+	guard(mutex)(&rmm_mutex);
-+
-+	if (!READ_ONCE(rmm_ready_for_activation))
-+		return -ENXIO;
-+	if (READ_ONCE(arm64_rmi_is_available))
-+		return 0;
-+	if (READ_ONCE(arm64_rmm_active))
-+		return -ENXIO;
-+	ret = rmm_do_activate();
-+	if (ret)
-+		rmm_ready_for_activation = false;
-+	return ret;
-+}
-+EXPORT_SYMBOL_GPL(rmm_activate);
-+
-+static int __init arm64_init_rmi(void)
-+{
-+	int ret;
-+
-+	guard(mutex)(&rmm_mutex);
-+	/* If we can't agree on the RMI ABI version, don't proceed further */
-+	ret = rmi_check_version();
-+	if (ret)
-+		return ret;
-+
-+	ret = rmi_read_features();
-+	if (ret)
-+		return ret;
-+
-+	ret = rmi_configure();
-+	if (ret)
-+		return ret;
-+
-+	rmm_ready_for_activation = true;
- 
- 	return 0;
- }
-diff --git a/include/linux/arm-rmi-cmds.h b/include/linux/arm-rmi-cmds.h
-index a84e50ac851c..1aa3a293af11 100644
---- a/include/linux/arm-rmi-cmds.h
-+++ b/include/linux/arm-rmi-cmds.h
-@@ -65,6 +65,7 @@ static __always_inline void rmi_smccc_invoke_once(struct arm_smccc_1_2_regs *reg
- 	arm_smccc_1_2_smc(regs, regs);
- }
- 
-+int rmm_activate(void);
- unsigned long rmi_feat_reg(unsigned int index);
- 
- int rmi_delegate_range(phys_addr_t phys, unsigned long size,
--- 
-2.43.0
-
+It's not necessary. Sashiko suggested it initially but it's not needed
+since patch 16 changed to local_daif_save() anyway.
