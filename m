@@ -1,88 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796287747;
-	b=oxDY6En8OzK6iBxskbao2hNzRRZhwlMJPzpT2YeAiwpVHj4EGzyIGyv6PtSnpVzsBVin
-	 PFfM0DnotBoPd60fGFIws0ni+MGSN11nYlwkJAoxFIm+O35WAPas6z5dULmzgbKsDJVNA
-	 7VXg64nLIBzsLzuUhEh3MLUz7+dsfkBg0hppiQ/Z4qlYWrUuwXdPJaIwxpIAwEyIwR/J2
-	 INVS0JXP64fZPuS8N1LlaTAY8v9cjCxY9XD+NQzOSvaa9ALLVo0Xr1NMCyd4q5qn24d3G
-	 oPwDszoyTNXG/FtpIS1IJnFUR99tAQULjZ/sR/uw8ikemKnqaUCA7yfqfD74o5/Jz6g==
+	t=1796289872;
+	b=rE9JWiFsXMUGemoVeSuPdwz2lUJLjYc6F4WNRCjq+gOYwWSVCSuBCehPTlshSjITKZyM
+	 f4kEbHnJv6NxI5+uTN1KpQGB+rygqsFiez18+f23svCnfbZSQhgy3CsziShkT5iyzrl5U
+	 LqPwS+06JD8eXvvTbG0gM7ogQBiEXOXSz3Jac4+/AdpifAQCBdmErG92Lz7V58RNN0hPb
+	 hB3X8BWznMreRg6Wt8mDxXaA7+J3U8FwUOhPnq0vFdBQCSjqAnY5L78sneSnXdp+UcXPo
+	 Er2dod2Ow/1metoR4usr9lMIcs1g7OKosDdeeA4KcQpPtDXpSfe5XzuJaRAZBJ24dOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796287747;
-	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
-	 X-SA-Exim-Scanned;
-	bh=MjXVnvA+Arg56CbrGOUR551f5usN1T9fc9n6GR0dQdo=;
-	b=SmFFZ/5oav6O8xUK+gDJ+5GizVNvjWdkex9SIHO8nFnTPtOZyYzDcy7OEbGCmHOK3C/L
-	 ne8NbjimvLbV+pYOO3CCTQ/miHv9P84/7zGs/cPD4kJndIV+XMPhHabvG2vkBFeKMlC18
-	 iu+r1MqMSeI+WRrPxsWw5oDv93s5bQgQuOmQ9gDmBK1pXPCWTKjbIpS0BLBVt9eycisTZ
-	 6r9MmENDCA7ujM8x2MmY0l5tZPy2XDgGcBmA9CmNqZOW48O3sCuEXLDWh/ORRMaWK0xFK
-	 qjiuhQk4Qioi55bO7jPdBDTctD0zHbb3x5CexIs2JP6MHECGL6jI2s8jHPbGamOufhw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796289872;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=KFWjxDQvLyGcYgiE5mQdQgKWG3HqTZy8mO/CbAnZQfc=;
+	b=qQZJgec5mjTAer+3xJ6x9HVVcB0SyD84kg70+4CYRUTj+TAdaGB5fDcrLlj41ECTaPAe
+	 oGBWZuk8qnvuncf4FVHxU/reobE6n6MybxYSi4wEiIkWCessSpyenALE55zVtGc5r5EO0
+	 rWL8LtqhtowQURCmhfUzkf6blxEm2k7I7vo+BhgSsKHlIE9nZEACEwCw8baUk9bLMrrqM
+	 ksD0W5DHPy0/AeeKXCePzmimAV2HeGMIoiIiAG8XJ7K51ii8oon1NqCz8AoE8aJ0RObP3
+	 976XtFj7tWu+ydEllXkV5nKrFhbi2oQi+SD7Jnn3434oVOmxhsqEZZMV53noZQkHjpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kWnJZs4X;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCC3E606A322;
-	Thu,  3 Dec 2026 08:49:07 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=lK46zaho;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 605FE606A322;
+	Thu,  3 Dec 2026 09:24:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 605FE606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kWnJZs4X
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4DDEB1F000C1;
-	Thu,  3 Dec 2026 08:49:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796287747;
-	bh=MjXVnvA+Arg56CbrGOUR551f5usN1T9fc9n6GR0dQdo=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=kWnJZs4Xk3oFuvFg4G2OdoPJY2Ax8w2PbE35oBGT4lYOZwK7qvfbooYH0VRwnV6t3
-	 knewpyt4ltF1Tp27tdFwVKG/I57htTwuHg2BpcrD8Rs1oyVxDU8886M+TYGD/hG/Bz
-	 7l6Kx9cW/DHmYsZF6NX7Z1QShegyu82+pBzM/4b6WMHkmyF77I6jZuUx0DRvVQXwM0
-	 YPRizKW3XjwLCkBlNMDabbClgfVd/L77CL4QAS0AVRrzTEEjT3x+fJbInN8iRh7MO+
-	 7oMpuNRk9vOJIa9HAzCSibawnXv3bON0bNQShihXF9/jIBPIByh4H8UMvlFbvOcMp/
-	 nFdoZQN4M/htA==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xZ2Uy-00000006UYX-2atx;
-	Thu, 03 Dec 2026 08:49:04 +0000
-Date: Thu, 03 Dec 2026 08:49:04 +0000
-Message-ID: <867bhqycjj.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Justin He <Justin.He@arm.com>
-Cc: "oupton@kernel.org" <oupton@kernel.org>,
-	"fuad.tabba@linux.dev"
-	<fuad.tabba@linux.dev>,
-	Joey Gouly <Joey.Gouly@arm.com>,
-	"seiden@linux.ibm.com" <seiden@linux.ibm.com>,
-	Suzuki Poulose
-	<Suzuki.Poulose@arm.com>,
-	"yuzenghui@huawei.com" <yuzenghui@huawei.com>,
-	Catalin Marinas <Catalin.Marinas@arm.com>,
-	"will@kernel.org"
-	<will@kernel.org>,
-	Mark Rutland <Mark.Rutland@arm.com>,
-	"pbonzini@redhat.com"
-	<pbonzini@redhat.com>,
-	"seanjc@google.com" <seanjc@google.com>,
-	"shuah@kernel.org" <shuah@kernel.org>,
-	"linux-arm-kernel@lists.infradead.org"
-	<linux-arm-kernel@lists.infradead.org>,
-	"kvmarm@lists.linux.dev"
-	<kvmarm@lists.linux.dev>,
-	"kvm@vger.kernel.org" <kvm@vger.kernel.org>,
-	"linux-kselftest@vger.kernel.org" <linux-kselftest@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH v3 4/4] KVM: arm64: nv: Allow the L1 VNCR page in cacheable PFNMAP memory
-In-Reply-To: <PAVPR08MB9795C05106A4324E4B27C193F74B2@PAVPR08MB9795.eurprd08.prod.outlook.com>
-References: <20261128011447.3588988-1-justin.he@arm.com>
-	<20261128011447.3588988-5-justin.he@arm.com>
-	<86a4mnycqc.wl-maz@kernel.org>
-	<PAVPR08MB9795C05106A4324E4B27C193F74B2@PAVPR08MB9795.eurprd08.prod.outlook.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=lK46zaho
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 4D77B1516;
+	Thu,  3 Dec 2026 01:24:27 -0800 (PST)
+Received: from [10.0.128.193] (e122027.cambridge.arm.com [10.0.128.193])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 910AD3F7D8;
+	Thu,  3 Dec 2026 01:24:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796289870; bh=Rc/FwDt4eRZx+5f4aR/vcMVgyfDlmaJ5X7bvd1juEvc=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=lK46zahogXSxXKWMBXLmg1QYjA1A3/3kBaP+LzzyfoLZHr+S2KrStG0F7Zc1gZU6h
+	 CYXcxsDWknRnaSvi04JSlKYkFbe51V8QtaDWDw/Iy39WHZaxDpzCzyrjI96ArymcMg
+	 Idgx1Woy98ppjUa8DDqqwHA65PISk+VB3pGxyhWo=
+Message-ID: <89d7e4e1-cf29-456a-af25-c78484bb15e4@arm.com>
+Date: Thu, 3 Dec 2026 09:24:20 +0000
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -91,72 +52,70 @@ List-Subscribe: <mailto:kvmarm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: Justin.He@arm.com, oupton@kernel.org, fuad.tabba@linux.dev, Joey.Gouly@arm.com, seiden@linux.ibm.com, Suzuki.Poulose@arm.com, yuzenghui@huawei.com, Catalin.Marinas@arm.com, will@kernel.org, Mark.Rutland@arm.com, pbonzini@redhat.com, seanjc@google.com, shuah@kernel.org, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, kvm@vger.kernel.org, linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 00/11] KVM: arm64: CCA: Prepare Realm memory management
+To: Kohei Enju <enju.kohei@fujitsu.com>
+Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev,
+ Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>,
+ Will Deacon <will@kernel.org>, James Morse <james.morse@arm.com>,
+ Oliver Upton <oliver.upton@linux.dev>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu
+ <yuzenghui@huawei.com>, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org, Joey Gouly <joey.gouly@arm.com>,
+ Alexandru Elisei <alexandru.elisei@arm.com>,
+ Christoffer Dall <christoffer.dall@arm.com>, Fuad Tabba <tabba@google.com>,
+ linux-coco@lists.linux.dev,
+ Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
+ Gavin Shan <gshan@redhat.com>, Shanker Donthineni <sdonthineni@nvidia.com>,
+ Alper Gun <alpergun@google.com>, "Aneesh Kumar K . V"
+ <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>,
+ Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com,
+ Lorenzo Pieralisi <lpieralisi@kernel.org>
+References: <20261130142534.219108-1-steven.price@arm.com>
+ <aw-gmEGDyoOgs5ek@FCCLS0092175.localdomain>
+From: Steven Price <steven.price@arm.com>
+Content-Language: en-GB
+In-Reply-To: <aw-gmEGDyoOgs5ek@FCCLS0092175.localdomain>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Thu, 03 Dec 2026 02:32:23 +0000,
-Justin He <Justin.He@arm.com> wrote:
-
-[...]
-
-> > > diff --git a/arch/arm64/kvm/nested.c b/arch/arm64/kvm/nested.c
-> > > index 523d71d4df13..d3b77ed53ef6 100644
-> > > --- a/arch/arm64/kvm/nested.c
-> > > +++ b/arch/arm64/kvm/nested.c
-> > > @@ -1553,6 +1553,37 @@ static u64 read_vncr_el2(struct kvm_vcpu *vcpu)
-> > >  	return (u64)sign_extend64(__vcpu_sys_reg(vcpu, VNCR_EL2), 48);
-> > >  }
-> > >
-> > > +/*
-> > > + * Allow a non-memory PFN only if it comes from a cacheable VM_PFNMAP
-> > or
-> > > + * VM_MIXEDMAP VMA and the system supports cacheable PFNMAP at
-> > stage-2. The
-> > > + * VMA is looked up after the PFN has been faulted in: the caller must check
-> > > + * mmu_invalidate_retry() against a sequence count sampled before the
-> > > + * fault-in.
-> > > + */
-> > 
-> > This applies to normal mapping as well, doesn't it? We already have
-> > the non-gmem path doing VMA lookups, so this seems rather superfluous.
-> > Unless this is covering something else?
-> > 
+On 02/12/2026 04:45, Kohei Enju wrote:
+> On 11/30 14:25, Steven Price wrote:
+>> This series adds the memory management plumbing for CCA, building on the
+>> basic RMM support [1]. Thanks to everyone who reviewed and tested the
+>> earlier versions.
+>>
+>> The patches introduce internal Realm VM state, prepare Realm stage-2
+>> setup and teardown, and provide RTT mapping and invalidation helpers.
+>> Realm memslots are restricted to the lower half of the IPA space because
+>> the protected and shared halves alias each other. The final patch
+>> connects the helpers to KVM's stage-2 MMU operations.
+>>
+>> This is the memory management portion of the larger Realm host series.
+>> Realm descriptor creation, REC entry and exit, activation, and the new
+>> uAPI follow in the integration stack. This series alone does not enable
+>> Realm creation.
+>>
+>> The integration branch [2] includes Realm creation, REC entry and exit,
+>> and the remaining host support on top of this series. The MM branch [3]
+>> contains just this series.
 > 
-> Yes, this adds a second VMA lookup for PFNMAP. The existing lookup
-> in hva_to_pfn_remapped() doesn't expose the VMA attributes to
-> kvm_translate_vncr(), so the patch looks up vm_page_prot again.
-> PFNs in the linear map bypass this lookup.
-
-I understand what the patch does. My remark is about the comment
-itself: it seems to indicate that this does something special, but I
-don't see how this behaves differently from the code we already have
-(all code paths release their respective lookup locks and then check
-for a concurrent invalidation whilst holding the mmu_lock).
-
+> Hi Steve,
 > 
-> I'd prefer to keep this local to arm64 for v4 to stay aligned
-> with the stage-2 fault path, unless you'd rather extend the
-> generic fault-in interface to reuse the existing lookup.
-
-I think this is the correct place for now.
-
+> I've tested the v5 integration branch on our real hardware, and I
+> haven't seen any issues so far.
 > 
-> I also reproduced a spurious SEA when replacing PFNMAP with shmem
-> using MAP_FIXED. In v4, both PFN fault-in errors and cacheability
-> failures are checked after mmu_invalidate_retry() under mmu_lock,
-> before SEA injection. If an invalidation is detected, KVM retries
-> instead.
+> For the series:
+> Tested-by: Kohei Enju <enju.kohei@fujitsu.com>
 
-I don't immediately see it, but I'll find out once you post the
-patches.
+Thanks!
+
+> I'd also like to review the series if time permits, but unfortunately
+> I've only had enough bandwidth for testing so far :D
+
+No worries - having someone test this on real hardware is very valuable.
 
 Thanks,
+Steve
 
-	M.
-
--- 
-Without deviation from the norm, progress is not possible.
