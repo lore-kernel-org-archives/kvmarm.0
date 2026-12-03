@@ -1,57 +1,94 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796309253;
-	b=AXsrUU5FNZ3BA9K4EyK2WQQWbehh41p4teCTaxrdTFqiSB+hWXFTlCKCY2NT8Ntixj3m
-	 cL7VID6JzULrB9rnqIMQFJpxv/UfqoSlYvg7t6hmTAXgRTUf2gTSRHOSTd07ZNgMCBEmk
-	 v3PDn0/ki+kXQTrlQHAtdQlsTtPiNtV8pgoCN7IluehIyL+bpviHPBCABYwKeV/7ve77H
-	 53/ASc1XeljU4S9CTSO3+ATVXOdmHimCGWaB+sVEYE93a96SQpBqEgakWwPRaor+s93vA
-	 slLrq/zdOSb4iNFRhe/W/QiFT+1OI5KWDB8MKg5sP+pCsGe5u80lRaqaXSJE3Yz68DQ==
+	t=1796309818;
+	b=P4uq+C9K7zjsfdyIkmrPuD4i4G1GYqXNVkCr2e5VgcnXEKOb8cpxdTHehSJF90kr8EJL
+	 4xYfbY12q7HKep5hup9FHUWsamZLNk81ibgHv+eSCmuS4McpCCG6HeMymcSjhQR5hfqo/
+	 fPk8Byzgj5cIvIJhxJ1otDMJ7+UrvI5gLKXpU9cwnu2eK/cL0/7V3fed2Azx8I6gCqY7W
+	 WBls+lNFE9nutfBC7DtKrj0a4GLZ+EAdIkat3bTnnuOIOBdMZFYHiF+kzuW4mFcz1qDU5
+	 sg8iVpBIJk8GObRaXR4M+Rk3AbED4a3asvx2r2FnTGc5m1hcnTE5r03zOOl5BtMDHFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796309253;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=xv8fJ5M+PYv0iD4EuAmkrNPspYJrMIPISpbney82xws=;
-	b=FigaTcKSh51NdonCn4VMRPz+mv4sR96zVOYQAp+3oyxDaIGjhcExN+tdVarA8xiy39Yw
-	 dsHNgzVmmqA9Xs5So6vK7WiPCvLcI6ITqxVrdP8gtWMs9FZE5YXQoU7XjeIu3fYE6HkUQ
-	 BVKKP6yhTKdSBRNQJguZ9BYwUmD/yVgMX/7Kt6s/m/p4ELEL6SDDMhN0VQpVUC7ARYiPv
-	 iuX/jajXzzk9mwoMm6w+RX3Lwe4T5RzLb9ceyTbnitzyk9366Ln0oq57/HvDzQhhfM37l
-	 dpaOqetxtcGrpa3JQANZ8LBkI3PeFxXGtOTKzxSpzfPcCSmmFYqBbH7nVczTegyiaZg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796309818;
+	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=7yKxDOec6lZ5eNsHBmNIccxzl1NLipeyxM3LTtisVjI=;
+	b=OfLgDSdaqqctf/6h5b9KYcIDo/ekuHg2zqMKe5VJkP4/ae68FVmgopmY8a8VpDWKAyY2
+	 5uBL4SruHMiJUPcxq0UaTWpxiITixmdaV7ghgAxV9/SeExZJjdAqdnu0yE70Xep/OhORb
+	 bIYBxirPzTHUrZIhgnNzC6FfTqKg3I5VPu/mZOXETXjVucjCCLM36MK2d85s7W0vZU7Ib
+	 7DUHv4I1mygLsSbXLwyFljn4+9Zh0VI14Z8h9KrUW6g4t8Xk0FuBRcLAQSwn/SHys7NP7
+	 jb++2UQeyBf8wwipV3ZZiwqk2EQa/iwuLqBPtP/jMbBahHn5vI0sUrabFrKfi0ACBkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=imXyPN4n;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tn7ptamf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D47C606A32D
-	for <kvmarm@lists.linux.dev>; Thu,  3 Dec 2026 14:47:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D00F3606A338;
+	Thu,  3 Dec 2026 14:56:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=imXyPN4n
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D1F181F000C1;
-	Thu,  3 Dec 2026 14:47:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tn7ptamf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 704B91F00896;
+	Thu,  3 Dec 2026 14:56:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796309253;
-	bh=xv8fJ5M+PYv0iD4EuAmkrNPspYJrMIPISpbney82xws=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=imXyPN4nXZThddSYtdQo6tv0JGEvchmjrX3mkde6v1Ml+trm4tcq3MeQ5w+EYxSmT
-	 13Q09R+gbjfetVbbF+ykqIDnOhCzeZqN/AJp/IxvihhMl1w6fOq7iXxzFRg22xcGXr
-	 BST6FyN/CIsmCtt9RCHPft0BPJ8XgHfPbmj2TPZrMhH5tEYuF36ixwnA8zN9IBSrTl
-	 rk1v5aHH6wPcFJlfkkGmIEZfiasyiAc02houbAXdbWlBUO10b3BXtRguAxB9vsUdKd
-	 Asjfu4x1ttjSFxussYMVk1qwoGYnJL5HOs5NGAlbTgIF4Lp575LeAUUZbwn+MfGfT7
-	 nM/aPDe/2zwvA==
-Message-ID: <sashiko-outbox-248007@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 10/24] KVM: arm64: Add a range to
- __pkvm_host_reclaim_guest()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Vincent Donnefort" <vdonnefort@google.com>, kvmarm@lists.linux.dev
-Cc: "Oliver Upton" <oupton@kernel.org>, "Marc Zyngier" <maz@kernel.org>
-In-Reply-To: <20261203115209.1690207-11-vdonnefort@google.com>
-References: <20261203115209.1690207-1-vdonnefort@google.com>
- <20261203115209.1690207-11-vdonnefort@google.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 14:47:32 +0000
+	s=k20260515; t=1796309818;
+	bh=7yKxDOec6lZ5eNsHBmNIccxzl1NLipeyxM3LTtisVjI=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=Tn7ptamfBM9UReVVX8bIbPvmIaiustHrVci4FMFQu9VmgPsB4A/G9lD5/Cs2QvSuV
+	 OdsX0RairNwAr8iN6wuWM9Mmve6QqwTdF2xSPt2w4NOowhgpgfoNKeF0S+kCQsyKNI
+	 fMspIarpbSXVCrzwfrDhG0xeHeni+ujj8wbzsMkXfWnBXbojAx1A5okX3TJVBgc/iX
+	 wDsZFhFZc/unYAI9Nrd28tFl5QxvCMSpz1dD81dn9+kere46uLb+je2WVQhQu0/mkn
+	 neI10U/YGP5tPUCgMNdR4nI79q4+29GdLFen/+24iycF65ueTMs9i7ZSRTDlv9u4DH
+	 3nGSpMmcXTLog==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: Marek Szyprowski <m.szyprowski@samsung.com>,
+	linux-coco@lists.linux.dev
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Joerg Roedel <joro@8bytes.org>,
+	Marc Zyngier <maz@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Will Deacon <will@kernel.org>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+	linaro-mm-sig@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-media@vger.kernel.org, linux-mm@kvack.org,
+	kvmarm@lists.linux.dev, patches@lists.linux.dev
+Subject: Re: [PATCH v11 15/23] dma-contiguous: Derive shared alignment from
+ DMA attributes
+In-Reply-To: <c70f20e8-ae51-490f-b85a-03dc73acb930@samsung.com>
+References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
+ <CGME20261202095833eucas1p2ce446fc9ff49bb38124133a1604e4e2d@eucas1p2.samsung.com>
+ <20261202095446.2029567-16-aneesh.kumar@kernel.org>
+ <c70f20e8-ae51-490f-b85a-03dc73acb930@samsung.com>
+Date: Thu, 03 Dec 2026 20:26:42 +0530
+Message-ID: <yq5acxri2z11.fsf@kernel.org>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -60,101 +97,67 @@ List-Subscribe: <mailto:kvmarm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] KVM: arm64: PMD_SIZE reclaim in __pkvm_host_reclaim_guest()
-  stalls EL2
-- [Low] KVM: arm64: commit message misnames __pkvm_reclaim_dying_guest()
-  HVC
---
+Marek Szyprowski <m.szyprowski@samsung.com> writes:
 
-commit 09b9348d8f7f8f99dfcf78626a4ea1cc2e74c269
-Author: Vincent Donnefort <vdonnefort@google.com>
-
-KVM: arm64: Add a range to __pkvm_host_reclaim_guest()
-
-This commit extends dying-guest reclaim to accept a nr_pages argument of
-either 1 or PMD_SIZE / PAGE_SIZE, and renames the helper and hypercall
-accordingly.
-
-> In preparation for supporting stage-2 huge mappings for protected VMs,
-> add a nr_pages argument to the __pkvm_host_reclaim_guest() hypercall.
-> This range supports only two values: 1 or PMD_SIZE / PAGE_SIZE (that is
-> 512 on a 4K-pages system).
+> On 02.12.2026 10:54, Aneesh Kumar K.V (Arm) wrote:
+>> Confidential-computing shared DMA allocations require CMA backing memory
+>> to be aligned to the architecture shared-memory granule. Passing explicit
+>> alignment orders through the DMA allocation stack exposes this derived
+>> constraint to callers and requires separate preferred and mandatory valu=
+es.
+>>
+>> The DMA core already records whether an allocation needs shared backing =
+in
+>> __DMA_ATTR_ALLOC_CC_SHARED. Pass allocation attributes to the DMA-contig=
+uous
+>> entry points and derive the mandatory alignment there before calling CMA.
+>> Preserve the existing alignment clamping for ordinary allocations, while
+>> rejecting shared allocations whose granule exceeds CONFIG_CMA_ALIGNMENT =
+so
+>> callers can fall back to the page allocator.
 >
-> Also, rename both the mem_protect function and the HVC to
-> __pkvm_host_reclaim_guest() as it can now operate on a range.
+> Do we really need to pass the information about required alignment to eve=
+ry
+> low-level allocator? I think that all low-level allocator obey the common=
+ rule
+> that the buffer is aligned to the nearest power-of-2 larger/equal to the
+> requested size.
+>
+> IMHO it would be much easier to ensure that the caller simply aligns the
+> requested buffer size=C2=A0to the shared-memory granule size?
+>
 
-[Severity: Low]
-This isn't a bug, but the hypercall is renamed to
-__pkvm_reclaim_dying_guest(), while only the mem_protect.c helper is named
-__pkvm_host_reclaim_guest().  Should the commit message reflect that?
 
-[ ... ]
+We already round the size in paths such as dma_direct_alloc(), using
+cc_shared_round_size() before passing the rounded size to
+__dma_direct_alloc_pages() -> dma_alloc_contiguous().
 
-> diff --git a/arch/arm64/kvm/hyp/nvhe/mem_protect.c b/arch/arm64/kvm/hyp/n=
-vhe/mem_protect.c
-> index 555566bbb9c2b..12bec74eeade2 100644
-> --- a/arch/arm64/kvm/hyp/nvhe/mem_protect.c
-> +++ b/arch/arm64/kvm/hyp/nvhe/mem_protect.c
+	if (mark_mem_decrypt) {
+		if (cc_shared_round_size(size, &shared_size))
+			return NULL;
+	}
 
-[ ... ]
+	/* we always manually zero the memory once we are done */
+	page =3D __dma_direct_alloc_pages(dev, size, gfp & ~__GFP_ZERO,
+					allow_highmem, attrs);
 
-> @@ -1397,35 +1410,40 @@ int __pkvm_host_force_reclaim_page_guest(phys_add=
-r_t phys)
->  	return ret;
->  }
-> =20
-> -int __pkvm_host_reclaim_page_guest(u64 gfn, struct pkvm_hyp_vm *vm)
-> +int __pkvm_host_reclaim_guest(u64 gfn, u64 nr_pages, struct pkvm_hyp_vm =
-*vm)
->  {
->  	u64 ipa =3D hyp_pfn_to_phys(gfn);
->  	kvm_pte_t pte;
->  	u64 phys;
-> +	u64 size;
->  	int ret;
-> =20
-> +	ret =3D __guest_check_transition_size(0, ipa, nr_pages, &size);
-> +	if (ret)
-> +		return ret;
-> +
->  	host_lock_component();
->  	guest_lock_component(vm);
-> =20
-> -	ret =3D get_valid_guest_pte(vm, ipa, &pte, &phys);
-> +	ret =3D get_valid_guest_pte(vm, ipa, size, &pte, &phys);
->  	if (ret)
->  		goto unlock;
-> =20
->  	switch (guest_get_page_state(pte, ipa)) {
->  	case PKVM_PAGE_OWNED:
-> -		WARN_ON(__host_check_page_state_range(phys, PAGE_SIZE, PKVM_NOPAGE));
-> -		hyp_poison_range(phys, PAGE_SIZE);
-> +		WARN_ON(__host_check_page_state_range(phys, size, PKVM_NOPAGE));
-> +		hyp_poison_range(phys, size);
->  		break;
 
-[Severity: Medium]
-Can hyp_poison_range() over a PMD_SIZE block stall EL2 and hold
-host_mmu.lock for too long?
+But dma_alloc_contiguous() caps the alignment at CONFIG_CMA_ALIGNMENT
+(also documented in Kconfig). The rounded size alone cannot tell us the
+required minimum alignment. We pass the DMA attribute so the CMA
+allocation code can derive that minimum from the shared granule size and
+check it against CONFIG_CMA_ALIGNMENT.
 
-When tearing down a dying protected VM with PMD mappings, this zeroes and
-flushes up to 2 MiB (4K pages), 32 MiB (16K pages), or 512 MiB (64K pages)
-to PoC inside a single non-preemptible, IRQ-masked EL2 hypercall while
-holding host_mmu.lock and vm->lock.
+When the shared-memory granule's alignment order exceeds
+CONFIG_CMA_ALIGNMENT, we need to skip CMA so that the caller can fall
+back to the page allocator.
 
-On 4K and 16K kernels, hyp_fixblock_map() also holds hyp_fixblock_lock
-across the whole block.  On 64K kernels, HAS_FIXBLOCK is undefined, so
-__apply_guest_page() loops 8,192 times with per-page fixmaps, issuing a
-synchronous broadcast vale2is TLBI in fixmap_clear_slot() each iteration.
+Rather than passing an explicit alignment value through the call chain,
+I thought it was clearer to pass the DMA attribute and derive the
+required alignment where we check the CMA limit.
 
-Commit 0bf5f4d400cd ("KVM: arm64: Introduce
-__pkvm_reclaim_dying_guest_page()") reclaimed one page per HVC so EL1
-could reschedule.  Poisoning a full PMD under host_mmu.lock risks long
-IRQ-off stalls and lockups while blocking other CPUs on host_mmu.lock.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203115209.1690=
-207-1-vdonnefort@google.com?part=3D10
+-aneesh
