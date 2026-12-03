@@ -1,72 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796298763;
-	b=VZrOccttMwaTKoJ91Gkpxq57WguWejjssL9uZX0CFcLZkhoVwPrX+ypBWCJz9VBrqh5C
-	 wtgEpEvP1bmuGET3Q6ynWv833My/RXp+pwYMh+KkTm6dPNW8y35xv0BNT2fRTY7Tz62Bo
-	 YZNJSjVjry3FT+Ichxgsy6QN8c259t9jGGVb8dlXIi9jH6VscJf8PSZmOcV14jtZZrbOe
-	 s7qRc2JTZVxzGmre0Djo0vpL8UEc3qecAdtV5GvIvHgdap+pSS1ngZBDhoN6cKoIs745k
-	 QZk0E5HG76mt7OAlCzi6GKTO2yWRpvEKWhlpAmwG+YV05LutK+I/InRFWBUrgjvWHNQ==
+	t=1796298764;
+	b=t2MduTROmqVF96FXR3bb0j0ISC28CPbOaBgdIbBoZ7GuRLyx9gdX3zW430Lhx9NPb9bT
+	 +O46sEIG/Az43ef9/m9I6trBogUg7d/rUSvtFX7qpQkGonsoxUn3wI9r8joMdsis+vCVx
+	 Ip4HkBzFSykLbAjolIrtwPr5jNQ33Zf0gFa1hkIZsRgBetvUtLrByba2HjfBumksB7u+T
+	 QbgIqefTU2VBbR0ebK1YW+/pYUSu3NOvshNPVENCfOiLKcInftzD/0bsjmkbsRbpfdL0i
+	 zDRWWdH+nkNpfBYxbrY28+tIkV3nmw0r6Me2VKuRCcBVZmyDi24OhfuCyQWuKxlKJsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796298763;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796298764;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=d9Q4J3itOggVYzpZt27VwyCkMizyhBxwPsR4act+Fxw=;
-	b=DdAqvsnVbrtc2U4KZwHTjck8qYZbX8oIY984M75WgZv9ahMl3XpJCoxpaDznrzB1jzSX
-	 XkF+QsCRrRYn+Vn7zon/I5LyCBGpVEKOe/3ZM0wS2RBdbfHC3B/GQoxii1GTBQBVoi+GI
-	 C4a02d89mymY5UxdZQk82tLxEEiU6A4Qpu5faXuS81nV02MY5UG46L66TX9j85AuskBxf
-	 Dn6CsC1jmS2ceKrtgVA7+zuOG15+skiiUAuBbpARxpsLq9xD3KpUGdUjYi/XVrdYRK8se
-	 cNwCTpPYYRs3aVI3K/KufKoeGv/PEmlvMNlq520Wv/Cz2dzgRvA2YoHziM2ilmtsBsA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=uDYhI4BU+Un91/HTD3ZjorHQ9b9iGBW7p6zC/ehwUUE=;
+	b=4o5xffzu4J7hkruqpK1TaoGrR6qfHO1UVW8cOKu3tyxX1nk0fEPcux0yLN1TjE08xdcg
+	 Kw+L+RbxKYpAOzM5t5l4iSxAHxTIJ3oucllESJ/cCJfRyVsHSzua0wOIileuc0+dY1//V
+	 QVWTT/+6XSSokRkxC/KH0Q/dWJkMv8GuWMB8F09cbNq3XS0S/OLFaKgS4tqzxrNhOlFm3
+	 Vrm4ZAgdnYp45yzK2avlj6ngSKJZsdXVsbZrJajWbYTYUGDcbnGIGwcS+fzH7aul3b7lf
+	 QVrXz8BhwhKpwPIIdaXjx7+3yRF2QG7qeT96NrAJ6fESpH8CbXWz1jnCAyzai7rIrbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--vdonnefort.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=JAB5juBa;
-	arc=none smtp.remote-ip=209.85.221.71
-Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com [209.85.221.71])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BjI8c+eZ;
+	arc=none smtp.remote-ip=209.85.128.70
+Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com [209.85.128.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49FBD606A322
-	for <kvmarm@lists.linux.dev>; Thu,  3 Dec 2026 11:52:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49FBD606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36277606A322
+	for <kvmarm@lists.linux.dev>; Thu,  3 Dec 2026 11:52:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36277606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--vdonnefort.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=JAB5juBa
-Received: by mail-wr1-f71.google.com with SMTP id ffacd0b85a97d-48fbcf023dcso3196717f8f.2
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BjI8c+eZ
+Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4a0284121c6so58742565e9.3
         for <kvmarm@lists.linux.dev>; Thu, 03 Dec 2026 03:52:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=google.com; s=20260707; t=1796298762; x=1796903562; darn=lists.linux.dev;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=d9Q4J3itOggVYzpZt27VwyCkMizyhBxwPsR4act+Fxw=;
-        b=JAB5juBayM2sPAeaeZIIe7X0zFyny+cqIAWSyTBzuntYhH6lkzdbjfIGHbikMptaVb
-         SpZTlby1tiARkyX8RhysHgGXtZFbSwu2on9G0Oo4YU98f5zN8AOIu1CV/d8xc5qsxqyV
-         v8/J6MBLIeQYxu6UGb2s4H4c+L3xsLdjtd136q3LoA/B1JO989bWWmTXJwbpiLJLRP5B
-         q96fuU0cTNHa/CcS81aCYSnLfVXOjxKIlWr7V5MJKjpcYVxALlyv4lYM0+aaYRPim5Pk
-         bV3AfgmSSZ5kw9vZDqbnu/tzqDIk7YfQfVYaWSImBbL9djVzPnMr14UMT1YlhCzAoAUo
-         yFrg==
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=uDYhI4BU+Un91/HTD3ZjorHQ9b9iGBW7p6zC/ehwUUE=;
+        b=BjI8c+eZwd9FgTNd4H2i9VWLgOtdzhIRk72v8FC4gFu2f2PZlfaL5/LHn8/3kl2VZ4
+         2O0yY0ZcVVme3vzbTq/2VY306f+xJRMua8lJLzbN22IVqIJVDUeA+XscPeYdt4E7iJJh
+         XxwhQ5dnCF486XGD3KopxWi2oem5cFUi5vsiyvPtkrry+r7vksaOT9OjeZ3a8bgUAUcY
+         XK1Ttb7ZaCRKSUVEDNzy1hhnbsb/EDyj+721z8Dyfb+VIDcLaiumDtX5XGhQdo3FIQWC
+         wo8hUU6oTH6I0aQuxUH4YyXeJaQ5iUJ3KGE2FfRWa/AW8LkqdtDoKpiSmVPDcq+RGlXM
+         fbXQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1796298762; x=1796903562;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=d9Q4J3itOggVYzpZt27VwyCkMizyhBxwPsR4act+Fxw=;
-        b=Is05Wz9eXTmPS6BR9JHVvLmRauJWzY56dn92lpeC/4GRtHj+OmvaLhORQq3olUylUi
-         yYRjntxYxQBGbS+weNYfc3JQMjzTnxAVunmXhs7+a2RJbbm55oNCnyr25NRztlzipX9Y
-         XI02x5xZ8FzLnout1k9AbeY1pK1UrPRq2loMT5U9TzWdqIjZoRDquU70gkqcM/hDVN3r
-         nM7VVNlnSUzX2Yne7gvvAS6E15oizEyYJQn5KmYmqlD1XT8Vk5FGF02XF9CoSgZo8GwA
-         ty3dnL1Jm1PhAAD0VB2ym0Ns0jzDHgSrAtlEI/W6e4CK2dRAZsf51AtgFqdQ/PkBUEYh
-         STmg==
-X-Forwarded-Encrypted: i=1; AL+hErFDY5eK1mdi6Bbia34bCjs6GAUN7HTOyg/S64Jfkf+8OzVaSPPoGsScu9pAcy2zE/OyJ6oMaZw=@lists.linux.dev
-X-Gm-Message-State: APuU4Z/qMkBDXviTLD8JSJGNKuFKxba6pAvt5Gh/dwjfZJ7sd3ldaLrF
-	t4eaq8TxGsmBgdnXc8guRQA1nkstSnb8si1Vs2V45XFNlzYV677h7YmeLmSlxzLY5LzmZFn77G4
-	tw8nAoPfLvpP8OGWJ4+IRHg==
-X-Received: from wrf12-n2.prod.google.com ([2002:a05:6000:43cc:20b0:48e:d59:85ff])
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=uDYhI4BU+Un91/HTD3ZjorHQ9b9iGBW7p6zC/ehwUUE=;
+        b=fRkgqAkcYaI+jLCHRrV3O4cb/kWwHjfwdTx2DO7J7AGCzUKNC6vembqkIjBo4ypm0v
+         ke1knkZAlRchn2ctA4xuesABf9DcpNzIBMSDml6lotT1squHneAOcmaUsHqY3Kgdh9My
+         8q0ezJY+NYG05Yzy7Bq1f2o+KVleEa6b3RF4eK3oGeX04UCOq8nJJqrpTNVVgrdqdhF/
+         KxjXUZQ5HLfBrHMD53/rMfle9Xd+11EoMuaYhbQaSPTTWfD6wYeMMGw5KwYFCMYYdx3v
+         zt1NLGshoTbKnmshtaeBvcxVry03EEZEob5hyx1r2cmfcVQRzAlDVfLJd7s7fJQurqKP
+         /elA==
+X-Forwarded-Encrypted: i=1; AL+hErGYZvPy5qjW7hA1yjXSPX3v+NbV28imS+RdEkYuZti0AIwNhHR/DDH0tx7qG8C9//1Nd+gC5Kc=@lists.linux.dev
+X-Gm-Message-State: APuU4Z/hWKwvS4L1joBkWXj+VeOomXaqyYmiHp6JTo8obLlqi2qre4eK
+	gHcoxingan7J06Hm5eyvdTc9DVQZaUAccgjE8hDCMuqagdE46nAog9DlG1DeRzV4s7CuXiQI/09
+	sqh9KPAFUDOYf1lpbyQ5dYQ==
+X-Received: from wmo20.prod.google.com ([2002:a05:600c:2314:b0:4a1:f4c2:f6c7])
  (user=vdonnefort job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6000:2482:b0:4bf:2f54:9818 with SMTP id ffacd0b85a97d-4bf2f5498f1mr46274626f8f.34.1796298761327;
- Thu, 03 Dec 2026 03:52:41 -0800 (PST)
-Date: Thu,  3 Dec 2026 11:51:45 +0000
+ 2002:a05:600c:3493:b0:4bb:e1f0:1fd6 with SMTP id 5b1f17b1804b1-4bbe1f02166mr29156205e9.4.1796298762305;
+ Thu, 03 Dec 2026 03:52:42 -0800 (PST)
+Date: Thu,  3 Dec 2026 11:51:46 +0000
+In-Reply-To: <20261203115209.1690207-1-vdonnefort@google.com>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -76,9 +79,10 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 Mime-Version: 1.0
+References: <20261203115209.1690207-1-vdonnefort@google.com>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261203115209.1690207-1-vdonnefort@google.com>
-Subject: [PATCH v6 00/24] Huge mapping support for protected VMs
+Message-ID: <20261203115209.1690207-2-vdonnefort@google.com>
+Subject: [PATCH v6 01/24] KVM: arm64: Introduce kvm_pgtable_stage2_table_install()
 From: Vincent Donnefort <vdonnefort@google.com>
 To: maz@kernel.org, oupton@kernel.org, kvmarm@lists.linux.dev, 
 	linux-arm-kernel@lists.infradead.org
@@ -88,137 +92,205 @@ Cc: joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com,
 	weilin.chang@arm.com, Vincent Donnefort <vdonnefort@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Currently, pKVM handles stage-2 mappings and ownership tracking strictly
-at the PAGE_SIZE level. This series extends pKVM to support PMD_SIZE
-block mappings, thereby enabling Transparent Huge Pages (THP) for
-protected guests. hugetlbfs is currently unsupported as it does not
-appear as swapbacked.
+The existing kvm_pgtable_stage2_split() is unfit for pKVM: it relies on
+kvm_mmu_memory_cache which pKVM doesn't use and has no easy way to
+handle pKVM-specific annotations.
 
-Summary of changes:
+Add the pgtable helper kvm_pgtable_stage2_table_install() so pKVM can
+handle block splitting in mem_protect.c. That helper can take a table
+either populated with kvm_pgtable_stage2_create_unlinked() or one filled
+with annotations.
 
-1. Enable host stage-2 block-level annotations:
+Signed-off-by: Vincent Donnefort <vdonnefort@google.com>
+---
+ arch/arm64/include/asm/kvm_pgtable.h |  13 ++++
+ arch/arm64/kvm/hyp/pgtable.c         | 100 +++++++++++++++++++++------
+ 2 files changed, 93 insertions(+), 20 deletions(-)
 
-The host stage-2 being annotated with the GFN of the guest on the
-host->guest donation transitions, we allow block-level annotations to
-ensure the host stage-2 mapping size matches the guest stage-2.
-
-2. Expand ownership transition HVCs:
-
-Enable the ownership test to work with PMD_SIZE so we can test
-transitions supporting more than PAGE_SIZE.
-
-3. Implements the PKVM_HYP_REQ_SPLIT hypervisor request:
-
-Allows the hypervisor to ask the host to split a mapping. This ensures
-the guest s2, pkvm_mapping tree and host s2 are always using the same
-mapping size.
-
-4. Wires up THP support for protected VMs:
-
-Use a PMD_SIZE mapping for protected VMs whenever
-transparent_hugepage_adjust() acknowledge the presence of a huge-mapping
-in the VMM stage-1.
-
-Changelog:
-
-v6:
-  - Replace stage2_map_prefault_idmap() with stage2_create_unlinked(). (Oliver)
-  - Fall back to PAGE_SIZE in protected_pkvm_mem_abort() when
-    account_locked_vm() fails for a PMD_SIZE mapping. (Sashiko)
-
-v5 (https://lore.kernel.org/all/20261130155710.2371874-1-vdonnefort@google.com/):
-  - Add missing dsb(ishst) to kvm_pgtable_stage2_annotate() (Fuad)
-  - Skip ownership selftest with a message when allocation fails (Fuad)
-  - Split host_stage2_encode_annotation() and
-    host_stage2_decode_gfn_meta() into separate patches (Fuad)
-  - Use unpin_user_folio() in __pkvm_pgtable_stage2_split() (Fuad)
-  - Align PKVM_HYP_REQ_SPLIT to PMD_SIZE in hyp (Fuad)
-  - Various comments and commit message improvements.
-  - Rebase on 7.4-rc4
-
-v4 (https://lore.kernel.org/all/20261117174403.58762-1-vdonnefort@google.com/):
-  - Pass level instead of size to kvm_pgtable_stage2_table_install(),
-    check addr alignment, and fix kernel-doc (Sashiko)
-  - Wrap host_stage2_split_gfn_meta() with host_stage2_try() (Sashiko)
-  - Drop PKVM_HYP_REQ_SPLIT from pkvm_memunshare_call() (Sashiko)
-
-v3 (https://lore.kernel.org/all/20261102204628.401871-1-vdonnefort@google.com/):
-  - Move get_page() in stage2_map_prefault_idmap() from PATCH2 to PATCH1 (Wei-Lin, Mostafa)
-  - Set map_data.phys in kvm_pgtable_stage2_annotate() (Sashiko)
-  - Propagate -EHWPOISON and -EAGAIN from pkvm_pin_user_pages() to protected_pkvm_mem_abort() (Sashiko)
-  - Fall back to PAGE_SIZE when a PMD_SIZE mapping overlaps an existing PAGE_SIZE one (Fuad)
-  - Reject !nr_pages in pfn_range_is_valid()
-  - Use mmu_invalidate_retry()
-  - Rebase on 7.4-rc1
-
-v2 (https://lore.kernel.org/all/20260911135053.146435-1-vdonnefort@google.com/):
-  - Reorder patches to make the series bisectable.
-  - Check memcache and WARN_ON if stage-2 split fails in __pkvm_host_split_guest()
-  - __pkvm_pgtable_stage2_split(): return 0 if the block is already split.
-  - kvm_pgtable_stage2_table_install() to let mem_protect handle the stage-2 splitting.
-  - Refactor fix_host_ownership() (Wei-Lin)
-  - Handle non-linear mappings in fix_host_ownership()
-  - Drop _page_ from __pkvm_host_reclaim_page_guest and __pkvm_reclaim_dying_guest_page() (Wei-Lin)
-  - Make a separate patch for hyp_poison_range() (Wei-Lin)
-  - Use folio_add_pins in __pkvm_pgtable_stage2_split() (Wei-Lin)
-  - Hold the mmap_read_lock() for transparent_hugepage_adjust() (Sashiko)
-  - Catch 2MiB fault on existing 4KiB fault (Sashiko)
-  - Add share/unshare testing of split blocks.
-  - Rebased on 7.3-rc2
-
-v1 (https://lore.kernel.org/all/20260803100904.3563942-1-vdonnefort@google.com/)
-
-Vincent Donnefort (24):
-  KVM: arm64: Introduce kvm_pgtable_stage2_table_install()
-  KVM: arm64: Preserve idmap stage-2 entries on block split
-  KVM: arm64: Allow block-level stage-2 annotation
-  KVM: arm64: Use block-level annotations when setting up the host
-    stage-2
-  KVM: arm64: Make pKVM ownership selftest an HVC
-  KVM: arm64: Reject zero-sized ranges in pfn_range_is_valid()
-  KVM: arm64: Add a range to __pkvm_host_share/unshare_hyp()
-  KVM: arm64: Add a range to __pkvm_host_donate_guest()
-  KVM: arm64: Add a range to hyp_poison_page()
-  KVM: arm64: Add a range to __pkvm_host_reclaim_guest()
-  KVM: arm64: Add a range to __pkvm_guest_share_host()
-  KVM: arm64: Add a range to __pkvm_guest_unshare_host()
-  KVM: arm64: Handle huge mappings in
-    __pkvm_host_force_reclaim_page_guest()
-  KVM: arm64: Handle huge mappings in __pkvm_vcpu_in_poison_fault()
-  KVM: arm64: Add a range to pKVM ownership selftest
-  KVM: arm64: Warn on pKVM guest stage-2 block collapse
-  KVM: arm64: Add vcpu conduit for pkvm_hyp_req
-  KVM: arm64: Factor out host_stage2_encode_annotation()
-  KVM: arm64: Return VM handle from host_stage2_decode_gfn_meta()
-  KVM: arm64: Add __pkvm_host_split_guest HVC
-  KVM: arm64: Extend pKVM page ownership selftests to cover guest block
-    split
-  KVM: arm64: Add PKVM_HYP_REQ_SPLIT
-  KVM: arm64: Raise PKVM_HYP_REQ_SPLIT on guest to host sharing
-  KVM: arm64: Stage-2 huge mappings for protected VMs
-
- arch/arm64/include/asm/kvm_asm.h              |  14 +-
- arch/arm64/include/asm/kvm_hcall.h            |  10 +-
- arch/arm64/include/asm/kvm_host.h             |  31 +
- arch/arm64/include/asm/kvm_pgtable.h          |  13 +
- arch/arm64/include/asm/kvm_pkvm.h             |  35 +-
- arch/arm64/kvm/handle_exit.c                  |   3 +
- arch/arm64/kvm/hyp/include/nvhe/mem_protect.h |  25 +-
- arch/arm64/kvm/hyp/include/nvhe/memory.h      |   5 +
- arch/arm64/kvm/hyp/include/nvhe/pkvm.h        |   6 +-
- arch/arm64/kvm/hyp/nvhe/ffa.c                 |  12 +-
- arch/arm64/kvm/hyp/nvhe/hyp-main.c            |  43 +-
- arch/arm64/kvm/hyp/nvhe/mem_protect.c         | 598 ++++++++++++------
- arch/arm64/kvm/hyp/nvhe/pkvm.c                |  41 +-
- arch/arm64/kvm/hyp/nvhe/setup.c               | 165 +++--
- arch/arm64/kvm/hyp/pgtable.c                  | 172 +++--
- arch/arm64/kvm/mmu.c                          | 128 ++--
- arch/arm64/kvm/pkvm.c                         | 237 ++++++-
- arch/arm64/kvm/trace_pkvm.h                   |   4 +-
- 18 files changed, 1108 insertions(+), 434 deletions(-)
-
-
-base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+diff --git a/arch/arm64/include/asm/kvm_pgtable.h b/arch/arm64/include/asm/kvm_pgtable.h
+index 1c9c57cd6ae4..5d5d2165dbec 100644
+--- a/arch/arm64/include/asm/kvm_pgtable.h
++++ b/arch/arm64/include/asm/kvm_pgtable.h
+@@ -835,6 +835,19 @@ int kvm_pgtable_stage2_flush(struct kvm_pgtable *pgt, u64 addr, u64 size);
+ int kvm_pgtable_stage2_split(struct kvm_pgtable *pgt, u64 addr, u64 size,
+ 			     struct kvm_mmu_memory_cache *mc);
+ 
++/**
++ * kvm_pgtable_stage2_table_install() - Replace a stage-2 leaf entry with a table.
++ * @pgt:	Page-table structure initialised by kvm_pgtable_stage2_init*().
++ * @table:	Unlinked stage-2 paging structure to install, such as one
++ *		created by kvm_pgtable_stage2_create_unlinked().
++ * @addr:	Address identifying the leaf entry to replace.
++ * @level:	Level of the leaf entry to replace.
++ *
++ * Return: 0 on success, negative error code on failure.
++ */
++int kvm_pgtable_stage2_table_install(struct kvm_pgtable *pgt, kvm_pte_t *table,
++				     u64 addr, s8 level);
++
+ /**
+  * kvm_pgtable_walk() - Walk a page-table.
+  * @pgt:	Page-table structure initialised by kvm_pgtable_*_init().
+diff --git a/arch/arm64/kvm/hyp/pgtable.c b/arch/arm64/kvm/hyp/pgtable.c
+index 9c83837b184d..954ce008d130 100644
+--- a/arch/arm64/kvm/hyp/pgtable.c
++++ b/arch/arm64/kvm/hyp/pgtable.c
+@@ -880,6 +880,25 @@ static void stage2_make_pte(const struct kvm_pgtable_visit_ctx *ctx, kvm_pte_t n
+ 	smp_store_release(ctx->ptep, new);
+ }
+ 
++static int stage2_table_install(const struct kvm_pgtable_visit_ctx *ctx,
++				struct kvm_s2_mmu *mmu,
++				kvm_pte_t *table)
++{
++	kvm_pte_t new;
++
++	if (!stage2_try_break_pte(ctx, mmu))
++		return -EAGAIN;
++
++	/*
++	 * Note, the contents of the page table are guaranteed to be made
++	 * visible before the new PTE is assigned because stage2_make_pte()
++	 * writes the PTE using smp_store_release().
++	 */
++	new = kvm_init_table_pte(table, ctx->mm_ops);
++	stage2_make_pte(ctx, new);
++	return 0;
++}
++
+ static bool stage2_unmap_defer_tlb_flush(struct kvm_pgtable *pgt)
+ {
+ 	/*
+@@ -1036,7 +1055,7 @@ static int stage2_map_walk_leaf(const struct kvm_pgtable_visit_ctx *ctx,
+ 				struct stage2_map_data *data)
+ {
+ 	struct kvm_pgtable_mm_ops *mm_ops = ctx->mm_ops;
+-	kvm_pte_t *childp, new;
++	kvm_pte_t *childp;
+ 	int ret;
+ 
+ 	ret = stage2_map_walker_try_leaf(ctx, data);
+@@ -1053,20 +1072,16 @@ static int stage2_map_walk_leaf(const struct kvm_pgtable_visit_ctx *ctx,
+ 	if (!childp)
+ 		return -ENOMEM;
+ 
+-	if (!stage2_try_break_pte(ctx, data->mmu)) {
+-		mm_ops->put_page(childp);
+-		return -EAGAIN;
+-	}
+-
+ 	/*
+ 	 * If we've run into an existing block mapping then replace it with
+ 	 * a table. Accesses beyond 'end' that fall within the new table
+ 	 * will be mapped lazily.
+ 	 */
+-	new = kvm_init_table_pte(childp, mm_ops);
+-	stage2_make_pte(ctx, new);
++	ret = stage2_table_install(ctx, data->mmu, childp);
++	if (ret)
++		mm_ops->put_page(childp);
+ 
+-	return 0;
++	return ret;
+ }
+ 
+ /*
+@@ -1496,13 +1511,14 @@ static int stage2_split_walker(const struct kvm_pgtable_visit_ctx *ctx,
+ {
+ 	struct kvm_pgtable_mm_ops *mm_ops = ctx->mm_ops;
+ 	struct kvm_mmu_memory_cache *mc = ctx->arg;
+-	struct kvm_s2_mmu *mmu;
+-	kvm_pte_t pte = ctx->old, new, *childp;
++	kvm_pte_t pte = ctx->old, *childp;
+ 	enum kvm_pgtable_prot prot;
++	struct kvm_s2_mmu *mmu;
+ 	s8 level = ctx->level;
+ 	bool force_pte;
+ 	int nr_pages;
+ 	u64 phys;
++	int ret;
+ 
+ 	/* No huge-pages exist at the last level */
+ 	if (level == KVM_PGTABLE_LAST_LEVEL)
+@@ -1544,18 +1560,12 @@ static int stage2_split_walker(const struct kvm_pgtable_visit_ctx *ctx,
+ 	if (IS_ERR(childp))
+ 		return PTR_ERR(childp);
+ 
+-	if (!stage2_try_break_pte(ctx, mmu)) {
++	ret = stage2_table_install(ctx, mmu, childp);
++	if (ret) {
+ 		kvm_pgtable_stage2_free_unlinked(mm_ops, childp, level);
+-		return -EAGAIN;
++		return ret;
+ 	}
+ 
+-	/*
+-	 * Note, the contents of the page table are guaranteed to be made
+-	 * visible before the new PTE is assigned because stage2_make_pte()
+-	 * writes the PTE using smp_store_release().
+-	 */
+-	new = kvm_init_table_pte(childp, mm_ops);
+-	stage2_make_pte(ctx, new);
+ 	return 0;
+ }
+ 
+@@ -1574,6 +1584,56 @@ int kvm_pgtable_stage2_split(struct kvm_pgtable *pgt, u64 addr, u64 size,
+ 	return ret;
+ }
+ 
++struct stage2_table_install_data {
++	struct kvm_s2_mmu	*mmu;
++	kvm_pte_t		*table;
++	s8			level;
++};
++
++static int stage2_table_install_walker(const struct kvm_pgtable_visit_ctx *ctx,
++				       enum kvm_pgtable_walk_flags visit)
++{
++	struct stage2_table_install_data *data = ctx->arg;
++
++	if (ctx->level != data->level)
++		return -EINVAL;
++
++	/*
++	 * On success, return a positive value to prevent descending into the
++	 * new table.
++	 */
++	return stage2_table_install(ctx, data->mmu, data->table) ?: 1;
++}
++
++int kvm_pgtable_stage2_table_install(struct kvm_pgtable *pgt, kvm_pte_t *table,
++				     u64 addr, s8 level)
++{
++	struct stage2_table_install_data data = {
++		.mmu	= pgt->mmu,
++		.table	= table,
++		.level	= level,
++	};
++	struct kvm_pgtable_walker walker = {
++		.cb	= stage2_table_install_walker,
++		.flags	= KVM_PGTABLE_WALK_LEAF,
++		.arg	= &data,
++	};
++	int ret;
++
++	if (level < pgt->start_level || level >= KVM_PGTABLE_LAST_LEVEL)
++		return -EINVAL;
++
++	if (!IS_ALIGNED(addr, kvm_granule_size(level)))
++		return -EINVAL;
++
++	ret = kvm_pgtable_walk(pgt, addr, kvm_granule_size(level), &walker);
++	if (ret < 0)
++		return ret;
++
++	dsb(ishst);
++	return 0;
++}
++
+ int __kvm_pgtable_stage2_init(struct kvm_pgtable *pgt, struct kvm_s2_mmu *mmu,
+ 			      struct kvm_pgtable_mm_ops *mm_ops,
+ 			      enum kvm_pgtable_stage2_flags flags,
 -- 
 2.56.1.911.g883d8bcb20-goog
 
