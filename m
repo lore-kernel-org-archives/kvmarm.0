@@ -1,57 +1,131 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796312236;
-	b=zVspgC2X9bvhldfsbD6Rqy0ekKfmPQIw/O4yceBtxBY+bzhDn/sessAGRD6cLz6F2Ysk
-	 F0VMhIHWqW0pYMbpFUSibXafAVldX3ZljXbt/L7l3STzp9iTzTzzBQ4lAqAGhog3d9+1g
-	 J6k9uicTQAUBwyALaTT0KwEk17QfVIWlyPcdw2+dFiH5OJsfui/TS6lt4cS6g+GZFUvNt
-	 qOzEzphKTcLZQI/hOyZrAqzV8zbgdAJ/vXUoBrzS6CliJGhj6TcNpvV8eU3hcUWlna86L
-	 txWxEdzfgaOhNxtwXu6gtb0PA/orHOMO03ggpppHF1qgAiqLZ11BCsc69MbFh1hck5A==
+	t=1796312414;
+	b=Hn40kCDGJ0C4ocWcJ3k42NxE5WjI114ax89mmuFGR+HdL5u560t4ZuGsHppZM7UIdgyz
+	 FK604h3Q4reJtdMIqvIBdK6sQUqz90vKBt7H+ctPb7y2cdWoGYgLpsqW/dm7s1bZceh9U
+	 hqd6RssML2bJznGz0NUWqZzK2kbRD607vsGZ9b/O56c0835JgULaPwpiRjLOpr65kjB96
+	 JHcXUxDGroWLKIm1VqNz9o7zP1GHVF9IdNvPU7xuem2R/xkGcx3z12piqSZ6UrdAG+R0T
+	 s1S4CtF6i8VgHorkvKtjcmGKr095BXa3BFUK4S+HFLJXnCiiQ93fk4fKFHyudqFut9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796312236;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=6JrIkVkC7/+WhA+0v/3j13acqvmsevasvW/ws/8ultc=;
-	b=ItgL+iHPzZ5xOH2YYd/UyoznozTVgJJV/T20FTzMQnCA4QaBZ5wLG00a+gXBVwtdwLab
-	 7fbj4e0a/gJtR2e3aZXwfw0s4HNb1LDjZC+Y97t7VhWhbdH3hfDpbU0I0M/txH3btSHSc
-	 PEw8BOzJjcHUd0Meu3ma1ohpXt9O9wg9tfvon2u0Xt/fP3Vk4cJPyHbELYfd8Us2qawG+
-	 1gUO0QepvgWlRj/KA2BSrF1LZvFrk080yzYT8HgL6aSOmQXGZ/yFhtmbqvSk9Fo1N98kR
-	 68XfiC1N42GokWswhoEIm5LHDvfU212oh06X57fiGY7uLnJGP2tm03Roy0e0mmn0BwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796312414;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=g+WrmRiFjAKh0JthA3PXbSOZFW7rIP3BSqvUFe3FgM4=;
+	b=UDwu6jAbM5utQuQD3sy3S/bWxgoLItzKCfmaDBb/R3imf42zCXY9oi4HbWDxcFDB3YzB
+	 UnCuTOW5Sf3Qyhf9zGYqZlZdRn6lamYREp8Qqlq+673sUR6K38ZXTOU6EpN5kkVuR6zF+
+	 n2UcaqGOBd9vzIPUj01XmvyYb+AZTzxgllAwxGCcfW7LRM1z6R16pFSjfHYb7rhPqaE6j
+	 ooRnYn2Es/IjW96g+fnahPUiy1FfWQhQHiEF7XZs/20pX8Kw0jxIpUVEDa5Xbh0+1zT1j
+	 QGTT3TgjeOBHzBQ/YBaMSj/aqG83mmztuD1WvlCIXSBXJMMDA72Vpcu6LSCGx+gOL+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nkqz7xOe;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=ziepe.ca;
+	spf=pass smtp.mailfrom=ziepe.ca;
+	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=D4OG6NwZ;
+	arc=none smtp.remote-ip=74.125.82.54
+Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19417606A322
-	for <kvmarm@lists.linux.dev>; Thu,  3 Dec 2026 15:37:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B934C606A330
+	for <kvmarm@lists.linux.dev>; Thu,  3 Dec 2026 15:40:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B934C606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nkqz7xOe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5AFCC1F00899;
-	Thu,  3 Dec 2026 15:37:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796312235;
-	bh=6JrIkVkC7/+WhA+0v/3j13acqvmsevasvW/ws/8ultc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=nkqz7xOe7bzspBZuB+3aJfr3M2IsoV86MVkU1/Bqh6zkdi3zK9CM9gb3cb/OUyp/I
-	 0XNpTW2K73gaMaDMWPHLbt+jRdCKd13NOXky35nFX0aOHwQHPQ+gMse2ra2ykx7gJ1
-	 yay5M1HvHcmXOJrMef4AqA70TNmDomtKnZtETtqXfh8hVr/WHWw27opN6PTg5NqXuu
-	 zI8HWaOFchFQWoN3iVtrlni4H1JoCupJazxPAzT0ZtqilNLj5FIGK2VSLKsB9ACH6S
-	 XTUQLCvuX7P0/Mkc8rhNxUkxS7dTMDcL1KgYTAVj+uw+S5pXwHgwFAA9YdgAE+HA9r
-	 gjSuQVYNLLW3w==
-Message-ID: <sashiko-outbox-248123@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 13/24] KVM: arm64: Handle huge mappings in
- __pkvm_host_force_reclaim_page_guest()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Vincent Donnefort" <vdonnefort@google.com>, kvmarm@lists.linux.dev
-Cc: "Oliver Upton" <oupton@kernel.org>, "Marc Zyngier" <maz@kernel.org>
-In-Reply-To: <20261203115209.1690207-14-vdonnefort@google.com>
-References: <20261203115209.1690207-1-vdonnefort@google.com>
- <20261203115209.1690207-14-vdonnefort@google.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 15:37:14 +0000
+	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=D4OG6NwZ
+Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-15dd124bbe7so384123c88.1
+        for <kvmarm@lists.linux.dev>; Thu, 03 Dec 2026 07:40:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=ziepe.ca; s=google; t=1796312413; x=1796917213; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=g+WrmRiFjAKh0JthA3PXbSOZFW7rIP3BSqvUFe3FgM4=;
+        b=D4OG6NwZatMRVB1wt+RCsx1yDBFwvD5DU+DvBr5atvxtRi8TktJdj+jwA5rx5LYs8o
+         Ex8eLWgAT305Hks5n6b0H3WA7+d2cTh6cWE5HDZC+so1kJSiTXoPnsFsNwU871pAzzTk
+         3ZttTGtfOh7z4PUWxaN0sNpD7z3I5fxBt0USusImcRJTpLVZurXK4iDnnadm4DV0q28R
+         4na+O2YZXdzo7Llx31vOh/WZ71qkDtq9g2EYeNdisCMand1E9C2dstkXLi5GduQg5dhO
+         J9Edje2HDmDKbHeweE5m3B+6FaYEeDxJOrV5tsUDNiLzD2Ycwgnzs7rX5HVQAM7kyd1h
+         5tjQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796312413; x=1796917213;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=g+WrmRiFjAKh0JthA3PXbSOZFW7rIP3BSqvUFe3FgM4=;
+        b=G4KOCjMeapadbW8aat/dsvekIxTOM07wS288ZFI9I8IRxQEquJOm3yHz7n7/CFr92A
+         T1jKIIzZWYxBAOlvQmLA7Ah0YNgidLTd5ntvLB/Gs/DAfWPX3u9wZNRV+FIQRg3FdXUN
+         /Ok2H3h3dtoOc+AlvIDBSbqMN6mWlTKpwTnYzbNrCvUbKWYcghO5Qv7mXAExIIJLsrZn
+         6yYyuXj02AftZu7h78Xe9Q3wAFZEiM11mJoZP9hGPnr7qQW83oFwFbEEh3djb8RchVND
+         6+M93nYZ49bZrKV3ie50e8yWSYbO6/FqFB/3wtofvnPbFK6+VgqZy1QAfMzBXpixEjIR
+         aMcg==
+X-Forwarded-Encrypted: i=1; AL+hErGBLA7vDSSpVLn4qdnP2psRhtm234qD1b7C04Y9catoBO5Kv9x4CRSlVFz/GKc6jpdxkmc6dC0=@lists.linux.dev
+X-Gm-Message-State: APuU4Z/kEe2iYZY2/Ztbv5rtyjhYRJnhzIJeP4xWq9p/1vlaA+hx6hIn
+	51d9ekxCLHcz1SKeUQl+mS1X/KlmvqvEJGBLsrlm4OOpUC+2oWzvhxhfm/fdi7mTq/I=
+X-Gm-Gg: AZFdTZf1j99qatjpuz+nUYwKeVXCjf2lYfJ/UJMeZEu8u70UE+C4Pl6o9x4TDIEpYWQ
+	k4CMaloOWSIxylxV8rmJYuPsi+kae610pEiNW+0C6WUUAXEDqgJgFFYelv84RihPdYS1lofbwWp
+	k4/LohVFfbi0x+NRWeh2ZA/d7vsy56NkqXr4TKnb1C6EMe5E0l1cuENHqrGjfC4/+0cchYZVJzI
+	lSpofU8eUqVM/KEdQ67TZjA/+W4XdDGmpgfuwUFPbpsSk0dfrMCt1/vZNQQ0IwsLIjncBeGUipK
+	MeMLHpJ+1RLZC/aiNhTsd9OVQo06c5l/LnEMSvydi5P3hT9RcCkYQyZXh4miaV1yigHS8Ut5k9f
+	SCfZ+dcWLluvo9BDtka4wW4Pz5C/9nAhmH18xBhQpMa2O6Uab5SKPyglLBxqrh1Sf23qC3bztmY
+	qHhCyDSosKgjzwDeMnOq5+rHLPCR10ZRuRRyFlrtj+zwSECYCfYJjjvSJnsEWmdvTXVgpGbEZ2K
+	RrdKWx+oA6rHz7SWHnNjjWp0x1zq4GytIWvzI0BR/djZxJUSWmhiofAVE2b/xPFugE5tOiEJwi3
+	zB4=
+X-Received: by 2002:a05:701a:cc88:20b0:13e:5a50:1e17 with SMTP id a92af1059eb24-1b556823ad5mr42325146c88.3.1796312412690;
+        Thu, 03 Dec 2026 07:40:12 -0800 (PST)
+Received: from ziepe.ca ([140.209.225.78])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b55682d301sm106608064c88.10.2026.12.03.07.40.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 07:40:12 -0800 (PST)
+Received: from jgg by wakko with local (Exim 4.97)
+	(envelope-from <jgg@ziepe.ca>)
+	id 1xZ8up-00000006liy-1Iqj;
+	Thu, 03 Dec 2026 11:40:11 -0400
+Date: Thu, 3 Dec 2026 11:40:11 -0400
+From: Jason Gunthorpe <jgg@ziepe.ca>
+To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
+Cc: Marek Szyprowski <m.szyprowski@samsung.com>, linux-coco@lists.linux.dev,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
+	Joerg Roedel <joro@8bytes.org>, Marc Zyngier <maz@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Will Deacon <will@kernel.org>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+	linaro-mm-sig@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org, linux-media@vger.kernel.org,
+	linux-mm@kvack.org, kvmarm@lists.linux.dev, patches@lists.linux.dev
+Subject: Re: [PATCH v11 15/23] dma-contiguous: Derive shared alignment from
+ DMA attributes
+Message-ID: <20261203154011.GB1074888@ziepe.ca>
+References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
+ <CGME20261202095833eucas1p2ce446fc9ff49bb38124133a1604e4e2d@eucas1p2.samsung.com>
+ <20261202095446.2029567-16-aneesh.kumar@kernel.org>
+ <c70f20e8-ae51-490f-b85a-03dc73acb930@samsung.com>
+ <yq5acxri2z11.fsf@kernel.org>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -60,108 +134,27 @@ List-Subscribe: <mailto:kvmarm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <yq5acxri2z11.fsf@kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] kvm: __pkvm_host_force_reclaim_page_guest() holds global
-  locks over PMD
---
+On Thu, Dec 03, 2026 at 08:26:42PM +0530, Aneesh Kumar K.V wrote:
 
-commit e4160fc03dbf17fa5fb410c53a8820d2609da1f1
-Author: Vincent Donnefort <vdonnefort@google.com>
+> Rather than passing an explicit alignment value through the call chain,
+> I thought it was clearer to pass the DMA attribute and derive the
+> required alignment where we check the CMA limit.
 
-KVM: arm64: Handle huge mappings in __pkvm_host_force_reclaim_page_guest()
+I think that is broadly right, but you should not be seperating the
+cc_make_shared() from the allocator, if the attrs is pushed down then
+the actual allocator function eventually called should be a shared
+version that returns shared memory.
 
-This commit extends __pkvm_host_force_reclaim_page_guest() to handle PMD_SI=
-ZE
-mappings by reading the mapping size from the host stage-2 page table and
-validating it against the guest stage-2.
+And then of course that ultimate allocator function will do all the
+alignment adjustments internally.
 
-> diff --git a/arch/arm64/kvm/hyp/nvhe/mem_protect.c b/arch/arm64/kvm/hyp/n=
-vhe/mem_protect.c
-> index d9b67b4ca581f..da5aa3bbca72f 100644
-> --- a/arch/arm64/kvm/hyp/nvhe/mem_protect.c
-> +++ b/arch/arm64/kvm/hyp/nvhe/mem_protect.c
+That is a much better justification for passing attrs further through
+the API, IMHO, because it is about calling the right kind of
+*alloctor* not applying some weird alignment adjustment.
 
-[ ... ]
-
->  int __pkvm_host_force_reclaim_page_guest(phys_addr_t phys)
->  {
-> +	u64 gfn, ipa, pa, size;
->  	struct pkvm_hyp_vm *vm;
-> -	u64 gfn, ipa, pa;
->  	kvm_pte_t pte;
->  	int ret;
-> =20
-> -	phys &=3D PAGE_MASK;
-> -
->  	hyp_spin_lock(&vm_table_lock);
->  	host_lock_component();
-> =20
-> -	ret =3D host_stage2_get_guest_info(phys, &vm, &gfn);
-> +	ret =3D host_stage2_get_guest_info(phys, &size, &vm, &gfn);
->  	if (ret)
->  		goto unlock_host;
-> =20
->  	ipa =3D hyp_pfn_to_phys(gfn);
-> +
->  	guest_lock_component(vm);
-> -	ret =3D get_valid_guest_pte(vm, ipa, PAGE_SIZE, &pte, &pa);
-> +	ret =3D get_valid_guest_pte(vm, ipa, size, &pte, &pa);
->  	if (ret)
->  		goto unlock_guest;
-> =20
-> +	phys =3D ALIGN_DOWN(phys, size);
-> +	pa =3D ALIGN_DOWN(pa, size);
-> +
->  	WARN_ON(pa !=3D phys);
->  	if (guest_get_page_state(pte, ipa) !=3D PKVM_PAGE_OWNED) {
->  		ret =3D -EPERM;
-> @@ -1403,14 +1412,14 @@ int __pkvm_host_force_reclaim_page_guest(phys_add=
-r_t phys)
->  	}
-> =20
->  	/* We really shouldn't be allocating, so don't pass a memcache */
-> -	ret =3D kvm_pgtable_stage2_annotate(&vm->pgt, ipa, PAGE_SIZE, NULL,
-> +	ret =3D kvm_pgtable_stage2_annotate(&vm->pgt, ipa, size, NULL,
->  					  KVM_GUEST_INVALID_PTE_TYPE_POISONED,
->  					  0);
->  	if (ret)
->  		goto unlock_guest;
-> =20
-> -	hyp_poison_range(phys, PAGE_SIZE);
-> -	WARN_ON(host_stage2_set_owner_locked(phys, PAGE_SIZE, PKVM_ID_HOST));
-> +	hyp_poison_range(phys, size);
-> +	WARN_ON(host_stage2_set_owner_locked(phys, size, PKVM_ID_HOST));
->  unlock_guest:
->  	guest_unlock_component(vm);
->  unlock_host:
-
-[Severity: Medium]
-Can holding vm_table_lock, host_mmu.lock, and vm->lock across
-hyp_poison_range() for a PMD_SIZE mapping cause long EL2 stalls across the
-host and unrelated VMs?
-
-hyp_poison_range() zeroes up to 2 MiB (4K), 32 MiB (16K), or 512 MiB (64K)
-and flushes dcache to PoC with interrupts masked at EL2.  Holding
-vm_table_lock blocks pkvm_load_hyp_vcpu() and pkvm_put_hyp_vcpu() across all
-VMs, while host_mmu.lock blocks host stage-2 faults across the host.
-
-On 64K kernels, HAS_FIXBLOCK is undefined in arch/arm64/kvm/hyp/nvhe/mm.c,
-so hyp_fixblock_map() falls back to PAGE_SIZE.  __apply_guest_page() then
-iterates 8192 times per 512 MiB PMD, issuing 8192 broadcast vale2is TLBIs
-under these locks.
-
-A VMM running a THP-backed protected VM can reach this path through a GUP
-syscall that accesses a donated page via the kernel linear mapping
-(is_spurious_el1_translation_fault() -> pkvm_force_reclaim_guest_page()).
-
-Once kvm_pgtable_stage2_annotate() completes, neither vm nor vm_table is
-used again, so guest_unlock_component(vm) and hyp_spin_unlock(&vm_table_loc=
-k)
-could be released before hyp_poison_range(), leaving only host_mmu.lock held
-until host_stage2_set_owner_locked() finishes.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203115209.1690=
-207-1-vdonnefort@google.com?part=3D13
+Jason
