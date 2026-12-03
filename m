@@ -1,57 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796326101;
-	b=YmLtbyM5Hmzkz31Bwu8w3xBRyg6K0qNwF1vZGoAYcAcJuUbT9OYR9npUtyfrp8y+1OiN
-	 o13U94dd146uB/SsAHmIWn3Lld3B76PrQukHXkZB5lIGEe3nnP/IQUbIewtA2ExKae+iP
-	 39TRrBSOkuIFxLC+e05U56NhyjpOZ1ceu6SsHr/op4g0IW5U3dLps/SpMVsZiBw4v3nKg
-	 DcuuCEQ4CzIxLzos+1S1vrJceTDTmliSntZ1/BFO2fOjFwQkaA6UrU3y0h1/j+62EcEyK
-	 7tYiRyn4J5stVG1gAJkM6zhT60tu+hXog+rN8SV32Oej8CsQbyz44t0QXumk5wLAM3w==
+	t=1796333731;
+	b=ck6Ewe76l34t6rll2oRrAGbtveP3JPNovbi3LmRHcyITGusTXFHsHtZyvNUp1+nDaCnr
+	 fB0c98erXmOXC8bzY4eRx8nXnqp1esCO5ALEl+I3aFXWWCCRsAFxm+b692KnA+yfGMj/q
+	 oWV7hT7S5WHA15fDHh/ja6raag7PJ0eVCRj/oCVkDXY1FKcZ+qjL4azEurc8xp38ILyfJ
+	 JjFqnEHhvUoqJP3Getb3FCPP6EtqWgxWjcWadJb+DSG4YIIzW32xlOtaQBYzSyndZzWYn
+	 Wlol0PnCYQBA7mOC18njiJ0jlLjTOjOa4Eiw3QsuPt0TnBdbzBdvcKHDpFYJAyOxYPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796326101;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=UlxtFl0S6UZhpfyHExpFORq0glOpshVSjCNlmK8qCnA=;
-	b=qfyu+hHQzjCIy25mHs6IcbFMUpecsdLh76zecwRSo7JkLJk68+8QDwrgqX2EhA9Cf57w
-	 uLF0uGHXGWCHjfXslSc+DIQQdfpgkwP1AFgBH4BuFQE1cnnlhn6DjvkEOG3LdZg7Z/c5O
-	 rD2xZKJk93IEI+ltwVtHK2xGzIxolOWAcMuNc0aBhJrMmMGlkV7dyC3ZHn8gdkn9bgj1f
-	 Mmb4kXpDgjh3ISxfPZMFgyKrLlkUMydussHaKGkzfMcuanQh9wu+qNWr+Lk9TqaoexjEN
-	 bTSv7IHk1uaQJqJPcxe6HH7Mb9847lFcGjVnrd0JTbPRgDoboUkC1SEKrb/vkT3AToA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796333731;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=1GdFaybE+mWJztt5kk0enGfYjPq1bIJhi+tGxKUstzU=;
+	b=hNl13UFfMzh1BPUTILCYDeRgVtUPFJuEHAaRp9s8XLMb6/Ni9FwsUGwE3hnVOOpFAcQd
+	 jN4tsbi4bA3QQnSdOf5HBezDh1YxPa2y3WDJzdiatZ+lWHBB6vnSzZMCH4nAvxkQ0sZHC
+	 bFVZyvT7jGBd1RIMLwbJuSg6lQI6RWMIBeSnn6ZaJeo4F4fvg0GTI3eFfeE0hN2SMczLU
+	 eEF6EAU6WU6KgijGLtWJSTL+v6V+ezhLCg8NKAuL4oXzwMw3cJt+R4II/12bNxpFZftHl
+	 uqg063rb5z7g4Q2ln+vRZlzSxvR0Q/RcGalYvBu9pyVZ8UuAnLC4HCSIjbKDXqtivgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nkRCWlU8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NIhoF39W;
+	arc=none smtp.remote-ip=209.85.210.70
+Received: from mail-ot1-f70.google.com (mail-ot1-f70.google.com [209.85.210.70])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC843606A6A6
-	for <kvmarm@lists.linux.dev>; Thu,  3 Dec 2026 19:28:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5465606A330
+	for <kvmarm@lists.linux.dev>; Thu,  3 Dec 2026 21:35:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5465606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nkRCWlU8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8B021F000CE;
-	Thu,  3 Dec 2026 19:28:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796326100;
-	bh=UlxtFl0S6UZhpfyHExpFORq0glOpshVSjCNlmK8qCnA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=nkRCWlU8BaSS0KQCKQdywcFt1lRzO0vqiP8dQySQSTJyzK74gcYhidP5yekoaHkph
-	 abc3t0q/SYoO86TJToOtiPooGXcxu37Ihv7E0bov+PtCRasUZd3pnQT8jmplrWUV/S
-	 eqtmLAX/F0SYHBdNcxGWT1O4ZqFciS/rmxIqe02QSonNrf7Llh1sC5Rbabv6udYXtu
-	 UAT6hQZDkT2ZgDBlZlnFpSnwVKYQE2VZIN9vGvEfMTgG2+fMYm344VgKfZt2q8f9MX
-	 JWc3BKQPnhigfMpCUVr5qHUYZqLbx45yczpDPnN1wWosWHrLR0JRNl+43e0Y7o8bR0
-	 TFEWYZMBl/Iaw==
-Message-ID: <sashiko-outbox-248504@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 24/24] KVM: arm64: Stage-2 huge mappings for
- protected VMs
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Vincent Donnefort" <vdonnefort@google.com>, kvmarm@lists.linux.dev
-Cc: "Oliver Upton" <oupton@kernel.org>, "Marc Zyngier" <maz@kernel.org>
-In-Reply-To: <20261203115209.1690207-25-vdonnefort@google.com>
-References: <20261203115209.1690207-1-vdonnefort@google.com>
- <20261203115209.1690207-25-vdonnefort@google.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 19:28:20 +0000
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NIhoF39W
+Received: by mail-ot1-f70.google.com with SMTP id 46e09a7af769-863475627f7so416939a34.0
+        for <kvmarm@lists.linux.dev>; Thu, 03 Dec 2026 13:35:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796333730; x=1796938530; darn=lists.linux.dev;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=1GdFaybE+mWJztt5kk0enGfYjPq1bIJhi+tGxKUstzU=;
+        b=NIhoF39Wx1psRH9aqFGDfohTjHVoAOx/pHBlaHNPA6aPLAK2a8n7aRGbShk5MYSPL1
+         Y69dpeuqjR+Y+yyLzVcIPyDp6BH9xXIoGdPqXdC0FIGanS7ZS7F2rnZC4Q+r3JLW1C25
+         NRu/bDoYtT964F6/V3yQZnJBgiIs3vb7oF6NMo8xOoOjDM4iGuJwKJfqyzgPXvhjADYO
+         IVlCl5D0P5jlMTmQ6faJ7VtXDwsay8YG5NHeeFsFyrQAial0de8yPkMySBJS5QqErExR
+         /vIXA4mdMeKm31nhw2lqkbaOIV8WP/Jry3Z5xrwWDCirGVkyZSNFdSVyGuZfUiFzgbRf
+         aumQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796333730; x=1796938530;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=1GdFaybE+mWJztt5kk0enGfYjPq1bIJhi+tGxKUstzU=;
+        b=O5eW8fsvpaZtxaTH92yBdNKEc7CV1nR7TpPyJBk0ZrST1RmwCO+qxVf2zOzrT4ciIW
+         5uAKW9ddVUlsnSoU3oFcwWonWv0kQKOR6SaJLZTD7BGFkPKQv2BM1IFqHydtcxhh/rp2
+         XVwPYakJ1qXH6lRWo1e3CEDdO+rOcvT+4WJCeHkcNrMhDCIlWzCuKVyIRbZvGC/hYV6G
+         Wj6B4dV7IBiXL4XMlUytu41o4bcGyRIidSWFHlZKmPdH0JaNr612UxJzlZrNXwVsCWCU
+         a1RvX8AMQcXtoTv+l0h+ZpWV4TDJ3+4e18Fc+zsYEPi/x79yK97IGBEtAZTUvG6UAwnc
+         5y0w==
+X-Forwarded-Encrypted: i=1; AL+hErHdtiIDIe2lp4QLet20kewUPuymwNatcnZ1wGOfcrBclfSVJUESv2uW+89cbuOYHzEUEYSPYLU=@lists.linux.dev
+X-Gm-Message-State: APuU4Z9R5JdLivfDq0kEFq8FaouTBCSPwF2e7BsHGhwCq4dN7jivKYyJ
+	U6GuC8CYqJLur1cmIGItpjdmMuet8q1tnTR8lJjq1G4LhRd6wuvLyY7jJj2vy4ut1O3t4OdchHy
+	q6gdcmZiOT6ai2PsrCANcfVjXRQ==
+X-Received: from iobcg20.prod.google.com ([2002:a05:6602:2554:b0:9ea:224b:fb62])
+ (user=coltonlewis job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6820:c44b:10b0:71a:f900:5348 with SMTP id 006d021491bc7-71b394816ddmr25826974eaf.32.1796333729661;
+ Thu, 03 Dec 2026 13:35:29 -0800 (PST)
+Date: Thu,  3 Dec 2026 21:35:29 +0000
+In-Reply-To: <aw-VeT2KvcuBsjHG@kernel.org>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -60,192 +78,109 @@ List-Subscribe: <mailto:kvmarm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
+Mime-Version: 1.0
+References: <20261119185215.632334-1-coltonlewis@google.com>
+ <20261119185215.632334-17-coltonlewis@google.com> <aw-VeT2KvcuBsjHG@kernel.org>
+X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
+Message-ID: <20261203213529.2655236-1-coltonlewis@google.com>
+Subject: Re: [PATCH v10 16/33] KVM: arm64: Set up MDCR_EL2 to handle a
+ Partitioned PMU
+From: Colton Lewis <coltonlewis@google.com>
+To: Oliver Upton <oupton@kernel.org>
+Cc: Colton Lewis <coltonlewis@google.com>, Marc Zyngier <maz@kernel.org>, 
+	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, Peter Zijlstra <peterz@infradead.org>, 
+	Ingo Molnar <mingo@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>, 
+	Russell King <linux@armlinux.org.uk>, Jonathan Corbet <corbet@lwn.net>, 
+	Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
+	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
+	Shuah Khan <skhan@linuxfoundation.org>, James Clark <james.clark@linaro.org>, 
+	Alexandru Elisei <alexandru.elisei@arm.com>, Mingwei Zhang <mizhang@google.com>, 
+	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>, kvmarm@lists.linux.dev, 
+	linux-arm-kernel@lists.infradead.org, kvm@vger.kernel.org, 
+	linux-perf-users@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] KVM: arm64: unaligned PMD mapping breaks pKVM under 2-level
-  pagetables
-- [Medium] KVM: arm64: missing PAGE_SIZE fallback on -EPERM in
-  protected_pkvm_mem_abort()
-- [Medium] KVM: arm64: PMD hyp_poison_range() holds EL2 host_mmu.lock
-  with IRQs off
-- [Medium] KVM: arm64: locked_vm over-charge and lock churn in
-  protected_pkvm_mem_abort()
---
+Oliver Upton <oupton@kernel.org> writes:
 
-commit 9c8f56cac08156f554f633ca7346cbaaeadec9a8
-Author: Vincent Donnefort <vdonnefort@google.com>
+> On Thu, Nov 19, 2026 at 06:51:58PM +0000, Colton Lewis wrote:
+>> +		if (cpumask_test_cpu(smp_processor_id(),
+>> +				     vcpu->kvm->arch.supported_cpus) &&
+>> +		    nr_guest_cntr < nr_host_cntr &&
+>> +		    (cpus_have_final_cap(ARM64_HAS_HPMN0) || nr_guest_cntr > 0)) {
+>
+> nr_pmu_counters <= *host_data_ptr(nr_event_counters) should be a
+> precondition of running on a supported CPU... IOW, the number of guest
+> counters must already be supported by the selected PMU implementation.
 
-KVM: arm64: Stage-2 huge mappings for protected VMs
+Ack, KVM_ARM_VCPU_PMU_V3_ENABLE_PARTITION and kvm_arm_pmu_v3_init()
+already enforce that guest HPMN is strictly less than nr_event_counters
+on supported_cpus, so I'll turn that into a KVM_BUG_ON() in v11 instead
+of silently falling back.
 
-This commit enables PMD_SIZE stage-2 block mappings for protected VMs
-under pKVM when the host stage-1 mapping is backed by a transparent huge
-page.  It adjusts protected_pkvm_mem_abort() and pkvm_pgtable_stage2_map()
-to donate PMD_SIZE ranges and fall back to PAGE_SIZE on -E2BIG or locked
-memory accounting failures.
+>> +			u64 hpmn = FIELD_GET(MDCR_EL2_HPMN, read_sysreg(mdcr_el2));
+>> +			bool hpme;
+>> +
+>> +			if (hpmn < nr_host_cntr)
+>> +				hpme = !!(read_sysreg(mdcr_el2) & MDCR_EL2_HPME);
+>> +			else
+>> +				hpme = !!(read_sysreg(pmcr_el0) & ARMV8_PMU_PMCR_E);
+>
+> This bit is extremely confusing. MDCR_EL2.HPME needs to always follow
+> the host enable/disable of the PMU. We already have the PMU driver
+> publish information into KVM for percpu state, this might be another
+> example of where that makes sense.
+>
+> It shouldn't ever be the case that on vcpu_load() the canonical bit for
+> the host PMU is MDCR_EL2.HPME.
 
-> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
-> index 1db10d8d6db73..33cd54cee0e42 100644
-> --- a/arch/arm64/kvm/mmu.c
-> +++ b/arch/arm64/kvm/mmu.c
-> @@ -1489,11 +1489,9 @@ static bool fault_supports_stage2_huge_mapping(con=
-st struct kvm_s2_fault_desc *s
->  	if (map_size =3D=3D PAGE_SIZE)
->  		return true;
-> =20
-> -	/* pKVM only supports PMD_SIZE huge-mappings for non-protected VMs */
-> -	if (is_protected_kvm_enabled()) {
-> -		if (vcpu_is_protected(s2fd->vcpu) || map_size !=3D PMD_SIZE)
-> -			return false;
-> -	}
-> +	/* pKVM only supports PMD_SIZE huge-mappings */
-> +	if (is_protected_kvm_enabled() && map_size !=3D PMD_SIZE)
-> +		return false;
+Agreed.
 
-[Severity: Medium]
-Can enabling PMD_SIZE mappings for protected VMs hold host_mmu.lock at EL2
-with IRQs masked for the entire block during reclaim?
+>> +			mdcr |= (MDCR_EL2_HPMD | MDCR_EL2_HCCD);
+>> +			if (is_pmuv3p5(read_pmuver()))
+>
+> read_pmuver() reads the ID register for every invocation which will be a
+> trap to the L0 hypervisor every time under nested. If you need this sort
+> of percpu state, set it up in kvm_init_host_debug_data().
 
-On protected VM teardown, __pkvm_pgtable_stage2_reclaim() passes the full
-mapping->nr_pages (512, 2048, or 8192 pages depending on PAGE_SIZE) to
-__pkvm_host_reclaim_guest(), which calls hyp_poison_range() under
-host_mmu.lock and vm->lock.  Unlike non-protected VM CMOs,
-__hyp_poison_page() unconditionally zeroes and flushes the full range to
-PoC, and __pkvm_host_force_reclaim_page_guest() additionally holds
-vm_table_lock across it.
+Good catch. kvm_init_host_debug_data() already extracts pmuver from
+ID_AA64DFR0_EL1, so I'll record a host_data flag there.
 
-This stalls host IRQs on the calling CPU and blocks concurrent host and
-guest stage-2 transitions across all CPUs for up to 2MB, 32MB, or 512MB
-at a time.  On 64KB kernels, HAS_FIXBLOCK is disabled, so a single 512MB
-reclaim loops 8,192 times issuing per-page broadcast tlbi vale2is
-shootdowns while holding host_mmu.lock.
+>> +	if (is_nested_ctxt(vcpu)) {
+>>  		*mdcr |= (guest_mdcr & NV_MDCR_GUEST_INCLUDE);
+>> +		if (kvm_pmu_is_partitioned(vcpu->kvm) &&
+>> +		    kvm_pmu_hyp_counter_mask(vcpu))
+>> +			*mdcr |= MDCR_EL2_TPM | MDCR_EL2_TPMCR;
+>
+> This could use a comment, because there's a rather load bearing detail
+> here: you're emulating the effects of HPMN because the architecture
+> doesn't nest.
 
-[ ... ]
+Will add a comment in v11.
 
-> +	s2vi->pfn =3D page_to_pfn(s2vi->page);
-> +
-> +	ret =3D transparent_hugepage_adjust(s2fd, &s2vi->pfn, &s2vi->gfn);
-> +	if (ret < 0) {
-> +		unpin_user_page(s2vi->page);
-> +		return ret;
-> +	}
-> +
-> +	s2vi->vma_pagesize =3D ret;
+>> +		if (kvm_pmu_is_partitioned(vcpu->kvm) &&
+>> +		    (__vcpu_sys_reg(vcpu, PMUSERENR_EL0) &
+>> +		     ARMV8_PMU_USERENR_MASK)) {
+>> +			*mdcr |= guest_mdcr & (MDCR_EL2_TPM | MDCR_EL2_TPMCR);
+>> +			if (kvm_pmu_hyp_counter_mask(vcpu))
+>> +				*mdcr |= MDCR_EL2_TPM | MDCR_EL2_TPMCR;
+>
+> Why do we need to do this in a hyp context?
 
-[Severity: High]
-Does calling transparent_hugepage_adjust() here return unaligned gfn and
-pfn values with PMD_SIZE when CONFIG_PGTABLE_LEVELS =3D=3D 2?
+is_hyp_ctxt() covers L1's userspace (EL0 with HCR_EL2.TGE=1) as well as
+vEL2, and L1 can switch between them without re-running
+kvm_arm_setup_mdcr_el2() (via kvm_hyp_handle_eret() or FEAT_NV3 on ERET,
+and natively on SVC).
 
-arch/arm64/kvm/mmu.c:transparent_hugepage_adjust() {
-    ...
-		gfn &=3D ~(PTRS_PER_PMD - 1);
-		*gfnp =3D gfn;
-		pfn &=3D ~(PTRS_PER_PMD - 1);
-		*pfnp =3D pfn;
+MDCR_EL2.{TPM,TPMCR,HPMN} still apply to L1's userspace
+(BEHAVE_FORWARD_IN_HOST_EL0). Emulated PMU leaves physical TPM and TPMCR
+set unconditionally, while Partitioned PMU clears them on FEAT_FGT. If
+L1 leaves PMUSERENR_EL0 zero, hardware traps EL0 PMU accesses directly
+to L1 vEL2 so physical TPM/TPMCR can stay clear. Once L1 enables EL0
+access in PMUSERENR_EL0, L0 needs to re-enable physical TPM/TPMCR when
+L1 sets virtual TPM/TPMCR or sub-partitions HPMN, otherwise L1's
+userspace would bypass L1's traps and access counters >= L1's HPMN
+directly.
 
-		return PMD_SIZE;
-    ...
-}
-
-Under 2-level page tables (16KB pages with 36-bit VA, or 64KB pages with
-42-bit VA), PTRS_PER_PMD is 1 while PMD_SIZE is 32MB or 512MB, so those
-masks are no-ops.  pkvm_pgtable_stage2_map() only checks
-PAGE_ALIGNED(addr) rather than IS_ALIGNED(addr | phys, size).
-
-On any non-PMD-aligned fault in a THP, the unaligned range either fails
-in __guest_check_transition_size() with -EINVAL (aborting KVM_RUN because
-protected_pkvm_mem_abort() only retries -E2BIG), or overlaps a mapping in
-the next PMD and returns -EAGAIN in an infinite fault loop.  Aligning gfn
-and pfn to PMD_SIZE / PAGE_SIZE in transparent_hugepage_adjust() and
-checking IS_ALIGNED(addr | phys, size) in pkvm_pgtable_stage2_map() would
-avoid this.
-
-[ ... ]
-
-> +account:
-> +	size =3D s2vi.vma_pagesize;
-> +	ret =3D account_locked_vm(mm, size / PAGE_SIZE, true);
-> +
-> +retry:
-> +	/* undo transparent_hugepage_adjust() and try again */
-> +	if (ret && size > PAGE_SIZE) {
-> +		s2vi.vma_pagesize =3D PAGE_SIZE;
-> +		s2vi.gfn =3D gpa_to_gfn(s2fd->fault_ipa);
-> +		s2vi.pfn =3D page_to_pfn(s2vi.page);
-> +		goto account;
-> +	}
-> +
-> +	if (ret)
->  		goto unpin;
-> +
-> +	kvm_fault_lock(kvm);
-> +	if (mmu_invalidate_retry(kvm, s2vi.mmu_seq))
-> +		ret =3D -EAGAIN;
-> +	else
-> +		ret =3D pkvm_pgtable_stage2_map(pgt, gfn_to_gpa(s2vi.gfn), size,
-> +					      __pfn_to_phys(s2vi.pfn), KVM_PGTABLE_PROT_RWX,
-> +					      hyp_memcache, 0);
-> +	kvm_fault_unlock(kvm);
-> +
-> +	if (ret) {
-> +		account_locked_vm(mm, size / PAGE_SIZE, false);
-> +		if (ret =3D=3D -E2BIG)
-> +			goto retry;
->  	}
-
-[Severity: Medium]
-Could charging PMD_SIZE / PAGE_SIZE pages before checking
-pgt->pkvm_mappings temporarily over-charge mm->locked_vm and churn
-mmap_write_lock(mm)?
-
-Donating a single page (or splitting a PMD via
-__pkvm_pgtable_stage2_split()) leaves the host stage-1 PMD intact, so
-get_user_mapping_size() keeps returning PMD_SIZE for later faults in that
-PMD.  Each fault charges PMD_SIZE / PAGE_SIZE pages under
-mmap_write_lock(mm) while waiting on and holding write_lock(&kvm->mmu_lock),
-which can push concurrent faults or VMM mlock() calls over RLIMIT_MEMLOCK.
-
-When pkvm_pgtable_stage2_map() then returns -E2BIG, this drops
-kvm_fault_lock(kvm), takes mmap_write_lock(mm) twice more to uncharge all
-pages and re-charge one, and re-acquires write_lock(&kvm->mmu_lock) (plus
-a fourth mmap_write_lock(mm) if the retry hits -EAGAIN).
-
-Pre-checking pgt->pkvm_mappings before accounting, or retrying at
-PAGE_SIZE under the same kvm_fault_lock(kvm) and uncharging the excess
-pages once, would avoid the extra lock acquisitions and over-charge.
-
-> diff --git a/arch/arm64/kvm/pkvm.c b/arch/arm64/kvm/pkvm.c
-> index edc5416bbd8a5..0342f8e93b6df 100644
-> --- a/arch/arm64/kvm/pkvm.c
-> +++ b/arch/arm64/kvm/pkvm.c
-
-[ ... ]
-
-> +		if (mapping && mapping->nr_pages =3D=3D 1 && size > PAGE_SIZE)
-> +			return -E2BIG;
-
-[ ... ]
-
-> -		ret =3D kvm_call_hyp_nvhe(__pkvm_host_donate_guest, pfn, gfn, 1);
-> +		ret =3D kvm_call_hyp_nvhe(__pkvm_host_donate_guest, pfn, gfn, size / P=
-AGE_SIZE);
-
-[Severity: Medium]
-Should protected_pkvm_mem_abort() also fall back to PAGE_SIZE when
-__pkvm_host_donate_guest() returns -EPERM or -EINVAL for a PMD_SIZE
-donation?
-
-pkvm_pgtable_stage2_map() only returns -E2BIG for overlaps in the current
-VM's pgt->pkvm_mappings tree.  If a sibling subpage of a swapbacked THP
-(such as memfd) is not PKVM_PAGE_OWNED, __pkvm_host_donate_guest() ->
-__host_check_page_state_range() returns -EPERM (or -EINVAL across memblocks=
-).
-
-Because protected_pkvm_mem_abort() only retries on -E2BIG, KVM_RUN now
-fails on a host-owned page that succeeded at PAGE_SIZE before this patch.
-Retrying at PAGE_SIZE on -EPERM and -EINVAL when size > PAGE_SIZE lets
-the faulting page succeed while still failing if it is not host-owned.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203115209.1690=
-207-1-vdonnefort@google.com?part=3D24
+I'll add a comment explaining this.
