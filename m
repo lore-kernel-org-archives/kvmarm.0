@@ -1,49 +1,70 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796293975;
-	b=ZpJwrcLOr6/+HfmZhTwRoq7s7hQHbx0HShg1DPc3OAen0qW3ZwgH/F45BcwRDghQ1QdY
-	 tbsL3j8NBzl11wd0xH33c4ArzXQ7yqAXYLkb36ZdHQxFlVEg0KNON8hC4gW2JtMN8YJJP
-	 MojtE5UlneCrJh9XyHYKlLY11M5h3OdDARgNeB67NMGENn+Relcjf7tTiQEn2+R3RvY0j
-	 MywLHpiA45xO/wla7n1Cl7XjxOqUgurSN7j8W9VwxbyepLEmqjTY2y/TJUi5M4lJNtMrp
-	 ZKt24x88/S1lEgUklibCunf5L0E4ERpFexqwKerQcm962dK+AmDJ+96WyTWWe9lbdLQ==
+	t=1796295499;
+	b=sPHR6Y9QyEvFzEsB5gxVLHaMYCEaV3bXQWNiPiIc+yHDvEh4woYQ1IP74JQM1IyfpsU9
+	 6dw/h3xc4p9+akxXMSijOY4JZSBVuoHi4B8dIG4zutlImof+ONlKHUkxBxH4/wsd9GBGM
+	 loGVDaUoL3wbcdRRklt6jLTl4p/1xbhKKqOx0R4zq2bjandJTJeZn33apiEHdkb2q6oaD
+	 n2pyxHDSYydHQgEZPP4VfIzsfDdhqdhXtWZbwwu66/ezXH0G8X7067dW+4r6kEFOZzkmc
+	 mPsJD1ekD8fiAZc/eLPseoDZ9ojdttvWofXUiPKWUlaCH7RmhbwNoSG5Bo0o3aIXU7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796293975;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:Content-Language:To:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=NCQTIS6eO+ZYvJj0vCCZfSBUEqRCnBOZ0gDheGICzVk=;
-	b=D9Gx72YYoDR6HzqIJhrCYxkDXuJPoIm7NOoPOZJFoI4//n/V47KnvOAC+Zzr/D7ilJrS
-	 zzcd6Qg+pFmJO8CWTtPrWqvfiXQh5CHnRBeSV3VsBJMjdL1UQ29yzOPeMndBkwopUqrDm
-	 lqp+CWqd4gLqbs+/pOCVJ6YHuiei0CF2mcskFB+8mdg67IirOdz7Rhvp0K7gxqtLKVvKE
-	 uOWqjw3yN3EtwB1qW9lgQHv3R3NnvMkl5ZklQUDR0uP2NLOKZ6XzPCG1syGw9fn8A5E6b
-	 B3BJp/aQyTKi15UYDVje7zHys+6GzCt3CI9LdWYiW7eMkTL1zFWMweFDT01vxW8qa8Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796295499;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=A+vbO49cI1QwV5SU0U1H8NH+hH1HsvYW9696t/sdnsM=;
+	b=H7+3Sra88xaSZfV+/om5OhzNE32ByGcgVwD3PS37Drw17R1KJyfzO+RMC9mlafn1Ox+/
+	 DPmN53yUEOrYHcQ8z6dGCGiwjBdAsk53EJeoB3LNDmLDb3J03OZ8bhanAbHsbMDizDxSv
+	 RIAPT8J1PRsdouDnsQPbuyex8rIZ1hCa48nNopsNNYBWAtyCfLpLephU4pdTUNLelkzvQ
+	 sO3GPC/m1HiwA7siqwkgKbZTXZS6oM5tdv0v+sD0T/fgczhglSa0SppsuaNJcmSn0sc+6
+	 aqmTLAkInbG9KFL9NmRDPdO3iiu2uZW+be4KEa6hXc7bwEr+mh6w5pdZ4ov/mw3joFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=do1QYOnK;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=HiEHLHd4;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BC40A606A339
-	for <kvmarm@lists.linux.dev>; Thu,  3 Dec 2026 10:32:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC40A606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D69B2606A32D
+	for <kvmarm@lists.linux.dev>; Thu,  3 Dec 2026 10:58:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D69B2606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=do1QYOnK
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=HiEHLHd4
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 94D4E1477
-	for <kvmarm@lists.linux.dev>; Thu,  3 Dec 2026 02:32:50 -0800 (PST)
-Received: from [10.57.33.131] (unknown [10.57.33.131])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 901723F86F
-	for <kvmarm@lists.linux.dev>; Thu,  3 Dec 2026 02:32:52 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id E94761477;
+	Thu,  3 Dec 2026 02:58:14 -0800 (PST)
+Received: from entos-yitian-01.Arm.com (unknown [10.168.196.233])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 4D0943F86F;
+	Thu,  3 Dec 2026 02:58:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796293973; bh=1Dmg+vLND0Eu5sCUWqzEnH1zY38Bj2Uke9wnmS77HW0=;
-	h=Date:Subject:To:References:From:In-Reply-To:From;
-	b=do1QYOnKnqifXTarQHr1MPiTSYgYGrBAw9a0+ws3vu0WEJ9Bjywb8AoQN0Bto+AwG
-	 rEOx8DAUBFFbbDH9mOeULdDV83QhjPuRvOZx3psGP0S4bEJCaoVG5ZPVzNhNItAblM
-	 I2+FjJFfdVzgvKFQ+dX2Pt6mAWZQauuIfb3tnV8o=
-Message-ID: <fb030bef-0c7e-4372-80dc-efdb752d5756@arm.com>
-Date: Thu, 3 Dec 2026 10:32:49 +0000
+	t=1796295497; bh=+k279guhtZaHIYzLH8TONk9dBIwltmIfZB5m2o9L4Tg=;
+	h=From:To:Cc:Subject:Date:From;
+	b=HiEHLHd4wG3nENycRiDonhqutOk9x3++H+gvHiEwo0QZEXpn4+Te3U250ayQyKLC0
+	 lhW+5mMoeak37eZP+1cwBT9yPy3J1lJX5P3B0BehTLYtO9Jf1lhgxJuoEVQk/hw0SB
+	 e6kCmwc+8avXjAA5W54h3Ou/6ya03xfgAUefgs7Y=
+From: Jia He <justin.he@arm.com>
+To: Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>
+Cc: Jia He <justin.he@arm.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Sean Christopherson <seanjc@google.com>,
+	Shuah Khan <shuah@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
+	kvmarm@lists.linux.dev,
+	kvm@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v4 0/4] KVM: arm64: nv: VNCR page mapping fixes
+Date: Thu,  3 Dec 2026 10:58:01 +0000
+Message-Id: <20261203105805.165749-1-justin.he@arm.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -53,131 +74,76 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 10/11] KVM: arm64: CCA: Support runtime faulting of
- memory
-Content-Language: en-GB
-To: kvmarm@lists.linux.dev
-References: <20261130142534.219108-1-steven.price@arm.com>
- <20261130142534.219108-11-steven.price@arm.com>
- <sashiko-outbox-241452@kernel.org>
-From: Suzuki K Poulose <suzuki.poulose@arm.com>
-In-Reply-To: <sashiko-outbox-241452@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 30/11/2026 14:58, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [High] KVM: arm64: block mapping over child RTT fails in
->    realm_map_unprotected()
-> --
-> 
-> commit 23c673437d9940025385704ad240e79450d0dcaa
-> Author: Steven Price <steven.price@arm.com>
-> 
-> KVM: arm64: CCA: Support runtime faulting of memory
-> 
-> This commit adds runtime stage-2 fault handling for Realm VMs, mapping
-> private guest_memfd pages into the protected IPA range via the RMM and
-> shared guest_memfd or userspace-backed memslot pages into the unprotected
-> IPA range.
-> 
->> diff --git a/arch/arm64/kvm/rmi.c b/arch/arm64/kvm/rmi.c
->> index 4690df0a5d29a..ce1e7f9a8011c 100644
->> --- a/arch/arm64/kvm/rmi.c
->> +++ b/arch/arm64/kvm/rmi.c
->> @@ -478,6 +478,273 @@ void kvm_realm_unmap_range_filter(struct kvm *kvm, unsigned long start,
->>   	}
->>   }
->>   
->> +static unsigned long addr_range_desc(struct realm *realm,
->> +				     unsigned long ipa, unsigned long phys,
->> +				     unsigned long size, unsigned long state)
->> +{
->> +	unsigned long count = 1;
->> +	unsigned long out;
->> +	int rmi_size;
->> +
->> +	for (rmi_size = KVM_PGTABLE_LAST_LEVEL - realm->start_level;
->> +	     rmi_size >= 0; rmi_size--) {
->> +		unsigned long entry_size = rmi_addr_block_size_to_bytes(rmi_size);
->> +
->> +		if (size >= entry_size && IS_ALIGNED(ipa, entry_size) &&
->> +		    IS_ALIGNED(phys, entry_size))
->> +			break;
->> +	}
-> 
-> [ ... ]
-> 
->> +static int realm_map_unprotected(struct kvm *kvm,
->> +				 unsigned long ipa,
->> +				 kvm_pfn_t pfn,
->> +				 unsigned long size,
->> +				 enum kvm_pgtable_prot prot,
->> +				 struct kvm_mmu_memory_cache *memcache,
->> +				 phys_addr_t *mapped_top)
->> +{
-> 
-> [ ... ]
-> 
->> +	while (ipa < ipa_top) {
->> +		unsigned long range_desc = addr_range_desc(realm, ipa, phys,
->> +							   ipa_top - ipa,
->> +							   RMI_OP_MEM_UNDELEGATED);
->> +		unsigned long call_top = ipa + RMI_ADDR_RANGE_COUNT(range_desc) *
->> +			rmi_addr_block_size_to_bytes(RMI_ADDR_RANGE_BLOCK_SIZE(range_desc));
->> +		unsigned long out_top;
->> +
->> +		ret = rmi_rtt_unprot_map(rd, ipa, call_top, flags, range_desc,
->> +					 &out_top);
->> +		if (ret < 0)
->> +			return ret;
->> +
->> +		if (ret) {
->> +			/* Create missing RTTs and retry */
->> +			int level = RMI_RESULT_DATA_LEVEL(ret);
->> +			int req_level = KVM_PGTABLE_LAST_LEVEL -
->> +				RMI_ADDR_RANGE_BLOCK_SIZE(range_desc);
->> +
->> +			if (RMI_RESULT_STATUS(ret) == RMI_BLOCKED)
->> +				return -EAGAIN;
->> +			if (RMI_RESULT_STATUS(ret) != RMI_ERROR_RTT ||
->> +			    ++retries > KVM_PGTABLE_LAST_LEVEL + 2 ||
->> +			    level < realm->start_level)
->> +				return -ENXIO;
->> +
->> +			/* Replace an existing mapping to update its permissions. */
->> +			if (level >= req_level) {
->> +				realm_unmap_shared_range(kvm, ipa, ipa_top, false,
->> +							 memcache);
->> +				continue;
->> +			}
-> 
-> [Severity: High]
-> Can realm_map_unprotected() fail with -ENXIO when installing a block
-> mapping over an IPA range that already has a deeper child RTT table?
-> 
-> When realm_s2_fault_map() promotes mapping_size to PMD_SIZE for a THP
-> (for example, on a write fault or after khugepaged collapse in a 2MB
-> range where a 4KB page was previously faulted in), addr_range_desc()
-> selects a block mapping at req_level = 2.  Because a level 3 RTT table
-> already exists, rmi_rtt_unprot_map() fails with RMI_ERROR_RTT and returns
-> level >= req_level.
-> 
-> realm_unmap_shared_range() only calls rmi_rtt_unprot_unmap() to clear
-> leaf entries and does not destroy or fold the empty child RTT table.
-> Each retry therefore attempts the same level 2 block mapping over the
-> still-present table entry until retries exceeds KVM_PGTABLE_LAST_LEVEL + 2
-> and KVM_RUN fails with -ENXIO.
+Fix the VNCR fixmap offset on hosts with 16K or 64K pages and inject
+the fault recorded by the stage-1 walker when an AF update fails.
+Add a selftest for both fixes. The last patch allows cacheable PFNMAP
+memory to back the VNCR page.
+
+Testing for patch 4:
+
+On an FGT-capable host with L1's RAM backed by cacheable PFNMAP, the L2
+hypervisor repeatedly took an SEA before the patch and booted with it.
+
+On Neoverse-N2, an NV2 VTTBR_EL2 read from a cacheable PFNMAP VNCR page
+in a read-only memslot took an SEA with gfn_to_hva_memslot() and read
+the expected value with gfn_to_hva_memslot_prot().
+
+On a Neoverse-N2 host with 4K pages, both writable and read-only
+memslots passed the cacheable PFNMAP read, non-cacheable PFNMAP and
+PROT_NONE rejection, and concurrent PFNMAP/shmem replacement tests.
+Both 5-second remap runs completed without a spurious SEA or bad read;
+an instrumented run confirmed that both the fault-in error and
+cacheability failure paths hit concurrent invalidations and retried.
+nv_vncr_abort passed 3/3.
+
+Changes since v3:
+- Rebase onto v7.4-rc4.
+- Patch 1: use the cached HPA in __compute_hcr(), align the address
+  passed to __set_fixmap(), and clarify the granule requirements (Marc).
+- Patch 3: document the 16K and 64K test results and that the test runs
+  with nested stage-2 disabled (Marc).
+- Patch 4: shorten the cacheability helper comment (Marc), move the
+  test descriptions to the cover letter (Marc), and defer the SEA
+  injection for PFN fault-in errors and non-cacheable results until
+  after the existing mmu_invalidate_retry() check under mmu_lock.
+
+Changes since v2:
+- New patch 1 (Sashiko).
+- Patch 3: size the read-only memslot to whole host pages, and map the
+  VNCR page at a VA whose bits [15:12] differ from those of its PA
+  (Sashiko).
+
+Changes since v1:
+- New patches 2 and 3 (Sashiko).
+- Patch 4: get the HVA with gfn_to_hva_memslot_prot() so that a VNCR
+  page in a read-only memslot is not rejected (Sashiko).
+- Patch 4: limit the stage-2 comparison in the commit message to
+  VM_PFNMAP and VM_MIXEDMAP VMAs.
+
+v3: https://lore.kernel.org/r/20261128011447.3588988-1-justin.he@arm.com
+v2: https://lore.kernel.org/r/20261125024426.3464050-1-justin.he@arm.com
+v1: https://lore.kernel.org/r/20261124025336.4107575-1-justin.he@arm.com
+
+Jia He (4):
+  KVM: arm64: nv: Locate the VNCR page in the host page from its PA
+  KVM: arm64: nv: Inject an SEA when the VNCR walk cannot set the AF
+  KVM: arm64: selftests: Add a test for VNCR_EL2 translation faults
+  KVM: arm64: nv: Allow the L1 VNCR page in cacheable PFNMAP memory
+
+ arch/arm64/include/asm/kvm_mmu.h              |   2 +
+ arch/arm64/include/asm/kvm_nested.h           |  20 ++
+ arch/arm64/kvm/hyp/vhe/switch.c               |   7 +-
+ arch/arm64/kvm/mmu.c                          |   2 +-
+ arch/arm64/kvm/nested.c                       |  82 ++++---
+ tools/testing/selftests/kvm/Makefile.kvm      |   1 +
+ .../selftests/kvm/arm64/nv_vncr_abort.c       | 221 ++++++++++++++++++
+ 7 files changed, 296 insertions(+), 39 deletions(-)
+ create mode 100644 tools/testing/selftests/kvm/arm64/nv_vncr_abort.c
 
 
-No, this is not true. RMM will make progress by mapping as much as it
-can by mapping pages in the L3 table.
-
-Cheers
-Suzuki
-
-
-> 
+base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+-- 
+2.34.1
 
