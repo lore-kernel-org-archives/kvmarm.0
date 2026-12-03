@@ -1,73 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796295523;
-	b=Z4TS0zB2RDgsgzDg3JLbcF4FpiNabzCOzsE2hE4Nnq6PF9VJLqZOBqReI0/FraPPVbKe
-	 VBLe9e0lALifUNejjhO0O83PpL1NMYfCBJQjrUgwvbFTDJNwjqF+GpEAj1rfNhW1LZDto
-	 8t/+fN/+1gsjwyzbFnxQpVcDG1dFh9h02lyETaq0BWiBXylUAsKM4Mg5jLhCVmOgNS3Jw
-	 OzHPZU3at/h1rtXRD7trFzTjnikeRrDjCjxtJ3h46PriXl2XpLZ1Mc8QdnlaiFaMdsgOr
-	 VHaxIhAv3bwJBUYtd/VOre/LkIi/bM1u7TZyItCXrQGejwJOy3k5ky1iPk9IGV3skfg==
+	t=1796296541;
+	b=pJrBw/RJGNow+wi1mv4ox0fgFEigzcfgsjGvBqP2yKHuUdlprdsvNXqtDPjmZie35ZlJ
+	 6MmXQpp3qZVkIjUKqOVZ3HnjUAWUcGt4mBd+qCe16ZPbkqzj50QlukxeAXzsxqrvVu9QB
+	 zKG2ckGD6UPplD94QcWKHSmxtj8ea9h15cG8RWdmGkvdUyLue0yEccb0WuqIfxMmOqCsu
+	 MQsI9tmcJifc+c5aD6QGSXv/uX6yI90zhGrYgTN2F73eRQtUq4KbRzY+GF/maNR4x7Tlw
+	 jyTbx7nxCGylkAwYYLrmTKFC9QZhITH0/2wfI+uU7WXg3z+2LYXATYKl2YUt1P7hoAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796295523;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=pP+2iGzuCiOOUsLE5iW8ltE2dIVOncoL61qDF7YHPHY=;
-	b=dbp/MBuntri4DwfCM00t5p93bRC8jex0pjnz50DY+MD7PGIcJHC2mm7xNUm/V2NES4ml
-	 qSMwSvhvN5t+JpoRz2hpMXlN5oUXr9OMZnV02pdLeHbfg/mE4XgiBPmVAsDq1aI0LmSzv
-	 AmDOW/H1tr8/qpnzq6rqoWFRrjkhXhDLVu5PIuimP0WT7JkdkJ/r8RVrQa/yhCSYNYMbD
-	 UABQRgXGPzaOmFzLcfIq0tY3Aen9IuwtF7bla+bS11n1khzoZvokp9iTDAVCkxi5Q5csB
-	 d2Ca6g17yFGhlH5PpVNEDRcGuPPP7j6/hlimUOllzGwy2i+ILHyMv0YA+/82EuGWKYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796296541;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:User-Agent:MIME-Version:Content-Type;
+	bh=uQOJQDVsAmAQj1jOYhUfnBovhfRhYhEi07GkABlF4qo=;
+	b=su54ktE1fqHWDiZdY0q/DcVj22iQ12pfmJMt7o7Z0ifdGjEzoo7hkbcozMj4IT2/iUxN
+	 af8ODPd1GEE2dhtjMHVYKx/OXHFDAuCluWIBlJxUNWRo6TuBbbDtrUYHYlyro05QxmBPt
+	 6rS4b4NYfzd21czODvx1xDM6R7VZh1JyxCAB1tIOG+k2WnFzYteSPR3Z+s5uc7m6iQD9h
+	 OLhnGswlVaEbnqZ4dzsoKByIdTBYWCHdEd4MMBksUbSWCmINfdK1zf/YV/7aV3IgcQDCE
+	 MfZTZSbXLr6ZEpHIZQhpA0OlY9Uviuwsj7fu6liX2bZPFXjip7zA7yMqW2VwqoBB+6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=s9P1aNrW;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 384B2606A32C
-	for <kvmarm@lists.linux.dev>; Thu,  3 Dec 2026 10:58:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 384B2606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iBFb26v6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01767606A334;
+	Thu,  3 Dec 2026 11:15:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=s9P1aNrW
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 8EC19152B;
-	Thu,  3 Dec 2026 02:58:39 -0800 (PST)
-Received: from entos-yitian-01.Arm.com (unknown [10.168.196.233])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id F0B773F86F;
-	Thu,  3 Dec 2026 02:58:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796295522; bh=0xOYTXCwi9gb3k+3MhjbIG8XWYo5X8rw7hKYYXOLVao=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=s9P1aNrW5KuvMQ92GF8gq6uGj4SgjFzx1t0Z6OfBTToE+OY4NTb/7LYG1xIG8RlEj
-	 EgKK1DWc0JObEw5htTWvlgcYjRFx+nJYCsX1nTg2H3T2WN4DQFU19okvgbb5ES9hxe
-	 KRsXCW6e/8/zvRUisdOTeewlwf4RP/opOUu4+ZEM=
-From: Jia He <justin.he@arm.com>
-To: Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>
-Cc: Jia He <justin.he@arm.com>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Sean Christopherson <seanjc@google.com>,
-	Shuah Khan <shuah@kernel.org>,
-	linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev,
-	kvm@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v4 4/4] KVM: arm64: nv: Allow the L1 VNCR page in cacheable PFNMAP memory
-Date: Thu,  3 Dec 2026 10:58:05 +0000
-Message-Id: <20261203105805.165749-5-justin.he@arm.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261203105805.165749-1-justin.he@arm.com>
-References: <20261203105805.165749-1-justin.he@arm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iBFb26v6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D4B61F00898;
+	Thu,  3 Dec 2026 11:15:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796296540;
+	bh=uQOJQDVsAmAQj1jOYhUfnBovhfRhYhEi07GkABlF4qo=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=iBFb26v6WBebih0XRybk1FN2/D7IsiH8setvPUwxk3h7NzQzkO57M01m1VzLIjjAd
+	 c/EZu8sq+OeFuhIU5g52A9Pw777y/W5FJ7BtaWB8xEoZciGlc+4+cnBgI6mAkoibul
+	 jXEHxcyfJeGMor25tf6zYiRSG/HJ5E+m5DW8YUkXBhORds6BpcTD22lkOH4nb+/wxN
+	 PVT3GmEw+QRaHff1I2oj0OEk1ITs7vVoOtIuH8eFpHnLzARIk90pdPWziEdZuF8woP
+	 g9C0qnLItjASn57zQXNpOCp0CmRiNFl5FGkZomU/BCwXl9drW9Lylh4M/Ns1gmSByO
+	 PPpdeSCSB+rfA==
+From: Pratyush Yadav <pratyush@kernel.org>
+To: tarunsahu@google.com
+Cc: Pratyush Yadav <pratyush@kernel.org>,  Pasha Tatashin
+ <pasha.tatashin@soleen.com>,  Mike Rapoport <rppt@kernel.org>,
+  robin.murphy@arm.com,  maz@kernel.org,  will@kernel.org,  David Matlack
+ <dmatlack@google.com>,  Alexander Graf <graf@amazon.com>,
+  seanjc@google.com,  jgg@nvidia.com,  loganodell@google.com,
+  arnd@arndb.de,  dwmw2@infradead.org,  baolu.lu@linux.intel.com,  Bjorn
+ Helgaas <bhelgaas@google.com>,  oupton@kernel.org,  alex@shazbot.org,
+  gle.com@google.com,  pbonzini@redhat.com,  Andrew Morton
+ <akpm@linux-foundation.org>,  kevin.tian@intel.com,  joro@8bytes.org,
+  kvmarm@lists.linux.dev,  linux-pci@vger.kernel.org,
+  kexec@lists.infradead.org,  kvm@vger.kernel.org,  iommu@lists.linux.dev,
+  linux-arm-kernel@lists.infradead.org,  skhawaja@google.com,
+  sagis@google.com,  linux-arch@vger.kernel.org,  linux-mm@kvack.org,
+  linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 05/19] kho: Add feature header for fine-grained ABI
+ compatibility
+In-Reply-To: <9huzjylro1lw.fsf@tarunix.c.googlers.com> (tarunsahu@google.com's
+	message of "Wed, 02 Dec 2026 20:43:07 +0000")
+References: <20261110050202.529473-1-tarunsahu@google.com>
+	<20261110050202.529473-6-tarunsahu@google.com>
+	<2vxzo6bbwlqv.fsf@kernel.org> <9huzse0imhob.fsf@tarunix.c.googlers.com>
+	<2vxz7bhrvrx1.fsf@kernel.org> <9huzjylro1lw.fsf@tarunix.c.googlers.com>
+Date: Thu, 03 Dec 2026 11:15:32 +0000
+Message-ID: <2vxzqzfyty23.fsf@kernel.org>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -77,148 +75,44 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 
-An L1 hypervisor can use cacheable PFNMAP memory as RAM and put its
-VNCR page there. KVM currently rejects the PFN if it lacks a linear
-mapping and injects an SEA on the first VNCR access.
+On Wed, Dec 02 2026, tarunsahu@google.com wrote:
 
-For PFNs outside the linear map, use the stage-2 VMA cacheability
-check for VM_PFNMAP and VM_MIXEDMAP mappings that KVM can fault in.
-Require FWB and DIC. Use gfn_to_hva_memslot_prot() to look up the
-VMA even for a read-only memslot.
+> Pratyush Yadav <pratyush@kernel.org> writes:
+>
+>> On Mon, Nov 30 2026, tarunsahu@google.com wrote:
+>>
+>>> Pratyush Yadav <pratyush@kernel.org> writes:
+>> [...]
+>>>>> +#define KHO_SER_NR_FLAGS(nr_required, nr_optional) \
+>>>>> +	DIV_ROUND_UP((__u32)(nr_required) + (__u32)(nr_optional), 64)
+>>>>
+>>>> That's not number of flags, that the number of bits in the bitmap.
+>>>> Reading KHO_SER_NR_FLAGS() would make me think this is just nr_required
+>>>> + nr_optional.
+>>>
+>>> I could think three name
+>>>
+>>> KHO_SER_FLAGS_SIZE
+>>> KHO_SER_FLAGS_LEN
+>>
+>> This one sounds the best to me.
+>
+>
+> Just to be sure, your choice is KHO_SER_FLAGS_LEN, right?
 
-During a concurrent MAP_FIXED replacement, GUP can fail on the old
-PFNMAP VMA and the fallback can find the new shmem VMA. The existing
-fault-in error path injects an SEA before checking for invalidation.
-The cacheability lookup can also see a replacement VMA. Check the
-invalidation sequence before injecting an SEA for either failure.
+Yes.
 
-Signed-off-by: Jia He <justin.he@arm.com>
----
- arch/arm64/include/asm/kvm_mmu.h |  2 ++
- arch/arm64/kvm/mmu.c             |  2 +-
- arch/arm64/kvm/nested.c          | 57 +++++++++++++++++++++++---------
- 3 files changed, 45 insertions(+), 16 deletions(-)
+>
+> I will wait for others if there are no objections.
+>
+> ~Tarun
+>>
+>>> KHO_SER_FLAGS_WORDS
+>>>
+>>> which one is more clearer?
 
-diff --git a/arch/arm64/include/asm/kvm_mmu.h b/arch/arm64/include/asm/kvm_mmu.h
-index 32392abf2e21..e59c6603b137 100644
---- a/arch/arm64/include/asm/kvm_mmu.h
-+++ b/arch/arm64/include/asm/kvm_mmu.h
-@@ -385,6 +385,8 @@ static inline void kvm_fault_unlock(struct kvm *kvm)
- 		read_unlock(&kvm->mmu_lock);
- }
- 
-+bool kvm_vma_is_cacheable(struct vm_area_struct *vma);
-+
- /*
-  * ARM64 KVM relies on a simple conversion from physaddr to a kernel
-  * virtual address (KVA) when it does cache maintenance as the CMO
-diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
-index 1db10d8d6db7..cbd563ba4dd9 100644
---- a/arch/arm64/kvm/mmu.c
-+++ b/arch/arm64/kvm/mmu.c
-@@ -1639,7 +1639,7 @@ static bool kvm_vma_mte_allowed(struct vm_area_struct *vma)
- 	return vma->vm_flags & VM_MTE_ALLOWED;
- }
- 
--static bool kvm_vma_is_cacheable(struct vm_area_struct *vma)
-+bool kvm_vma_is_cacheable(struct vm_area_struct *vma)
- {
- 	switch (FIELD_GET(PTE_ATTRINDX_MASK, pgprot_val(vma->vm_page_prot))) {
- 	case MT_NORMAL_NC:
-diff --git a/arch/arm64/kvm/nested.c b/arch/arm64/kvm/nested.c
-index 867bcdd69382..e29fb1a8a9ba 100644
---- a/arch/arm64/kvm/nested.c
-+++ b/arch/arm64/kvm/nested.c
-@@ -1534,10 +1534,38 @@ static u64 read_vncr_el2(struct kvm_vcpu *vcpu)
- 	return (u64)sign_extend64(__vcpu_sys_reg(vcpu, VNCR_EL2), 48);
- }
- 
-+/*
-+ * Allow a non-memory PFN only if it comes from a cacheable VM_PFNMAP or
-+ * VM_MIXEDMAP VMA and the system supports cacheable PFNMAP at stage-2.
-+ */
-+static bool vncr_pfn_is_cacheable(struct kvm_memory_slot *memslot, gfn_t gfn,
-+				  kvm_pfn_t pfn)
-+{
-+	struct vm_area_struct *vma;
-+	unsigned long hva;
-+	bool ret = false;
-+
-+	if (pfn_is_map_memory(pfn))
-+		return true;
-+
-+	if (!kvm_supports_cacheable_pfnmap())
-+		return false;
-+
-+	hva = gfn_to_hva_memslot_prot(memslot, gfn, NULL);
-+
-+	mmap_read_lock(current->mm);
-+	vma = vma_lookup(current->mm, hva);
-+	if (vma && (vma->vm_flags & (VM_PFNMAP | VM_MIXEDMAP)))
-+		ret = kvm_vma_is_cacheable(vma);
-+	mmap_read_unlock(current->mm);
-+
-+	return ret;
-+}
-+
- static int kvm_translate_vncr(struct kvm_vcpu *vcpu, bool *is_gmem)
- {
- 	struct kvm_memory_slot *memslot;
--	bool write_fault, writable;
-+	bool write_fault, writable, cacheable;
- 	unsigned long mmu_seq;
- 	struct vncr_tlb *vt;
- 	struct page *page = NULL;
-@@ -1591,10 +1619,6 @@ static int kvm_translate_vncr(struct kvm_vcpu *vcpu, bool *is_gmem)
- 	if (!*is_gmem) {
- 		pfn = __kvm_faultin_pfn(memslot, gfn, write_fault ? FOLL_WRITE : 0,
- 					&writable, &page);
--		if (is_error_noslot_pfn(pfn)) {
--			fail_s1_walk(&vt->wr, ESR_ELx_FSC_EXTABT, false);
--			return -EFAULT;
--		}
- 	} else {
- 		ret = kvm_gmem_get_pfn(vcpu->kvm, memslot, gfn, &pfn, NULL);
- 		if (ret) {
-@@ -1606,16 +1630,8 @@ static int kvm_translate_vncr(struct kvm_vcpu *vcpu, bool *is_gmem)
- 		writable = !(memslot->flags & KVM_MEM_READONLY);
- 	}
- 
--	/*
--	 * FIXME: This check is too restrictive as KVM allows cacheable memory
--	 * attributes for PFNMAP VMAs that have cacheable attributes in host
--	 * stage-1.
--	 */
--	if (!pfn_is_map_memory(pfn)) {
--		kvm_release_faultin_page(vcpu->kvm, page, true, false);
--		fail_s1_walk(&vt->wr, ESR_ELx_FSC_EXTABT, false);
--		return -EINVAL;
--	}
-+	cacheable = !is_error_noslot_pfn(pfn) &&
-+		    vncr_pfn_is_cacheable(memslot, gfn, pfn);
- 
- 	scoped_guard(write_lock, &vcpu->kvm->mmu_lock) {
- 		if (mmu_invalidate_retry(vcpu->kvm, mmu_seq)) {
-@@ -1623,6 +1639,17 @@ static int kvm_translate_vncr(struct kvm_vcpu *vcpu, bool *is_gmem)
- 			return -EAGAIN;
- 		}
- 
-+		if (is_error_noslot_pfn(pfn)) {
-+			fail_s1_walk(&vt->wr, ESR_ELx_FSC_EXTABT, false);
-+			return -EFAULT;
-+		}
-+
-+		if (!cacheable) {
-+			kvm_release_faultin_page(vcpu->kvm, page, true, false);
-+			fail_s1_walk(&vt->wr, ESR_ELx_FSC_EXTABT, false);
-+			return -EINVAL;
-+		}
-+
- 		vt->gva = va;
- 		vt->hpa = (pfn << PAGE_SHIFT) | offset_in_page(vt->wr.pa);
- 		vt->hpa_writable = writable;
 -- 
-2.34.1
-
+Regards,
+Pratyush Yadav
