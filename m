@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796298785;
-	b=cyptdhauXyDCSES1Jk2hR4HITFD1ryttnqYEXnOP+Dm0a8GcvzwsIz+TZJr1SJcjv+he
-	 zUq9eBfYASBFL460vcEEZvMTQZm6D45TtVWwj6wQH2UQ3Kwo5lHpBtiy6b555/eXEGNJK
-	 iBgWf2bRkHVWvsiu2gkefoQc1A41Hj1l5k0dprFaENWr4pvRVswpJWODdEmHzgdzklwE3
-	 Hi0JA2Msrnx26o+bVj8fNDgKtB/pi3+RfkMkfkYopct4LmsN7w14PlyjzYCuGkrLM+D3x
-	 iE8ed2uBl7AG43W3CPE2eNefWPtgNw4BDVe/a0kJEh6DwJIhaUjG4NHcntTXrHtLgRg==
+	t=1796298786;
+	b=IChWtuv+nkaFEzVctzT/4qOGSuFARoCT/jYT9qxm43T41+gL789Hn/HT7x/NlqThMjl1
+	 q1924ZsPQpu/8kVtl7R4P8hwFk/acyDZYK+XbhJX1UZJlgZSStUd0UFaLZTUXEuMmX6F8
+	 dOIGe/cE7albHw4LrXXeWiakEuwhG76E3LCZ8os8YDerjI/UzthFExFz7fZONBYuYZ7qg
+	 WVImBsxho/ISLyvOj3mbXDH69oN+2H2uhzCDQLlApUeJxjRJzb77HjVSkX4Tz1buGbIX7
+	 r9xD8X9PXHKLxU7HQIfi2SdbPOVdF+uyXpLJuSBw7gnrnHOfjkB8jjwxrN3vwxdMo7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796298785;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796298786;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=IQUp38thzI9skykLtOCYbitjyH/z5Zlq/HGD1/oDy9s=;
-	b=JEbDpTmrtsaLStrpNtYeRbj/1zRhVyXW+/ktJp5vwlrwFakv0V6JDHOOmJAplDxFQ/wM
-	 Om1HuWEhG926LutI0tP8n4ztO7pJgldgQusz5qSgMffhQOoAV/9hHF694RU57liGlBUc8
-	 ePOrOh2DlCwefRrv3va3vbLfuh4oq7neQyFmJDcQUrk4RLKcn5W72S5Hh5fCMLbPHojK5
-	 H5Bjr0CgIBRTxlYOfowNgClUdtuNjEyCH6DRbfnszWFlXfFSEXScf6N9fmNIf6liNlxW/
-	 VkL84akuL3ViksLLeNSeK93ed4zRCixjUSfDmkk1nS/sPtCkBw6WA9jBRVvfuzSGVDg==
+	bh=UhGFaTtJXzsUCJmAnqWD2Z72DdNyiQAP/uQ5Y+Xo+18=;
+	b=bOQChODv8hqylFe1G1IkTGr599eqEHrIfjSWcd7EaQyvYy3O9msNQDqqE+tn3lEASmj4
+	 klqvUFY3umHhnduXFw2u7ypd5GC4ZUMdfoUsgJq+jFHdEcR3v+oHZaPLg3dUAYZgj8nJ8
+	 0AUNkzNG7SHWHyqXp4iVXgFb4b7h+LcXnFIOWKVQs5RUWl51TUX10hd0kOuvuiK4qLgJ8
+	 BSi3AI7abPXpH89WkU91TkhlHLOv0PEeF3l45L/DF6liSvu9WSuOqIOEnCP/4rMKR6vlg
+	 BYjE+Y6kbB/+aGI3R4GazHq7SjWWCthRfTMFi0e62Z78iJ9xrki2Vb0qUxb4+nndJDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--vdonnefort.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=atS0KO4g;
-	arc=none smtp.remote-ip=209.85.128.71
-Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com [209.85.128.71])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hAWdG0b1;
+	arc=none smtp.remote-ip=209.85.221.72
+Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com [209.85.221.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 841F7606A334
-	for <kvmarm@lists.linux.dev>; Thu,  3 Dec 2026 11:53:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 841F7606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5429F606A333
+	for <kvmarm@lists.linux.dev>; Thu,  3 Dec 2026 11:53:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5429F606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--vdonnefort.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=atS0KO4g
-Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4a35e1d2dddso115572185e9.0
-        for <kvmarm@lists.linux.dev>; Thu, 03 Dec 2026 03:53:04 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hAWdG0b1
+Received: by mail-wr1-f72.google.com with SMTP id ffacd0b85a97d-4a589b28bddso4409309f8f.0
+        for <kvmarm@lists.linux.dev>; Thu, 03 Dec 2026 03:53:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796298783; x=1796903583; darn=lists.linux.dev;
+        d=google.com; s=20260707; t=1796298785; x=1796903585; darn=lists.linux.dev;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=IQUp38thzI9skykLtOCYbitjyH/z5Zlq/HGD1/oDy9s=;
-        b=atS0KO4g5n0NOBKx0cEBA0o6hQYKuG0zAXx/g6fOvMU8vhqfUlXD1cP8cdys/etEmV
-         JmEuoB+jOG8FDHHz1yVRd6IAzWA6JIE0eeRG7CSATQxpmA2K1pf0k7oZMIGgX71a8GPf
-         kEjpnD6rC5+29EVhM5FqS+LPu9OqW2VC55u3T1TTQQkkUH11RHJ71dtgib4/y/r4IyJA
-         EK7oL/FNli05TWU5upBq91nOWrpProPQ0xnubxzFzhCYUakqwPFLDTRLzF4Qt8IP4qmY
-         i/M1ZODgWFmSo1cgA67Piqh1AuhuEZt5mKIuZhpnDHItNLJ4ciKPmvZSiEcJvBAdtdvk
-         ZPHQ==
+        bh=UhGFaTtJXzsUCJmAnqWD2Z72DdNyiQAP/uQ5Y+Xo+18=;
+        b=hAWdG0b16gRKZ1tVoYL8CCtE4nXh39kjsVSzfI87dpzp6ofnvMinuegKdulfHnqDQk
+         c1RI3qJe+Zpyyduwn2CK68QC+LJ1saeXmaZQRHJGQxfS2c0vQDoMXN11Nw63n7yw0iCc
+         zxLCM7364+mKbx81AYG2RETBYlHjQ/p3NXm29di/OKv6oDzdXBOoheTJoRggafcfu/gC
+         kp2oz0g3aVd1pr0COb07/tx8sfQH0Tyo2HFPW5bwOQlF6jmVSxaoM8dm5/2zMdKZnA6Z
+         zPAXBt5Rci8kehv8tPCM86wc87JZkPmd7VCJMQYGBM+6YTFPris9MM6JjfudwPGM8szf
+         0gFQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796298783; x=1796903583;
+        d=1e100.net; s=20260707; t=1796298785; x=1796903585;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=IQUp38thzI9skykLtOCYbitjyH/z5Zlq/HGD1/oDy9s=;
-        b=ycyPyrjKfmMCrq4k+P69I7FGLneeq4lcRFJZJhQIlxHXbFHrJrmAa+HVOo/N/4ghes
-         jcEukJSv50KUmq1bBkGkPZinYtDtJiJdiF3FSw3wGyCvY0lrdWxhBoXjop7biLgSbdrK
-         OnvV45KsRJAsgEP8zNl3NN4IZga6IMvzRzl0Qe5Fhy8bJY8KjLfqStOURKydRHcaTnuo
-         X0fo8DuZQmbxNiyKD9AP7eux8TkJ1RTCTfZPtde9DasZ+vIy/IZK1sw0QTt1Sf6dmzBr
-         mkarKGMZJ0KMeJ9Zin5Lriw9ooBCjU5PqZ9Vyw1P/JvpjmL6g2xGTaxp4AyaHcgqw6NO
-         bMeg==
-X-Forwarded-Encrypted: i=1; AL+hErHFDhdmHnWcA+SDTspltkGLnm9B7aTe+IzaASptY+dCJ9u56sP8EsKUNYGAxrkCbOlQnmj/JiU=@lists.linux.dev
-X-Gm-Message-State: APuU4Z8SDOrKXMOWQIrpOboXkvOxKMnA5lqv++jfSj0wAktluIUiqUd0
-	R5msjfp6PjfMzEpW1LoKu5vG8U5kNcLLOhiSpxiSeSfrz4DfJukl971nzHGbGguwSYIwnindgM+
-	/XZ7ZUXxJRrvf/YiTwpbFFA==
-X-Received: from wmbgx14.prod.google.com ([2002:a05:600c:858e:b0:4bb:52ec:7054])
+        bh=UhGFaTtJXzsUCJmAnqWD2Z72DdNyiQAP/uQ5Y+Xo+18=;
+        b=PLD4ZWhkD+8W1BP75TOPu3yUp2KrXWpFBQmNEwJPS91eNh+Bcp+4gCAszvpGUWNMX4
+         dfI7nDkq2J4qHPAqivmrNxeXdeTjkFg0RFMTOsT1Wcing1XqC9v0uDaIA+wuONO+Ggsy
+         NUUEInEhZKPMX4tFhJ48fEapKi+DGo3eDMUcMwToNBzFMvX2zRt9ckthxOm/KOEGyNU/
+         M4miNtmdLwz1r+pxIbfUrThgDVbilO3qtIttszCAGTiMbODLHCrSG6UAlErK3aUw0ZBR
+         nuM2DcW2DsqY7siU33U0bfLUwMLF3W6WqFe0prBfFWTIb1xHV3p78YBRIYRXgSfl6+cg
+         mCew==
+X-Forwarded-Encrypted: i=1; AL+hErGKcgkftx7jM0T2RH+w28R43uVyM3F7lr0c4kkFfMCL6lBrTtgLxYBDqDry1SeuvAEYfxgFY0g=@lists.linux.dev
+X-Gm-Message-State: APuU4Z/W1Ft5e4ocyYXiuFNXzAzToUeXQAwzUycggxk+8d+KJm6cyvIR
+	xPP40xXUNNTltoR9pQ/C5d/CV43zC492020RqBT724o9qMKDfIFX/ON7tThbiX8DvLQzw4mo9It
+	bW+WqRPLQk9D5LF/q7PPOiQ==
+X-Received: from wrbdj8.prod.google.com ([2002:a05:6000:b08:b0:4a7:4b90:c045])
  (user=vdonnefort job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:600d:82c5:b0:4a3:5aee:2c25 with SMTP id 5b1f17b1804b1-4bb88822642mr983862845e9.31.1796298782524;
- Thu, 03 Dec 2026 03:53:02 -0800 (PST)
-Date: Thu,  3 Dec 2026 11:52:04 +0000
+ 2002:a05:6000:4381:b0:4a6:5a2a:f5a3 with SMTP id ffacd0b85a97d-4abaa9773abmr93255150f8f.3.1796298784571;
+ Thu, 03 Dec 2026 03:53:04 -0800 (PST)
+Date: Thu,  3 Dec 2026 11:52:06 +0000
 In-Reply-To: <20261203115209.1690207-1-vdonnefort@google.com>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
@@ -81,8 +81,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261203115209.1690207-1-vdonnefort@google.com>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261203115209.1690207-20-vdonnefort@google.com>
-Subject: [PATCH v6 19/24] KVM: arm64: Return VM handle from host_stage2_decode_gfn_meta()
+Message-ID: <20261203115209.1690207-22-vdonnefort@google.com>
+Subject: [PATCH v6 21/24] KVM: arm64: Extend pKVM page ownership selftests to
+ cover guest block split
 From: Vincent Donnefort <vdonnefort@google.com>
 To: maz@kernel.org, oupton@kernel.org, kvmarm@lists.linux.dev, 
 	linux-arm-kernel@lists.infradead.org
@@ -92,74 +93,66 @@ Cc: joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com,
 	weilin.chang@arm.com, Vincent Donnefort <vdonnefort@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-In preparation for allowing the split of annotated host stage-2 blocks,
-move the VM handle lookup outside of host_stage2_decode_gfn_meta() and
-instead, return the raw pkvm_handle_t.
-
-No functional change intended.
+Extend the pKVM page ownership selftests to test the split of a guest
+stage-2 block and the per-page reclaim of that same block.
 
 Signed-off-by: Vincent Donnefort <vdonnefort@google.com>
 ---
- arch/arm64/kvm/hyp/nvhe/mem_protect.c | 21 ++++++++++-----------
- 1 file changed, 10 insertions(+), 11 deletions(-)
+ arch/arm64/kvm/hyp/nvhe/mem_protect.c | 41 +++++++++++++++++++++++++++
+ 1 file changed, 41 insertions(+)
 
 diff --git a/arch/arm64/kvm/hyp/nvhe/mem_protect.c b/arch/arm64/kvm/hyp/nvhe/mem_protect.c
-index cc1579fac6b7..d94e1d94d995 100644
+index 118f92472299..c2635d8c4131 100644
 --- a/arch/arm64/kvm/hyp/nvhe/mem_protect.c
 +++ b/arch/arm64/kvm/hyp/nvhe/mem_protect.c
-@@ -678,10 +678,8 @@ static u64 host_stage2_encode_gfn_meta(struct pkvm_hyp_vm *vm, u64 gfn)
- 	       FIELD_PREP(KVM_HOST_PTE_OWNER_GUEST_GFN_MASK, gfn);
- }
+@@ -2129,6 +2129,47 @@ int __pkvm_ownership_selftest(u64 pfn, u64 nr_pages, u64 pgtable_pfn,
+ 	assert_transition_res(-EPERM,	__pkvm_host_donate_guest, pfn, gfn, nr_pages, vcpu);
+ 	assert_transition_res(-EPERM,	__pkvm_host_share_guest, pfn, gfn, nr_pages, vcpu, prot);
  
--static int host_stage2_decode_gfn_meta(kvm_pte_t pte, struct pkvm_hyp_vm **vm,
--				       u64 *gfn)
-+static int host_stage2_decode_gfn_meta(kvm_pte_t pte, pkvm_handle_t *handle, u64 *gfn)
- {
--	pkvm_handle_t handle;
- 	u64 meta;
- 
- 	if (WARN_ON(kvm_pte_valid(pte)))
-@@ -696,13 +694,7 @@ static int host_stage2_decode_gfn_meta(kvm_pte_t pte, struct pkvm_hyp_vm **vm,
- 		return -EPERM;
- 
- 	meta = FIELD_GET(KVM_HOST_DONATION_PTE_EXTRA_MASK, pte);
--	handle = FIELD_GET(KVM_HOST_PTE_OWNER_GUEST_HANDLE_MASK, meta);
--	*vm = get_vm_by_handle(handle);
--	if (!*vm) {
--		/* We probably raced with teardown; try again */
--		return -EAGAIN;
--	}
--
-+	*handle = FIELD_GET(KVM_HOST_PTE_OWNER_GUEST_HANDLE_MASK, meta);
- 	*gfn = FIELD_GET(KVM_HOST_PTE_OWNER_GUEST_GFN_MASK, meta);
- 	return 0;
- }
-@@ -1357,6 +1349,7 @@ static int host_stage2_get_guest_info(phys_addr_t phys, u64 *size, struct pkvm_h
- 				      u64 *gfn)
- {
- 	enum pkvm_page_state state;
-+	pkvm_handle_t handle;
- 	kvm_pte_t pte;
- 	s8 level;
- 	int ret;
-@@ -1385,10 +1378,16 @@ static int host_stage2_get_guest_info(phys_addr_t phys, u64 *size, struct pkvm_h
- 	if (level < KVM_PGTABLE_LAST_LEVEL - 1)
- 		return -E2BIG;
- 
--	ret = host_stage2_decode_gfn_meta(pte, vm, gfn);
-+	ret = host_stage2_decode_gfn_meta(pte, &handle, gfn);
- 	if (ret)
- 		return ret;
- 
-+	*vm = get_vm_by_handle(handle);
-+	if (!*vm) {
-+		/* We probably raced with teardown; try again */
-+		return -EAGAIN;
++	if (size == PMD_SIZE) {
++		/* [gfn, gfn + nr_pages) was poisoned. Skip it */
++		gfn += nr_pages;
++
++		selftest_state.host = PKVM_NOPAGE;
++		selftest_state.guest[1] = PKVM_PAGE_OWNED;
++		assert_transition_res(0,	__pkvm_host_donate_guest, pfn, gfn, nr_pages, vcpu);
++		assert_transition_res(-E2BIG,	__pkvm_host_reclaim_guest, gfn, 1, vm);
++		assert_transition_res(-E2BIG,	__pkvm_guest_share_host, vcpu, gfn, 1);
++		assert_transition_res(0,	__pkvm_host_split_guest, gfn, nr_pages, vcpu);
++
++		assert_transition_res(-E2BIG,	__pkvm_host_split_guest, gfn, nr_pages, vcpu);
++		assert_transition_res(-E2BIG,	__pkvm_host_reclaim_guest, gfn, nr_pages, vm);
++		assert_transition_res(-E2BIG,	__pkvm_guest_share_host, vcpu, gfn, nr_pages);
++
++		for (int i = 0; i < nr_pages; i++) {
++			WARN_ON(__pkvm_guest_share_host(vcpu, gfn + i, 1));
++			WARN_ON(__pkvm_guest_unshare_host(vcpu, gfn + i, 1));
++		}
++		assert_page_state();
++
++		for (int i = 0; i < nr_pages; i++)
++			WARN_ON(__pkvm_host_reclaim_guest(gfn + i, 1, vm));
++
++		selftest_state.host = PKVM_PAGE_OWNED;
++		selftest_state.guest[1] = PKVM_NOPAGE;
++		assert_page_state();
++
++		selftest_state.host = PKVM_NOPAGE;
++		selftest_state.guest[1] = PKVM_PAGE_OWNED;
++		assert_transition_res(0,	__pkvm_host_donate_guest, pfn, gfn, nr_pages, vcpu);
++		assert_transition_res(0,	__pkvm_host_split_guest, gfn, nr_pages, vcpu);
++
++		for (int i = 0; i < nr_pages; i++)
++			WARN_ON(__pkvm_host_force_reclaim_page_guest(phys + i * PAGE_SIZE));
++
++		selftest_state.host = PKVM_PAGE_OWNED;
++		selftest_state.guest[1] = PKVM_POISON;
++		assert_page_state();
 +	}
 +
- 	*size = kvm_granule_size(level);
- 
- 	return 0;
+ 	selftest_state.host = PKVM_NOPAGE;
+ 	selftest_state.hyp = PKVM_PAGE_OWNED;
+ 	assert_transition_res(0,	__pkvm_host_donate_hyp, pfn, nr_pages);
 -- 
 2.56.1.911.g883d8bcb20-goog
 
