@@ -1,58 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.216
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796273834;
-	b=2S9pg8xiL8OgOOt8QSJ6s9GTdkbXg7W3DEa4EcAVlfmtZGmTC7CY3JiJ/twOaeWfbQuP
-	 oEDar4W1dOvFAu7gWcDcgo3xPz0qn9Wsu3TLQ9H17tPJxz4F9IipCd1545GjCuHukNzeV
-	 Hp/R0giYHipEX9rmtIxtztmO5qM1NqD9cA3PTo2t/v4jOL0zPAPbuu8fwrcFoPOo6QLRZ
-	 lUNPCdO01Z7V6PFCnNAedLl+kK0b0FzF1D+GA4dkQDKCuMiyrcS3XK+/Syhnum2jGQbwF
-	 AIU0N3krNM5A+I0R/Mro1a+ja3rq9fbZNx5lTW74UOOe9XZUSCJc7y+KkfMeNH9jR0A==
+	t=1796283578;
+	b=X4IBt4tMUtR04zzMexE519Xry0/1Jq3kjejRAI1ssMRQ7yk1MYhzpGrsj27+nSwn+Lrf
+	 5PKlUBzhOfDnRDWxl/8dxfE2IWNewtbe74uRbLo/2xitwrKGwcjKdF8VgWxt1nF6OluiK
+	 PVJ5bbm4GIrm8AqA+JcADXjHnYS4EMDDnRRgRlz+px3Fcwv9WZe0fjVdlc0RllD8hG9w3
+	 0qieehUrOcQTZuglLe55nRYJdj69ObJnbmjJR3tOdgE81RTpkDM/+qLyqPU9NxYWfKt3e
+	 qF8PkQ3uuz+I4TkXMyWQibdALGxL3NpuBIQadpFOUOtbkE8/sJQz2YR0yxV4ntxAzeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796273834;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:CC:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=pSs9AjqN7jP+RG/2D2s8sfE64bURdsZp/Yz1Yc/FWzA=;
-	b=TXVO4T2/aAEtBuZbrxuSgWGnzbHcIdts1ckXQpl4M03RADJlDcDCnfwA/h9VcwiCtLhr
-	 7r0ykcH0JY/J8ZzCJxzLT+Qhk6bHSTsnnRaxJ4TkYl0mOgS4KYhjwFvH0ngSY6ltRt4Gr
-	 pcE/Caj8b62BBBGYEqAHODD3HsAIiiqZ/ZGlMLxfsWQPWqwLhQhIrIfU3U9O4MPC9DRv0
-	 cvsNXrWKp63frb39wD6bXzt1F3wC+jjCle3QnDzZPJf5ecOXnpKAB8dm82LpDcFLRSwqL
-	 O3VhMRTpBg0+5PZbeUUBBfY28lAO+L8lQVprLWX4KncwswNAiSu8zA0pqlSHAGDdGEA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796283578;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=a/cD/xig+LH8Zo+LxyLFtKfv7lQxtIeXyxNFWYWQswA=;
+	b=FJFAW6mNsMODbp5wagk8zpfL5r5zwsDcldxzittih2FYQWD3fFi6CRam54ATq47JXJlh
+	 uxtCjbVYQXV6+eSzIS2B20qsie411sjUn6BToSxjEMJP5IER3WAemQ+Lt0Iyi9OfNT5Le
+	 ih6StqATeVjXsjxx3Z+Znpzn+y7ToSUBK5ygMZPWSE4AhWGH8Pwg1CU1Kqio1Uegk+1Oz
+	 69aiYqzO+4XfczpyP7gK7zmh2xPgQu9FpIIS0Hx4BNuLc2mjkL5vKEnzqg5ZaYtJUk5pl
+	 rWM6yRoyGo+Ei55PHOF8RY8gNwZKSqbhdJd6nLmGfe4exL3SripZ2MRuOfxBq90JT4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=CJeBtLZK;
-	arc=none smtp.remote-ip=113.46.200.216
-Received: from canpmsgout01.his.huawei.com (canpmsgout01.his.huawei.com [113.46.200.216])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=P6+hBBn4;
+	arc=none smtp.remote-ip=115.124.30.130
+Received: from out30-130.freemail.mail.aliyun.com (out30-130.freemail.mail.aliyun.com [115.124.30.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62BD2606A32D
-	for <kvmarm@lists.linux.dev>; Thu,  3 Dec 2026 04:57:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62BD2606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48F3D606A322
+	for <kvmarm@lists.linux.dev>; Thu,  3 Dec 2026 07:39:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48F3D606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=CJeBtLZK
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=pSs9AjqN7jP+RG/2D2s8sfE64bURdsZp/Yz1Yc/FWzA=;
-	b=CJeBtLZKT/jh7jJmdgTNJgMsYwHtHFfet+PE/emFqOFDfheZjLYJCsZ9ckrQ5vLxRjqBIud3J
-	rk20moiSiU0Xj8FtPPy18yGVm6um8GmUSB1B8ZBV1Q2kzNaYFTX+BSP8l2Y1QojkBOiuynQfTcR
-	KHHSJL1wy4m7c4DHsGrgy2M=
-Received: from mail.maildlp.com (unknown [172.19.163.104])
-	by canpmsgout01.his.huawei.com (SkyGuard) with ESMTPS id 4jg2Q56rM1z1T4Fl;
-	Thu,  3 Dec 2026 12:55:57 +0800 (CST)
-Received: from kwepemr100010.china.huawei.com (unknown [7.202.195.125])
-	by mail.maildlp.com (Postfix) with ESMTPS id D8AC84056E;
-	Thu,  3 Dec 2026 12:56:58 +0800 (CST)
-Received: from [10.67.120.103] (10.67.120.103) by
- kwepemr100010.china.huawei.com (7.202.195.125) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.45; Thu, 3 Dec 2026 12:56:57 +0800
-Message-ID: <0a0952f9-30b3-4799-b3fc-fb871a7f40d8@huawei.com>
-Date: Thu, 3 Dec 2026 12:56:57 +0800
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=P6+hBBn4
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796283574; h=Date:From:To:Subject:Message-ID:MIME-Version:Content-Type;
+	bh=a/cD/xig+LH8Zo+LxyLFtKfv7lQxtIeXyxNFWYWQswA=;
+	b=P6+hBBn48Kt82xU4xiYH3eclvX1XdB/vuRslPdbI1RfE3AFXPUidJAVMAzO981n88VY2QTACUiD6bbTrDt7HLXcITj/zjrL3FPdGEvBjUsEXtgAmcUgLKzruuefCiKwbsovPHFh+Zyh3a1XqJnrEOxUH8ALOWSsFOAose8MOd8U=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R211e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037026112;MF=yaoyuan@linux.alibaba.com;NM=1;PH=DS;RN=20;SR=0;TI=SMTPD_---0XGDQeX1_1796283572;
+Received: from localhost(mailfrom:yaoyuan@linux.alibaba.com fp:SMTPD_---0XGDQeX1_1796283572 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Thu, 03 Dec 2026 15:39:33 +0800
+Date: Thu, 3 Dec 2026 15:39:32 +0800
+From: Yao Yuan <yaoyuan@linux.alibaba.com>
+To: Jia He <justin.he@arm.com>
+Cc: maz@kernel.org, oupton@kernel.org, fuad.tabba@linux.dev, 
+	joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, 
+	yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, 
+	pbonzini@redhat.com, seanjc@google.com, shuah@kernel.org, 
+	linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, kvm@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>
+Subject: Re: [PATCH v3 2/4] KVM: arm64: nv: Inject an SEA when the VNCR walk
+ cannot set the AF
+Message-ID: <jyiy4texxry42hupqiqhgfbikhjwcoulp76hdb2jho64gy3z7b@2nesaw5ni2s2>
+References: <20261128011447.3588988-1-justin.he@arm.com>
+ <20261128011447.3588988-3-justin.he@arm.com>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -62,186 +65,57 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 13/15] KVM: arm64: Add HDBSS buffer size ioctl for
- dirty-bitmap mode
-To: Leonardo Bras <leo.bras@arm.com>
-CC: <maz@kernel.org>, <oupton@kernel.org>, <catalin.marinas@arm.com>,
-	<will@kernel.org>, <corbet@lwn.net>, <pbonzini@redhat.com>,
-	<yuzenghui@huawei.com>, <wangzhou1@hisilicon.com>, <yangjinqian1@huawei.com>,
-	<caijian11@h-partners.com>, <liuyonglong@huawei.com>,
-	<tangchengchang@huawei.com>, <yezhenyu2@huawei.com>, <yubihong@huawei.com>,
-	<linuxarm@huawei.com>, <joey.gouly@arm.com>, <kvmarm@lists.linux.dev>,
-	<kvm@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
-	<linux-kernel@vger.kernel.org>, <seiden@linux.ibm.com>,
-	<suzuki.poulose@arm.com>, <fuad.tabba@linux.dev>, <mark.rutland@arm.com>,
-	<seanjc@google.com>, <rdunlap@infradead.org>, <linux-doc@vger.kernel.org>,
-	<linux-kselftest@vger.kernel.org>, <skhan@linuxfoundation.org>
-References: <20260929103655.85107-1-zhengtian10@huawei.com>
- <20260929103655.85107-14-zhengtian10@huawei.com> <auioRICO9Frhk-zT@LeoBrasDK>
- <5a096cca-713a-4449-83dc-c763dc06c085@huawei.com>
- <au30PSHX_UBIIx_Y@LeoBrasDK>
-From: Tian Zheng <zhengtian10@huawei.com>
-In-Reply-To: <au30PSHX_UBIIx_Y@LeoBrasDK>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: kwepems100002.china.huawei.com (7.221.188.206) To
- kwepemr100010.china.huawei.com (7.202.195.125)
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261128011447.3588988-3-justin.he@arm.com>
 
+On Sat, Nov 28, 2026 at 01:14:45AM +0800, Jia He wrote:
+> When the guest hypervisor enables hardware Access flag management
+> (TCR_EL2.HA), KVM's stage-1 walker sets the AF in the descriptor that
+> maps VNCR_EL2 with __kvm_at_swap_desc(). If the descriptor is in a
+> read-only memslot, the update fails with -EPERM and walk_s1() records an
+> SEA on translation table walk in the walk result.
+>
+> kvm_handle_vncr_abort() does not handle -EPERM. It neither injects the
+> fault nor maps the VNCR page, and returns to the guest. The guest takes
+> the same VNCR abort again and never makes progress.
+>
+> -EPERM can only come from this AF update. The VNCR walk uses the EL2&0
+> translation regime, which has no stage-2.
 
+LGTM.
 
-On 11/6/2026 11:37 PM, Leonardo Bras wrote:
-> On Fri, Nov 06, 2026 at 06:27:27PM +0800, Tian Zheng wrote:
->>
->>
->> On 11/2/2026 11:12 PM, Leonardo Bras wrote:
->>> On Tue, Sep 29, 2026 at 06:36:53PM +0800, Tian Zheng wrote:
->>>> In dirty-bitmap mode, a larger HDBSS buffer lets the guest dirty more
->>>> pages between VM exits, at the cost of memory. The default of one page
->>>> per vCPU is a reasonable starting point, so allow userspace to opt
->>>> into a larger buffer via KVM_CAP_ARM_HDBSS_BUFFER_SIZE.
->>>>
->>>> The size is specified in bytes through KVM_ENABLE_CAP and must be a
->>>> power of two in [PAGE_SIZE, SZ_2M]: the upper bound is the largest
->>>> HDBSSBR_EL2.SZ encoding, and the power-of-two requirement matches the
->>>> buddy allocator. It must be set before any vCPU is created: -EINVAL
->>>> after vCPUs exist, -EBUSY if already set.
->>>>
->>>> The capability is rejected in dirty-ring mode, where the size is
->>>> pinned by kvm_arch_dirty_ring_size_updated().
->>>>
->>>> KVM_CHECK_EXTENSION returns the configured size for a VM, or SZ_2M
->>>> when queried globally with a NULL kvm.
->>>>
->>>> Signed-off-by: Tian Zheng <zhengtian10@huawei.com>
->>>> ---
->>>>    arch/arm64/kvm/arm.c     | 34 ++++++++++++++++++++++++++++++++++
->>>>    include/uapi/linux/kvm.h |  1 +
->>>>    2 files changed, 35 insertions(+)
->>>>
->>>> diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
->>>> index 5a7046acb62e..eadbf3a88d31 100644
->>>> --- a/arch/arm64/kvm/arm.c
->>>> +++ b/arch/arm64/kvm/arm.c
->>>> @@ -19,6 +19,7 @@
->>>>    #include <linux/kvm.h>
->>>>    #include <linux/kvm_irqfd.h>
->>>>    #include <linux/irqbypass.h>
->>>> +#include <linux/log2.h>
->>>>    #include <linux/sched/stat.h>
->>>>    #include <linux/psci.h>
->>>>    #include <trace/events/kvm.h>
->>>> @@ -203,6 +204,31 @@ int kvm_vm_ioctl_enable_cap(struct kvm *kvm,
->>>>    		r = 0;
->>>>    		set_bit(KVM_ARCH_FLAG_EXIT_SEA, &kvm->arch.flags);
->>>>    		break;
->>>> +	case KVM_CAP_ARM_HDBSS_BUFFER_SIZE: {
->>>> +		u64 size = cap->args[0];
->>>> +
->>>> +		if (!system_supports_hdbss())
->>>> +			break;
->>>> +		if (kvm->dirty_ring_size)
->>>> +			break;
->>>> +		if (size < KVM_ARM_HDBSS_DEFAULT_SIZE ||
->>>> +		    size > KVM_ARM_HDBSS_MAX_SIZE)
->>>> +			break;
->>>> +		if (!is_power_of_2(size))
->>>> +			break;
->>>> +
->>>> +		mutex_lock(&kvm->lock);
->>>> +		if (kvm->created_vcpus) {
->>>> +			r = -EINVAL;
->>>> +		} else if (kvm->arch.hdbss_buffer_size) {
->>>> +			r = -EBUSY;
->>>> +		} else {
->>>> +			kvm->arch.hdbss_buffer_size = size;
->>>> +			r = 0;
->>>> +		}
->>>> +		mutex_unlock(&kvm->lock);
->>>> +		break;
->>>> +	}
->>>>    	default:
->>>>    		break;
->>>>    	}
->>>> @@ -500,6 +526,14 @@ int kvm_vm_ioctl_check_extension(struct kvm *kvm, long ext)
->>>>    		else
->>>>    			r = KVM_ARM_EAGER_SPLIT_CHUNK_SIZE_DEFAULT;
->>>>    		break;
->>>> +	case KVM_CAP_ARM_HDBSS_BUFFER_SIZE:
->>>> +		if (!system_supports_hdbss())
->>>> +			r = 0;
->>>> +		else if (kvm)
->>>> +			r = kvm->arch.hdbss_buffer_size ?: KVM_ARM_HDBSS_DEFAULT_SIZE;
->>>
->>> This whole thing of allowing hdbss_buf_size to be set only once makes
->>> everything more complex. Why do we have this limitation again?
->>>
+Reviewed-by: Yuan Yao <yaoyuan@linux.alibaba.com>
 
-Hi Leo,
-
-I'll drop the -EBUSY gate on hdbss_buffer_size:
-
-```
-+		} else if (kvm->arch.hdbss_buffer_size) {
-+			r = -EBUSY;
-```
-
-On the ioctl design itself, I have two points: one on freeing the 
-buffers, one on when the size can change.
-
-**when to free the buffers:**
-
-I will free at vCPU destroy only, which means the buffers live from the
-first enable until the vCPU is destroyed.
-
-The alternative is freeing at disable, but the RELOAD request we send
-when disabling only guarantees that every vCPU has left the guest; the
-flush runs after the request IPI is acknowledged, so freeing right after
-the request returns would race an in-flight drain. Moving the drain
-ahead of the request-ack point would mean draining with interrupts
-disabled, which is milliseconds on a full buffer. So vCPU destroy is the
-simplest correct point.
-
->>> I mean, if we want to restrict size changes after the first hdbss buffer
->>> gets allocated, it makes sense, other than that, I would like to understand
->>> the reason for that.
->>>
-
-Based on the above freeing design, the second point is about when 
-userspace is allowed to use this ioctl to configure the size.
-
-We adopt lazy allocation to save memory, which means the buffers are
-allocated at the first dirty-logging enable and freed only at vCPU
-destroy, so a VM that never migrates never allocates them. Given that,
-the remaining question is **when the size can be changed** (there are three
-methods):
-
-- Allow changes only before the first vCPU is created. The size is a 
-setup parameter: no extra state, no races.
-
-- Allow changes any time before the first HDBSS enable. This needs a 
-flag recording that the first enable happened, and the ioctl has to take 
-the memslot lock to serialize against a concurrent enable.
-
-- Allow changes any time HDBSS is off, even after an enable. This means 
-freeing the old buffers from the ioctl: serialize against concurrent 
-enables, drain in-flight exit-path drains, then free and let the next 
-enable allocate at the new size.
-
-I think the first two are reasonable. I'd also like to hear your opinion 
-on this, and I'd really appreciate a reply whenever you get a chance.
-
->>> Thanks!
->>> Leo
->>
->> Hi Leo,
->>
->> You're right, I re-examined the whole flow and the "set once"
->> restriction isn't actually needed. I'll remove it.
->>
-> 
-> Awesome, thanks!
-> Leo
-
-Thanks,
-Tian
+>
+> Treat -EPERM like the other walk failures and inject the recorded fault
+> into the guest hypervisor.
+>
+> Tested with the selftest added in the next patch on a Neoverse-N2 host.
+> Without this patch, the vCPU exits about 1.3 million times in 5 seconds
+> on the same VNCR abort and makes no progress. With this patch, the
+> guest hypervisor receives an SEA on translation table walk at level 3.
+>
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Closes: https://lore.kernel.org/all/sashiko-outbox-230439@kernel.org/
+> Fixes: bff8aa213dee ("KVM: arm64: Implement HW access flag management in stage-1 SW PTW")
+> Signed-off-by: Jia He <justin.he@arm.com>
+> ---
+>  arch/arm64/kvm/nested.c | 1 +
+>  1 file changed, 1 insertion(+)
+>
+> diff --git a/arch/arm64/kvm/nested.c b/arch/arm64/kvm/nested.c
+> index 08582fbc09d5..523d71d4df13 100644
+> --- a/arch/arm64/kvm/nested.c
+> +++ b/arch/arm64/kvm/nested.c
+> @@ -1743,6 +1743,7 @@ int kvm_handle_vncr_abort(struct kvm_vcpu *vcpu)
+>  	case -EINVAL:
+>  	case -ENOENT:
+>  	case -EACCES:
+> +	case -EPERM:
+>  		/*
+>  		 * Translation failed, inject the corresponding
+>  		 * exception back to EL2.
+> --
+> 2.34.1
+>
