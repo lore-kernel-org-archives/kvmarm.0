@@ -1,77 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796375387;
-	b=h2jfahGcIjVDJcCNR5NEoWixEAPCHQVJPhvI3IuVC7NIASyvsFCwJnnat/XuIBCCedTA
-	 Kf3TI81qX0lpvdIFT8qc6cykREiH/liKy1R7+A73YzsxKA6ia1Sey4eajLCsBn9ym32vI
-	 MrvQ3JaPeHYsL68KHFOMEdh4SkFO4jQ6iQdlfVxdxq30lnFdxWCvoAgOoxUpgnqX/vT56
-	 3yxs9jVmviodacRDHWakzo/bJuRDuZtW7GKQEJ8cZqkPmZZxBcOzvq4JmSgYWYV0lqQdS
-	 LJBRXvVCxNj2jputVSmJbNEJbWVhG4yM8IStWGif1JJiDliGaRp8UFhYy8ex0SlfP+A==
+	t=1796375582;
+	b=4hWHMJ/KKL1bvI14wmAjFYz1+CUnNmKNuEGe5Wrc6nLnljp9yfoIixf863UCFJBQJf29
+	 yBoeHB0Bp+i5QFyx6vs2P7rru55qKz2en89f/9AmLmxz9ykw6ZsIvb+LzoOVIhiE0EQuU
+	 rdFIjPfSxreo63qou6jIDb+3d2Q17dObsqCfdFs+UX22Zanv6K0Y1IYl0Cc1PTz23bC38
+	 0HSylOv0Pjq7GidXP9LkqFBmIVrt+wFC9qCrbcatCVEyIMrDxSxQgKi+NpM+8eyCqsKYq
+	 gUGclFLh7R+Mmpu4FWmkaVcrj0B5IErkV4LMu3mYYuwUnURErTjyphvFCp+t9d9d47w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796375387;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=ccghag66PxLNbPgSydgOQvoIqiimt1uS/RbsEcALFE0=;
-	b=WgbA+X6G1kmBSXxI8xzu49IREAObOZLRBTrjrF1tdyeALO0RqeP4rAGO/GKd9rcSxvto
-	 fxEI+mJEINHaMA8RgBWxl2wWeKT4y0OLmWw4acGpd48p53Oj2gjuvDwMwl8ZJrRqBROvq
-	 /YaozkMQEx8h/iFIhn3Ou0adZMBzpQ/uNa+bzqTFNXt3pS9jA2EMcw5mL9KpBhb1SUbET
-	 cIo05c5fW09ZjQK7vnuY+uUz6rRxrgrQD311sazehlNmczYZpsputlK/Pm9yHJr/x7THb
-	 kqoy5JsKg8V4QljuJKim5qZ2zc6rWC3i7MRsq5jfzyKXOnFyjZhZd9i1fqYZJnRVoHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796375582;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
+	 X-SA-Exim-Scanned;
+	bh=jkHZ2kGmH9kBK2QtRz+HkS/Aftjez+xWOa1/5M3dtxU=;
+	b=Zr5+rQYjxH6Jm1VD+IuyLcGgQh2oZaZhwQ5Ss21/cbUwIQicSt+i8FotnVUVsw8zsYoF
+	 XA/6/CdPLQqZzPEaGDMGKGcavqWM0O3IPE7eq7tTUKrztnviEp3rMRvmn5vhKgfkWB68O
+	 aDz71YAIWyiXFboUfg6lccV/iOY/ggcKFhaf+QhjostOlPGJzbLt60FwOLtEN91NT0NxE
+	 BqCqKrbguT/HFdEEaqgfP3pcBqIMk8c+OYZf+CpeKy8WdGOv2w5GzaP3Nk906xaMVu5fj
+	 WHNjamrqQPIgL3PIKWOQAEEPjWJrSgkzHX9uujyXc5SpkhG9n5sy+pXyuZJBOlqpdzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ad2GYybl;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A3E7B606A32C
-	for <kvmarm@lists.linux.dev>; Fri,  4 Dec 2026 09:09:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3E7B606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FW+ByYUq;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE8D9606A332;
+	Fri,  4 Dec 2026 09:13:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ad2GYybl
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 3E7521684;
-	Fri,  4 Dec 2026 01:09:43 -0800 (PST)
-Received: from entos-yitian-01.Arm.com (unknown [10.168.196.233])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 5AC973F632;
-	Fri,  4 Dec 2026 01:09:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796375386; bh=olbvbIZzKOUq8WF83OUaEO/WCPJka8ecJUwV2haeRx8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=ad2GYyblmfSQONBtTVbQ26nUJRX6XViu8JbIfmHkNIvXXDNjM1+wAgp0l2BGO+y+w
-	 9yVhXUytu35Xun7Wy/TgGeRJzxmHD99NZBayGBc0gWJRiZF95AyzHCV3/x6rYUqYA1
-	 i2fswYD3Na3r3SgVNLyG/5l9T5H36vEtaXczN1ZU=
-From: Jia He <justin.he@arm.com>
-To: Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>,
-	Fuad Tabba <fuad.tabba@linux.dev>
-Cc: Jia He <justin.he@arm.com>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Sean Christopherson <seanjc@google.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Sascha Bischoff <Sascha.Bischoff@arm.com>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Dan Carpenter <dan@pereq.eu>,
-	Yao Yuan <yaoyuan@linux.alibaba.com>,
-	linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	kvm@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH v2 2/2] KVM: selftests: arm64: Test KVM_PRE_FAULT_MEMORY before first KVM_RUN
-Date: Fri,  4 Dec 2026 09:09:14 +0000
-Message-Id: <20261204090914.459990-3-justin.he@arm.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261204090914.459990-1-justin.he@arm.com>
-References: <20261204090914.459990-1-justin.he@arm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FW+ByYUq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 786E51F000C2;
+	Fri,  4 Dec 2026 09:13:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796375581;
+	bh=jkHZ2kGmH9kBK2QtRz+HkS/Aftjez+xWOa1/5M3dtxU=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=FW+ByYUqezi5K1nAq5PoTh/kj3yzttjmB0Zil/FpsvFX7k1AfoEytprf8Th5eD1ZU
+	 PnKDl0DCM8G6O2ajNh21IqLsKea0RlOY2F8ZvKhlBBhM/GXoJhOuX1MPd3G+pnfMIp
+	 16bKoqb0o35zea/NJIyq6fkVVPF0EI5mnvRZTk88TjmU4N9yfNxtqQ1AmeEoDPv8Rk
+	 98C6tT8w/6hMnndG/ngkeTPM5Jy0o044nSxXQ/xn/hEkB72wL4qHFrfZiqbKBTQz3e
+	 eaLtxjWORMh/OJ3WH/u/rGX5mnAM0nCiphTjOCY55hZqBZkHLcR4BqDshlhFIK59/A
+	 lNrOVkgLrW4Vw==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xZPLf-000000071C4-1VTz;
+	Fri, 04 Dec 2026 09:12:59 +0000
+Date: Fri, 04 Dec 2026 09:12:59 +0000
+Message-ID: <861p7xxvc4.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Justin He <Justin.He@arm.com>
+Cc: "sashiko-reviews@lists.linux.dev" <sashiko-reviews@lists.linux.dev>,
+	"kvmarm@lists.linux.dev" <kvmarm@lists.linux.dev>,
+	"kvm@vger.kernel.org"
+	<kvm@vger.kernel.org>,
+	Oliver Upton <oupton@kernel.org>
+Subject: Re: [PATCH v4 3/4] KVM: arm64: selftests: Add a test for VNCR_EL2 translation faults
+In-Reply-To: <AS2PR08MB9786DCE4869ADC9C8A88AAADF74A2@AS2PR08MB9786.eurprd08.prod.outlook.com>
+References: <20261203105805.165749-1-justin.he@arm.com>
+	<20261203105805.165749-4-justin.he@arm.com>
+	<sashiko-outbox-247660@kernel.org>
+	<AS2PR08MB9786DCE4869ADC9C8A88AAADF74A2@AS2PR08MB9786.eurprd08.prod.outlook.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -80,421 +73,51 @@ List-Subscribe: <mailto:kvmarm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: Justin.He@arm.com, sashiko-reviews@lists.linux.dev, kvmarm@lists.linux.dev, kvm@vger.kernel.org, oupton@kernel.org
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-Extend nv_pre_fault_memory_test to exercise KVM_PRE_FAULT_MEMORY before
-the first KVM_RUN.
+On Fri, 04 Dec 2026 01:46:35 +0000,
+Justin He <Justin.He@arm.com> wrote:
+> 
+> 
+> 
+> > -----Original Message-----
+> > From: sashiko-bot@kernel.org <sashiko-bot@kernel.org>
+> > Sent: Thursday, December 3, 2026 7:17 PM
+> > To: Justin He <Justin.He@arm.com>
+> > Cc: kvmarm@lists.linux.dev; kvm@vger.kernel.org; Oliver Upton
+> > <oupton@kernel.org>; Marc Zyngier <maz@kernel.org>
+> > Subject: Re: [PATCH v4 3/4] KVM: arm64: selftests: Add a test for VNCR_EL2
+> > translation faults
+> >
+> > Thank you for your contribution! Sashiko AI review found 4 potential
+> > issues to consider:
+> > - [Medium] KVM: arm64: selftests: missing vGICv3 and NV=0 check via
+> >   test_supports_el2()
+> > - [Low] KVM: arm64: selftests: vcpu_get_stat() in TEST_ASSERT() can
+> >   clobber errno
+> > - [Low] KVM: arm64: selftests: nv_vncr_abort omits kselftest TAP
+> >   reporting wrappers
+> > - [Low] KVM: arm64: selftests: empty sigalrm_handler() mishandles EINTR
+> >   and timeout
+> > --
+> 
+> All four points make sense to me. I will address them
+> in v5 by switching to test_supports_el2(), saving errno before reading
+> vcpu_get_stat(), tracking SIGALRM with a flag and setitimer() while
+> retrying on unrelated EINTR, and reporting results with the kselftest
+> TAP helpers.
 
-Without EL2:
-1. immediate_exit on the first KVM_RUN.
-2. Retrying the first KVM_RUN after it fails.
-3. Moving the vCPU between two threads around its first run.
+Whilst you're revisiting this, please move tests at the end of the
+series.
 
-With EL2:
-1. ID_AA64MMFR4_EL1.NV_frac=0 with HCR_EL2.NV=1 at EL1h (NULL vncr_tlb
-   reproducer).
-2. Staged vEL1 context with asymmetric HCR_EL2.IMO/FMO before the first
-   run (triggers a kernel WARN on an unfixed kernel; the test still
-   passes).
-3. Thread handoff as above.
+Thanks,
 
-Signed-off-by: Jia He <justin.he@arm.com>
----
- .../kvm/arm64/nv_pre_fault_memory_test.c      | 338 ++++++++++++++++--
- 1 file changed, 301 insertions(+), 37 deletions(-)
+	M.
 
-diff --git a/tools/testing/selftests/kvm/arm64/nv_pre_fault_memory_test.c b/tools/testing/selftests/kvm/arm64/nv_pre_fault_memory_test.c
-index 09c1db303856..57e3aaeea894 100644
---- a/tools/testing/selftests/kvm/arm64/nv_pre_fault_memory_test.c
-+++ b/tools/testing/selftests/kvm/arm64/nv_pre_fault_memory_test.c
-@@ -1,15 +1,13 @@
- // SPDX-License-Identifier: GPL-2.0-only
- /*
-- * nv_pre_fault_memory_test - Test KVM_PRE_FAULT_MEMORY on a vCPU whose
-- * last-run context is nested.
-- *
-- * The guest enters vEL2, sets up its EL2 translation configuration into the
-- * real EL1 registers then ERETs to vEL1 and exits to userspace so its vCPU
-- * last-run context is nested backed by a shadow stage 2 MMU.
-- *
-- * Assert that pre-faulting ignores that and targets the canonical stage-2
-- * page tables only.
-+ * nv_pre_fault_memory_test - Test KVM_PRE_FAULT_MEMORY on arm64 before the
-+ * first KVM_RUN, across vCPU thread changes, and, with nested virtualisation,
-+ * from a live nested context.
-  */
-+#include <pthread.h>
-+#include <sched.h>
-+
-+#include "kvm_syscalls.h"
- #include "kvm_util.h"
- #include "processor.h"
- #include "test_util.h"
-@@ -22,6 +20,18 @@
- #define TEST_MEM_SIZE		SZ_2M
- #define TEST_MEM_GPA		SZ_1G
- 
-+static void guest_el1_touch_and_done(void)
-+{
-+	u64 offset;
-+
-+	GUEST_ASSERT_EQ(get_current_el(), 1);
-+
-+	for (offset = 0; offset < TEST_MEM_SIZE; offset += SZ_4K)
-+		READ_ONCE(*(u64 *)(TEST_MEM_GPA + offset));
-+
-+	GUEST_DONE();
-+}
-+
- static void guest_el1_code(void)
- {
- 	u64 offset;
-@@ -97,22 +107,56 @@ static void pre_fault(struct kvm_vcpu *vcpu, u64 gpa, u64 size)
- 	TEST_ASSERT_EQ(range.size, 0);
- }
- 
--int main(void)
-+static void expect_ucall_sync(struct kvm_vcpu *vcpu, u64 expected)
-+{
-+	struct ucall uc;
-+
-+	switch (get_ucall(vcpu, &uc)) {
-+	case UCALL_SYNC:
-+		TEST_ASSERT_EQ(uc.args[1], expected);
-+		break;
-+	case UCALL_ABORT:
-+		REPORT_GUEST_ASSERT(uc);
-+		break;
-+	default:
-+		TEST_FAIL("Unhandled ucall: %ld", uc.cmd);
-+	}
-+}
-+
-+static void expect_ucall_done(struct kvm_vcpu *vcpu)
-+{
-+	struct ucall uc;
-+
-+	switch (get_ucall(vcpu, &uc)) {
-+	case UCALL_DONE:
-+		break;
-+	case UCALL_ABORT:
-+		REPORT_GUEST_ASSERT(uc);
-+		break;
-+	default:
-+		TEST_FAIL("Unhandled ucall: %ld", uc.cmd);
-+	}
-+}
-+
-+static struct kvm_vm *setup_test_vm(bool has_el2, bool has_sve,
-+				    void *guest_fn, struct kvm_vcpu **vcpu_out)
- {
- 	struct kvm_vcpu_init init;
- 	struct kvm_vcpu *vcpu;
- 	struct kvm_vm *vm;
--	struct ucall uc;
- 	u64 npages;
- 
--	TEST_REQUIRE(test_supports_el2());
--	TEST_REQUIRE(kvm_check_cap(KVM_CAP_PRE_FAULT_MEMORY));
--
- 	vm = vm_create(1);
- 
- 	kvm_get_default_vcpu_target(vm, &init);
--	init.features[0] |= BIT(KVM_ARM_VCPU_HAS_EL2);
--	vcpu = aarch64_vcpu_add(vm, 0, &init, guest_code);
-+	if (has_el2)
-+		init.features[0] |= BIT(KVM_ARM_VCPU_HAS_EL2);
-+	else
-+		init.features[0] &= ~BIT(KVM_ARM_VCPU_HAS_EL2);
-+	if (has_sve)
-+		init.features[0] |= BIT(KVM_ARM_VCPU_SVE);
-+
-+	vcpu = aarch64_vcpu_add(vm, 0, &init, guest_fn);
- 	kvm_arch_vm_finalize_vcpus(vm);
- 
- 	npages = TEST_MEM_SIZE / vm->page_size;
-@@ -120,39 +164,259 @@ int main(void)
- 				    TEST_MEM_SLOT, npages, 0);
- 	virt_map(vm, TEST_MEM_GPA, TEST_MEM_GPA, npages);
- 
-+	*vcpu_out = vcpu;
-+	return vm;
-+}
-+
-+static void test_nested_post_run_pre_fault(void)
-+{
-+	struct kvm_vcpu *vcpu;
-+	struct kvm_vm *vm;
-+
-+	pr_info("Testing post-run pre-fault from nested vEL1 context\n");
-+	vm = setup_test_vm(true, false, guest_code, &vcpu);
-+
- 	/* Run the guest until it has ERET'd from vEL2 to vEL1. */
- 	vcpu_run(vcpu);
--	switch (get_ucall(vcpu, &uc)) {
--	case UCALL_SYNC:
--		TEST_ASSERT_EQ(uc.args[1], 1);
--		break;
--	case UCALL_ABORT:
--		REPORT_GUEST_ASSERT(uc);
--		break;
--	default:
--		TEST_FAIL("Unhandled ucall: %ld", uc.cmd);
--	}
-+	expect_ucall_sync(vcpu, 1);
- 
- 	/*
- 	 * The vCPU's last-run context is vEL1, so its hw_mmu is a shadow
--	 * stage-2 MMU.
--	 *
--	 * Pre-faulting must ignore that and populate the canonical stage-2.
-+	 * stage-2 MMU. Pre-faulting must ignore that and populate the
-+	 * canonical stage-2.
- 	 */
- 	pre_fault(vcpu, TEST_MEM_GPA, TEST_MEM_SIZE);
- 
- 	/* Resume at vEL1 and touch the prefaulted range. */
- 	vcpu_run(vcpu);
--	switch (get_ucall(vcpu, &uc)) {
--	case UCALL_DONE:
--		break;
--	case UCALL_ABORT:
--		REPORT_GUEST_ASSERT(uc);
--		break;
--	default:
--		TEST_FAIL("Unhandled ucall: %ld", uc.cmd);
-+	expect_ucall_done(vcpu);
-+
-+	kvm_vm_free(vm);
-+}
-+
-+/*
-+ * Pre-fault before the first KVM_RUN with ID_AA64MMFR4_EL1.NV_frac == 0
-+ * (no vncr_tlb) and HCR_EL2.NV=1 at EL1h. Loading the vCPU state for the
-+ * pre-fault used to queue an L1 VNCR mapping request, and the first
-+ * KVM_RUN then dereferenced the NULL vncr_tlb.
-+ */
-+static void test_pre_first_run_no_nv2(void)
-+{
-+	struct kvm_vcpu *vcpu;
-+	struct kvm_vm *vm;
-+	u64 val;
-+
-+	pr_info("Testing pre-first-run pre-fault with NV_frac=0 and HCR_EL2.NV=1\n");
-+	vm = setup_test_vm(true, false, guest_el1_touch_and_done, &vcpu);
-+
-+	/* Copy the EL2 S1 configuration into the EL1 sysregs for vEL1. */
-+	vcpu_set_reg(vcpu, KVM_ARM64_SYS_REG(SYS_SCTLR_EL1),
-+		     vcpu_get_reg(vcpu, KVM_ARM64_SYS_REG(SYS_SCTLR_EL2)));
-+	vcpu_set_reg(vcpu, KVM_ARM64_SYS_REG(SYS_TCR_EL1),
-+		     vcpu_get_reg(vcpu, KVM_ARM64_SYS_REG(SYS_TCR_EL2)));
-+	vcpu_set_reg(vcpu, KVM_ARM64_SYS_REG(SYS_TTBR0_EL1),
-+		     vcpu_get_reg(vcpu, KVM_ARM64_SYS_REG(SYS_TTBR0_EL2)));
-+	vcpu_set_reg(vcpu, KVM_ARM64_SYS_REG(SYS_MAIR_EL1),
-+		     vcpu_get_reg(vcpu, KVM_ARM64_SYS_REG(SYS_MAIR_EL2)));
-+	vcpu_set_reg(vcpu, KVM_ARM64_SYS_REG(SYS_CPACR_EL1), 3ULL << 20);
-+	vcpu_set_reg(vcpu, KVM_ARM64_SYS_REG(SYS_VBAR_EL1),
-+		     vcpu_get_reg(vcpu, KVM_ARM64_SYS_REG(SYS_VBAR_EL2)));
-+	vcpu_set_reg(vcpu, ARM64_CORE_REG(sp_el1),
-+		     vcpu_get_reg(vcpu, KVM_ARM64_SYS_REG(SYS_SP_EL2)));
-+
-+	val = vcpu_get_reg(vcpu, KVM_ARM64_SYS_REG(SYS_ID_AA64MMFR4_EL1));
-+	vcpu_set_reg(vcpu, KVM_ARM64_SYS_REG(SYS_ID_AA64MMFR4_EL1),
-+		     val & ~ID_AA64MMFR4_EL1_NV_frac);
-+
-+	val = vcpu_get_reg(vcpu, KVM_ARM64_SYS_REG(SYS_HCR_EL2));
-+	vcpu_set_reg(vcpu, KVM_ARM64_SYS_REG(SYS_HCR_EL2),
-+		     (val & ~HCR_EL2_TGE) | HCR_EL2_NV | HCR_EL2_RW);
-+	vcpu_set_reg(vcpu, ARM64_CORE_REG(regs.pstate),
-+		     PSR_MODE_EL1h | PSR_F_BIT | PSR_I_BIT | PSR_A_BIT | PSR_D_BIT);
-+
-+	pre_fault(vcpu, TEST_MEM_GPA, TEST_MEM_SIZE);
-+
-+	vcpu_run(vcpu);
-+	expect_ucall_done(vcpu);
-+
-+	val = vcpu_get_reg(vcpu, KVM_ARM64_SYS_REG(SYS_HCR_EL2));
-+	TEST_ASSERT(!(val & HCR_EL2_NV),
-+		    "Expected HCR_EL2.NV to be masked RES0, got 0x%lx", val);
-+
-+	kvm_vm_free(vm);
-+}
-+
-+/*
-+ * Stage a vEL1 context with asymmetric HCR_EL2.IMO/FMO before the first
-+ * KVM_RUN. If pre-faulting loads this context onto the CPU, the nested vGIC
-+ * code hits a WARN in the kernel log. The test itself still passes, so this
-+ * case needs a kernel log check.
-+ */
-+static void test_pre_first_run_nested_ctxt(void)
-+{
-+	u64 orig_hcr, orig_pstate;
-+	struct kvm_vcpu *vcpu;
-+	struct kvm_vm *vm;
-+
-+	pr_info("Testing pre-first-run pre-fault with staged vEL1 context\n");
-+	vm = setup_test_vm(true, false, guest_code, &vcpu);
-+
-+	orig_hcr = vcpu_get_reg(vcpu, KVM_ARM64_SYS_REG(SYS_HCR_EL2));
-+	orig_pstate = vcpu_get_reg(vcpu, ARM64_CORE_REG(regs.pstate));
-+
-+	vcpu_set_reg(vcpu, KVM_ARM64_SYS_REG(SYS_HCR_EL2),
-+		     HCR_EL2_E2H | HCR_EL2_RW | HCR_EL2_VM | HCR_EL2_IMO);
-+	vcpu_set_reg(vcpu, ARM64_CORE_REG(regs.pstate),
-+		     PSR_MODE_EL1h | PSR_F_BIT | PSR_I_BIT | PSR_A_BIT | PSR_D_BIT);
-+
-+	pre_fault(vcpu, TEST_MEM_GPA, TEST_MEM_SIZE);
-+
-+	vcpu_set_reg(vcpu, KVM_ARM64_SYS_REG(SYS_HCR_EL2), orig_hcr);
-+	vcpu_set_reg(vcpu, ARM64_CORE_REG(regs.pstate), orig_pstate);
-+
-+	vcpu_run(vcpu);
-+	expect_ucall_sync(vcpu, 1);
-+	vcpu_run(vcpu);
-+	expect_ucall_done(vcpu);
-+
-+	kvm_vm_free(vm);
-+}
-+
-+struct handoff_args {
-+	struct kvm_vcpu *vcpu;
-+	int cpu;
-+};
-+
-+static void maybe_pin_self_to_cpu(int cpu)
-+{
-+	if (cpu >= 0)
-+		pin_self_to_cpu(cpu);
-+}
-+
-+static void *first_run_worker(void *arg)
-+{
-+	struct handoff_args *h = arg;
-+
-+	maybe_pin_self_to_cpu(h->cpu);
-+	pre_fault(h->vcpu, TEST_MEM_GPA + SZ_1M, TEST_MEM_SIZE - SZ_1M);
-+
-+	vcpu_run(h->vcpu);
-+	expect_ucall_sync(h->vcpu, 1);
-+	return NULL;
-+}
-+
-+/*
-+ * Pre-fault in the main thread, then pre-fault and run the vCPU for the
-+ * first time in a worker thread, then pre-fault and run it again in the
-+ * main thread. vcpu->pid changes on both KVM_RUN calls: from NULL to the
-+ * worker, then from the worker to the main thread. If at least two CPUs
-+ * are available, the two threads are pinned to different CPUs.
-+ */
-+static void test_thread_handoff(bool has_el2)
-+{
-+	struct handoff_args h = { .cpu = -1 };
-+	struct kvm_vcpu *vcpu;
-+	struct kvm_vm *vm;
-+	cpu_set_t allowed;
-+	int cpu, cpu0 = -1;
-+	pthread_t thr;
-+
-+	pr_info("Testing pre-fault across a thread handoff (%s vCPU)\n",
-+		has_el2 ? "EL2" : "EL1");
-+
-+	CPU_ZERO(&allowed);
-+	kvm_pthread_getaffinity(pthread_self(), &allowed);
-+	for (cpu = 0; cpu < CPU_SETSIZE; cpu++) {
-+		if (!CPU_ISSET(cpu, &allowed))
-+			continue;
-+		if (cpu0 < 0) {
-+			cpu0 = cpu;
-+		} else {
-+			h.cpu = cpu;
-+			break;
-+		}
-+	}
-+	if (h.cpu < 0)
-+		pr_info("Only one CPU available, not testing CPU migration\n");
-+
-+	maybe_pin_self_to_cpu(cpu0);
-+	vm = setup_test_vm(has_el2, false,
-+			   has_el2 ? guest_code : guest_el1_code, &vcpu);
-+	pre_fault(vcpu, TEST_MEM_GPA, SZ_1M);
-+
-+	h.vcpu = vcpu;
-+	kvm_pthread_create(&thr, NULL, first_run_worker, &h);
-+	kvm_pthread_join(thr, NULL);
-+
-+	pre_fault(vcpu, TEST_MEM_GPA, TEST_MEM_SIZE);
-+	vcpu_run(vcpu);
-+	expect_ucall_done(vcpu);
-+
-+	kvm_pthread_setaffinity(pthread_self(), &allowed);
-+
-+	kvm_vm_free(vm);
-+}
-+
-+static void test_pre_first_run_el1(void)
-+{
-+	int feature = KVM_ARM_VCPU_SVE;
-+	struct kvm_vcpu *vcpu;
-+	struct kvm_vm *vm;
-+	int ret;
-+
-+	pr_info("Testing pre-fault, then immediate_exit on the first KVM_RUN\n");
-+	vm = setup_test_vm(false, false, guest_el1_touch_and_done, &vcpu);
-+	pre_fault(vcpu, TEST_MEM_GPA, vm->page_size);
-+
-+	vcpu->run->immediate_exit = 1;
-+	ret = __vcpu_run(vcpu);
-+	TEST_ASSERT(ret == -1 && errno == EINTR,
-+		    "Expected -EINTR on immediate_exit, got ret=%d errno=%d",
-+		    ret, errno);
-+	vcpu->run->immediate_exit = 0;
-+
-+	pre_fault(vcpu, TEST_MEM_GPA, TEST_MEM_SIZE);
-+	vcpu_run(vcpu);
-+	expect_ucall_done(vcpu);
-+	kvm_vm_free(vm);
-+
-+	if (!kvm_check_cap(KVM_CAP_ARM_SVE)) {
-+		pr_info("SVE not supported, skipping failed first KVM_RUN test\n");
-+		return;
- 	}
- 
-+	pr_info("Testing pre-fault after a failed first KVM_RUN\n");
-+	vm = setup_test_vm(false, true, guest_el1_touch_and_done, &vcpu);
-+	pre_fault(vcpu, TEST_MEM_GPA, vm->page_size);
-+
-+	ret = __vcpu_run(vcpu);
-+	TEST_ASSERT(ret == -1 && errno == EPERM,
-+		    "Expected -EPERM before SVE finalisation, got ret=%d errno=%d",
-+		    ret, errno);
-+
-+	pre_fault(vcpu, TEST_MEM_GPA + vm->page_size, vm->page_size);
-+	vcpu_ioctl(vcpu, KVM_ARM_VCPU_FINALIZE, &feature);
-+	vcpu_run(vcpu);
-+	expect_ucall_done(vcpu);
- 	kvm_vm_free(vm);
-+}
-+
-+int main(void)
-+{
-+	TEST_REQUIRE(kvm_check_cap(KVM_CAP_PRE_FAULT_MEMORY));
-+
-+	test_pre_first_run_el1();
-+	test_thread_handoff(false);
-+
-+	if (!test_supports_el2()) {
-+		pr_info("EL2 not supported, skipping nested tests\n");
-+		return 0;
-+	}
-+
-+	test_nested_post_run_pre_fault();
-+	test_pre_first_run_no_nv2();
-+	test_pre_first_run_nested_ctxt();
-+	test_thread_handoff(true);
-+
- 	return 0;
- }
 -- 
-2.34.1
-
+Without deviation from the norm, progress is not possible.
