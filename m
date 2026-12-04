@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796376027;
-	b=TvnvqOtx5q3o7jVl+iXlJG+yVX6XF4goxhcmbHF8AehI0hj63g3Wt9l5IJ4V0JCLzfw4
-	 DTcc3or8Lo5ZXSdThsgMZGpZTt8g92r9Albor8V+OYwxCzly/KgkIUFnttMrI0zt5vFtf
-	 uwLsZkE8ZPGOUQxgPcIRGvNgrkmncUWlwarnJJtPiiUVaVnBTjEdmZD7E4IlxBgga1q7Q
-	 f2t1VpFxmXM/vNS7KqpLPSx1LZWvYGrtu2lc/QIDvy0wR6/kWmnGON5BsXXPr5S1DDtbM
-	 OiFeKyiqdOztOZaNFdd8LKSUYWiw70ZBIvWeQOGy+KdJ99s43sv+ds0W+5mxxDSVCtA==
+	t=1796376127;
+	b=VKsCOm7uclp+hkeMA/G8ABsfn5Qx8qdk5sP7LUiEXM0XfsjJupFikIrbWY5kB7jXjHY2
+	 UI2mP/g3zUkDZgHv3GjmVzwwQOSM2a0CvnF7w3EBl7MgFj4vwU8+5tMetto+HbX4m/Upe
+	 aOXgC04lVXt1NaTqZURAVd7kxeqTWLp2xjrNXOHWNvkh5JpnuzyGL/k3lWm0Zko+jgAy2
+	 wqzS1kzTHAyTPInVoZMbOEjLv4lvTXrt1T46ZtNbXaoUISu2WHkA/rQocM1FiEUF0SD5v
+	 4BYIGvuyVziANlyY+o79yORIRGlT/W9q0gqjOGgT4P6nvKtsj8+TeWkkbeROSGne+RA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796376027;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796376127;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=EanHPpxQ+78v6Sme5pSdWIM3LCZC80mmrrkA0mTrxYE=;
-	b=bCIqrKhHlnvFp5CjvhWIUrNS1Fji1f8xp75coWKeqgc5intfuUh2gkDIuBgDY3vL+tpG
-	 HBnkkYZCKsetJdu0buPNOZqvb72dAbZHivijI1ZJVkqDzeDIxtzi9KG0TSYfYIk8oH0Jk
-	 PDw7jhMAUVHn6tBbTA4vkZT9//jXo8Dq5fQMF6Xa0k67PGWceiE3s9RQZ6Mir6ZR5JFv5
-	 aVgsACvOr23277yBNtb4JqLMNRVVs98s9hgk68gLdyMoELw5M6z69S6aMjEAdYPfKdGsB
-	 dfjPggldNiB+E4yBFYmLUBkJIEbue8fj1MNasd2ED+b9TPdDQ4SU1D19K0CXc3aw97A==
+	bh=xWDw8e8f240IsVjXxCrB0auGRdtHUzvgSyLMIalyVHU=;
+	b=z+wwETSpShcQWD5BE4M+cJVryPE6yEvzgd/hsJJCduibELpsdwejFfuIObbsgWimPGtP
+	 aVRJnVRs/12yUhk7MT34HRGoy9n2ZMDozp7AlCGhnR7m6StqaPcVi7kNnW4caGPC0cpy9
+	 2mSx+P2nsGaLpuO36/JBko3NB/Sgk9+pzt/weQ+/FZN2+8o1otzFIduDCZ2lmYNT+/3Qy
+	 93PUi+Gt1dZs3geC7aJWp+OXXjL+rotZ2++Ap0GEtTKK90+Av5yhzKIU1SgoGIef6w5Wa
+	 8HFyHc2EmGIS7LX/aJ/iCnzf8vftAXJj+3Zs0W1L7atPRpnvsH3E6EQgTS2VtPExSUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yj9BydX2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fOa3QXer;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DE4C606A322;
-	Fri,  4 Dec 2026 09:20:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6D7C606A322;
+	Fri,  4 Dec 2026 09:22:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yj9BydX2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C5D71F000C2;
-	Fri,  4 Dec 2026 09:20:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fOa3QXer
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8DB121F000C2;
+	Fri,  4 Dec 2026 09:22:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796376026;
-	bh=EanHPpxQ+78v6Sme5pSdWIM3LCZC80mmrrkA0mTrxYE=;
+	s=k20260515; t=1796376126;
+	bh=xWDw8e8f240IsVjXxCrB0auGRdtHUzvgSyLMIalyVHU=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Yj9BydX2hRJB1kzsY8lcC0e2eZ3qFR30PwKrxV1PmPTmNLPilv1B6Je4vekhkYM7n
-	 44yoyBswdIR5rq1N/K3DDEV7cLFyRuVaM2wnszhw3i2BrKJiiuy7cD0LxkUV6PfztM
-	 O9WMkQ1FWQ49H6XTazfa0lGYqdHYLNCmU8SxC91CxXaE8Cc5S+ODtI5Dqh2gM+SS17
-	 oX1jGVRr8ayVa7DBtfiPhYOaUH6zRL16BKvNvp6Uu7I43xIcTPWy1vN4Y6ScsITf4h
-	 nuHabnefgFZ1PKMSB+ZkT2Oa/JdVAGMwezkYq76Fg/FTcLBbMOU49FicJnrMcu/5qU
-	 c4Jp9bozaMf1g==
-Message-ID: <sashiko-outbox-249490@kernel.org>
+	b=fOa3QXerS3cdVuIdVHpjpHmE7c6/BSYo7NHbtFQJbX2huCu7zA2Xie8wFers2GiX+
+	 iBulPizeNg1yndndOejwiYKxxyMdPIV9eWgi8N0mAC1jg0QS3BjEQFOKEd6u0pEu49
+	 I1J0aUMhCmKW2kdMCwkm6MS5Y+Vw9j1odVNCaHjQ1aokKMhFFtzPppu7OhKQqnajOu
+	 HFfT3KZxuw7FqO/ZGOojR7/+RdfwavlL5Xwn6I2XpSLA+Hgro4q7mZlsfgwFi7slBa
+	 IxdG2BhDCNOqVhniChv+NUQrBEHMIVvhKflwyUEB30xDbJrPt0NiWf6ll+den+slc3
+	 3jYUqv+yJZ1gw==
+Message-ID: <sashiko-outbox-249495@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 9/9] KVM: arm64: selftests: Test that a vcpu reset
- clears the vcpu's state
+Subject: Re: [PATCH v4 8/9] KVM: arm64: nv: Re-inject a stored SError after
+ the exit is handled
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Dan Carpenter" <dan@pereq.eu>
 Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, "Oliver Upton" <oupton@kernel.org>, "Marc
  Zyngier" <maz@kernel.org>
-In-Reply-To: <20261204-double_exception_v4-v4-9-523921511673@pereq.eu>
+In-Reply-To: <20261204-double_exception_v4-v4-8-523921511673@pereq.eu>
 References: <20261204-double_exception_v4-v4-0-523921511673@pereq.eu>
- <20261204-double_exception_v4-v4-9-523921511673@pereq.eu>
+ <20261204-double_exception_v4-v4-8-523921511673@pereq.eu>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 09:20:24 +0000
+Date: Fri, 04 Dec 2026 09:22:06 +0000
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -62,108 +62,81 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Low] kvm/arm64: main() silently omits EL2 subtest instead of
-  reporting a TAP skip
-- [Low] kvm/arm64: unpinned vCPU resets in test_reset() can fail on
-  big.LITTLE CPUs
-- [Low] kvm/arm64: assert_reg_eq() truncates >8-byte registers in
-  failure output
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] KVM: arm64: premature SError flush on aborted KVM_RUN entry
 --
 
-commit 864ec7b1b20682adde35519d9d1591ff55326655
+commit 7423847623949f2a8f284b19a9a62edd87bac9cd
 Author: Dan Carpenter <dan@pereq.eu>
 
-KVM: arm64: selftests: Test that a vcpu reset clears the vcpu's state
+KVM: arm64: nv: Re-inject a stored SError after the exit is handled
 
-This commit adds an arm64 KVM selftest that dirties vCPU state, runs
-KVM_ARM_VCPU_INIT, and compares the resulting registers against a freshly
-initialized vCPU both with and without EL2.
+This commit defers re-injecting a stored nested SError from
+kvm_nested_sync_hwstate() to kvm_nested_flush_hwstate(), committing any
+pending exit-handler exception or PC increment first via __kvm_adjust_pc().
+It also updates kvm_arch_vcpu_runnable() so a deliverable stored SError wak=
+es
+the vCPU.
 
-> diff --git a/tools/testing/selftests/kvm/arm64/vcpu_reset.c b/tools/testi=
-ng/selftests/kvm/arm64/vcpu_reset.c
-> new file mode 100644
-> index 0000000000000..dcf5215df8655
-> --- /dev/null
-> +++ b/tools/testing/selftests/kvm/arm64/vcpu_reset.c
-
-[ ... ]
-
-> +static void assert_reg_eq(u64 id, const u8 *got, const u8 *want, const c=
-har *what)
-> +{
-> +	u64 size =3D KVM_REG_SIZE(id);
-> +	u64 g =3D 0, w =3D 0;
-> +
-> +	if (!memcmp(got, want, size))
-> +		return;
-> +
-> +	memcpy(&g, got, size < 8 ? size : 8);
-> +	memcpy(&w, want, size < 8 ? size : 8);
-> +	TEST_FAIL("Register 0x%llx is 0x%lx after the reset, %s 0x%lx",
-> +		  (unsigned long long)id, (unsigned long)g, what, (unsigned long)w);
-> +}
-
-[Severity: Low]
-Will assert_reg_eq() print misleading values when a register wider than 8
-bytes mismatches?
-
-On arm64, KVM_GET_REG_LIST includes 128-bit FP/SIMD vector registers.
-memcmp() checks all size bytes, but memcpy() only copies the low 8 bytes
-into g and w, so a mismatch in the upper bytes prints identical got and
-expected values.
-
-[ ... ]
-
-> +	ref_vm =3D create_vcpu(el2, &ref);
-> +	vcpu_ioctl(ref, KVM_ARM_VCPU_INIT, &ref->init);
-> +	vcpu_run_complete_io(ref);
-> +	get_regs(ref, &new);
-
-[ ... ]
-
-> +	vcpu_ioctl(vcpu, KVM_ARM_VCPU_INIT, &vcpu->init);
-
-[Severity: Low]
-Can test_reset() fail spuriously on heterogeneous (big.LITTLE) systems if
-the test thread migrates between cores between these two KVM_ARM_VCPU_INIT
-calls?
-
-In arch/arm64/kvm/sys_regs.c, reset_actlr() and reset_amair_el1() initialize
-ACTLR_EL1 and AMAIR_EL1 directly from the current physical CPU's registers.
-Pinning the test thread to a single CPU (for example with
-sched_setaffinity()) would avoid spurious mismatches in assert_reg_eq().
-
-[ ... ]
-
-> +int main(void)
-> +{
-> +	bool el2 =3D test_supports_el2();
-> +
-> +	ksft_print_header();
-> +	ksft_set_plan(el2 ? 2 : 1);
-> +
-> +	test_reset(false);
-> +	ksft_test_result_pass("reset without EL2\n");
-> +
-> +	if (el2) {
-> +		test_reset(true);
-> +		ksft_test_result_pass("reset with EL2\n");
+> diff --git a/arch/arm64/kvm/nested.c b/arch/arm64/kvm/nested.c
+> index 78d5b18dbd2d6..f063c01c565a0 100644
+> --- a/arch/arm64/kvm/nested.c
+> +++ b/arch/arm64/kvm/nested.c
+> @@ -2213,8 +2213,11 @@ void kvm_nested_flush_hwstate(struct kvm_vcpu *vcp=
+u)
+>  	if (!vcpu_has_nv(vcpu))
+>  		return;
+> =20
+> -	if (unlikely(vcpu_test_and_clear_flag(vcpu, NESTED_SERROR_PENDING)))
+> +	if (unlikely(vcpu_test_and_clear_flag(vcpu, NESTED_SERROR_PENDING))) {
+> +		/* Commit the exit handler's exception first */
+> +		__kvm_adjust_pc(vcpu);
+>  		kvm_inject_serror_esr(vcpu, vcpu_get_vsesr(vcpu));
 > +	}
-> +
-> +	ksft_finished();
-> +}
+> =20
+>  	vgic_v3_nested_update_mi(vcpu);
 
-[Severity: Low]
-Should main() report a TAP skip instead of shrinking the plan when
-test_supports_el2() returns false?
+[Severity: Medium]
+Can kvm_nested_flush_hwstate() consume NESTED_SERROR_PENDING and inject the
+SError even when guest entry is aborted?
 
-Right now the EL2 subtest is silently omitted without a skip reason.
-Keeping ksft_set_plan(2) and calling ksft_test_result_skip() with a reason
-in an else branch reports the missing prerequisite while still exiting with
-KSFT_PASS.
+kvm_arch_vcpu_ioctl_run() calls kvm_nested_flush_hwstate() unconditionally
+before checking ret <=3D 0 or kvm_vcpu_exit_request():
+
+arch/arm64/kvm/arm.c:kvm_arch_vcpu_ioctl_run() {
+    ...
+	if (ret > 0)
+		ret =3D check_vcpu_requests(vcpu);
+    ...
+	kvm_nested_flush_hwstate(vcpu);
+
+	local_irq_disable();
+    ...
+	if (ret <=3D 0 || kvm_vcpu_exit_request(vcpu, &ret)) {
+    ...
+}
+
+If a signal makes kvm_xfer_to_guest_mode_handle_work() return -EINTR on a
+suspended vCPU with an unmasked or EL2-routed NESTED_SERROR_PENDING,
+check_vcpu_requests() is skipped, yet kvm_nested_flush_hwstate() still clea=
+rs
+NESTED_SERROR_PENDING and injects the SError.
+
+The out: path then commits that exception via __kvm_adjust_pc() into the
+still-suspended vCPU.  On the next KVM_RUN, kvm_vcpu_suspend() sees neither
+HCR_EL2_VSE nor NESTED_SERROR_PENDING set and blocks indefinitely instead of
+reporting KVM_SYSTEM_EVENT_WAKEUP.
+
+Even without a signal, kvm_vcpu_suspend() returns 0 for
+KVM_SYSTEM_EVENT_WAKEUP while keeping the vCPU suspended, so
+kvm_nested_flush_hwstate() still consumes NESTED_SERROR_PENDING and mutates
+the suspended vCPU's registers before returning to userspace.
+
+Deferring the NESTED_SERROR_PENDING injection until after the ret <=3D 0 and
+kvm_vcpu_exit_request() check would avoid mutating vCPU state on aborted
+entries.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-double_exc=
-eption_v4-v4-0-523921511673@pereq.eu?part=3D9
+eption_v4-v4-0-523921511673@pereq.eu?part=3D8
