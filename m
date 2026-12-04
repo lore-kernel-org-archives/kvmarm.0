@@ -1,88 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796374123;
-	b=1H/llhd+fBFCLEQtFrPJ8gv6SLs5+lFqOS5YV8DDzyGmaRDuz9o0Fq3ZM7YJUbHJ19Aw
-	 W9mUNawEicd/fn3I6iz6yZo2BsLbnmGhaT+X9iGImFa/OloLSWGvB8rxwXL3OOq18B9EB
-	 9V5DdQcZEZ/IXg7YQ+JF4F9L6huSx/nGBVciWpZVy/ijmJsUy9Pm+5/fCK0u6pTbhpyd+
-	 I91A6t+wpm3ChD5qmikMIJ3tvLHyjT5cD7omdQP213buI2FTaDn26qcB8SVTBvujenWCM
-	 eKABRiYCD9gkDtNPqYguqNRGnyYM+LS6jh0vN6H0+7fZ/ScALW4p3avCYgET6abzmWg==
+	t=1796374875;
+	b=FBp2hsm+HK88vHHBD559dndHW0pFOuFpqs7b94A6xl2ImkNwTObHYG7hSyEgFNrFoMZL
+	 MmIIvvdreWTM6lm6Fdf+mYdGb5XH8JDrK839IA5RpvFJ+cUQJhbCZOrVFILt9KODQzr54
+	 St1HO2jms96J9HJhXkDDjH3owha+lmWbwTy+8e9+e8jX1w+UNPtUBldCftR2/4Wrksl48
+	 IQ64B2/cexfvElSaTOURgt0zV6ACMVnh1kNKvTENk3fv2XX0ZMfsBqeVF2p5DnOI83ALo
+	 STrYAZ9BmNEqzGm5/Nyr6LsSqouWYLVfTUsghFe6DM+ev5PpVboMn104JtQfix0lA2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796374123;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=s99j/bIQ7A97GONH10v/HHnElAUSSd4bJ4FAPFJUS1Q=;
-	b=i9CMPf+mFzoRk8/Z7u3X+xACjD9H3AMD+DfznyADA2ZcV/NFWIIzvFM1IKT0AwBcbNEg
-	 KuEkNUFSOfyCNo6VCWktCrp13rFyJPY45A/V5M/NTOBF8zj2cflaesYOXOVnQNgrXvtAn
-	 lKB7ZYtzDO1XrNHbiMGDI+nSYWqn8nBBlUsem8UsYnn+6jO3wFIVUTG7cDkxFsww5ActV
-	 7/uGvFVA/H6i6ApUp32JqoHkHAR43EoShs9eArStmSAK1IbRkQ9gn8PTuMotmpBO/KjPi
-	 pVrpEyH+Y7zNMj2SxPkzgnTdeqVxnrIdJ2CUT6iw3/ezGAId6iDSbfiFYQT+E3UISRQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796374875;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
+	 X-SA-Exim-Scanned;
+	bh=3vKV4NEjVh+xc9Vx2vfePXZYrQmicSwBmZwmQUVYbjw=;
+	b=lpSTnL47nRA4Rk1jDLcT06Jg9sphlmuRAWQWbP1OhVTMWK9r7YChnA9FGgH4Fl9CKfji
+	 ClXPu5QxiSDte8vvc0FsEioAZA3K6orLq/0FgLGhWs++Z4qCzA2fH+x4GTQ+YHV9NZz5J
+	 bgD5MQ5Y6JKTBf3KXoBxbKGo1iImph2QPcDq6lGWzlBXxNN/cQ91eM6wCBdOpeuX9qOnm
+	 0wl4Xw56paGb67RCjbDExYIXoL/GD4qvuY/IeYs1H6Kj1sxKJelAZmlGutB2J2lTorBlg
+	 e11v3kBk7t5BJom7/Ndtp5l7AUjBtGZ8Loo38oYuoWrRgkIp04sM7C+clF7cONguUkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pereq.eu;
-	spf=pass smtp.mailfrom=cryspen.com;
-	dkim=pass header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=AE3+fl4Y;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=muxRBshz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EEDA606A68F
-	for <kvmarm@lists.linux.dev>; Fri,  4 Dec 2026 08:48:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7EEDA606A68F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pereq.eu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cryspen.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B025606A334;
+	Fri,  4 Dec 2026 09:01:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=AE3+fl4Y
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bb6adaf0f1so4706595e9.0
-        for <kvmarm@lists.linux.dev>; Fri, 04 Dec 2026 00:48:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=pereq.eu; s=google; t=1796374121; x=1796978921; darn=lists.linux.dev;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=s99j/bIQ7A97GONH10v/HHnElAUSSd4bJ4FAPFJUS1Q=;
-        b=AE3+fl4YTy87xMilOMv5edYICqzxiTNhzvJGYT8efibEOLnEYUeyVRra+s/mjNh0MS
-         OLJmavcXXm/jxG6dRwr+7V0a/OXUvGc6MOsCuFhJ8ooL8nTsYjoSurib+ZICq1d5W9dD
-         t/N3ICpi/C/dA6VSBAOIz7xAdUdGEPsemdiXhmqQdhQuZUEgK0uYi0Uzt8XVGXpzQVJT
-         sADJiJHTOLeGADw8e3uXfiFKrC5buzgSIkZNR+L69kQYHPU0rt82je7rVgYiIiV28O4R
-         pH8Kq7AGTpdkHxzH7Fr3aXMrchoqktf1/ZN913fIXphtwpsUiup0pgXhR+v68YyRdKXc
-         2zNg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796374121; x=1796978921;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=s99j/bIQ7A97GONH10v/HHnElAUSSd4bJ4FAPFJUS1Q=;
-        b=DviCmFilKKkqAVLFPuoqcNgFGwjJgMTJ2FW/gXRkrd64N3Tx67+iP5vZtiLgGQEDPL
-         gVLTy1NL8YaQnUuY9Kfy9cS9VUCNck3kClm0zRGfkeZkqLXQwStWLYFHB4QL6k1RHovy
-         Z1N44Hk/m/67+zy9izsUzA7Ds3y2Xq8AK85vMceEd2520GTTfv/kKS8mcWg09COe1WOb
-         GwO5LFUgGtyY64SSQ03WojfNm2S/7Yf+iUJuPPhLk8aM1afwqCnYMTKcbi14wSkBIpfS
-         QJ+d4H+u34LTDw38jVgX/qfIBD3mW8dIc2ZPv6ywx0UjJlMQwxAOKBLSsSo+W0URR11b
-         FPXA==
-X-Forwarded-Encrypted: i=1; AL+hErFIYWLOblmRuBTq14FvtSTp8IxFblH06mtiUxouwOrhDQ3ZFiGhKKnWZNVUZfTOBahGD15RueM=@lists.linux.dev
-X-Gm-Message-State: APuU4Z8Tqi+5vagYjNvdz0fleZECjxrC6gaOMls1efc/Ga2sK/ajYsLU
-	P2mJZop41WPfEwt8lVYn5jEHcfUXYrrTPADCl+kxx3I3AwTxxyD1AO95GeylZN6myE0=
-X-Gm-Gg: AZFdTZeLy0Vl1CEjU6rNuXU02tQX0+xRddwN7ziUJLdTgYA6Vnkxh7trWHwGQDeMtII
-	IG+goaBHlelmpmYA+KGYoQBZKJbRKpA0snUQWOK2FZyIyba20diluRO0Jsrcs+ZWMj/CUOnIO34
-	0hg1fj6C4GF+9YhkS8+CkHZtkTxRMe/mCWby6LiGHkO9jIPIOmabwupX19Y3qSOb5SO1iXvXF5V
-	uDpcxq3LhiGu5CKbOptT7emD7FitdzAvphvZHuZ3JtS+PSumIfmgS8wmqI8REXYhUwCapxN0TsT
-	dxv35ngfr0LPKTYc4epl3PuGhD2n8SvAHB5NSTx6U99FwsMDVW5JDC2AYwzMG8ldFOPT86CYlWp
-	t8CzgqSdddG/XNOWq7yXBIdEl26cWjuD5Yp/92eKNgOADLndtBgf3oomV+FJaaFWXFgg7KDllDu
-	hadeId9js0SCGglQLmducYTeoxV2cswqKuwjnlplFolxh1QGLwJFvyFmFKfIaMPljwcGr283Qq/
-	A745CL9UG9R3DrAdukeyICBLABXliFudo2DhUUBkav4NTf8o1IjJYQ3ErKy5wHdOS65E9dDlIsB
-	CJagKxcJTKSv46y/8DgU
-X-Received: by 2002:a05:600c:620f:b0:4bb:e92c:b10d with SMTP id 5b1f17b1804b1-4bbeb6ec2f5mr20288115e9.2.1796374120861;
-        Fri, 04 Dec 2026 00:48:40 -0800 (PST)
-Received: from localhost ([2c0f:3d00:6be:8900:ce5e:9212:ea4b:f30])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea2ac2afsm40792985e9.12.2026.12.04.00.48.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 00:48:40 -0800 (PST)
-From: Dan Carpenter <dan@pereq.eu>
-Date: Fri, 04 Dec 2026 11:48:13 +0300
-Subject: [PATCH v4 9/9] KVM: arm64: selftests: Test that a vcpu reset
- clears the vcpu's state
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=muxRBshz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1EF9D1F00897;
+	Fri,  4 Dec 2026 09:01:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796374875;
+	bh=3vKV4NEjVh+xc9Vx2vfePXZYrQmicSwBmZwmQUVYbjw=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=muxRBshzf0bYrFOsGr9i3mVUBtaqvOfVRJ5bcSBlaQLVNU3wJHtyxr//NpXWpEi7Y
+	 Hmnl6AaOF5W0gWZRzYpfYEaiM8HV2TQLrHwzEBp2+kbhtatYZRdZTQlwCQNs8Os8Db
+	 nK0wDooVytXIQLkamuDW8SwNpQwZNuSUyxngcvwoDXlqbMeDpQxsK3qD9d5zw4ZtGh
+	 XFgUuU1EUde/KDx6UlsyuQK68y3z7SQEhqburNcNPfW0SgxXFN70juRTK4Pbtfy3e0
+	 Wp2NNbN3Hmkgw06HsXBKl3x0KiGwnF564hwL8eFPZC/PdInoPz+5rbyygQh50w94yj
+	 dcZ7m92APAm7g==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xZPAG-000000070mL-2aFM;
+	Fri, 04 Dec 2026 09:01:12 +0000
+Date: Fri, 04 Dec 2026 09:01:12 +0000
+Message-ID: <8633sdxvvr.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Steffen Eiden <seiden@linux.ibm.com>
+Cc: Oliver Upton <oupton@kernel.org>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Andreas Grapentin <gra@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Janosch Frank <frankja@linux.ibm.com>,
+	Claudio Imbrenda <imbrenda@linux.ibm.com>,
+	David Hildenbrand <david@kernel.org>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Friedrich Welter <fritz@linux.ibm.com>,
+	Gautam Gala <ggala@linux.ibm.com>,
+	Hariharan Mari <hari55@linux.ibm.com>,
+	Hendrik Brueckner <brueckner@linux.ibm.com>,
+	Nico Boehr <nrb@linux.ibm.com>,
+	Ulrich Weigand <Ulrich.Weigand@de.ibm.com>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	linux-arm-kernel@lists.infradead.org,
+	kvmarm@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	kvm@vger.kernel.org,
+	linux-s390@vger.kernel.org
+Subject: Re: [PATCH v4 06/25] arm64: Prepare headers for sysreg sharing with s390
+In-Reply-To: <20261127-sysreg-v4-6-a6318d18aab5@linux.ibm.com>
+References: <20261127-sysreg-v4-0-a6318d18aab5@linux.ibm.com>
+	<20261127-sysreg-v4-6-a6318d18aab5@linux.ibm.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -91,283 +96,69 @@ List-Subscribe: <mailto:kvmarm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-double_exception_v4-v4-9-523921511673@pereq.eu>
-References: <20261204-double_exception_v4-v4-0-523921511673@pereq.eu>
-In-Reply-To: <20261204-double_exception_v4-v4-0-523921511673@pereq.eu>
-To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, 
- Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
- Steffen Eiden <seiden@linux.ibm.com>, 
- Suzuki K Poulose <suzuki.poulose@arm.com>, 
- Zenghui Yu <yuzenghui@huawei.com>, 
- Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
- Mark Rutland <mark.rutland@arm.com>, Marcelo Tosatti <mtosatti@redhat.com>, 
- Rusty Russell <rusty@rustcorp.com.au>, James Morse <james.morse@arm.com>, 
- Eric Auger <eric.auger@redhat.com>, Sebastian Ott <sebott@redhat.com>, 
- Paolo Bonzini <pbonzini@redhat.com>, 
- Sean Christopherson <seanjc@google.com>, Shuah Khan <shuah@kernel.org>
-Cc: Karthik Bhargavan <karthik@pereq.eu>, 
- =?utf-8?q?Cl=C3=A9ment_Blaudeau?= <clement@cryspen.com>, 
- linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, 
- linux-kernel@vger.kernel.org, kvm@vger.kernel.org, 
- linux-kselftest@vger.kernel.org, Dan Carpenter <dan@pereq.eu>
-X-Mailer: b4 0.16.0
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: seiden@linux.ibm.com, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, gra@linux.ibm.com, borntraeger@linux.ibm.com, frankja@linux.ibm.com, imbrenda@linux.ibm.com, david@kernel.org, hca@linux.ibm.com, gor@linux.ibm.com, agordeev@linux.ibm.com, svens@linux.ibm.com, fritz@linux.ibm.com, ggala@linux.ibm.com, hari55@linux.ibm.com, brueckner@linux.ibm.com, nrb@linux.ibm.com, Ulrich.Weigand@de.ibm.com, arnd@arndb.de, pbonzini@redhat.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, linux-kernel@vger.kernel.org, kvm@vger.kernel.org, linux-s390@vger.kernel.org
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-Add a test to check that KVM_ARM_VCPU_INIT (which resets a vcpu) has
-reset all the things it was supposed to.
+On Fri, 27 Nov 2026 14:22:09 +0000,
+Steffen Eiden <seiden@linux.ibm.com> wrote:
+> 
+> Move the get-spectre-state functions to a convenient location. Guard
+> GICv5 headers away from s390 for arm_arch_timer.h.
+> 
+> Co-developed-by: Andreas Grapentin <gra@linux.ibm.com>
+> Signed-off-by: Andreas Grapentin <gra@linux.ibm.com>
+> Signed-off-by: Steffen Eiden <seiden@linux.ibm.com>
+> ---
+>  arch/arm64/include/asm/spectre.h | 10 +++++-----
+>  include/kvm/arm_arch_timer.h     |  3 +++
+>  2 files changed, 8 insertions(+), 5 deletions(-)
 
-The test dirties as much of the vcpu state as it can, resets the vcpu,
-and compares every register in KVM_GET_REG_LIST with a freshly
-initialised vcpu.  There are a few things which we must not clear such as
-MPIDR_EL1, CLIDR_EL1 and CCSIDR, which userspace configures and the
-reset keeps, and the timer counters which keep counting.
+[...]
 
-The test runs with and without EL2.
+> diff --git a/include/kvm/arm_arch_timer.h b/include/kvm/arm_arch_timer.h
+> index 80f96ea59f1a..dcffad87b88f 100644
+> --- a/include/kvm/arm_arch_timer.h
+> +++ b/include/kvm/arm_arch_timer.h
+> @@ -10,7 +10,10 @@
+>  #include <linux/clocksource.h>
+>  #include <linux/hrtimer.h>
+>  
+> +/* no GICv5 for s390 */
+> +#ifndef __s390__
+>  #include <linux/irqchip/arm-gic-v5.h>
+> +#endif /* !__s390__ */
 
-Signed-off-by: Dan Carpenter <dan@pereq.eu>
----
-v4: Inject the SError before the run, so the EL2 case tests that
-    NESTED_SERROR_PENDING is cleared, and fix the register names in the
-    comment and the commit message (Sashiko)
-v3: No change
-v2: New patch
----
- tools/testing/selftests/kvm/Makefile.kvm       |   1 +
- tools/testing/selftests/kvm/arm64/vcpu_reset.c | 211 +++++++++++++++++++++++++
- 2 files changed, 212 insertions(+)
+This really is the wrong way to do that. There is nothing in this file
+that remotely requires GICv5 knowledge. If s390 can avoid it, so can
+arm64.
 
-diff --git a/tools/testing/selftests/kvm/Makefile.kvm b/tools/testing/selftests/kvm/Makefile.kvm
-index 95867977beb3..cbd05070a2e3 100644
---- a/tools/testing/selftests/kvm/Makefile.kvm
-+++ b/tools/testing/selftests/kvm/Makefile.kvm
-@@ -201,6 +201,7 @@ TEST_GEN_PROGS_arm64 += arm64/sea_to_user
- TEST_GEN_PROGS_arm64 += arm64/set_id_regs
- TEST_GEN_PROGS_arm64 += arm64/smccc_filter
- TEST_GEN_PROGS_arm64 += arm64/stage2_block_transitions
-+TEST_GEN_PROGS_arm64 += arm64/vcpu_reset
- TEST_GEN_PROGS_arm64 += arm64/vcpu_width_config
- TEST_GEN_PROGS_arm64 += arm64/vgic_init
- TEST_GEN_PROGS_arm64 += arm64/vgic_irq
-diff --git a/tools/testing/selftests/kvm/arm64/vcpu_reset.c b/tools/testing/selftests/kvm/arm64/vcpu_reset.c
-new file mode 100644
-index 000000000000..dcf5215df865
---- /dev/null
-+++ b/tools/testing/selftests/kvm/arm64/vcpu_reset.c
-@@ -0,0 +1,211 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * vcpu_reset - Test that resetting a vcpu that has run with KVM_ARM_VCPU_INIT
-+ * puts it back in the state of a new vcpu.
-+ *
-+ * Before the reset, the vcpu has an MMIO read waiting for userspace and a
-+ * pending SError, and userspace has written to every register it can.  After
-+ * the reset, every register must match a new vcpu's, except the ones in
-+ * is_preserved(), which must keep the value userspace wrote, and the
-+ * counters, which keep counting.  No SError may be pending, and the next
-+ * KVM_RUN must not complete the MMIO read.
-+ */
-+#include "kvm_util.h"
-+#include "processor.h"
-+#include "test_util.h"
-+
-+#define MMIO_ADDR	0x8000000ULL
-+#define MAX_REG_SIZE	256
-+
-+/*
-+ * Registers that a reset keeps: the configuration that userspace sets for the
-+ * vcpu, and the counters, which are VM-wide and change on their own.
-+ */
-+#define DEMUX_CCSIDR	(KVM_REG_ARM64 | KVM_REG_SIZE_U32 | KVM_REG_ARM_DEMUX | \
-+			 KVM_REG_ARM_DEMUX_ID_CCSIDR)
-+
-+static bool is_preserved(u64 id)
-+{
-+	if ((id & ~(u64)KVM_REG_ARM_DEMUX_VAL_MASK) == DEMUX_CCSIDR)
-+		return true;
-+
-+	switch (id) {
-+	case KVM_ARM64_SYS_REG(SYS_MPIDR_EL1):
-+	case KVM_ARM64_SYS_REG(SYS_CLIDR_EL1):
-+		return true;
-+	}
-+	return false;
-+}
-+
-+static bool is_counter(u64 id)
-+{
-+	return id == KVM_REG_ARM_TIMER_CNT || id == KVM_REG_ARM_PTIMER_CNT;
-+}
-+
-+static void guest_code(void)
-+{
-+	READ_ONCE(*(u64 *)MMIO_ADDR);
-+	GUEST_FAIL("The MMIO read completed");
-+}
-+
-+struct regs {
-+	struct kvm_reg_list *list;
-+	u8 (*val)[MAX_REG_SIZE];
-+};
-+
-+static void get_regs(struct kvm_vcpu *vcpu, struct regs *r)
-+{
-+	u64 i;
-+
-+	r->list = vcpu_get_reg_list(vcpu);
-+	r->val = calloc(r->list->n, MAX_REG_SIZE);
-+	TEST_ASSERT(r->val, "calloc() failed");
-+	for (i = 0; i < r->list->n; i++) {
-+		TEST_ASSERT(KVM_REG_SIZE(r->list->reg[i]) <= MAX_REG_SIZE,
-+			    "Register 0x%llx is too big", r->list->reg[i]);
-+		TEST_ASSERT(!__vcpu_get_reg(vcpu, r->list->reg[i], r->val[i]),
-+			    "Can't read register 0x%llx", r->list->reg[i]);
-+	}
-+}
-+
-+static void free_regs(struct regs *r)
-+{
-+	free(r->list);
-+	free(r->val);
-+}
-+
-+/* Write the inverse of each register, or failing that, flip its bit 0 */
-+static void dirty_regs(struct kvm_vcpu *vcpu)
-+{
-+	struct kvm_reg_list *list = vcpu_get_reg_list(vcpu);
-+	u8 val[MAX_REG_SIZE];
-+	struct kvm_one_reg reg = { .addr = (u64)val };
-+	u64 i, j, size;
-+
-+	for (i = 0; i < list->n; i++) {
-+		reg.id = list->reg[i];
-+		size = KVM_REG_SIZE(reg.id);
-+		if (__vcpu_get_reg(vcpu, reg.id, val))
-+			continue;
-+		for (j = 0; j < size; j++)
-+			val[j] = ~val[j];
-+		if (!__vcpu_ioctl(vcpu, KVM_SET_ONE_REG, &reg))
-+			continue;
-+		for (j = 0; j < size; j++)
-+			val[j] = ~val[j];
-+		val[0] ^= 1;
-+		__vcpu_ioctl(vcpu, KVM_SET_ONE_REG, &reg);
-+	}
-+	free(list);
-+}
-+
-+static void assert_reg_eq(u64 id, const u8 *got, const u8 *want, const char *what)
-+{
-+	u64 size = KVM_REG_SIZE(id);
-+	u64 g = 0, w = 0;
-+
-+	if (!memcmp(got, want, size))
-+		return;
-+
-+	memcpy(&g, got, size < 8 ? size : 8);
-+	memcpy(&w, want, size < 8 ? size : 8);
-+	TEST_FAIL("Register 0x%llx is 0x%lx after the reset, %s 0x%lx",
-+		  (unsigned long long)id, (unsigned long)g, what, (unsigned long)w);
-+}
-+
-+static struct kvm_vm *create_vcpu(bool el2, struct kvm_vcpu **vcpu)
-+{
-+	struct kvm_vcpu_init init;
-+	struct kvm_vm *vm;
-+
-+	vm = vm_create(1);
-+	kvm_get_default_vcpu_target(vm, &init);
-+	if (el2)
-+		init.features[0] |= BIT(KVM_ARM_VCPU_HAS_EL2);
-+	else
-+		init.features[0] &= ~BIT(KVM_ARM_VCPU_HAS_EL2);
-+	*vcpu = aarch64_vcpu_add(vm, 0, &init, guest_code);
-+	kvm_arch_vm_finalize_vcpus(vm);
-+	return vm;
-+}
-+
-+static void test_reset(bool el2)
-+{
-+	struct kvm_vcpu_events events = {};
-+	struct regs new, before, after;
-+	struct kvm_vcpu *vcpu, *ref;
-+	struct kvm_vm *vm, *ref_vm;
-+	u64 i, id;
-+
-+	/*
-+	 * A new vcpu: initialised again to undo what the library set up, and
-+	 * through its first KVM_RUN without running any code.
-+	 */
-+	ref_vm = create_vcpu(el2, &ref);
-+	vcpu_ioctl(ref, KVM_ARM_VCPU_INIT, &ref->init);
-+	vcpu_run_complete_io(ref);
-+	get_regs(ref, &new);
-+
-+	vm = create_vcpu(el2, &vcpu);
-+	virt_map(vm, MMIO_ADDR, MMIO_ADDR, 1);
-+
-+	/* With EL2, the exit moves the masked SError to NESTED_SERROR_PENDING */
-+	events.exception.serror_pending = true;
-+	vcpu_events_set(vcpu, &events);
-+
-+	vcpu_run(vcpu);
-+	TEST_ASSERT_KVM_EXIT_REASON(vcpu, KVM_EXIT_MMIO);
-+	TEST_ASSERT(!vcpu->run->mmio.is_write, "Expected an MMIO read");
-+	memset(vcpu->run->mmio.data, 0x5a, sizeof(vcpu->run->mmio.data));
-+
-+	dirty_regs(vcpu);
-+	get_regs(vcpu, &before);
-+
-+	vcpu_ioctl(vcpu, KVM_ARM_VCPU_INIT, &vcpu->init);
-+
-+	vcpu_events_get(vcpu, &events);
-+	TEST_ASSERT(!events.exception.serror_pending, "An SError is still pending");
-+
-+	/* Completes the MMIO read if it is still pending */
-+	vcpu_run_complete_io(vcpu);
-+	get_regs(vcpu, &after);
-+
-+	TEST_ASSERT_EQ(new.list->n, after.list->n);
-+	TEST_ASSERT_EQ(before.list->n, after.list->n);
-+	for (i = 0; i < after.list->n; i++) {
-+		id = after.list->reg[i];
-+		TEST_ASSERT_EQ(id, new.list->reg[i]);
-+		TEST_ASSERT_EQ(id, before.list->reg[i]);
-+
-+		if (is_counter(id))
-+			continue;
-+		if (is_preserved(id))
-+			assert_reg_eq(id, after.val[i], before.val[i], "userspace wrote");
-+		else
-+			assert_reg_eq(id, after.val[i], new.val[i], "a new vcpu has");
-+	}
-+
-+	free_regs(&new);
-+	free_regs(&before);
-+	free_regs(&after);
-+	kvm_vm_free(vm);
-+	kvm_vm_free(ref_vm);
-+}
-+
-+int main(void)
-+{
-+	bool el2 = test_supports_el2();
-+
-+	ksft_print_header();
-+	ksft_set_plan(el2 ? 2 : 1);
-+
-+	test_reset(false);
-+	ksft_test_result_pass("reset without EL2\n");
-+
-+	if (el2) {
-+		test_reset(true);
-+		ksft_test_result_pass("reset with EL2\n");
-+	}
-+
-+	ksft_finished();
-+}
+So just get rid of it altogether, as this really looks like a leftover
+from a reworked patch, and KVM/arm64 still compiles with the hack
+below.
+
+If in the future you face similar issues, do not add this sort of
+ifdefs. Instead, figure out whether the include is actually necessary,
+and if it really is, find a way to abstract it away.
+
+	M.
+
+diff --git a/include/kvm/arm_arch_timer.h b/include/kvm/arm_arch_timer.h
+index 80f96ea59f1ae..6d8aa34ba78e7 100644
+--- a/include/kvm/arm_arch_timer.h
++++ b/include/kvm/arm_arch_timer.h
+@@ -10,8 +10,6 @@
+ #include <linux/clocksource.h>
+ #include <linux/hrtimer.h>
+ 
+-#include <linux/irqchip/arm-gic-v5.h>
+-
+ enum kvm_arch_timers {
+ 	TIMER_PTIMER,
+ 	TIMER_VTIMER,
 
 -- 
-2.53.0
-
+Without deviation from the norm, progress is not possible.
