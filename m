@@ -1,57 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387951;
-	b=tkEjdz8qmRy5QJS34zYjKc7wlqj5vaIejcT52FdgWD2xUmq8TtB2rCs/msClkDBPZ+DH
-	 rkDDDglEwV1vOSJo2EA7gTs/WRZ9s4M5MOjX9+BuLDbkIIF64w4mIQquDNL8Pk/flgzBq
-	 905UxOPFyTqY1cW8/nqtzOS9h8It1jYhKz+S3mRMkf3Ggr6Un30ECBo2Hu5gyOcEPIPf9
-	 OvrFhgkfdUvlnociISUu0dFPsFkBZ8Ad3SMMNb38gDUDxJD+aowHJhLmVHnoKHHMrastd
-	 KXAiOTEyQ2E3W2dwRtMzJtY8m8dn6HDiz1sXJ37jRn3sa2nFngMNYtcD1ucSTjsNx7Q==
+	t=1796388039;
+	b=YYhwYzjs+1xRT0Hekhz+Dq8F8qyCP4fmFArIuRwhOZzkTH1F+xRa+VuMeS/ZArvmn1WE
+	 64v6/gaxfT7pRWJXodTo3ULZll5N6nVo2mFqtq5tWXo9n8xXnNjgQctx9QRVjiXWbqM1L
+	 u8ryD1KkA/k7MzqAUaR6r3LEoJSpBt4vV3wR1zt/VDH/FIF6hz2G9yXkgeinJTzIphEhD
+	 XFfw42oB5dtRfVet5uzZDhVNVbocKEMLk84lOQlEHQDt72CmONhahRRPJVuXUzDV75xng
+	 +Ig7oNC4mjG0jLUIeH2yIv0+a7X+Gl7O0lBt5NLjpC5UxYREgq2BIK7kJrQzwQ7apeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387951;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=raGPw3Dz3mB8807MrqqzdyP1wXyvNN9VfTMrlBapDoQ=;
-	b=I1Nz2NZC+xdcweTTb0Ep5TMZxYFeyMlT0YhrpAl9+SWaSrQL2apwx1mgtEoLmmrOjB3Q
-	 WEk8qNcIVpbmoJmKZ0HHpdz4aIrenEkwNwdOawaUDUDCHMqMneaX0FJNDmEotJty9y42v
-	 8/Oq7gLU9qwrK0xyJCfpVV/EZ8YNg9uTy/QJvYGnXO0ZobzTj32JeBwP7kaxn+r2c3uwA
-	 mojMCshF6lgT0O7lsQhK2CzdNK/PCV+1Um1DkLFK/YNIhVlwPB/HLfwrh5NX0N7Gl0T65
-	 yKUI0OVHaW5qKF/aqj80DDqSpY08HSxkoai5tUMdGJ4m8d3ReDLfozT7hyUTm//KtQg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388039;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=02OGWJInEryOkt/EvSiQBS3t3+9/ukUbHkJcjar5EsM=;
+	b=Rk1DGh8frt4hRSBvmG0Mq7B9MsIrChAJLHHty69kGQOWS3cCQe9CmTdeBm3ZQ1t85TnF
+	 GMNZiaWaNMikNGuE80kw6nw6fUGLVF6n8OOIdLMKbEGI6wtaPKNjnGZ+4a2lhiu/x6Z3q
+	 /DYBZIgQ1lB9y7NM7aJ8rKMUey+kF0Y45jLcQQFZg8FbLVGaQ2vR02GebPVqIvcIWF4tE
+	 BLTOgsuzETyZokF7R5+rPwJhMQs863I4G2p3xPxpRneXwezU82hEbJxTo9uQeScUxNAms
+	 Sad7yX4L7Z13p5KI5ovV5nHP4nuZFXVd62FDkYE9UAExgbfI2Z1LIrfWLhMHmIQqR/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="hKN+/a9n";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=VVK9bCvM;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCD86606A32D;
-	Fri,  4 Dec 2026 12:39:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69A1F606A322
+	for <kvmarm@lists.linux.dev>; Fri,  4 Dec 2026 12:40:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69A1F606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hKN+/a9n
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60B4D1F000CE;
-	Fri,  4 Dec 2026 12:39:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796387951;
-	bh=raGPw3Dz3mB8807MrqqzdyP1wXyvNN9VfTMrlBapDoQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hKN+/a9nkatqg1X0CcmsFhNpPxizx4sNdBYiAtjyerp3t+mToVocIg/P1hFcjmxx1
-	 nIdFv40buTPAP6/G2h+yN0upIze5deHAETtw3ASbozKG9JzoMv+p7fL8XLyohdFNTQ
-	 lnR2lIH/5shnUiHqRQy7/Fdvuka4AfLJRjLHXqulwk/E8MFmAlrG0VexJc4bTbTUT1
-	 8/PtXjLm7hrsoowXeql3aJ//F1X2jZHRmLQReKXbS4ERzzShaCShey9067jQ5MNZrR
-	 uGZ4ljlN8tSHh8ruMZ2qgnWNcbzIjPoXC++iAegz+YGSlCrqM58YlMz5sh1eNgKaai
-	 jNz6+fm5CovQQ==
-Message-ID: <sashiko-outbox-249818@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 10/11] KVM: arm64: CCA: Support runtime faulting of
- memory
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Steven Price" <steven.price@arm.com>, kvm@vger.kernel.org, kvmarm@lists.linux.dev
-Cc: "Oliver Upton" <oupton@kernel.org>, "Marc Zyngier" <maz@kernel.org>
-In-Reply-To: <20261204115725.45272-11-steven.price@arm.com>
-References: <20261204115725.45272-1-steven.price@arm.com>
- <20261204115725.45272-11-steven.price@arm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 12:39:11 +0000
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=VVK9bCvM
+Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4BZ52C728483;
+	Fri, 4 Dec 2026 12:39:55 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=pp1; bh=02OGWJInEryOkt/Ev
+	SiQBS3t3+9/ukUbHkJcjar5EsM=; b=VVK9bCvM7Njh+hQGnYXtr9W3RcOAnlL1B
+	5QF/Lm7uTQf+ODpDUjUbqzOn9li9dJI/aKmFK9yR/Dhue7uqJcV+8jF3rlTaVLzi
+	I+uxsFu+urHJO5ds/pAKIoCk2wRRnQnn6XIKskztx5evn5pTdQuELNCp1ic+9mZS
+	SVx2HRnVLWjVEun5ONFSktU8zLd2FV4ZTAngZf4Hgt7Pc99VXG+xRE55ADygOWmO
+	PJCZzWBSRbIjjUqIrYdPEtkaUn1gsS7f+LwppG23iTrTQ5e08EEqTBMc93V6eSHq
+	sa2gshorPAtuE4nllml4lA12Xha5Ti76lqoYxFYmRzsJG1Xp0U83g==
+Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jbqghsgua-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 04 Dec 2026 12:39:54 +0000 (GMT)
+Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4BJIId1297635;
+	Fri, 4 Dec 2026 12:39:54 GMT
+Received: from smtprelay01.fra02v.mail.ibm.com ([9.218.2.227])
+	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jaajsjsvc-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Fri, 04 Dec 2026 12:39:53 +0000 (GMT)
+Received: from smtpav03.fra02v.mail.ibm.com (smtpav03.fra02v.mail.ibm.com [10.20.54.102])
+	by smtprelay01.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B4CdnN234799984
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Fri, 4 Dec 2026 12:39:49 GMT
+Received: from smtpav03.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 7CB6720040;
+	Fri,  4 Dec 2026 12:39:49 +0000 (GMT)
+Received: from smtpav03.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 158D320043;
+	Fri,  4 Dec 2026 12:39:49 +0000 (GMT)
+Received: from a46lp73.lnxne.boe (unknown [9.87.84.240])
+	by smtpav03.fra02v.mail.ibm.com (Postfix) with ESMTP;
+	Fri,  4 Dec 2026 12:39:49 +0000 (GMT)
+From: Steffen Eiden <seiden@linux.ibm.com>
+To: maz@kernel.org, oupton@kernel.org, fuad.tabba@linux.dev,
+        joey.gouly@arm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com,
+        catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com,
+        gra@linux.ibm.com, borntraeger@linux.ibm.com, frankja@linux.ibm.com,
+        imbrenda@linux.ibm.com, david@kernel.org, hca@linux.ibm.com,
+        gor@linux.ibm.com, agordeev@linux.ibm.com, svens@linux.ibm.com,
+        fritz@linux.ibm.com, ggala@linux.ibm.com, hari55@linux.ibm.com,
+        brueckner@linux.ibm.com, nrb@linux.ibm.com, Ulrich.Weigand@de.ibm.com,
+        arnd@arndb.de, pbonzini@redhat.com
+Cc: linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev,
+        linux-kernel@vger.kernel.org, kvm@vger.kernel.org,
+        linux-s390@vger.kernel.org, Steffen Eiden <seiden@linux.ibm.com>
+Subject: [PATCH v5] KVM: s390: arm64: Implement arm system register managing infrastructure
+Date: Fri,  4 Dec 2026 13:39:45 +0100
+Message-ID: <20261204123945.4002875-1-seiden@linux.ibm.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261127-sysreg-v4-18-a6318d18aab5@linux.ibm.com>
+References: <20261127-sysreg-v4-18-a6318d18aab5@linux.ibm.com>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -60,177 +100,1415 @@ List-Subscribe: <mailto:kvmarm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Authority-Analysis: v=2.4 cv=eYyo7LEH c=1 sm=1 tr=0 ts=6b12b49b cx=c_pps
+ a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
+ a=V8glGbnc2Ofi9Qvn3v5h:22 a=VnNF1IyMAAAA:8 a=Y_Vzm1z0xXY2RfYwWoMA:9
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA1MCBTYWx0ZWRfX5Af7Tu9qy3XB
+ QV+/eIzOBLLfysS4lK3duwWF4BREL/Hlr794Md0SfAZD9aBZiPWhYEcmINbza3UU6MZvvG2U11G
+ vmEBz+Xm1MLwyoz9IDNXs8/wE5i5CKo=
+X-Proofpoint-ORIG-GUID: eDfJa6phSRkS8mOG4MHfe0XGN7DVQN7t
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA1MCBTYWx0ZWRfX0ic9VFMQkWuD
+ OO2Hv6NeqtHwORgLI/gEsdI0gOinJXqAlGIYP2dYb8/kQ74ueU8PgjNyiLgr6JVKnq/GDvuWlVd
+ rC2eMqr8INz4cL02WpmDS7kpbMp61+edTENh4OOXRQ+91ic1/6ZqULTFh2f8ODac/MWh+z7DN2r
+ HNFOZTs/TcVlhNGIql+2XoQ8L+LACzwXbgdY21yyCzIMaufoD6WyXhrkbOIA3XdHO42dDQGGeR3
+ OQni1FookBBgQHI2ZrsOXl/QtwZCgNTVeJG2Sd3rbrYHOhw0qBOxKh1+AxWfdh8OAeXRRpENzUw
+ dcEzcFKSDxqBLf08ZIYIYX/VT999dYWj0uyWulXPOngQXckL7OCNLBYZDkxmU1DarRogZlUBzWa
+ NxKgb+3x+pYChC6gHOCCgodnj13HESYI5IqxIft3qtZad2evFQFCjdmogHSABkDX8XjmoNR5XsI
+ 3JWGeUrxiT1YjvlRwiA==
+X-Proofpoint-GUID: eDfJa6phSRkS8mOG4MHfe0XGN7DVQN7t
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-04_02,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 bulkscore=0 spamscore=0 malwarescore=0 suspectscore=0
+ adultscore=0 impostorscore=0 priorityscore=1501 phishscore=0 clxscore=1015
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612040050
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [Medium] KVM: arm64: realm_mem_abort() returns -EINVAL without
-  KVM_EXIT_MEMORY_FAULT
-- [Medium] KVM: arm64: realm_map_protected() ignores
-  rmi_delegate_range() errors
-- [Medium] KVM: arm64: realm_map_protected() leaves failed undelegate
-  page unpinned
-- [Low] KVM: arm64: commit message describes changes moved to preceding
-  commit
-- [Low] KVM: arm64: does realm_s2_fault_map() omit needed
-  sanitise_mte_tags()?
---
+Implement the infrastructures for the s390 host to read and write the
+arm64 guest system register. The host can access and modify (non-id)
+system registers through the new instructions EASR/SASR or their
+multiple variant. Guest accesses to ID registers are trapped and handled
+by KVM. KVM gets the data form the result of QAAF and sanitizes it using
+the shared infrastructure with arm64. Sanitizing userspace id values is
+very basic and needs to be extended in the future. So if userspace wants
+to shoot itself in the foot it may.
 
-commit b74285b1140496ce40baae3d7c0ccb94905144dd
-Author: Steven Price <steven.price@arm.com>
+Co-developed-by: Andreas Grapentin <gra@linux.ibm.com>
+Signed-off-by: Andreas Grapentin <gra@linux.ibm.com>
+Signed-off-by: Steffen Eiden <seiden@linux.ibm.com>
+---
+Some small fixes & streamlining fixes
 
-KVM: arm64: CCA: Support runtime faulting of memory
+v5: 
+ - remove CNTFRQ_EL0 from virtualised registers (like KVM/arm64)
+ - move ELR_EL1, SPSR_EL1 to the correct location in read_special_sr
+ - user host_val for CTR_EL0 L1Ip sanitisation (Sashiko)
 
-This commit adds runtime stage-2 fault handling for Realm guests,
-introducing private guest_memfd and shared memory mapping helpers in
-mmu.c and rmi.c along with IPA-to-GPA conversion helpers.
+	Steffen
+---
+ arch/s390/include/arm64/kvm_hyp.h      |  18 +
+ arch/s390/include/arm64/kvm_nested.h   |   5 +
+ arch/s390/include/arm64/sys_regs.h     |   9 +
+ arch/s390/include/asm/kvm_host_arm64.h | 210 ++++++-
+ arch/s390/kvm/arm64/Makefile           |   4 +-
+ arch/s390/kvm/arm64/Makefile.gen       |   3 +-
+ arch/s390/kvm/arm64/mmu.c              |  22 +
+ arch/s390/kvm/arm64/spectre.c          |  51 ++
+ arch/s390/kvm/arm64/sys_regs.c         | 802 +++++++++++++++++++++++++
+ arch/s390/kvm/arm64/trace.h            |  50 ++
+ arch/s390/tools/Makefile.arm64h        |   4 +
+ 11 files changed, 1175 insertions(+), 3 deletions(-)
+ create mode 100644 arch/s390/include/arm64/kvm_hyp.h
+ create mode 100644 arch/s390/include/arm64/sys_regs.h
+ create mode 100644 arch/s390/kvm/arm64/spectre.c
+ create mode 100644 arch/s390/kvm/arm64/sys_regs.c
 
-> Realm faults may need to create RTTs, including when updating a
-> mapping after a permission fault. Take the write side of mmu_lock
-> and top up the MMU cache for these faults. Do not pre-fault Realm
-> memory.
->
-> The lock helpers are in a header compiled by nVHE too. Make
-> kvm_vm_hyp_is_distrusting() available there for the lock choice.
+diff --git a/arch/s390/include/arm64/kvm_hyp.h b/arch/s390/include/arm64/kvm_hyp.h
+new file mode 100644
+index 000000000000..e425b7c3c80d
+--- /dev/null
++++ b/arch/s390/include/arm64/kvm_hyp.h
+@@ -0,0 +1,18 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++
++#ifndef __S390_ARM64_KVM_HYP_H__
++#define __S390_ARM64_KVM_HYP_H__
++
++#include <linux/compiler.h>
++
++static __always_inline bool has_vhe(void)
++{
++	return true;
++}
++
++static __always_inline bool is_protected_kvm_enabled(void)
++{
++	return false;
++}
++
++#endif /* __S390_ARM64_KVM_HYP_H__ */
+diff --git a/arch/s390/include/arm64/kvm_nested.h b/arch/s390/include/arm64/kvm_nested.h
+index e950b1a10c41..9c02ac5c62cc 100644
+--- a/arch/s390/include/arm64/kvm_nested.h
++++ b/arch/s390/include/arm64/kvm_nested.h
+@@ -8,4 +8,9 @@ static inline bool vcpu_has_nv(const struct kvm_vcpu *vcpu)
+ 	return false;
+ }
+ 
++static inline u64 limit_nv_id_reg(struct kvm *kvm, u32 id, u64 val)
++{
++	return val;
++}
++
+ #endif /* ASM_KVM_NESTED_H */
+diff --git a/arch/s390/include/arm64/sys_regs.h b/arch/s390/include/arm64/sys_regs.h
+new file mode 100644
+index 000000000000..dafb090ee1af
+--- /dev/null
++++ b/arch/s390/include/arm64/sys_regs.h
+@@ -0,0 +1,9 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++
++#ifndef __S390_ARM64_SYS_REGS_H__
++#define __S390_ARM64_SYS_REGS_H__
++
++#include <arm64/cputype.h>
++#include <arm64/sys_regs-gen.h>
++
++#endif /* __S390_ARM64_SYS_REGS_H__ */
+diff --git a/arch/s390/include/asm/kvm_host_arm64.h b/arch/s390/include/asm/kvm_host_arm64.h
+index 9afe37f6696c..549a7bb7d5d7 100644
+--- a/arch/s390/include/asm/kvm_host_arm64.h
++++ b/arch/s390/include/asm/kvm_host_arm64.h
+@@ -3,6 +3,7 @@
+ #define ASM_KVM_HOST_ARM64_H
+ 
+ #include <linux/bug.h>
++#include <linux/bitfield.h>
+ 
+ #include <asm/kvm_host_types.h>
+ #include <asm/debug.h>
+@@ -10,6 +11,7 @@
+ #define vcpu_gp_regs(v)		((v)->arch.sae_block.gpr)
+ enum vcpu_sysreg;
+ 
++#include <arm64/cputype.h>
+ #include <arm64/kvm_host.h>
+ #include <arm64/ptrace.h>
+ 
+@@ -41,7 +43,12 @@ bool cpus_have_final_cap(unsigned int num);
+ #define KVM_IRQCHIP_NUM_PINS 1
+ #define irqchip_in_kernel(_k) false
+ 
+-#define __ctxt_sys_reg(ctx, reg) NULL
++#define __ctxt_sys_reg(ctx, reg)					\
++	({								\
++		BUILD_BUG_ON(!__builtin_constant_p(reg));		\
++		___ctxt_sys_reg(ctx, reg);				\
++	})
++
+ struct kvm_cpu_context {
+ 	/*
+ 	 * These are just for 32 bit, which we don't have, making them RES0.
+@@ -53,6 +60,10 @@ struct kvm_cpu_context {
+ 	u64	spsr_fiq;
+ 
+ 	__vector128 __aligned(16) vregs[32];
++
++	/* shadowed sysregs to comply with arm64 infrastructure */
++	u64 elr_el1;
++	u64 spsr_el1;
+ };
+ 
+ struct kvm_vcpu_arch {
+@@ -60,10 +71,19 @@ struct kvm_vcpu_arch {
+ 	struct kvm_sae_save_area save_area;
+ 	struct kvm_cpu_context ctxt;
+ 
++	/* Guest system registers not part of save area or ID registers */
++	u64 sys_reg_clidr_el1;
++	u64 sys_reg_csselr_el1;
++	/* Per-vcpu CCSIDR override or NULL */
++	u32 *ccsidr;
++
+ 	u32 host_acrs[NUM_ACRS];
+ 
+ 	/* Hypervisor Configuration Register */
+ 	u64 hcr_el2;
++	u64 hcrx_el2;
++
++	u64 mpidr;
+ 
+ 	/* Configuration flags, set once and for all before the vcpu can run */
+ 	u8 cflags;
+@@ -113,6 +133,9 @@ struct kvm_vcpu_stat {
+ #define vcpu_has_sve(_vcpu) false
+ #define vcpu_has_ptrauth(_vcpu) false
+ 
++#define kvm_has_fpmr(kvm) \
++	 kvm_has_feat((kvm), ID_AA64PFR2_EL1, FPMR, IMP)
++
+ struct kvm_arch_memory_slot {
+ };
+ 
+@@ -131,6 +154,13 @@ struct kvm_arch {
+ 	DECLARE_BITMAP(vcpu_features, KVM_VCPU_MAX_FEATURES);
+ 
+ 	unsigned long mem_limit;
++
++	u64 epd;
++
++	/* Per-VM ID register storage */
++	struct kvm_vm_id_regs id_regs;
++
++	struct kvm_mpidr_data *mpidr_data;
+ };
+ 
+ static inline bool __vcpu_has_feature(const struct kvm_arch *ka, int feature)
+@@ -219,4 +249,182 @@ static inline void kvm_arch_async_page_present_queued(struct kvm_vcpu *vcpu)
+ 
+ #define kvm_supports_32bit_el0() false
+ 
++#define __vcpu_sys_reg(__vcpu, __reg) \
++	vcpu_read_sys_reg(__vcpu, __reg)
++
++#define __vcpu_assign_sys_reg(__vcpu, __reg, __val) \
++	vcpu_write_sys_reg(__vcpu, __val, __reg)
++
++#define __vcpu_rmw_sys_reg(v, r, op, val)				\
++	do {								\
++		u64 __v = vcpu_read_sys_reg(v, r);			\
++		__v op (val);						\
++		vcpu_write_sys_reg(v, __v, r);				\
++	} while (0)
++
++/**
++ * _vcpu_read_sys_reg() - read a guest sysreg with easr
++ * @C: vcpu to read from; if loaded, may only be called from its own thread
++ * @R: sysreg id; must be readable by easr; must be compile time constant
++ *
++ *   if SYSREGS_ON_CPU: proceed with flags = 0
++ *   otherwise:         proceed with flags = EASR_FLAG_SA
++ *
++ */
++#define _vcpu_read_sys_reg(C, R) \
++	({	BUILD_BUG_ON(!__builtin_constant_p((R))); \
++		KVM_BUG_ON(vcpu_is_loaded(C) && kvm_get_running_vcpu() != C, (C)->kvm); \
++		(vcpu_is_loaded(C)) \
++			? __vcpu_read_sr((C), (R), 0) \
++			: __vcpu_read_sr((C), (R), EASR_FLAG_SA); })
++
++/**
++ * _vcpu_write_sys_reg() - write a guest sysreg with sasr
++ *
++ * @C: vcpu to write to; if loaded, may only be called from its own thread
++ * @V: value to write
++ * @R: sysreg id; must be writable by sasr; must be compile time constant
++
++ *   if SYSREGS_ON_CPU: proceed with flags = 0
++ *   otherwise:         proceed with flags = SASR_FLAG_INITIALIZED
++ */
++#define _vcpu_write_sys_reg(C, V, R) \
++	({	BUILD_BUG_ON(!__builtin_constant_p((R))); \
++		KVM_BUG_ON(vcpu_is_loaded(C) && kvm_get_running_vcpu() != C, (C)->kvm); \
++		(vcpu_is_loaded(C)) \
++			? __vcpu_write_sr((C), (V), (R), 0) \
++			: __vcpu_write_sr((C), (V), (R), SASR_FLAG_INITIALIZED); })
++
++#define __vcpu_read_sr(C, R, F) \
++	({	BUILD_BUG_ON(!__builtin_constant_p((R))); \
++		BUILD_BUG_ON(!__builtin_constant_p((F))); \
++		easr((R), &(C)->arch.save_area, (F)); })
++
++#define __vcpu_write_sr(C, V, R, F) \
++	({	BUILD_BUG_ON(!__builtin_constant_p((R))); \
++		BUILD_BUG_ON(!__builtin_constant_p((F))); \
++		sasr((R), (V), &(C)->arch.save_area, (F)); })
++
++#define SR_GROUP(NAME, ...)	\
++	__##NAME##_BEGIN__, __after_##NAME##_BEGIN__ = __##NAME##_BEGIN__ - 1,	\
++	__VA_ARGS__								\
++	__##NAME##_END__, __after_##NAME##_END__ = __##NAME##_END__ - 1
++
++/** enum vcpu_sysreg - available guest sysregs
++ *
++ * Contains all arm64 guest-system register supported by s390.
++ */
++enum vcpu_sysreg {
++	__INVALID_SYSREG__, /* 0 is reserved as an invalid value */
++
++	/* EL 0,1 Register from state description in order of appearance */
++	SR_GROUP(STATE_DESC,
++	CNTP_CTL_EL0,
++	CNTV_CTL_EL0,
++	CONTEXTIDR_EL1,
++	SP_EL1,
++	),
++
++	/* EL 0,1 Register requiring special handling. */
++	SR_GROUP(SPECIAL,
++	CSSELR_EL1,
++	CLIDR_EL1,
++	MPIDR_EL1,
++	ELR_EL1,
++	SPSR_EL1,
++	),
++
++	/* EL 0,1 register from save area in order of appearance */
++	SR_GROUP(SAVE_AREA,
++	ACTLR_EL1,
++	AFSR0_EL1,
++	AFSR1_EL1,
++	CNTP_CVAL_EL0,
++	CNTV_CVAL_EL0,
++	DISR_EL1,
++	MIDR_EL1,
++	OSLSR_EL1,
++	PAR_EL1,
++	OSLAR_EL1,
++	SCTLR_EL1,
++	CPACR_EL1,
++	VBAR_EL1,
++	ESR_EL1,
++	TCR_EL1,
++	MAIR_EL1,
++	TTBR0_EL1,
++	TTBR1_EL1,
++	FAR_EL1,
++	TPIDR_EL0,
++	TPIDR_EL1,
++	TPIDRRO_EL0,
++	CNTKCTL_EL1,
++	ZCR_EL1,
++	SCXTNUM_EL0,
++	SCXTNUM_EL1,
++	APIBKEYLO_EL1,
++	APIBKEYHI_EL1,
++	APIAKEYLO_EL1,
++	APIAKEYHI_EL1,
++	APGAKEYLO_EL1,
++	APGAKEYHI_EL1,
++	APDBKEYLO_EL1,
++	APDBKEYHI_EL1,
++	APDAKEYLO_EL1,
++	APDAKEYHI_EL1,
++	MDSCR_EL1,
++	),
++
++	NR_SYS_REGS /* Nothing after this line! */
++};
++
++static __always_inline u64 *___ctxt_sys_reg(struct kvm_cpu_context *ctxt,
++					    const enum vcpu_sysreg reg)
++{
++	switch (reg) {
++	case ELR_EL1:
++		return &ctxt->elr_el1;
++	case SPSR_EL1:
++		return &ctxt->spsr_el1;
++	default:
++		BUG();
++		break;
++	}
++}
++
++void vcpu_write_host_sys_reg(struct kvm_vcpu *vcpu, u64 val, int reg);
++u64 vcpu_read_host_sys_reg(const struct kvm_vcpu *vcpu, int reg);
++
++#define kvm_debug_handle_oslar(_v, _val) /* debug not implemented yet*/
++
++#define kvm_vm_has_ran_once(kvm)					\
++	(test_bit(KVM_ARCH_FLAG_HAS_RAN_ONCE, &(kvm)->arch.flags))
++
++#define kvm_id_regs_final(kvm)						\
++	test_bit(KVM_ARCH_FLAG_ID_REGS_FINAL, &(kvm)->arch.flags)
++
++static inline u8 kvm_arm_pmu_get_pmuver_limit(void)
++{
++	return 0;
++}
++
++int __init kvm_sys_reg_table_init(void);
++
++static inline bool system_supports_poe(void)
++{
++	return false;
++}
++
++static inline bool vgic_host_has_gicv3(void)
++{
++	return false;
++}
++
++static inline bool vgic_host_has_gicv5(void)
++{
++	return false;
++}
++
++size_t kvm_parange_to_address_sanitized(u32 id_parange);
++
+ #endif /* ASM_KVM_HOST_ARM64_H */
+diff --git a/arch/s390/kvm/arm64/Makefile b/arch/s390/kvm/arm64/Makefile
+index e75b38071f8a..24ac6f6f6278 100644
+--- a/arch/s390/kvm/arm64/Makefile
++++ b/arch/s390/kvm/arm64/Makefile
+@@ -18,7 +18,9 @@ kvm-arm64-local := \
+ 	mmio.o \
+ 	mmu.o \
+ 	qaaf.o \
+-	reset.o
++	reset.o \
++	spectre.o \
++	sys_regs.o
+ 
+ kvm-arm64-obj := $(kvm-arm64-local)
+ kvm-arm64-obj += $(patsubst %.o,%-arm64.o,$(kvm-y))
+diff --git a/arch/s390/kvm/arm64/Makefile.gen b/arch/s390/kvm/arm64/Makefile.gen
+index 9c33b068fab5..6c62ac412d57 100644
+--- a/arch/s390/kvm/arm64/Makefile.gen
++++ b/arch/s390/kvm/arm64/Makefile.gen
+@@ -7,7 +7,8 @@
+ ARM64_CFILES := \
+ 	arm.c \
+ 	guest.c \
+-	mmio.c
++	mmio.c \
++	sys_regs.c
+ 
+ quiet_cmd_extract_inc = GEN     $@
+       cmd_extract_inc = mkdir -p $(dir $@); \
+diff --git a/arch/s390/kvm/arm64/mmu.c b/arch/s390/kvm/arm64/mmu.c
+index 31e0d036896f..c93f5fbe69c9 100644
+--- a/arch/s390/kvm/arm64/mmu.c
++++ b/arch/s390/kvm/arm64/mmu.c
+@@ -70,6 +70,28 @@ static int kvm_handle_pic(struct kvm_vcpu *vcpu, bool *translation)
+ 	return 0;
+ }
+ 
++size_t kvm_parange_to_address_sanitized(u32 id_parange)
++{
++	static u32 ranges_map[8] = {
++		[ID_AA64MMFR0_EL1_PARANGE_32] = 32,
++		[ID_AA64MMFR0_EL1_PARANGE_36] = 36,
++		[ID_AA64MMFR0_EL1_PARANGE_40] = 40,
++		[ID_AA64MMFR0_EL1_PARANGE_42] = 42,
++		[ID_AA64MMFR0_EL1_PARANGE_44] = 44,
++		[ID_AA64MMFR0_EL1_PARANGE_48] = 48,
++		[ID_AA64MMFR0_EL1_PARANGE_52] = 52,
++		[ID_AA64MMFR0_EL1_PARANGE_56] = 56,
++	};
++	u32 parange;
++
++	/*
++	 * Future values must be higher than we know already.
++	 * See ARM DDI 0487C.a. Return a safe limit.
++	 */
++	parange = ranges_map[min(id_parange, ID_AA64MMFR0_EL1_PARANGE_56)];
++	return BIT_ULL(parange);
++}
++
+ int kvm_handle_guest_abort(struct kvm_vcpu *vcpu)
+ {
+ 	struct kvm_memory_slot *memslot;
+diff --git a/arch/s390/kvm/arm64/spectre.c b/arch/s390/kvm/arm64/spectre.c
+new file mode 100644
+index 000000000000..d32b40b9f1bd
+--- /dev/null
++++ b/arch/s390/kvm/arm64/spectre.c
+@@ -0,0 +1,51 @@
++// SPDX-License-Identifier: GPL-2.0
++
++#include <arm64/spectre.h>
++#include <arm64/sysreg.h>
++
++#include "feature.h"
++
++enum mitigation_state arm64_get_spectre_v2_state(void)
++{
++	u64 pfr0 = read_sanitised_ftr_reg(SYS_ID_AA64PFR0_EL1);
++	enum mitigation_state ms = SPECTRE_VULNERABLE;
++
++	if (SYS_FIELD_GET(ID_AA64PFR0_EL1, CSV2, pfr0) >= ID_AA64PFR0_EL1_CSV2_IMP)
++		ms = SPECTRE_UNAFFECTED;
++
++	return ms;
++}
++
++enum mitigation_state arm64_get_meltdown_state(void)
++{
++	u64 pfr0 = read_sanitised_ftr_reg(SYS_ID_AA64PFR0_EL1);
++	enum mitigation_state ms = SPECTRE_VULNERABLE;
++
++	if (SYS_FIELD_GET(ID_AA64PFR0_EL1, CSV3, pfr0) >= ID_AA64PFR0_EL1_CSV3_IMP)
++		ms = SPECTRE_UNAFFECTED;
++
++	return ms;
++}
++
++enum mitigation_state arm64_get_spectre_v4_state(void)
++{
++	u64 pfr1 = read_sanitised_ftr_reg(SYS_ID_AA64PFR1_EL1);
++	/* TODO: assuming the core is affected by spectre v4 */
++	enum mitigation_state ms = SPECTRE_VULNERABLE;
++
++	if (SYS_FIELD_GET(ID_AA64PFR1_EL1, SSBS, pfr1) >= ID_AA64PFR1_EL1_SSBS_IMP)
++		ms = SPECTRE_MITIGATED;
++
++	return ms;
++}
++
++enum mitigation_state arm64_get_spectre_bhb_state(void)
++{
++	u64 pfr0 = read_sanitised_ftr_reg(SYS_ID_AA64PFR0_EL1);
++	enum mitigation_state ms = SPECTRE_VULNERABLE;
++
++	if (SYS_FIELD_GET(ID_AA64PFR0_EL1, CSV2, pfr0) >= ID_AA64PFR0_EL1_CSV2_CSV2_3)
++		ms = SPECTRE_UNAFFECTED;
++
++	return ms;
++}
+diff --git a/arch/s390/kvm/arm64/sys_regs.c b/arch/s390/kvm/arm64/sys_regs.c
+new file mode 100644
+index 000000000000..a939aa05a89a
+--- /dev/null
++++ b/arch/s390/kvm/arm64/sys_regs.c
+@@ -0,0 +1,802 @@
++// SPDX-License-Identifier: GPL-2.0-only
++
++#include <linux/kvm_host.h>
++#include <linux/printk.h>
++#include <linux/cpumask.h>
++
++#include <arm64/kvm_emulate.h>
++#include <arm64/sys_regs.h>
++#include <arm64/sysreg.h>
++#include <arm64/cputype.h>
++#include <arm64/cache.h>
++#include <arm64/kvm_nested.h>
++#include <arm64/spectre.h>
++#include <arm64/kvm_hyp.h>
++
++#include "feature.h"
++
++#include <kvm/arm_arch_timer.h>
++#include <clocksource/arm_arch_timer.h>
++
++#include "trace.h"
++
++static int arm64_check_features(struct kvm_vcpu *vcpu,
++				const struct sys_reg_desc *rd, u64 val);
++static const struct sys_reg_desc sys_reg_descs[];
++static const size_t num_sys_reg_descs;
++static u64 __ro_after_init boot_cpu_midr_val;
++static u64 __ro_after_init boot_cpu_revidr_val;
++static u64 __ro_after_init boot_cpu_aidr_val;
++
++#define __INCL_GEN_ARM_FILE
++#include "generated/sys_regs.inc"
++#undef __INCL_GEN_ARM_FILE
++
++DEFINE_STATIC_KEY_FALSE(broken_cntvoff_key);
++
++#define SR_INVALID 0x8badf00d8badf00d
++
++enum sr_loc_attr {
++	SR_LOC_SAVE_AREA,	/* Register on SA, loaded (on cpu) */
++	SR_LOC_SPECIAL,		/* Register in state description or Special care register*/
++	SR_LOC_INVALID,		/* Register is unknown */
++};
++
++struct sr_loc {
++	enum sr_loc_attr loc;
++};
++
++#define SREG_RANGE(NAME) __##NAME##_BEGIN__ ... __##NAME##_END__ - 1
++static __always_inline void locate_register(const struct kvm_vcpu *vcpu,
++					    enum vcpu_sysreg reg,
++					    struct sr_loc *loc)
++{
++	switch (reg) {
++	case SREG_RANGE(STATE_DESC):
++	case SREG_RANGE(SPECIAL):
++		loc->loc = SR_LOC_SPECIAL;
++		break;
++	case SREG_RANGE(SAVE_AREA):
++		loc->loc = SR_LOC_SAVE_AREA;
++		break;
++	default:
++		WARN(true, "%s wants to read invalid register %x", __func__, reg);
++		loc->loc = SR_LOC_INVALID;
++	}
++}
++
++static __always_inline u64 read_special_sr(const struct kvm_vcpu *vcpu,
++					   enum vcpu_sysreg reg)
++{
++	switch (reg) {
++	case CLIDR_EL1:		return vcpu->arch.sys_reg_clidr_el1;
++	case CSSELR_EL1:	return vcpu->arch.sys_reg_csselr_el1;
++	case MPIDR_EL1:		return vcpu->arch.mpidr;
++	case CNTP_CTL_EL0:	return vcpu->arch.sae_block.cntp_ctl;
++	case CNTV_CTL_EL0:	return vcpu->arch.sae_block.cntv_ctl;
++	case CONTEXTIDR_EL1:	return vcpu->arch.sae_block.contextidr_el1;
++	case SP_EL1:		return vcpu->arch.sae_block.sp_el1;
++	case ELR_EL1:		return vcpu->arch.ctxt.elr_el1;
++	case SPSR_EL1:		return vcpu->arch.ctxt.spsr_el1;
++	default:
++		WARN(true, "%s wants to read non-special register %x", __func__, reg);
++		return SR_INVALID;
++	}
++}
++
++static __always_inline u64 read_sr_from_vcpu(const struct kvm_vcpu *vcpu,
++					     enum vcpu_sysreg reg)
++{
++	switch (reg) {
++	case ACTLR_EL1:		return _vcpu_read_sys_reg(vcpu, SYS_ACTLR_EL1);
++	case AFSR0_EL1:		return _vcpu_read_sys_reg(vcpu, SYS_AFSR0_EL1);
++	case AFSR1_EL1:		return _vcpu_read_sys_reg(vcpu, SYS_AFSR1_EL1);
++	case CNTP_CVAL_EL0:	return _vcpu_read_sys_reg(vcpu, SYS_CNTP_CVAL_EL0);
++	case CNTV_CVAL_EL0:	return _vcpu_read_sys_reg(vcpu, SYS_CNTV_CVAL_EL0);
++	case DISR_EL1:		return _vcpu_read_sys_reg(vcpu, SYS_DISR_EL1);
++	case MIDR_EL1:		return _vcpu_read_sys_reg(vcpu, SYS_MIDR_EL1);
++	case OSLSR_EL1:		return _vcpu_read_sys_reg(vcpu, SYS_OSLSR_EL1);
++	case PAR_EL1:		return _vcpu_read_sys_reg(vcpu, SYS_PAR_EL1);
++	case SCTLR_EL1:		return _vcpu_read_sys_reg(vcpu, SYS_SCTLR_EL1);
++	case CPACR_EL1:		return _vcpu_read_sys_reg(vcpu, SYS_CPACR_EL1);
++	case VBAR_EL1:		return _vcpu_read_sys_reg(vcpu, SYS_VBAR_EL1);
++	case ESR_EL1:		return _vcpu_read_sys_reg(vcpu, SYS_ESR_EL1);
++	case TCR_EL1:		return _vcpu_read_sys_reg(vcpu, SYS_TCR_EL1);
++	case MAIR_EL1:		return _vcpu_read_sys_reg(vcpu, SYS_MAIR_EL1);
++	case TTBR0_EL1:		return _vcpu_read_sys_reg(vcpu, SYS_TTBR0_EL1);
++	case TTBR1_EL1:		return _vcpu_read_sys_reg(vcpu, SYS_TTBR1_EL1);
++	case FAR_EL1:		return _vcpu_read_sys_reg(vcpu, SYS_FAR_EL1);
++	case TPIDR_EL0:		return _vcpu_read_sys_reg(vcpu, SYS_TPIDR_EL0);
++	case TPIDR_EL1:		return _vcpu_read_sys_reg(vcpu, SYS_TPIDR_EL1);
++	case TPIDRRO_EL0:	return _vcpu_read_sys_reg(vcpu, SYS_TPIDRRO_EL0);
++	case CNTKCTL_EL1:	return _vcpu_read_sys_reg(vcpu, SYS_CNTKCTL_EL1);
++	case ZCR_EL1:		return _vcpu_read_sys_reg(vcpu, SYS_ZCR_EL1);
++	case SCXTNUM_EL0:	return _vcpu_read_sys_reg(vcpu, SYS_SCXTNUM_EL0);
++	case SCXTNUM_EL1:	return _vcpu_read_sys_reg(vcpu, SYS_SCXTNUM_EL1);
++	case APIBKEYLO_EL1:	return _vcpu_read_sys_reg(vcpu, SYS_APIBKEYLO_EL1);
++	case APIBKEYHI_EL1:	return _vcpu_read_sys_reg(vcpu, SYS_APIBKEYHI_EL1);
++	case APIAKEYLO_EL1:	return _vcpu_read_sys_reg(vcpu, SYS_APIAKEYLO_EL1);
++	case APIAKEYHI_EL1:	return _vcpu_read_sys_reg(vcpu, SYS_APIAKEYHI_EL1);
++	case APGAKEYLO_EL1:	return _vcpu_read_sys_reg(vcpu, SYS_APGAKEYLO_EL1);
++	case APGAKEYHI_EL1:	return _vcpu_read_sys_reg(vcpu, SYS_APGAKEYHI_EL1);
++	case APDBKEYLO_EL1:	return _vcpu_read_sys_reg(vcpu, SYS_APDBKEYLO_EL1);
++	case APDBKEYHI_EL1:	return _vcpu_read_sys_reg(vcpu, SYS_APDBKEYHI_EL1);
++	case APDAKEYLO_EL1:	return _vcpu_read_sys_reg(vcpu, SYS_APDAKEYLO_EL1);
++	case APDAKEYHI_EL1:	return _vcpu_read_sys_reg(vcpu, SYS_APDAKEYHI_EL1);
++	case MDSCR_EL1:		return _vcpu_read_sys_reg(vcpu, SYS_MDSCR_EL1);
++	default:
++		WARN(true, "%s: failed to resolve %x", __func__,  reg);
++		return SR_INVALID;
++	}
++}
++
++u64 vcpu_read_sys_reg(const struct kvm_vcpu *vcpu, enum vcpu_sysreg reg)
++{
++	struct sr_loc loc = {};
++
++	locate_register(vcpu, reg, &loc);
++
++	if (unlikely(loc.loc == SR_LOC_INVALID)) {
++		WARN(true, "%s: failed to locate %u", __func__,  reg);
++		return SR_INVALID;
++	}
++
++	if (loc.loc == SR_LOC_SPECIAL)
++		return read_special_sr(vcpu, reg);
++
++	return read_sr_from_vcpu(vcpu, reg);
++}
++
++static __always_inline void write_special_sr(struct kvm_vcpu *vcpu, u64 val,
++					     enum vcpu_sysreg reg)
++{
++	switch (reg) {
++	case CLIDR_EL1:		vcpu->arch.sys_reg_clidr_el1 = val;		break;
++	case CSSELR_EL1:	vcpu->arch.sys_reg_csselr_el1 = val;		break;
++	case MPIDR_EL1:		vcpu->arch.mpidr = val;				break;
++	case CNTP_CTL_EL0:	vcpu->arch.sae_block.cntp_ctl = val;		break;
++	case CNTV_CTL_EL0:	vcpu->arch.sae_block.cntv_ctl = val;		break;
++	case CONTEXTIDR_EL1:	vcpu->arch.sae_block.contextidr_el1 = val;	break;
++	case SP_EL1:		vcpu->arch.sae_block.sp_el1 = val;		break;
++	case ELR_EL1:		vcpu->arch.ctxt.elr_el1 = val;			break;
++	case SPSR_EL1:		vcpu->arch.ctxt.spsr_el1 = val;			break;
++	default:
++		WARN(true, "%s wants to write non-special register %x", __func__, reg);
++	}
++}
++
++static __always_inline void write_sr_to_vcpu(struct kvm_vcpu *vcpu, u64 val,
++					     enum vcpu_sysreg reg)
++{
++	switch (reg) {
++	case ACTLR_EL1:		_vcpu_write_sys_reg(vcpu, val, SYS_ACTLR_EL1);		break;
++	case AFSR0_EL1:		_vcpu_write_sys_reg(vcpu, val, SYS_AFSR0_EL1);		break;
++	case AFSR1_EL1:		_vcpu_write_sys_reg(vcpu, val, SYS_AFSR1_EL1);		break;
++	case CNTP_CVAL_EL0:	_vcpu_write_sys_reg(vcpu, val, SYS_CNTP_CVAL_EL0);	break;
++	case CNTV_CVAL_EL0:	_vcpu_write_sys_reg(vcpu, val, SYS_CNTV_CVAL_EL0);	break;
++	case DISR_EL1:		_vcpu_write_sys_reg(vcpu, val, SYS_DISR_EL1);		break;
++	case MIDR_EL1:		_vcpu_write_sys_reg(vcpu, val, SYS_MIDR_EL1);		break;
++	case PAR_EL1:		_vcpu_write_sys_reg(vcpu, val, SYS_PAR_EL1);		break;
++	case OSLAR_EL1:		_vcpu_write_sys_reg(vcpu, val, SYS_OSLAR_EL1);		break;
++	case SCTLR_EL1:		_vcpu_write_sys_reg(vcpu, val, SYS_SCTLR_EL1);		break;
++	case CPACR_EL1:		_vcpu_write_sys_reg(vcpu, val, SYS_CPACR_EL1);		break;
++	case VBAR_EL1:		_vcpu_write_sys_reg(vcpu, val, SYS_VBAR_EL1);		break;
++	case ESR_EL1:		_vcpu_write_sys_reg(vcpu, val, SYS_ESR_EL1);		break;
++	case TCR_EL1:		_vcpu_write_sys_reg(vcpu, val, SYS_TCR_EL1);		break;
++	case MAIR_EL1:		_vcpu_write_sys_reg(vcpu, val, SYS_MAIR_EL1);		break;
++	case TTBR0_EL1:		_vcpu_write_sys_reg(vcpu, val, SYS_TTBR0_EL1);		break;
++	case TTBR1_EL1:		_vcpu_write_sys_reg(vcpu, val, SYS_TTBR1_EL1);		break;
++	case FAR_EL1:		_vcpu_write_sys_reg(vcpu, val, SYS_FAR_EL1);		break;
++	case TPIDR_EL0:		_vcpu_write_sys_reg(vcpu, val, SYS_TPIDR_EL0);		break;
++	case TPIDR_EL1:		_vcpu_write_sys_reg(vcpu, val, SYS_TPIDR_EL1);		break;
++	case TPIDRRO_EL0:	_vcpu_write_sys_reg(vcpu, val, SYS_TPIDRRO_EL0);	break;
++	case CNTKCTL_EL1:	_vcpu_write_sys_reg(vcpu, val, SYS_CNTKCTL_EL1);	break;
++	case ZCR_EL1:		_vcpu_write_sys_reg(vcpu, val, SYS_ZCR_EL1);		break;
++	case SCXTNUM_EL0:	_vcpu_write_sys_reg(vcpu, val, SYS_SCXTNUM_EL0);	break;
++	case SCXTNUM_EL1:	_vcpu_write_sys_reg(vcpu, val, SYS_SCXTNUM_EL1);	break;
++	case APIBKEYLO_EL1:	_vcpu_write_sys_reg(vcpu, val, SYS_APIBKEYLO_EL1);	break;
++	case APIBKEYHI_EL1:	_vcpu_write_sys_reg(vcpu, val, SYS_APIBKEYHI_EL1);	break;
++	case APIAKEYLO_EL1:	_vcpu_write_sys_reg(vcpu, val, SYS_APIAKEYLO_EL1);	break;
++	case APIAKEYHI_EL1:	_vcpu_write_sys_reg(vcpu, val, SYS_APIAKEYHI_EL1);	break;
++	case APGAKEYLO_EL1:	_vcpu_write_sys_reg(vcpu, val, SYS_APGAKEYLO_EL1);	break;
++	case APGAKEYHI_EL1:	_vcpu_write_sys_reg(vcpu, val, SYS_APGAKEYHI_EL1);	break;
++	case APDBKEYLO_EL1:	_vcpu_write_sys_reg(vcpu, val, SYS_APDBKEYLO_EL1);	break;
++	case APDBKEYHI_EL1:	_vcpu_write_sys_reg(vcpu, val, SYS_APDBKEYHI_EL1);	break;
++	case APDAKEYLO_EL1:	_vcpu_write_sys_reg(vcpu, val, SYS_APDAKEYLO_EL1);	break;
++	case APDAKEYHI_EL1:	_vcpu_write_sys_reg(vcpu, val, SYS_APDAKEYHI_EL1);	break;
++	case MDSCR_EL1:		_vcpu_write_sys_reg(vcpu, val, SYS_MDSCR_EL1);		break;
++	default:
++		WARN(true, "%s: failed to resolve %x", __func__,  reg);
++	}
++}
++
++void vcpu_write_sys_reg(struct kvm_vcpu *vcpu, u64 val, enum vcpu_sysreg reg)
++{
++	struct sr_loc loc = {};
++
++	locate_register(vcpu, reg, &loc);
++
++	if (unlikely(loc.loc == SR_LOC_INVALID)) {
++		WARN(true, "%s: failed to locate %u", __func__,  reg);
++		return;
++	}
++
++	if (loc.loc == SR_LOC_SPECIAL) {
++		write_special_sr(vcpu, val, reg);
++		return;
++	}
++
++	write_sr_to_vcpu(vcpu, val, reg);
++}
++
++u64 vcpu_read_host_sys_reg(const struct kvm_vcpu *vcpu, int reg)
++{
++	switch (reg) {
++	case SYS_ICH_LR0_EL2:	return vcpu->arch.sae_block.ic_regs.ich_lrn_el2[0];
++	case SYS_ICH_LR1_EL2:	return vcpu->arch.sae_block.ic_regs.ich_lrn_el2[1];
++	case SYS_ICH_LR2_EL2:	return vcpu->arch.sae_block.ic_regs.ich_lrn_el2[2];
++	case SYS_ICH_LR3_EL2:	return vcpu->arch.sae_block.ic_regs.ich_lrn_el2[3];
++	case SYS_ICH_HCR_EL2:	return vcpu->arch.sae_block.ic_regs.ich_hcr_el2;
++	case SYS_ICH_AP0R0_EL2:	return vcpu->arch.sae_block.ic_regs.ich_ap0r0_el2;
++	case SYS_ICH_AP1R0_EL2:	return vcpu->arch.sae_block.ic_regs.ich_ap1r0_el2;
++	case SYS_ICH_VMCR_EL2:	return vcpu->arch.sae_block.ic_regs.ich_vmcr_el2;
++	case SYS_VSESR_EL2:	return _vcpu_read_sys_reg(vcpu, SYS_VSESR_EL2);
++	case SYS_HCR_EL2:	return _vcpu_read_sys_reg(vcpu, SYS_HCR_EL2);
++	case SYS_CPTR_EL2:	return _vcpu_read_sys_reg(vcpu, SYS_CPTR_EL2);
++	case SYS_MDCR_EL2:	return _vcpu_read_sys_reg(vcpu, SYS_MDCR_EL2);
++	case SYS_HCRX_EL2:	return _vcpu_read_sys_reg(vcpu, SYS_HCRX_EL2);
++	case SYS_HFGRTR_EL2:	return _vcpu_read_sys_reg(vcpu, SYS_HFGRTR_EL2);
++	case SYS_HFGWTR_EL2:	return _vcpu_read_sys_reg(vcpu, SYS_HFGWTR_EL2);
++	case SYS_HDFGWTR_EL2:	return _vcpu_read_sys_reg(vcpu, SYS_HDFGWTR_EL2);
++	case SYS_HDFGRTR_EL2:	return _vcpu_read_sys_reg(vcpu, SYS_HDFGRTR_EL2);
++	case SYS_HFGITR_EL2:	return _vcpu_read_sys_reg(vcpu, SYS_HFGITR_EL2);
++	case SYS_CNTHCTL_EL2:	return _vcpu_read_sys_reg(vcpu, SYS_CNTHCTL_EL2);
++	case SYS_ICC_SRE_EL2:	return _vcpu_read_sys_reg(vcpu, SYS_ICC_SRE_EL2);
++	case SYS_VMPIDR_EL2:	return _vcpu_read_sys_reg(vcpu, SYS_VMPIDR_EL2);
++	default:
++		WARN(true, "%s wants to read non-host register %x", __func__, reg);
++		return SR_INVALID;
++	}
++}
++
++void vcpu_write_host_sys_reg(struct kvm_vcpu *vcpu, u64 val, int reg)
++{
++	switch (reg) {
++	case SYS_ICH_LR0_EL2:	vcpu->arch.sae_block.ic_regs.ich_lrn_el2[0] = val;	break;
++	case SYS_ICH_LR1_EL2:	vcpu->arch.sae_block.ic_regs.ich_lrn_el2[1] = val;	break;
++	case SYS_ICH_LR2_EL2:	vcpu->arch.sae_block.ic_regs.ich_lrn_el2[2] = val;	break;
++	case SYS_ICH_LR3_EL2:	vcpu->arch.sae_block.ic_regs.ich_lrn_el2[3] = val;	break;
++	case SYS_ICH_HCR_EL2:	vcpu->arch.sae_block.ic_regs.ich_hcr_el2 = val;		break;
++	case SYS_ICH_AP0R0_EL2:	vcpu->arch.sae_block.ic_regs.ich_ap0r0_el2 = val;	break;
++	case SYS_ICH_AP1R0_EL2:	vcpu->arch.sae_block.ic_regs.ich_ap1r0_el2 = val;	break;
++	case SYS_ICH_VMCR_EL2:	vcpu->arch.sae_block.ic_regs.ich_vmcr_el2 = val;	break;
++	case SYS_VSESR_EL2:	_vcpu_write_sys_reg(vcpu, val, SYS_VSESR_EL2);		break;
++	case SYS_HCR_EL2:	_vcpu_write_sys_reg(vcpu, val, SYS_HCR_EL2);		break;
++	case SYS_CPTR_EL2:	_vcpu_write_sys_reg(vcpu, val, SYS_CPTR_EL2);		break;
++	case SYS_MDCR_EL2:	_vcpu_write_sys_reg(vcpu, val, SYS_MDCR_EL2);		break;
++	case SYS_HCRX_EL2:	_vcpu_write_sys_reg(vcpu, val, SYS_HCRX_EL2);		break;
++	case SYS_HFGRTR_EL2:	_vcpu_write_sys_reg(vcpu, val, SYS_HFGRTR_EL2);		break;
++	case SYS_HFGWTR_EL2:	_vcpu_write_sys_reg(vcpu, val, SYS_HFGWTR_EL2);		break;
++	case SYS_HDFGWTR_EL2:	_vcpu_write_sys_reg(vcpu, val, SYS_HDFGWTR_EL2);	break;
++	case SYS_HDFGRTR_EL2:	_vcpu_write_sys_reg(vcpu, val, SYS_HDFGRTR_EL2);	break;
++	case SYS_HFGITR_EL2:	_vcpu_write_sys_reg(vcpu, val, SYS_HFGITR_EL2);		break;
++	case SYS_CNTHCTL_EL2:	_vcpu_write_sys_reg(vcpu, val, SYS_CNTHCTL_EL2);	break;
++	case SYS_ICC_SRE_EL2:	_vcpu_write_sys_reg(vcpu, val, SYS_ICC_SRE_EL2);	break;
++	case SYS_VMPIDR_EL2:	_vcpu_write_sys_reg(vcpu, val, SYS_VMPIDR_EL2);		break;
++	default:
++		WARN(true, "%s wants to write non-host register %x", __func__, reg);
++	}
++}
++
++static int arm64_check_features(struct kvm_vcpu *vcpu,
++				const struct sys_reg_desc *rd, u64 val)
++{
++	u32 id = reg_to_encoding(rd);
++	u64 host_val;
++
++	/*
++	 * This is a very minimal implementation to sanitise only the craziest
++	 * shenanigans we could get from userspace. The final goal is to share
++	 * the sanitisation with arm as well but this needs access to arm
++	 * (core) kernel code for which there is no suitable solution yet. TODO
++	 */
++
++	/*
++	 * If the register is RAZ we know the only safe value is 0.
++	 */
++	if (sysreg_visible_as_raz(vcpu, rd))
++		return val ? -E2BIG : 0;
++
++	host_val = read_sanitised_ftr_reg(id);
++
++	switch (id) {
++	case SYS_ID_AA64MMFR0_EL1:
++		/* Forbid PARANGE values larger than the host supports */
++		if (SYS_FIELD_GET(ID_AA64MMFR0_EL1, PARANGE, val) >
++		    SYS_FIELD_GET(ID_AA64MMFR0_EL1, PARANGE, host_val))
++			return -E2BIG;
++		if (kvm_parange_to_address_sanitized(
++			    SYS_FIELD_GET(ID_AA64MMFR0_EL1, PARANGE, val)) <
++			    vcpu->kvm->arch.guest_phys_size)
++			return -E2BIG;
++		break;
++	case SYS_CTR_EL0:
++		/* forbid upgrading from VIPT to PIPT */
++		if (SYS_FIELD_GET(CTR_EL0, L1Ip, host_val) == CTR_EL0_L1Ip_VIPT &&
++		    SYS_FIELD_GET(CTR_EL0, L1Ip, val) == CTR_EL0_L1Ip_PIPT)
++			return -E2BIG;
++		break;
++	}
++	return 0;
++}
++
++static void init_imp_id_regs(void)
++{
++	boot_cpu_midr_val = read_sanitised_ftr_reg(SYS_MIDR_EL1);
++	boot_cpu_revidr_val = read_sanitised_ftr_reg(SYS_REVIDR_EL1);
++	boot_cpu_aidr_val = read_sanitised_ftr_reg(SYS_AIDR_EL1);
++}
++
++static bool access_imp_id_reg(struct kvm_vcpu *vcpu, struct sys_reg_params *p,
++			      const struct sys_reg_desc *r)
++{
++	if (p->is_write)
++		return write_to_read_only(vcpu, p, r);
++
++	/*
++	 * Return the VM-scoped implementation ID register values if userspace
++	 * has made them writable.
++	 */
++	if (test_bit(KVM_ARCH_FLAG_WRITABLE_IMP_ID_REGS, &vcpu->kvm->arch.flags))
++		return access_id_reg(vcpu, p, r);
++
++	switch (reg_to_encoding(r)) {
++	case SYS_REVIDR_EL1:
++		/* No historical ABI to preserve here */
++		p->regval = boot_cpu_revidr_val;
++		break;
++	case SYS_AIDR_EL1:
++		p->regval = boot_cpu_aidr_val;
++		break;
++	default:
++		WARN_ON_ONCE(1);
++	}
++
++	return true;
++}
++
++static int get_mpidr(struct kvm_vcpu *vcpu, const struct sys_reg_desc *rd, u64 *val)
++{
++	*val = vcpu->arch.mpidr;
++	return 0;
++}
++
++static int set_mpidr(struct kvm_vcpu *vcpu, const struct sys_reg_desc *rd, u64 val)
++{
++	vcpu->arch.mpidr = val;
++	return 0;
++}
++
++static u64 reset_midr(struct kvm_vcpu *vcpu, const struct sys_reg_desc *r)
++{
++	_vcpu_write_sys_reg(vcpu, boot_cpu_midr_val, SYS_MIDR_EL1);
++	return boot_cpu_midr_val;
++}
++
++static int set_oslsr_el1(struct kvm_vcpu *vcpu, const struct sys_reg_desc *rd,
++			 u64 val)
++{
++	u64 oslk;
++
++	/*
++	 * The only modifiable bit is the OSLK bit. Refuse the write if
++	 * userspace attempts to change any other bit in the register.
++	 */
++	if ((val ^ rd->val) & ~OSLSR_EL1_OSLK)
++		return -EINVAL;
++
++	/*
++	 * Redirect the write to the proper control register.
++	 * OSLSR is read-only
++	 */
++	oslk = SYS_FIELD_GET(OSLSR_EL1, OSLK, val);
++	__vcpu_assign_sys_reg(vcpu, OSLAR_EL1, SYS_FIELD_PREP(OSLAR_EL1, OSLK, oslk));
++	return 0;
++}
++
++static u64 reset_oslsr_el1(struct kvm_vcpu *vcpu, const struct sys_reg_desc *r)
++{
++	u64 oslsr = r->val;
++
++	set_oslsr_el1(vcpu, r, oslsr);
++	return oslsr;
++}
++
++static int arch_timer_set_user(struct kvm_vcpu *vcpu,
++			       const struct sys_reg_desc *rd,
++			       u64 val)
++{
++	u64 gpto;
++
++	switch (reg_to_encoding(rd)) {
++	case SYS_CNTV_CTL_EL0:
++	case SYS_CNTP_CTL_EL0:
++		val &= ~ARCH_TIMER_CTRL_IT_STAT;
++		break;
++	/* PTFF knows only one SAE guest counter offset */
++	case SYS_CNTVCT_EL0:
++	case SYS_CNTPCT_EL0:
++		gpto = ptff_qagto(val);
++		vcpu->arch.sae_block.gpto = gpto;
++		vcpu->kvm->arch.epd = gpto;
++		return 0;
++	}
++
++	__vcpu_assign_sys_reg(vcpu, rd->reg, val);
++	return 0;
++}
++
++static int arch_timer_get_user(struct kvm_vcpu *vcpu,
++			       const struct sys_reg_desc *rd,
++			       u64 *val)
++{
++	switch (reg_to_encoding(rd)) {
++	/* PTFF knows only one SAE guest counter offset */
++	case SYS_CNTVCT_EL0:
++	case SYS_CNTPCT_EL0:
++		*val = ptff_qagpt(vcpu->arch.sae_block.gpto);
++		break;
++	default:
++		*val = __vcpu_sys_reg(vcpu, rd->reg);
++	}
++
++	return 0;
++}
++
++#define GUEST_TIMER_REG(name) { \
++	SYS_DESC(SYS_##name),			\
++	.reset = reset_val,			\
++	.reg = name,				\
++	.get_user = arch_timer_get_user,	\
++	.set_user = arch_timer_set_user,	\
++}
++
++/*
++ * Architected system registers.
++ * Important: Must be sorted ascending by Op0, Op1, CRn, CRm, Op2
++ */
++static const struct sys_reg_desc sys_reg_descs[] = {
++	/* Op0 = 2 */
++	{ SYS_DESC(SYS_MDSCR_EL1), access_rw, reset_val, MDSCR_EL1, 0 },
++	{ SYS_DESC(SYS_OSLAR_EL1), trap_oslar_el1 },
++	{ SYS_DESC(SYS_OSLSR_EL1), trap_oslsr_el1, reset_oslsr_el1, OSLSR_EL1,
++	  OSLSR_EL1_OSLM_IMP, NULL, set_oslsr_el1 },
++
++	/* Op0 = 3 */
++	/* Op1 = 0 */
++	/* CRn = 0 */
++	/* CRm = 0 */
++
++	{ SYS_DESC(SYS_MIDR_EL1), NULL, reset_midr, 0, GENMASK_ULL(31, 0),
++	  get_id_reg, set_imp_id_reg },
++	{ SYS_DESC(SYS_MPIDR_EL1), NULL, reset_mpidr, MPIDR_EL1, 0, get_mpidr,
++	  set_mpidr },
++	IMPLEMENTATION_ID(REVIDR_EL1, GENMASK_ULL(63, 0)),
++
++	/*
++	 * ID regs: all ID_SANITISED() entries here must have corresponding
++	 * entries in arm64_ftr_regs[].
++	 */
++
++	/* AArch64 mappings of the AArch32 ID registers */
++	/* CRm=1 */
++	ID_HIDDEN(ID_PFR0_EL1),
++	ID_HIDDEN(ID_PFR1_EL1),
++	ID_HIDDEN(ID_DFR0_EL1),
++	ID_HIDDEN(ID_AFR0_EL1),
++	ID_HIDDEN(ID_MMFR0_EL1),
++	ID_HIDDEN(ID_MMFR1_EL1),
++	ID_HIDDEN(ID_MMFR2_EL1),
++	ID_HIDDEN(ID_MMFR3_EL1),
++
++	/* CRm=2 */
++	ID_HIDDEN(ID_ISAR0_EL1),
++	ID_HIDDEN(ID_ISAR1_EL1),
++	ID_HIDDEN(ID_ISAR2_EL1),
++	ID_HIDDEN(ID_ISAR3_EL1),
++	ID_HIDDEN(ID_ISAR4_EL1),
++	ID_HIDDEN(ID_ISAR5_EL1),
++	ID_HIDDEN(ID_MMFR4_EL1),
++	ID_HIDDEN(ID_ISAR6_EL1),
++
++	/* CRm=3 */
++	ID_HIDDEN(MVFR0_EL1),
++	ID_HIDDEN(MVFR1_EL1),
++	ID_HIDDEN(MVFR2_EL1),
++	ID_UNALLOCATED(3, 3),
++	ID_HIDDEN(ID_PFR2_EL1),
++	ID_HIDDEN(ID_DFR1_EL1),
++	ID_HIDDEN(ID_MMFR5_EL1),
++	ID_UNALLOCATED(3, 7),
++
++	/* AArch64 ID registers */
++	/* CRm=4 */
++	ID_FILTERED(ID_AA64PFR0_EL1, id_aa64pfr0_el1,
++		    ~(ID_AA64PFR0_EL1_AMU | ID_AA64PFR0_EL1_MPAM |
++		      ID_AA64PFR0_EL1_SVE | ID_AA64PFR0_EL1_RAS |
++		      ID_AA64PFR0_EL1_GIC | ID_AA64PFR0_EL1_AdvSIMD |
++		      ID_AA64PFR0_EL1_FP)),
++	ID_FILTERED(ID_AA64PFR1_EL1, id_aa64pfr1_el1,
++		    ~(ID_AA64PFR1_EL1_PFAR | ID_AA64PFR1_EL1_DF2 |
++		      ID_AA64PFR1_EL1_MTEX | ID_AA64PFR1_EL1_THE |
++		      ID_AA64PFR1_EL1_GCS | ID_AA64PFR1_EL1_MTE_frac |
++		      ID_AA64PFR1_EL1_NMI | ID_AA64PFR1_EL1_RNDR_trap |
++		      ID_AA64PFR1_EL1_SME | ID_AA64PFR1_EL1_RES0 |
++		      ID_AA64PFR1_EL1_MPAM_frac | ID_AA64PFR1_EL1_RAS_frac |
++		      ID_AA64PFR1_EL1_MTE)),
++	ID_FILTERED(ID_AA64PFR2_EL1, id_aa64pfr2_el1,
++		    (ID_AA64PFR2_EL1_FPMR		|
++		     ID_AA64PFR2_EL1_MTEFAR		|
++		     ID_AA64PFR2_EL1_MTESTOREONLY	|
++		     ID_AA64PFR2_EL1_GCIE)),
++	ID_UNALLOCATED(4, 3),
++	ID_WRITABLE(ID_AA64ZFR0_EL1, ~ID_AA64ZFR0_EL1_RES0),
++	ID_HIDDEN(ID_AA64SMFR0_EL1),
++	ID_UNALLOCATED(4, 6),
++	ID_WRITABLE(ID_AA64FPFR0_EL1, ~ID_AA64FPFR0_EL1_RES0),
++
++	/* CRm=5 */
++	/*
++	 * Prior to FEAT_Debugv8.9, the architecture defines context-aware
++	 * breakpoints (CTX_CMPs) as the highest numbered breakpoints (BRPs).
++	 * KVM does not trap + emulate the breakpoint registers, and as such
++	 * cannot support a layout that misaligns with the underlying hardware.
++	 * While it may be possible to describe a subset that aligns with
++	 * hardware, just prevent changes to BRPs and CTX_CMPs altogether for
++	 * simplicity.
++	 *
++	 * See DDI0487K.a, section D2.8.3 Breakpoint types and linking
++	 * of breakpoints for more details.
++	 */
++	ID_FILTERED(ID_AA64DFR0_EL1, id_aa64dfr0_el1,
++		    ID_AA64DFR0_EL1_DoubleLock_MASK |
++			    ID_AA64DFR0_EL1_WRPs_MASK |
++			    ID_AA64DFR0_EL1_PMUVer_MASK |
++			    ID_AA64DFR0_EL1_DebugVer_MASK),
++	ID_SANITISED(ID_AA64DFR1_EL1),
++	ID_UNALLOCATED(5, 2),
++	ID_UNALLOCATED(5, 3),
++	ID_HIDDEN(ID_AA64AFR0_EL1),
++	ID_HIDDEN(ID_AA64AFR1_EL1),
++	ID_UNALLOCATED(5, 6),
++	ID_UNALLOCATED(5, 7),
++
++	/* CRm=6 */
++	ID_WRITABLE(ID_AA64ISAR0_EL1, ~ID_AA64ISAR0_EL1_RES0),
++	ID_WRITABLE(ID_AA64ISAR1_EL1,
++		    ~(ID_AA64ISAR1_EL1_GPI | ID_AA64ISAR1_EL1_GPA |
++		      ID_AA64ISAR1_EL1_API | ID_AA64ISAR1_EL1_APA)),
++	ID_WRITABLE(ID_AA64ISAR2_EL1,
++		    ~(ID_AA64ISAR2_EL1_RES0 | ID_AA64ISAR2_EL1_APA3 |
++		      ID_AA64ISAR2_EL1_GPA3)),
++	ID_WRITABLE(ID_AA64ISAR3_EL1,
++		    (ID_AA64ISAR3_EL1_FPRCVT | ID_AA64ISAR3_EL1_FAMINMAX)),
++	ID_UNALLOCATED(6, 4),
++	ID_UNALLOCATED(6, 5),
++	ID_UNALLOCATED(6, 6),
++	ID_UNALLOCATED(6, 7),
++
++	/* CRm=7 */
++	ID_FILTERED(ID_AA64MMFR0_EL1, id_aa64mmfr0_el1,
++		    ~(ID_AA64MMFR0_EL1_RES0 | ID_AA64MMFR0_EL1_ASIDBITS)),
++	ID_WRITABLE(ID_AA64MMFR1_EL1,
++		    ~(ID_AA64MMFR1_EL1_RES0 | ID_AA64MMFR1_EL1_HCX |
++		      ID_AA64MMFR1_EL1_TWED | ID_AA64MMFR1_EL1_XNX |
++		      ID_AA64MMFR1_EL1_VH | ID_AA64MMFR1_EL1_VMIDBits)),
++	ID_FILTERED(ID_AA64MMFR2_EL1, id_aa64mmfr2_el1,
++		    ~(ID_AA64MMFR2_EL1_RES0 | ID_AA64MMFR2_EL1_EVT |
++		      ID_AA64MMFR2_EL1_FWB | ID_AA64MMFR2_EL1_IDS |
++		      ID_AA64MMFR2_EL1_NV | ID_AA64MMFR2_EL1_CCIDX)),
++	ID_WRITABLE(ID_AA64MMFR3_EL1,
++		    (ID_AA64MMFR3_EL1_TCRX | ID_AA64MMFR3_EL1_S1PIE |
++		     ID_AA64MMFR3_EL1_S1POE)),
++	ID_WRITABLE(ID_AA64MMFR4_EL1, ID_AA64MMFR4_EL1_NV_frac),
++	ID_UNALLOCATED(7, 5),
++	ID_UNALLOCATED(7, 6),
++	ID_UNALLOCATED(7, 7),
++
++	/* CRn = 1 */
++	{ SYS_DESC(SYS_SCTLR_EL1), NULL, reset_val, SCTLR_EL1, 0x00C50078 },
++	{ SYS_DESC(SYS_ACTLR_EL1), access_rw, reset_val, ACTLR_EL1, 0 },
++	{ SYS_DESC(SYS_CPACR_EL1), NULL, reset_val, CPACR_EL1, 0 },
++	{ SYS_DESC(SYS_ZCR_EL1), NULL, reset_val, ZCR_EL1, 0,
++	  .visibility = sve_visibility },
++
++	/* CRn = 2 */
++	{ SYS_DESC(SYS_TTBR0_EL1), access_rw, reset_val, TTBR0_EL1, 0 },
++	{ SYS_DESC(SYS_TTBR1_EL1), access_rw, reset_val, TTBR1_EL1, 0 },
++	{ SYS_DESC(SYS_TCR_EL1), access_rw, reset_val, TCR_EL1, 0 },
++
++	/* CRn = 5 */
++	{ SYS_DESC(SYS_AFSR0_EL1), access_rw, reset_unknown, AFSR0_EL1 },
++	{ SYS_DESC(SYS_AFSR1_EL1), access_rw, reset_unknown, AFSR1_EL1 },
++	{ SYS_DESC(SYS_ESR_EL1), access_rw, reset_unknown, ESR_EL1 },
++	/* CRn = 6 */
++	{ SYS_DESC(SYS_FAR_EL1), access_rw, reset_unknown, FAR_EL1 },
++	/* CRn = 7 */
++	{ SYS_DESC(SYS_PAR_EL1), access_rw, reset_unknown, PAR_EL1 },
++
++	{ SYS_DESC(SYS_PMMIR_EL1), trap_raz_wi },
++	/* CRn = 10 */
++	{ SYS_DESC(SYS_MAIR_EL1), NULL, reset_unknown, MAIR_EL1 },
++	{ SYS_DESC(SYS_LORSA_EL1), trap_loregion },
++	{ SYS_DESC(SYS_LOREA_EL1), trap_loregion },
++	{ SYS_DESC(SYS_LORN_EL1), trap_loregion },
++	{ SYS_DESC(SYS_LORC_EL1), trap_loregion },
++	{ SYS_DESC(SYS_LORID_EL1), trap_loregion },
++
++	/* CRn = 12 */
++	{ SYS_DESC(SYS_VBAR_EL1), access_rw, reset_val, VBAR_EL1, 0 },
++
++	/* CRn = 13 */
++	{ SYS_DESC(SYS_CONTEXTIDR_EL1), access_rw, reset_val, CONTEXTIDR_EL1, 0 },
++	{ SYS_DESC(SYS_TPIDR_EL1), NULL, reset_unknown, TPIDR_EL1 },
++	{ SYS_DESC(SYS_SCXTNUM_EL1), access_rw, reset_unknown, SCXTNUM_EL1 },
++
++	/* CRn = 14 */
++	{ SYS_DESC(SYS_CNTKCTL_EL1), access_rw, reset_val, CNTKCTL_EL1, 0 },
++
++	/* Op1 = 1 */
++	/* CRn = 0 */
++	/* CRm = 0 */
++	{ SYS_DESC(SYS_CCSIDR_EL1), access_ccsidr },
++	{ SYS_DESC(SYS_CLIDR_EL1), access_clidr, reset_clidr, CLIDR_EL1,
++	  ~CLIDR_EL1_RES0, .set_user = set_clidr },
++	IMPLEMENTATION_ID(AIDR_EL1, GENMASK_ULL(63, 0)),
++	{ SYS_DESC(SYS_CSSELR_EL1), access_csselr, reset_unknown, CSSELR_EL1 },
++	ID_FILTERED(CTR_EL0, ctr_el0,
++		    CTR_EL0_DIC_MASK | CTR_EL0_IDC_MASK |
++			    CTR_EL0_DminLine_MASK | CTR_EL0_L1Ip_MASK |
++			    CTR_EL0_IminLine_MASK),
++
++	/* Op1 = 3 */
++	/* CRn = 13 */
++	{ SYS_DESC(SYS_TPIDR_EL0), access_rw, reset_unknown, TPIDR_EL0 },
++	{ SYS_DESC(SYS_TPIDRRO_EL0), access_rw, reset_unknown, TPIDRRO_EL0 },
++	{ SYS_DESC(SYS_SCXTNUM_EL0), access_rw, reset_unknown, SCXTNUM_EL0 },
++
++	{ SYS_DESC(SYS_CNTPCT_EL0), .get_user = arch_timer_get_user,
++	  .set_user = arch_timer_set_user },
++	{ SYS_DESC(SYS_CNTVCT_EL0), .get_user = arch_timer_get_user,
++	  .set_user = arch_timer_set_user },
++	GUEST_TIMER_REG(CNTP_CTL_EL0),
++	GUEST_TIMER_REG(CNTP_CVAL_EL0),
++	GUEST_TIMER_REG(CNTV_CTL_EL0),
++	GUEST_TIMER_REG(CNTV_CVAL_EL0),
++};
++
++static const size_t num_sys_reg_descs = ARRAY_SIZE(sys_reg_descs);
++
++/**
++ * kvm_reset_sys_regs - sets system registers to reset value
++ * @vcpu: The VCPU pointer
++ *
++ * This function finds the right table above and sets the registers on the
++ * virtual CPU struct to their architecturally defined reset values.
++ */
++void kvm_reset_sys_regs(struct kvm_vcpu *vcpu)
++{
++	struct kvm *kvm = vcpu->kvm;
++	unsigned long i;
++
++	for (i = 0; i < num_sys_reg_descs; i++) {
++		const struct sys_reg_desc *r = &sys_reg_descs[i];
++
++		if (!r->reset)
++			continue;
++
++		if (is_vm_ftr_id_reg(reg_to_encoding(r)))
++			reset_vm_ftr_id_reg(vcpu, r);
++		else if (is_vcpu_ftr_id_reg(reg_to_encoding(r)))
++			reset_vcpu_ftr_id_reg(vcpu, r);
++		else
++			r->reset(vcpu, r);
++	}
++
++	/*
++	 * kvm_reset_vcpu will override the save area with the QAAF GISRSA response
++	 * unconditionally, which clobbers the value of MIDR_EL1, so write it here.
++	 */
++	_vcpu_write_sys_reg(vcpu, boot_cpu_midr_val, SYS_MIDR_EL1);
++
++	set_bit(KVM_ARCH_FLAG_ID_REGS_INITIALIZED, &kvm->arch.flags);
++
++	if (kvm_vcpu_has_pmu(vcpu))
++		kvm_make_request(KVM_REQ_RELOAD_PMU, vcpu);
++}
++
++/*
++ * kvm_handle_sys_reg -- handles a system instruction or mrs/msr instruction
++ *			 trap on a guest execution
++ * @vcpu: The VCPU pointer
++ */
++int kvm_handle_sys_reg(struct kvm_vcpu *vcpu)
++{
++	const struct sys_reg_desc *desc = NULL;
++	struct sys_reg_params params;
++	unsigned long esr = kvm_vcpu_get_esr(vcpu);
++	int Rt = kvm_vcpu_sys_get_rt(vcpu);
++
++	trace_kvm_handle_sys_reg(esr);
++
++	params = esr_sys64_to_params(esr);
++	params.regval = vcpu_get_reg(vcpu, Rt);
++
++	/* System registers have Op0=={2,3}, as per DDI487 J.a C5.1.2 */
++	if (params.Op0 == 2 || params.Op0 == 3)
++		desc = find_reg(&params, sys_reg_descs, num_sys_reg_descs);
++	else
++		kvm_pr_unimpl("system instruction handling not supported");
++
++	if (!desc) {
++		if (!(params.Op0 == 3 && (params.CRn & 0b1011) == 0b1011))
++			print_sys_reg_msg(&params,
++					  "Unsupported guest access at: %lx\n",
++					  *vcpu_pc(vcpu));
++		kvm_inject_undefined(vcpu);
++		return 1;
++	} else {
++		perform_access(vcpu, &params, desc);
++	}
++
++	/* Read from system register? */
++	if (!params.is_write &&
++	    (params.Op0 == 2 || params.Op0 == 3))
++		vcpu_set_reg(vcpu, Rt, params.regval);
++
++	return 1;
++}
++
++int __init kvm_sys_reg_table_init(void)
++{
++	init_imp_id_regs();
++
++	bool valid =
++		check_sysreg_table(sys_reg_descs, num_sys_reg_descs, false);
++
++	if (!valid)
++		return -EINVAL;
++
++	return 0;
++}
++
++static int finalize_sys_regs(struct kvm *kvm)
++{
++	lockdep_assert_held(&kvm->arch.config_lock);
++
++	if (kvm_id_regs_final(kvm))
++		return 0;
++
++	if (!irqchip_in_kernel(kvm)) {
++		u64 val;
++
++		val = kvm_read_vm_id_reg(kvm, SYS_ID_AA64PFR0_EL1) & ~ID_AA64PFR0_EL1_GIC;
++		kvm_set_vm_id_reg(kvm, SYS_ID_AA64PFR0_EL1, val);
++		val = kvm_read_vm_id_reg(kvm, SYS_ID_AA64PFR2_EL1) & ~ID_AA64PFR2_EL1_GCIE;
++		kvm_set_vm_id_reg(kvm, SYS_ID_AA64PFR2_EL1, val);
++		val = kvm_read_vm_id_reg(kvm, SYS_ID_PFR1_EL1) & ~ID_PFR1_EL1_GIC;
++		kvm_set_vm_id_reg(kvm, SYS_ID_PFR1_EL1, val);
++	}
++
++	set_bit(KVM_ARCH_FLAG_ID_REGS_FINAL, &kvm->arch.flags);
++
++	return 0;
++}
++
++int kvm_vcpu_finalize_sys_regs(struct kvm_vcpu *vcpu)
++{
++	struct kvm *kvm = vcpu->kvm;
++
++	guard(mutex)(&kvm->arch.config_lock);
++	return finalize_sys_regs(kvm);
++}
+diff --git a/arch/s390/kvm/arm64/trace.h b/arch/s390/kvm/arm64/trace.h
+index ee232c4f5a6d..2f0ac8aa7a06 100644
+--- a/arch/s390/kvm/arm64/trace.h
++++ b/arch/s390/kvm/arm64/trace.h
+@@ -4,6 +4,8 @@
+ 
+ #include <linux/tracepoint.h>
+ 
++#include <arm64/sys_regs.h>
++
+ #undef TRACE_SYSTEM
+ #define TRACE_SYSTEM kvm_arm64
+ #undef TRACE_SYSTEM_VAR
+@@ -90,6 +92,54 @@ TRACE_EVENT(kvm_guest_fault,
+ 		  __entry->hxfar, __entry->vcpu_pc)
+ );
+ 
++TRACE_EVENT(kvm_handle_sys_reg,
++	TP_PROTO(unsigned long hsr),
++	TP_ARGS(hsr),
++
++	TP_STRUCT__entry(
++		__field(unsigned long,	hsr)
++	),
++
++	TP_fast_assign(
++		__entry->hsr = hsr;
++	),
++
++	TP_printk("HSR 0x%08lx", __entry->hsr)
++);
++
++TRACE_EVENT(kvm_sys_access,
++	TP_PROTO(unsigned long vcpu_pc, struct sys_reg_params *params, const struct sys_reg_desc *reg),
++	TP_ARGS(vcpu_pc, params, reg),
++
++	TP_STRUCT__entry(
++		__field(unsigned long,			vcpu_pc)
++		__field(bool,				is_write)
++		__field(const char *,			name)
++		__field(u8,				Op0)
++		__field(u8,				Op1)
++		__field(u8,				CRn)
++		__field(u8,				CRm)
++		__field(u8,				Op2)
++	),
++
++	TP_fast_assign(
++		__entry->vcpu_pc = vcpu_pc;
++		__entry->is_write = params->is_write;
++		__entry->name = reg->name;
++		__entry->Op0 = reg->Op0;
++		__entry->Op1 = reg->Op1;
++		__entry->CRn = reg->CRn;
++		__entry->CRm = reg->CRm;
++		__entry->Op2 = reg->Op2;
++	),
++
++	TP_printk("PC: %lx %s (%d,%d,%d,%d,%d) %s",
++		  __entry->vcpu_pc, __entry->name ?: "UNKN",
++		  __entry->Op0, __entry->Op1, __entry->CRn,
++		  __entry->CRm, __entry->Op2,
++		  str_write_read(__entry->is_write))
++);
++
+ #endif /* KVM_ARM64_TRACE_KVM_H */
+ 
+ #undef TRACE_INCLUDE_PATH
+diff --git a/arch/s390/tools/Makefile.arm64h b/arch/s390/tools/Makefile.arm64h
+index 88dcce26179c..9761b0bfcfbd 100644
+--- a/arch/s390/tools/Makefile.arm64h
++++ b/arch/s390/tools/Makefile.arm64h
+@@ -17,12 +17,16 @@ arm64uapi := $(objtree)/arch/$(ARCH)/include/generated/uapi/arm64
+ # If the file does not contain any markers the whole file will be copied.
+ ARM64_SHARED_HEADERS := \
+ 	brk-imm.h \
++	cache.h \
++	cputype.h \
+ 	esr.h \
+ 	kvm_arm.h \
+ 	kvm_emulate-gen.h \
+ 	kvm_host.h \
+ 	ptrace-gen.h \
+ 	sysreg-gen.h \
++	spectre.h \
++	kvm:sys_regs-gen.h \
+ 	uapi:hwcap.h \
+ 	uapi:kvm.h \
+ 	uapi:ptrace.h \
+-- 
+2.56.1
 
-[Severity: Low]
-These two paragraphs appear to be stale after the v5 split into commit
-"KVM: arm64: Select protected VM behaviour by VM flavour".  That preceding
-patch already moves kvm_vm_hyp_is_distrusting() for nVHE, updates
-kvm_fault_lock(), tops up the memcache on permission faults, and disables
-pre-faulting, while this commit only adds a comment line in
-user_mem_abort().
-
-> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
-> index a1ae89ce37074..ee81d147336c2 100644
-> --- a/arch/arm64/kvm/mmu.c
-> +++ b/arch/arm64/kvm/mmu.c
-
-[ ... ]
-
-> @@ -2297,8 +2364,63 @@ static int kvm_s2_fault_map(const struct kvm_s2_fa=
-ult_desc *s2fd,
->  	return ret;
->  }
-> =20
-> +static int realm_s2_fault_map(const struct kvm_s2_fault_desc *s2fd,
-> +			      const struct kvm_s2_fault_vma_info *s2vi,
-> +			      enum kvm_pgtable_prot prot,
-> +			      void *memcache,
-> +			      struct kvm_s2_fault_result *result)
-> +{
-
-[ ... ]
-
-> +	map_start =3D ALIGN_DOWN(s2fd->fault_ipa, mapping_size);
-> +	ret =3D realm_map_ipa(kvm, s2fd->fault_ipa, pfn, mapping_size,
-> +			    prot, memcache, &mapped_top);
-
-[Severity: Low]
-This question rests on an RMM/RME architecture detail that could not be
-confirmed from the kernel source: can a Realm guest on an MTE-capable host
-observe MTE allocation tags on unprotected Normal Cacheable
-(MT_S2_FWB_NORMAL) stage-2 mappings?
-
-If so, realm_s2_fault_map() omits sanitise_mte_tags() before mapping
-cacheable userspace pages into a shared IPA (and kvm_vm_ioctl_enable_cap()
-does not reject KVM_CAP_ARM_MTE for Realms), which would expose stale host
-allocation tags to the guest.  If the RMM unconditionally prevents Realm
-access to MTE tags, a short comment here would clarify the invariant.
-
-[ ... ]
-
-> +static int __maybe_unused realm_mem_abort(const struct kvm_s2_fault_desc=
- *s2fd)
-> +{
-> +	struct kvm *kvm =3D s2fd->vcpu->kvm;
-> +
-> +	VM_WARN_ON_ONCE(kvm_s2_fault_is_perm(s2fd) &&
-> +			!esr_abt_is_write_fault(s2fd->esr) &&
-> +			!kvm_s2_fault_is_exec(s2fd));
-> +
-> +	if (kvm_realm_is_private_address(&kvm->arch.realm, s2fd->fault_ipa) &&
-> +	    !kvm_slot_has_gmem(s2fd->memslot))
-> +		return -EINVAL;
-
-[Severity: Medium]
-Should a private-IPA fault on a non-guest_memfd memslot prepare a
-KVM_EXIT_MEMORY_FAULT exit and return -EFAULT instead of -EINVAL?
-
-Per Documentation/virt/kvm/api.rst, userspace must treat
-kvm_run.exit_reason as undefined when KVM_RUN returns anything other than
--EFAULT or -EHWPOISON, so returning -EINVAL leaves the VMM without the
-faulting GPA, size, or KVM_MEMORY_EXIT_FLAG_PRIVATE metadata.  Both
-realm_gmem_abort() on attribute mismatch and x86 kvm_mmu_faultin_pfn_gmem()
-prepare KVM_EXIT_MEMORY_FAULT and return -EFAULT here.
-
-> diff --git a/arch/arm64/kvm/rmi.c b/arch/arm64/kvm/rmi.c
-> index f176ea9184d7c..d48481a33f8f7 100644
-> --- a/arch/arm64/kvm/rmi.c
-> +++ b/arch/arm64/kvm/rmi.c
-
-[ ... ]
-
-> +static int realm_map_protected(struct kvm *kvm,
-> +			       unsigned long ipa,
-> +			       kvm_pfn_t pfn,
-> +			       unsigned long map_size,
-> +			       struct kvm_mmu_memory_cache *memcache,
-> +			       phys_addr_t *mapped_top)
-> +{
-
-[ ... ]
-
-> +	if (rmi_delegate_range(phys, map_size, &delegated_phys)) {
-> +		if (delegated_phys =3D=3D phys) {
-> +			/*
-> +			 * It's likely we raced with another VCPU on the same
-> +			 * fault. Assume the other VCPU has handled the fault
-> +			 * and return to the guest.
-> +			 */
-> +			return 0;
-> +		}
-> +		/* Partial delegation - map as much as we can */
-> +		map_size =3D delegated_phys - phys;
-> +	}
-
-[Severity: Medium]
-Can discarding the return value of rmi_delegate_range() here trap the vCPU
-in an infinite stage-2 fault loop?
-
-If a previous fault delegated the page, failed in rmi_rtt_data_map() (for
-example returning -EAGAIN on an IRQ), and then failed to undelegate it in
-err_undelegate, the guest_memfd page stays delegated while the IPA remains
-unmapped.  On the next fault, rmi_delegate_range() fails with
-delegated_phys =3D=3D phys and realm_map_protected() returns 0 without chec=
-king
-the error or verifying the mapping, so the guest re-enters and faults on
-the same IPA indefinitely.
-
-[ ... ]
-
-> +err_undelegate:
-> +	/*
-> +	 * Keep completed mappings: unmapping them would destroy their RIPAS.
-> +	 * A range which cannot be undelegated remains owned by the RMM.
-> +	 */
-> +	WARN_ON(rmi_undelegate_range(phys, ipa_top - ipa));
-> +	return ret < 0 ? ret : -ENXIO;
-> +}
-
-[Severity: Medium]
-If rmi_undelegate_range() fails here, does the still-delegated page risk
-being freed back to the normal-world allocator?
-
-kvm_gmem_get_pfn() drops its temporary folio reference before returning to
-realm_gmem_abort(), so only the guest_memfd page cache holds a reference to
-the page.  When userspace later punches a hole or closes the guest_memfd
-inode, realm_unmap_private_range() finds no RTT entry to undelegate and the
-still-delegated page is returned to the buddy allocator, where normal-world
-access triggers a Granule Protection Fault.  Pinning the folio on
-undelegation failure (matching rmi_free_delegated_page() leaking
-undelegatable pages) would prevent it from being freed while owned by the
-RMM.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204115725.4527=
-2-1-steven.price@arm.com?part=3D10
