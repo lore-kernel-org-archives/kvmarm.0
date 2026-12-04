@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385484;
-	b=eA7c7q1xj2kZYWWJZmm7kRjjVSfja519NY7k/ddBJtnbKEsns6fMU5dNNHOMsENNSo0/
-	 aib/w3laKDlj9dDG97CUpy2YLE0C/KYt9yvMCuZpdNtTgJTf6qS/LIWkhe/TahZMHHfnB
-	 MyNHvMfbN+2A37VB+wtQ0eZ7IuobtvHKgAFQ4RGg5jKTbfShxGbEptiB7MMdP1mvTsQHu
-	 17+7rw0gfRgSnNTFRwDm56QQI+LpkcpaBfTh/Be2o5lHSPJZ2pY1Xck23ulB40m1JBfTp
-	 sivHW8YmVKUsqxEBzLZXkpw0qeYhClzlp7/8w8+3Mi6ob8y+V9llHEOp7sp1NzSZkQg==
+	t=1796385490;
+	b=QhC34FAKOd9dbAdipTa0hAqYtUtdzgIvvTb29W6i46SrpUikUMkuAYegZhHFXdYtJdH3
+	 DJs+4HIyXkyO+yTHXP1cTJnU+X3oMqC63PS6zD2B7zhRhG5wWUnuiYXbW5+45uyhOjEq8
+	 Amy/mUVxauwDGx2acsXPf8NTF4BNXYbFgLEAqUFjdBFKwV9WDRNcIdAAIX7mHj/DiYFlt
+	 zxJ7lYGaKU+68pl1jOK96R0Gg1g4jWJpeKVrqT6jQXiq+Pn/6d2+6Hb3Xx37SJ/x+aIFD
+	 uCT7cX5TYZk0dRfgE88CF2dN6RWVj+LpfG+Gn79HS1FzVvckKVHCJOHzr55q9+NUnZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385484;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385490;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=YJNhXSiL4CBDW2+wGrmO9j5zdd4Ib1TYw5hdHN6RVjo=;
-	b=2sdBWduNgpCo+nAsagp2SS7u9CgfmL7Dj4Uy6NXNQZvtmaGK48iy70CS2zJtWnfpTClq
-	 wwoXxc8MZ2aLbIoHo86ZO34du+/7JxvYnERiPXhk6+rKjHuf5cjf6pWP7Ugd0FOxdD9Ic
-	 IBRJYymOMu7ja7GxUGb3fvTq9QV+73s4yOn0vpPsQ7/elU6gcBsUV1tKloAOkoSzcw4Y0
-	 A9KZRrDDbj1nD3SUB5b6H8csSprku1yBkRN1iLyxKXd3FFgC3hxN0seqHuQ/qvZxMxg90
-	 8Dho60Nll7ybdv70cliPAkI2jzulY+td6SSTyzlgWfht3bm7jOc3TCAwRZSMy2hy+Dw==
+	bh=/Tz9fIK1lgljI4RDmmpqyOma8B5Brq/yCOf+MnIF+bU=;
+	b=CvnIFY02WBij2fE+dbiq4PhoPa0Yo6g3GXr70HY5wkK9KIwi35I8MnVaIFgy1LfKEmXN
+	 Sk+oVJt5jjSM1tEJNyBzKEasbuXWXp04CJZia5/tC1fsv0oeJeG4YR2NJqDvXw5EYgzOV
+	 yDmyrab2C/tCZSfe/JiJWYfJvI5m3YUY4VLW0c3ooBWGgNJeAoAsxX8CyZYnIyEAjB9R5
+	 s60ZUEegsvrhpeiHwTQB6Id3CB1ak8H62l3P7lV1G00aYuQCuL7DsX6sdtnpwtgaSRNRy
+	 r8BZxvCf/6zvO3UEYhIJE7p1DrKK8VrPkAGqUCCl8LyFHtzCV1OqgaLChan729gNwMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=RGgN5l9A;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ehDkW0dj;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id CCC04606A32C;
-	Fri,  4 Dec 2026 11:58:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCC04606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id CFF93606A32F;
+	Fri,  4 Dec 2026 11:58:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFF93606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=RGgN5l9A
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ehDkW0dj
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 7DBDC1655;
-	Fri,  4 Dec 2026 03:58:00 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 62E3D1692;
+	Fri,  4 Dec 2026 03:58:06 -0800 (PST)
 Received: from e122027.cambridge.arm.com (e122027.cambridge.arm.com [10.0.128.193])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id E8BD03F632;
-	Fri,  4 Dec 2026 03:57:58 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id DCE8D3F632;
+	Fri,  4 Dec 2026 03:58:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796385483; bh=l675RxE90Ga+cE2v4k2Ynw5alQHqzrncGpV2bsGMujM=;
+	t=1796385489; bh=00Bf0zoaDhkiqWB3Pg7Xj4G99WNfOnBhZ09eiNx9iIY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=RGgN5l9Agvcmoe3r3wBoT7GS+vVgxoysU8wAj/ySliCj0gndt2viyiUsOxenMuGUu
-	 qeE+gjyPRMMe2vD7dBJtmW4r9RVO3nRDZ+A6J1LdP1GV7+uhKRRgG7mkMpIbnsC/o+
-	 GxGBcy7YKEYer/Y85FzOk0ZscamfMtDEmsfzBrKc=
+	b=ehDkW0djcjN9yxX0k8iFC6oKh5m9v2gVHVYEsBhjZ/45XvzJO40o2U/X0Y9CVLoho
+	 sATvh3uyivcLzrN61PijiJND6mo5RyRhImh0+FvF1gQAFtsmYrSBKMlKHegz+da5+s
+	 CX0sVYSjVJYV/+mHdrVVAIpaj0Uzj2NC5DkmNABk=
 From: Steven Price <steven.price@arm.com>
 To: kvm@vger.kernel.org,
 	kvmarm@lists.linux.dev
@@ -70,9 +70,9 @@ Cc: Steven Price <steven.price@arm.com>,
 	WeiLin.Chang@arm.com,
 	Lorenzo Pieralisi <lpieralisi@kernel.org>,
 	Kohei Enju <enju.kohei@fujitsu.com>
-Subject: [PATCH v6 05/11] KVM: arm64: CCA: Add Realm RTT mapping and invalidation helpers
-Date: Fri,  4 Dec 2026 11:57:12 +0000
-Message-ID: <20261204115725.45272-6-steven.price@arm.com>
+Subject: [PATCH v6 06/11] KVM: arm64: CCA: Destroy RTTs
+Date: Fri,  4 Dec 2026 11:57:13 +0000
+Message-ID: <20261204115725.45272-7-steven.price@arm.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261204115725.45272-1-steven.price@arm.com>
 References: <20261204115725.45272-1-steven.price@arm.com>
@@ -87,449 +87,313 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add the RMI RTT creation and unmap helpers needed by CCA Realm stage-2
-memory operations. REC exit handling and guest requested RIPAS changes
-follow in the vCPU series.
+The RMM owns the stage 2 page tables for a realm, and KVM must request
+that the RMM creates/destroys entries as necessary. The physical pages
+to store the page tables are delegated to the realm as required, and can
+be undelegated when no longer used.
+
+Creating new RTTs is the easy part, destroying them is a little more
+tricky. The result of realm_rtt_destroy() can be used to effectively
+walk the tree and destroy the entries (undelegating pages that were
+given to the realm).
+
+REALM_DESTROY requires no RECs, live mappings, or non-root RTTs. Unmap
+the protected IPA half, then use REALM_TERMINATE to move the Realm to
+ZOMBIE. Destroy non-root RTTs before destroying the RD. Unprotected
+entries are not live and need no explicit unmap. Undelegate the root
+RTTs only after the RD has gone away.
 
 Signed-off-by: Steven Price <steven.price@arm.com>
 
 ---
 Changes since v5:
-- Move RTT destruction into the following patch so creation and
-  invalidation helpers precede teardown. Allow private unmap to top up
-  its cache after dropping mmu_lock, then retry the RTT walk.
+- Place RTT teardown after the mapping helpers it calls. Use the
+  Realm unmap helper directly during destruction.
 
 Changes since v4:
-- Drop RTT folding during unmap.
-- Avoid cache topups during shared unmap; use atomic RTT splits and
-  fall back to unmapping the whole block if a split fails.
+- Clarify Realm liveness and drop the stale start-level explanation.
+- Fold the RTT destroy wrapper, use a scoped mutex guard, and unmap
+  only private mappings during teardown.
 
 Changes since v3:
-- Use the VTCR-derived Realm start level for RTT operations.
+- Match VTCR's minimum of two stage-2 levels for Realm RTTs.
+- Use explicit config_lock cleanup in Realm destruction.
 
 Changes since v2:
-- Use a local MMU cache during notifier invalidation, handle
-  failed RTT splits, and validate RMI levels and cache state.
+- Use the actual stage-2 start level and correct the RTT skip
+  granularity. Free SRO state on final teardown errors.
 
 Changes since v1:
-- Rework RTT creation and folding around missing or existing RTTs.
-  Use a shared RMI block-size helper and handle alignment, partial
-  progress and errors in range operations.
+- Tear down created Realms in both NEW and ACTIVE states. Fix the
+  RTT start level, page accounting on failed undelegation, and
+  handling of RTT granules returned by RMI.
 ---
- arch/arm64/include/asm/kvm_rmi.h |   8 +
- arch/arm64/kvm/rmi.c             | 331 +++++++++++++++++++++++++++++++
- drivers/firmware/arm_rmm/rmi.c   |  10 -
- include/linux/arm-rmi-cmds.h     |   8 +
- 4 files changed, 347 insertions(+), 10 deletions(-)
+ arch/arm64/include/asm/kvm_rmi.h |   3 +
+ arch/arm64/kvm/mmu.c             |  17 +++-
+ arch/arm64/kvm/rmi.c             | 164 +++++++++++++++++++++++++++++++
+ 3 files changed, 183 insertions(+), 1 deletion(-)
 
 diff --git a/arch/arm64/include/asm/kvm_rmi.h b/arch/arm64/include/asm/kvm_rmi.h
-index 4ac1af622872..8d23d542bdd0 100644
+index 8d23d542bdd0..d23ec620195b 100644
 --- a/arch/arm64/include/asm/kvm_rmi.h
 +++ b/arch/arm64/include/asm/kvm_rmi.h
-@@ -79,4 +79,12 @@ u32 kvm_rmm_ipa_limit(void);
+@@ -58,6 +58,7 @@ enum realm_state {
+  * @state: The lifetime state machine for the realm
+  * @ia_bits: Number of valid Input Address bits in the IPA
+  * @start_level: Starting level of the Realm Translation Table
++ * @stage2_unmapped: The Realm's protected stage-2 mappings have been removed
+  */
+ struct realm {
+ 	phys_addr_t rd_phys;
+@@ -72,12 +73,14 @@ struct realm {
+ 	enum realm_state state;
+ 	unsigned int ia_bits;
+ 	int start_level;
++	bool stage2_unmapped;
+ };
+ 
+ u32 kvm_rmm_ipa_limit(void);
+ 
  int kvm_init_realm(struct kvm *kvm);
  void kvm_destroy_realm(struct kvm *kvm);
++void kvm_realm_unmap_stage2_all(struct kvm *kvm);
  
-+enum kvm_gfn_range_filter;
-+
-+void kvm_realm_unmap_range_filter(struct kvm *kvm,
-+				  unsigned long ipa,
-+				  unsigned long size,
-+				  bool may_block,
-+				  enum kvm_gfn_range_filter attr_filter);
-+
- #endif /* __ASM_KVM_RMI_H */
-diff --git a/arch/arm64/kvm/rmi.c b/arch/arm64/kvm/rmi.c
-index 6a8bff1d8d46..ee16f5364b9a 100644
---- a/arch/arm64/kvm/rmi.c
-+++ b/arch/arm64/kvm/rmi.c
-@@ -16,6 +16,337 @@ u32 kvm_rmm_ipa_limit(void)
- 	return u64_get_bits(rmi_feat_reg(0), RMI_FEATURE_REGISTER_0_S2SZ);
+ enum kvm_gfn_range_filter;
+ 
+diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
+index 5e34555d4fa6..37adc20f0042 100644
+--- a/arch/arm64/kvm/mmu.c
++++ b/arch/arm64/kvm/mmu.c
+@@ -1149,9 +1149,24 @@ int kvm_init_stage2_mmu(struct kvm *kvm, struct kvm_s2_mmu *mmu, unsigned long t
+ 	return err;
  }
  
-+static int find_map_level(struct realm *realm,
-+			  unsigned long start,
-+			  unsigned long end)
++static void kvm_realm_uninit_stage2(struct kvm_s2_mmu *mmu)
 +{
-+	int start_level = realm->start_level;
-+	int level = KVM_PGTABLE_LAST_LEVEL;
++	struct kvm *kvm = kvm_s2_mmu_to_kvm(mmu);
 +
-+	while (level > start_level) {
-+		unsigned long map_size = kvm_granule_size(level - 1);
-+
-+		if (!IS_ALIGNED(start, map_size) ||
-+		    (start + map_size) > end)
-+			break;
-+
-+		level--;
++	guard(mutex)(&kvm->arch.config_lock);
++	if (kvm_realm_state(kvm) == REALM_STATE_NEW ||
++	    kvm_realm_state(kvm) == REALM_STATE_ACTIVE) {
++		kvm_set_realm_state(kvm, REALM_STATE_DYING);
++		kvm_realm_unmap_stage2_all(kvm);
 +	}
-+
-+	return level;
 +}
 +
-+static int undelegate_range_desc(unsigned long desc)
+ void kvm_uninit_stage2_mmu(struct kvm *kvm)
+ {
+-	kvm_free_stage2_pgd(&kvm->arch.mmu);
++	if (kvm_realm_is_created(kvm))
++		kvm_realm_uninit_stage2(&kvm->arch.mmu);
++	else
++		kvm_free_stage2_pgd(&kvm->arch.mmu);
+ 	kvm_mmu_free_memory_cache(&kvm->arch.mmu.split_page_cache);
+ }
+ 
+diff --git a/arch/arm64/kvm/rmi.c b/arch/arm64/kvm/rmi.c
+index ee16f5364b9a..f176ea9184d7 100644
+--- a/arch/arm64/kvm/rmi.c
++++ b/arch/arm64/kvm/rmi.c
+@@ -102,6 +102,30 @@ static long realm_rtt_create(struct realm *realm,
+ 	return rmi_rtt_create(realm->rd_phys, phys, addr, level);
+ }
+ 
++/*
++ * realm_rtt_destroy - Destroy an RTT at @level for @addr.
++ *
++ * Returns - Result of the RMI_RTT_DESTROY call, and:
++ * @rtt_granule:	RTT granule, if the RTT was destroyed.
++ * @next_addr:		IPA corresponding to the next possible valid entry we
++ *			can target
++ */
++static long realm_rtt_destroy(struct realm *realm, unsigned long addr,
++			      int level, phys_addr_t *rtt_granule,
++			      unsigned long *next_addr)
 +{
-+	unsigned long size = rmi_addr_block_size_to_bytes(RMI_ADDR_RANGE_BLOCK_SIZE(desc));
-+	unsigned long count = RMI_ADDR_RANGE_COUNT(desc);
-+	unsigned long addr = RMI_ADDR_RANGE_ADDR(desc);
-+	unsigned long state = RMI_ADDR_RANGE_STATE(desc);
++	unsigned long out_rtt;
++	long ret;
 +
-+	if (state == RMI_OP_MEM_UNDELEGATED)
-+		return 0;
++	ret = rmi_rtt_destroy(realm->rd_phys, addr, level,
++			      &out_rtt, next_addr);
 +
-+	if (size * count == 0)
-+		return 0;
++	if (ret == RMI_SUCCESS)
++		*rtt_granule = out_rtt;
 +
-+	return rmi_undelegate_range(addr, size * count);
++	return ret;
 +}
 +
-+static phys_addr_t alloc_delegated_granule(struct kvm_mmu_memory_cache *mc)
+ static int realm_create_rtt_levels(struct realm *realm,
+ 				   unsigned long ipa,
+ 				   int level,
+@@ -143,6 +167,125 @@ static int realm_create_rtt_levels(struct realm *realm,
+ 	return ret;
+ }
+ 
++static int realm_destroy_rtt_level(struct realm *realm, int level,
++				   unsigned long start, unsigned long end)
 +{
-+	phys_addr_t phys;
-+	void *virt;
++	ssize_t map_size;
++	unsigned long addr, next_addr;
 +
-+	if (mc && kvm_mmu_memory_cache_nr_free_objects(mc)) {
-+		virt = kvm_mmu_memory_cache_alloc(mc);
-+	} else {
-+		virt = (void *)__get_free_page(GFP_ATOMIC | __GFP_ZERO |
-+					       __GFP_ACCOUNT);
-+	}
++	if (WARN_ON(level > KVM_PGTABLE_LAST_LEVEL))
++		return -EINVAL;
 +
-+	if (!virt)
-+		return PHYS_ADDR_MAX;
++	map_size = kvm_granule_size(level - 1);
++	if (WARN_ON(!IS_ALIGNED(start, map_size)))
++		return -EINVAL;
 +
-+	phys = virt_to_phys(virt);
-+	if (rmi_delegate_page(phys)) {
-+		free_page((unsigned long)virt);
-+		return PHYS_ADDR_MAX;
-+	}
++	for (addr = start; addr < end; addr = next_addr) {
++		phys_addr_t rtt_granule;
++		long ret;
++		unsigned long align_addr = ALIGN(addr, map_size);
 +
-+	return phys;
-+}
++		next_addr = ALIGN(addr + 1, map_size);
 +
-+static phys_addr_t alloc_rtt(struct kvm_mmu_memory_cache *mc)
-+{
-+	phys_addr_t phys = alloc_delegated_granule(mc);
-+
-+	if (phys != PHYS_ADDR_MAX)
-+		kvm_account_pgtable_pages(phys_to_virt(phys), 1);
-+
-+	return phys;
-+}
-+
-+static void free_rtt(phys_addr_t phys)
-+{
-+	kvm_account_pgtable_pages(phys_to_virt(phys), -1);
-+	if (rmi_free_delegated_page(phys))
-+		kvm_account_pgtable_pages(phys_to_virt(phys), 1);
-+}
-+
-+static long realm_rtt_create(struct realm *realm,
-+			     unsigned long addr,
-+			     int level,
-+			     phys_addr_t phys)
-+{
-+	addr = ALIGN_DOWN(addr, kvm_granule_size(level - 1));
-+	return rmi_rtt_create(realm->rd_phys, phys, addr, level);
-+}
-+
-+static int realm_create_rtt_levels(struct realm *realm,
-+				   unsigned long ipa,
-+				   int level,
-+				   int max_level,
-+				   struct kvm_mmu_memory_cache *mc)
-+{
-+	long ret = 0;
-+	phys_addr_t rtt = PHYS_ADDR_MAX;
-+
-+	while (level++ < max_level) {
-+		if (rtt == PHYS_ADDR_MAX)
-+			rtt = alloc_rtt(mc);
-+		if (rtt == PHYS_ADDR_MAX)
-+			return -ENOMEM;
-+
-+		ret = realm_rtt_create(realm, ipa, level, rtt);
-+		if (ret < 0)
-+			break;
-+
-+		if (RMI_RESULT_STATUS(ret) == RMI_ERROR_RTT &&
-+		    RMI_RESULT_DATA_LEVEL(ret) == level - 1) {
-+			/* The RTT already exists, reuse the granule at the next level. */
-+			ret = 0;
++		if (next_addr > end || align_addr != addr) {
++			/*
++			 * The target range is smaller than what this level
++			 * covers, recurse deeper.
++			 */
++			ret = realm_destroy_rtt_level(realm,
++						      level + 1,
++						      addr,
++						      min(next_addr, end));
++			if (ret)
++				return ret;
 +			continue;
 +		}
 +
-+		if (ret) {
-+			WARN(1, "Failed to create RTT at level %d: %ld\n",
-+			     level, ret);
-+			ret = -ENXIO;
++		ret = realm_rtt_destroy(realm, addr, level,
++					&rtt_granule, &next_addr);
++		if (ret < 0)
++			return ret;
++
++		switch (RMI_RESULT_STATUS(ret)) {
++		case RMI_SUCCESS:
++			free_rtt(rtt_granule);
 +			break;
++		case RMI_ERROR_RTT:
++			if (next_addr > addr) {
++				/* Missing RTT, skip */
++				break;
++			}
++			/*
++			 * We destroy the RTT range for the full IPA
++			 * space, after everything is unmapped. Also we
++			 * descend down only if we cannot destroy a
++			 * top level RTT. Thus RMM must be able to walk
++			 * to the requested level. e.g., a block mapping
++			 * exists at L1 or L2.
++			 */
++			if (WARN_ON(RMI_RESULT_DATA_LEVEL(ret) != level))
++				return -EBUSY;
++			if (WARN_ON(level == KVM_PGTABLE_LAST_LEVEL))
++				return -EBUSY;
++
++			/*
++			 * The table has active entries in it, recurse deeper
++			 * and destroy the RTTs.
++			 */
++			next_addr = ALIGN(addr + 1, map_size);
++			ret = realm_destroy_rtt_level(realm,
++						      level + 1,
++						      addr,
++						      next_addr);
++			if (ret)
++				return ret;
++			/*
++			 * Now that the child RTTs are destroyed,
++			 * retry at this level.
++			 */
++			next_addr = addr;
++			break;
++		default:
++			WARN_ON(1);
++			return -ENXIO;
 +		}
-+		rtt = PHYS_ADDR_MAX;
 +	}
 +
-+	if (rtt != PHYS_ADDR_MAX)
-+		free_rtt(rtt);
-+
-+	return ret;
++	return 0;
 +}
 +
-+static int realm_unmap_cache_topup(struct kvm *kvm,
-+				   struct kvm_mmu_memory_cache *mc,
-+				   unsigned int needed, bool *lock_dropped)
++static int realm_destroy_rtts(struct kvm *kvm)
 +{
-+	int ret;
++	struct realm *realm = &kvm->arch.realm;
++	unsigned int ia_bits = realm->ia_bits;
 +
-+	*lock_dropped = false;
-+	if (kvm_mmu_memory_cache_nr_free_objects(mc) >= needed)
-+		return 0;
++	lockdep_assert_held(&kvm->arch.config_lock);
++	if (WARN_ON_ONCE(!realm->stage2_unmapped))
++		return -EINVAL;
 +
-+	lockdep_assert_held_write(&kvm->mmu_lock);
-+	write_unlock(&kvm->mmu_lock);
-+	ret = __kvm_mmu_topup_memory_cache(mc, KVM_PGTABLE_LAST_LEVEL, needed);
++	/* Root RTTs remain until after the RD has been destroyed. */
++	return realm_destroy_rtt_level(realm, realm->start_level + 1,
++				       0, 1UL << ia_bits);
++}
++
++void kvm_realm_unmap_stage2_all(struct kvm *kvm)
++{
++	struct realm *realm = &kvm->arch.realm;
++
++	lockdep_assert_held(&kvm->arch.config_lock);
++
++	if (realm->stage2_unmapped)
++		return;
++
 +	write_lock(&kvm->mmu_lock);
++	kvm_realm_unmap_range_filter(kvm, 0,
++				     BIT(realm->ia_bits - 1), true,
++				     KVM_FILTER_PRIVATE);
++	write_unlock(&kvm->mmu_lock);
 +
-+	*lock_dropped = true;
-+	return ret;
++	realm->stage2_unmapped = true;
 +}
 +
-+static void realm_unmap_shared_range(struct kvm *kvm,
-+				     unsigned long start,
-+				     unsigned long end,
-+				     bool may_block,
-+				     struct kvm_mmu_memory_cache *mc)
-+{
-+	struct realm *realm = &kvm->arch.realm;
-+	unsigned long rd = realm->rd_phys;
-+	unsigned long next_addr, addr;
-+	unsigned long shared_bit = BIT(realm->ia_bits - 1);
-+
-+	if (start >= end)
-+		return;
-+
-+	/*
-+	 * Callers may pass either an IPA range or its shared alias. Add the
-+	 * shared bit only for the former. Use addition so an exclusive end at
-+	 * shared_bit advances to the end of the IPA space.
-+	 */
-+	if (start < shared_bit) {
-+		start += shared_bit;
-+		end += shared_bit;
-+	}
-+
-+	for (addr = start; addr < end; addr = next_addr) {
-+		long ret;
-+
-+		ret = rmi_rtt_unprot_unmap(rd, addr, end, RMI_ADDR_TYPE_NONE,
-+					   0, &next_addr, NULL, NULL);
-+		if (WARN_ON(ret < 0))
-+			return;
-+
-+		switch (RMI_RESULT_STATUS(ret)) {
-+		case RMI_SUCCESS:
-+			break;
-+		case RMI_ERROR_RTT: {
-+			int err_level = RMI_RESULT_DATA_LEVEL(ret);
-+			int level = find_map_level(realm, addr, end);
-+
-+			if (WARN_ON(err_level < realm->start_level ||
-+				    err_level > KVM_PGTABLE_LAST_LEVEL))
-+				return;
-+
-+			if (err_level >= level) {
-+				/* Nothing present, so skip */
-+				next_addr = ALIGN(addr + 1,
-+						  kvm_granule_size(err_level));
-+				break;
-+			}
-+
-+			ret = realm_create_rtt_levels(realm, addr, err_level,
-+						      level, mc);
-+			if (!ret) {
-+				/* Retry with the RTT levels in place. */
-+				next_addr = addr;
-+				break;
-+			}
-+			WARN_ON(ret != -ENOMEM);
-+
-+			/* Splitting failed; unmap the entire existing block. */
-+			next_addr = ALIGN_DOWN(addr, kvm_granule_size(err_level));
-+			end = max(end, next_addr + kvm_granule_size(err_level));
-+			break;
-+		}
-+		default:
-+			WARN_ON(1);
-+			return;
-+		}
-+
-+		if (may_block)
-+			cond_resched_rwlock_write(&kvm->mmu_lock);
-+	}
-+}
-+
-+static void realm_unmap_private_range(struct kvm *kvm,
-+				      unsigned long start,
-+				      unsigned long end,
-+				      bool may_block,
-+				      struct kvm_mmu_memory_cache *mc)
-+{
-+	struct realm *realm = &kvm->arch.realm;
-+	unsigned long rd = realm->rd_phys;
-+	unsigned long next_addr, addr;
-+	bool try_topup = may_block;
-+	long ret;
-+
-+	for (addr = start; addr < end; addr = next_addr) {
-+		unsigned long out_range;
-+		unsigned long flags = RMI_ADDR_TYPE_SINGLE;
-+		/* TODO: Optimise using RMI_ADDR_TYPE_LIST */
-+
-+		ret = rmi_rtt_data_unmap(rd, addr, end, flags, 0,
-+					 &next_addr, &out_range, NULL);
-+		if (WARN_ON(ret < 0))
-+			return;
-+
-+		switch (RMI_RESULT_STATUS(ret)) {
-+		case RMI_SUCCESS:
-+			ret = undelegate_range_desc(out_range);
-+			if (WARN_ON(ret))
-+				return;
-+			break;
-+		case RMI_ERROR_RTT: {
-+			int err_level = RMI_RESULT_DATA_LEVEL(ret);
-+			int level = find_map_level(realm, addr, end);
-+
-+			if (WARN_ON(err_level < realm->start_level ||
-+				    err_level > KVM_PGTABLE_LAST_LEVEL))
-+				return;
-+
-+			if (err_level >= level) {
-+				/* Nothing present, so skip this RTT entry. */
-+				next_addr = ALIGN(addr + 1,
-+						  kvm_granule_size(err_level));
-+				break;
-+			}
-+
-+			if (try_topup) {
-+				bool lock_dropped;
-+
-+				if (realm_unmap_cache_topup(kvm, mc,
-+							    level - err_level,
-+							    &lock_dropped))
-+					try_topup = false;
-+				if (lock_dropped) {
-+					/* Retry the RTT walk with mmu_lock held. */
-+					next_addr = addr;
-+					break;
-+				}
-+			}
-+
-+			ret = realm_create_rtt_levels(realm, addr, err_level,
-+						      level, mc);
-+			if (!ret) {
-+				next_addr = addr;
-+				break;
-+			}
-+
-+			/* A failed split cannot leave the backing pages mapped. */
-+			KVM_BUG_ON(1, kvm);
-+			next_addr = ALIGN_DOWN(addr, kvm_granule_size(err_level));
-+			end = max(end, next_addr + kvm_granule_size(err_level));
-+			break;
-+		}
-+		default:
-+			WARN_ON(1);
-+			return;
-+		}
-+
-+		if (may_block)
-+			cond_resched_rwlock_write(&kvm->mmu_lock);
-+	}
-+}
-+
-+void kvm_realm_unmap_range_filter(struct kvm *kvm, unsigned long start,
-+				  unsigned long size, bool may_block,
-+				  enum kvm_gfn_range_filter attr_filter)
-+{
-+	/*
-+	 * MMU notifier callbacks only invalidate shared mappings, which can
-+	 * fall back to unmapping a larger block if an atomic split fails.
-+	 * Private invalidation uses a local cache instead of the eager split
-+	 * cache protected by slots_lock.
-+	 */
-+	struct kvm_mmu_memory_cache cache = { .gfp_zero = __GFP_ZERO };
-+	unsigned long end = start + size;
-+	struct realm *realm = &kvm->arch.realm;
-+
-+	if (!kvm_realm_is_created(kvm))
-+		return;
-+
-+	end = min(BIT(realm->ia_bits - 1), end);
-+
-+	if (attr_filter & KVM_FILTER_SHARED)
-+		realm_unmap_shared_range(kvm, start, end, may_block, NULL);
-+	if (attr_filter & KVM_FILTER_PRIVATE)
-+		realm_unmap_private_range(kvm, start, end, may_block, &cache);
-+
-+	if (cache.objects) {
-+		write_unlock(&kvm->mmu_lock);
-+		kvm_mmu_free_memory_cache(&cache);
-+		write_lock(&kvm->mmu_lock);
-+	}
-+}
-+
- void kvm_destroy_realm(struct kvm *kvm)
- {
+ static int realm_unmap_cache_topup(struct kvm *kvm,
+ 				   struct kvm_mmu_memory_cache *mc,
+ 				   unsigned int needed, bool *lock_dropped)
+@@ -352,14 +495,32 @@ void kvm_destroy_realm(struct kvm *kvm)
  	struct realm *realm = &kvm->arch.realm;
-diff --git a/drivers/firmware/arm_rmm/rmi.c b/drivers/firmware/arm_rmm/rmi.c
-index 77255a90e0a6..a9f42c9a4f79 100644
---- a/drivers/firmware/arm_rmm/rmi.c
-+++ b/drivers/firmware/arm_rmm/rmi.c
-@@ -11,7 +11,6 @@
- #include <linux/slab.h>
+ 	size_t pgd_size = kvm_pgtable_stage2_pgd_size(kvm->arch.mmu.vtcr);
  
- #include <asm/memory.h>
--#include <asm/pgtable-hwdef.h>
- 
- /* RMM v2.0 defines RmiFeatureRegister0 to RmiFeatureRegister4. */
- static unsigned long rmi_feat_reg_cache[5] __ro_after_init;
-@@ -183,15 +182,6 @@ int rmi_free_delegated_page(phys_addr_t phys)
- }
- EXPORT_SYMBOL_GPL(rmi_free_delegated_page);
- 
--/*
-- * Convert the RmiAddrBlockSize to actual size. This is used in RmiDonateReq
-- * and RmiAddrRangeDesc*.
-- */
--static unsigned long rmi_addr_block_size_to_bytes(unsigned long block_size_fld)
--{
--	return BIT(ARM64_HW_PGTABLE_LEVEL_SHIFT(3 - block_size_fld));
--}
--
- /*
-  * free_addr_range: Free memory described by the address range entry, which may
-  *		    be partially consumed by RMM.
-diff --git a/include/linux/arm-rmi-cmds.h b/include/linux/arm-rmi-cmds.h
-index a84e50ac851c..1a885f1017df 100644
---- a/include/linux/arm-rmi-cmds.h
-+++ b/include/linux/arm-rmi-cmds.h
-@@ -13,8 +13,16 @@
- #include <linux/string.h>
- #include <linux/types.h>
- 
-+#include <asm/pgtable-hwdef.h>
++	/*
++	 * Serialize final Realm destruction with Realm creation and stage-2 unmapping,
++	 * which also access Realm state under config_lock.
++	 */
++	guard(mutex)(&kvm->arch.config_lock);
 +
- #define RMI_MAX_ADDR_LIST	256
+ 	if (!kvm_realm_is_created(kvm))
+ 		goto out_free_sro;
  
-+/* Convert the block size used by RmiDonateReq and RmiAddrRangeDesc. */
-+static inline unsigned long rmi_addr_block_size_to_bytes(unsigned long block_size)
-+{
-+	return BIT(ARM64_HW_PGTABLE_LEVEL_SHIFT(3 - block_size));
-+}
+ 	kvm_set_realm_state(kvm, REALM_STATE_DYING);
+ 
++	/*
++	 * REALM_DESTROY requires the realm to be non-live: all RECs must have
++	 * been destroyed and the root RTTs must be empty. Unmap protected IPAs
++	 * and destroy any non-root RTTs before tearing down the RD. The root
++	 * RTT pages are still owned by the RMM at this point, so keep the KVM
++	 * pgtable alive until after REALM_DESTROY and undelegation.
++	 */
++	kvm_realm_unmap_stage2_all(kvm);
 +
- struct rmi_sro_state {
- 	struct arm_smccc_1_2_regs regs;
- 	int addr_count;
+ 	if (WARN_ON(rmi_realm_terminate(realm->rd_phys, realm->sro)))
+ 		goto out_free_sro;
+ 
++	if (WARN_ON(realm_destroy_rtts(kvm)))
++		goto out_free_sro;
++
+ 	if (WARN_ON(rmi_realm_destroy(realm->rd_phys, realm->sro)))
+ 		goto out_free_sro;
+ 	rmi_free_delegated_page(realm->rd_phys);
+@@ -370,6 +531,9 @@ void kvm_destroy_realm(struct kvm *kvm)
+ 
+ 	kvm_set_realm_state(kvm, REALM_STATE_DEAD);
+ 
++	/* Now that the realm is destroyed, free the entry-level RTTs. */
++	kvm_free_stage2_pgd(&kvm->arch.mmu);
++
+ out_free_sro:
+ 	kfree(realm->sro);
+ 	realm->sro = NULL;
 -- 
 2.43.0
 
