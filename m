@@ -1,58 +1,93 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382391;
-	b=DiGOIjK5CdkUr6BzpDcQNU7AoZ4k84ND2z9D+8kXP0Hz7rCiks3/JG8OCLJDvkVv6dGY
-	 JXOFyJdgVuSRnFI/xjLVO7fkE6Qqlem9UlB+Qem9gEFpqcjhkvUh3VTxHbf+RU4dZp2my
-	 +5oWjOB8zuSSlmzyLXiKV1r6CRvX7GVQS8keO8lGdPzL2v/xDBzam6Zte8/DPkAFQlRjL
-	 GEzmi53fA2F2bPBeZenLlOMsOAuGcQF+AQfZYCRbsK/CSHMmZti7/l3SZNbS/khlyncXN
-	 tF+99zW5A9TcVKOsN85uMPhCP9CDdSMkUUaMjn0gsGVKcwYOUInlMjxOD0nC5lFvN0g==
+	t=1796382916;
+	b=K2CRVw9kTxJ/2MDKvljs9WKnymFjA2A110G4V8P+ulYyCWPNAz5PAD8asgkZgOP1vRvh
+	 cM21+/9vVtuzykf0uCWNg4wQE9RpD3TAByR/1wV36aqm5rCENQKJ4++1Q+HLnXlw+9Swe
+	 2Nm90/nNQvjQS5gUMNgIx2cjVLUBJ+9xOfznX15db8AvcTmwIyGDCAsA3CCEuatGJ0HsT
+	 OsVsfxcvP23yOyCwZ8CBa259RH5AZtY3DFJmsfAftgTEeVRFeLK2b6JecMAYNWWwViDIu
+	 Cs6ZX/aghebIQM+FPa66COXumce4Ja+JuUAGA8ZUN9CK0j6RZYuqorQluyx3/x7+zjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382391;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=RssDnw7PLCRbe4Ug0eWuFV5/GBml70oVX+vWd04eD3I=;
-	b=Rl7jM6dquVXN+qY39n6F++i4p3VM+j7cPrCI5qOD1Ckc598p3gqOF0gczEjyqtJqeJuj
-	 I/DDbm58f4BjsJxWGxxo+U9gytRt6rcMlz52ouabk24co9i++GjVNAdmrZfZYfnl9olEt
-	 im4BVV615tt1iPVwCrJAsxkfYHzLELwPjiG720ZvlpwCWmWX7VYRuJinrGe+lIoITWc+/
-	 dDvMULZdcpmXHoy5TLbiWUQEUcLQaIm3CkqSsTmmMs1hMNLEU9NWWsCSk7gi1+htpMfDi
-	 50UjPFgkAf57JzAxFTuQEwfcbQcUtTOBBX/O4PQiTSzqU5RZ8xWb26oWt5vWMqA8khw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382916;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
+	 X-SA-Exim-Scanned;
+	bh=BuePg9zv12bSOKYz6A+lyx7s70bQrjJeI9WfQHVbNLc=;
+	b=B1gJehqGQ55tHUSEf/Qy/7mVFVeQFwsVr5A8mbbYfhAb4fpuz0X/MTWCs/UZxeAXpAbG
+	 +d3VHhewomVFK2GfJ1p7LgkDNAsNmYD+1FRwWHG1syDqIllgwEkPilFvYyt50rNuyAz83
+	 eRUkqn37kRygd8he5wZpQ2Wbs7iz5AoD4igm2bY7d03QiUhZE+gSQRKTbELi60hUYl3if
+	 2iTpMakdYCOt71CTpuzYGKaHsJceNjy8HjX+txyJjkfmm6gDYwBckv4tokIi4XLvhEYPR
+	 umQbiBsdiDrFj4BKX6c9gz79u9HARVqnM+rIkWedf4U/P0g9UyqzWfU1f8PHp1L7Z5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZOQdeIEU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mmp0aqGs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F4155606A330;
-	Fri,  4 Dec 2026 11:06:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95702606A32D;
+	Fri,  4 Dec 2026 11:15:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZOQdeIEU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 89DB51F000CE;
-	Fri,  4 Dec 2026 11:06:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mmp0aqGs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 697DD1F000C2;
+	Fri,  4 Dec 2026 11:15:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796382390;
-	bh=RssDnw7PLCRbe4Ug0eWuFV5/GBml70oVX+vWd04eD3I=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ZOQdeIEURZhZIVE7Z/2FKwSv++y3PGeBFWngf1kEJ2SsUHpqoobS8MgUB8FD83wpW
-	 C71xr/pu0866L3oBAxfMp78L9S1GI28QI6o9HHtrkDxX9ObEJGaJvAhn3E/nvF2tYa
-	 s0uJnyz3SC/Ek+EMYhMdxU+73V/GmWmCUN6GEvVv50ymx1gqXnng/w5j3aqyJ2yLh1
-	 b0D1nzRcf3pLy7rC+Tonjr9pSiTq8/uA7nGEXyUPC8G0TfrkP2kfzQQbNgUqKSo/zr
-	 S2uKWLpyp2GsRmhXBxwP1U22SRsZWWnuQ9QU+lx1jTlrHq7MzI/bchbOMuLx4OE7vx
-	 rdHV2F2dowpsw==
-Message-ID: <sashiko-outbox-249654@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] KVM: arm64: selftests: Test PMU counter overflow in
- vpmu_counter_access
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Fuad Tabba" <fuad.tabba@linux.dev>
-Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, "Oliver Upton" <oupton@kernel.org>, "Marc
- Zyngier" <maz@kernel.org>
-In-Reply-To: <20261204104911.2797512-3-fuad.tabba@linux.dev>
-References: <20261204104911.2797512-1-fuad.tabba@linux.dev>
- <20261204104911.2797512-3-fuad.tabba@linux.dev>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 11:06:30 +0000
+	s=k20260515; t=1796382916;
+	bh=BuePg9zv12bSOKYz6A+lyx7s70bQrjJeI9WfQHVbNLc=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=Mmp0aqGsSqRwJ/T9exQZ1XRX074SaRVp9uVMgYtXj4g5ES6nbTavfERgcv5Pzr83z
+	 YOc3azCu2Cj4MCuo2vh1j0zeacKnzmwyCt+Nffw7F/LWDqa/1o2guzPrw59oLuLTz1
+	 HVHAb1OoyBF4j/5GbCes4fc9gydpTPKEgVGV0yPW+G8MNExY9WiuI3wumskE1J83Pd
+	 EtYg2hVReLrGN07BSwWxHg84DU9kYuFs0n/uwl9A73PDSBGTcBI4ZpmmQyxWET8MOC
+	 nbYxqk3tEWbMV5vcDk/1GZbBPfk5QW5whHG7fsNKma6j0Fk20eHaIGWlHS4aVdpxBE
+	 1SK1V3ZDWt3Tg==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xZRFy-000000074ek-18iZ;
+	Fri, 04 Dec 2026 11:15:14 +0000
+Date: Fri, 04 Dec 2026 11:15:13 +0000
+Message-ID: <86y0a5wb3y.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Steffen Eiden <seiden@linux.ibm.com>
+Cc: Oliver Upton <oupton@kernel.org>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Andreas Grapentin <gra@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Janosch Frank <frankja@linux.ibm.com>,
+	Claudio Imbrenda <imbrenda@linux.ibm.com>,
+	David Hildenbrand <david@kernel.org>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Friedrich Welter <fritz@linux.ibm.com>,
+	Gautam Gala <ggala@linux.ibm.com>,
+	Hariharan Mari <hari55@linux.ibm.com>,
+	Hendrik Brueckner <brueckner@linux.ibm.com>,
+	Nico Boehr <nrb@linux.ibm.com>,
+	Ulrich Weigand <Ulrich.Weigand@de.ibm.com>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	linux-arm-kernel@lists.infradead.org,
+	kvmarm@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	kvm@vger.kernel.org,
+	linux-s390@vger.kernel.org
+Subject: Re: [PATCH 01/12] arm64: Prepare for sharing with s390
+In-Reply-To: <20261202-smccc-v1-1-48340e2737b6@linux.ibm.com>
+References: <20261202-smccc-v1-0-48340e2737b6@linux.ibm.com>
+	<20261202-smccc-v1-1-48340e2737b6@linux.ibm.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -61,96 +96,52 @@ List-Subscribe: <mailto:kvmarm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: seiden@linux.ibm.com, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, gra@linux.ibm.com, borntraeger@linux.ibm.com, frankja@linux.ibm.com, imbrenda@linux.ibm.com, david@kernel.org, hca@linux.ibm.com, gor@linux.ibm.com, agordeev@linux.ibm.com, svens@linux.ibm.com, fritz@linux.ibm.com, ggala@linux.ibm.com, hari55@linux.ibm.com, brueckner@linux.ibm.com, nrb@linux.ibm.com, Ulrich.Weigand@de.ibm.com, arnd@arndb.de, pbonzini@redhat.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, linux-kernel@vger.kernel.org, kvm@vger.kernel.org, linux-s390@vger.kernel.org
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] kvm/arm64: missing CPU pinning in run_overflow_test() breaks
-  big.LITTLE
-- [Low] KVM: arm64: selftests: missing ARMV8_PMU_INCLUDE_EL2 on CHAIN
-  counter
---
+On Wed, 02 Dec 2026 14:11:39 +0000,
+Steffen Eiden <seiden@linux.ibm.com> wrote:
+> 
+> Add s390 guards for arm headers which reside in include/kvm. This allows
+> s390 to use headers placed in its arch include/arm64/ .
 
-commit edb981028c9723f221e3d9e0fdc640b53ad0edc4
-Author: Fuad Tabba <fuad.tabba@linux.dev>
+As I said in my reply to another patch, this isn't an acceptable
+outcome. If you are taking the full include file, you take it all,
+without s390 stuff in it.
 
-KVM: arm64: selftests: Test PMU counter overflow in vpmu_counter_access
+> diff --git a/include/kvm/arm_hypercalls.h b/include/kvm/arm_hypercalls.h
+> index 2df152207ccd..5ce4c2d43f9a 100644
+> --- a/include/kvm/arm_hypercalls.h
+> +++ b/include/kvm/arm_hypercalls.h
+> @@ -4,7 +4,10 @@
+>  #ifndef __KVM_ARM_HYPERCALLS_H
+>  #define __KVM_ARM_HYPERCALLS_H>
+>
+> +/* s390 provides its own header view */
+> +#ifndef __s390__
+>  #include <asm/kvm_emulate.h>
+> +#endif // !__s390__
+>
+>  int kvm_smccc_call_handler(struct kvm_vcpu *vcpu);
+ 
+The real question really is: why can't this directly target your own
+version of kvm_emulate.h? My hunch is that the problem is in the
+generated path:
 
-This commit extends vpmu_counter_access to test PMU cycle counter and chain=
-ed
-event counter overflows, checking overflow status and interrupt delivery bo=
-th
-when the guest waits quietly and when it traps in a loop.
+$ find . -name kvm_emulate.h | grep arm64
+./arch/s390/include/arm64/kvm_emulate.h
+./arch/arm64/include/asm/kvm_emulate.h
 
-> diff --git a/tools/testing/selftests/kvm/arm64/vpmu_counter_access.c b/to=
-ols/testing/selftests/kvm/arm64/vpmu_counter_access.c
-> index 22223395969e0..57e2f39863767 100644
-> --- a/tools/testing/selftests/kvm/arm64/vpmu_counter_access.c
-> +++ b/tools/testing/selftests/kvm/arm64/vpmu_counter_access.c
+Shouldn't the s390 path be arch/s390/include/arm64/asm/kvm_emulate.h
+so that <asm/kvm_emulate.h> reaches the correct file?
 
-[ ... ]
+Thanks,
 
-> @@ -596,6 +603,209 @@ static void run_error_test(u64 pmcr_n)
+	M.
 
-[ ... ]
-
-> +static void test_chained_counter_overflow(enum overflow_wait wait)
-> +{
-> +	u64 high;
-> +	int i;
-> +
-> +	write_pmevtypern(0, ARMV8_PMU_INCLUDE_EL2 | ARMV8_PMUV3_PERFCTR_CPU_CYC=
-LES);
-> +	write_pmevtypern(1, ARMV8_PMUV3_PERFCTR_CHAIN);
-
-[Severity: Low]
-Should PMEVTYPER1_EL0 also include ARMV8_PMU_INCLUDE_EL2 for the CHAIN even=
-t?
-
-On NV-capable hosts the guest runs at EL2, where ARMv8 PMUv3 applies the
-PMEVTYPER<n>_EL0 filtering bits (including NSH) to chained odd counters too.
-drivers/perf/arm_pmuv3.c:armv8pmu_write_event_type() sets
-ARMV8_PMUV3_PERFCTR_CHAIN | ARMV8_PMU_INCLUDE_EL2 for this reason.
-
-This only passes today because kvm_pmu_counter_increment() skips EL filteri=
-ng
-on CHAIN events, so the test will fail if KVM enforces architectural filter=
-ing
-or backs the counter directly in hardware.
-
-[ ... ]
-
-> +static void run_overflow_test(void)
-> +{
-> +	struct kvm_vcpu *vcpu;
-> +	struct ucall uc;
-> +
-> +	create_vpmu_vm(guest_overflow_code);
-> +	vcpu =3D vpmu_vm.vcpu;
-> +	vm_install_exception_handler(vpmu_vm.vm, VECTOR_IRQ_CURRENT, guest_irq_=
-handler);
-> +	vcpu_device_attr_set(vcpu, KVM_ARM_VCPU_PMU_V3_CTRL, KVM_ARM_VCPU_PMU_V=
-3_INIT, NULL);
-
-[Severity: Medium]
-Can run_overflow_test() fail with a timeout on heterogeneous (big.LITTLE)
-arm64 hosts when the vCPU thread migrates across PMU clusters?
-
-create_vpmu_vm() relies on kvm_arm_set_default_pmu() ->
-kvm_pmu_probe_armpmu(), which binds the VM to whichever arm_pmu covers the
-current CPU at vCPU init time without restricting kvm->arch.supported_cpus.
-
-If the scheduler later migrates the spinning vCPU thread to a CPU outside t=
-hat
-PMU's supported_cpus mask, armpmu_filter() and armpmu_add() stop scheduling
-the guest's perf event, so the counter stops advancing and wait_for_overflo=
-w()
-times out.
-
-Pinning the thread with pin_self_to_any_cpu() before create_vpmu_vm() (or
-configuring KVM_ARM_VCPU_PMU_V3_SET_PMU with matching CPU affinity) keeps t=
-he
-vCPU on the bound PMU's cluster.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204104911.2797=
-512-1-fuad.tabba@linux.dev?part=3D2
+-- 
+Without deviation from the norm, progress is not possible.
