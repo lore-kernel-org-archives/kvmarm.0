@@ -1,98 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796407816;
-	b=X//L0prEZS+C+HBghhueZSY94OjnEQywR9gDwKAJOmooDwRrA3/R8HzQ8KJ51ADoYUmh
-	 n6dWN3ryOcz5kMxqnvOi+g/ljPKpyBFPiUYHlliwKfFplffrRj5bMLet/pX8wRIIwgk8s
-	 eAisNnN4D8NQ/NRS8rcC6iVfP/puyn7j63ufcn7+Q9HiQ0N+YF9a5zVTVOXFeOPIG/ZY4
-	 8RC4ciYi0fDIDJPMiMsRj/uk4t85LLko2QJPlSXgHsW8C3NM+Z5yW+GOmoRXP6/DLDVVn
-	 yll4QOUXPG1hECIZkTfytjTXiZ3ZiAWZC3y5fVljz/F9irk8Nz5dTqV+3Jc3UJmYrtw==
+	t=1796408084;
+	b=30Bj/1i0m47t5wMEPRmqu+96ZLiHLWncaF+tN8i7+zqvfa54G3E348N3QTpYh5ZtpttE
+	 Cee1Z93j00Jjrgsrf99zivWiGqYBrIOn4+foImM9e+wTHG9eF2b6CaXLOoeU+5ffXeix0
+	 YM6quUe/A+Oa/Kixt2T5dGCqTlsXpJtClk3chxF8QUKFo48YpKY+F1nCMgKFlucbm8EaD
+	 VinKWoN6MMPKEMuLH9F6LKIL/Cm2hPn0yQWGkTqwwc0srw/9tfarPZLkQoiv6bkKCxjyN
+	 5RyCsDpeanRLpjfIrDkT4wyisRv10Rzk2P6bKFcjEaqeytsiyv47NS1yftGH7lPN0yA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796407816;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=xCLtaTslrqw5ntrmp7LYaaaT+ZJKEh1oRk1s8vhOcLM=;
-	b=dFEbTdApTC4cZpQW8AlkwcY/fMG4mHaNd+WDZkt+M4MLuitNKW2F/E6LdRLO5mSWpVBy
-	 Cs5VB6dPVSPYzjjnSY9l7Pj6JSl3+BeUnUjrBiXO+RNYv2Ap3w3Q3ab2SFI3XGVmEajAZ
-	 QOXLKvZATH+IkmHwGJYk73zwNk7P4mV/T8tnarqgf7GlDHxR1mQRA47YivSLF9q6zJjXV
-	 3lb0CkCMJ00R99sqCtRNJVixY2JnlAOW/rSUrfvjacM/wOQRKhsEQ73sF8U26I9RlvRl+
-	 h4hYpRa0dHjHRtK3rl1WqDXoV5JUSsf2PXJw5WA2r1G4jr60N6ToQCRY/BPm2S1JVRg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796408084;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=LI9j7U1uOupQppC0KdjqMuGFJRPaJFCSlAEtO6miPic=;
+	b=Jsyj0rNY6R629Iw1SLqDlSLKrLqRvIix+nvyi5Xm8bF6V7/zVMr9OWmb7LkUVQawP10T
+	 i1ZLrJKidnTRwZzD3zHLwKVdABFZxTObIXs7xM8phHIQrcwOLUGgYL519eq+xKYYvTHDo
+	 vP3IWJdPLV9TMkYsstrqmIL/O03GIICFYZCW1hcJsvGplh/hryKgz7BwfQxBLCr0MpuCB
+	 EiLgKdq6PdJudG6IwiTwMBPuAQcQUd+v5ITimo6OaDaWUM7ZERWFOHHDuw3KOe+q0B0dp
+	 5h7//7Cs86IUgD+Lp0rRP4cV5q1DoxtGNqKVKB5LjzlOeE/jXO1XbKpNuhRyjsW1JKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uR4g5pKB;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=medAiMnj;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0449F606A32D
-	for <kvmarm@lists.linux.dev>; Fri,  4 Dec 2026 18:10:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0449F606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F860606A322;
+	Fri,  4 Dec 2026 18:14:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uR4g5pKB
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4a207b02a2cso9979985e9.1
-        for <kvmarm@lists.linux.dev>; Fri, 04 Dec 2026 10:10:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796407814; x=1797012614; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=xCLtaTslrqw5ntrmp7LYaaaT+ZJKEh1oRk1s8vhOcLM=;
-        b=uR4g5pKB724Ip1Ei/3xwGub0XbI/Q8OIYYn1Z8sUB7f+xXxjIl6c7LBM6PZRQfZoUw
-         MEzEVU3RePzyVoZnD3aYawezgXEddgZItvwOLcS3Z5rePjnvNMEgDtKS71s1XdDDVi1J
-         re6Svfi0U9wiUfkeoYfWmPoPct6omafYOia+0W3Bjs2YqLME7/HOJaT4F54DZQPIMMsJ
-         Yx9k1yZk3vcNC63oHvdt+47O4vfieWGQZ5dbiyF+y8Y5LuHqCjIWJxRNrTa1ZSfnuTHK
-         T4Nhl9lnkYNoiVZX+HV9UlKvx6itb1iGVumr3FY5a/7Xgg+mD/KaUQaTjbH5L6htwieK
-         UF7Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796407814; x=1797012614;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xCLtaTslrqw5ntrmp7LYaaaT+ZJKEh1oRk1s8vhOcLM=;
-        b=qK8Yw126KyyFAA3ZRz/2wcdUANq5thFjHUK/AyqiAsamkAD3eHaNTsmL+Soi+TV90e
-         7wdSPIjWfXtT0QFYNherFOFzZvVdOnrNTfoKBuWvPmPc3D0LCthRY+uEyt6RM6Tr6o1w
-         z2bRDME48/R0A+UyaUvlpLSnsgn2+bTf0x24IaoLy3d2oApjzTAoQijfnd/PdQx8qVHL
-         0N4RNCAYE7ym+3ybf1eFDxXCuLN/C1/fNG+YdUB+V9L49VmngVhUhfEYnLbeWsvcT1OJ
-         5Dldyz3V7heE3rwYrcxhrpjOnplWtppgG7qPRf4j/f0frIKVrctn+4UrQP58E13k+kFy
-         Yetg==
-X-Forwarded-Encrypted: i=1; AL+hErHomTlBlElN+obj8yFsxFP5rVsUxCBGSGCh/7vM1MTzP+7/98hyiXSVbQJQmnxPWCjw8w+Ruic=@lists.linux.dev
-X-Gm-Message-State: APuU4Z/h6KYDxAsGDEISEJdUPX0OodJkgTXy1wCodPlX/7IquKfNWSGU
-	W61BpxziDZY6u/Cfmgq5iEILmfgw9WosE2W+hsyl+gp7+Ks9atV6nk5qdFPkqg==
-X-Gm-Gg: AZFdTZcpu7jrxq/+Ymr35BE2JYMim+Ds+7IBbnJV1ZFqWTXvJ5N6ypTUxUqMxmN/LzS
-	+t3qaaP5aikxgaYlvN0sr9Ka2HLksqwWAp4j5enG16evOQgLSiPNOu/NfPA84ud3X7reWsFqgU9
-	rbH3UsAde8i0ZD8T08Lt8ZlObZj9NP5DOQuzC8NXs2nxIcNK6knX+0sbWffVRXVYma4rLgPUtt6
-	34yLf1khjOwIkqKAZJtcsSwkh4boNa70Trhg//mGzVXS8Y+wUS1Xn5AkTL+KChg90r0ImV22oOD
-	hcRyKllQTHb0gAxyG9bRovqxQTax5pS16uiB9Y0m9aEYMFgxMhjqh5kcnjsn9wIJiIq/HucKgGl
-	+EZU4byMVJu03HMAs05ZiZYDV0+khNLJWyjwXd55kONFje5ENZhJ+fJ29P18awz7MBru9AfsAMa
-	k487zPfBRX2sRTTzZQGkiBU5fQV7Lu22NXolmqTyX/HoSWBDztBYwmPZ5drGh+Yt831kgXI3DFG
-	WF4Wur8EiB0gGguIB83J6SaNv+0+RW3t1Zu5aPcUE9ZWSHBfynHfUrNcZteN3rfpBbylxAKqimo
-	4utTRNHb+a/J1Usoh8CNGfZbHHvxVgPuZOXf/X3hWLRTh0AJrTFg3VZHEQIkRt5RkKVF6bP8044
-	53ci147bVlBHFA4uHWgX9mQ==
-X-Received: by 2002:a05:600c:800e:b0:4bb:6118:4f57 with SMTP id 5b1f17b1804b1-4bbeb8cb1f3mr52967305e9.18.1796407814292;
-        Fri, 04 Dec 2026 10:10:14 -0800 (PST)
-Received: from andreayoga.wind3.hub ([31.189.39.21])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea29f8casm73670705e9.9.2026.12.04.10.10.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 10:10:13 -0800 (PST)
-From: Andrea Parri <parri.andrea@gmail.com>
-To: Vincent Donnefort <vdonnefort@google.com>
-Cc: Steven Rostedt <rostedt@goodmis.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org,
-	kvmarm@lists.linux.dev
-Subject: Re: [PATCH] tracing: Fix simple_ring_buffer writer moving onto the reader page
-Date: Fri,  4 Dec 2026 19:10:01 +0100
-Message-ID: <20261204181002.139529-1-parri.andrea@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <axL-tr9eWxTJAV_0@google.com>
-References: <20261204164610.37936-1-parri.andrea@gmail.com> <axL-tr9eWxTJAV_0@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=medAiMnj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A2811F00A06;
+	Fri,  4 Dec 2026 18:14:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796408083;
+	bh=LI9j7U1uOupQppC0KdjqMuGFJRPaJFCSlAEtO6miPic=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=medAiMnjndSjOar3egYY2O436mqTYQEO40nlBOSjk2IikboqnARBcCz63nQC5l/XZ
+	 Q/5vPaBJibpEMJdiqtfStOCYjyQ4p/wcLGiqHswRFfDYV/SRCo4iHKMrFacEoct/Op
+	 SscVFGVeHl6/Zk2FiSJMgYYa6dhYu2gq68kFlGK+lGNrlA+q4WMbqVjkVFgeUYbDlr
+	 7Amv2+K0bzW/Isqh5yvN2pXPTo8597nNVAXp6fLDhgTKxLTfRoc9lsQi6Z+/Wc9N+Q
+	 s/fHcqpCgDS9/yuLVZ/SBmJ+1IG+C7izScmzIAejyyJ4g3bRDbHSz2g/zlGZJkiE52
+	 Q4WL/dMUC3gNw==
+Message-ID: <sashiko-outbox-250394@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/4] KVM: arm64: vgic-its: Bound PINTID during ITE table
+ restore
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Paolo Bonzini" <pbonzini@redhat.com>, kvm@vger.kernel.org
+Cc: kvmarm@lists.linux.dev, "Oliver Upton" <oupton@kernel.org>, "Marc
+ Zyngier" <maz@kernel.org>
+In-Reply-To: <20261204175740.2153746-2-pbonzini@redhat.com>
+References: <20261204175740.2153746-1-pbonzini@redhat.com>
+ <20261204175740.2153746-2-pbonzini@redhat.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 18:14:42 +0000
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -101,27 +61,54 @@ List-Subscribe: <mailto:kvmarm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 04, 2026 at 05:56:06PM +0000, Vincent Donnefort wrote:
-> On Fri, Dec 04, 2026 at 05:46:08PM +0100, Andrea Parri wrote:
-> > simple_rb_move_tail() loads the page after the tail and, if it is the
-> > head, moves the HEAD flag past it with a cmpxchg() on tail->link.next.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] KVM: arm64: vgic_its_restore_ite() rejects saved ITEs after
+  PROPBASER shrink
+--
 
-[...]
+commit 350aaf29f4addc9485e47e0e35ae2fc1cf8fd8eb
+Author: Raghavendra Rao Ananta <rananta@google.com>
 
-> Could you replace this with a concise, human-readable commit message without all
-> the unnecessary churn, so this is actually reviewable?
+KVM: arm64: vgic-its: Bound PINTID during ITE table restore
 
-Sure, I'll send a v2 with a short changelog.
+This commit adds an upper-bound check against max_lpis_propbaser() for
+lpi_id in vgic_its_restore_ite() during ITS table restore.
 
-> > C simple-rb-move-tail-reload-once
->
-> Why do we need this if remote_test is enough to reproduce the issue?
+> diff --git a/arch/arm64/kvm/vgic/vgic-its.c b/arch/arm64/kvm/vgic/vgic-it=
+s.c
+> index 7e9b265b1f521..82f7d052efcb3 100644
+> --- a/arch/arm64/kvm/vgic/vgic-its.c
+> +++ b/arch/arm64/kvm/vgic/vgic-its.c
+> @@ -2248,7 +2248,8 @@ static int vgic_its_restore_ite(struct vgic_its *it=
+s, u32 event_id,
+>  	if (!lpi_id)
+>  		return 1; /* invalid entry, no choice but to scan next entry */
+> =20
+> -	if (lpi_id < VGIC_MIN_LPI)
+> +	if (lpi_id < VGIC_MIN_LPI ||
+> +	    lpi_id >=3D max_lpis_propbaser(kvm->arch.vgic.propbaser))
+>  		return -EINVAL;
 
-We don't.  It only modelled why the READ_ONCE() reload needs no extra
-barrier; I'll drop it from v2.
+[Severity: Medium]
+Can this check break KVM_DEV_ARM_ITS_RESTORE_TABLES on ITS tables
+legitimately saved by KVM_DEV_ARM_ITS_SAVE_TABLES?
 
-Thanks,
-Andrea
+A guest can map an LPI with MAPTI under a larger GICR_PROPBASER.IDbits
+and later shrink IDbits via vgic_mmio_write_propbase() on a vCPU with
+LPIs disabled.  Shrinking dist->propbaser does not discard existing ITEs,
+leaving an ITE with intid >=3D max_lpis_propbaser(propbaser).
+
+vgic_its_save_ite() saves every mapped ITE without checking
+max_lpis_propbaser(propbaser).  When userspace restores the shrunken
+GICR_PROPBASER before KVM_DEV_ARM_ITS_RESTORE_TABLES, this check now
+returns -EINVAL and aborts live migration or snapshot restore.
+
+Skipping ITEs outside max_lpis_propbaser(propbaser) in vgic_its_save_ite()
+and compute_next_eventid_offset() would preserve save/restore symmetry
+while keeping this bound check.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204175740.2153=
+746-1-pbonzini@redhat.com?part=3D1
