@@ -1,54 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.107
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796394151;
-	b=QPfcMXxAR/L2X9I53rQXb4oXTx707HDbRwfY0+38vFEz8TvpXasj1b6nnVyG+vOhOXSR
-	 UlxEtCEIZP7sNdjiJLRn5T8q+pBXfNWW5+GSJYZ+W+gq6cRlfUbGySRrKJEoqFe979+yN
-	 ZvpfqEFpp6wijGrXKc7SX7JA9R1RcDMAE853UJXq43mX3s57YSmzUr+HPJqwKd8LZi6vb
-	 Nt92lWWxBVSd374YCJdyeEVZrPuH6bXd1OUd+gURQl9EMjuEe+cfNp+Xd9a+L5EaOaPeV
-	 IhOjxu8naFVc5Bddi3CCBVmx/YWeSpCR94IsjxS+MCcPgsetslKWgHYVlYiR7SSZUIw==
+	t=1796394235;
+	b=yBrZxwNUzbJBYtYBMS6bHYJFcnDfKYGhldJpjGnM7RhJbtI89t1NBMFCkk7LBDebRVV/
+	 vVfdxoWt+qpaic4aREx+AAX8AiGMKzl/f5pV5StypL5FLxNyiAMX+g6iSIiqAsq9Zs8JT
+	 AFpziZJ/1T9zg+91JhHYIBDTtKwv9todDNM0DlXuFaHj6SZwCZ4pkqH5YUVK45jjt76IV
+	 /fxxqXe39BsE93fNVKnwWMdunqYc/3VTNWFeVdl1+8eDkMqFh8HdC2eIHLousH04hKRjJ
+	 OV986c0MIYi5v2ZF70uzKp7293c+ljeYRxx5TwrCgzqPHOOtHdcRBRwIJg0KWvb1aWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796394151;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=j83ZGRoy6iPo/AZUhvOjdubpa6DbQ2Yolbow0/Z3Xlk=;
-	b=Wc9wE6Zl9/jn18SInGIaKBCuj49jxXV6R7oh4zxF30afG06ztG70ag5vUb7xuSoUB/vQ
-	 cU0b6QDCQGcVQY46r9y0nNvSi44iOX0jTOyfBmO9S1zsCHpoBfKiDf9/uelqwopz0kxqU
-	 VN9uj1GzsmRu2kSOMidQwF/847iG0S3iLD/ITMBCqVklHLM8zXa2ALrlLASqHt2MJPlJ+
-	 FSvCqnNwPacqCo6wIGaYMZ9xpBqPx5wP2rNLNlaR/h00OX3mcRWrtZxg1Wfttg+frxMnl
-	 JnVBOySVd+bzmGLuhvSPyDwci4AX/hjUVW/VgHEX5TmHw4JwsSUDghEL1VW8Ud5i5rw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796394235;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=YZNXpSurwJ8ExwzJ0YOpBmG4itrkHE6BlwYwn/iArIU=;
+	b=1ctwQ3ZIfo48YD8c/AapEQsATDZvZbQ5IaOxpH1WPzo4lJAhHSMb2Yy1Loni3TTQlwYh
+	 ppY/d9LRJcBdrGHFA8Jmgqr7TcNLEn37m6U1pg0zTaP2i924zKpi3GEhv0rNpb5neYo8/
+	 Nuc++TNT6lPNWz2yLstjzXpYFScYxZBgGgkhrPPUiCAayquT5KUsmT7wEv1mRkt9AKzDL
+	 rYIFgUcPPTa2+LL5UlGRhLAZMmgVqa5MBaBKOxS/bA9IUVYsg0MRKccTc6i5mtV0yURu/
+	 Mk9sCg9+dJot0HgNo5lFsxPQpWVy+CNUufB1CPfdmwrsd03UjgtyW6/xM6r4BztE5Bg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=l4T+9LdB;
-	arc=none smtp.remote-ip=95.215.58.107
-Received: from mta1.migadu.com (out-107.mta1.migadu.com [95.215.58.107])
+	dmarc=pass header.from=pereq.eu;
+	spf=pass smtp.mailfrom=cryspen.com;
+	dkim=pass header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=N8nfSVJJ;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3BF9606A322
-	for <kvmarm@lists.linux.dev>; Fri,  4 Dec 2026 14:22:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3BF9606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C29A6606A33B
+	for <kvmarm@lists.linux.dev>; Fri,  4 Dec 2026 14:23:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C29A6606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pereq.eu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cryspen.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=l4T+9LdB
-X-Envelope-To: kvmarm@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=GdI3nz+eBJ9DBw3y9zOS+Rr9vMMPnVU07iAbOplCsZ0=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796394147; v=1; x=1796998947;
- b=l4T+9LdBkLimz6/n81DjbIorJ2dvjQnbDD0rOIpEFaur7ciDtCP64GxmYUYnyoSG70xLax8d
- bHqpzJCmdP5tyh84KfiS+mcJD+3XJvhHeCGIeqnJS0XWnS0v05drtZjqtYJ/HUUgoal06ih6Ipi
- qMoly/u5O2kt9V4yJzPHxseE=
-X-Envelope-To: kvmarm@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id f4488cb974964e83;
-	Fri, 04 Dec 2026 14:22:27 +0000
-X-Mizu-Trace-ID: f4488cb974964e83
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <0220d594-041c-41f7-b8ba-84cfaffda1af@linux.dev>
-Date: Fri, 4 Dec 2026 14:22:26 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=N8nfSVJJ
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bb666304fdso18012375e9.0
+        for <kvmarm@lists.linux.dev>; Fri, 04 Dec 2026 06:23:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=pereq.eu; s=google; t=1796394233; x=1796999033; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=YZNXpSurwJ8ExwzJ0YOpBmG4itrkHE6BlwYwn/iArIU=;
+        b=N8nfSVJJDD4dVUpqhsvdisTr2206oNpRjs7zpNxGFAsyeHGzDnKHWn06DWZizqi5hr
+         0SB/QtHZmpI8u5NCaPEylGNa8/LVea+ljmr4NsKs2XIvfwO61vSy8D6Y60VEH7ohHZQo
+         0r9f+ej39VSb4hibz4wLTkGL+oBVlZ8BQnYg/DAwMjhAwnbOgkS5SvAPUnt5gZ/2WsBS
+         AAHXgqFa7oiovHi3KHEl7D3EM96pv8RGiHQENNZobekfmK0NSZUvHoqUIc3HqrLUpb8D
+         YQiPYlmHz8p82yHgtqeWUVlsVTnk+G/3djGxdpChWSzJYTRVUzi+EKxma2Cvk/rbHQVn
+         a5ag==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796394233; x=1796999033;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=YZNXpSurwJ8ExwzJ0YOpBmG4itrkHE6BlwYwn/iArIU=;
+        b=maRw7lgHjEzSPf/IyYu2nW1tGrpimxGq3yURJmOTrTUeI3C5VYR1HZHExCZk05v+5i
+         +rp3gwKIkxYUyqVlu8dsEPE44wJccDc5iZJdQDuxATRzOLkMIX2Cdl3xSdiuXT3lsW45
+         K53J9MCn3M/Dc//kNNIE7oMSipVf4WXWup6qXNmthHoNKVom7KbsWrf4nXbaAk+mWaAY
+         7kjydNWma22LIwPYcJkDb4uu5egu3uSBraks36UkEslviKO/mblTMN9ijQ0X1cXUPWJp
+         fACcXUWKnzBJL4zBf1Lwzlq1E5jCPqcXVmR8LnoHh43QVSczgYY7EOW52TtdSdhEdU5S
+         lfxw==
+X-Gm-Message-State: APuU4Z/M9+8msPilofl2OELdKyys3aNfOnY4iTh2aTA4V2NvFRLZuIuX
+	ahF6tVy4/8QXDKhMPj8F//UiLBU5r4Owqz3CEs8P/zi7ZBtujsVTwSokmwPO1M+qL8Q=
+X-Gm-Gg: AZFdTZckoqUALr1PLWDVhIwR8QUMw1f1qr0327oXkg1PqHqJaInySAcL3QdzhdZWvhY
+	9ZdHkKonTlBqVitYa2JVUN2W8TBNgM9CXWOhZR7GLm/bZ8g3F0SSn0RZNkD+AdS8Q6atvK5zQ6A
+	JzKf1yYCdRR3k53/jSG9JH6WDpxwimRTatBFaEFhNmZvhB8RK6GLQk/IUdsTNlzhUV1kgzCzJfP
+	V/FoLR0iB1hsf2w83eHod/F9kPGNjLRwBhNPdQK8z5zR1XjBqOXwKewde9919dC4qrq8fjhi3iM
+	rtzqo7ThRL/A0827UcxO9At4/71Kt58RYKHkaDkAArtAl3w+UwLFahtnTtTxmEPQugCejlCtqdu
+	8FBrDV7mziGFqF9gu2/WlPEeA2zsrJVJ7hYsO8xvyNm9sLUSOu8oNPrkM6pAganEjDXO5rPQcZz
+	5xkolw9XkF92srtvdwy6PQlepogn+dxuTOvpbBz+HN4lpcFC4JjO+T/LRQ/tJQgOmvoRiHomrAx
+	HQunsmW1b92Fg/3qNFwKMZhL6qKal3j7nXQjKvPkakYljby1lTxcGscywvXbKjHUh70UZpRDCYc
+	zTkE1pIN+LLYEHsLvg==
+X-Received: by 2002:a05:600c:3b19:b0:4bb:643e:3b8a with SMTP id 5b1f17b1804b1-4bbe1a07a7dmr136306105e9.17.1796394233111;
+        Fri, 04 Dec 2026 06:23:53 -0800 (PST)
+Received: from localhost ([2c0f:3d00:6be:8900:ce5e:9212:ea4b:f30])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d174ef2372sm5950141f8f.59.2026.12.04.06.23.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 06:23:52 -0800 (PST)
+Date: Fri, 4 Dec 2026 17:23:49 +0300
+From: Dan Carpenter <dan@pereq.eu>
+To: sashiko-reviews@lists.linux.dev
+Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org,
+	Oliver Upton <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>
+Subject: Re: [PATCH v4 8/9] KVM: arm64: nv: Re-inject a stored SError after
+ the exit is handled
+Message-ID: <axLM9R_R3wr70kL8@stanley.mountain>
+References: <20261204-double_exception_v4-v4-0-523921511673@pereq.eu>
+ <20261204-double_exception_v4-v4-8-523921511673@pereq.eu>
+ <sashiko-outbox-249495@kernel.org>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -58,142 +98,21 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] KVM: arm64: Unconditionally top up the mmu memcache on
- user fault
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, Marc Zyngier <maz@kernel.org>,
- Oliver Upton <oupton@kernel.org>, Fuad Tabba <fuad.tabba@linux.dev>,
- Joey Gouly <joey.gouly@arm.com>, Steffen Eiden <seiden@linux.ibm.com>,
- Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu
- <yuzenghui@huawei.com>, Catalin Marinas <catalin.marinas@arm.com>,
- Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
- Christoffer Dall <christoffer.dall@linaro.org>,
- Jintack Lim <jintack.lim@linaro.org>, Leonardo Bras <leo.bras@arm.com>,
- Wei-Lin Chang <weilin.chang@arm.com>, Yanan Wang <wangyanan55@huawei.com>
-Cc: linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261203-fix-nv-cache-topup-v2-1-afc8fc1f87a2@kernel.org>
-Content-Language: en-US
-From: Usama Arif <usama.arif@linux.dev>
-In-Reply-To: <20261203-fix-nv-cache-topup-v2-1-afc8fc1f87a2@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-249495@kernel.org>
 
+On Fri, Dec 04, 2026 at 09:22:06AM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] KVM: arm64: premature SError flush on aborted KVM_RUN entry
+> --
 
+Sashiko makes a good point here.  I'm going to fix this one and the
+selftest.  The earlier ones are low priority and the fix is bigger than
+what I'm addressing in this patch series so I'm going to leave those as-is.
 
-On 03/12/2026 10:45, Lorenzo Stoakes (ARM) wrote:
-> The S2 user fault path tops up the MMU memcache (used for page table
-> pre-allocation as the point at which page tables are installed may not
-> allocate) except when:
-> 
-> * It's a permission fault AND
-> * dirty page logging is disabled AND
-> * pKVM is disabled
-> 
-> At which point it is assumed no page table will be allocated.
-> 
-> However this is not safe - if the mapping size differs from that at which
-> the permission fault was taken, we must install a new mapping, which may
-> require a page table. This can happen when:
-> 
-> * A guest hypervisor replaces a block in its own S2 with a table without
->   issuing a TLBI (likely due to a bug) - the shadow S2 mapping size is
->   clamped to that of the guest's S2, so the shadow block has to be
->   collapsed.
-> 
-> * A guest hypervisor does issue the TLBI, but races with another vCPU
->   which has already taken a permission fault on the shadow block.
-> 
-> * Nested virtualisation isn't in use at all, but the VMM replaces a THP
->   with 64K hugetlb pages while a permission fault on it is in flight.
-> 
-> With the memcache empty, kvm_mmu_memory_cache_alloc() hits its
-> guest-triggerable WARN_ON(!nobjs) and falls back to a GFP_ATOMIC allocation
-> under mmu_lock, with a BUG_ON() if that fails.
-> 
-> Therefore, top up the memcache unconditionally. This is cheap, as the top
-> up does nothing if the cache already holds enough objects.
-> 
-> Note that dirty logging had a similar issue, addressed in
-> commit 56fd1fc526e6 ("KVM: arm64: Top up stage-2 memcache for dirty
-> logging faults").
-> 
-> Local testing with dirty logging disabled indicated no performance
-> impact.
-> 
-> kvm_page_table_test was modified to take 65,536 permission faults with
-> dirty logging disabled, and run on an Apple M2 with the kernel under test
-> running as an NV guest. The median time across ~70 runs was 1.059s without
-> this patch and 1.062s with it.
-> 
-> A control stage in the same runs, whose code this patch does not touch,
-> showed a similar level of variation so this is clearly within noise levels.
-> 
-> Fixes: 7d894834a305 ("KVM: arm64: Add usage of stage 2 fault lookup level in user_mem_abort()")
-> Fixes: fd276e71d1e7 ("KVM: arm64: nv: Handle shadow stage 2 page faults")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-> Reviewed-by: Leonardo Bras <leo.bras@arm.com>
-> ---
-> v2:
-> * Switched to always topping up as per Usama.
-> * Got performance numbers as per Leo.
-> * Tweaked commit message to be more succinct.
-> * Retitled the patch as it is no longer NV-specific.
-> * Added a Fixes tag for the non-NV case, which predates NV support.
-> 
-> v1:
-> https://lore.kernel.org/r/20261126-fix-nv-cache-topup-v1-1-a22c936872fe@kernel.org
-> ---
->  arch/arm64/kvm/mmu.c | 19 +++----------------
->  1 file changed, 3 insertions(+), 16 deletions(-)
-> 
-> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
-> index a0d4981ebb99..4ef32bedb327 100644
-> --- a/arch/arm64/kvm/mmu.c
-> +++ b/arch/arm64/kvm/mmu.c
-> @@ -2248,28 +2248,15 @@ static int kvm_s2_fault_map(const struct kvm_s2_fault_desc *s2fd,
->  static int user_mem_abort(const struct kvm_s2_fault_desc *s2fd,
->  			  struct kvm_s2_fault_result *result)
->  {
-> -	bool perm_fault = kvm_s2_fault_is_perm(s2fd);
->  	struct kvm_s2_fault_vma_info s2vi = {};
->  	enum kvm_pgtable_prot prot;
->  	void *memcache;
->  	int ret;
->  
-> -	/*
-> -	 * Permission faults just need to update the existing leaf entry,
-> -	 * and so normally don't require allocations from the memcache. The
-> -	 * only exception to this is when dirty logging is enabled at runtime
-> -	 * and a fault needs to collapse a block entry into a table.
-> -	 * Under pKVM a permission fault can also collapse pages into a block,
-> -	 * which needs a fresh mapping object, and the hypervisor requires the
-> -	 * min-pages memcache even when the install allocates nothing.
-> -	 */
->  	memcache = get_mmu_memcache(s2fd->vcpu);
-> -	if (!perm_fault || memslot_is_logging(s2fd->memslot) ||
-> -	    is_protected_kvm_enabled()) {
-> -		ret = topup_mmu_memcache(s2fd->mmu, memcache);
-> -		if (ret)
-> -			return ret;
-> -	}
-> +	ret = topup_mmu_memcache(s2fd->mmu, memcache);
-> +	if (ret)
-> +		return ret;
->  
+regards,
+dan carpenter
 
-LGTM! Thanks for the fix!
-
-Acked-by: Usama Arif <usama.arif@linux.dev>
-
-
->  	ret = kvm_s2_fault_pin_pfn(s2fd, &s2vi);
->  	if (ret == -EHWPOISON) {
-> 
-> ---
-> base-commit: 012e4bc01e339a65dc7c59181b5efb33b171d12c
-> change-id: 20261126-fix-nv-cache-topup-9ab1fd829014
-> 
-> Cheers,
 
