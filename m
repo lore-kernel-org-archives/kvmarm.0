@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796408630;
-	b=wjQde8pqnsWEFh997EKa5JG+wzVMtyxyVuZ+jWhu9M/lpo3xOpP1h1qnPRpo/b/Hg3RH
-	 SV5XrUF9xklKkrRR8TTfU0tC2syb7L2m4Vbo7Lq/J096eYo7C/c6+UO553W4eH1J2K37k
-	 DeJSwjuYE23m7WmGQ695TcFN6GfXC1HWi5rZDCgxKaD3twrXfvARd7CbBmSIe2DRtYIhg
-	 xDWDzbdWxkDZm7TE+1uUIB8pU2dFKDEeMZaPqsxY7Y4tt+eenwxEFH6E3FVkgrNZWVK1t
-	 pMd5cCaR/VZ7A4tE/f297mkiYhuHIGMINRb+9BzbIgbNtaPsn5gMmb41gqBBgxRjEBQ==
+	t=1796409189;
+	b=M1tMlzyLe2VUALj8M0wH4xbRSdT0D3pAWgHd1YJJuZZnJ8JkndYucg8S5MnPIBiITCO6
+	 gQjds2I3AvwSnf86o7F+Zf9cnyWuFjzI23qDb2qvs0v3kaQwQ+OTXP10qWT6g4A1FTBV1
+	 RjyF2NMvK7M9CxpK4nv0XnJ3Fl499rDJrV3NuU7L/AAXWxofAtZNF9rgPYr++lpsnK1vZ
+	 YFeUQt6us/mvAO9Sz0JRogcqRXcp9Oa7THn5vE6s5Pwvva6bHVZeJF7Yc/iiJI1lVhdKk
+	 KBcGJsgxJksxyUafXeToNngCP0w2tRje+eZ0+rdAj0O08eLxVJWH/wBUk8Jl1yk7Htg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796408630;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=16dS5XtYPzESY7AnbpjUWU3ms0dy5N+B8Jrr7cIagt4=;
-	b=Ngsu1nxr1g6xBPJd5GHFleZhAfL96vpwTssveqNnUx1BnxdL8/1oAgtr7+eKeeLMHmr9
-	 eAiEM2aZpZT/eBgkJdyB0QQrrA5TJXynyuYcjM9rB6wqbOth5cmAd+GsWSj4cAJRptiIb
-	 WlaYBho8Ub8O/9RbR1hhRomSQOf7+sDsW6fmifEAZTJFr1pZSYn+vDLEMh5HDCpPa2hSz
-	 5ZkmXAjf6m9KXpdMnB0UoEJLVYRooops4KV14JaELfbyGpncf+idyK1edZJoq2vnVWYiy
-	 mnPgXXAaCAsIoegr7kHYUvO5RQKnb58y1zJZVRLgrbFzue1REzKpDjZ69VuG7HRV7rA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796409189;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=xT/h5Yq0zii0HdRG5cpM3Njd9fgaRdLBIdEzafr54UA=;
+	b=X+9x6bVJru/5eemYNV+21kGeeTMsnoI4g+rzV/EW0QuKnVNCa8GED1/i2o71xiZ3D6dE
+	 WZuiFtgSq73DPNqiHEIcGWk23K7Ega4rhRssHUL28S6vR+W6YI2UrZyXkPgYLRWqepdfP
+	 7ldPQaCyKNuVWX67SAkQX4c4PRFmFvzxH+HokxDclCjx69PmnEBvjI5+UfURFHRNTE8a5
+	 t7uj9OWW/q8giAQyOo1kZw43MSq2mNqdgOCPXbfuwEv0adwGlzA/rlDOY0BGreyYdZJqk
+	 Qcd2hyNenNmhr7C7AissImUUb6JNz2ockHV7xR2u92v9SJQGGu2bQeVOqNyOfo7vx2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TSRKwn+q;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="bp1a1/Nf";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57B9E606A322;
-	Fri,  4 Dec 2026 18:23:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3006606A322;
+	Fri,  4 Dec 2026 18:33:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TSRKwn+q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF9D51F0093B;
-	Fri,  4 Dec 2026 18:23:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bp1a1/Nf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 02D341F00A07;
+	Fri,  4 Dec 2026 18:33:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796408630;
-	bh=16dS5XtYPzESY7AnbpjUWU3ms0dy5N+B8Jrr7cIagt4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=TSRKwn+qYliC8YGJNGvzqF45fv+c/M6doOzcAac5V2ngSjfdah4LBaeuft1tHASM1
-	 IU7bXqemMiC+fAeR8spyYI1bak07OBm0MbcQPSujNC7+fdv1cC82QFFb7NpRZzM+iF
-	 bRuFIkjasq0ihoCxM89s3L1ijepqGmGe3YyALtH9fdaXC5isp6/B6Bc2MDc7I2v/hY
-	 BEjWD7EP6W2CnKT5YYf10w88Zp/oJLP5hs86Rw6gNz/ouGnVZkjDr8TjlUgMYR5P8a
-	 mY/pNQayPFoN9xi9RTe1R8iqWb/hs2VWv2Dl7pHt2j6rhIW3l3bi6tWnrz4BgMltXD
-	 7urY3/V+iXFzg==
-Message-ID: <sashiko-outbox-250414@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/4] KVM: arm64: vgic-its: Add signal checks in
- scan_its_table()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Paolo Bonzini" <pbonzini@redhat.com>, kvm@vger.kernel.org
-Cc: kvmarm@lists.linux.dev, "Oliver Upton" <oupton@kernel.org>, "Marc
- Zyngier" <maz@kernel.org>
-In-Reply-To: <20261204175740.2153746-4-pbonzini@redhat.com>
-References: <20261204175740.2153746-1-pbonzini@redhat.com>
- <20261204175740.2153746-4-pbonzini@redhat.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 18:23:49 +0000
+	s=k20260515; t=1796409189;
+	bh=xT/h5Yq0zii0HdRG5cpM3Njd9fgaRdLBIdEzafr54UA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=bp1a1/NfcT/w9QNMsqBEFDejSGQrxFfDxSc1KJfmhxff+yp1TDlPADXOcbqIgcOIJ
+	 zPqjZxtTYLk4zGHCk9YrusQTl7ZTn97CLhvfzt4EiPln/olJf+Aopko070xtuG8c6i
+	 Ysl8PNTMfh23kzs0caCXT3QrgWAGwCtnjg4+RWtmfqAJgOsSkrbtOMSZNBO0AFbI82
+	 QlL2j4MU4xLN1JplnUz71/izdVO3fzyyikPcs7m0H7bPVeaypoMC6C93sldjWUUBee
+	 gyK9723v8v+bFGrW9zlIUboHzSbQm0Gy1Cx9O41Noj62QT5lZI9VlWMnZbm+iIk1Ir
+	 FXYMz9VYD9s/A==
+Date: Fri, 4 Dec 2026 18:33:02 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Alexandru Elisei <alexandru.elisei@arm.com>
+Cc: maz@kernel.org, oupton@kernel.org, fuad.tabba@linux.dev, 
+	joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, 
+	yuzenghui@huawei.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, 
+	will@kernel.org, mark.rutland@arm.com, linux-perf-users@vger.kernel.org, 
+	catalin.marinas@arm.com, james.clark@linaro.org, Sudeep Holla <sudeep.holla@arm.com>
+Subject: Re: [RFC PATCH v7 12/28] KVM: arm64: Add SPE VCPU device attribute
+ to set the interrupt number
+Message-ID: <axME_7VTdoPpdNlH@pazuzu>
+References: <20260903160623.315525-1-alexandru.elisei@arm.com>
+ <20260903160623.315525-13-alexandru.elisei@arm.com>
+ <ateEKZC3pjL6Sjrq@gremlin>
+ <awmchdW0FRpDWA7R@raptor>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -61,63 +62,132 @@ List-Subscribe: <mailto:kvmarm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <awmchdW0FRpDWA7R@raptor>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] KVM: arm64: scan_its_table() returns raw -EINTR on
-  signal_pending()
-- [Low] KVM: arm64: vgic-its: document -EINTR for
-  KVM_DEV_ARM_ITS_RESTORE_TABLES
+On Fri, Nov 27, 2026 at 03:06:45PM +0000, Alexandru Elisei wrote:
+
+(Thanks for all the above, trimming mail to make it easy to parse :)
+
+> > > diff --git a/arch/arm64/kvm/spe.c b/arch/arm64/kvm/spe.c
+> > > index fe45ad4c703a..dd5f80318ba4 100644
+> > > --- a/arch/arm64/kvm/spe.c
+> > > +++ b/arch/arm64/kvm/spe.c
+> > > @@ -59,17 +59,99 @@ bool kvm_supports_spe(void)
+> > >  	return !list_empty(&spe_pmus);
+> > >  }
+> > >
+> > > +static bool kvm_spe_irq_is_valid(struct kvm *kvm, int irq)
+> > > +{
+> > > +	struct kvm_vcpu *vcpu;
+> > > +	struct kvm_vcpu_spe *vcpu_spe;
+> > > +	unsigned long i;
+> > > +
+> >
+> > Maybe worth a small comment:
+> >
+> > 	/* Every vCPU must have either the same or no IRQ set. */
+>
+> I think that's misleading, because someone reading that might get the idea
+> that it is allowed for a VCPU not to have an interrupt number set. I think
+> the documentation is enough.
+
+Fair point! :)
+
+> > >  int kvm_spe_set_attr(struct kvm_vcpu *vcpu, struct kvm_device_attr *attr)
+> > >  {
+> > > +	struct kvm_vcpu_spe *vcpu_spe = &vcpu->arch.vcpu_spe;
+> > > +	struct kvm *kvm = vcpu->kvm;
+> > > +
+> > > +	lockdep_assert_held(&kvm->arch.config_lock);
+> > > +
+> > > +	if (!vcpu_has_spe(vcpu))
+> > > +		return -ENODEV;
+> > > +
+> > > +	switch (attr->attr) {
+> > > +	case KVM_ARM_VCPU_SPE_IRQ: {
+> > > +		int __user *uaddr = (int __user *)(long)attr->addr;
+> > > +		int irq;
+> > > +
+> > > +		if (!irqchip_in_kernel(kvm))
+> > > +			return -EINVAL;
+> > > +
+> > > +		if (get_user(irq, uaddr))
+> > > +			return -EFAULT;
+> > > +
+> > > +		if (!irq_is_ppi(kvm, irq))
+> > > +			return -EINVAL;
+> > > +
+> > > +		if (!kvm_spe_irq_is_valid(kvm, irq))
+> > > +			return -EINVAL;
+> >
+> > What about changing the IRQ for vcpu? kvm_spe_irq_is_valid() will abort
+> > even if only the current vCPU has an IRQ set.
+>
+> kvm_spe_irq_is_valid() aborts if userspace attempts to set a different
+> interrupt number than the number that has already been set on a VCPU,
+> including the one on which the ioctl is executing. In particular, if no
+> VCPU has an SPE interrupt number set, kvm_spe_irq_is_valid() returns true
+> (success).
+
+Right.
+
+>
+> The requirement is that all VCPUs have the same interrupt number configured
+> because (I would assume that) KVM doesn't want to have to deal with
+> heterogenous systems.
+
+Yeah, makes sense.
+
+>
+> As for why it cannot be changed to a different value once set: I am not
+> aware of any reason for userspace to do that - I assume that if there was
+> one, it would also apply to the PMU, and the PMU has a similar behaviour of
+> rejecting reassignment.
+
+Yeah, it doesn't seem sensible to want to change that!
+
+>
+> >
+> > Also what about the case of setting the current vCPU's IRQ to the same
+> > value? Should that be -EBUSY?
+> >
+> > PMU seems to do something like that, so maybe worth doing that for
+> > consistency? Not exactly a huge thing, that though!
+>
+> Good point. To be on the safe side, I'll just replicate it. I'll also move
+> irq_is_ppi() into kvm_spe_irq_is_valid(), because being a PPI is a
+> requirement for a valid interrupt number.
+
+Thanks!
+
+>
+> >
+> > Also looking at PMU there's:
+> >
+> > 	/* On GICv5, the PMUIRQ is architecturally mandated to be PPI 23 */
+> > 	if (vgic_is_v5(kvm) && irq != KVM_ARMV8_PMU_GICV5_IRQ)
+> > 		return false;
+> >
+> > Is that something you have to worry about for SPE?
+>
+> Thanks for pointing it out, didn't know that GICv5 mandates interrupt
+> number assignments. It's 21 for PMBIRQ, will update accordingly.
+
+Thanks!
+
+Though I think there's a gotcha here as the GICv5 value seems to encode the IRQ
+number rather than just having the raw number, e.g. for the PMU value above:
+
+/* PPI #23 - architecturally specified for GICv5 */
+#define KVM_ARMV8_PMU_GICV5_IRQ         0x20000017
+
+Which is GICV5_HWIRQ_TYPE_PPI in GICV5_HWIRQ_TYPE (bits 31:29) +
+GICV5_ARCH_PPI_PMUIRQ.
+
+So SPE will need the equivalent for GICV5_ARCH_PPI_PMBIRQ (0x15).
+
 --
-
-commit c47af74ba02a050024193468999b27c29d77d85d
-Author: Raghavendra Rao Ananta <rananta@google.com>
-
-KVM: arm64: vgic-its: Add signal checks in scan_its_table()
-
-This commit adds a signal_pending() check to the scan_its_table() loop so
-KVM_DEV_ARM_ITS_RESTORE_TABLES returns -EINTR when a signal is pending.
-
-> diff --git a/arch/arm64/kvm/vgic/vgic-its.c b/arch/arm64/kvm/vgic/vgic-it=
-s.c
-> index 82f7d052efcb3..9c81a8656e943 100644
-> --- a/arch/arm64/kvm/vgic/vgic-its.c
-> +++ b/arch/arm64/kvm/vgic/vgic-its.c
-> @@ -2171,6 +2171,9 @@ static int scan_its_table(struct vgic_its *its, gpa=
-_t base, int size, u32 esz,
->  		int next_offset;
->  		size_t byte_offset;
-> =20
-> +		if (signal_pending(current))
-> +			return -EINTR;
-> +
->  		ret =3D kvm_read_guest_lock(kvm, gpa, entry, esz);
->  		if (ret)
->  			return ret;
-
-[Severity: Medium]
-Can returning raw -EINTR on signal_pending(current) cause spurious
-KVM_DEV_ARM_ITS_RESTORE_TABLES failures?
-
-signal_pending() also triggers on TIF_NOTIFY_SIGNAL task_work (such as
-io_uring) and SA_RESTART signals.  Because arch_do_signal_or_restart() only
-restarts -ERESTART* codes, raw -EINTR reaches userspace and aborts restore
-in VMMs that do not expect or retry -EINTR on this one-shot ioctl.
-
-Switching to -ERESTARTSYS or retrying in userspace is also not idempotent:
-vgic_v3_lpi_sync_pending_status() clears pending bits in guest GICR_PENDBAS=
-ER
-RAM during restore, and rollback via its_free_ite() -> vgic_put_irq() frees
-unqueued disabled LPIs, silently losing those pending interrupts on retry.
-
-Checking fatal_signal_pending(current) instead avoids both spurious
-interruptions and non-idempotent retries.
-
-[Severity: Low]
-Should Documentation/virt/kvm/devices/arm-vgic-its.rst be updated to list
--EINTR in the KVM_DEV_ARM_VGIC_GRP_CTRL Errors table if this ioctl can now
-return -EINTR to userspace?
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204175740.2153=
-746-1-pbonzini@redhat.com?part=3D3
+Cheers, Lorenzo
