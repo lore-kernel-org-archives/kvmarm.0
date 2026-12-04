@@ -1,110 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.135.74
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796406308;
-	b=azw8Ft8C4HAqWBNz8D0rARhy9tDjUZiRKNCChv/05AZ+9ynD/Z2hfXRV5KWkm0gwqASv
-	 6r+RqdjbgSxjmhV5u72Y4fjbQNNWerhXPrJ7FJ1nEDk5oOftJe7GX5cQScI5s/gq1/bIu
-	 vOiuHv/Agx0O56afV1P3R7defkb59N2/LELEW6tyyckYMqnCaOEL1cWbKKqMYOdJb00eh
-	 zKA7DcYVKKmgWDWpVWy+GMRJg8i0fj23VQ8fnsiVRwC9REO2tk8++U7HTnOZONJKsgXou
-	 CvbBbR6TLfInmT3oI8hB901N7qf9Hzj0r/gFZNgv4rKmdc8hc2eVhqT28cf72z0SoSg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796406308;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=iG+6ByW/bSKaVmUrz56FaEGMCgQQPdVZfbEkel/c4Tw=;
-	b=TFUjlTnz5kxxF2fOn7XJhBaI0bXHMrxppe+cd/EDbpF/LnqnQNNDgmRmPSXFB6Hf0glu
-	 PqxwVJLc7FG0oBfXKhUrGAgixUo1wi7AH//KaGcQ4PfItA7Ky9H/GAEupb5zm2zUGP7av
-	 txh4irDp6fE3I5DX8BxslBftLvMmwlhDbgK7aYDUI5I0Z0eomGPoVbMl3EB0bofMOZB3t
-	 5aLHd7KYE/zEMUWlrNfJNp1XQSBXebgrvuam1gXcQ12shC44ImALBGA+B/difgiBTUNDN
-	 ma5Lp01c2S+xuL80/Z7ZRom1FgRUWouNRw1pch5+XzFYaLiLnb2xrqM2Ciw+1fwfsow==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cs.columbia.edu;
-	spf=pass smtp.mailfrom=columbia.edu;
-	dkim=pass header.d=columbia.edu header.i=@columbia.edu header.a=rsa-sha256 header.s=pps01 header.b=PErpIxbI;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.135.74
-Received: from mx0a-00364e01.pphosted.com (mx0a-00364e01.pphosted.com [148.163.135.74])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796406973;
+	b=aGUxQFDLPTNjVroZ9ZLIJe7XHKsEa1mnpmILd8qjUnwn8jLC91aS1eOQzR+RXsfa0pz6
+	 Y0ZzNW00rGiyrKQ6WZfASoaAGchSGEQITpQvJwfIbfMu56urVK+QsEW5tc8L/iAOz8T+J
+	 TVCsJqA7/l6RTnvVBUOrBCc3Gp8uxzhPcnPujD/QQkZNCEaYjg42I2ty/Ycw+F8hGGcOd
+	 vyNkYwpcG8iETzSGOD8cOTMj1iFWC92h1OZ/Jhhq+Rz7wgZhTDiVVFYfd+dAHCFktsL5j
+	 9WwJensDNUpdc0D3Oy6rhYn3vnpLJTu2KRA2mk6BiChAOCiYdPD2cBWRPS5IOWR8wJw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796406973;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=J2GaF3Fp4HbC39S5zAn7dbmZT84PoId5Sz9L1Ob8ok4=;
+	b=Vj/mU1YWIDhC6D/qXcdVCbKicB4MRNCYfrO5RfBqcH++1Fw/IHtlLd6A5dElJ9JXnM96
+	 1RYBQLvO2ck0iczjsMZF1OHGrJQns3avvOpKJP7mOOW24P1N6XNWQlY91llp6xaQX6kAv
+	 J4u1cd31qRKOu9TIJtoo3UEhPuMgtv6sRWKoxCZaI6B5Jgt6Q5liN0fOWkpJ5GewIfqTR
+	 qDY+B257z06NgKoBqN+70soAwppazGxqWmiwbDfBhlj+XSKS+zISNN5N7G8I3jbTrEkAN
+	 ayWz67g8+g1aw0B5JxI/hjidfTFCdEz10K4VwonLPD4ln8Sm26H6JXEoCEmDo9IgCXw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Uz6dUnWZ;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 876B1606A332
-	for <kvmarm@lists.linux.dev>; Fri,  4 Dec 2026 17:45:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 876B1606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cs.columbia.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=columbia.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0AA4606A336
+	for <kvmarm@lists.linux.dev>; Fri,  4 Dec 2026 17:56:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0AA4606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=columbia.edu header.i=@columbia.edu header.a=rsa-sha256 header.s=pps01 header.b=PErpIxbI
-Received: from pps.filterd (m0167069.ppops.net [127.0.0.1])
-	by mx0a-00364e01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4Hg8bq904652
-	for <kvmarm@lists.linux.dev>; Fri, 4 Dec 2026 12:45:00 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=columbia.edu; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pps01; bh=iG+6
-	ByW/bSKaVmUrz56FaEGMCgQQPdVZfbEkel/c4Tw=; b=PErpIxbIad7TTQmYLoAS
-	dua/lxUvY1SR5MPRRg/svvdEYLmv8YOHged4KRTujtpR5GR0Rq9gwbvGRe5XuCRH
-	LQxLJhRks44WYXetcebeKAkoSn/XkeqITQRfsCqd8iSuf6N+i6Ih9aSbp4wgTYG9
-	WbKX5VWSWA4JG60tGAe1p16GM/mpjm/dzfQLTxdQr8AWc85AGyP1aT9TaweGz7we
-	uHVjADMPC7oDXVfaBh68YeE+UHiwGnX2QBqBe1ZZlnH/brvI7A6odggRF4U6RP40
-	Q4lHNW/1p6oY8cwA5k+6mDyEPdW/jPlzgc2WFkvWbBtWFJuiHG9P694Bqb71KMKz
-	ng==
-Received: from mail-yw1-f200.google.com (mail-yw1-f200.google.com [209.85.128.200])
-	by mx0a-00364e01.pphosted.com (PPS) with ESMTPS id 4jbq92v8mh-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <kvmarm@lists.linux.dev>; Fri, 04 Dec 2026 12:45:00 -0500 (EST)
-Received: by mail-yw1-f200.google.com with SMTP id 00721157ae682-8b155f4eb8eso14089757b3.1
-        for <kvmarm@lists.linux.dev>; Fri, 04 Dec 2026 09:45:00 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796406300; cv=none;
-        d=google.com; s=arc-20260327;
-        b=VfmVRMCLkQMVKkeYiwa3MJp12kpUd3sPtm9aIxueVaA+m+6KpZJZuEMSLcF/LYMHVB
-         +rDkAN6vWkKDXgRiWMxCUg9Xmu+1EPQDzq1UebyYGcuPBNos28vIUU8WHtPMOFNrYI5i
-         KtKjipaHNCNndGzlprmZnO0aQR6hokxIHBu05EK+zQ0wWLiEYiw/1J+AQOKW5khBON0y
-         2E+6R9WE6kHLH6R0+xNhLkASCa9d7DzFC2g7l3DbXIk3VwrJDscvb93K55vdK39kubCS
-         yEosd4Emql4OzwTqJD3P/DPF76jPBHFtuCGTvzJxUqRKwWqWdqzQ8Timvr4rtgrrkpn9
-         Kpaw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version;
-        bh=iG+6ByW/bSKaVmUrz56FaEGMCgQQPdVZfbEkel/c4Tw=;
-        fh=HhTV4G5+xnJ3thQDc6cpcOYMN3AitX7qB0zPfKB89LY=;
-        b=LMh8GzAa57aSid66UsuRyVTbRawX4UPkTRk/8jV2kzJMxJHtM558HiwhNqJ6C0HYXu
-         cKNDTWJPQEYMcr6a0eKfs0FG/lOHyIzTWia3HSVwRA93KqCGXfRYl0GBqE2kwrLecQji
-         U+yG94WnDtDoN82cZ9SNXzpQ6KCFv+rvSlbgKluoZLrmtcvZ3p+k5Ar0G96JaBQTQLvn
-         CGQ43zIZxaN3Q06W+tpYT7PUni6aGZfvGSW7FlnrDT/mHvj1uU4Ai5Q2G5/idx7eMf37
-         MgjOT8WnGVyFd66a9drcgjJayJrWq9JO+D7onfnb9zheRToolmGyQccQ/l8bEzpu2aia
-         hi9g==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Uz6dUnWZ
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4c8fef0a906so755569f8f.1
+        for <kvmarm@lists.linux.dev>; Fri, 04 Dec 2026 09:56:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796406971; x=1797011771; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=J2GaF3Fp4HbC39S5zAn7dbmZT84PoId5Sz9L1Ob8ok4=;
+        b=Uz6dUnWZSbH1mee6C6auoz5utHP2kUJNFnvxNhsXSR/QkKgNjhw34hdrnGin/TLZS0
+         caRS0nh4CjI8HPROG6KGXb4hyeLFHTPoMHZcSFXRT+F/dNW45gPNW+KPBRMiUIWihX59
+         liiXUWqLWcZmC/NKJ732JarMfnKs0B3hewDT5GpyfgLEx7Wz2WHTSKgrsZnq8qhCw5zd
+         IgGnUMkLAcdgjDgUf+Wm9/0vTEH9w+6PC3XWVn3m6NRYEvXVkYKvjW+qQYJ3HVT8xavS
+         aSUE68GYQevmGLqNLlyQ+4ue+A3B3/Dq0c8RTe23ZbA8kBi0NWVqdGCY0wDXgpVnl+Q5
+         xDWA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796406300; x=1797011100;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1796406971; x=1797011771;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=iG+6ByW/bSKaVmUrz56FaEGMCgQQPdVZfbEkel/c4Tw=;
-        b=K1sQytARqpgqK/qsI/YvXNKIif4Kh/5g0LQB50EbAX5sNdk0kJwIXMGcB4WJR+iX4R
-         Cw14kMg9OWW8748ziV2utLFkITMxH3/Wgjpq3nauLfikj8YKbxwMu7EyXe+I0aGie2jE
-         vGj6xlkRGeiUMvZln4EJ3vNo+HvyFfFb3QC94fYcP6ZaUqi2Oat8Njy1QzqpAo0/Y56i
-         2y4p+6o8zxQTQiVgiWeT6qw3n6LGn5wAQbo+tmHH6DtLVWw/liU/fBgfm73hzbjWqI6h
-         Zed+6FdSJDiO1wd8Yo8wNR88tkmrKq8xmnDSOWaIs4sxE6jAq7OFCJsFZ/BWddYeTpSL
-         J3BQ==
-X-Gm-Message-State: AB4q+uEVK7LhnGc6KhipiUZqxowIKACiw5mWy+PLOrv0yhjK0vRuMg0s
-	RKlvYRQqixg+quCKwK1RxDkbnHwzyl+nUlDQchhl7wEIG9mcCVUs7c3KtCx6Ip18HvYoImrsTEa
-	uaz9AMUFE010KPMSJ5X53xyMK6/1ueLsniqt+Izjd22vkADWk1OL7dhdVRoBoRjDivzH7U4hyE7
-	TYauKLoVz1i1NlN5AzldCsr5QJdgGp
-X-Gm-Gg: AZFdTZftzAv7EPgU7h/NvRd8ox1OU67vJnz30MxQCf/b+4+0GDCCwUsmsgcRYaZG4zx
-	zsRmZEsXIpsJyh8lz0DlhBI6dbmA38G+gbcHDWKbNyoYRSn7itNx6XNkPHtKFOwb/7d4bJRjuhY
-	7uFGZkzL6NXV7rMv/0Z3wkO8TcVB2Qm4oHCRqgtyuF/E7B5Env/Oc8d2rZGvk3c1itny4JCZGBa
-	wPtiaWJRZB/+L+GWYTeH8T7dT+JDbH+aAeTLgUcXWotKDubTi+SWafCyRwzFv7W5iSToHDgwcOU
-	x+kOyG6wqmYAvaCO9RUgfVKZP1SYdaHv5A==
-X-Received: by 2002:a05:690c:601:b0:8b4:cd57:6e72 with SMTP id 00721157ae682-8b66063ae00mr11158577b3.11.1796406299790;
-        Fri, 04 Dec 2026 09:44:59 -0800 (PST)
-X-Received: by 2002:a05:690c:601:b0:8b4:cd57:6e72 with SMTP id
- 00721157ae682-8b66063ae00mr11158507b3.11.1796406299403; Fri, 04 Dec 2026
- 09:44:59 -0800 (PST)
+        bh=J2GaF3Fp4HbC39S5zAn7dbmZT84PoId5Sz9L1Ob8ok4=;
+        b=bveUv4/uogwrqIj0q7//gjY9zeZVmzEI5OdiPQZPa7Zewro4thFeDUt9+O3U/cIdE1
+         p81Nfle2MO4Uu11V8miX5zIVDlw42KI9VuqoPij4xtXjdtFgcw3IMIysGx8A9xIuCeJ8
+         bVodAKNTkWX6+hXlP8X6kltzGR8zuwwVSf+OETY7GdiKhLt6Gtc5CGckOK5D9WNX09sm
+         0vVHCmRq8qoBNsDydwD9ZUxM0dD5OczJrkhY9l6zG7Ck3WDTTquhPP+BQ+z4g/hhBpdI
+         eFyFH5o9pUcMLf7gIkWJgsZg0xBmU4Lb3bTeayOEe3xird0OubglzxXNHGGd4cbuUsP+
+         Jz9Q==
+X-Forwarded-Encrypted: i=1; AL+hErG8ZeYnDwN4Xy7WrNEU0w0RC2jSXryDMDMdJu00xxBFFTQwGwSjx0RaSu2acq+xulIVS4gHhr4=@lists.linux.dev
+X-Gm-Message-State: APuU4Z/WupEy+n26TWeuF4+7w4L1f78F98J5MYeNCm8d+RMC+f2NloZb
+	DSMbYweUVclhhE2Nq23CNVHC9MMJWinHFzYn3hRhMX2KJ3VWsb7rto/SZqG4b5iIqA==
+X-Gm-Gg: AZFdTZe4oqPwrKFZu3xkScqoccATyLUhrXsGDyHVyEAUKOgA+ZLemSB7xKSxqYHi9hv
+	tKZGRhG8gJcKu5Q3/rxYig+0uyGHDEsjlyatro+Y8DaAA3+kFPRDMOqdFzCKBXE2J1OcQSUnzYa
+	oBISRv1VepN5OVYbcM9pyZ/2sE0QmtVdxEIbSttwYHd+9BCxef0ROAw7DUOGMk6Fq9IU34oxetW
+	IK7AXqFAwvecamp7V184SxUuI2envELUm07es5Yb21/NDhdjxIbzKzCB5WVxgjZtW++b3y2r8xG
+	W300mCSZ6++eprrl204ZvixpE6/enHfZzVh/M8Ng+Rh7SdGrlPcmBks2c2bmqo5CuahZzVicDUn
+	r2GdrnTAe7aTCnQbgIyOqBnmD3scUKZWv2tUBWUzK7kDjJzA8HSNu8xgLLQAO20tpMYML/0wEZu
+	RCHteR691srtTjVZ1lA5goIXtJ/T9QpftpL6PILjILLSK+A+HNjj7k3OAAVy7CoMp+t8Uq60Ifl
+	wA6oz9ghcdTJKDj0a4Zsos3v4ITVgijBOOPrt7RXC28FqAjzjsU7LtEHL9627S01hSUyk5HpPT2
+	WazRdBCAXZt8IY2jNOC4oDM15xhye5U3qiqamlyRI74REhsjYAD490TDsmRmK+wzTQcFNOeJkOp
+	tIMEcRf/iEEiMF82n5Aaw06EFUp6WrAVvKOnX7fcv7A==
+X-Received: by 2002:a05:600c:1d05:b0:4bb:53e4:a7cc with SMTP id 5b1f17b1804b1-4bbeb8d1ffbmr49622645e9.30.1796406970646;
+        Fri, 04 Dec 2026 09:56:10 -0800 (PST)
+Received: from google.com (0.182.34.34.bc.googleusercontent.com. [34.34.182.0])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea285a26sm66390715e9.7.2026.12.04.09.56.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 09:56:10 -0800 (PST)
+Date: Fri, 4 Dec 2026 17:56:06 +0000
+From: Vincent Donnefort <vdonnefort@google.com>
+To: Andrea Parri <parri.andrea@gmail.com>
+Cc: Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+	kvmarm@lists.linux.dev
+Subject: Re: [PATCH] tracing: Fix simple_ring_buffer writer moving onto the
+ reader page
+Message-ID: <axL-tr9eWxTJAV_0@google.com>
+References: <20261204164610.37936-1-parri.andrea@gmail.com>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -114,173 +101,431 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204-vgic-v3-active-priority-v1-1-9ce5187224ce@cs.columbia.edu>
- <sashiko-outbox-250322@kernel.org>
-In-Reply-To: <sashiko-outbox-250322@kernel.org>
-From: Xuheng Li <xuheng@cs.columbia.edu>
-Date: Fri, 4 Dec 2026 12:44:48 -0500
-X-Gm-Features: Aa3M54pEWb5M--DGC1nesCkKPFIsxVjWLMQb6oKRCBDBF-LPcRcH1RF76z-e9jI
-Message-ID: <CAPOPQMA9jvAfmh1Z1AJX=_=fJ0eSB=zB6UDco7geoVFx1uJqYw@mail.gmail.com>
-Subject: Re: [PATCH] KVM: arm64: vgic-v3: Use the minimal BPR for the emulated
- active priority
-To: sashiko-reviews@lists.linux.dev
-Cc: kvmarm@lists.linux.dev, Oliver Upton <oupton@kernel.org>,
-        Marc Zyngier <maz@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Proofpoint-ORIG-GUID: h3iGZEOPAC4PehMiBiNtg0XlDT65uugQ
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA3MCBTYWx0ZWRfX2Bg7L5MmZ89Z
- r9fNsKZOZY4Fo3+6hvePzDZNKIM8k9o9ojnTqgj3z0YcQaA6w3Ip4jxyKAYzKTwFWPqpB1VxM7W
- E3926p3TIwTMGgdsTJhKsijKfxEh6R5CWm/A/Fj/nHjA6uul+dIE
-X-Proofpoint-GUID: h3iGZEOPAC4PehMiBiNtg0XlDT65uugQ
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA3MCBTYWx0ZWRfX90hBSCJCOLeR
- oIkQsnsjg/N9vh6PcE6+3FnVkyQ1e23HigwfI03kHitFiwHDRGvg2YxdpqK5AFL70lGD62lWwHe
- EbUsZwsCiMEq6xKhBwgSae3xA7DTqxP0Q5WVbeKFGhKAXLWcQcWgJmtN48hG76NmUhoA8aXxoSS
- XSjdEYkIe5g8UJhcF40Fif6yKcWwu+AmWidsJTsxb+BZVf/6gVIsbs8GOfWQXotXaseLbNJZRkp
- OfHsZAhHR9RBVhGOlVCF9n/A4ZXWrlMvEddgyoEBYcEi9C5XhHGR+EGZhJIzw2Z5cHE65ZLSW7A
- dZl8h2+uvfjxhjCX8wWsDHi6O9wmdS8ZTbLX4BMBa3rd5ixbXdLCwUhyoyOTQReO+ZgPtOXBnZA
- jwTmajf7Ao8Te6NYNRUeEdyXSitLvq/n4z+beZinenLIQZgAUohCuQNUc4rwb2lhOXP8Z9s4Gvg
- zyW+MJ+d9HCXD9+pIqw==
-X-Authority-Analysis: v=2.4 cv=WsG+otfv c=1 sm=1 tr=0 ts=6b12fc1c cx=c_pps
- a=NMvoxGxYzVyQPkMeJjVPKg==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=Da8U98TiO7q1upZEImrf:22 a=JR4YdQiviy7OQf72WyZ1:22
- a=c92rfblmAAAA:8 a=VwQbUJbxAAAA:8 a=tcd1rHyHMJY0m_2xGo0A:9 a=QEXdDO2ut3YA:10
- a=kLokIza1BN8a-hAJ3hfR:22 a=GvGzcOZaWPEFPQC_NcjD:22
-X-Proofpoint-Virus-Version: vendor=nai engine=6900 definitions=11986
- signatures=596817
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 bulkscore=10 phishscore=0 malwarescore=0 adultscore=0
- suspectscore=0 clxscore=1015 priorityscore=1501 impostorscore=10
- lowpriorityscore=10 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612040070
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204164610.37936-1-parri.andrea@gmail.com>
 
-Both points are right: this version only changes the recorded active
-priority, and leaves __vgic_v3_write_eoir() and the preemption check in
-__vgic_v3_read_iar() on the old BPR-masked comparison. Please disregard
-it; I'll follow up with a v2 that fixes both.
+On Fri, Dec 04, 2026 at 05:46:08PM +0100, Andrea Parri wrote:
+> simple_rb_move_tail() loads the page after the tail and, if it is the
+> head, moves the HEAD flag past it with a cmpxchg() on tail->link.next.
+> simple_ring_buffer_swap_reader_page() can swap the head out in between,
+> so the cmpxchg() fails and the writer moves onto the page it loaded,
+> now the reader page:
+> 
+>   CPU 1 (writer)                    CPU 0 (reader)
+>   simple_rb_move_tail()             simple_ring_buffer_swap_reader_page()
+>     new_tail = B  (A->next == B|HEAD)
+>                                       cmpxchg(A->next, B|HEAD, R)
+>                                       reader_page = B
+>     cmpxchg(A->next) fails
+>     simple_bpage_reset(B)
+>     tail_page = B
+> 
+> The writer then overwrites the page the reader is consuming.  Once that
+> page is full, the writer moves on to the new head through a link that
+> does not carry the HEAD flag, and overwrites unread pages without adding
+> them to overrun.
+> 
+> The reader gets no "[LOST n EVENTS]" notice for these events, and the
+> unread count, entries - (overrun + read), no longer drops to zero.  Once
+> the buffer is drained, ring_buffer_wait() returns without sleeping and
+> no event is found, so a trace_pipe reader spins in trace_pipe_read() and
+> cannot be killed.  SysRq-L with the remote_test module:
+> 
+>   NMI backtrace for cpu 0
+>   CPU: 0 UID: 0 PID: 87 Comm: srbrace Not tainted 7.4.0-rc5 #1 PREEMPT(lazy)
+>   RIP: 0010:rb_buffer_peek+0x37/0x170
+>   Call Trace:
+>    <TASK>
+>    ring_buffer_peek+0x84/0x160
+>    trace_remote_iter_read_event+0x14d/0x180
+>    trace_pipe_read+0xb1/0xf0
+>    vfs_read+0xb4/0x370
+>    ksys_read+0x68/0xe0
+>    do_syscall_64+0xdf/0x4c0
+>    entry_SYSCALL_64_after_hwframe+0x77/0x7f
+> 
+> The arm64 pKVM hypervisor runs the same writer at EL2 with
+> NVHE_EL2_TRACING.  Its tracing_reserve_entry() does not take the
+> trace_buffer lock that __tracing_swap_reader() holds, so hypervisor
+> tracing should hit the same race.  This was only tested with remote_test.
+> 
+> Read tail->link.next again when the cmpxchg() fails.  After a reader
+> swap it points to the previous reader page, which the reader has
+> finished with.  In the main ring buffer, rb_head_page_set() reports
+> this case as RB_PAGE_MOVED, and rb_move_tail() makes the writer retry
+> the reservation.
+> 
+> This should be safe because only simple_ring_buffer_swap_reader_page()
+> changes tail->link.next under the writer, and only once.  After the swap
+> the head follows the previous reader page, and once the tail page itself
+> is swapped out, further swaps return early until the writer leaves it.
+> 
+> When the reload observes the link published by the reader's successful,
+> fully ordered try_cmpxchg(), the address dependency from READ_ONCE() to
+> the page reset and the writes for the current reservation orders them
+> after the reader's final accesses to that page.
+> 
+> Tested in a 4-vCPU x86-64 KVM guest, writing consecutive ids to
+> remote_test on CPU 1 and reading per_cpu/cpu1/trace_pipe on CPU 0.
+> Unpatched, three 60 s runs report 11, 7 and 13 gaps without a LOST
+> notice and leave the reader stuck.  Patched, no run does.
+> 
+> The bug was found with the help of an LLM, which was also used to write
+> the fix, the changelog and the tests.
 
---
-Xuheng Li
+Could you replace this with a concise, human-readable commit message without all
+the unnecessary churn, so this is actually reviewable?
+> 
+> Fixes: 34e5b958bdad ("tracing: Introduce simple_ring_buffer")
+> Cc: stable@vger.kernel.org # 7.1.x: 2a6d7231c79e: ring-buffer: Skip remote reader page swap when on tail
+> Cc: stable@vger.kernel.org # 7.1.x
+> Signed-off-by: Andrea Parri <parri.andrea@gmail.com>
+> ---
+> The herd7 test below (tools/memory-model, linux-kernel.cfg) models the
+> READ_ONCE() reload and gives "Never".  With a plain reload instead,
+> herd7 gives "Sometimes" and flags a data race.
+> 
+> C simple-rb-move-tail-reload-once
 
---
-Xuheng Li
+Why do we need this if remote_test is enough to reproduce the issue? 
 
-
-On Fri, Dec 4, 2026 at 12:32=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
->
-> Thank you for your contribution! Sashiko AI review found 2 potential issu=
-es to consider: - [High] KVM: arm64: asymmetric BPR masking in __vgic_v3_re=
-ad_iar() preemption check - [High] KVM: arm64: BPR mask mismatch in __vgic_=
-v3_write_eoir() skips
-> ZjQcmQRYFpfptBannerStart
-> This Message Is From an External Sender
-> This message came from outside your organization.
->
-> ZjQcmQRYFpfptBannerEnd
->
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [High] KVM: arm64: asymmetric BPR masking in __vgic_v3_read_iar()
->   preemption check
-> - [High] KVM: arm64: BPR mask mismatch in __vgic_v3_write_eoir() skips
->   LR deactivation
-> --
->
-> commit 4db6cbe64dc25717be9406f747d530f50d9a2d05
-> Author: Xuheng Li <xuheng@cs.columbia.edu>
->
-> KVM: arm64: vgic-v3: Use the minimal BPR for the emulated active priority
->
-> This commit stops masking the interrupt priority with the guest's current
-> BPR in __vgic_v3_set_active_priority(), normalizing the priority directly
-> with __vgic_v3_bpr_min() before recording it in ICH_AP{0,1}R<n>_EL2.
->
-> > diff --git a/arch/arm64/kvm/hyp/vgic-v3-sr.c b/arch/arm64/kvm/hyp/vgic-=
-v3-sr.c
-> > index 2dfb5ff9db575..ef8f003cd52f9 100644
-> > --- a/arch/arm64/kvm/hyp/vgic-v3-sr.c
-> > +++ b/arch/arm64/kvm/hyp/vgic-v3-sr.c
-> > @@ -669,14 +669,13 @@ static u8 __vgic_v3_pri_to_pre(u8 pri, u32 vmcr, =
-int grp)
-> >   * matter what the guest does with its BPR, we can always set/get the
-> >   * same value of a priority.
-> >   */
-> > -static void __vgic_v3_set_active_priority(u8 pri, u32 vmcr, int grp)
-> > +static void __vgic_v3_set_active_priority(u8 pri, int grp)
-> >  {
-> > - u8 pre, ap;
-> > + u8 ap;
-> >   u32 val;
-> >   int apr;
-> >
-> > - pre =3D __vgic_v3_pri_to_pre(pri, vmcr, grp);
-> > - ap =3D pre >> __vgic_v3_bpr_min();
-> > + ap =3D pri >> __vgic_v3_bpr_min();
-> >   apr =3D ap / 32;
->
-> [Severity: High]
-> Does removing __vgic_v3_pri_to_pre() here break interrupt deactivation in
-> __vgic_v3_write_eoir()?
->
-> arch/arm64/kvm/hyp/vgic-v3-sr.c:__vgic_v3_write_eoir() {
-> ...
-> act_prio =3D __vgic_v3_clear_highest_active_priority();
-> ...
-> if (grp !=3D !!(lr_val & ICH_LR_GROUP) ||
->    __vgic_v3_pri_to_pre(lr_prio, vmcr, grp) !=3D act_prio)
-> return;
->
-> /* Let's now perform the deactivation */
-> __vgic_v3_clear_active_lr(lr, lr_val);
+> 
+> (*
+>  * Result: Never
+>  *
+>  * simple_rb_move_tail() losing its HEAD cmpxchg() to
+>  * simple_ring_buffer_swap_reader_page(), then reloading tail->link.next
+>  * with READ_ONCE(), as in the fix.
+>  *
+>  * an models tail->link.next, without the HEAD/HEAD_MOVING flag bits, and
+>  * initially points to the head page b.  P0 is the reader: its last read
+>  * of its reader page r is a plain read, then its cmpxchg() swaps b out
+>  * and links r after the tail.  P1 is the writer: its HEAD cmpxchg()
+>  * fails, it reloads an and stores into the page it finds, as
+>  * simple_bpage_reset() and the event writes do.  The exists clause is the
+>  * writer's store into r being visible to the reader's last read of r.
+>  *)
+> 
+> {
+> 	an=b;
 > }
->
-> __vgic_v3_clear_highest_active_priority() now returns act_prio
-> normalized only to __vgic_v3_bpr_min().  With ICC_BPR1_EL1 =3D=3D 7 and
-> priority 0x78, act_prio is 0x78 while __vgic_v3_pri_to_pre() yields
-> 0x00, so __vgic_v3_write_eoir() returns early before clearing the LR.
->
-> For EOImode =3D=3D 0 interrupts and LPIs in List Registers, this leaves
-> ICH_LR_ACTIVE_BIT set (and skips gic_write_dir() for ICH_LR_HW
-> interrupts), wedging the interrupt active even though the APR bit was
-> already cleared.
->
-> [ ... ]
->
-> > @@ -752,7 +751,7 @@ static void __vgic_v3_read_iar(struct kvm_vcpu *vcp=
-u, u32 vmcr, int rt)
-> >   lr_val &=3D ~ICH_LR_STATE;
-> >   lr_val |=3D ICH_LR_ACTIVE_BIT;
-> >   __gic_v3_set_lr(lr_val, lr);
-> > - __vgic_v3_set_active_priority(lr_prio, vmcr, grp);
-> > + __vgic_v3_set_active_priority(lr_prio, grp);
-> >   vcpu_set_reg(vcpu, rt, lr_val & ICH_LR_VIRTUAL_ID_MASK);
-> >   return;
->
-> [Severity: High]
-> Can this asymmetric BPR masking in __vgic_v3_read_iar() let lower- or
-> equal-priority interrupts preempt an active interrupt?
->
-> arch/arm64/kvm/hyp/vgic-v3-sr.c:__vgic_v3_read_iar() {
-> ...
-> if (__vgic_v3_get_highest_active_priority() <=3D __vgic_v3_pri_to_pre(lr_=
-prio, vmcr, grp))
-> goto spurious;
-> ...
+> 
+> P0(int **an, int *b, int *r)
+> {
+> 	int r0;
+> 	int *r1;
+> 
+> 	r0 = *r;
+> 	r1 = cmpxchg(an, b, r);
 > }
->
-> __vgic_v3_get_highest_active_priority() now keeps bits below the
-> current BPR while the right-hand side masks them off.  With 5
-> preemption bits and ICC_BPR1_EL1 =3D=3D 7, an active interrupt at 0x40
-> is preempted by a lower-priority one at 0x78 (masked to 0x00).
->
-> That sets a second APR bit so the preempting interrupt's EOI clears the
-> higher-priority interrupt's bit instead (and equal-priority preemption
-> aliases the same APR bit).  Masking the active priority with the current
-> BPR as well needs to preserve GICv3_IDLE_PRIORITY (0xff).
->
-> --
-> Sashiko AI review =C2=B7 https://urldefense.com/v3/__https://sashiko.dev/=
-*/patchset/20261204-vgic-v3-active-priority-v1-1-9ce5187224ce@cs.columbia.e=
-du?part=3D1__;Iw!!BDUfV1Et5lrpZQ!Uk84SO-dcQK0c5Iex2KyHDghOFA4jfO1blQQsZ9OXF=
-6dFIocnfNtHjyHJGCxw-dPbzApoSuwy6m8E0NhM38J7cHHb6Q$
+> 
+> P1(int **an, int *b, int *c)
+> {
+> 	int *r2;
+> 	int *p;
+> 
+> 	r2 = cmpxchg(an, b, c);
+> 	if (r2 != b) {
+> 		p = READ_ONCE(*an);
+> 		*p = 1;
+> 	}
+> }
+> 
+> exists (0:r0=1 /\ 0:r1=b /\ 1:p=r)
+> 
+> Reproducer below, run as root on a kernel with CONFIG_TRACE_REMOTE_TEST=y
+> and at least two CPUs, as "srbrace [seconds [wcpu [rcpu]]]".  Without
+> this patch it prints "VIOLATION" with the first gaps and reports its
+> trace_pipe reader as stuck: once the buffer is drained, read() does not
+> return after a signal, and the thread keeps spinning after main()
+> returns.  With it, it prints "no violation" and exits.
+> 
+> // SPDX-License-Identifier: GPL-2.0
+> /*
+>  * Stress simple_rb_move_tail() against simple_ring_buffer_swap_reader_page()
+>  * through the remote_test trace remote (CONFIG_TRACE_REMOTE_TEST=y).
+>  *
+>  * The writer thread, pinned to WCPU, writes consecutive ids to write_event,
+>  * so every event lands in WCPU's simple_ring_buffer.  The reader thread,
+>  * pinned to RCPU, consumes per_cpu/cpuWCPU/trace_pipe.  The buffer is kept at
+>  * its minimum size so the writer keeps overwriting the head page.
+>  *
+>  * Lost events must be reported: a gap in the ids not preceded by a
+>  * "[LOST n EVENTS]" line, or an id going backwards, means the writer
+>  * overwrote pages without accounting for them.  A notice whose count
+>  * differs from the gap after it is counted as "miscounted", for
+>  * information only.
+>  *
+>  * Once the writer stops and the reader has drained the buffer, trace_pipe
+>  * must sleep in read(), where a signal interrupts it.  A reader that does
+>  * not return from read() after SIGUSR1 is spinning in the kernel, which
+>  * the overwrites cause even when the gaps hide behind a loss notice.
+>  *
+>  * Usage: srbrace [seconds [wcpu [rcpu]]]   (defaults: 60 1 0)
+>  * Exit status: 0 = violation seen, 2 = none, 1 = setup error, read()
+>  * error or no progress.
+>  */
+> #define _GNU_SOURCE
+> #include <errno.h>
+> #include <fcntl.h>
+> #include <pthread.h>
+> #include <sched.h>
+> #include <signal.h>
+> #include <stdatomic.h>
+> #include <stdio.h>
+> #include <stdlib.h>
+> #include <string.h>
+> #include <time.h>
+> #include <unistd.h>
+> 
+> #define RDIR "/sys/kernel/tracing/remotes/test/"
+> 
+> static int wcpu = 1, rcpu = 0;
+> static atomic_int stop;
+> static unsigned long long written, failed;
+> 
+> /* Updated by the reader thread, read by main() while it may still run. */
+> static atomic_ullong events, lost_lines, lost_total;
+> static atomic_ullong gaps, backwards, garbled, miscounted;
+> static atomic_int read_err;
+> 
+> #define add(var, n)	atomic_fetch_add_explicit(&(var), (n), memory_order_relaxed)
+> #define get(var)	atomic_load_explicit(&(var), memory_order_relaxed)
+> 
+> static void pin(int cpu)
+> {
+> 	cpu_set_t set;
+> 
+> 	CPU_ZERO(&set);
+> 	CPU_SET(cpu, &set);
+> 	if (sched_setaffinity(0, sizeof(set), &set)) {
+> 		perror("sched_setaffinity");
+> 		exit(1);
+> 	}
+> }
+> 
+> static void put(const char *file, const char *val)
+> {
+> 	char path[256];
+> 	int fd;
+> 
+> 	snprintf(path, sizeof(path), RDIR "%s", file);
+> 	fd = open(path, O_WRONLY | O_TRUNC);
+> 	if (fd < 0 || write(fd, val, strlen(val)) < 0) {
+> 		fprintf(stderr, "%s: %s\n", path, strerror(errno));
+> 		exit(1);
+> 	}
+> 	close(fd);
+> }
+> 
+> static void *writer(void *arg)
+> {
+> 	unsigned long long id = 1;
+> 	char buf[32];
+> 	int fd, len;
+> 
+> 	pin(wcpu);
+> 	fd = open(RDIR "write_event", O_WRONLY);
+> 	if (fd < 0) {
+> 		perror("write_event");
+> 		exit(1);
+> 	}
+> 
+> 	while (!atomic_load_explicit(&stop, memory_order_relaxed)) {
+> 		len = snprintf(buf, sizeof(buf), "%llu", id);
+> 		if (write(fd, buf, len) == len) {
+> 			id++;
+> 			written++;
+> 		} else {
+> 			failed++;
+> 		}
+> 	}
+> 
+> 	close(fd);
+> 	return NULL;
+> }
+> 
+> static void report(const char *what, unsigned long long prev, const char *line)
+> {
+> 	static int printed;
+> 
+> 	if (printed++ < 10)
+> 		printf("%s after id=%llu: %s\n", what, prev, line);
+> }
+> 
+> static void check_line(char *line)
+> {
+> 	static unsigned long long prev, lost_n;
+> 	static int lost_pending;
+> 	unsigned long long id, n;
+> 	char *p;
+> 
+> 	if (sscanf(line, "CPU:%*d [LOST %llu EVENTS]", &n) == 1) {
+> 		add(lost_lines, 1);
+> 		add(lost_total, n);
+> 		lost_pending = 1;
+> 		lost_n += n;
+> 		return;
+> 	}
+> 
+> 	p = strstr(line, " selftest id=");
+> 	if (!p || sscanf(p, " selftest id=%llu", &id) != 1) {
+> 		add(garbled, 1);
+> 		report("garbled line", prev, line);
+> 		return;
+> 	}
+> 
+> 	add(events, 1);
+> 	if (prev && id <= prev) {
+> 		add(backwards, 1);
+> 		report("id went backwards", prev, line);
+> 	} else if (prev && id != prev + 1 && !lost_pending) {
+> 		add(gaps, 1);
+> 		report("unreported gap", prev, line);
+> 	} else if (prev && lost_pending && id - prev - 1 != lost_n) {
+> 		add(miscounted, 1);
+> 	}
+> 	lost_pending = 0;
+> 	lost_n = 0;
+> 	prev = id;
+> }
+> 
+> static void *reader(void *arg)
+> {
+> 	static char buf[1 << 16];
+> 	char path[256], *nl, *start;
+> 	size_t fill = 0;
+> 	ssize_t n;
+> 	int fd;
+> 
+> 	pin(rcpu);
+> 	snprintf(path, sizeof(path), RDIR "per_cpu/cpu%d/trace_pipe", wcpu);
+> 	fd = open(path, O_RDONLY);
+> 	if (fd < 0) {
+> 		perror(path);
+> 		exit(1);
+> 	}
+> 
+> 	for (;;) {
+> 		n = read(fd, buf + fill, sizeof(buf) - 1 - fill);
+> 		if (n < 0 && errno == EINTR)	/* SIGUSR1 from main() */
+> 			break;
+> 		if (n <= 0) {
+> 			/* trace_pipe blocks rather than returning 0 */
+> 			atomic_store(&read_err, n < 0 ? errno : ENODATA);
+> 			break;
+> 		}
+> 		fill += n;
+> 		buf[fill] = '\0';
+> 
+> 		start = buf;
+> 		while ((nl = strchr(start, '\n'))) {
+> 			*nl = '\0';
+> 			check_line(start);
+> 			start = nl + 1;
+> 		}
+> 		fill -= start - buf;
+> 		memmove(buf, start, fill);
+> 	}
+> 
+> 	return NULL;
+> }
+> 
+> static void on_sigusr1(int sig)
+> {
+> }
+> 
+> int main(int argc, char **argv)
+> {
+> 	struct sigaction sa = { .sa_handler = on_sigusr1 };	/* no SA_RESTART */
+> 	int secs = argc > 1 ? atoi(argv[1]) : 60;
+> 	int err, i, stuck = 1;
+> 	struct timespec ts;
+> 	pthread_t w, r;
+> 
+> 	if (argc > 2)
+> 		wcpu = atoi(argv[2]);
+> 	if (argc > 3)
+> 		rcpu = atoi(argv[3]);
+> 
+> 	put("tracing_on", "0");
+> 	put("trace", "");
+> 	put("buffer_size_kb", "7");
+> 	put("events/enable", "0");
+> 	put("events/test/selftest/enable", "1");
+> 	put("tracing_on", "1");
+> 
+> 	sigaction(SIGUSR1, &sa, NULL);
+> 	setvbuf(stdout, NULL, _IOLBF, 0);
+> 	err = pthread_create(&r, NULL, reader, NULL);
+> 	if (!err)
+> 		err = pthread_create(&w, NULL, writer, NULL);
+> 	if (err) {
+> 		fprintf(stderr, "pthread_create: %s\n", strerror(err));
+> 		return 1;
+> 	}
+> 
+> 	sleep(secs);
+> 	atomic_store(&stop, 1);
+> 	pthread_join(w, NULL);
+> 	/* Let the reader drain what is left; it blocks in trace_pipe after. */
+> 	sleep(1);
+> 
+> 	/* Repeat in case a signal lands while the reader is not in read(). */
+> 	for (i = 0; i < 20 && stuck; i++) {
+> 		pthread_kill(r, SIGUSR1);
+> 		clock_gettime(CLOCK_REALTIME, &ts);
+> 		ts.tv_nsec += 100000000;
+> 		if (ts.tv_nsec >= 1000000000) {
+> 			ts.tv_sec++;
+> 			ts.tv_nsec -= 1000000000;
+> 		}
+> 		stuck = pthread_timedjoin_np(r, NULL, &ts) != 0;
+> 	}
+> 
+> 	printf("written=%llu failed=%llu events=%llu lost_lines=%llu lost=%llu gaps=%llu backwards=%llu garbled=%llu miscounted=%llu\n",
+> 	       written, failed, get(events), get(lost_lines), get(lost_total),
+> 	       get(gaps), get(backwards), get(garbled), get(miscounted));
+> 
+> 	if (stuck)
+> 		printf("reader stuck in trace_pipe read() after SIGUSR1\n");
+> 	if (get(gaps) || get(backwards) || get(garbled) || stuck) {
+> 		printf("VIOLATION\n");
+> 		return 0;
+> 	}
+> 	if (atomic_load(&read_err)) {
+> 		printf("reader: read: %s\n", strerror(atomic_load(&read_err)));
+> 		return 1;
+> 	}
+> 	if (!written || !get(events)) {
+> 		printf("no progress\n");
+> 		return 1;
+> 	}
+> 	printf("no violation\n");
+> 	return 2;
+> }
+> 
+>  kernel/trace/simple_ring_buffer.c | 3 +++
+>  1 file changed, 3 insertions(+)
+> 
+> diff --git a/kernel/trace/simple_ring_buffer.c b/kernel/trace/simple_ring_buffer.c
+> index 2dddaef638dc6..f7ec0b9a2df92 100644
+> --- a/kernel/trace/simple_ring_buffer.c
+> +++ b/kernel/trace/simple_ring_buffer.c
+> @@ -200,6 +200,9 @@ static struct simple_buffer_page *simple_rb_move_tail(struct simple_rb_per_cpu *
+>  
+>  		simple_bpage_set_head_link(new_tail);
+>  		simple_bpage_set_normal_link(tail);
+> +	} else {
+> +		/* new_tail may have been swapped out by the reader */
+> +		new_tail = simple_bpage_from_link(READ_ONCE(tail->link.next));
+>  	}
+>  
+>  	simple_bpage_reset(new_tail);
+> -- 
+> 2.53.0
+> 
+
+-- 
+Vincent
