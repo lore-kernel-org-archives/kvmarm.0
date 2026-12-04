@@ -1,97 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389258;
-	b=L9EU56fHbidb6DHCgSS+YgRRkjqdgvkfmuGqukXg9NS8ZrIVneUKaTV+H7QQmpusPBZk
-	 GqM3YuQIoxuOnRIxQ6W6N1b1Uh8QjMMMaglrZtixIxzNUGCl2BUqo2gD+/XSQPBuZfHjV
-	 3+yVP6EVthQDgYh2vmtlgJWynuwoSQtKqCNQAu/lFd6QXrkCSpOR8vQg558nxefXptoFb
-	 u8ljjLnEa9SGRrEB8NG7OesJU42zcEJ24dXDK7EzHIlCbID8U3KrnTR1v3yxC05PH2OR9
-	 rOih7EufcKUYt+UkgGmSt2C9jdpa0cpY4knZVNb0E05+t4o2u/lQJHnFiptZwbmqPig==
+	t=1796389886;
+	b=dl4YyalKD496pOPFD633aU7DgpUfrvae/acqvbqH7mUywEeG33hNdEgWxZlEZGo6wTwX
+	 iWQ2AmcfYkd7fgHnIvMq37m/2/BGaeJjQzglzxDeDZYMbW//pv6qcQdVTjoLaVVAF0+ga
+	 P8HyFU48Bv0ZU9Pk5NM6n9j4QeWCAjqBWWNv5UYIWKc3xRjgsA/keipJzCpIyGL4AJTms
+	 6UIUTD6wwGe3qe/m5y0MZRht9jLySUsGQYKQkoovJR/k6OJm/sjF3h8HHOh/bIvr2+3en
+	 JUF/7mfM7xHlifpMiwhQZffcqiXMGhXcaEwumj191lmAweoGb82q/bXT1Mkeq5tscQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389258;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=pWNsHIY1lG6U6jss7FvjXEnX2SNSOxOoDyY34PTaF4Q=;
-	b=PIL/jym12soxyGbQ0xkVdplIAqiVmABA7B1+RshvPhDLNN4k0y7DDzva1R+bK8kfxAr7
-	 gAD6YU8FZ+uSA/amhTToX8TsKgMRzJzUmzlhBLhzkQiy6j57AVrMfu8Cu0YB4oo85ehKx
-	 QG5B1E7sMqd4cvsmYCroLJFlEN9YUZw6zJXGTkgVBqIZYU2XyTu4ZAJsWcihKZliveW2j
-	 ano48X7W7O+XA49Dt+AR2XL8NmFYQsOKk/HBfPx8x6ZEpj1b5yRFnIfryDAIWBAq2T1ME
-	 QgxLGi+6LQZ2n+y0PmW48eDd+Ui6yQTqjUF+n7R+nboG9ry6W8R0QqjHQoFbkqP9Nkg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389886;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type;
+	bh=XLpODxub8deDJvTLTGDHL7oo9k5AA3DkAo1rygjHESo=;
+	b=jH67N8iMoJMQZK1aegY/hPuT3BVzP5rnONH5Zjs/Jn+B8eKfccp9KROzAF0UsBmS8JNN
+	 vpJ1tEuYbUkTjSgJYawYv2k7etTHo/uyaM8PEwFeFaYp/m3bO+btHN8NLQehw47aRm9dx
+	 fa+Do+WJO6+JIBNRDZbCAPLHN+jouqDfBw1UFpB5xwfNwwPkcVYFBM6uw6W1RN5Ex84vE
+	 reCxrqdGF/ci1qC1lhlzkn7yL1JQ+5WhIqOybAMvbr7onyH3K9j6ZAkWnoShW5pt00UFH
+	 foC9nwLNXFhxWmp38RaMC9wEq5hxdVTBArP6z0Q5iARi+1rUHKvZIZZlR4RbfsKyfEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=rd70gApt;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wOlkLkvT;
+	arc=none smtp.remote-ip=95.215.58.43
+Received: from mta1.migadu.com (out-43.mta1.migadu.com [95.215.58.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45CE7606A322
-	for <kvmarm@lists.linux.dev>; Fri,  4 Dec 2026 13:00:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45CE7606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7B5D606A322
+	for <kvmarm@lists.linux.dev>; Fri,  4 Dec 2026 13:11:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7B5D606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=rd70gApt
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4BZ2JQ2003204;
-	Fri, 4 Dec 2026 12:59:52 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pp1; bh=pWNsHIY1lG6U6jss7
-	FvjXEnX2SNSOxOoDyY34PTaF4Q=; b=rd70gAptEpZ8cyXpj48iO6dYccArYFjx0
-	J4NfmmzocJ9OoFD57KTZY9pPOdB9M17JzKEi3ZALBtY6lVX3+TuYpcBeg/tjBFPu
-	5Z2KwnrRHYw4yJuwnt9cs5UPrfhJAhKLjS48VyfmXrPEowtmQRMXWr8/+Kerdb68
-	GnwUt6tICcSUeLrAW2jM+DE3vSQfj96LnlE+5BR7Ex17ihciAEFipxezsiAAwJvt
-	xp82uL9iRkfRZ2L1Us+BssffLLW36tM0oR+AIonTmsjc15yIusC6dBQLyUeQWOCm
-	O56TABcl71B5TZpyOUXCQ8Rkkv2w+Qu+o4CPAPY5CvWi8Gyuu25YA==
-Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jbqgg1kuh-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 04 Dec 2026 12:59:51 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4BJIJ62050949;
-	Fri, 4 Dec 2026 12:59:51 GMT
-Received: from smtprelay06.fra02v.mail.ibm.com ([9.218.2.230])
-	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jb7h9cwkf-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Fri, 04 Dec 2026 12:59:50 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
-	by smtprelay06.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B4CxlUB45613452
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 4 Dec 2026 12:59:47 GMT
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 11DA020043;
-	Fri,  4 Dec 2026 12:59:47 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 965EB20040;
-	Fri,  4 Dec 2026 12:59:46 +0000 (GMT)
-Received: from a46lp73.lnxne.boe (unknown [9.87.84.240])
-	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTP;
-	Fri,  4 Dec 2026 12:59:46 +0000 (GMT)
-From: Steffen Eiden <seiden@linux.ibm.com>
-To: maz@kernel.org, oupton@kernel.org, fuad.tabba@linux.dev,
-        joey.gouly@arm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com,
-        catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com,
-        gra@linux.ibm.com, borntraeger@linux.ibm.com, frankja@linux.ibm.com,
-        imbrenda@linux.ibm.com, david@kernel.org, hca@linux.ibm.com,
-        gor@linux.ibm.com, agordeev@linux.ibm.com, svens@linux.ibm.com,
-        fritz@linux.ibm.com, ggala@linux.ibm.com, hari55@linux.ibm.com,
-        brueckner@linux.ibm.com, nrb@linux.ibm.com, Ulrich.Weigand@de.ibm.com,
-        arnd@arndb.de, pbonzini@redhat.com
-Cc: linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev,
-        linux-kernel@vger.kernel.org, kvm@vger.kernel.org,
-        linux-s390@vger.kernel.org, Steffen Eiden <seiden@linux.ibm.com>
-Subject: [PATCH] arm64: Remove unused gicv5 include
-Date: Fri,  4 Dec 2026 13:59:45 +0100
-Message-ID: <20261204125945.4088167-1-seiden@linux.ibm.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261127-sysreg-v4-6-a6318d18aab5@linux.ibm.com>
-References: <20261127-sysreg-v4-6-a6318d18aab5@linux.ibm.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wOlkLkvT
+X-Envelope-To: kvmarm@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=fGCcfr2MmNTQH1tJdOsnZpFbuvJwhokqWtvqGvVprBM=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796389884; v=1; x=1796994684;
+ b=wOlkLkvT51aTq+rR1qhCt3LDEaW9046YmR0zf1JrzeCgGb60SMWdPmz9i9oSEDBAxTpmkVXr
+ Rl2AdmRfqzM4pYUCrkPfCxEEHZFUMmMrVof7WBqFuiteZ5uP7ena5wv1njveiUvXeF/WpBOHIcW
+ 4fxFn+wyeNJqOyYITI/9gTW8=
+X-Envelope-To: kvmarm@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id b717c4eee06c57aa;
+	Fri, 04 Dec 2026 13:11:23 +0000
+X-Mizu-Trace-ID: b717c4eee06c57aa
+X-Migadu-Flow: FLOW_OUT
+Received: by mail-lf1-f53.google.com with SMTP id 2adb3069b0e04-5c00d7ac49dso6397e87.1
+        for <kvmarm@lists.linux.dev>; Fri, 04 Dec 2026 05:11:20 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHRKUvWy6SFcwTt/vucGc6vFaB4ikpYbKoZBOF2WzzvHoWn7E/KX9ql+HKGiesG1j06gO0BR1c=@lists.linux.dev
+X-Gm-Message-State: APuU4Z+Yun3r9wD6uQffCYRtEK9ItiSVDkOHxvy/su30xo3XbXUG7dL+
+	V5Yh/CsJQoCwIkk+2G/NKqo8NghqJotRU6n8kwwRo1TqvQ3EgcCfezD+/EgDsKkexnghpXyXsHU
+	aAvNgdW84Tz9YQcXs43ft48KZJZ1ENISF9lmWSFuv
+X-Received: by 2002:a05:6512:3ca7:b0:5c1:4bd2:df42 with SMTP id
+ 2adb3069b0e04-5c3853721e4mr81999e87.12.1796389880016; Fri, 04 Dec 2026
+ 05:11:20 -0800 (PST)
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -101,69 +66,45 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-ORIG-GUID: -_OuRuB4twJoh3f4VIOWHoYrgkI2L3mA
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA1MCBTYWx0ZWRfX5eh1AxXjjiSW
- ZSxBVovIylbqoVfS54uGrABk0EHR6ckgXB5y/2CrgIstTzj7H2PrrDcELbg3t+lMu13LU59RCS1
- lpqC8ZTO200rNNd0XKikdl4SsNP/RaQ=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA1MCBTYWx0ZWRfX/+E3sL4NPXBy
- w95/YSVLBINec3q/sE2anImFgqHd2s+zdLGHSgVmsf95tE6V4c8WRO4deiE88/OANsRqlv7XsAC
- VIBEJz8xAfw8vUO4RVb+atw0JgJBpyhRcGd5HjWNTG5f8gINIedtHfbHC51a5x4JPAWnVr+WsIN
- +r03xhSnYmS1h8GAP2tCBuot+Y5cAHo2IiAjl7KfKPjnl57xXWW6K7YxB3v95wnSkB0EXge2m2e
- 1V2gH2WxHqJMM6d+j7edowYVE0p14A2c+ozvi/3zjGikLvM1dsHJCdxfgajlvv+1lGh6xIGniik
- Aom1Dz9x26D8kknVSZCVHuDz0Tiy1As1auVGsnwa3mtzZStW7r/EDImkWVQ75IQNZt7AkfFG5rA
- kOc/TgSJW/MHc6l2x0XwSHVnw9qOfJJFCNAWRwvbH5Ukv9G6U/SYMejt5AT9AyW91ucXs3a61Cs
- H4Qlt7SoSJElJTOPDxg==
-X-Authority-Analysis: v=2.4 cv=PaJqFShd c=1 sm=1 tr=0 ts=6b12b947 cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=RzCfie-kr_QcCd8fBx8p:22 a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8
- a=00yBYZWjQOwLG7g3P7QA:9
-X-Proofpoint-GUID: -_OuRuB4twJoh3f4VIOWHoYrgkI2L3mA
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-04_02,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 priorityscore=1501 lowpriorityscore=0 suspectscore=0
- malwarescore=0 phishscore=0 bulkscore=0 adultscore=0 clxscore=1015
- impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612040050
+References: <20261125-james-kvm-pin-pmu-test-v1-1-c3ce989233fb@linaro.org>
+In-Reply-To: <20261125-james-kvm-pin-pmu-test-v1-1-c3ce989233fb@linaro.org>
+From: Fuad Tabba <fuad.tabba@linux.dev>
+Date: Fri, 4 Dec 2026 13:10:43 +0000
+X-Gmail-Original-Message-ID: <CA+EHjTzc_jW==ohAmGCt4kmrOf7dNc=SRhdD_KJankubgT-PEA@mail.gmail.com>
+X-Gm-Features: Aa3M54oOlvjyX_6YimEqw110pXHtJsxhj58J0L4xE4wVuC-7MRa3LKOjiZw2Q20
+Message-ID: <CA+EHjTzc_jW==ohAmGCt4kmrOf7dNc=SRhdD_KJankubgT-PEA@mail.gmail.com>
+Subject: Re: [PATCH] KVM: arm64: selftests: Pin vpmu_counter_access to one CPU
+To: James Clark <james.clark@linaro.org>
+Cc: Leo Yan <leo.yan@arm.com>, Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, 
+	Joey Gouly <joey.gouly@arm.com>, Steffen Eiden <seiden@linux.ibm.com>, 
+	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
+	Paolo Bonzini <pbonzini@redhat.com>, Sean Christopherson <seanjc@google.com>, Shuah Khan <shuah@kernel.org>, 
+	Colton Lewis <coltonlewis@google.com>, linux-arm-kernel@lists.infradead.org, 
+	kvmarm@lists.linux.dev, kvm@vger.kernel.org, linux-kselftest@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-The removed include was not used anyways and hinders s390 to include
-this header.
+On Wed, 25 Nov 2026 at 15:36, James Clark <james.clark@linaro.org> wrote:
+>
+> The vpmu_counter_access test reads the maximum PMCR_EL0.N from one VM
+> and then creates new VMs for each number of counters up to that limit.
+> If the test migrates between CPU types the limit may not be valid for
+> the new VM which causes:
+>
+>   ==== Test Assertion Failure ====
+>     arm64/vpmu_counter_access.c:483: !ret
+>     pid=9165 tid=9165 errno=22 - Invalid argument
+>   ...
+>     KVM_SET_DEVICE_ATTR failed, rc: -1 errno: 22 (Invalid argument)
+>
+> For example on a Radxa Orion O6 with 20 counters on the big cores and 6
+> on the little cores, this happens on most runs.
+>
+> Fix it by pinning the test to the CPU that it starts on before any VMs
+> are created.
+>
+> Signed-off-by: James Clark <james.clark@linaro.org>
 
-Suggested-by: Marc Zyngier <maz@kernel.org>
-Signed-off-by: Steffen Eiden <seiden@linux.ibm.com>
----
+Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
 
-Fixing up the picked patch [1] as per Marcs suggestion.
-
-based on kvm-arm64/sysregs-s390
-
-	Steffen
-[1] https://lore.kernel.org/all/20261127-sysreg-v4-6-a6318d18aab5@linux.ibm.com
----
- include/kvm/arm_arch_timer.h | 5 -----
- 1 file changed, 5 deletions(-)
-
-diff --git a/include/kvm/arm_arch_timer.h b/include/kvm/arm_arch_timer.h
-index dcffad87b88f..6d8aa34ba78e 100644
---- a/include/kvm/arm_arch_timer.h
-+++ b/include/kvm/arm_arch_timer.h
-@@ -10,11 +10,6 @@
- #include <linux/clocksource.h>
- #include <linux/hrtimer.h>
- 
--/* no GICv5 for s390 */
--#ifndef __s390__
--#include <linux/irqchip/arm-gic-v5.h>
--#endif /* !__s390__ */
--
- enum kvm_arch_timers {
- 	TIMER_PTIMER,
- 	TIMER_VTIMER,
--- 
-2.56.1
-
+Cheers,
+/fuad
