@@ -1,92 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=139.138.36.225
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796398369;
-	b=3V4vhc7E0oviC7+prKQAgvQ3utaFH+dV0T3YUPiI0kyAbAgaM70qMKLLfZKNEAA2RynR
-	 A7XrkHKQ8DFCsYLZM+hwPTgU+lsZAtqjDR7RfFoZX+xaKLMzmJopRf+E/oht6PE36OhK0
-	 pkzrIzY/Obbg1SACGrFNvK0rY0ToadjGybgnKwUW0T36awtYcpRH0OZQIZJK84uJAaRxZ
-	 EVTSZRsiOrQN5G+eQ9eIispjn9v86rpI5K9CQmzNvMyWpgTYr/fY5V8jHWFIfjPcUmNWR
-	 MEu7T9EI0FQjXYw7X719oF85sR3Q1uiXok4xaHj1HiQBqlumIv/LmxfvsAsiZcYRCww==
+	t=1796398580;
+	b=lGouTUJRchNGaUKZljR6p29+nU13C1C09pBhOzhehYp563Mr9fPgaLqw+njyvofHL5v2
+	 RWtovXvGIHeRMlR+DH95YRCrJEFKVhd7a4Q+Z/rbYrcsl0POe+Hfv38L0PNAdJ4UueeJs
+	 jODg06xSzd9zmqMIJPBzrRJPFaTJSmauxuYMv/2etV7MryFIDcIEVgMAdikoBg9qmDfke
+	 Cs2HB3PgRfU5ktM2xlHCtMIka+8pbMkOsf4CjjXL8EpzLLCeSxbLA5tZrqYDdE8qauTrb
+	 UjSFMLbCStq2lHTkd81XieMBOpL18N6Hbic+JCjB8VzSIpBKMXZVw53iQA7ljTYaflw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796398369;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:Received:Received:Received:Date:
-	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=2aSgOy7W8TbMb0StW7pQbeCT7Aruuh3sx7aNg6Dmq3k=;
-	b=AQXMrJFjoJGez9xjH4nomdjiN7V5VtAVFjZHY73tblFR9IR/2j+4VHxG47Mi28d7X5g4
-	 mNWqOFCRlksqDdth+H/M9gowc24uox8o8SrfOJL/0HcCil6qfV0qNxtjjw8+QO0Aw86gj
-	 Oi85gJseq+0NGIUfvPeT/YAp0U2Pxyrh+PSg3Crw3umcfbq3CxnA6GSXuEHtuQV/1Xo8H
-	 xY4982u6f6sObKlUN+ucG7Q3UByJ4/kqTLYGC7pkW+eRT7LWi71yXixVCQiW5/8FfosLF
-	 CvOOxzcj0ak01lB4R+7XNB3mtzBamcu5omt11XC7ggu5Cb5LiBqEg/jSoI+Vwux9fIQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796398580;
+	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:
+	 X-SA-Exim-Mail-From:X-SA-Exim-Scanned;
+	bh=v/pIlC5ID7zKdnqwjgIg93OPHOrnI+C+37tXr/KResI=;
+	b=QGFC+X19C/NtJIWdE3+EymaNqtuPXahutBcF3BIuQ+EokFzrUqs8b3S+tZNrvtcNH6+d
+	 wk8vPI+BNMuXYwu0U7xm9EUibuqQ4syesk0RnpAIuI9jRdPIk6l3K44AE26AusHZ45Tfq
+	 sMjWdu9uRyirwXrLYafTLGVJDktg2B4vnb5PktyFP9RutW/aK9gGb9Vmi4yJt2to5yVBJ
+	 9ULkyhTLjqyqLBMA6u8I63+kDXLqMKZuAFbOWhuZrNsO74Xnl653zcIxwdp9q7uqnrHRI
+	 4MKwuPHp9lK1a1P4yR0mxka5hkwmDfsdvIVnlMEMg4iD39uoGVS9GklqRIAnbmf4nCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fujitsu.com;
-	spf=pass smtp.mailfrom=fujitsu.com;
-	dkim=pass header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=fSLut4kx;
-	arc=none smtp.remote-ip=139.138.36.225
-Received: from esa10.hc1455-7.c3s2.iphmx.com (esa10.hc1455-7.c3s2.iphmx.com [139.138.36.225])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ASkWemd+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4BA0606A322;
-	Fri,  4 Dec 2026 15:32:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4BA0606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=fujitsu.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fujitsu.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0206606A322;
+	Fri,  4 Dec 2026 15:36:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=fSLut4kx
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
-  d=fujitsu.com; i=@fujitsu.com; q=dns/txt; s=fj2;
-  t=1796398377; x=1827934377;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=JWgXC7v1jE897XlWF5dq9+lXq+Td95C82Qc8j8esiDQ=;
-  b=fSLut4kxbG+g9C5Ln/+CPa0/pwK5ZC5t5ds+Eonv1VFbNcYLfkC4ExsH
-   sAZeIwUYTHx+j0mfVexlMhTJgYNx6RhKUbJnNplR8BhSwEyRkxF2OZ/RB
-   Hsw1wqQfVwaUaJUYZV5GwoOkVTv3nYqoFJwH6kXq61jSb7GcuYiHHf9G7
-   sZMmAL7RAyykSSmxcwf4y7IpCwa+Vlc0UvVs4f6Tc7iRUUuZhw/arwrte
-   BUZRXB6Si+GHZrqHxX1Dr2ViNP0Zqphvvzam8vU/X/VrPFCPhMxSDTELY
-   nc2ug2wejYirYVMIkdB+sLS6yxTo8hyVKUa4wYSYhH3kEvnScZenm4D7d
-   w==;
-X-CSE-ConnectionGUID: X/+v01BqSveNnLcVffL85Q==
-X-CSE-MsgGUID: b4LgYG7vTMikPzocTsmitw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="250465185"
-X-IronPort-AV: E=Sophos;i="6.29,78,1794841200"; 
-   d="scan'208";a="250465185"
-Received: from gmgwuk01.global.fujitsu.com ([172.187.114.235])
-  by esa10.hc1455-7.c3s2.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 05 Dec 2026 00:32:49 +0900
-Received: from az2uksmgm2.o.css.fujitsu.com (unknown [10.151.22.199])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by gmgwuk01.global.fujitsu.com (Postfix) with ESMTPS id E361482146C;
-	Fri,  4 Dec 2026 15:32:40 +0000 (UTC)
-Received: from az2nlsmom4.fujitsu.com (unknown [10.150.26.201])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by az2uksmgm2.o.css.fujitsu.com (Postfix) with ESMTPS id A22101801FDA;
-	Fri,  4 Dec 2026 15:32:40 +0000 (UTC)
-Received: from FCCLS0092175.localdomain (unknown [10.9.23.61])
-	by az2nlsmom4.fujitsu.com (Postfix) with SMTP id 9866C201F3AC;
-	Fri,  4 Dec 2026 15:32:31 +0000 (UTC)
-Date: Sat, 5 Dec 2026 00:32:23 +0900
-From: Kohei Enju <enju.kohei@fujitsu.com>
-To: Steven Price <steven.price@arm.com>
-Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev, 
-	Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>, Will Deacon <will@kernel.org>, 
-	James Morse <james.morse@arm.com>, Oliver Upton <oliver.upton@linux.dev>, 
-	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, Joey Gouly <joey.gouly@arm.com>, 
-	Alexandru Elisei <alexandru.elisei@arm.com>, Christoffer Dall <christoffer.dall@arm.com>, 
-	Fuad Tabba <tabba@google.com>, linux-coco@lists.linux.dev, 
-	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>, Gavin Shan <gshan@redhat.com>, 
-	Shanker Donthineni <sdonthineni@nvidia.com>, Alper Gun <alpergun@google.com>, 
-	"Aneesh Kumar K . V" <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>, 
-	Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com, Lorenzo Pieralisi <lpieralisi@kernel.org>
-Subject: Re: [PATCH v6 10/11] KVM: arm64: CCA: Support runtime faulting of
- memory
-Message-ID: <axLa231LNq3xPN1Z@FCCLS0092175.localdomain>
-References: <20261204115725.45272-1-steven.price@arm.com>
- <20261204115725.45272-11-steven.price@arm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ASkWemd+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99AD81F0092C;
+	Fri,  4 Dec 2026 15:36:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796398580;
+	bh=v/pIlC5ID7zKdnqwjgIg93OPHOrnI+C+37tXr/KResI=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=ASkWemd+YvLMHmjOvtfdsabOtgEbOtHXfMr6ted6dq9WUAJ4VFy7uLfMy5uB5JjYv
+	 2xfzNqniVNhkeeO4sHW6EQTFvuNMZUjS5Zxt5/lQ9rjPOjYgRqIxiI5llucbAEc2q9
+	 7cQpT82dv04q25b4BnljCsM56t7fqrFNHpBpIIPcinOESpANKTDOLt/O3fNkRK9uvn
+	 1x/QGNuVZRyUgURXJZpqR+TTSP3PpYBZkdnhQB6EYR1DnuVgpi9Ke52ICBP0NGFNvd
+	 DHXbLw9mXoD+KnVGNSHFuwgz2wbuoAI2r6Z/FTo08oR5VP7k6vqYLFKJ9/mm+OZQUe
+	 V/GnrPlgB88Aw==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=valley-girl.lan)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xZVKc-00000007BHq-3F96;
+	Fri, 04 Dec 2026 15:36:18 +0000
+From: Marc Zyngier <maz@kernel.org>
+To: kvmarm@lists.linux.dev,
+	kvm@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	Marc Zyngier <maz@kernel.org>
+Cc: Steffen Eiden <seiden@linux.ibm.com>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Oliver Upton <oupton@kernel.org>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Dan Carpenter <dan@pereq.eu>,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] KVM: arm64: nv: Upgrade sub-page TTL hint to maximum size
+Date: Fri,  4 Dec 2026 15:36:11 +0000
+Message-ID: <179639847298.1420428.11091104148713749935.b4-ty@b4>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261123182312.4842-1-maz@kernel.org>
+References: <20261123182312.4842-1-maz@kernel.org>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -96,48 +75,35 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261204115725.45272-11-steven.price@arm.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: kvmarm@lists.linux.dev, kvm@vger.kernel.org, linux-arm-kernel@lists.infradead.org, maz@kernel.org, seiden@linux.ibm.com, joey.gouly@arm.com, suzuki.poulose@arm.com, oupton@kernel.org, yuzenghui@huawei.com, fuad.tabba@linux.dev, dan@pereq.eu, stable@vger.kernel.org
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-On 12/04 11:57, Steven Price wrote:
-> At runtime, if the realm guest accesses an IPA without a stage-2
-> mapping, then KVM fixes up the stage-2 mapping for the backing memory.
+On Mon, 23 Nov 2026 18:23:12 +0000, Marc Zyngier wrote:
+> Should a guest be slightly foolish and submit a S2 TLBI with a TTL hint
+> that describe a base granule size smaller than the host's page size,
+> we take the resulting size at face value and feed it to the S2 unmapping
+> code. Which legitimately screams about something not being page-aligned.
 > 
-> For memory in the lower (protected) region of IPA, verify that the
-> corresponding guest_memfd page is private before delegating to the RMM.
-> The RMM then maps the delegated page into the Realm.
+> The architecture allows us to drop the TLBI on the floor, as we don't
+> support a S2 granule size smaller than the host's page size. But it turns
+> out that doing so is proving pretty hard (we call compute_tlb_inval_range
+> from a number of places, none of which is amenable to an early out).
 > 
-> For memory in the upper (shared) IPA region, map the backing page as
-> non-secure memory. Check that a guest_memfd page is shared when the
-> fault uses guest_memfd; ordinary userspace-backed memslots can only be
-> mapped at unprotected IPAs and follow the normal user memory fault path.
-> 
-> If the fault IPA and guest_memfd attributes disagree then exit to
-> userspace with KVM_EXIT_MEMORY_FAULT so the VMM can perform the required
-> conversion. If a shared IPA has no memslot, KVM follows the existing
-> MMIO or abort-injection path. The latter can result in injecting a SEA
-> to the guest.
-> 
-> Realm faults may need to create RTTs, including when updating a
-> mapping after a permission fault. Take the write side of mmu_lock
-> and top up the MMU cache for these faults. Do not pre-fault Realm
-> memory.
+> [...]
 
-Hello Steve,
+Applied to fixes, thanks!
 
-Not a review comment, but just a question for clarification.
+[1/1] KVM: arm64: nv: Upgrade sub-page TTL hint to maximum size
+      commit: 8980b5ce58246e7663ac73f1ae73492da1b6d554
 
-My understanding is that this series and the following ones aim to
-provide basic CCA/KVM functionality, leaving out optional features for
-the initial upstream support.
+Cheers,
 
-I've been looking into supporting pre-faulting for CCA/KVM in the
-future, and I'm not aware of any architectural blockers.
+	M.
+-- 
+Without deviation from the norm, progress is not possible.
 
-Are you aware of any potential blockers or limitations that might
-prevent us from supporting pre-faulting in the future, or is it simply
-being left out for now as an *optional* feature, as I assume?
 
-Thanks,
-Kohei
