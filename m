@@ -1,78 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.221
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381363;
-	b=UJe4nWXUAPwIUR1IRaNeMvU9j4+ykIpsVxjcqXOfIk4FEqxtPQbhPPJki9I3GaXSIkH1
-	 1SutYT4fMEXEYkFKN4apmBA6EiYaZgXDe0fwBbLx+Iqb9zM6Wv1H1H0PYFDAh/EwcgUAK
-	 ED9YH2Z5SzItUmTTiVNgxTkFDXFR5ztQmAvprtvgpzV/Nb38eaW6WlYtA/KnsULORPRei
-	 Pj4DlAmYEuOV+AI3OyFO5e8CEr8zpvxjQplctsJzaV/6LRUSLk362vJ99CbRFiNExX9AQ
-	 gEJXQSO8yvsFq0tID3IL+0HuftSHByxFC1ceV+op+W5KLKffWzXf7W8z5uy2/cxPC/Q==
+	t=1796381885;
+	b=cfzcCyS18ri2sovichj3bWZbdBvRqv0g8NtkYOtn4LKjLvwyxZrGiPgsnrdvZUKYoooV
+	 N5Q3/fUC5LHrvxnlFQ5xSkqSjpTEMwXrOaZQxlaoop025+0Pwh3towlQLqYNj0i63WV3R
+	 WWh7T93ce2pgwmaqpz8xvD+mD0N3brlfCysSTU3E1rm9txELTkX1j1y7lmHxp/UsfgtGI
+	 Tved45N/w/JylPSi8V5e3vMlWUVKbH7zgh6bAuB4AscrnWh3IAcf+TMGD2k1uJGbesiX6
+	 dVLygmlWEE9yVbNTnpLrfzmlcJV4T1UD4zIacV2J1PjSLzGvI70lta70QkqLPwnIDIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381363;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=N3ZsOwOZRUBhP41WGsK1mRE2o+8kAOeRn5DcVV2byk4=;
-	b=O0zPR9TGkIkeC6/qA+ffr4Wxp5z6J/p35CYGlfAs6wtQCMX7RQdRAYDJpGc883DwXyVY
-	 pbjDQbYcFfF2M3nP9lD29VKkHIJ7Qnkuijiy8GrTFXDoS83UV5/4yctA4kIx2qE5RTkP1
-	 VveqPyRrIxP41NgO3erEmF7q5q0zRaNv0+NWJwNEdxxYtWZeC4XEJmroSYwBbl5fJ6rts
-	 Y+qiFLwle/hblgC6uOhcaXe8FVV4MVxRoJCziZt+EoYT9Ahv6wCSKo80+WOccDYVB7fA5
-	 5lMop3CFEAPjdVv0ercKR+LDzZLWdE6HFv8tlkXx+u+fkoZn+g/qrR/DWqAh1Dn3wTg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381885;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:CC:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=+3TtBkhRwmY/3k1Si9GcTJrV5Wwb64OGVK04uCgH/Ro=;
+	b=3Bnlm99+X7Rmh3DytSLud1aRVYMQ1xxPt1MnSpws1kx9DZTEnbx1sQF2wh17a6UfafrU
+	 3BbzzJwxcqVDUqmXb3mqQ2Hf5aW4S9gJEGUu6uxq9WuKjElgHrkNw2i8x5f8JlYdumdDy
+	 7/2tVBKOJPEZ2WQ/SsNjAU8l+wOkEZHUI83md3rCV3SJ0+hYlgfrK1QQdctFv3LHbkacZ
+	 r2KNAPABDguE51f24gDqtosOl9oXdT54jJr4onyhx6U5nSMu0u9uoXB/2xYzMOF5ffwzy
+	 9E/N86sD3PoEz6RGXA0yHV+NL2qVb4ddxVmS1LAvb5bkWLSxkTc+qWyWrdN3JAan4dw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=dFMzFZos;
-	arc=none smtp.remote-ip=91.218.175.173
-Received: from mta0.migadu.com (out-173.mta0.migadu.com [91.218.175.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=Mve4yxZz;
+	arc=none smtp.remote-ip=113.46.200.221
+Received: from canpmsgout06.his.huawei.com (canpmsgout06.his.huawei.com [113.46.200.221])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D520F606A33E
-	for <kvmarm@lists.linux.dev>; Fri,  4 Dec 2026 10:49:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D520F606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48703606A32C
+	for <kvmarm@lists.linux.dev>; Fri,  4 Dec 2026 10:58:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48703606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=dFMzFZos
-X-Envelope-To: kvmarm@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=SN2zqarCNRMKSmPpveDMGcZLof9ja1hF9EfJsKYxAbM=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796381361; v=1; x=1796986161;
- b=dFMzFZosrKARSE90o834jBAGUO9isUAPznmrj5asbBQNkaAICkUkGBxd9eQd+yc3wCBH7XOh
- 3Ac8FGS694363wE2qiYohHcGwYoSlUstJWLl0PZ3Mk5J+8Vha5VHxG8ufstx7EsAHTLybM2iYsR
- lov1U+Y6AAUxJRhBEz4IkJcU=
-X-Envelope-To: kvmarm@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 13292667ff45b602;
-	Fri, 04 Dec 2026 10:49:20 +0000
-X-Mizu-Trace-ID: 13292667ff45b602
-X-Migadu-Flow: FLOW_OUT
-From: Fuad Tabba <fuad.tabba@linux.dev>
-To: Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>
-Cc: kvmarm@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	kvm@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Vincent Donnefort <vdonnefort@google.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Sean Christopherson <seanjc@google.com>,
-	Shuah Khan <shuah@kernel.org>,
-	James Clark <james.clark@linaro.org>,
-	Fuad Tabba <tabba@google.com>
-Subject: [PATCH 2/2] KVM: arm64: selftests: Test PMU counter overflow in vpmu_counter_access
-Date: Fri,  4 Dec 2026 10:49:11 +0000
-Message-ID: <20261204104911.2797512-3-fuad.tabba@linux.dev>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261204104911.2797512-1-fuad.tabba@linux.dev>
-References: <20261204104911.2797512-1-fuad.tabba@linux.dev>
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=Mve4yxZz
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=+3TtBkhRwmY/3k1Si9GcTJrV5Wwb64OGVK04uCgH/Ro=;
+	b=Mve4yxZzbjLjlN5lRzMTPOti8RgCIk4mjMHi/TWROPkGlt28W4sADu0zEygl1L5Cw4sP4OnL6
+	u8uziHe4pL+ZV1NZb/eM5GX4+qamR2irI9PByyXhQByZvVlMOO+EXszSIorNZEpFoq5r3+RUQEi
+	e22IADrs27notxT50p3OM2M=
+Received: from mail.maildlp.com (unknown [172.19.162.197])
+	by canpmsgout06.his.huawei.com (SkyGuard) with ESMTPS id 4jgpMk0ZX2zRhSV;
+	Fri,  4 Dec 2026 18:56:34 +0800 (CST)
+Received: from kwepemr100010.china.huawei.com (unknown [7.202.195.125])
+	by mail.maildlp.com (Postfix) with ESMTPS id 1356740579;
+	Fri,  4 Dec 2026 18:58:00 +0800 (CST)
+Received: from [10.67.120.103] (10.67.120.103) by
+ kwepemr100010.china.huawei.com (7.202.195.125) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.45; Fri, 4 Dec 2026 18:57:58 +0800
+Message-ID: <ca41596c-5784-4321-8673-748b83a0204e@huawei.com>
+Date: Fri, 4 Dec 2026 18:57:58 +0800
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -82,286 +62,294 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 13/15] KVM: arm64: Add HDBSS buffer size ioctl for
+ dirty-bitmap mode
+To: Leonardo Bras <leo.bras@arm.com>
+CC: <maz@kernel.org>, <oupton@kernel.org>, <catalin.marinas@arm.com>,
+	<will@kernel.org>, <corbet@lwn.net>, <pbonzini@redhat.com>,
+	<yuzenghui@huawei.com>, <wangzhou1@hisilicon.com>, <yangjinqian1@huawei.com>,
+	<caijian11@h-partners.com>, <liuyonglong@huawei.com>,
+	<tangchengchang@huawei.com>, <yezhenyu2@huawei.com>, <yubihong@huawei.com>,
+	<linuxarm@huawei.com>, <joey.gouly@arm.com>, <kvmarm@lists.linux.dev>,
+	<kvm@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+	<linux-kernel@vger.kernel.org>, <seiden@linux.ibm.com>,
+	<suzuki.poulose@arm.com>, <fuad.tabba@linux.dev>, <mark.rutland@arm.com>,
+	<seanjc@google.com>, <rdunlap@infradead.org>, <linux-doc@vger.kernel.org>,
+	<linux-kselftest@vger.kernel.org>, <skhan@linuxfoundation.org>
+References: <20260929103655.85107-1-zhengtian10@huawei.com>
+ <20260929103655.85107-14-zhengtian10@huawei.com> <auioRICO9Frhk-zT@LeoBrasDK>
+ <5a096cca-713a-4449-83dc-c763dc06c085@huawei.com>
+ <au30PSHX_UBIIx_Y@LeoBrasDK>
+ <0a0952f9-30b3-4799-b3fc-fb871a7f40d8@huawei.com>
+ <axGay9W103SJXo7S@LeoBrasDK>
+From: Tian Zheng <zhengtian10@huawei.com>
+In-Reply-To: <axGay9W103SJXo7S@LeoBrasDK>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: kwepems100002.china.huawei.com (7.221.188.206) To
+ kwepemr100010.china.huawei.com (7.202.195.125)
 
-The vpmu_counter_access test accesses the guest's PMU registers, but
-doesn't check what happens when a counter overflows.
 
-Add a case where the guest lets its cycle counter overflow, and check
-that it takes the PMU interrupt with the counter's bit set in
-PMOVSSET_EL0, whether it waits without trapping or traps in a loop. Do
-the same for a chained pair of event counters, where the high counter
-must also go up by one. With the cycle counter's interrupt disabled,
-check that the guest reads the bit as set and doesn't take the
-interrupt.
 
-Add a define for the PMU's interrupt number now that the guest uses it.
+On 12/4/2026 12:37 AM, Leonardo Bras wrote:
+> On Thu, Dec 03, 2026 at 12:56:57PM +0800, Tian Zheng wrote:
+>>
+>>
+>> On 11/6/2026 11:37 PM, Leonardo Bras wrote:
+>>> On Fri, Nov 06, 2026 at 06:27:27PM +0800, Tian Zheng wrote:
+>>>>
+>>>>
+>>>> On 11/2/2026 11:12 PM, Leonardo Bras wrote:
+>>>>> On Tue, Sep 29, 2026 at 06:36:53PM +0800, Tian Zheng wrote:
+>>>>>> In dirty-bitmap mode, a larger HDBSS buffer lets the guest dirty more
+>>>>>> pages between VM exits, at the cost of memory. The default of one page
+>>>>>> per vCPU is a reasonable starting point, so allow userspace to opt
+>>>>>> into a larger buffer via KVM_CAP_ARM_HDBSS_BUFFER_SIZE.
+>>>>>>
+>>>>>> The size is specified in bytes through KVM_ENABLE_CAP and must be a
+>>>>>> power of two in [PAGE_SIZE, SZ_2M]: the upper bound is the largest
+>>>>>> HDBSSBR_EL2.SZ encoding, and the power-of-two requirement matches the
+>>>>>> buddy allocator. It must be set before any vCPU is created: -EINVAL
+>>>>>> after vCPUs exist, -EBUSY if already set.
+>>>>>>
+>>>>>> The capability is rejected in dirty-ring mode, where the size is
+>>>>>> pinned by kvm_arch_dirty_ring_size_updated().
+>>>>>>
+>>>>>> KVM_CHECK_EXTENSION returns the configured size for a VM, or SZ_2M
+>>>>>> when queried globally with a NULL kvm.
+>>>>>>
+>>>>>> Signed-off-by: Tian Zheng <zhengtian10@huawei.com>
+>>>>>> ---
+>>>>>>     arch/arm64/kvm/arm.c     | 34 ++++++++++++++++++++++++++++++++++
+>>>>>>     include/uapi/linux/kvm.h |  1 +
+>>>>>>     2 files changed, 35 insertions(+)
+>>>>>>
+>>>>>> diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
+>>>>>> index 5a7046acb62e..eadbf3a88d31 100644
+>>>>>> --- a/arch/arm64/kvm/arm.c
+>>>>>> +++ b/arch/arm64/kvm/arm.c
+>>>>>> @@ -19,6 +19,7 @@
+>>>>>>     #include <linux/kvm.h>
+>>>>>>     #include <linux/kvm_irqfd.h>
+>>>>>>     #include <linux/irqbypass.h>
+>>>>>> +#include <linux/log2.h>
+>>>>>>     #include <linux/sched/stat.h>
+>>>>>>     #include <linux/psci.h>
+>>>>>>     #include <trace/events/kvm.h>
+>>>>>> @@ -203,6 +204,31 @@ int kvm_vm_ioctl_enable_cap(struct kvm *kvm,
+>>>>>>     		r = 0;
+>>>>>>     		set_bit(KVM_ARCH_FLAG_EXIT_SEA, &kvm->arch.flags);
+>>>>>>     		break;
+>>>>>> +	case KVM_CAP_ARM_HDBSS_BUFFER_SIZE: {
+>>>>>> +		u64 size = cap->args[0];
+>>>>>> +
+>>>>>> +		if (!system_supports_hdbss())
+>>>>>> +			break;
+>>>>>> +		if (kvm->dirty_ring_size)
+>>>>>> +			break;
+>>>>>> +		if (size < KVM_ARM_HDBSS_DEFAULT_SIZE ||
+>>>>>> +		    size > KVM_ARM_HDBSS_MAX_SIZE)
+>>>>>> +			break;
+>>>>>> +		if (!is_power_of_2(size))
+>>>>>> +			break;
+>>>>>> +
+>>>>>> +		mutex_lock(&kvm->lock);
+>>>>>> +		if (kvm->created_vcpus) {
+>>>>>> +			r = -EINVAL;
+>>>>>> +		} else if (kvm->arch.hdbss_buffer_size) {
+>>>>>> +			r = -EBUSY;
+>>>>>> +		} else {
+>>>>>> +			kvm->arch.hdbss_buffer_size = size;
+>>>>>> +			r = 0;
+>>>>>> +		}
+>>>>>> +		mutex_unlock(&kvm->lock);
+>>>>>> +		break;
+>>>>>> +	}
+>>>>>>     	default:
+>>>>>>     		break;
+>>>>>>     	}
+>>>>>> @@ -500,6 +526,14 @@ int kvm_vm_ioctl_check_extension(struct kvm *kvm, long ext)
+>>>>>>     		else
+>>>>>>     			r = KVM_ARM_EAGER_SPLIT_CHUNK_SIZE_DEFAULT;
+>>>>>>     		break;
+>>>>>> +	case KVM_CAP_ARM_HDBSS_BUFFER_SIZE:
+>>>>>> +		if (!system_supports_hdbss())
+>>>>>> +			r = 0;
+>>>>>> +		else if (kvm)
+>>>>>> +			r = kvm->arch.hdbss_buffer_size ?: KVM_ARM_HDBSS_DEFAULT_SIZE;
+>>>>>
+>>>>> This whole thing of allowing hdbss_buf_size to be set only once makes
+>>>>> everything more complex. Why do we have this limitation again?
+>>>>>
+>>
+>> Hi Leo,
+>>
+>> I'll drop the -EBUSY gate on hdbss_buffer_size:
+>>
+>> ```
+>> +		} else if (kvm->arch.hdbss_buffer_size) {
+>> +			r = -EBUSY;
+>> ```
+>>
+>> On the ioctl design itself, I have two points: one on freeing the buffers,
+>> one on when the size can change.
+>>
+>> **when to free the buffers:**
+>>
+>> I will free at vCPU destroy only, which means the buffers live from the
+>> first enable until the vCPU is destroyed.
+> 
+> If that's the case, changing buffer size should return error after the
+> buffer is allocated, if the set value != from current.
+> 
 
-Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
----
- .../selftests/kvm/arm64/vpmu_counter_access.c | 214 +++++++++++++++++-
- 1 file changed, 213 insertions(+), 1 deletion(-)
+Yes.
 
-diff --git a/tools/testing/selftests/kvm/arm64/vpmu_counter_access.c b/tools/testing/selftests/kvm/arm64/vpmu_counter_access.c
-index 22223395969e0..57e2f39863767 100644
---- a/tools/testing/selftests/kvm/arm64/vpmu_counter_access.c
-+++ b/tools/testing/selftests/kvm/arm64/vpmu_counter_access.c
-@@ -10,14 +10,18 @@
-  * other counters.
-  * It also checks if the userspace accesses to the PMU regsisters honor the
-  * PMCR.N value that's set for the guest.
-+ * Finally, it checks the overflow status and interrupt on a counter overflow.
-  * This test runs only when KVM_CAP_ARM_PMU_V3 is supported on the host.
-  */
-+#include <arch_timer.h>
-+#include <gic.h>
- #include <kvm_util.h>
- #include <processor.h>
- #include <test_util.h>
- #include <vgic.h>
- #include <perf/arm_pmuv3.h>
- #include <linux/bitfield.h>
-+#include <linux/psci.h>
- 
- /* The max number of the PMU event counters (excluding the cycle counter) */
- #define ARMV8_PMU_MAX_GENERAL_COUNTERS	(ARMV8_PMU_MAX_COUNTERS - 1)
-@@ -25,6 +29,9 @@
- /* The cycle counter bit position that's common among the PMU registers */
- #define ARMV8_PMU_CYCLE_IDX		31
- 
-+/* The PPI that the PMU interrupt is delivered on */
-+#define PMU_IRQ				23
-+
- struct vpmu_vm {
- 	struct kvm_vm *vm;
- 	struct kvm_vcpu *vcpu;
-@@ -403,7 +410,7 @@ static void create_vpmu_vm(void *guest_code)
- {
- 	struct kvm_vcpu_init init;
- 	u8 pmuver, ec;
--	u64 dfr0, irq = 23;
-+	u64 dfr0, irq = PMU_IRQ;
- 	struct kvm_device_attr irq_attr = {
- 		.group = KVM_ARM_VCPU_PMU_V3_CTRL,
- 		.attr = KVM_ARM_VCPU_PMU_V3_IRQ,
-@@ -596,6 +603,209 @@ static void run_error_test(u64 pmcr_n)
- 	destroy_vpmu_vm();
- }
- 
-+#define CYCLE_COUNTER		BIT(ARMV8_PMU_CYCLE_IDX)
-+#define CHAIN_LOW		BIT(0)
-+#define CHAIN_HIGH		BIT(1)
-+
-+#define NR_OVERFLOWS		8
-+#define CYCLES_TO_OVERFLOW	100000
-+#define OVERFLOW_TIMEOUT_MS	2000
-+
-+enum overflow_wait {
-+	/* The guest doesn't trap, so it exits on the overflow interrupt. */
-+	WAIT_QUIET,
-+	WAIT_TRAPPING,
-+};
-+
-+static u64 irq_count, irq_ovs;
-+
-+static void guest_irq_handler(struct ex_regs *regs)
-+{
-+	unsigned int intid = gic_get_and_ack_irq();
-+
-+	if (intid == PMU_IRQ) {
-+		WRITE_ONCE(irq_ovs, read_sysreg(pmovsclr_el0));
-+		WRITE_ONCE(irq_count, READ_ONCE(irq_count) + 1);
-+
-+		write_sysreg(CYCLE_COUNTER | CHAIN_LOW | CHAIN_HIGH, pmovsclr_el0);
-+		isb();
-+	}
-+
-+	gic_set_eoi(intid);
-+}
-+
-+static void overflow_stop(u64 counters)
-+{
-+	write_sysreg(counters, pmcntenclr_el0);
-+	write_sysreg(counters, pmintenclr_el1);
-+	write_sysreg(counters, pmovsclr_el0);
-+	isb();
-+}
-+
-+static void overflow_start(u64 counters, u64 irq_counter)
-+{
-+	WRITE_ONCE(irq_count, 0);
-+	WRITE_ONCE(irq_ovs, 0);
-+
-+	write_sysreg(irq_counter, pmintenset_el1);
-+	write_sysreg(counters, pmcntenset_el0);
-+	isb();
-+}
-+
-+static void wait_for_overflow(enum overflow_wait wait, u64 counter)
-+{
-+	u64 deadline = timer_get_cntct(VIRTUAL) + msec_to_cycles(OVERFLOW_TIMEOUT_MS);
-+	struct arm_smccc_res res;
-+
-+	while (!READ_ONCE(irq_count) && timer_get_cntct(VIRTUAL) < deadline) {
-+		if (wait == WAIT_TRAPPING)
-+			do_smccc(PSCI_0_2_FN_PSCI_VERSION, 0, 0, 0, 0, 0, 0, 0, &res);
-+	}
-+
-+	__GUEST_ASSERT(READ_ONCE(irq_count),
-+		       "No interrupt for the overflow of counter 0x%lx", counter);
-+	__GUEST_ASSERT(READ_ONCE(irq_ovs) & counter,
-+		       "Overflow interrupt for counter 0x%lx with PMOVSCLR_EL0 = 0x%lx",
-+		       counter, READ_ONCE(irq_ovs));
-+}
-+
-+static void test_cycle_counter_overflow(enum overflow_wait wait)
-+{
-+	int i;
-+
-+	for (i = 0; i < NR_OVERFLOWS; i++) {
-+		overflow_stop(CYCLE_COUNTER);
-+		write_sysreg(-CYCLES_TO_OVERFLOW, pmccntr_el0);
-+		overflow_start(CYCLE_COUNTER, CYCLE_COUNTER);
-+
-+		wait_for_overflow(wait, CYCLE_COUNTER);
-+	}
-+
-+	overflow_stop(CYCLE_COUNTER);
-+}
-+
-+static void test_overflow_irq_disabled(void)
-+{
-+	u64 deadline, ovs;
-+	int i;
-+
-+	for (i = 0; i < NR_OVERFLOWS; i++) {
-+		overflow_stop(CYCLE_COUNTER);
-+		write_sysreg(-CYCLES_TO_OVERFLOW, pmccntr_el0);
-+		overflow_start(CYCLE_COUNTER, 0);
-+
-+		deadline = timer_get_cntct(VIRTUAL) + msec_to_cycles(OVERFLOW_TIMEOUT_MS);
-+		do {
-+			ovs = read_sysreg(pmovsclr_el0);
-+		} while (!(ovs & CYCLE_COUNTER) && timer_get_cntct(VIRTUAL) < deadline);
-+
-+		/* The handler clears the status bit, so check for an interrupt first. */
-+		__GUEST_ASSERT(!READ_ONCE(irq_count),
-+			       "Overflow interrupt for the cycle counter with its interrupt disabled");
-+		__GUEST_ASSERT(ovs & CYCLE_COUNTER,
-+			       "No overflow status for the cycle counter with its interrupt disabled");
-+	}
-+
-+	overflow_stop(CYCLE_COUNTER);
-+}
-+
-+static void test_chained_counter_overflow(enum overflow_wait wait)
-+{
-+	u64 high;
-+	int i;
-+
-+	write_pmevtypern(0, ARMV8_PMU_INCLUDE_EL2 | ARMV8_PMUV3_PERFCTR_CPU_CYCLES);
-+	write_pmevtypern(1, ARMV8_PMUV3_PERFCTR_CHAIN);
-+
-+	for (i = 0; i < NR_OVERFLOWS; i++) {
-+		overflow_stop(CHAIN_LOW | CHAIN_HIGH);
-+		write_pmevcntrn(0, (u32)-CYCLES_TO_OVERFLOW);
-+		write_pmevcntrn(1, 0);
-+		overflow_start(CHAIN_LOW | CHAIN_HIGH, CHAIN_LOW);
-+
-+		wait_for_overflow(wait, CHAIN_LOW);
-+
-+		write_sysreg(CHAIN_LOW | CHAIN_HIGH, pmcntenclr_el0);
-+		isb();
-+		high = read_pmevcntrn(1);
-+		__GUEST_ASSERT(high == 1,
-+			       "Chained counter at %lu after one overflow of the counter below it",
-+			       high);
-+	}
-+
-+	overflow_stop(CHAIN_LOW | CHAIN_HIGH);
-+}
-+
-+static void guest_overflow_code(void)
-+{
-+	local_irq_disable();
-+	gic_init(GIC_V3, 1);
-+	gic_irq_enable(PMU_IRQ);
-+
-+	/* The bits for implemented counters are reset to UNKNOWN. */
-+	write_sysreg(~0ul, pmcntenclr_el0);
-+	write_sysreg(~0ul, pmintenclr_el1);
-+	write_sysreg(~0ul, pmovsclr_el0);
-+
-+	/* On a host with NV, the guest runs at EL2, where a counter doesn't count by default. */
-+	write_sysreg(ARMV8_PMU_INCLUDE_EL2, pmccfiltr_el0);
-+
-+	/* Leave PMCR_EL0.LP clear, since a counter chains only if it overflows at 32 bits. */
-+	write_sysreg(ARMV8_PMU_PMCR_E | ARMV8_PMU_PMCR_LC, pmcr_el0);
-+	isb();
-+	local_irq_enable();
-+
-+	test_cycle_counter_overflow(WAIT_QUIET);
-+	test_cycle_counter_overflow(WAIT_TRAPPING);
-+	test_overflow_irq_disabled();
-+
-+	if (get_pmcr_n(read_sysreg(pmcr_el0)) >= 2 &&
-+	    (read_sysreg(pmceid0_el0) & BIT(ARMV8_PMUV3_PERFCTR_CPU_CYCLES))) {
-+		test_chained_counter_overflow(WAIT_QUIET);
-+		test_chained_counter_overflow(WAIT_TRAPPING);
-+	} else {
-+		/* Tell the host that the chained counters weren't tested. */
-+		GUEST_SYNC(0);
-+	}
-+
-+	GUEST_DONE();
-+}
-+
-+/*
-+ * Create a guest with one vCPU, and check that it sees the overflow status for
-+ * each counter overflow, and takes the PMU interrupt only if it's enabled.
-+ */
-+static void run_overflow_test(void)
-+{
-+	struct kvm_vcpu *vcpu;
-+	struct ucall uc;
-+
-+	create_vpmu_vm(guest_overflow_code);
-+	vcpu = vpmu_vm.vcpu;
-+	vm_install_exception_handler(vpmu_vm.vm, VECTOR_IRQ_CURRENT, guest_irq_handler);
-+	vcpu_device_attr_set(vcpu, KVM_ARM_VCPU_PMU_V3_CTRL, KVM_ARM_VCPU_PMU_V3_INIT, NULL);
-+
-+	do {
-+		vcpu_run(vcpu);
-+
-+		switch (get_ucall(vcpu, &uc)) {
-+		case UCALL_ABORT:
-+			REPORT_GUEST_ASSERT(uc);
-+			break;
-+		case UCALL_SYNC:
-+			pr_info("Chained counter overflow not tested: needs two event counters and CPU_CYCLES\n");
-+			break;
-+		case UCALL_DONE:
-+			break;
-+		default:
-+			TEST_FAIL("Unknown ucall %lu", uc.cmd);
-+			break;
-+		}
-+	} while (uc.cmd != UCALL_DONE);
-+
-+	destroy_vpmu_vm();
-+}
-+
- /*
-  * Return the default number of implemented PMU event counters excluding
-  * the cycle counter (i.e. PMCR_EL0.N value) for the guest.
-@@ -639,5 +849,7 @@ int main(void)
- 	for (i = pmcr_n + 1; i < ARMV8_PMU_MAX_COUNTERS; i++)
- 		run_error_test(i);
- 
-+	run_overflow_test();
-+
- 	return 0;
- }
--- 
-2.47.3
+>>
+>> The alternative is freeing at disable, but the RELOAD request we send
+>> when disabling only guarantees that every vCPU has left the guest; the
+>> flush runs after the request IPI is acknowledged, so freeing right after
+>> the request returns would race an in-flight drain.
+> 
+> Wait.. reading your current patchset: when you receive the request, you
+> leave the guest and drain the HDBSS buffer. Then you reload stage2 to get
+> the updated VTCR_EL2. I don't see the in-flight drain happening here.
+> 
+> Could you please ellaborate?
+> 
+
+You're right that the drain completes before the RELOAD is processed. 
+The problem is that the disable path doesn't wait for the RELOAD to be 
+processed. kvm_make_all_cpus_request() returns at the IPI ack, which is 
+before the drain, so free happens while the drain is still in flight.
+
+```
+CPU 0                                CPU 3 (vCPU-1, in guest)
+----------------------------------   ------------------------------
+HDBSS off (shared VTCR)
+kick all vCPUs and wait
+
+                                      IPI arrives -> exits guest
+                                      IRQs re-enabled
+                                      ack_kick() runs here
+(1) wait returns <------------------
+
+free the HDBSS buffers
+(2) frees the pages                  drain the HDBSS buffer
+     ^ CPU 3 still reading -> UAF       (2) still running...
+
+                                      ...
+                                      process the request, reload
+                                      VTCR_EL2 (3) only here
+
+                                      enter guest
+```
+
+Which will cause UAF if we do so without a lock.
+
+>> Moving the drain
+>> ahead of the request-ack point would mean draining with interrupts
+>> disabled, which is milliseconds on a full buffer. So vCPU destroy is the
+>> simplest correct point.
+>>
+>>>>> I mean, if we want to restrict size changes after the first hdbss buffer
+>>>>> gets allocated, it makes sense, other than that, I would like to understand
+>>>>> the reason for that.
+>>>>>
+>>
+>> Based on the above freeing design, the second point is about when userspace
+>> is allowed to use this ioctl to configure the size.
+>>
+>> We adopt lazy allocation to save memory, which means the buffers are
+>> allocated at the first dirty-logging enable and freed only at vCPU
+>> destroy, so a VM that never migrates never allocates them. Given that,
+>> the remaining question is **when the size can be changed** (there are three
+>> methods):
+>>
+>> - Allow changes only before the first vCPU is created. The size is a setup
+>> parameter: no extra state, no races.
+>>
+>> - Allow changes any time before the first HDBSS enable. This needs a flag
+>> recording that the first enable happened, and the ioctl has to take the
+>> memslot lock to serialize against a concurrent enable.
+> 
+> If you always allocate the buffers for every vcpu at once, you can only
+> check if one of the vcpus has a non-NULL buffer. No need to have a
+> 'enabled' flag.
+> 
+
+Sure. If we end up going with option 2, we don't need a flag.
+
+>>
+>> - Allow changes any time HDBSS is off, even after an enable. This means
+>> freeing the old buffers from the ioctl: serialize against concurrent
+>> enables, drain in-flight exit-path drains, then free and let the next enable
+>> allocate at the new size.
+> 
+> If we opt to free buffers when we disable dirty-tracking, we could only
+> check if there is a buffer already, and then deny in this case.
+> 
+
+About this problem, please see my analysis below.
+
+>>
+>> I think the first two are reasonable. I'd also like to hear your opinion on
+>> this, and I'd really appreciate a reply whenever you get a chance.
+>>
+> 
+> I still did not get what is preventing us to free the buffer in dirty-track
+> disable. It should all be already flushed by the time we RELOAD_STAGE2.
+> 
+> (If the race is about actually freeing the buffer (not draining), we could
+> do that in the RELOAD_STAGE2, but I don't think it's needed.)
+> 
+> Thanks!
+> Leo
+
+If we want to avoid UAF, we should lock and wait for all vcpus finish 
+drain. The request wait only guarantees the IPI was acked, not that the 
+drain finished:
+
+```
+CPU 0 (disabling HDBSS)              CPU 3 (vCPU-1, in guest)
+       ----------------------------      -----------------------------
+
+       HDBSS off (shared VTCR)            running guest
+       kick all vCPUs, wait for           IPI arrives -> exits guest
+       the IPIs to be acked               mode = OUTSIDE_GUEST_MODE
+
+                                          [IRQs still off]
+                                          if (HDBSS has entries)
+                                              enter kvm->srcu       (1)
+                                          local_irq_enable()
+                                            IPI acknowledged  ----> wait 
+returns
+                                          drain the HDBSS buffer
+                                              (2) inside kvm->srcu
+                                          ...
+                                          leave kvm->srcu     ----> sync 
+done
+                                          process RELOAD,
+                                          VTCR_EL2 updated
+
+       synchronize_srcu(&kvm->srcu)
+       [waits for the last (2) to leave]
+       free the HDBSS buffers
+       (3) no readers left
+```
+
+So the UAF can be resolved, but only by adding synchronize_srcu() to the 
+disable path and moving the drain inside the SRCU section.
+
+So here are the three size-change options and how each would be implemented:
+
+1. Only before the first vCPU is created.
+2. Before the first HDBSS enable.
+3. Any time HDBSS is off.(Need lock)
+
+Is this explanation clear? And which of the three would you prefer?
+
+Thanks,
+Tian
 
