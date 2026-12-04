@@ -1,90 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.139.117
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796401841;
-	b=wDVQRGkbLK5+ff69vSR50Cr1d98IwSU/wb5fULOz4rw/av7OfONRTrn9UZcvbGd3+aGl
-	 cZQdItekmyAtSyUd5JkJNz9J/Ch0UPkOU+6wSlQ5RlNQXd4wPe/+JpPHlHmIKTJixxUkV
-	 Go9h7yB72yS5jYDm/aA0UN9titYJO2p0gPOGBwzcq96kQXptlCEec2TuHIQiAk8DVTEyb
-	 3R/IVJeWH7v8f4xpJdiStcxNHsFucj5jqGUZeksODFYlHgVsyhjHjWESbYSGIpjzgZ36/
-	 FUxLkiBAUg16Nwh+86EJmW/8Yoa6QVZwpdyxhkyDZbYWToo387u2+sIX6bCUqWa98dQ==
+	t=1796401882;
+	b=smMIzxfsRDgMxElyEeb5xkEyFGHBd9Bl+Sic8SfZublrUHFDAqob8KVgRxOgRgklocdO
+	 e7x/T0kcVwsKExB9MHR+f8yWqFOXA26RPvrqJ5HbGe7c5380r880uhSikVIoCM1ApI1fb
+	 1+fRX5XhBClAxh6k4VGC3MKunAWqjOx5paX7wR4Rbwh7f0FSPVXv5rcOHSa2erw2RLFru
+	 q4+kF9DmV7LzJfI0HTtcMKQ+JhjY+5WADE6GDOZeM7AMwno9gEatKKqnBrHszQYOngdoy
+	 BH/8NrTLG8PMChVDXqfXgyP4zFK25Cnhuk629rfCAgwWRfuHSoJJANDWdJjGa694V4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796401841;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:Received:Received:Received:Date:
-	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=UqgY/S/CII1hYd7eTHXkxoUDpPi6QdSqNRpJEbDwAmI=;
-	b=fncxI8I+iWYF5+eEHyAhQSeVESPtwBwgThEihqD+5nRT8pt8vs4ZA5TFerkoQiL6KXpg
-	 HTU8UDDbEZWhZGxIv0kIcNIfaJ/oY8m8sOnIZm9SJ1/moYkX9XH+68PV8E4m7rS3lhgL2
-	 Ml7/AdPfSQbjDl6YacRstDBDlXUzVvI970S5W1fM+vFzdOyM/l++evZnQMp5s+/N2G/64
-	 9tmA+xeGhVDwB3khYmJh437gR3BJuXj2YEIFKZZ/0BQT+kghqhdTArfYJJbTE8RojgnyE
-	 61/itOOd44yuiFOTIYHXqapImwbotu8DpH9VJzEoN9mpn47dmyNvPZL8LBQX5vPEKlA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796401882;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
+	 X-SA-Exim-Scanned;
+	bh=+PFQj2DEgPemIyXNe3yR8zTjltgZYYPzrSOUDtlZpZw=;
+	b=ipexBiT5VEVU5g6OLZMs6pCpu0FlaCF5kv7+rnsorcpmwixMtZZ8eiXCW5fkUlPgQGHT
+	 D6TT/Z3uecLi2k3Jjp9z751Spzq2G65JanQoyQDQXY+eBzhDNFesf2y2Wy6qK7Allfcg6
+	 Wf3LCFGScoGIQSM/qzV6mPgQLgOnhroaVpVtod99g/OO8B94+Y5tYLXfwJEkELzxCEP6D
+	 QEPFg2uk6Ga+H8R0OE9qT883GlAgrgY0RviEFHBFFD9fyawppx29ltJKSNlnG+uNnhJ/m
+	 ekD5l8m/yrvc3xpF6LKyLywBf4YCSSq8R8g0r8/56ZNMBLUMH8hV7ZvC7Df2K41dfcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fujitsu.com;
-	spf=pass smtp.mailfrom=fujitsu.com;
-	dkim=pass header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=re6VLkBo;
-	arc=none smtp.remote-ip=68.232.139.117
-Received: from esa4.hc1455-7.c3s2.iphmx.com (esa4.hc1455-7.c3s2.iphmx.com [68.232.139.117])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C97YsGLj;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0A30606A32C;
-	Fri,  4 Dec 2026 16:30:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0A30606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=fujitsu.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fujitsu.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EEA1606A322;
+	Fri,  4 Dec 2026 16:31:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=re6VLkBo
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
-  d=fujitsu.com; i=@fujitsu.com; q=dns/txt; s=fj2;
-  t=1796401841; x=1827937841;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=O9VCqfnqp1KR49/0ycSlL/UoyB79FAbUzfF8e5jGYow=;
-  b=re6VLkBoPYmqfjPCSEhT/K4OUvE6+VTvDs4gil/C8BkNxSW4CO2uUMk7
-   tHuUnC7G4LRtalNEtsuJjJEc/Xcau653zDRu2owB8RhcuIbE3dLyRdxYY
-   oP3VbgSPFuAdMflgLdjByb/Y7OHJUkS4Y3w46ndW4ZEDJQYnkUL8rmgIw
-   C1gxD8SS3aOz9PxsPj6t0i2pgt+EuzKqD681XxrQrdRjd034KM8gpeTLn
-   Z1M1YhUqYCPRBFnQoaAcWdVsHhj3KGnO115WHzHkvSdzQwVKwTWDtN8y6
-   SSY3vcmIHtSJbpIhtLZom+sjRJC+U9cNuzvNJ6flntr+zbTSHA58TQd+5
-   g==;
-X-CSE-ConnectionGUID: oVmM9CDxTUmZgUwySaUBSg==
-X-CSE-MsgGUID: 2fz7y6kpS96Q8eVvv90R/A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="263814081"
-X-IronPort-AV: E=Sophos;i="6.29,78,1794841200"; 
-   d="scan'208";a="263814081"
-Received: from gmgwuk01.global.fujitsu.com ([172.187.114.235])
-  by esa4.hc1455-7.c3s2.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 05 Dec 2026 01:30:39 +0900
-Received: from az2uksmgm4.o.css.fujitsu.com (unknown [10.151.22.201])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by gmgwuk01.global.fujitsu.com (Postfix) with ESMTPS id 18FCAC05C59;
-	Fri,  4 Dec 2026 16:30:39 +0000 (UTC)
-Received: from az2uksmom2.o.css.fujitsu.com (unknown [10.151.22.203])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by az2uksmgm4.o.css.fujitsu.com (Postfix) with ESMTPS id CA47A1400608;
-	Fri,  4 Dec 2026 16:30:38 +0000 (UTC)
-Received: from FCCLS0092175.localdomain (unknown [10.9.23.61])
-	by az2uksmom2.o.css.fujitsu.com (Postfix) with SMTP id 2319B14063A9;
-	Fri,  4 Dec 2026 16:30:30 +0000 (UTC)
-Date: Sat, 5 Dec 2026 01:30:22 +0900
-From: Kohei Enju <enju.kohei@fujitsu.com>
-To: Steven Price <steven.price@arm.com>
-Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev, 
-	Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>, Will Deacon <will@kernel.org>, 
-	James Morse <james.morse@arm.com>, Oliver Upton <oliver.upton@linux.dev>, 
-	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, Joey Gouly <joey.gouly@arm.com>, 
-	Alexandru Elisei <alexandru.elisei@arm.com>, Christoffer Dall <christoffer.dall@arm.com>, 
-	Fuad Tabba <tabba@google.com>, linux-coco@lists.linux.dev, 
-	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>, Gavin Shan <gshan@redhat.com>, 
-	Shanker Donthineni <sdonthineni@nvidia.com>, Alper Gun <alpergun@google.com>, 
-	"Aneesh Kumar K . V" <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>, 
-	Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com, Lorenzo Pieralisi <lpieralisi@kernel.org>
-Subject: Re: [PATCH v6 00/11] KVM: arm64: CCA: Prepare Realm memory management
-Message-ID: <axLnQQFSSNMOM03U@FCCLS0092175.localdomain>
-References: <20261204115725.45272-1-steven.price@arm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C97YsGLj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D53251F000C2;
+	Fri,  4 Dec 2026 16:31:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796401881;
+	bh=+PFQj2DEgPemIyXNe3yR8zTjltgZYYPzrSOUDtlZpZw=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=C97YsGLjLKg1/xqmfrfMvfodgf0EmLj+k6XfAgGppL1e6ZrV4NulNFuj9B3AkhEwf
+	 dgUDhNhrjZk9bIINghL6vsEvqEUU7reiX5mDCinqv2XoMm/Gn/IxFpKG6mtNAiLb9Y
+	 nD+/E3XsN+umOhUeDxu4EvmTygKWwAb9uLLmtSBEqBmy1Nj9Uc8yArMoqqT9IBMBr8
+	 O3eFmz4wStS/hmAYh5GzkyXnB1GBA7tN4QUWNXZZpz37gKLwgVJoJ4VhBklE/EiN67
+	 cc2vZs5EpqSkFww3GvcJ6IJheCSljPv2koaKMojl7SDc9iXjTsghmE/l6mlILZf8sL
+	 xh1Zj/+Z2TSJA==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xZWBr-00000007Cxq-3t6m;
+	Fri, 04 Dec 2026 16:31:20 +0000
+Date: Fri, 04 Dec 2026 16:31:19 +0000
+Message-ID: <86v759vwh4.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Justin He <Justin.He@arm.com>
+Cc: "sashiko-reviews@lists.linux.dev" <sashiko-reviews@lists.linux.dev>,
+	"kvmarm@lists.linux.dev" <kvmarm@lists.linux.dev>,
+	"kvm@vger.kernel.org"
+	<kvm@vger.kernel.org>,
+	Oliver Upton <oupton@kernel.org>,
+	nd <nd@arm.com>
+Subject: Re: [PATCH v4 4/4] KVM: arm64: nv: Allow the L1 VNCR page in cacheable PFNMAP memory
+In-Reply-To: <AS2PR08MB9786C24D66FE66C1F5CEF850F74A2@AS2PR08MB9786.eurprd08.prod.outlook.com>
+References: <20261203105805.165749-1-justin.he@arm.com>
+	<20261203105805.165749-5-justin.he@arm.com>
+	<sashiko-outbox-247659@kernel.org>
+	<AS2PR08MB97869313823395285097E872F74A2@AS2PR08MB9786.eurprd08.prod.outlook.com>
+	<86zeulwdgn.wl-maz@kernel.org>
+	<AS2PR08MB9786C24D66FE66C1F5CEF850F74A2@AS2PR08MB9786.eurprd08.prod.outlook.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -93,40 +76,69 @@ List-Subscribe: <mailto:kvmarm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261204115725.45272-1-steven.price@arm.com>
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: Justin.He@arm.com, sashiko-reviews@lists.linux.dev, kvmarm@lists.linux.dev, kvm@vger.kernel.org, oupton@kernel.org, nd@arm.com
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-On 12/04 11:57, Steven Price wrote:
-> This series adds the memory management plumbing for CCA, building on the
-> basic RMM support [1]. Thanks to everyone who reviewed and tested the
-> earlier versions.
+On Fri, 04 Dec 2026 11:34:36 +0000,
+Justin He <Justin.He@arm.com> wrote:
 > 
-> The patches introduce internal Realm VM state, prepare Realm stage-2
-> setup and teardown, and provide RTT mapping and invalidation helpers.
-> Realm memslots are restricted to the lower half of the IPA space because
-> the protected and shared halves alias each other. The final patch
-> connects the helpers to KVM's stage-2 MMU operations.
+> Hi Marc,
 > 
-> This is the memory management portion of the larger Realm host series.
-> Realm descriptor creation, REC entry and exit, activation, and the new
-> uAPI follow in the integration stack. This series alone does not enable
-> Realm creation.
+> [...]
+> > > > Thank you for your contribution! Sashiko AI review found 1 potential
+> > > > issue to consider:
+> > > > - [High] KVM: arm64: vncr_pfn_is_cacheable() checks VMA prot instead of
+> > > >   PTE prot
+> > > > --
+> > >
+> > > Make sense to me. Inspecting vma->vm_page_prot can indeed misclassify a
+> > > VM_PFNMAP mapping whose per-PTE attributes were overridden with
+> > > vmf_insert_pfn_prot().
+> > >
+> > > vncr_pfn_is_cacheable() will resolve the actual host PTE pgprot
+> > > via follow_pfnmap_start() and check it with kvm_pgprot_is_cacheable()
+> > > instead of relying on vma->vm_page_prot.
+> > >
+> > > I'll give it another day for any further comments before sending v5.
+> > 
+> > Honestly, I'm starting to question whether this is worth the
+> > complexity. I can see the appeal for memory that lives outside of the
+> > kernel's view, but having to deal with devices on the VNCR path is
+> > absolutely deadly.
 > 
-> The integration branch [2] includes Realm creation, REC entry and exit,
-> and the remaining host support on top of this series. The MM branch [3]
-> contains just this series.
+> Fair point. The goal is strictly cacheable memory outside the linear
+> map that the guest uses as RAM, not device MMIO, and I agree that
+> getting a device mapping wrong on the EL2 fixmap path is not
+> acceptable.
+> 
+> Let's drop patch 4 from this series so patches 1-3 (the fixmap offset
+> fix, the AF update SEA fix, and the selftest) can move forward on
+> their own. I'll send v5 with just those three patches if you agree.
 
-Hi Steve,
+I can take those first three patches right as they are, no need to resend.
 
-As usual, I've tested the v6 integration branch on our FUJITSU-MONAKA
-hardware and confirmed that a Realm VM booted successfully. I also
-tested it by building the Linux kernel inside the VM. No issues observed
-so far.
+> If we revisit non-linear-map cacheable RAM for VNCR later, would you
+> prefer an explicit opt-in from the backing memory (similar to
+> VM_MTE_ALLOWED) to rule out arbitrary devices, or should VNCR stay
+> restricted to memory with a linear map / struct page?
 
-For the series:
-Tested-by: Kohei Enju <enju.kohei@fujitsu.com>
+The issue is to distinguish RAM from devices when the only thing we
+have for that purpose is a userspace PTE and no notion of which is
+what. Do you see any reliable way to distinguish those? They are both
+flagged PTE_SPECIAL, but that's about it.
+
+I'm not sure what a new flag gives us, to be honest. Ideally, what I'd
+really want is a PTE bit saying "this is memory" or "this is a
+device".  But we only have the attributes for this, and I'm worried
+this is not enough...
 
 Thanks,
-Kohei
+
+	M.
+
+-- 
+Without deviation from the norm, progress is not possible.
