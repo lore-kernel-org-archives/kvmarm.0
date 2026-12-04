@@ -1,81 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.139.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383257;
-	b=0cTDmNAsuBuvP9BCjuvw62A947RSs0lN1CkdYychRkI+j4iWFyxE9NF/14rCn/bD2erK
-	 HIejQaHuXH4d1Or71zeohykaan0/Cugivjcl9dRDIcmKOFVMg7+bQfxEdAaw03mqAYgT6
-	 DJ/Y2Dths9r1JfmD8XloX3LrP5xxLAIkALyJPWbBvxPwkbUIIO65WAlDqCDS7WbK7Rjzs
-	 wIybUK2kXX4c7xmoCGSEpUiVQnvuDLd8QWiqsyJciN516X00vOII3oV7jh6SO+GDDD9+L
-	 zXVssZ2R17AyVVN92aZeCbACLtmI8ohrIANw9OYS5KKmf4Ub/5iWiWZxsfZNgN6n8yw==
+	t=1796383522;
+	b=LcJon+KLHegym59KQVH0GfTL2YgRVwV9hdSi7goy9+4M7P8vIitTd/nE8lZSEscjUxrN
+	 Nb6LTxcwTTbaG57MwUrby/MyeamZllG5Rcywmcon6itJG/02hTzdnmEn8Jt5E/lFwOr8M
+	 wFxJQ2dSX4KnRJIfFOsylt70pXUPky/G8Yz7Qo1eak8NwUppCqSbsxySmRK3OvBrRRtAy
+	 /n08uy4JVMNqLug5Ohtw2o1ufC0wS+X9Mk4dKyV0pSY8eJXCfyTe2Q21b1Tx9qea7XBdx
+	 qYm/U9Pq/Knr5xerZOuOFbpBWmabp71gNK4484uEdPbopCxhLSakyozvSS1NTGR3kOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383257;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=c8oAURR92OLNeT0zHFYfziPHMtRKindWwZuBd6OZ8io=;
-	b=GAMChQCNhszcPDY4pqtp+62W1Rh72gg2SzpgHeJc5R6juv/fdMzBWlRhZNM435uS/jGX
-	 z4hMfQc1x+6/m+q4jLZp0fHC/sRM+fypb5XlIBZbZVhezEcU/Yww8sUPIRPor8gYfDi5C
-	 S/SS6tp6QsW6o9MD2AzAwCTtVtJSP1hR73N4VB6sWuhR2OEPdY9MI93vtc634HaUEQN6R
-	 koU3Tj6oF/UMavV3G7CE/SNc8xxe7eTqRFBDVHn4J7cNtYPD6cJ8vYbCNKOuk6fO0w1R1
-	 dmVS5TaoLVFeBx2h0CMFz6ULu9J2vYMbpbdAWp0FZguWf9sV+2avp9kAbtgsfpVIG6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383522;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:Received:Received:Received:Date:
+	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=TCep6vRdhBauonk+acS32ihYZ53/qIj5yx2NKBJ3WQY=;
+	b=fumaZcg5s2P3loky+UVjncCfCBFWxCnRGHcWBJySoDAIqYbcBRagM+Y6KN2uoEn4pUZA
+	 nPpgVfEWwrVJ6LGRVj2mXqpiB7MEtnRJsYbAjfEwM9y8xPCoCfQ6kaBTZp53+1+M7T6VA
+	 ++yRvukXC3wbt9NdbE0aq/77jEO1VzKPkwWDO58m5GinFOVuzozfrLb+TzL3B28bV1WLY
+	 ESUIvqP36yfNtkNGBBBg9P+2j5FZXBZ5jdKxs0DsDPyQXC1mi2Pd6DHpnXdzUNuPMYeAm
+	 ieFp4ZC5BEtMgy7bFLXYU4eVkHFUE1RQ23A7dcWuRI9qXP/WSjERt8FQ+srjCX7rdjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=tcgBjSZg;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=fujitsu.com;
+	spf=pass smtp.mailfrom=fujitsu.com;
+	dkim=pass header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b="eBUaE/By";
+	arc=none smtp.remote-ip=68.232.139.139
+Received: from esa6.hc1455-7.c3s2.iphmx.com (esa6.hc1455-7.c3s2.iphmx.com [68.232.139.139])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47B87606A32C
-	for <kvmarm@lists.linux.dev>; Fri,  4 Dec 2026 11:20:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47B87606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DD5A606A322;
+	Fri,  4 Dec 2026 11:25:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DD5A606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=fujitsu.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fujitsu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=tcgBjSZg
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B45Yx4Q1275860;
-	Fri, 4 Dec 2026 11:20:36 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=c8oAUR
-	R92OLNeT0zHFYfziPHMtRKindWwZuBd6OZ8io=; b=tcgBjSZgquLrlXUUYcpJLv
-	CFBmVOpez7cTmIdk62tHHC0d2ShasKqMWFRi3HzVZlk7InuA6os8etjldlnvZpY1
-	ob5iEamyzxwUCqVGUO9n83YsaHlahWjFDEsIYBzdc9tr8hz+tuEtZNKyTvfSWYTH
-	CwrXvbYA7pSXjHUTz8Wlc8c5Yism8I3/nvqNrDFKxH15fp380mkXBfgLUafKvPVB
-	vBQ4wgoJFwxNWFqypLVSoMfXkrbqooUsooEVlsL3w6X1xy6b72ekT7zsj7+xAkvw
-	a73wkwqwRG8rEPkQqefEA1OfKJNVYKTCKhctqjtg3Q+SURE2xRRWa00IKIiC/erw
-	==
-Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jbqgg16mb-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 04 Dec 2026 11:20:36 +0000 (GMT)
-Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4BJJi41936692;
-	Fri, 4 Dec 2026 11:20:35 GMT
-Received: from smtprelay05.fra02v.mail.ibm.com ([9.218.2.225])
-	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jb5a1n2wd-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Fri, 04 Dec 2026 11:20:35 +0000 (GMT)
-Received: from smtpav05.fra02v.mail.ibm.com (smtpav05.fra02v.mail.ibm.com [10.20.54.104])
-	by smtprelay05.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B4BKQ9547448474
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 4 Dec 2026 11:20:26 GMT
-Received: from smtpav05.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id C714D2004B;
-	Fri,  4 Dec 2026 11:20:26 +0000 (GMT)
-Received: from smtpav05.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 38F3E20040;
-	Fri,  4 Dec 2026 11:20:26 +0000 (GMT)
-Received: from [9.68.16.159] (unknown [9.68.16.159])
-	by smtpav05.fra02v.mail.ibm.com (Postfix) with ESMTP;
-	Fri,  4 Dec 2026 11:20:26 +0000 (GMT)
-Message-ID: <3b865c31-1659-4d88-9d01-4de049b15643@linux.ibm.com>
-Date: Fri, 4 Dec 2026 12:20:25 +0100
+	dkim=pass (2048-bit key) header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=eBUaE/By
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
+  d=fujitsu.com; i=@fujitsu.com; q=dns/txt; s=fj2;
+  t=1796383521; x=1827919521;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=n413w2omktDViKeuzwtx1oPXZgW4DN8U8VXQvt4xBkg=;
+  b=eBUaE/Byl5Ng6fQFTAVw0RkKGqBPonmATJ9sUhPG9eg0fuzYlCUr4dpl
+   /qIZaA8NrUCBECbWBYLp3kvX2o71atHU7+HLRXWieytaVNwFmPwPHxpF6
+   4ZEmIyv/Gl2Fb6t5QeqtkHI8SrcIAUNWhdpF8Y2EMygol28HFdkV57SIc
+   1JS5JxV8OctROqQF2e50QMTzSOjknqTaeeGBcklVaarQMsHd54vnq9TYV
+   DwsPoroqGWlWKn0MuHmR3N+9/9Oc/QHCsXB1rEeVarWCyOvorCw2LWbVl
+   XY9QFOm2DTBSTRpIKBmnbpeBRxZfiFABO4LbudX1MWQ5tuJAbviBHUn9X
+   A==;
+X-CSE-ConnectionGUID: EaM7LcORQHKR0Y486JFCCg==
+X-CSE-MsgGUID: VcZOa1KsQ92I4hY0c0uvMA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="268394803"
+X-IronPort-AV: E=Sophos;i="6.29,78,1794841200"; 
+   d="scan'208";a="268394803"
+Received: from gmgwnl01.global.fujitsu.com ([52.143.17.124])
+  by esa6.hc1455-7.c3s2.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 20:25:14 +0900
+Received: from az2nlsmgm1.o.css.fujitsu.com (unknown [10.150.26.203])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by gmgwnl01.global.fujitsu.com (Postfix) with ESMTPS id 2D609406C67;
+	Fri,  4 Dec 2026 11:25:14 +0000 (UTC)
+Received: from az2uksmom1.o.css.fujitsu.com (unknown [10.151.22.202])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by az2nlsmgm1.o.css.fujitsu.com (Postfix) with ESMTPS id CAF6EC00D7D;
+	Fri,  4 Dec 2026 11:25:13 +0000 (UTC)
+Received: from FCCLS0092175.localdomain (unknown [10.8.40.253])
+	by az2uksmom1.o.css.fujitsu.com (Postfix) with SMTP id 4DA6D1800656;
+	Fri,  4 Dec 2026 11:25:08 +0000 (UTC)
+Date: Fri, 4 Dec 2026 20:25:05 +0900
+From: Kohei Enju <enju.kohei@fujitsu.com>
+To: Steven Price <steven.price@arm.com>
+Cc: Suzuki K Poulose <suzuki.poulose@arm.com>, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, catalin.marinas@arm.com, 
+	will@kernel.org, sudeep.holla@arm.com, maz@kernel.org, aneesh.kumar@kernel.org, 
+	gshan@redhat.com, jonathan.cameron@oss.qualcomm.com, kvmarm@lists.linux.dev, 
+	oupton@kernel.org, linux-coco@lists.linux.dev, alpergun@google.com, 
+	sdonthineni@nvidia.com, lpieralisi@kernel.org
+Subject: Re: [PATCH 1/1] firmware: arm_rmm: Delay RMM activation
+Message-ID: <axKhzXOwZKl_hnwM@FCCLS0092175.localdomain>
+References: <20261203190500.429721-1-suzuki.poulose@arm.com>
+ <20261203190500.429721-2-suzuki.poulose@arm.com>
+ <9894b893-3911-4cb3-9ff5-3bcecca020ab@arm.com>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -85,126 +91,122 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: (subset) [PATCH v4 00/25] KVM: s390: arm64: System Registers
-To: Oliver Upton <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>,
-        Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>,
-        Suzuki K Poulose <suzuki.poulose@arm.com>,
-        Zenghui Yu
- <yuzenghui@huawei.com>,
-        Catalin Marinas <catalin.marinas@arm.com>,
-        Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-        Andreas Grapentin <gra@linux.ibm.com>,
-        Janosch Frank
- <frankja@linux.ibm.com>,
-        Claudio Imbrenda <imbrenda@linux.ibm.com>,
-        David Hildenbrand <david@kernel.org>,
-        Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
-        Alexander Gordeev
- <agordeev@linux.ibm.com>,
-        Sven Schnelle <svens@linux.ibm.com>,
-        Friedrich Welter <fritz@linux.ibm.com>,
-        Gautam Gala <ggala@linux.ibm.com>,
-        Hariharan Mari <hari55@linux.ibm.com>,
-        Hendrik Brueckner <brueckner@linux.ibm.com>,
-        Nico Boehr <nrb@linux.ibm.com>,
-        Ulrich Weigand <Ulrich.Weigand@de.ibm.com>,
-        Arnd Bergmann <arnd@arndb.de>, Paolo Bonzini <pbonzini@redhat.com>,
-        Steffen Eiden <seiden@linux.ibm.com>
-Cc: linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev,
-        linux-kernel@vger.kernel.org, kvm@vger.kernel.org,
-        linux-s390@vger.kernel.org,
-        Nina Schoetterl-Glausch <nsg@linux.ibm.com>,
-        Jens Remus <jremus@linux.ibm.com>
-References: <20261127-sysreg-v4-0-a6318d18aab5@linux.ibm.com>
- <179633874508.2758552.6348810893886804231.b4-ty@kernel.org>
-Content-Language: en-US
-From: Christian Borntraeger <borntraeger@linux.ibm.com>
-In-Reply-To: <179633874508.2758552.6348810893886804231.b4-ty@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-ORIG-GUID: VKqmQ6FLcH-KWvWSMLamNQXwqR7vDmwG
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA0NCBTYWx0ZWRfXzhyOO/m1nKGX
- a5HIL+5vtx6LeH2Xu38wq/Xgosj8Xt6witMjDfj3jD1vU5nSSI+EJemw39slmRPbl1MEPAT/esy
- AsyZK5vvv5AmAUIVZpVGfmOfGaV/LVs=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA0NCBTYWx0ZWRfX/ELnmbRU9dFt
- 0t44l6U/MCqFGKkZzUR3VzzwwLXgCBklGBuqyVP6JeL8IY6mDbSxndMPSC6W+853TRSvW8LUvx0
- T2hMVELzOYs9SQcfEFbCPfiIzFyDWvuSnwgCCxyFU4gH19QYdX9hChKsnfpQXiRXQtuOBl36ooD
- xMKY4l6j24NruyrisOl+bJWBGqZ34L2zwT485KtOuQyhHo2QL+4vHLJ29Zr+c/zxUR3lYFxZlg9
- wFiUkc8eYRl+MtNnyLUl+bFfwCirsGaL7lKqGrxyJtA/eGIcoTz4ywobujgnsYUkCL1Ds8UPDpL
- TAwSB+8nabqXiYzv0Zkktz8+PK17XejkJw2/IBDlkNMBbS5L6cNbutuJnDiDDoH92cC0QEkWfJ5
- uRuOimrJOYm0dpuqAnsWvAJ2hZwVP4n9Uo4nTPKICbcTC9g1lOith5P3Honwgd4WVCRRL9Rhrwb
- g0Rat8UGrZsywAu8TLA==
-X-Authority-Analysis: v=2.4 cv=PaJqFShd c=1 sm=1 tr=0 ts=6b12a204 cx=c_pps
- a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=VwQbUJbxAAAA:8
- a=mCFHImWRfcHgqQ9J_wkA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-GUID: VKqmQ6FLcH-KWvWSMLamNQXwqR7vDmwG
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-04_01,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 priorityscore=1501 lowpriorityscore=0 suspectscore=0
- malwarescore=0 phishscore=0 bulkscore=0 adultscore=0 clxscore=1015
- impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612040044
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <9894b893-3911-4cb3-9ff5-3bcecca020ab@arm.com>
 
-Am 04.12.26 um 00:05 schrieb Oliver Upton:
-> On Fri, 27 Nov 2026 15:22:03 +0100, Steffen Eiden wrote:
->> Add system register handling for KVM/arm64 on s390. Share KVM/arm64
->> code, introduce ARM guest management functions for s390 hosts, and
->> implement host system register & exception handling.
->>
->> This is the second series on the way to arm64 guests on s390. The first
->> series laid the KVM foundation (basic module, vCPU run, simple page
->> faults) and is included in v7.4. This series builds the system register
->> layer on top and closes the biggest of the remaining gaps towards a
->> functional guest support.
->>
->> [...]
+On 12/04 09:57, Steven Price wrote:
+> On 03/12/2026 19:05, Suzuki K Poulose wrote:
+> > Right now, we configure and activate the RMM at boot. This is not ideal
+> > if there are no users for it (e.g, KVM is not enabled in CCA mode with
+> > kvm-arm.mode=rmm). This disables useful features, like kexec reboot and
+> > hibernation. Delay the RMM activation and leave it to a user (KVM or
+> > PCI TSM which may use RMM as the TSM for IDE setup). Use an rmm_mutex
+> > to serialize the activation requests.
+> > 
+> > Suggested-by: Catalin Marinas <catalin.marinas@arm.com>
+> > Signed-off-by: Suzuki K Poulose <suzuki.poulose@arm.com>
+> > ---
+> >  drivers/firmware/arm_rmm/rmi.c | 68 ++++++++++++++++++++++++++--------
+> >  include/linux/arm-rmi-cmds.h   |  1 +
+> >  2 files changed, 54 insertions(+), 15 deletions(-)
+> > 
+> > diff --git a/drivers/firmware/arm_rmm/rmi.c b/drivers/firmware/arm_rmm/rmi.c
+> > index 77255a90e0a6..8e53d4ff9ade 100644
+> > --- a/drivers/firmware/arm_rmm/rmi.c
+> > +++ b/drivers/firmware/arm_rmm/rmi.c
+> > @@ -15,9 +15,12 @@
+> >  
+> >  /* RMM v2.0 defines RmiFeatureRegister0 to RmiFeatureRegister4. */
+> >  static unsigned long rmi_feat_reg_cache[5] __ro_after_init;
+> > +static bool rmm_ready_for_activation;
+> >  static bool arm64_rmm_active;
+> >  static bool arm64_rmi_is_available;
+> >  
+> > +static DEFINE_MUTEX(rmm_mutex);
+> > +
+> >  /* is_rmm_active: Returns if the RMM is ACTIVE */
+> >  bool is_rmm_active(void)
+> >  {
+> > @@ -804,7 +807,7 @@ static int rmi_rmm_config_set(unsigned long cfg_ptr)
+> >  	return regs.a0;
+> >  }
+> >  
+> > -static int rmi_configure(void)
+> > +static int __init rmi_configure(void)
+> >  {
+> >  	unsigned long granule_feature;
+> >  	unsigned long granule_size;
+> > @@ -1081,23 +1084,10 @@ static int rmi_init_memory(void)
+> >  	return register_memory_notifier(&rmi_memory_nb);
+> >  }
+> >  
+> > -static int __init arm64_init_rmi(void)
+> > +static int rmm_do_activate(void)
+> >  {
+> >  	int ret;
+> >  
+> > -	/* If we can't agree on the RMI ABI version, don't proceed further */
+> > -	ret = rmi_check_version();
+> > -	if (ret)
+> > -		return ret;
+> > -
+> > -	ret = rmi_read_features();
+> > -	if (ret)
+> > -		return ret;
+> > -
+> > -	ret = rmi_configure();
+> > -	if (ret)
+> > -		return ret;
+> > -
+> >  	/* Activate the RMM */
+> >  	struct rmi_sro_state *sro __free(kfree) = kmalloc_obj(*sro);
+> >  	if (!sro)
+> > @@ -1123,6 +1113,54 @@ static int __init arm64_init_rmi(void)
+> >  	/* Mark the RMM is usable */
+> >  	WRITE_ONCE(arm64_rmi_is_available, true);
+> >  	pr_info("RMI configured\n");
+> > +	return 0;
+> > +}
+> > +
+> > +
+> > +/*
+> > + * rmm_activate - Activate the RMM if it is usable.
+> > + *
+> > + * Returns 0 on success. i.e., when the RMM has been activated (or is already
+> > + * ACTIVE).
+> > + */
+> > +int rmm_activate(void)
+> > +{
+> > +	int ret;
+> > +
+> > +	guard(mutex)(&rmm_mutex);
+> > +
+> > +	if (!READ_ONCE(rmm_ready_for_activation))
+> > +		return -ENXIO;
+> > +	if (READ_ONCE(arm64_rmi_is_available))
+> > +		return 0;
+> > +	if (READ_ONCE(arm64_rmm_active))
+> > +		return -ENXIO;
 > 
-> Next time around, can you please base your patches an rc tag? That's
-> usually how we handle patches in the kvmarm tree.
+> Since we've now got the rmm_mutex, why do we need these READ_ONCE() calls?
 > 
-> Christian, I've pushed a topic branch out for everything going
-> through kvmarm for you to take into s390. Let me know if you need
-> anything else from my end.
-
-No that is perfect, thank you.
-
+>  * rmm_ready_for_activation is used only in this function and
+> arm64_init_rmi() both of which hold rmm_mutex. The write also doesn't
+> use WRITE_ONCE() which makes this look extra dodgy.
 > 
-> git://git.kernel.org/pub/scm/linux/kernel/git/oupton/linux.git kvm-arm64/sysregs-s390
+>  * The other two have some minor justification because we have the
+> functions is_rmm_active()/is_rmi_available() which use READ_ONCE() and
+> hence pair with WRITE_ONCE() when setting. Although AFAICT those
+> WRITE_ONCE() calls are protected by rmm_mutex (they are set in the
+> rmm_do_active() call below), so there's no actual need for the
+> READ_ONCE() here. My preference would be to switch to the helpers rather
+> than encode the READ_ONCE here.
 
-will merge into kvms390/next as soon as the question below is settled.
+nit:
+KVM now checks the return value of rmm_activate() rather than calling
+is_rmi_available(). Are there any other callers planned? If not, could
+we drop the exported accessor?
 
-> 
-> Applied to next, thanks!
-> 
-> [01/25] KVM: arm64: Route VM ID register accesses through helpers
->          https://git.kernel.org/kvmarm/kvmarm/c/41787ce90104
-> [02/25] KVM: arm64: Refactor idreg caching into dedicated structure
->          https://git.kernel.org/kvmarm/kvmarm/c/47c2f45631cc
-> [03/25] KVM: arm64: Extract number of sys_reg_desc into a constant
->          https://git.kernel.org/kvmarm/kvmarm/c/b82cf2ec0c50
-> [04/25] arm64: sysreg: Convert OSLSR to automatic register generation
->          https://git.kernel.org/kvmarm/kvmarm/c/4441f11a5ae9
-> [05/25] arm64: vdso: Define ARM64_S390_COMMON=1 for all vdso builds
->          https://git.kernel.org/kvmarm/kvmarm/c/49a53572b2c5
-> [06/25] arm64: Prepare headers for sysreg sharing with s390
->          https://git.kernel.org/kvmarm/kvmarm/c/40e9057890e3
-
-Regarding Marc's comment. Are you going to respin or just provide an on top
-fix?
-
-> [07/25] arm64: Share system register related headers and functions with s390
->          https://git.kernel.org/kvmarm/kvmarm/c/c84b5a5230eb
-> [08/25] KVM: s390: arm64: Prepare for sharing arm64 SVE and ftr-reg code
->          https://git.kernel.org/kvmarm/kvmarm/c/f93928782085
-> [09/25] KVM: arm64: Prepare sys_regs.c for sharing with s390
->          https://git.kernel.org/kvmarm/kvmarm/c/a6593a50c287
-> [10/25] KVM: arm64: Share system register code with s390
->          https://git.kernel.org/kvmarm/kvmarm/c/150b1095045a
-> 
+Thanks,
+Kohei
