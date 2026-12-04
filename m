@@ -1,84 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796414041;
-	b=hjIM3T3uxMWfdnGA5gxG0nrAEo7KXejxhY4AMfasIV1UXtO1vXGSuJenuAMM3I82JdZW
-	 Q8p7MDA5Rz9xCrwlAfacN2utwWpF4Hh6QgKqfxfDFcUTnpD2PHV1ydLQnqdmCdH2NIKmW
-	 N5SG5BV7MZN3qoDjOAkkfKknuOLtokY+t0mqWWXscsTZPcLCAQcxuT8z5kgL8QImFtXSy
-	 8gIWhGc3YkdWmmYmCGnS4PUKkBjUKh8Tqf7CxZx6j6iqwykFgrB97TyBofgUHCrzTRu8r
-	 Mu99T1FPTRrUN+IF0dgRIsRMFPcJPG92JVoEwnUOp4zcp+lQqoK0rkHa5+P5XSBhQrw==
+	t=1796414221;
+	b=bTcjw6gng8R0hc4+HbY/6Krfv1Z6EgKmB8GlGnMQ0jOIpf3qGTLjS8/qPxe8GraPZ+nM
+	 gRkGD29/CDqZ3k4+uhIYW7ePTwdZjIjzxlzPlI0L84g8brdqVAkjtNl5De32CieSX55UQ
+	 UU6T85ox1XfR6CgDoWZG1ApMYNq/r9zBLVpB5KEhl9CyYItms/luj/UFiHjEKN/MZSXDJ
+	 ahoR76gYZ5dMLKYIJXhLzQXmDW5o1iJybjKeEKErwOqqeN8KaIORLYzy7/Y2VcaYoBdzD
+	 nmd9oap2ODhw6s7QrE3avgAGVqBNKvn3QmJtfUtoTliWrAMrp/57oTxraGU4gcoazjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796414041;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=UnR/sA9kOpA2xTajMpnvrHoqPKyCjGZRH1sZ+jF6HV4=;
-	b=5imyP6bpXElXU/Ibt+THAjljYe6pWYsT/3DwFg2q1CW37nrMsHEhe+IgC1sqYFQd2mH9
-	 Xcvst+0Pj0PjI1pbGEEWHbRhMNJgub9qz76t6UAoFzsmLUFWeQJH/k1e8MMTp0G2pjmtJ
-	 WQrxs3EN3q1XETG4aIBIkR6eQgqvlZCztlKZL29OR79iy9VI2Ap3a70Q2ZZpmoIr3zJ1e
-	 0Bq/nnisGEr5I33tP4gfoVXcV6lUc/7faZDyW+8xKlBjI9I+8RzsH+2AMiKz6JOkaCm5z
-	 Ss078qyyuhWYsBLNfQvQWH3EEpd9tNMyM/c+sWq7KmEqeoFxPVHUShoh/mjXR2xIVBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796414221;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Dpl8CPD+MBWzhLhwZ/ZeegaSsXcBHLLGew3AQL6kPlI=;
+	b=pWGsWXBjrAKIOylOTrt5wRE55CgT5hxqc4lMzc8Gx7qdA8JHkqGfN39mBqT7qtz7W5Aw
+	 Aaj1DMd5aMj413FGilxG4+2NmEULiViTLEmlZ+JNnda4ONm8OsWTXYD8eW39W9If9zR9Z
+	 uy50TpwPX6lx36tyAQoK2NNoJCUStcY+xrvu9mrIrBWG4PkqunB/FXxiYNvbJI4BRn9LE
+	 829VYpiTA0BB/cUZZRa60eGKFECRBIFw6K9JkjqIIxm6PZNa9/UtbvYunVtmIOxZilI81
+	 ND7kLGRg6ukGiPC/5O9/MobV6S7RRUROMQZYlwccK+ITSkZZOqy/+EUWeFtDe6ZK0Xg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZwyQucxp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YJRtLBHs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2E0A606A322;
-	Fri,  4 Dec 2026 19:54:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1675F606A322;
+	Fri,  4 Dec 2026 19:57:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZwyQucxp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 067F91F00936;
-	Fri,  4 Dec 2026 19:54:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YJRtLBHs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4862B1F0093B;
+	Fri,  4 Dec 2026 19:57:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796414041;
-	bh=UnR/sA9kOpA2xTajMpnvrHoqPKyCjGZRH1sZ+jF6HV4=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZwyQucxp3kFFHISxYaEVbtw7d+/NqTYJFOunQbYl9BkhjKQZXZFS2W78hta7RxToN
-	 5Mi6lV1bqqt/IXdLv7SMDp8maMxPLUU28PsWs1+p/MTaVRZCz19HuoL0QMWhe5Fs81
-	 k7H2CjMBTgkUkRhC5QCh0/WF889CNzpCCe3Z97lHu243yPv0hxriGyD2xIiZarlDCM
-	 1tEnjVkQf4WAjIR7/FVf1FDB0GsEddjH4ywLmFte+NNCIux+uI/NOXjikL3SM3gqyV
-	 dFytOLZkWslPrwjzHAUl72SLPSEw6RHcr2m0D/hpgUg2hY9ekfvpZBZupZRp4DhgMy
-	 lUf9RUusXhZFg==
+	s=k20260515; t=1796414220;
+	bh=Dpl8CPD+MBWzhLhwZ/ZeegaSsXcBHLLGew3AQL6kPlI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=YJRtLBHs4h3IEsBsIIxR0yc8yFLfCHmcCEHA0KAtwgbz2+82TDMZu5WQhQkHnzDzw
+	 sJLIGRJ/xP4Jqhn8T59m2lA2+zaEheTMJU8eY60ym3C9/8/Y+3P5t0ybr9Uh0GeG01
+	 5vZcN0ZGhxT/YVNvS5Rgjy0uwRnP++Qs/zDGMDOEHa+zxebqjGf64YxhfLu/VmuyTt
+	 HdXE57IdCnU5dhqPfJDhVuIap38iJyjq+v2Nm/LXRIjo4k0gQjpr2osp8P1cmLPX8K
+	 K9fC9DQTtTm8huJuI2XwZ7CCeQBCbmyW0GUr4JU9g3nGiiXgSQsftnGJWtJ+4szEV1
+	 eywMrSwuyTucg==
+Date: Fri, 4 Dec 2026 11:56:59 -0800
 From: Oliver Upton <oupton@kernel.org>
-To: maz@kernel.org,
-	fuad.tabba@linux.dev,
-	joey.gouly@arm.com,
-	suzuki.poulose@arm.com,
-	yuzenghui@huawei.com,
-	catalin.marinas@arm.com,
-	will@kernel.org,
-	mark.rutland@arm.com,
-	gra@linux.ibm.com,
-	borntraeger@linux.ibm.com,
-	frankja@linux.ibm.com,
-	imbrenda@linux.ibm.com,
-	david@kernel.org,
-	hca@linux.ibm.com,
-	gor@linux.ibm.com,
-	agordeev@linux.ibm.com,
-	svens@linux.ibm.com,
-	fritz@linux.ibm.com,
-	ggala@linux.ibm.com,
-	hari55@linux.ibm.com,
-	brueckner@linux.ibm.com,
-	nrb@linux.ibm.com,
-	Ulrich.Weigand@de.ibm.com,
-	arnd@arndb.de,
-	pbonzini@redhat.com,
-	Steffen Eiden <seiden@linux.ibm.com>
-Cc: Oliver Upton <oupton@kernel.org>,
-	linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	kvm@vger.kernel.org,
-	linux-s390@vger.kernel.org
-Subject: Re: [PATCH] arm64: Remove unused gicv5 include
-Date: Fri,  4 Dec 2026 11:53:59 -0800
-Message-ID: <179641403539.214346.11211971083613352559.b4-ty@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261204125945.4088167-1-seiden@linux.ibm.com>
-References: <20261204125945.4088167-1-seiden@linux.ibm.com>
+To: Christian Borntraeger <borntraeger@linux.ibm.com>
+Cc: Marc Zyngier <maz@kernel.org>, Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+	Andreas Grapentin <gra@linux.ibm.com>,
+	Janosch Frank <frankja@linux.ibm.com>,
+	Claudio Imbrenda <imbrenda@linux.ibm.com>,
+	David Hildenbrand <david@kernel.org>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Friedrich Welter <fritz@linux.ibm.com>,
+	Gautam Gala <ggala@linux.ibm.com>,
+	Hariharan Mari <hari55@linux.ibm.com>,
+	Hendrik Brueckner <brueckner@linux.ibm.com>,
+	Nico Boehr <nrb@linux.ibm.com>,
+	Ulrich Weigand <Ulrich.Weigand@de.ibm.com>,
+	Arnd Bergmann <arnd@arndb.de>, Paolo Bonzini <pbonzini@redhat.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev,
+	linux-kernel@vger.kernel.org, kvm@vger.kernel.org,
+	linux-s390@vger.kernel.org,
+	Nina Schoetterl-Glausch <nsg@linux.ibm.com>,
+	Jens Remus <jremus@linux.ibm.com>
+Subject: Re: (subset) [PATCH v4 00/25] KVM: s390: arm64: System Registers
+Message-ID: <axMbCythRYj658hj@kernel.org>
+References: <20261127-sysreg-v4-0-a6318d18aab5@linux.ibm.com>
+ <179633874508.2758552.6348810893886804231.b4-ty@kernel.org>
+ <3b865c31-1659-4d88-9d01-4de049b15643@linux.ibm.com>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -88,20 +83,62 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <3b865c31-1659-4d88-9d01-4de049b15643@linux.ibm.com>
 
-On Fri, 04 Dec 2026 13:59:45 +0100, Steffen Eiden wrote:
-> The removed include was not used anyways and hinders s390 to include
-> this header.
+On Fri, Dec 04, 2026 at 12:20:25PM +0100, Christian Borntraeger wrote:
+> Am 04.12.26 um 00:05 schrieb Oliver Upton:
+> > On Fri, 27 Nov 2026 15:22:03 +0100, Steffen Eiden wrote:
+> > > Add system register handling for KVM/arm64 on s390. Share KVM/arm64
+> > > code, introduce ARM guest management functions for s390 hosts, and
+> > > implement host system register & exception handling.
+> > > 
+> > > This is the second series on the way to arm64 guests on s390. The first
+> > > series laid the KVM foundation (basic module, vCPU run, simple page
+> > > faults) and is included in v7.4. This series builds the system register
+> > > layer on top and closes the biggest of the remaining gaps towards a
+> > > functional guest support.
+> > > 
+> > > [...]
+> > 
+> > Next time around, can you please base your patches an rc tag? That's
+> > usually how we handle patches in the kvmarm tree.
+> > 
+> > Christian, I've pushed a topic branch out for everything going
+> > through kvmarm for you to take into s390. Let me know if you need
+> > anything else from my end.
 > 
+> No that is perfect, thank you.
 > 
+> > 
+> > git://git.kernel.org/pub/scm/linux/kernel/git/oupton/linux.git kvm-arm64/sysregs-s390
+> 
+> will merge into kvms390/next as soon as the question below is settled.
+> 
+> > 
+> > Applied to next, thanks!
+> > 
+> > [01/25] KVM: arm64: Route VM ID register accesses through helpers
+> >          https://git.kernel.org/kvmarm/kvmarm/c/41787ce90104
+> > [02/25] KVM: arm64: Refactor idreg caching into dedicated structure
+> >          https://git.kernel.org/kvmarm/kvmarm/c/47c2f45631cc
+> > [03/25] KVM: arm64: Extract number of sys_reg_desc into a constant
+> >          https://git.kernel.org/kvmarm/kvmarm/c/b82cf2ec0c50
+> > [04/25] arm64: sysreg: Convert OSLSR to automatic register generation
+> >          https://git.kernel.org/kvmarm/kvmarm/c/4441f11a5ae9
+> > [05/25] arm64: vdso: Define ARM64_S390_COMMON=1 for all vdso builds
+> >          https://git.kernel.org/kvmarm/kvmarm/c/49a53572b2c5
+> > [06/25] arm64: Prepare headers for sysreg sharing with s390
+> >          https://git.kernel.org/kvmarm/kvmarm/c/40e9057890e3
+> 
+> Regarding Marc's comment. Are you going to respin or just provide an on top
+> fix?
 
-Applied to next, thanks!
+I took Steffen's patch and threw it on top which is now on that topic
+branch.
 
-[1/1] arm64: Remove unused gicv5 include
-      https://git.kernel.org/kvmarm/kvmarm/c/d741c7a99fce
+https://lore.kernel.org/kvmarm/20261204125945.4088167-1-seiden@linux.ibm.com/
 
---
-Best,
+Thanks,
 Oliver
