@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=207.54.90.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=207.54.90.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796399319;
-	b=VFJArfsrnq1TzqA6DTCe2T2Ryd5hzBoLmcEN6OLDIPmC70WZPa8QNGfYmoYl5PN1zvRu
-	 W6WJDDLCea09EvmRTWUw7zo7mueoU8pYXBdiNITt1sCFhY7ZNNBB3dbzI1dJ8GgFjwrGC
-	 HOgN+JVx8L5v+g1udZEnRSasdwQFh+YY7M4z2ct/8295fW9Uuzaj5IkYy0B+C725kCO6k
-	 KELjlJoOBYcRD6XYVKZ4lA8GpN1wNzjG14cihwkfoK1tQNiUvpYi/Ten7ddNy6b6xToB2
-	 qXTDZSTtDY/knZkb3SL/PIXbEdP/Ell3DrELCSupaI6Yscn/cpmngHsbxcGclR2udMA==
+	t=1796400444;
+	b=MKkuop3NzanG59IcT5+vEXQyxbTI5pk53x7t8ulhxcdgUHTWQ85Jrh4ICItkxy5cElfs
+	 hrxuQLzlZU66YSIo4q32jNwFRuEQioNNihU3tNKLbKQZSuXqytQVYa507XOOjPnR9IvGK
+	 WNFb5A/CitcUJtifO1Z0u9M5q437TGKZNLZbYuUgamyV5dqWu9+Z+qr/gr1iOlzXxubjF
+	 kjIaTHyhuinSf/71ku7tEnQzDLwIH4arQ7pBTVAwpJa6jZa3NbJCUUZ2mZsY1n8qif6TS
+	 Pbc1SIM2IFeF4HKXWAPGPqRI9qlqasp1On2L0hZB9EV4FQHcMtYIh+LMTQDAMVGKuHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796399319;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796400444;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:Received:Received:Received:Date:
 	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=uBj7eCGjGn4//xa74lcHI8qOMbRpdBp8T15iAtz9J1Q=;
-	b=l90iELXxpVIsTpl9TwItYTLb6Yni2MtNXxgqHI0eMWwPS1JhkQvorVH+acVJFU6wnadS
-	 W6piOLNwpZm6FvaLEP3lJW3b6zAw/NEWFcRjGsqNL56xk229Hz5/QPll+GxMWpLjE9pHr
-	 G08FkyJfx3x/DR601J2SRXmuIIE19+yRfx2ODomp++16aOcObz2iJZ5/0SJu2qTuNApRw
-	 iqB5OJN2QwylNcJyisGi19Rfrv7g3/F68hYMAFLd1yn/rmJbIRQNEcdyDzfQOMS9k4XFG
-	 Sj12wjrS9hchA0bn573WjHGZ07yoZ1LzukYRW0sMrYidDYw3blqMzDy16jP6FZkj0iw==
+	bh=FApo9TSvDi6PjS66C45NUhFmuIHkfUtmG9iJnnxSbnM=;
+	b=SveCr6dLhj3dJJnFs5Cj04wmWOK2hCeamG9b58dq1yQTLwD415FmEW4cVNjuwwwYpiRj
+	 zZgZgYcZkHRuhPEkv8mH8Ll8Cp2+XvnHwnSRdHXYjT9aX+MQlwgT0h2OhuBCgjICAznrx
+	 rsH+RUimMuqTLCAWkIE/iMqYqsjJSCKGchzNkDLxp5CyHVEPUhqX2AshL930tsSDATh/L
+	 prA2JLass04qVYV4/Jrnl3R+amysf3Zzxrid1ridFdQmfF3xzHMh59fz+CAS0f/LPXcar
+	 GRAZF9h1AcIVQYHFOxPvmgLhuZkweYyq2EMVFTK0wnBR46/xBhFXnPm0VpZUziF561w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=fujitsu.com;
 	spf=pass smtp.mailfrom=fujitsu.com;
-	dkim=pass header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=pBy6ay1v;
-	arc=none smtp.remote-ip=207.54.90.47
-Received: from esa1.hc1455-7.c3s2.iphmx.com (esa1.hc1455-7.c3s2.iphmx.com [207.54.90.47])
+	dkim=pass header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=mHgsH4Zn;
+	arc=none smtp.remote-ip=207.54.90.48
+Received: from esa2.hc1455-7.c3s2.iphmx.com (esa2.hc1455-7.c3s2.iphmx.com [207.54.90.48])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7578D606A332;
-	Fri,  4 Dec 2026 15:48:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7578D606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8033F606A32C;
+	Fri,  4 Dec 2026 16:07:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8033F606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=fujitsu.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fujitsu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=pBy6ay1v
+	dkim=pass (2048-bit key) header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=mHgsH4Zn
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
   d=fujitsu.com; i=@fujitsu.com; q=dns/txt; s=fj2;
-  t=1796399328; x=1827935328;
+  t=1796400444; x=1827936444;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:in-reply-to;
-  bh=x/mbMM4zy9J3i/xOWcX1iY/yojhmM5HRT8QuRTUG21U=;
-  b=pBy6ay1vDqpWyCeSLEX7YMSn1Tk7yAVsJo4/9L2rorg407xKqqwfJHjy
-   5NEERJK6gMHLzOGJdFDSMdHTEbSccPbSxlIVHUVZQRoodSS4p9nxcxaXB
-   iJ46MNyZk8HC8g/1ZoXIkCVdTsHZbC6DlE2OcN3B2Zo6Xye5cAvYMEMfj
-   ZKietDqix1UlLmMLBS3bh2b956ndomPW1vio/3hIXbSskbrhAmPOhscb4
-   9FG8GhKWSYRMh6bSFq6AVJWzysC0P3jm4LhDO4qJ+HQei6ySyH7o5TwWc
-   vMrfQFd+AW8UGb7KFenMyCwQj/PIJXwJ2eA1Iq5tp+cgncKsxC/3ga1X0
+  bh=xFU+s3Eprqdh/MN+W9lcyI2CMsWngtXMcNqIcTWwtcM=;
+  b=mHgsH4ZnO/YWoxtE1M0aP+brjnUS0YHGH5gddHWSuNpj7+PKvgUeGbpk
+   giECb3KAgR8E1EqSCgk7cM388l1+pCwdmqSCYfwaVEAyCX7NhLWfNJoi/
+   GL/Ln0mxN07lerJPOhMfEQY9sTpSar2+97O83wpOwdDcoiumTKtk4S8Go
+   U7XedKB6GiXvxj1H+HVUwWf555KdmLRXD4ZPYf1VCOQENTmsOp6LcAhoN
+   Lw9bFaxKT7mccOmLgA+heNvtBv2DQMsoO9xQ4p0bTUy4BqF/Evklb8whg
+   AP3m3hM1T2SwgyUIXf4z1+SmVYqFLz27DTL42ZLRs5P+PpCS75Sk+mY7e
    w==;
-X-CSE-ConnectionGUID: FKEPbQcpScGod8uV7cJSzA==
-X-CSE-MsgGUID: o84lm+GDTvWozab6B2xcCA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="264273849"
+X-CSE-ConnectionGUID: U6thNjlmS12pf3Dk1BaCNg==
+X-CSE-MsgGUID: +GROMBVBQ4q48t+JkaHkGw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="264263054"
 X-IronPort-AV: E=Sophos;i="6.29,78,1794841200"; 
-   d="scan'208";a="264273849"
+   d="scan'208";a="264263054"
 Received: from gmgwuk01.global.fujitsu.com ([172.187.114.235])
-  by esa1.hc1455-7.c3s2.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 05 Dec 2026 00:48:40 +0900
+  by esa2.hc1455-7.c3s2.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 05 Dec 2026 01:07:21 +0900
 Received: from az2uksmgm2.o.css.fujitsu.com (unknown [10.151.22.199])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by gmgwuk01.global.fujitsu.com (Postfix) with ESMTPS id 6665682111A;
-	Fri,  4 Dec 2026 15:48:31 +0000 (UTC)
-Received: from az2nlsmom4.fujitsu.com (unknown [10.150.26.201])
+	by gmgwuk01.global.fujitsu.com (Postfix) with ESMTPS id 86CB9C05C54;
+	Fri,  4 Dec 2026 16:07:20 +0000 (UTC)
+Received: from az2nlsmom2.o.css.fujitsu.com (unknown [10.150.26.200])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by az2uksmgm2.o.css.fujitsu.com (Postfix) with ESMTPS id 22AA618002DC;
-	Fri,  4 Dec 2026 15:48:31 +0000 (UTC)
+	by az2uksmgm2.o.css.fujitsu.com (Postfix) with ESMTPS id 3EF9E1801FDE;
+	Fri,  4 Dec 2026 16:07:20 +0000 (UTC)
 Received: from FCCLS0092175.localdomain (unknown [10.9.23.61])
-	by az2nlsmom4.fujitsu.com (Postfix) with SMTP id DD31A202D4C8;
-	Fri,  4 Dec 2026 15:48:22 +0000 (UTC)
-Date: Sat, 5 Dec 2026 00:48:13 +0900
+	by az2nlsmom2.o.css.fujitsu.com (Postfix) with SMTP id DEAE1181291C;
+	Fri,  4 Dec 2026 16:07:11 +0000 (UTC)
+Date: Sat, 5 Dec 2026 01:07:03 +0900
 From: Kohei Enju <enju.kohei@fujitsu.com>
 To: Steven Price <steven.price@arm.com>
 Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev, 
@@ -83,11 +83,10 @@ Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev,
 	"Aneesh Kumar K . V" <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>, 
 	Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com, Lorenzo Pieralisi <lpieralisi@kernel.org>, 
 	Fuad Tabba <fuad.tabba@linux.dev>
-Subject: Re: [PATCH v6 07/11] KVM: arm64: CCA: Restrict Realm memslots to the
- lower IPA half
-Message-ID: <axLf1Jx68TI9KPga@FCCLS0092175.localdomain>
+Subject: Re: [PATCH v6 01/11] KVM: arm64: CCA: Introduce Realms
+Message-ID: <axLkFZHs49b2qF3Z@FCCLS0092175.localdomain>
 References: <20261204115725.45272-1-steven.price@arm.com>
- <20261204115725.45272-8-steven.price@arm.com>
+ <20261204115725.45272-2-steven.price@arm.com>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -99,85 +98,73 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261204115725.45272-8-steven.price@arm.com>
+In-Reply-To: <20261204115725.45272-2-steven.price@arm.com>
 
 On 12/04 11:57, Steven Price wrote:
 > From: Suzuki K Poulose <suzuki.poulose@arm.com>
 > 
-> The upper half of a Realm's IPA space aliases its lower, protected
-> half. Restrict memslots to the lower half so a memslot cannot be
-> created in the shared alias.
+> Introduce the Realm VM flavor and per-VM state tracking. Realm and
+> protected pKVM states are mutually exclusive, so share their storage
+> in kvm_arch. Update pKVM callers of the protected VM helpers to
+> check the VM flavor.
 > 
-> Keep the existing post-creation move/delete restriction scoped to
-> pKVM. Protected VMs, including Realms, continue to reject dirty
-> logging and read-only memslots.
+> Realm VMs cannot be created yet; RMI initialization and the creation
+> UABI follow in later patches.
 > 
 > Signed-off-by: Suzuki K Poulose <suzuki.poulose@arm.com>
 > Signed-off-by: Steven Price <steven.price@arm.com>
 > Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
-> 
-> ---
-> Changes since v4:
-> - Remove the Realm guest_memfd memslot change restriction; private
->   Realm faults now validate guest_memfd backing and attributes.
-> - Split out private-memory support and drop the unused early
->   memslot validation hook.
-> 
-> Changes since v3:
-> - Explain the arm64-wide in-place conversion effect and keep the
->   general IPA limit comment.
-> 
-> Changes since v1:
-> - Preserve private mappings if KVM invalidates a Realm guest_memfd
->   slot before the prepare hook rejects its deletion.
-> ---
->  arch/arm64/kvm/mmu.c | 13 ++++++++++---
->  1 file changed, 10 insertions(+), 3 deletions(-)
-> 
-> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
-> index 37adc20f0042..ce7cea447f58 100644
-> --- a/arch/arm64/kvm/mmu.c
-> +++ b/arch/arm64/kvm/mmu.c
-> @@ -2860,11 +2860,13 @@ int kvm_arch_prepare_memory_region(struct kvm *kvm,
->  				   enum kvm_mr_change change)
->  {
->  	hva_t hva, reg_end;
-> +	gfn_t ipa_limit;
->  	int ret = 0;
->  
->  	if (kvm_vm_is_protected(kvm)) {
->  		/* Cannot modify memslots once a pVM has run. */
-> -		if (pkvm_hyp_vm_is_created(kvm) &&
-> +		if (kvm->arch.vm_flavor == VM_PROTECTED_PKVM &&
-> +		    pkvm_hyp_vm_is_created(kvm) &&
->  		    (change == KVM_MR_DELETE || change == KVM_MR_MOVE)) {
->  			return -EPERM;
->  		}
-> @@ -2881,9 +2883,14 @@ int kvm_arch_prepare_memory_region(struct kvm *kvm,
->  
->  	/*
->  	 * Prevent userspace from creating a memory region outside of the IPA
-> -	 * space addressable by the KVM guest IPA space.
-> +	 * space addressable by the KVM guest IPA space. Realm shared IPAs alias
-> +	 * the corresponding private IPAs, so Realm memslots must reside entirely
-> +	 * in the lower half of that space.
->  	 */
-> -	if ((new->base_gfn + new->npages) > (kvm_phys_size(&kvm->arch.mmu) >> PAGE_SHIFT))
-> +	ipa_limit = kvm_phys_size(&kvm->arch.mmu) >> PAGE_SHIFT;
 
-Not a big deal, but if you resend this series, how about renaming
-ipa_limit to gfn_limit? The current name is a bit confusing to me
-because the value is GFNs rather than bytes.
+Reviewed-by: Kohei Enju <enju.kohei@fujitsu.com>
+
+Minor nit below.
+
+[...]
+> +/**
+> + * enum realm_state - State of a Realm
+> + *
+> + * Mirrors the RMM's Realm lifecycle states where they are meaningful to KVM,
+> + * with REALM_STATE_DYING being a KVM-internal state used to prevent further
+
+Strictly speaking, REALM_STATE_NONE and REALM_STATE_DEAD are also
+KVM-internal states, so I think the comment should reflect this if you
+resend the series.
 
 Thanks,
 Kohei
 
-> +	if (kvm_vm_is_realm(kvm))
-> +		ipa_limit >>= 1;
-> +	if (new->base_gfn + new->npages > ipa_limit)
->  		return -EFAULT;
->  
->  	/*
-> -- 
-> 2.43.0
-> 
+> + * requests while teardown is in progress. KVM does not track REALM_SYSTEM_OFF
+> + * or REALM_ZOMBIE separately as they naturally lead to teardown.
+> + */
+> +enum realm_state {
+> +	/**
+> +	 * @REALM_STATE_NONE:
+> +	 *      Realm has not yet been created. rmi_realm_create() has not
+> +	 *      yet been called.
+> +	 */
+> +	REALM_STATE_NONE,
+> +	/**
+> +	 * @REALM_STATE_NEW:
+> +	 *      Realm is under construction, Realm Descriptor has been created,
+> +	 *      but it is not yet activated. Memory may be populated.
+> +	 */
+> +	REALM_STATE_NEW,
+> +	/**
+> +	 * @REALM_STATE_ACTIVE:
+> +	 *      Realm has been created and is eligible for execution with
+> +	 *      rmi_rec_enter(). Memory may no longer be populated with known
+> +	 *	contents.
+> +	 */
+> +	REALM_STATE_ACTIVE,
+> +	/**
+> +	 * @REALM_STATE_DYING:
+> +	 *      Realm is in the process of being destroyed or has already been
+> +	 *      destroyed.
+> +	 */
+> +	REALM_STATE_DYING,
+> +	/**
+> +	 * @REALM_STATE_DEAD:
+> +	 *      Realm has been destroyed.
+> +	 */
+> +	REALM_STATE_DEAD
+> +};
