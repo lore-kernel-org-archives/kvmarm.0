@@ -1,111 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796365476;
-	b=NSum704yyI2Fgsmq/O2zTeJ7zricwR3lYkDD6tk1Gs1H23EQwGgkJVBGkPCpJ0LcY8Pt
-	 6UGJR3uec0qm6pHIDUctDEIOy2vLSplk2xlZ4he8fvoPSLPFyMR+VapTrC0/kwGjp2H+L
-	 NFXsoY+fGENZirIOFQmZhzaejW3Mnr1mKXCRwjY6VGsHtIn3cVqzY4Pscp+G+EWacMQGy
-	 HW38fcYx9RosVY3b7uumiLnTDeNb33emSQtVt6ypokrq8FrBYZwCFI93MqBp8JztkiJZO
-	 eG1hKt+LNaFvsnmtbHjQ4hBiEDI3XhNVtXU0tILbZRVzpwgJvaqaIqz/OUlw2OQW0QA==
+	t=1796374097;
+	b=K+PK4PbWNXeUkUebBoxc+vfvbqkLLcfKMuwg6eB06+Ye+1WKtnZ0PGTeCFhzbUYM1rWL
+	 TsS/cjpNBUGx1zWK7BA2RmdPf6majFURPMZbcC22TIvJYjE4qdiPolqsZ4cJKrRwnD1Ny
+	 g90DQpL5xRqqoauFjsyHslFfziNCbU6QvoivDCXk9x50+MUzKP2Kgrqn01FyJHPcpcaJR
+	 mLpg4YMItrCtO6+tKoJRDPfeh0QhJ6dl4cy1SeCjSB2QqOeg8aXgfIZSVHdDXoX8Lz2nT
+	 3RmeU4UxcA7R/6w3sdSP566AHEkTurBtQM1qCpDUgoyEX9yXrEvs3F7oBrbIE5JAWCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796365476;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=rAQa5MLR9z2QNjrIeg8jeheyZPZhKa6rMq5HHhNFKLk=;
-	b=bUUSpZGWkxn0BDfDczJ2sBSsDlq+Y/zn4Kv9qDCsNIZQh9GJgcUSNx2/wJLysh4auObH
-	 +dD80z6goWJjdQYRXD3twStnvWTMpp1NkEazoyFMu2cyuTbDju3P7QO23KwuVZ2yDV8p0
-	 tA8I1sMhA7FmjHJvoBS+jUyc4WFMKlq6ninQP41oBbqmSRGGFR9wZjJ3q9E6R3WO7nQZQ
-	 0929cWxMC3cwXv996vrOZBKfEoyz2cA49XeEE/+l+/hH6kOAQUOyWDLMRQDCCSFbqY/QK
-	 FsS2o90oIkdPyfrqrbwTgw0+oYOLie+BaWXx3TUh86eV1H4LQV6QUpSq1SXo2NKjnhA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796374097;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=KHQKVs8Dmd6T9olc3xYyL8pxqerAAqj+0VSRLpfJqR0=;
+	b=qE/oaVXQtXN2+dIs0FV92NnqnwgRtbpN7vqdXFbOlNU9/2R4TqgRr7TubX5LGe8dNlMX
+	 4tCXLmK6pMvHgj/KopK2UObqPV1DVU105kX6n/d3wyAN8Q1DYn2x+eOuvQLauSg8PJWYS
+	 Yn1Vp/JJTGfGAke8AgYJABEkOR+LYCR8Bn0kLDmQt6vrVCOuP5xKdjxpWXEmemB8oLZJ7
+	 evNb6zGCsFZhQxvE8pN8IYlAlavy0/nQbWNuLPr4DuHdYRvI5Nfhx+XOdWjONKoNQTFrZ
+	 wXAoAxvMhnAmbREGBkrQUF5K2JR/Tjnbww687omCJccEXyr7jX5Ti5Mr1G94Qtov0lw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=WHdyyxoC;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=pereq.eu;
+	spf=pass smtp.mailfrom=cryspen.com;
+	dkim=pass header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=Bo8l5LT0;
+	arc=none smtp.remote-ip=209.85.221.53
+Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72298606A322
-	for <kvmarm@lists.linux.dev>; Fri,  4 Dec 2026 06:24:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72298606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A14D9606A685
+	for <kvmarm@lists.linux.dev>; Fri,  4 Dec 2026 08:48:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A14D9606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pereq.eu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cryspen.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=WHdyyxoC
-Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B45Z4UJ1246866;
-	Fri, 4 Dec 2026 06:24:11 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pp1; bh=rAQa5MLR9z2QNjrIeg8jeheyZPZhKa
-	6rMq5HHhNFKLk=; b=WHdyyxoCGQ9hlBaMeLNNyt+fc+TklQyKB85eAHK8rHILxa
-	MLw/jzlelyhdq+9AkQELl87E10sdyny2DZkA8Cl1iAGetu8e16iiLsEnXswZMtkr
-	h0xYwb5usJX0e2bd5v/P5lriI56PoexNevD65Eru0oJNjKxh1SKPCho6k0skFjtg
-	pG8jF90nvkikfdvKaq23Z6m/eOSrRsBsqRS3eGh3uyLa/hEAGQuW+p+pI9+Ae31L
-	E7GwUu4h+Bi4WSUZWqYIwulPWHcaNz9Uc35jG0NrQbeA7Xck99qTjFKI7BmVD8L/
-	tQP7l68AeSf2ANrzzL5MBycQ46q1CXh8I3QkMfnQ==
-Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jbqghg48m-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 04 Dec 2026 06:24:11 +0000 (GMT)
-Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B43IWrP2589264;
-	Fri, 4 Dec 2026 06:24:10 GMT
-Received: from smtprelay04.fra02v.mail.ibm.com ([9.218.2.228])
-	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jbngggg1h-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Fri, 04 Dec 2026 06:24:10 +0000 (GMT)
-Received: from smtpav01.fra02v.mail.ibm.com (smtpav01.fra02v.mail.ibm.com [10.20.54.100])
-	by smtprelay04.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B46O2ie13107600
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 4 Dec 2026 06:24:02 GMT
-Received: from smtpav01.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 15BD62004F;
-	Fri,  4 Dec 2026 06:24:02 +0000 (GMT)
-Received: from smtpav01.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 203D52004D;
-	Fri,  4 Dec 2026 06:24:01 +0000 (GMT)
-Received: from osiris (unknown [9.87.139.90])
-	by smtpav01.fra02v.mail.ibm.com (Postfix) with ESMTPS;
-	Fri,  4 Dec 2026 06:24:01 +0000 (GMT)
-Date: Fri, 4 Dec 2026 07:23:59 +0100
-From: Steffen Eiden <seiden@linux.ibm.com>
-To: Oliver Upton <oupton@kernel.org>
-Cc: Marc Zyngier <maz@kernel.org>, Fuad Tabba <fuad.tabba@linux.dev>,
-        Joey Gouly <joey.gouly@arm.com>,
-        Suzuki K Poulose <suzuki.poulose@arm.com>,
-        Zenghui Yu <yuzenghui@huawei.com>,
-        Catalin Marinas <catalin.marinas@arm.com>,
-        Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-        Andreas Grapentin <gra@linux.ibm.com>,
-        Christian Borntraeger <borntraeger@linux.ibm.com>,
-        Janosch Frank <frankja@linux.ibm.com>,
-        Claudio Imbrenda <imbrenda@linux.ibm.com>,
-        David Hildenbrand <david@kernel.org>,
-        Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
-        Alexander Gordeev <agordeev@linux.ibm.com>,
-        Sven Schnelle <svens@linux.ibm.com>,
-        Friedrich Welter <fritz@linux.ibm.com>,
-        Gautam Gala <ggala@linux.ibm.com>,
-        Hariharan Mari <hari55@linux.ibm.com>,
-        Hendrik Brueckner <brueckner@linux.ibm.com>,
-        Nico Boehr <nrb@linux.ibm.com>,
-        Ulrich Weigand <Ulrich.Weigand@de.ibm.com>,
-        Arnd Bergmann <arnd@arndb.de>, Paolo Bonzini <pbonzini@redhat.com>,
-        linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev,
-        linux-kernel@vger.kernel.org, kvm@vger.kernel.org,
-        linux-s390@vger.kernel.org,
-        Nina Schoetterl-Glausch <nsg@linux.ibm.com>,
-        Jens Remus <jremus@linux.ibm.com>
-Subject: Re: (subset) [PATCH v4 00/25] KVM: s390: arm64: System Registers
-Message-ID: <20261204062359.159657-A-seiden@linux.ibm.com>
-References: <20261127-sysreg-v4-0-a6318d18aab5@linux.ibm.com>
- <179633874508.2758552.6348810893886804231.b4-ty@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=Bo8l5LT0
+Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-492f0a1b685so595248f8f.0
+        for <kvmarm@lists.linux.dev>; Fri, 04 Dec 2026 00:48:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=pereq.eu; s=google; t=1796374095; x=1796978895; darn=lists.linux.dev;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=KHQKVs8Dmd6T9olc3xYyL8pxqerAAqj+0VSRLpfJqR0=;
+        b=Bo8l5LT0y/VlAMvMYGObRut2tKIcWfXVv0MH0stbQFULDku6ucoCos664TUMv25FSR
+         uEmhxHTtc46qcopTFbxem7MG1v9MlFKuOANh5iwQ+tCXarVJilbJb9jOvmLi02Cr95JS
+         eNiogFaSVvH/yDbhqvtwTVSK5alPtyW0XFzezFk/XO1y9/l0eDJ3yIO8AqL0fgMkPXWW
+         J2ByQFA2JgrXIi5tega+SEjewIsKd+gY661rFbVHUrVzbojbhIpi0Wk3l4ObWfu+FfeM
+         8AntiD3udJYhCaVflBVga1H6pSZZtW6W98caNKUCPk2OgDNymcNfh1h0DnoHjxoBxXf9
+         BmCA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796374095; x=1796978895;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=KHQKVs8Dmd6T9olc3xYyL8pxqerAAqj+0VSRLpfJqR0=;
+        b=EzQLttIFtSP1vVust2keCAahpZMIZGoI4DldFXztlnDCJ5Srw/VbR3gfxqq1r1ejV5
+         cSzp9hcwmGWEu/iF8pvuHadF39kaHvoyNgOuVmUOrcbgFUspjkwD0JfxSGbZdD6aR4s/
+         V9X0BGXSRBiYQyRdKb2SvxgC/UJuT99jPlD9qdS3PNnr2SOTOG7JYOuNoSVs2Tkf39Rk
+         yDo3JZ9OFPbYcsSQ5x1qZ3OnwB0xq0aEdNDgQc5ChrWb/u4zHSgURj7ZOgaHDTzLrUic
+         PQD6f0y3K9tBsJBFcci2oDRYydHYK4sqS6VxV8DSTJK/FSxIXoEHmCObDaNRHR6Ap/+4
+         zv0Q==
+X-Forwarded-Encrypted: i=1; AL+hErEoZlgGw2Xy4PUG0gx122AUqRUlWShYZgg+OLC37/tM8cjxMoKW7wXwLAojB3erdDoE2ZrpW10=@lists.linux.dev
+X-Gm-Message-State: APuU4Z9PXYKCtcIASjtcf4aMba6iz+SEoW3JlCAeYnk8UbEFH/7seDrA
+	PX231wbFOdaS2ixZvTg9h6BTAsVxru59uqrsP3OAG+mjViqgHfnLu7AzNZV54Cv6+Pg=
+X-Gm-Gg: AZFdTZfYaqEW6jbza6THsP03ehdzJcBxUyCVWZVoGeERADvh+OE30fkDArIs6hwg5r6
+	eWGx3Hatc1+u900cAuourh6+sn0q4QVDVH4mV7QZuMKCdshjEgceeCz/Vq+8wqvVnP59o/l2ss8
+	sEIC6IlZYO109Nq476QarE2jVmC9PCWWtiXa/x5J5NJA7sA8AZ3PQxwaA0H/XFjg2ldk4FslMda
+	K6NH/0hJIUS1wzpLT1AebJzrXBgSRKYwI5IPylTyQwjZ+MhI8IqXfcLoa3eu0GhAWvs65soH/z4
+	Nw+NzlBLkDIHp7AzdPFW4cY0RAFo8CstHhbwrV9WJcHTYGdy3N4VJAfjSgh0lSY6idsObbdN7XY
+	u02mdRlh0nbdfTm4ArVYxDiw8kbBRHGgu1UbmfOcfTFrJS8s+dNB0v5aqtqE8QDkOHrP+yZKNpt
+	SClc/XmLrZFmOMAuUaei9YseUvH+4ATKta85BXcUm/BnXM7JDu4sTfRfO0No0/85V7zW/PaeXid
+	FKhv81NbXiaV0KiNV9ILBUHOBx5gywsdHYXJUFPA0mxX0KEvMOq7YIsd+eKHvcwveRAIrhDhwt3
+	B/0eeOD9U1L/o+f/5KA=
+X-Received: by 2002:a05:6000:387:b0:48f:d7cd:a5af with SMTP id ffacd0b85a97d-4d1dcb0ce87mr2644412f8f.0.1796374094905;
+        Fri, 04 Dec 2026 00:48:14 -0800 (PST)
+Received: from localhost ([2c0f:3d00:6be:8900:ce5e:9212:ea4b:f30])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d168a63852sm4003744f8f.0.2026.12.04.00.48.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 00:48:14 -0800 (PST)
+From: Dan Carpenter <dan@pereq.eu>
+Subject: [PATCH v4 0/9] KVM: arm64: Fix kvm_reset_vcpu() and SError
+ handling for nested virt
+Date: Fri, 04 Dec 2026 11:48:04 +0300
+Message-Id: <20261204-double_exception_v4-v4-0-523921511673@pereq.eu>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -115,91 +92,89 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <179633874508.2758552.6348810893886804231.b4-ty@kernel.org>
-X-TM-AS-GCONF: 00
-X-Proofpoint-ORIG-GUID: uyNVYI6C7GAY6FgL6S9kJHC3naDaNCSp
-X-Proofpoint-GUID: uyNVYI6C7GAY6FgL6S9kJHC3naDaNCSp
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDAyNCBTYWx0ZWRfX1R8u6KvByvOZ
- ldgq4eX5dGrN+hwbl7Ojj+63TjQvmd2d7+rlCONXRtm/oHRhkchDNO0Po0RXuPubi6FLZcYpIvU
- dDOE5drmAqI0vIx2jtTHtiXhw9YwzMF1YjNOKnC+otJPzZwq3cuqhiU0SzEgcG85INaxZXtiHzi
- wKHbjcAiQZxINW6nR3iqo1+8MiOtE4TBrLwVop+lEN5IDBcq6c4ZjTWBHkNRxsdO6t2KFFrszfE
- Ox9jEqOJhJEz5Qxrji7GNzKCSQoFcV2f5Shk+PRwTS6EBL4od/vBzR4vBxscdIzqV9lI3jgJFVY
- zOWsNhe/wuhsobMLEK4rAusi/GoeAxyMaJmn2ACbenJAmXNt5l5dHYVcS+QZiUIxG7AwOgjN+tK
- iTSUsn3Q8fE9WKpQAFwb9TOnW35P5ViWbpA1pcpyF5XCoObS20xiW6HGVK5++V2raNwxkibxWeg
- GjVQgu5GKzKpoeOkSmg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDAyNCBTYWx0ZWRfX0xmi0+Zq5/C4
- wstiZGzhLc/RfLHPNvzVcJcxE2C/CgYU4VeJM4a7mizkOpqi5d/Vfp3RXFl/+z9dRJno95g7rJz
- X8H9w9ADKQgqIZ/XCGlqgwFqsiqye1E=
-X-Authority-Analysis: v=2.4 cv=Uc7E26SN c=1 sm=1 tr=0 ts=6b125c8b cx=c_pps
- a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VwQbUJbxAAAA:8
- a=PS25ATMmJli0tdyJ33oA:9 a=CjuIK1q_8ugA:10
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-04_01,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 adultscore=0 lowpriorityscore=0 clxscore=1015 priorityscore=1501
- phishscore=0 malwarescore=0 suspectscore=0 impostorscore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612040024
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22MQQqDMBQFryJ/3UCSStVepRRJ4rOmlCj5KoJ49
+ ybt1uU85s1OjOjBdC92ilg9+zEkKC8FucGEF4TvEpOW+qa0vIpuXOwHLTaHaU5yu5bC1nUDWfW
+ qUYrSc4ro/farPp5/5sW+4eacyoY1DGGjCW7I02k0KXQcX8vrhkSiAAAA
+X-Change-ID: 20261203-double_exception_v4-b889e07f1911
+To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, 
+ Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
+ Steffen Eiden <seiden@linux.ibm.com>, 
+ Suzuki K Poulose <suzuki.poulose@arm.com>, 
+ Zenghui Yu <yuzenghui@huawei.com>, 
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+ Mark Rutland <mark.rutland@arm.com>, Marcelo Tosatti <mtosatti@redhat.com>, 
+ Rusty Russell <rusty@rustcorp.com.au>, James Morse <james.morse@arm.com>, 
+ Eric Auger <eric.auger@redhat.com>, Sebastian Ott <sebott@redhat.com>, 
+ Paolo Bonzini <pbonzini@redhat.com>, 
+ Sean Christopherson <seanjc@google.com>, Shuah Khan <shuah@kernel.org>
+Cc: Karthik Bhargavan <karthik@pereq.eu>, 
+ =?utf-8?q?Cl=C3=A9ment_Blaudeau?= <clement@cryspen.com>, 
+ linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, 
+ linux-kernel@vger.kernel.org, kvm@vger.kernel.org, 
+ linux-kselftest@vger.kernel.org, Dan Carpenter <dan@pereq.eu>, 
+ Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
+X-Mailer: b4 0.16.0
 
-On Thu, Dec 03, 2026 at 03:05:53PM -0800, Oliver Upton wrote:
-> On Fri, 27 Nov 2026 15:22:03 +0100, Steffen Eiden wrote:
-> > Add system register handling for KVM/arm64 on s390. Share KVM/arm64
-> > code, introduce ARM guest management functions for s390 hosts, and
-> > implement host system register & exception handling.
-> > 
-> > This is the second series on the way to arm64 guests on s390. The first
-> > series laid the KVM foundation (basic module, vCPU run, simple page
-> > faults) and is included in v7.4. This series builds the system register
-> > layer on top and closes the biggest of the remaining gaps towards a
-> > functional guest support.
-> > 
-> > [...]
-> 
-> Next time around, can you please base your patches an rc tag? That's
-> usually how we handle patches in the kvmarm tree.
+Our formal proof work at Pereq found a way to trigger a WARN() by
+injecting two SErrors.  That single patch evolved into 8 fixes and
+a self test.
 
-Sorry. Won't happen again.
+Changes in v4:
+  Remove a pointless comment from patch 3.
+  Add Steffen's R-b tag to patches, 3 and 4.
+  Fix a Sashiko bug in the selftest.
 
-> 
-> Christian, I've pushed a topic branch out for everything going
-> through kvmarm for you to take into s390. Let me know if you need
-> anything else from my end.
-> 
-> git://git.kernel.org/pub/scm/linux/kernel/git/oupton/linux.git kvm-arm64/sysregs-s390
-> 
-> Applied to next, thanks!
+Changes in v3:
+  PATCH 1: KVM: arm64: nv: Use a vcpu request to reprogram the PMU
+  This is a new patch.  Sashiko found a sleeping in atomic bug.  Move
+  kvm_pmu_nested_transition() to a vCPU request to fix this as Oliver
+  Upton suggested.
 
-Thank you!
+  PATCH 3: KVM: arm64: Reset SP_EL1, ELR_EL1 and SPSR_EL1 when resetting a vcpu
+  Do this in kvm_reset_vcpu_core() which is the shared helper with s390
+  as Suzuki Poulose suggested.
 
-	Steffen
+  PATCH 6: KVM: arm64: nv: Replace a pending SError when injecting a new one
+  Improve the commit message as Oliver requested
 
-> 
-> [01/25] KVM: arm64: Route VM ID register accesses through helpers
->         https://git.kernel.org/kvmarm/kvmarm/c/41787ce90104
-> [02/25] KVM: arm64: Refactor idreg caching into dedicated structure
->         https://git.kernel.org/kvmarm/kvmarm/c/47c2f45631cc
-> [03/25] KVM: arm64: Extract number of sys_reg_desc into a constant
->         https://git.kernel.org/kvmarm/kvmarm/c/b82cf2ec0c50
-> [04/25] arm64: sysreg: Convert OSLSR to automatic register generation
->         https://git.kernel.org/kvmarm/kvmarm/c/4441f11a5ae9
-> [05/25] arm64: vdso: Define ARM64_S390_COMMON=1 for all vdso builds
->         https://git.kernel.org/kvmarm/kvmarm/c/49a53572b2c5
-> [06/25] arm64: Prepare headers for sysreg sharing with s390
->         https://git.kernel.org/kvmarm/kvmarm/c/40e9057890e3
-> [07/25] arm64: Share system register related headers and functions with s390
->         https://git.kernel.org/kvmarm/kvmarm/c/c84b5a5230eb
-> [08/25] KVM: s390: arm64: Prepare for sharing arm64 SVE and ftr-reg code
->         https://git.kernel.org/kvmarm/kvmarm/c/f93928782085
-> [09/25] KVM: arm64: Prepare sys_regs.c for sharing with s390
->         https://git.kernel.org/kvmarm/kvmarm/c/a6593a50c287
-> [10/25] KVM: arm64: Share system register code with s390
->         https://git.kernel.org/kvmarm/kvmarm/c/150b1095045a
-> 
-> --
-> Best,
-> Oliver
+Changes in v2:
+  Added 7 new bug fixes and a selftest.
+- Link to v2: https://lore.kernel.org/all/20261125-double_exception-v2-0-224689d8a764@pereq.eu/
+
+Included in v1:
+  [PATCH v2 7/8] KVM: arm64: nv: Re-inject a stored SError after the exit is handled
+- Link to v1: https://patch.msgid.link/20261123-double_exception-v1-1-cd82b59a232d@pereq.eu
+
+Signed-off-by: Dan Carpenter <dan@pereq.eu>
+---
+Dan Carpenter (9):
+      KVM: arm64: nv: Use a vcpu request to reprogram the PMU
+      KVM: arm64: Drop an incomplete MMIO access when resetting a vcpu
+      KVM: arm64: Reset SP_EL1, ELR_EL1 and SPSR_EL1 when resetting a vcpu
+      KVM: arm64: Discard a pending SError when resetting a vcpu
+      KVM: arm64: nv: Discard nested SError in kvm_reset_vcpu()
+      KVM: arm64: nv: Replace a pending SError when injecting a new one
+      KVM: arm64: nv: Don't deliver a pending SError to the wrong guest
+      KVM: arm64: nv: Re-inject a stored SError after the exit is handled
+      KVM: arm64: selftests: Test that a vcpu reset clears the vcpu's state
+
+ arch/arm64/include/asm/kvm_emulate.h           |   8 +
+ arch/arm64/include/asm/kvm_host.h              |   1 +
+ arch/arm64/kvm/arm.c                           |   4 +
+ arch/arm64/kvm/emulate-nested.c                |  18 ++-
+ arch/arm64/kvm/inject_fault.c                  |  10 ++
+ arch/arm64/kvm/nested.c                        |  16 +-
+ arch/arm64/kvm/reset.c                         |   5 +
+ tools/testing/selftests/kvm/Makefile.kvm       |   1 +
+ tools/testing/selftests/kvm/arm64/vcpu_reset.c | 211 +++++++++++++++++++++++++
+ 9 files changed, 262 insertions(+), 12 deletions(-)
+---
+base-commit: adcad7f4e6332cff3d6d7165f41584899f598534
+change-id: 20261203-double_exception_v4-b889e07f1911
+
+Best regards,
+--  
+Dan Carpenter <dan@pereq.eu>
+
