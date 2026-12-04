@@ -1,93 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796374875;
-	b=FBp2hsm+HK88vHHBD559dndHW0pFOuFpqs7b94A6xl2ImkNwTObHYG7hSyEgFNrFoMZL
-	 MmIIvvdreWTM6lm6Fdf+mYdGb5XH8JDrK839IA5RpvFJ+cUQJhbCZOrVFILt9KODQzr54
-	 St1HO2jms96J9HJhXkDDjH3owha+lmWbwTy+8e9+e8jX1w+UNPtUBldCftR2/4Wrksl48
-	 IQ64B2/cexfvElSaTOURgt0zV6ACMVnh1kNKvTENk3fv2XX0ZMfsBqeVF2p5DnOI83ALo
-	 STrYAZ9BmNEqzGm5/Nyr6LsSqouWYLVfTUsghFe6DM+ev5PpVboMn104JtQfix0lA2g==
+	t=1796375012;
+	b=giPR5A/Eziyh1NrLmSP4Qfp2LUoqY8AQgepqzaEeQl/Sgnk4VBSjYG2W0jAQaAxLfjDu
+	 ZRRDhRiJTcTdxNHIgYCvDrLxH7h1+acRpKu8C4zfGcbrfCUWNIZAXR7BaBhcb2cWzuAY6
+	 +710Cj5LQqJwM6AQQ8CyBgEy6BjVXBhyswdIng4f+Sd7iONalyTKk9e0R9rG9rxDnoiAw
+	 QDzda1DAU1qjhvC8gWjmsjXlAilq4m4rV+vC4nRNX/S48JJC7inaES9OYqyoQBTfrOp4Q
+	 VefDwURcZyOdUb+/TchCCN7DBL3OS7Y9WWTm7L0J8HeVpoQN8w0c66ZA1TIWdw2iyFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796374875;
-	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
-	 X-SA-Exim-Scanned;
-	bh=3vKV4NEjVh+xc9Vx2vfePXZYrQmicSwBmZwmQUVYbjw=;
-	b=lpSTnL47nRA4Rk1jDLcT06Jg9sphlmuRAWQWbP1OhVTMWK9r7YChnA9FGgH4Fl9CKfji
-	 ClXPu5QxiSDte8vvc0FsEioAZA3K6orLq/0FgLGhWs++Z4qCzA2fH+x4GTQ+YHV9NZz5J
-	 bgD5MQ5Y6JKTBf3KXoBxbKGo1iImph2QPcDq6lGWzlBXxNN/cQ91eM6wCBdOpeuX9qOnm
-	 0wl4Xw56paGb67RCjbDExYIXoL/GD4qvuY/IeYs1H6Kj1sxKJelAZmlGutB2J2lTorBlg
-	 e11v3kBk7t5BJom7/Ndtp5l7AUjBtGZ8Loo38oYuoWrRgkIp04sM7C+clF7cONguUkQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796375012;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=4u6ucQSH+MLHCuxEbvKs1PrZug/4KPacvgI2JuANeNQ=;
+	b=de3rm6/Og2O/6vOtp20mTZD0C7O0XXoqRmzdg9N9rHMqP9lJK4qXImnIR0wJFONcvLLc
+	 tWK3l35S2Kb21XXbvnzn9fPA0u+B5Kc3BHIGnM99D7Z9y/W8zIG2soXrkUDeRbBMOifGU
+	 +XAuGKPeIpBJOVmWUZK5Y/nB9XGkjlo7LX+d0P50yNclzTsGLqgjwipCTbWJqWLLrwC1S
+	 wQD5qhHKC9xT3d9gT0mgQdLF+H5WVOdrwgepHCRLiDig5hARmumcB43RJCBeXQGtwe9M9
+	 9HuLVMQG+N7mBN8nNYsaHEBP7Hq2YvNICgT5iSnOI5/7EJxyOdSocamT/wL8R3Dez9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=muxRBshz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NGuyGuiU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B025606A334;
-	Fri,  4 Dec 2026 09:01:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37223606A322;
+	Fri,  4 Dec 2026 09:03:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=muxRBshz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1EF9D1F00897;
-	Fri,  4 Dec 2026 09:01:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NGuyGuiU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8B6A1F0092C;
+	Fri,  4 Dec 2026 09:03:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796374875;
-	bh=3vKV4NEjVh+xc9Vx2vfePXZYrQmicSwBmZwmQUVYbjw=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=muxRBshzf0bYrFOsGr9i3mVUBtaqvOfVRJ5bcSBlaQLVNU3wJHtyxr//NpXWpEi7Y
-	 Hmnl6AaOF5W0gWZRzYpfYEaiM8HV2TQLrHwzEBp2+kbhtatYZRdZTQlwCQNs8Os8Db
-	 nK0wDooVytXIQLkamuDW8SwNpQwZNuSUyxngcvwoDXlqbMeDpQxsK3qD9d5zw4ZtGh
-	 XFgUuU1EUde/KDx6UlsyuQK68y3z7SQEhqburNcNPfW0SgxXFN70juRTK4Pbtfy3e0
-	 Wp2NNbN3Hmkgw06HsXBKl3x0KiGwnF564hwL8eFPZC/PdInoPz+5rbyygQh50w94yj
-	 dcZ7m92APAm7g==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xZPAG-000000070mL-2aFM;
-	Fri, 04 Dec 2026 09:01:12 +0000
-Date: Fri, 04 Dec 2026 09:01:12 +0000
-Message-ID: <8633sdxvvr.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Steffen Eiden <seiden@linux.ibm.com>
-Cc: Oliver Upton <oupton@kernel.org>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Andreas Grapentin <gra@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Janosch Frank <frankja@linux.ibm.com>,
-	Claudio Imbrenda <imbrenda@linux.ibm.com>,
-	David Hildenbrand <david@kernel.org>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Friedrich Welter <fritz@linux.ibm.com>,
-	Gautam Gala <ggala@linux.ibm.com>,
-	Hariharan Mari <hari55@linux.ibm.com>,
-	Hendrik Brueckner <brueckner@linux.ibm.com>,
-	Nico Boehr <nrb@linux.ibm.com>,
-	Ulrich Weigand <Ulrich.Weigand@de.ibm.com>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	kvm@vger.kernel.org,
-	linux-s390@vger.kernel.org
-Subject: Re: [PATCH v4 06/25] arm64: Prepare headers for sysreg sharing with s390
-In-Reply-To: <20261127-sysreg-v4-6-a6318d18aab5@linux.ibm.com>
-References: <20261127-sysreg-v4-0-a6318d18aab5@linux.ibm.com>
-	<20261127-sysreg-v4-6-a6318d18aab5@linux.ibm.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	s=k20260515; t=1796375011;
+	bh=4u6ucQSH+MLHCuxEbvKs1PrZug/4KPacvgI2JuANeNQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=NGuyGuiU4bLNDxMbMKQovKXkknuS9DCTQhvvrcgL837kezjnlZvF/TiWKeTfx7YWs
+	 QDj8hEbn+/70QEN7HOfx0Ym5Is/lkWmNFwji2oNAKI7G6oiNAXA81Vb0W3zWuaVemo
+	 Z/niKOUM9SCu109p0YdAwHyEx6GX5SU4A7exc393+QTf6fpGRJpnvBQ2P5ci9WVmCd
+	 JAY+qpvfoREPaXHdI4FQJXHsXWYKv0zhP4fsdiUj4UDxMY5QbbmbFkEuA3Tcx0mz6w
+	 P80xu/1jtrn/gy4eYoO+kic1t9Q8FXenktkYRSJGNIwIRQ6vmBLGBjCib1vDVeHGG9
+	 6h7MzCS2NpGTg==
+Message-ID: <sashiko-outbox-249458@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 5/9] KVM: arm64: nv: Discard nested SError in
+ kvm_reset_vcpu()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Dan Carpenter" <dan@pereq.eu>
+Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, "Oliver Upton" <oupton@kernel.org>, "Marc
+ Zyngier" <maz@kernel.org>
+In-Reply-To: <20261204-double_exception_v4-v4-5-523921511673@pereq.eu>
+References: <20261204-double_exception_v4-v4-0-523921511673@pereq.eu>
+ <20261204-double_exception_v4-v4-5-523921511673@pereq.eu>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 09:03:31 +0000
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -96,69 +61,52 @@ List-Subscribe: <mailto:kvmarm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: seiden@linux.ibm.com, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, gra@linux.ibm.com, borntraeger@linux.ibm.com, frankja@linux.ibm.com, imbrenda@linux.ibm.com, david@kernel.org, hca@linux.ibm.com, gor@linux.ibm.com, agordeev@linux.ibm.com, svens@linux.ibm.com, fritz@linux.ibm.com, ggala@linux.ibm.com, hari55@linux.ibm.com, brueckner@linux.ibm.com, nrb@linux.ibm.com, Ulrich.Weigand@de.ibm.com, arnd@arndb.de, pbonzini@redhat.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, linux-kernel@vger.kernel.org, kvm@vger.kernel.org, linux-s390@vger.kernel.org
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-On Fri, 27 Nov 2026 14:22:09 +0000,
-Steffen Eiden <seiden@linux.ibm.com> wrote:
-> 
-> Move the get-spectre-state functions to a convenient location. Guard
-> GICv5 headers away from s390 for arm_arch_timer.h.
-> 
-> Co-developed-by: Andreas Grapentin <gra@linux.ibm.com>
-> Signed-off-by: Andreas Grapentin <gra@linux.ibm.com>
-> Signed-off-by: Steffen Eiden <seiden@linux.ibm.com>
-> ---
->  arch/arm64/include/asm/spectre.h | 10 +++++-----
->  include/kvm/arm_arch_timer.h     |  3 +++
->  2 files changed, 8 insertions(+), 5 deletions(-)
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] KVM: arm64: non-atomic hcr_el2 RMW in kvm_reset_vcpu() races
+  with IRQ line
+--
 
-[...]
+commit 5201009befa259c3dab07b05344d615312140b11
+Author: Dan Carpenter <dan@pereq.eu>
 
-> diff --git a/include/kvm/arm_arch_timer.h b/include/kvm/arm_arch_timer.h
-> index 80f96ea59f1a..dcffad87b88f 100644
-> --- a/include/kvm/arm_arch_timer.h
-> +++ b/include/kvm/arm_arch_timer.h
-> @@ -10,7 +10,10 @@
->  #include <linux/clocksource.h>
->  #include <linux/hrtimer.h>
->  
-> +/* no GICv5 for s390 */
-> +#ifndef __s390__
->  #include <linux/irqchip/arm-gic-v5.h>
-> +#endif /* !__s390__ */
+KVM: arm64: nv: Discard nested SError in kvm_reset_vcpu()
 
-This really is the wrong way to do that. There is nothing in this file
-that remotely requires GICv5 knowledge. If s390 can avoid it, so can
-arm64.
+This commit clears the NESTED_SERROR_PENDING flag in kvm_reset_vcpu() so
+that pending nested SErrors are discarded on vCPU reset.
 
-So just get rid of it altogether, as this really looks like a leftover
-from a reworked patch, and KVM/arm64 still compiles with the hack
-below.
+> diff --git a/arch/arm64/kvm/reset.c b/arch/arm64/kvm/reset.c
+> index 4b1917b48edcb..1899d927164c1 100644
+> --- a/arch/arm64/kvm/reset.c
+> +++ b/arch/arm64/kvm/reset.c
+> @@ -206,6 +206,7 @@ void kvm_reset_vcpu(struct kvm_vcpu *vcpu)
+> =20
+>  	/* Discard a pending SError */
+>  	vcpu->arch.hcr_el2 &=3D ~HCR_EL2_VSE;
+> +	vcpu_clear_flag(vcpu, NESTED_SERROR_PENDING);
 
-If in the future you face similar issues, do not add this sort of
-ifdefs. Instead, figure out whether the include is actually necessary,
-and if it really is, find a way to abstract it away.
+[Severity: Medium]
+Can the non-atomic update to vcpu->arch.hcr_el2 (from commit "KVM: arm64:
+Discard a pending SError when resetting a vcpu") lose a concurrent virtual
+IRQ or FIQ line transition?
 
-	M.
+For a VM without an in-kernel irqchip, KVM_IRQ_LINE runs without
+vcpu->mutex and calls vcpu_interrupt_line(), which atomically sets or
+clears HCR_EL2_VI or HCR_EL2_VF in vcpu->arch.hcr_el2:
 
-diff --git a/include/kvm/arm_arch_timer.h b/include/kvm/arm_arch_timer.h
-index 80f96ea59f1ae..6d8aa34ba78e7 100644
---- a/include/kvm/arm_arch_timer.h
-+++ b/include/kvm/arm_arch_timer.h
-@@ -10,8 +10,6 @@
- #include <linux/clocksource.h>
- #include <linux/hrtimer.h>
- 
--#include <linux/irqchip/arm-gic-v5.h>
--
- enum kvm_arch_timers {
- 	TIMER_PTIMER,
- 	TIMER_VTIMER,
+CPU0                              CPU1
+kvm_reset_vcpu()                  kvm_vm_ioctl(KVM_IRQ_LINE)
+  /* holds vcpu->mutex */           kvm_vm_ioctl_irq_line()
+  load vcpu->arch.hcr_el2             vcpu_interrupt_line()
+                                        test_and_set_bit(VI, hcr)
+  store hcr_el2 & ~HCR_EL2_VSE  <-- overwrites HCR_EL2_VI
 
--- 
-Without deviation from the norm, progress is not possible.
+When that happens, the concurrent interrupt line update is silently
+overwritten, leaving the guest with a missed or stuck virtual interrupt.
+Using clear_bit(__ffs(HCR_EL2_VSE), vcpu_hcr(vcpu)) would avoid this data
+race.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-double_exc=
+eption_v4-v4-0-523921511673@pereq.eu?part=3D5
