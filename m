@@ -1,75 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796463126;
-	b=Y+WMjErovjbYrjbXd45iI7/rpAmhVrWJ/JdiMVHVwSyNyHIz4vxJUFeIWX9bWy8v3ZbD
-	 Kvo8hvbHGBwsoResZCg3qKFJjbbBKezRe5IaSk2AkYvjTSYoespMHPMH3we43Ztv6/Gs/
-	 D74hhiX+6nq1sTTwJdJnEbaGvlMI0nA4o42/D9Zc4LS2ToeAHXGQM6j/dgF2Js8TkDVGc
-	 Oa2hmdO8cJRw+5YpT13xCnZQ/+sF6ZmLnubtWsu6tupBcdpaCT0PbOamz+Ov+Mg2z3iw/
-	 dFDRr23LzI5dgRG8NuGQagoucxgB+l4dU7r4apDhL7wxdqR9+E4hZI6nwmrOxbLVTXA==
+	t=1796467140;
+	b=IQGqan4VXYZaS/RDEI5A7UlEcAGIGMLPrd05X1vHybur+UoKPMnZJd9/0eVJqSyH5L2n
+	 lKw6fjY3TKha4iytW0zrBjf+LBhfEPM9xo7Wl1e74I0eJZ+eCz/rZoDs+QPo+PDGm72Nb
+	 +rfWhBYvmN3s+iCkDBifV+j5Fu+bqLerPtdC3F2268s0PHZ4zNd5ruSLu1GQFTVeNj9ma
+	 oxYhUputsW39EeE6FEA2O5flkD4395EenUN1f9rnzK9Y8tej3sSIKZK2AOYtjLRWrHqbI
+	 tuBoK1uoIYksLfqXMdJ3dNI02BT2c55d2SOKoOLeS2mXKpHV7eimq5gSUayvPMJqa+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796463126;
-	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
-	 X-SA-Exim-Scanned;
-	bh=vovwhRlEjAhID8KRM+YtWJfW+57rJ+lIYcv2uajAgac=;
-	b=UeawJMV/uOb7P76ZLKGShNo2pCJcUCizZ5tuLf4tf8KAsCmAffNh4C1nngubosSzDQHN
-	 7kVcbAQjQorNf8cFDLY009mbi17sHN8ShMGujNUdS6HglnGEPWg6fcYi3gSI7N7bWW3fc
-	 OiyzXvLSrUbtqM2YHelpyP9hRYsLOsPRPcpchtBmPIC+TS3iZSrXGRAopPc6M1bmqz6lB
-	 P3CpNBdNe/SBW34fd3JOZR40UPc9m4nIvd8nbdrBHGOJBhAbZvoVnEdV2jB2ANO7T2m6o
-	 WOz0CoD9yxJjDeiO9NQgWlShcJW5wehvY/32miiIDMogxUK1PdvJtLg7nf7sEMwBlxA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796467140;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=MEpeC8NCJ9fVy+HaB1xzyZ5GvJ24sizxxJ2uyN4dqZc=;
+	b=DNRvrttwnbzPcFSFV2JK2kEvy6AEJ8IO7oDTlxZJs+JzUrMGUNhGurVQv/SCvYpJU8O4
+	 U3Cf3zNxgc8y60GsHdzk06VhiTTgucAmUUYkKyZqMcjroeIuzeEZJlFoDT9ExEzXWzKki
+	 8UmOVfHuuoOrJJDiCNne3DzNkQgP2+BW7kkeqwBw0fquXX8RYmrAalqUvVQt/hsHYjLVO
+	 vPFI2H63wKDc2RNqN6mmnK/U7CzpVMdsJiWpFuJkXi5JMZbKXw3AeNVspgW5Emv9tHRFc
+	 xhV99AmFhs3LwZ/P8XH9tSsRDWSvRi11ffxtN5C+4dxbO5vCPAPfsJ0Ix3qxb6hBtpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YQgD8Ew1;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85D5E606A322;
-	Sat,  5 Dec 2026 09:32:06 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=D4qMa7km;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0396C606A33B
+	for <kvmarm@lists.linux.dev>; Sat,  5 Dec 2026 10:38:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0396C606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YQgD8Ew1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A70D1F00936;
-	Sat,  5 Dec 2026 09:32:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796463126;
-	bh=vovwhRlEjAhID8KRM+YtWJfW+57rJ+lIYcv2uajAgac=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=YQgD8Ew12RSt8S8mEVQ7ACiYtUFJq3lzVAGW9ZDLo7dY2FfIJZ4IrLWIjmbdQuibA
-	 1dn0CuWVUaQpOsRXD4f/XXBfAh44gezBoDdMywsDjSNlHq2ncZJKhRl+xTpUAYSQIb
-	 iJMkfFl3DhBztPOngot3PA82BtgcDUCZRMaVJ9ZLmRH57IAmWQ6Xpbye5A/KyZWT7s
-	 x160hlNINy3IBBANdEl4cwylg+MvPt/6CHxIfejd/VnR6LGPioxl02q00kCJgAVz8b
-	 IgzFlY8Ot3NSV8Rw2cYhM0oHBbPnz8QJivWfblhOuVqNm4W1z+5oXB+nxGmUdaqdXW
-	 1DtYP5mI+XD4Q==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xZm7g-00000007Ta6-2mpk;
-	Sat, 05 Dec 2026 09:32:04 +0000
-Date: Sat, 05 Dec 2026 09:32:04 +0000
-Message-ID: <86se0cvzsb.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Justin He <Justin.He@arm.com>
-Cc: "sashiko-reviews@lists.linux.dev" <sashiko-reviews@lists.linux.dev>,
-	"kvmarm@lists.linux.dev" <kvmarm@lists.linux.dev>,
-	"kvm@vger.kernel.org"
-	<kvm@vger.kernel.org>,
-	Oliver Upton <oupton@kernel.org>,
-	nd <nd@arm.com>
-Subject: Re: [PATCH v4 4/4] KVM: arm64: nv: Allow the L1 VNCR page in cacheable PFNMAP memory
-In-Reply-To: <AS2PR08MB9786838D0866B12FABFBFB2BF7492@AS2PR08MB9786.eurprd08.prod.outlook.com>
-References: <20261203105805.165749-1-justin.he@arm.com>
-	<20261203105805.165749-5-justin.he@arm.com>
-	<sashiko-outbox-247659@kernel.org>
-	<AS2PR08MB97869313823395285097E872F74A2@AS2PR08MB9786.eurprd08.prod.outlook.com>
-	<86zeulwdgn.wl-maz@kernel.org>
-	<AS2PR08MB9786C24D66FE66C1F5CEF850F74A2@AS2PR08MB9786.eurprd08.prod.outlook.com>
-	<86v759vwh4.wl-maz@kernel.org>
-	<AS2PR08MB9786838D0866B12FABFBFB2BF7492@AS2PR08MB9786.eurprd08.prod.outlook.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=D4qMa7km
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 687CC1655;
+	Sat,  5 Dec 2026 02:38:55 -0800 (PST)
+Received: from entos-yitian-01.Arm.com (unknown [10.168.196.233])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id B3F203F632;
+	Sat,  5 Dec 2026 02:38:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796467138; bh=j8iFJNvZdv+8Jj/Q4SQE6+vNRW7a24r50SfAKmAiL/s=;
+	h=From:To:Cc:Subject:Date:From;
+	b=D4qMa7kmtOAubJjS3nlIURWqiJuJIFdd41FXL1qMEGe+h5s42fiQKcOxKidZyf3m5
+	 8nXsk0i1GS9yRQ7RRCwK4rJ/CcIuSHqq1aO0/4wKsg5wbqBGIklRbdWnxPbAQb6H9z
+	 h9q3kOqY5OH9EupAbiJnA5z2duwujbCNh46suD3M=
+From: Jia He <justin.he@arm.com>
+To: Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>
+Cc: Jia He <justin.he@arm.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Sean Christopherson <seanjc@google.com>,
+	Shuah Khan <shuah@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
+	kvmarm@lists.linux.dev,
+	kvm@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v5 0/3] KVM: arm64: nv: VNCR page mapping fixes
+Date: Sat,  5 Dec 2026 10:38:41 +0000
+Message-Id: <20261205103844.3405166-1-justin.he@arm.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -78,57 +73,58 @@ List-Subscribe: <mailto:kvmarm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: Justin.He@arm.com, sashiko-reviews@lists.linux.dev, kvmarm@lists.linux.dev, kvm@vger.kernel.org, oupton@kernel.org, nd@arm.com
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Sat, 05 Dec 2026 01:32:34 +0000,
-Justin He <Justin.He@arm.com> wrote:
-> 
-> > -----Original Message-----
-> > From: Marc Zyngier <maz@kernel.org>
-> [...]
-> > > Fair point. The goal is strictly cacheable memory outside the linear
-> > > map that the guest uses as RAM, not device MMIO, and I agree that
-> > > getting a device mapping wrong on the EL2 fixmap path is not
-> > > acceptable.
-> > >
-> > > Let's drop patch 4 from this series so patches 1-3 (the fixmap offset
-> > > fix, the AF update SEA fix, and the selftest) can move forward on
-> > > their own. I'll send v5 with just those three patches if you agree.
-> > 
-> > I can take those first three patches right as they are, no need to resend.
-> > 
-> > > If we revisit non-linear-map cacheable RAM for VNCR later, would you
-> > > prefer an explicit opt-in from the backing memory (similar to
-> > > VM_MTE_ALLOWED) to rule out arbitrary devices, or should VNCR stay
-> > > restricted to memory with a linear map / struct page?
-> > 
-> > The issue is to distinguish RAM from devices when the only thing we
-> > have for that purpose is a userspace PTE and no notion of which is
-> > what. Do you see any reliable way to distinguish those? They are both
-> > flagged PTE_SPECIAL, but that's about it.
-> > 
-> > I'm not sure what a new flag gives us, to be honest. Ideally, what I'd
-> > really want is a PTE bit saying "this is memory" or "this is a
-> > device".  But we only have the attributes for this, and I'm worried
-> > this is not enough...
-> 
-> Makes sense, thanks!
-> Since I'd also like to fold in the small selftest fixes Sashiko pointed
-> out on patch 3 (test_supports_el2(), preserving errno, and SIGALRM
-> handling), I'm inclined to send a quick 3-patch v5 with just patches 1-3.
-> Unless you think those fixes aren't worth a respin on their own?
+Fix the VNCR fixmap offset on hosts with 16K or 64K pages and inject
+the fault recorded by the stage-1 walker when an AF update fails.
+Add a selftest for both fixes.
 
-Sure, do a v5. There are so many broken things at the moment that it
-really doesn't matter much.
+Changes since v4:
+- Drop patch 4 (cacheable PFNMAP VNCR support) per Marc's feedback.
+- Patch 3: check EL2/vGICv3 support via test_supports_el2(), save errno
+  before calling vcpu_get_stat(), track SIGALRM with a flag and
+  setitimer(), and report results with kselftest TAP helpers (Sashiko).
+  Verified on Neoverse-N2 with 4K host pages (3/3 TAP pass, clean SKIP
+  under NV=0).
 
-Thanks,
+v4:  https://lore.kernel.org/kvmarm/20261203105805.165749-1-justin.he@arm.com/T/#m136fd391ce4c11dd408083036e10be742279e493
 
-	M.
+Changes since v3:
+- Rebase onto v7.4-rc4.
+- Patch 1: use the cached HPA in __compute_hcr(), align the address
+  passed to __set_fixmap(), and clarify the granule requirements (Marc).
+- Patch 3: document the 16K and 64K test results and that the test runs
+  with nested stage-2 disabled (Marc).
 
+v3: https://lore.kernel.org/r/20261128011447.3588988-1-justin.he@arm.com
+
+Changes since v2:
+- New patch 1 (Sashiko).
+- Patch 3: size the read-only memslot to whole host pages, and map the
+  VNCR page at a VA whose bits [15:12] differ from those of its PA
+  (Sashiko).
+
+v2: https://lore.kernel.org/r/20261125024426.3464050-1-justin.he@arm.com
+
+Changes since v1:
+- New patches 2 and 3 (Sashiko).
+
+v1: https://lore.kernel.org/r/20261124025336.4107575-1-justin.he@arm.com
+
+Jia He (3):
+  KVM: arm64: nv: Locate the VNCR page in the host page from its PA
+  KVM: arm64: nv: Inject an SEA when the VNCR walk cannot set the AF
+  KVM: arm64: selftests: Add a test for VNCR_EL2 translation faults
+
+ arch/arm64/include/asm/kvm_nested.h               |  20 ++
+ arch/arm64/kvm/hyp/vhe/switch.c                   |   7 +-
+ arch/arm64/kvm/nested.c                           |  25 +--
+ tools/testing/selftests/kvm/Makefile.kvm          |   1 +
+ tools/testing/selftests/kvm/arm64/nv_vncr_abort.c | 260 ++++++++++++++++++++++
+ 5 files changed, 290 insertions(+), 23 deletions(-)
+ create mode 100644 tools/testing/selftests/kvm/arm64/nv_vncr_abort.c
+
+base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
 -- 
-Without deviation from the norm, progress is not possible.
+2.34.1
