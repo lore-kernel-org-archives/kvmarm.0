@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796468035;
-	b=ra/j386ThZMk9K/f9E1L49sbuKkam2jM1aXz3MoDBenBQ6+yKl4T+ExMTa7XXPV3xztq
-	 SF8RxoA3xh4WHElQofc6eo2HEK9xsapTFo5ArevTbfN2zzAY+LDBI0aERUSbjemppikda
-	 JVFTECMYrqX1C7mCRauSRbGu+6Q+0hRF5Fmwy4qCR8VdF2vo/XcZ1H8wDdq2WNy0ipWUc
-	 OFb8nOnwEg7v9+S0Hf6z594fJ+Wr/7bxx8PPNQaMKTCRwqenV8fx72gyLtp8C92TRaNzf
-	 xhkiTdp3c6eeofMYd5oSi9K6p8pOl1bXJsEhDWDYWwz3w8HHuO0TQ4w9o/S5IIA6J+w==
+	t=1796468149;
+	b=JYFVz4xST3wkzC7C4Pp57XPfjowSGqnaceU/TnZAIuCD52qmJnlGWY93exIOM0YmNL6Z
+	 TqngZKptXrEJKSc2LxBOUhsLdcyQcHaKyoTRDv+unTJNBspUZq2wQX7vtdL2kqC9xZl8R
+	 my7QEeKdzx1lDgC49D3GxaJ8fzhPLJ77L+7VYq0COP8S8zFXNCKBPZsmBRh01tXfE1xJf
+	 Q62KEl7eWuKX2iVCP6uXh1Vs6M2yLA4dtaMsYd9Vs+w+oBit5ogF4bHmtqY5ya9CXxxq4
+	 iaVRqciNeD98+uC6ZwDHOOGucoWgvQQVPrh9VMNsMfJu3EOJT76PNnpgmY0jWWIDeQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796468035;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796468149;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=KxVR+X11i1qwPdrG4wHwCqPZrTcPO6B+n9syYUhgtiA=;
-	b=h6+muefmGYRRNcseTWaXCclUO6uisiJaxd+7Y5ZY8z5uWWyZ8b0cNwbPv/uorufKFwOs
-	 /CTWzPgm9jQi33qIHYcBtk3zYb19Hg4WHD6Q5DuHZkPVmHz3zuNj7E/e1GbvAScyqkuRk
-	 rLgVjcvnuUHjG0YidwbsUGq73gDjh+LNfdmKTHVhS6ln1+7lJkX41zOGIVQqWFJRh6bUt
-	 lOv84ULxRrikXljddk68Ed1G6hRAubxS0kQDw+H/uQIPjStnqU+H6Iw1b6Q0U3qO6H4ZL
-	 ueA0ucL6E3D2s4SATUhEh/XEj+uo5cfTw1D+0xOpHLNT24FKfkSjYMhzqWa2+/JrZdA==
+	bh=WjxyhxZTm0kTqoVK4HX+p3+45xG0ZB5ktSawP9VpJC8=;
+	b=Xo571YhQx0WyB62grC+Ta1Hf4b9AqXk8yPgLm4iVBgHNmR48jJCtdOaJkV91dp2atKXT
+	 B8m7GtNJZndqMikulEPLpKV4rn/XTpiKvH/wXJAgxRlCMI0rAdojD0HGZ8IScps7UExcj
+	 jBnB9ALfGPYdC5geoWs0OEEVzIEHDK95glswSnBJe+Pt9dfJhcOyZ50tRPczgaBMxe9gu
+	 1Q62U9luo7qQ1+dkWZ4K/h9QohDYGQgdHfo55mcTstGuCv+Me3ggQGvesTTL1neM3/5sn
+	 WNrWC7wS4WO5P2jX395CjXGTb4TjQb6/XO2C8f0a3oHxuhDLY4/NLDlUbA6ch/NmPnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I8HH5i8H;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XjeiZaGW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9753606A322;
-	Sat,  5 Dec 2026 10:53:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D392606A322;
+	Sat,  5 Dec 2026 10:55:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I8HH5i8H
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 118661F00936;
-	Sat,  5 Dec 2026 10:53:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XjeiZaGW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D79DD1F0092B;
+	Sat,  5 Dec 2026 10:55:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796468035;
-	bh=KxVR+X11i1qwPdrG4wHwCqPZrTcPO6B+n9syYUhgtiA=;
+	s=k20260515; t=1796468149;
+	bh=WjxyhxZTm0kTqoVK4HX+p3+45xG0ZB5ktSawP9VpJC8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=I8HH5i8HH23YKHVHs3f/aY5gqh4jRVz8tdXMKTrSJZJEYPaKn4yAyD34gSh21YfsT
-	 cG5cbYucHLyKo9/BFJKBNWXyir7o9rMgXUQOMTtm9DGqks6XElBlT91jHVCwO6DBj1
-	 NNWMEXhZjHdFSNjTI+lacCVuc6vYLSA4m00XexKgS1PUlXOIi5pLLYoIqCPwkhxuTr
-	 Okh3lc0/H/6iEqhs9rEG4k5Ghm1K+0Lsa3OLPZi+Y7i72RdXJRUOjr1nohp2FiYe89
-	 NoDwLIP5Nrt5E92vFcGEl4WpMkHlZc1MFKYCQx0FGRWykskryFcwpx/pJvUZpSuelf
-	 Lm7UHhV8DO1tA==
-Message-ID: <sashiko-outbox-251419@kernel.org>
+	b=XjeiZaGWa9vKt/81qZ9CRKZ1AvG8pHiHnGOomoSKKAu4SPX9vD+yE01W+StcLqQuR
+	 eleVnjObc3ey2S0zUG9GpTn+jj9s8Yq08+hvnwaZUsUb9VVfFt0pnLQ/DPwzjfaYdB
+	 cKF15h+gfAmselZOJ7pf7FHISJywHV+vmruXMC/B+U/LqqTVsEy1OtPQlP4661LSJm
+	 DsxcckUxNZYGSby4kkgJV2yNnmr2WxJsaR6MpzJfSBtaaBzusJl1Em9scPpcF0TK49
+	 cDOvzUV6/GhkHgeyx7IR0i8DWPcoUGMBnKAG6XozFnogPRGC4aVZsPg/KuUW/ZwN6L
+	 JORrzKuq1p/gQ==
+Message-ID: <sashiko-outbox-251427@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 3/3] KVM: arm64: selftests: Add a test for VNCR_EL2
- translation faults
+Subject: Re: [PATCH 6.1.y 5/5] KVM: arm64: vgic: Linearise AP list pruning
+ process
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jia He" <justin.he@arm.com>
-Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, "Oliver Upton" <oupton@kernel.org>, "Marc
- Zyngier" <maz@kernel.org>
-In-Reply-To: <20261205103844.3405166-4-justin.he@arm.com>
-References: <20261205103844.3405166-1-justin.he@arm.com>
- <20261205103844.3405166-4-justin.he@arm.com>
+To: "Marc Zyngier" <maz@kernel.org>, kvmarm@lists.linux.dev, kvm@vger.kernel.org
+Cc: "Oliver Upton" <oupton@kernel.org>
+In-Reply-To: <20261205104145.1432112-6-maz@kernel.org>
+References: <20261205104145.1432112-1-maz@kernel.org>
+ <20261205104145.1432112-6-maz@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 10:53:54 +0000
+Date: Sat, 05 Dec 2026 10:55:48 +0000
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -64,65 +63,65 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] KVM: selftests: unconditional timed_out check races with SIGALRM
-  in run_test()
+- [Low] KVM: arm64: stale comments and dead ERR_PTR checks in
+  vgic_predict_target()
 --
 
-commit 71d18da73eeef8268f65e690d36a5bf0724d34b9
-Author: Jia He <justin.he@arm.com>
+commit 1c3fcb3fde3a113a8df4be62afe265b892945484
+Author: Marc Zyngier <maz@kernel.org>
 
-KVM: arm64: selftests: Add a test for VNCR_EL2 translation faults
+KVM: arm64: vgic: Linearise AP list pruning process
 
-This commit adds a new arm64 KVM selftest, nv_vncr_abort, that exercises
-VNCR_EL2 translation faults from a nested context with read-write and
-read-only page tables and hardware access-flag management.
+This patch replaces the quadratic AP list pruning loop in
+vgic_prune_ap_list() with a linear pass that moves migrating IRQs onto a
+local list before dispatching them to their target vCPUs.
 
-> diff --git a/tools/testing/selftests/kvm/arm64/nv_vncr_abort.c b/tools/te=
-sting/selftests/kvm/arm64/nv_vncr_abort.c
-> new file mode 100644
-> index 0000000000000..017bc63cf99c4
-> --- /dev/null
-> +++ b/tools/testing/selftests/kvm/arm64/nv_vncr_abort.c
-> @@ -0,0 +1,260 @@
-
-[ ... ]
-
-> +	timed_out =3D 0;
-> +	TEST_ASSERT(!setitimer(ITIMER_REAL, &arm, NULL), "setitimer failed");
-> +	do {
-> +		ret =3D __vcpu_run(vcpu);
-> +		err =3D errno;
-> +	} while (ret && err =3D=3D EINTR && !timed_out);
-> +	TEST_ASSERT(!setitimer(ITIMER_REAL, &disarm, NULL),
-> +		    "setitimer disarm failed");
+> diff --git a/arch/arm64/kvm/vgic/vgic.c b/arch/arm64/kvm/vgic/vgic.c
+> index 7c49b113b1f60..a5c63b7f59353 100644
+> --- a/arch/arm64/kvm/vgic/vgic.c
+> +++ b/arch/arm64/kvm/vgic/vgic.c
+> @@ -610,6 +610,26 @@ int kvm_vgic_set_owner(struct kvm_vcpu *vcpu, unsign=
+ed int intid, void *owner)
+>  	return ret;
+>  }
+> =20
+> +/*
+> + * This helper checks the target *and* does the laundry, nuking the irq =
+off
+> + * the ap_list when necessary, and doing the refcount drop on LPIs. -ENO=
+ENT
+> + * is returned when LPI release is warranted.
+> + */
+> +static struct kvm_vcpu *vgic_predict_target(struct kvm *kvm, struct vgic=
+_irq *irq)
+> +{
+> +	struct kvm_vcpu *target;
 > +
-> +	if (timed_out)
-> +		TEST_FAIL("%s: vCPU made no progress in %ds (%lu exits)",
-> +			  mode_name[mode], TIMEOUT_SEC,
-> +			  vcpu_get_stat(vcpu, exits));
-> +	errno =3D err;
-> +	TEST_ASSERT(!ret, KVM_IOCTL_ERROR(KVM_RUN, ret));
+> +	lockdep_assert_held(&irq->irq_lock);
+> +
+> +	target =3D vgic_target_oracle(irq);
+> +	if (!target) {
+> +		list_del(&irq->ap_list);
+> +		irq->vcpu =3D NULL;
+> +	}
+> +
+> +	return target;
+> +}
 
 [Severity: Low]
-Can a late SIGALRM falsely fail a completed __vcpu_run() here?
+Can the stale comments, unused parameter, and dead error-pointer checks
+around vgic_predict_target() be cleaned up in this backport?
 
-ITIMER_REAL stays armed until the second setitimer() call completes, so
-SIGALRM can still fire after __vcpu_run() has already returned 0 (or a
-non-EINTR error):
+Because vgic_put_irq() was moved out of vgic_predict_target() to its
+callers, the comment above vgic_predict_target() no longer matches the
+code (it neither drops the LPI refcount nor returns -ENOENT), and the
+kvm parameter is unused.
 
-run_test()
-  ret =3D __vcpu_run(vcpu)        /* returns 0 */
-  <SIGALRM>
-    sigalrm_handler()
-      timed_out =3D 1
-  setitimer(ITIMER_REAL, &disarm, NULL)
-  if (timed_out)
-    TEST_FAIL(...)              <-- false timeout failure
-
-Checking (ret && err =3D=3D EINTR && timed_out) ensures a timeout is only
-reported when __vcpu_run() was actually interrupted by the timer, and
-avoids masking a non-EINTR KVM_RUN error.
+Similarly, the comment and both IS_ERR_OR_NULL(irq_target) checks in
+vgic_prune_ap_list() assume vgic_predict_target() can return an error
+pointer, leaving dead error-pointer handling (and inconsistent
+vgic_put_irq() guards across the two call sites).
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205103844.3405=
-166-1-justin.he@arm.com?part=3D3
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205104145.1432=
+112-1-maz@kernel.org?part=3D5
