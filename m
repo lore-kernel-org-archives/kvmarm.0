@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796467305;
-	b=rbEjx3JRuIVcTWoL249H0M2PM1n+T6l84a3Jj03dz3bLT6vjxVmKsdrqsAkMnb8nR4dj
-	 0T43mcKGFMEpYRlOGYNvxnGSUPnO4ga5lKOILZWBokF4rMoiFUQpUixG4rnaZnfI0cQ45
-	 vZ1U4ZqxHn5AV21N9W1foTBhSjjWRX8eM2Nb+ZDLFS/EpbjK+ABgUIm7EShwU9uNWAoJP
-	 3zezKbu/uuktMcn90D//FWkypXSpiY9pSE5EWY+EOL4ZkPAKqjUDIf+yn0L8zaatIkGPc
-	 M+H86FvE9DWNnzAIRk5DeGVEJgvN27SjS+8ruTc988rJsmSDCC5wlPBjtx+DxvsxtBw==
+	t=1796467311;
+	b=dxVkF8qu/gBgpO1RIwOdSP9l8E7QjRjzK5YLgGvYfx1C7xdrXbBpVrcI18xoCUXrUAj6
+	 88E70PR3GsNEY8yClOEZfPPmDi+XkLuOcMZTyXENGUSfqTX6ElyCw6xx0BzO7QxwFNCli
+	 puxZVQaXQPY9tSjBa2dwaTeOChyp3rZ24w0EmXG5nbh/zj3oEUrZvGZqrprQqRB24C3yT
+	 FCOp4QcaOdCg+TODGqNAiSA3w9qqVnzQs0U83jcMTitXg5t6bbThrCVupWJvgiGxyh8hK
+	 +FlCmAH2dQZlr+G5vcswhZDFn9UdGQspvh/OET9Tjm873JfNjbTVdNfMzZTFhZyTQJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796467305;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796467311;
 	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:
 	 X-SA-Exim-Mail-From:X-SA-Exim-Scanned;
-	bh=Fp2LrzrX79PnC0bUIwbi5ld08LuYDrBAfW8X6Hssv8o=;
-	b=sMQkPOuvRuMGmiDWU696IlaFPcQ2I2hteqxvPTC33Te5KB9UOCWe7GLA3y/gyix9POXF
-	 Z7V5k665+jc4Vf5AXqj9lt5Tz2lewSP1R6Vqhx1bJ13bAF8oWY5hGxPDbYvcIybB584rg
-	 jc2zSAcoVLPEaxa5Q0lPuqaMg0QDbMtpYoQinHCsHcN1Zty0ehuBRWKoj9EQqUx8VqtNU
-	 B68r7uBXyML1jq/w/0b8eMkNwtEZtmWJ2NS4FDO5ci3DKd6drtGsdLOPOhmRp9jJefKty
-	 da9CZmKAoJC0bD5rKktyfFhcetRlpOf3tOpodb1edr5AqHuV0VzByBXLoOFQoFDsX2w==
+	bh=J37h19fEDgfWGuSfwXlJGYJUOL3+i57I9YozzN4LYg0=;
+	b=CMQG2ujMzaVcDOmaQ17QkHY/4mya2Y5//VVhW86gOYyOHPwUCJPlvOvCoooGlxxVossB
+	 0zxwoH5qM04/Xui8NEHnvtGeReYoxE+FlnJXeVgrycGswu6AD5O+7LNz8lFMXVxircZXN
+	 CXF/UH8SmurjMWA2+WT+rNje2F3RNf/h1IJnef8+jl3QUujo0E5Kw+Nlm9Ro8vKJnGA2E
+	 zR9tRrkdRr4csiIdpy1D/ARvRQM63fy+EGRTiQ92P9EChLzFheMRczjZtwg+LlQetSxe9
+	 0Ex75rnW1fXggMVedwpyeE0/MyW1gBwoep62yRSSlBmvu5RlKkU5DHPJccYHKJhnZ4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EWw0phPj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b8ohyft+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4E99606A334;
-	Sat,  5 Dec 2026 10:41:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C140606A685;
+	Sat,  5 Dec 2026 10:41:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EWw0phPj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 79EF21F00936;
-	Sat,  5 Dec 2026 10:41:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b8ohyft+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB2251F00A14;
+	Sat,  5 Dec 2026 10:41:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796467305;
-	bh=Fp2LrzrX79PnC0bUIwbi5ld08LuYDrBAfW8X6Hssv8o=;
+	s=k20260515; t=1796467311;
+	bh=J37h19fEDgfWGuSfwXlJGYJUOL3+i57I9YozzN4LYg0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EWw0phPjixdK8QvOwraqxeOm5N/iTJGuXPP0oAZFeD60gRhvMF8mQJ37L/1Yb+1zh
-	 iPRb5rjofHMYe0o0cxkOjjr3rApivAaONgfT183XgIByGXmoHqfzsRRY44aQWwoVZ5
-	 WIt5NjTXQOsoiRS0V218dEutZT2Vkdxbc+4NDDb5kxj+E9mKFKNbkMEX9GDoQNxiD9
-	 uAxXPxHq9RmtIZ/rZGSSPILAc73mS+wVRA/N+kaTVTtb4p0YLi5HvU2fjBsfUiyZEO
-	 vG2y1Pzf7Sd6mpo8xkgq86A/ch3mBGdi+H53VxN4D1F7UK+aJMvMo+twuaeTDTcF0Q
-	 ZE77DWnY9TcMQ==
+	b=b8ohyft+sBj78bXFK7beQESYABOK2AKnZCqWJgTmQWRObZ3gH2n1LPN0PgIfsUXwe
+	 WtXhfo3A1d+Gp58M4b8FseCdbv/FQVS4ZAjkunMuyCicCab0WACmQMSe0AoPoDWMOs
+	 oQ9lvdnGXRyRpeaYSjPAqUGyf2KLafAWXq6RNur+7HdGZusIFj68FcXPEJ2I9Kr/7n
+	 Fe3Vo7i5rUF3Sl04fw4Z4LLQOWaepILhWABFcD1WJArZIfmcid5UnCkDUL0fQVXeE5
+	 HhxOFv1j1jgTzQaYpNiBqOeD6rzMgiVGHNIR42NEI6tu1Abx+xk2Y6uPFbw/fvReRU
+	 l1yObOeCxYNoQ==
 Received: from sofa.misterjones.org ([185.219.108.64] helo=valley-girl.lan)
 	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.98.2)
 	(envelope-from <maz@kernel.org>)
-	id 1xZnD5-00000007UWT-3GAM;
-	Sat, 05 Dec 2026 10:41:43 +0000
+	id 1xZnDB-00000007UZr-12l0;
+	Sat, 05 Dec 2026 10:41:49 +0000
 From: Marc Zyngier <maz@kernel.org>
 To: kvmarm@lists.linux.dev,
 	kvm@vger.kernel.org,
@@ -62,12 +62,12 @@ Cc: Steffen Eiden <seiden@linux.ibm.com>,
 	Raghavendra Rao Ananta <rananta@google.com>,
 	Stefan Teodorescu <fane@google.com>,
 	Damiano Melotti <melotti@google.com>
-Subject: [PATCH 6.6.y 2/5] KVM: arm64: vgic-its: Bound PINTID during ITE table restore
-Date: Sat,  5 Dec 2026 10:41:35 +0000
-Message-ID: <20261205104138.1432063-3-maz@kernel.org>
+Subject: [PATCH 6.1.y 2/5] KVM: arm64: vgic-its: Bound PINTID during ITE table restore
+Date: Sat,  5 Dec 2026 10:41:41 +0000
+Message-ID: <20261205104145.1432112-3-maz@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261205104138.1432063-1-maz@kernel.org>
-References: <20261205104138.1432063-1-maz@kernel.org>
+In-Reply-To: <20261205104145.1432112-1-maz@kernel.org>
+References: <20261205104145.1432112-1-maz@kernel.org>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -132,10 +132,10 @@ Signed-off-by: Marc Zyngier <maz@kernel.org>
  1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/arch/arm64/kvm/vgic/vgic-its.c b/arch/arm64/kvm/vgic/vgic-its.c
-index 6334c41dbadaa..122e0da104a1c 100644
+index 5622c7edd172c..3cefeb39debf5 100644
 --- a/arch/arm64/kvm/vgic/vgic-its.c
 +++ b/arch/arm64/kvm/vgic/vgic-its.c
-@@ -2338,7 +2338,8 @@ static int vgic_its_restore_ite(struct vgic_its *its, u32 event_id,
+@@ -2300,7 +2300,8 @@ static int vgic_its_restore_ite(struct vgic_its *its, u32 event_id,
  	if (!lpi_id)
  		return 1; /* invalid entry, no choice but to scan next entry */
  
