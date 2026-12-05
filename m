@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796468149;
-	b=JYFVz4xST3wkzC7C4Pp57XPfjowSGqnaceU/TnZAIuCD52qmJnlGWY93exIOM0YmNL6Z
-	 TqngZKptXrEJKSc2LxBOUhsLdcyQcHaKyoTRDv+unTJNBspUZq2wQX7vtdL2kqC9xZl8R
-	 my7QEeKdzx1lDgC49D3GxaJ8fzhPLJ77L+7VYq0COP8S8zFXNCKBPZsmBRh01tXfE1xJf
-	 Q62KEl7eWuKX2iVCP6uXh1Vs6M2yLA4dtaMsYd9Vs+w+oBit5ogF4bHmtqY5ya9CXxxq4
-	 iaVRqciNeD98+uC6ZwDHOOGucoWgvQQVPrh9VMNsMfJu3EOJT76PNnpgmY0jWWIDeQg==
+	t=1796468349;
+	b=m85+K6SKdP/nkdlZ/cxAPArmNad948hQnkqy8QMjTm2K9+TYiEPAQIvzu2+F0q4MvOzE
+	 Vdg3HERmzYJn+wEI83q3L9LD4Gl6pvrZnfSRluChvZ1zwWixpM25X2BvpOM4mnJGz0uD1
+	 +z8rGqGpfHbe2zitnpRhF3qqcFUnM7DIDJ6v2JF6y81pLjyib/Y6+CPVuiM02AZzv6c+k
+	 GQcZuGBOOj7TVHAbj2V2vbor7rSA1FLDKBne3rk54TBqXLnbXgV4/3GJkpT3M0UF/xGkA
+	 W9yCwyGvL1NH1A7Psgp70hGQSsSWdm18IgGs10IDnvqYJvToutgsfv7kRYMu1FOFuJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796468149;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796468349;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=WjxyhxZTm0kTqoVK4HX+p3+45xG0ZB5ktSawP9VpJC8=;
-	b=Xo571YhQx0WyB62grC+Ta1Hf4b9AqXk8yPgLm4iVBgHNmR48jJCtdOaJkV91dp2atKXT
-	 B8m7GtNJZndqMikulEPLpKV4rn/XTpiKvH/wXJAgxRlCMI0rAdojD0HGZ8IScps7UExcj
-	 jBnB9ALfGPYdC5geoWs0OEEVzIEHDK95glswSnBJe+Pt9dfJhcOyZ50tRPczgaBMxe9gu
-	 1Q62U9luo7qQ1+dkWZ4K/h9QohDYGQgdHfo55mcTstGuCv+Me3ggQGvesTTL1neM3/5sn
-	 WNrWC7wS4WO5P2jX395CjXGTb4TjQb6/XO2C8f0a3oHxuhDLY4/NLDlUbA6ch/NmPnA==
+	bh=FyXIbqhCGVcTs/3A1tNAnlDzGuMHMPt1CPwSLempbXg=;
+	b=42/0PGLZU9mkj3NNm99pS8lsEiC9SJYN4AXZhzfjPoDm7cPzWlQ74q4773J6dqRNcEt+
+	 LSz8hT4+OCayiwDDIHSr5TOtROkGKogydiIXPw7cI3N2M1CQ4H7XgRyse5LhtJqw0H6Fm
+	 GIIHNDOMLiTw+9jCkV7F9Xy+e/ZRKdYlMYwHLpx8QM9xoMLi9X8QquORjv7ZcKBhVEU7a
+	 gmDABjIXUNgLl8XK5xAv88Wd/YUKaxUcqLBlNntvax38/zWfypohnCFhc1NPK9U6oossp
+	 lgKw9+DcpBZ72x5uK0VUeeXI6BkX59IEnacV7toEn5UodXbHRY998ijGm/5G72mFRiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XjeiZaGW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W3yXYJt8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D392606A322;
-	Sat,  5 Dec 2026 10:55:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0A44606A322;
+	Sat,  5 Dec 2026 10:59:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XjeiZaGW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D79DD1F0092B;
-	Sat,  5 Dec 2026 10:55:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W3yXYJt8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1AC561F0092B;
+	Sat,  5 Dec 2026 10:59:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796468149;
-	bh=WjxyhxZTm0kTqoVK4HX+p3+45xG0ZB5ktSawP9VpJC8=;
+	s=k20260515; t=1796468349;
+	bh=FyXIbqhCGVcTs/3A1tNAnlDzGuMHMPt1CPwSLempbXg=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=XjeiZaGWa9vKt/81qZ9CRKZ1AvG8pHiHnGOomoSKKAu4SPX9vD+yE01W+StcLqQuR
-	 eleVnjObc3ey2S0zUG9GpTn+jj9s8Yq08+hvnwaZUsUb9VVfFt0pnLQ/DPwzjfaYdB
-	 cKF15h+gfAmselZOJ7pf7FHISJywHV+vmruXMC/B+U/LqqTVsEy1OtPQlP4661LSJm
-	 DsxcckUxNZYGSby4kkgJV2yNnmr2WxJsaR6MpzJfSBtaaBzusJl1Em9scPpcF0TK49
-	 cDOvzUV6/GhkHgeyx7IR0i8DWPcoUGMBnKAG6XozFnogPRGC4aVZsPg/KuUW/ZwN6L
-	 JORrzKuq1p/gQ==
-Message-ID: <sashiko-outbox-251427@kernel.org>
+	b=W3yXYJt8K1mRtiKhck5R/tglj4e19g4gV1GMeOrYXW0z10unbdiaah+Yk+8UUIVt0
+	 +qSdTtrEhWBrhtnmACwWw+ZzSmy7c5DDAiIuwvcgDAQ4oM04wNzzXA4G1yZR2dg09o
+	 tPqwXuntijnwoXQGXOqomi2q0zU2gN0ioco5sZUj0dSVzj/1MkKy8EyoTpQ5Uaqy6x
+	 6HOgwk8hbU/tMd9nt91mBh4DQKl52dalbcj+fIWlz69FWPC1OFmVj+qdmtFNgDu2tn
+	 3SBbUrmeTF8zUfb2YrILz3fVNl3zvs+/NGiANuAqY6cIyicsxu9bT6TSK+SasMb+oe
+	 Q7YrZuuYTV01A==
+Message-ID: <sashiko-outbox-251436@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 6.1.y 5/5] KVM: arm64: vgic: Linearise AP list pruning
+Subject: Re: [PATCH 6.6.y 5/5] KVM: arm64: vgic: Linearise AP list pruning
  process
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Marc Zyngier" <maz@kernel.org>, kvmarm@lists.linux.dev, kvm@vger.kernel.org
 Cc: "Oliver Upton" <oupton@kernel.org>
-In-Reply-To: <20261205104145.1432112-6-maz@kernel.org>
-References: <20261205104145.1432112-1-maz@kernel.org>
- <20261205104145.1432112-6-maz@kernel.org>
+In-Reply-To: <20261205104138.1432063-6-maz@kernel.org>
+References: <20261205104138.1432063-1-maz@kernel.org>
+ <20261205104138.1432063-6-maz@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 10:55:48 +0000
+Date: Sat, 05 Dec 2026 10:59:08 +0000
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -67,20 +67,20 @@ issue to consider:
   vgic_predict_target()
 --
 
-commit 1c3fcb3fde3a113a8df4be62afe265b892945484
+commit 34d7e9e81e799490c8587c29f8e79093813a7602
 Author: Marc Zyngier <maz@kernel.org>
 
 KVM: arm64: vgic: Linearise AP list pruning process
 
-This patch replaces the quadratic AP list pruning loop in
-vgic_prune_ap_list() with a linear pass that moves migrating IRQs onto a
-local list before dispatching them to their target vCPUs.
+This commit backports the linearised AP list pruning algorithm, moving
+IRQs that need migration onto a local culling list before re-dispatching
+them to their target vCPUs one ap_list_lock at a time.
 
 > diff --git a/arch/arm64/kvm/vgic/vgic.c b/arch/arm64/kvm/vgic/vgic.c
-> index 7c49b113b1f60..a5c63b7f59353 100644
+> index 9a6e2eab84278..79348032054f2 100644
 > --- a/arch/arm64/kvm/vgic/vgic.c
 > +++ b/arch/arm64/kvm/vgic/vgic.c
-> @@ -610,6 +610,26 @@ int kvm_vgic_set_owner(struct kvm_vcpu *vcpu, unsign=
+> @@ -625,6 +625,26 @@ int kvm_vgic_set_owner(struct kvm_vcpu *vcpu, unsign=
 ed int intid, void *owner)
 >  	return ret;
 >  }
@@ -109,19 +109,16 @@ _irq *irq)
 > +}
 
 [Severity: Low]
-Can the stale comments, unused parameter, and dead error-pointer checks
-around vgic_predict_target() be cleaned up in this backport?
+Should this comment and the kvm parameter be updated for the backport?
+Because vgic_put_irq() was moved to the callers in this tree,
+vgic_predict_target() no longer drops the LPI refcount, never returns
+-ENOENT, and does not use kvm.
 
-Because vgic_put_irq() was moved out of vgic_predict_target() to its
-callers, the comment above vgic_predict_target() no longer matches the
-code (it neither drops the LPI refcount nor returns -ENOENT), and the
-kvm parameter is unused.
-
-Similarly, the comment and both IS_ERR_OR_NULL(irq_target) checks in
-vgic_prune_ap_list() assume vgic_predict_target() can return an error
-pointer, leaving dead error-pointer handling (and inconsistent
-vgic_put_irq() guards across the two call sites).
+For the same reason, vgic_prune_ap_list() still carries a stale comment
+about getting an error back when an LPI is deleted, and both call sites
+retain dead IS_ERR_OR_NULL(irq_target) checks where !irq_target would
+suffice.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205104145.1432=
-112-1-maz@kernel.org?part=3D5
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205104138.1432=
+063-1-maz@kernel.org?part=3D5
