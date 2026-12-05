@@ -1,64 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796462956;
-	b=OqCnKWMkx8AMUg2cSpTc/34bk6a++64of7t6K78QvrMrjsdq5plU3keYw/F20Dtl/caT
-	 /MyT9gxtrh8PfbmqftsROjEiFDAtMTvFkzUosz+owhoCVErE/U9GnjmFesBGgD3tZN/pc
-	 TS8SzIdd39MBFz728ryOuG9ftef2UfqmjgEEC+6TowDDstpVkerSVbiI0yJUwLLO9gTw5
-	 gYTx37tvPyd4yLmte3C01eqMw/26w/JNnIYsgy7vmOKbt0dYmHQII8hEBq1gf2pooWpJp
-	 yA2ECKCHkG/JqOpXxY90vPmxE4+cj1cy0uWc/0ZSWu88ctZ7YsSuWxR3LjuJQ3I6TnA==
+	t=1796463126;
+	b=Y+WMjErovjbYrjbXd45iI7/rpAmhVrWJ/JdiMVHVwSyNyHIz4vxJUFeIWX9bWy8v3ZbD
+	 Kvo8hvbHGBwsoResZCg3qKFJjbbBKezRe5IaSk2AkYvjTSYoespMHPMH3we43Ztv6/Gs/
+	 D74hhiX+6nq1sTTwJdJnEbaGvlMI0nA4o42/D9Zc4LS2ToeAHXGQM6j/dgF2Js8TkDVGc
+	 Oa2hmdO8cJRw+5YpT13xCnZQ/+sF6ZmLnubtWsu6tupBcdpaCT0PbOamz+Ov+Mg2z3iw/
+	 dFDRr23LzI5dgRG8NuGQagoucxgB+l4dU7r4apDhL7wxdqR9+E4hZI6nwmrOxbLVTXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796462956;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796463126;
 	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
 	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
 	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
 	 X-SA-Exim-Scanned;
-	bh=wD7ntsSIkvUwFje8d4Yg6T4GDJGOt3WyXzsXYTAuhaI=;
-	b=TU4qGgsbaKLnib74oIBizNtZitQYosX9bgZ+jlirkUEEex4tAEdjYSUar8lifGJwvLac
-	 CEuMuXWmbNoa4BdPsbo5r0rDbKIMYDm+rOsM8kdl0l6JW4ZYK7UZQmHw+YkD9EGSA5U5s
-	 rpoS+TUEFIoEHJjTmXVhFExQj8r0FPOSjHxMQxmMYea8Yn/JDIJGrpiZd6y0HBYPUbEVh
-	 WgC4F3W7yEDPQN23j4bwQUXDHjfJ1eW08bFeE/6XSzQKGmSiKiAnG4qKq1crN9jGEotSM
-	 C+FouI45vVZfCTgXKZ9vtiTNXZ111rbhApKKE1LW/2D1Fqs6kND1Ltuf3qPuQO3Xv8g==
+	bh=vovwhRlEjAhID8KRM+YtWJfW+57rJ+lIYcv2uajAgac=;
+	b=UeawJMV/uOb7P76ZLKGShNo2pCJcUCizZ5tuLf4tf8KAsCmAffNh4C1nngubosSzDQHN
+	 7kVcbAQjQorNf8cFDLY009mbi17sHN8ShMGujNUdS6HglnGEPWg6fcYi3gSI7N7bWW3fc
+	 OiyzXvLSrUbtqM2YHelpyP9hRYsLOsPRPcpchtBmPIC+TS3iZSrXGRAopPc6M1bmqz6lB
+	 P3CpNBdNe/SBW34fd3JOZR40UPc9m4nIvd8nbdrBHGOJBhAbZvoVnEdV2jB2ANO7T2m6o
+	 WOz0CoD9yxJjDeiO9NQgWlShcJW5wehvY/32miiIDMogxUK1PdvJtLg7nf7sEMwBlxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gwC6PI/3";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YQgD8Ew1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B39B0606A322;
-	Sat,  5 Dec 2026 09:29:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85D5E606A322;
+	Sat,  5 Dec 2026 09:32:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gwC6PI/3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 444E41F0092B;
-	Sat,  5 Dec 2026 09:29:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YQgD8Ew1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A70D1F00936;
+	Sat,  5 Dec 2026 09:32:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796462956;
-	bh=wD7ntsSIkvUwFje8d4Yg6T4GDJGOt3WyXzsXYTAuhaI=;
+	s=k20260515; t=1796463126;
+	bh=vovwhRlEjAhID8KRM+YtWJfW+57rJ+lIYcv2uajAgac=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=gwC6PI/37wqEWLP2JLHFHVEpHtTbweHb4eZny/hqVjpiTg2AxrsTZ/mFo6TNnsa0o
-	 Xa/lRyk7cnol0mNx93+Xx/e1c9E4miMgfNnjbiEkteiRW+E0Q1KwAYExD02/SguKdn
-	 P6FEv3+EA6OjpCRaQnAPqe9gh+nS3h3Oi1Vk4jrVk2mAGE0rCSizycViA/7deUudy7
-	 /Hz6WvREO2/csU5ANJWuGVLihe3CqDijbLM0bKbAjGplOQY5BjFcKNGbt8eb8GXzyF
-	 eiJrdIfDhKDWhUuPT1J+t9ZXHuQVghWWm3bDRTip/scPpqBgFkg2wRvvLKM4C5sd7p
-	 JWR/m5G4Vgtcg==
+	b=YQgD8Ew12RSt8S8mEVQ7ACiYtUFJq3lzVAGW9ZDLo7dY2FfIJZ4IrLWIjmbdQuibA
+	 1dn0CuWVUaQpOsRXD4f/XXBfAh44gezBoDdMywsDjSNlHq2ncZJKhRl+xTpUAYSQIb
+	 iJMkfFl3DhBztPOngot3PA82BtgcDUCZRMaVJ9ZLmRH57IAmWQ6Xpbye5A/KyZWT7s
+	 x160hlNINy3IBBANdEl4cwylg+MvPt/6CHxIfejd/VnR6LGPioxl02q00kCJgAVz8b
+	 IgzFlY8Ot3NSV8Rw2cYhM0oHBbPnz8QJivWfblhOuVqNm4W1z+5oXB+nxGmUdaqdXW
+	 1DtYP5mI+XD4Q==
 Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
 	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.98.2)
 	(envelope-from <maz@kernel.org>)
-	id 1xZm4w-00000007TYw-0nNf;
-	Sat, 05 Dec 2026 09:29:14 +0000
-Date: Sat, 05 Dec 2026 09:29:13 +0000
-Message-ID: <86tsksvzx2.wl-maz@kernel.org>
+	id 1xZm7g-00000007Ta6-2mpk;
+	Sat, 05 Dec 2026 09:32:04 +0000
+Date: Sat, 05 Dec 2026 09:32:04 +0000
+Message-ID: <86se0cvzsb.wl-maz@kernel.org>
 From: Marc Zyngier <maz@kernel.org>
-To: Xuheng Li <xuheng@cs.columbia.edu>
-Cc: sashiko-reviews@lists.linux.dev,
-	kvmarm@lists.linux.dev,
-	Oliver Upton <oupton@kernel.org>
-Subject: Re: [PATCH] KVM: arm64: vgic-v3: Use the minimal BPR for the emulated active priority
-In-Reply-To: <CAPOPQMA9jvAfmh1Z1AJX=_=fJ0eSB=zB6UDco7geoVFx1uJqYw@mail.gmail.com>
-References: <20261204-vgic-v3-active-priority-v1-1-9ce5187224ce@cs.columbia.edu>
-	<sashiko-outbox-250322@kernel.org>
-	<CAPOPQMA9jvAfmh1Z1AJX=_=fJ0eSB=zB6UDco7geoVFx1uJqYw@mail.gmail.com>
+To: Justin He <Justin.He@arm.com>
+Cc: "sashiko-reviews@lists.linux.dev" <sashiko-reviews@lists.linux.dev>,
+	"kvmarm@lists.linux.dev" <kvmarm@lists.linux.dev>,
+	"kvm@vger.kernel.org"
+	<kvm@vger.kernel.org>,
+	Oliver Upton <oupton@kernel.org>,
+	nd <nd@arm.com>
+Subject: Re: [PATCH v4 4/4] KVM: arm64: nv: Allow the L1 VNCR page in cacheable PFNMAP memory
+In-Reply-To: <AS2PR08MB9786838D0866B12FABFBFB2BF7492@AS2PR08MB9786.eurprd08.prod.outlook.com>
+References: <20261203105805.165749-1-justin.he@arm.com>
+	<20261203105805.165749-5-justin.he@arm.com>
+	<sashiko-outbox-247659@kernel.org>
+	<AS2PR08MB97869313823395285097E872F74A2@AS2PR08MB9786.eurprd08.prod.outlook.com>
+	<86zeulwdgn.wl-maz@kernel.org>
+	<AS2PR08MB9786C24D66FE66C1F5CEF850F74A2@AS2PR08MB9786.eurprd08.prod.outlook.com>
+	<86v759vwh4.wl-maz@kernel.org>
+	<AS2PR08MB9786838D0866B12FABFBFB2BF7492@AS2PR08MB9786.eurprd08.prod.outlook.com>
 User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
  FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
  (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
@@ -73,22 +81,50 @@ Precedence: list
 MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
 Content-Type: text/plain; charset=US-ASCII
 X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: xuheng@cs.columbia.edu, sashiko-reviews@lists.linux.dev, kvmarm@lists.linux.dev, oupton@kernel.org
+X-SA-Exim-Rcpt-To: Justin.He@arm.com, sashiko-reviews@lists.linux.dev, kvmarm@lists.linux.dev, kvm@vger.kernel.org, oupton@kernel.org, nd@arm.com
 X-SA-Exim-Mail-From: maz@kernel.org
 X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-On Fri, 04 Dec 2026 17:44:48 +0000,
-Xuheng Li <xuheng@cs.columbia.edu> wrote:
+On Sat, 05 Dec 2026 01:32:34 +0000,
+Justin He <Justin.He@arm.com> wrote:
 > 
-> Both points are right: this version only changes the recorded active
-> priority, and leaves __vgic_v3_write_eoir() and the preemption check in
-> __vgic_v3_read_iar() on the old BPR-masked comparison. Please disregard
-> it; I'll follow up with a v2 that fixes both.
+> > -----Original Message-----
+> > From: Marc Zyngier <maz@kernel.org>
+> [...]
+> > > Fair point. The goal is strictly cacheable memory outside the linear
+> > > map that the guest uses as RAM, not device MMIO, and I agree that
+> > > getting a device mapping wrong on the EL2 fixmap path is not
+> > > acceptable.
+> > >
+> > > Let's drop patch 4 from this series so patches 1-3 (the fixmap offset
+> > > fix, the AF update SEA fix, and the selftest) can move forward on
+> > > their own. I'll send v5 with just those three patches if you agree.
+> > 
+> > I can take those first three patches right as they are, no need to resend.
+> > 
+> > > If we revisit non-linear-map cacheable RAM for VNCR later, would you
+> > > prefer an explicit opt-in from the backing memory (similar to
+> > > VM_MTE_ALLOWED) to rule out arbitrary devices, or should VNCR stay
+> > > restricted to memory with a linear map / struct page?
+> > 
+> > The issue is to distinguish RAM from devices when the only thing we
+> > have for that purpose is a userspace PTE and no notion of which is
+> > what. Do you see any reliable way to distinguish those? They are both
+> > flagged PTE_SPECIAL, but that's about it.
+> > 
+> > I'm not sure what a new flag gives us, to be honest. Ideally, what I'd
+> > really want is a PTE bit saying "this is memory" or "this is a
+> > device".  But we only have the attributes for this, and I'm worried
+> > this is not enough...
+> 
+> Makes sense, thanks!
+> Since I'd also like to fold in the small selftest fixes Sashiko pointed
+> out on patch 3 (test_supports_el2(), preserving errno, and SIGALRM
+> handling), I'm inclined to send a quick 3-patch v5 with just patches 1-3.
+> Unless you think those fixes aren't worth a respin on their own?
 
-When you do, please include an update to the vgic_irq test so that we
-can check for regression, as I'm afraid that non-default BPR values
-are a pretty niche game (and doing that on broken HW that requires
-emulation is even more niche).
+Sure, do a v5. There are so many broken things at the moment that it
+really doesn't matter much.
 
 Thanks,
 
