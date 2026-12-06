@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796565258;
-	b=uYDElAG7hkqpRDsPrbwjeXZLLW4Es9z1sfNN9yGOezsgxzq2QI20bmXbDZrERt86ciEE
-	 yp763M4YrXk/c0FPL6gHj5GlQeg7Pg/s9ogO3P4v6Py4iBrhWZFuxDfLQVfxRPNjmYOK/
-	 iagzF/HjAXl1m6qGdDsdJBeaf0m7VD5mUmh16RMH3PR0wXfL9Mg8kl0gKZD6Nhc/4cBtg
-	 wmdLqXlM33fR7EWdgB388cji5//OXeMnqG6LBqCnk55HNZy1lmLxKtdAWtmHpNcUN3j66
-	 nv8iHMecCQZfaxDHnyDfB4p7ZOFHbnO5/t/YHg8cSmGGB0Ie8xUKp74+09nPnG9JSXQ==
+	t=1796565266;
+	b=H1j6cDgNSDMMl/1bmsXganSAL/x79A5tmGmwlq4BM+k7lWoSpjwjs2nSLpNf6Gy8OIQU
+	 cu1K8W41bRkiZ2ip/DchMHTmrZmzVHe2vvqlB7DXNitwtZKu+fBgmxjK5lhJkPJafmxN/
+	 nINKwmKmPmKZJ42lUmKaHu0ukKQ6CEy1twz8fROocH23DwfHAnqiUIK2aY79Iis8mNfeR
+	 2XHHYyc01rk/8hKw9LHQcI+w30eQG5XrJZcbUaipngLciBvYQ/ls+2Tcq1lS4lTby3ogl
+	 +r7txpK7/m+Hr46aIMB+o79PMUuU5JBMoHDCvXhPRaM47EJiI0B7fg2tg2lgLycKZfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796565258;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796565266;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
 	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=fvFTGEwFTzfuzgl/iPSDf0EbngdwbkYigofHrSEY5T0=;
-	b=pXOHofe6dwSuWQQuGsmerit2HpHkORdBKT6geuUG88RpEl7BsTsvrLhaKnwSJ54aVn8E
-	 6/Rses4bkEJ/IZILbaP3zdA7aASYyAWuVQalc/aX+7ac4p3qMFfhFMBWa7XHunMxRdHbR
-	 hdIm2lGApJmM7rBv1zwS60R3s/DE/JIL5LmGUbHnbpY0jQmYtMnKFP+vQYt+g2usUy2ee
-	 T9pJ0GXsOFnfXplNA5jgJ30UFjA/UQpx+AwFYp3S6qBztvleoWgAmdXk3VD0WiwU78Ooj
-	 ke08ZUK8NdS9A611uEJkX1qe7YwBpiuB+1clwmpiJlvs7TJBx67FKVczLVFQtAlKtYg==
+	bh=KhqOuOUwfwNGpEDcUwadEl9dnu2H3ptuD96r9hS6VBY=;
+	b=qTAxfXlh1/LHFSwTc+GB2OMqXJV6OK2a+6ThlOiNQz2Ml/9REb/zIbq8KR8RHle5EDza
+	 WhDqIS29iyJ3jEAvyIO5GNm7m1781APWvK9/hRt68X3d6yV1wGkRrrGgODQ1W9kXndZ/x
+	 FhvsZjTPli/Vm6khWXYyRBkZTLywZshQnoJzs24oMPd/pH1LCLfP5LWEMGPg/qhurFpNS
+	 jVkxFQfGFHh8Se7vAvZzB7h3805I6hgsh9mavMWX49qC09UFWTrfTtwNy/vlZ2TUY5cUN
+	 qaynE0GP2C4wutAUBgp8Ig63OecCr9Qbt8QVNOpTgHRRSUM1qzr1S8K/7LBciVWQe4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ozCi1Pw+;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=UH271Ur2;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0B55D606A33F
-	for <kvmarm@lists.linux.dev>; Sun,  6 Dec 2026 13:54:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B55D606A33F
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9C5CC606A31F
+	for <kvmarm@lists.linux.dev>; Sun,  6 Dec 2026 13:54:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C5CC606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ozCi1Pw+
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=UH271Ur2
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 98A3A14BF;
-	Sun,  6 Dec 2026 05:54:14 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 5B8E51477;
+	Sun,  6 Dec 2026 05:54:22 -0800 (PST)
 Received: from entos-yitian-01.Arm.com (unknown [10.168.196.233])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 694433F632;
-	Sun,  6 Dec 2026 05:54:10 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 2A9403F632;
+	Sun,  6 Dec 2026 05:54:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796565257; bh=29UySwpBfViTcbff4Bbwmu67EShRdoTOQC4/2s3kDPI=;
+	t=1796565265; bh=f0jpimf7IqFIQ/HrjEZQzVeT6SmGvjTxRCEYuP4rhiw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=ozCi1Pw+dHpGO79mIQ7dTzarMZeMh69Or7Lm3JpOmeUp6fkBj845F0qEJzpu854np
-	 i9M+KwEaolwDEkmOyN8T+2Ia0QfK0Cp88S4TmlldAao1KA1r5U4SXXHvVMaMGNnTvD
-	 i79x/2SeXyewdS8i79/J13g9h200OOqPeN2t/ODo=
+	b=UH271Ur2ZOW1DjIj9/3rmhiE2XSdRlRg67IruswJlELUWEc4hZpb5brRdOK1CnQE3
+	 o7Jm3QjEfOE/YNtfy3M1N3FXmeJy+SkZ9rHnLDVfO2OhxEkT7bnPufYSbb0G/26jZr
+	 AfMOa2fulo+1bQIuSTI9i7ntSzx/N+HhQY9QOTHE=
 From: Jia He <justin.he@arm.com>
 To: Marc Zyngier <maz@kernel.org>,
 	Oliver Upton <oupton@kernel.org>,
@@ -64,9 +64,9 @@ Cc: nd@arm.com,
 	kvm@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 01/10] KVM: arm64: Preserve vSGI state when pending queries fail
-Date: Sun,  6 Dec 2026 13:53:45 +0000
-Message-Id: <20261206135354.1519499-2-justin.he@arm.com>
+Subject: [PATCH 02/10] irqchip/gic-v3-its: Propagate vSGI command queue failures
+Date: Sun,  6 Dec 2026 13:53:46 +0000
+Message-Id: <20261206135354.1519499-3-justin.he@arm.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261206135354.1519499-1-justin.he@arm.com>
 References: <20261206135354.1519499-1-justin.he@arm.com>
@@ -81,85 +81,127 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-vgic_v4_disable_vsgis() clears irq->hw before reading the pending state
-from the GIC. On failure, an uninitialised 'pending' is copied into
-pending_latch and the SGI is deactivated anyway.
+The single command helpers only log an error when the command queue is
+full or a command times out. The vSGI CLEAR, PROP_UPDATE_VSGI, and
+domain activate callbacks therefore return 0 even when the VSGI command
+or its trailing SYNC/VSYNC failed.
 
-Switch the SGI to SW only after reading its pending state. On failure,
-leave the SGI in HW, drop the lock and reference, and abort the switch.
-Because rolling back already-switched SGIs would rely on the same
-failing ITS/redistributor operations, mark the VM dead before resuming
-the guest.
+Return the error from the single command helpers and propagate it
+through its_configure_sgi() to these three callbacks, so
+irq_domain_activate_irq() does not mark an IRQ activated after a failed
+configuration and KVM callers observe failures. Command posting
+behaviour and other callers are unchanged.
+
+An error only means completion could not be confirmed; a timed-out
+command may still execute later. Existing WARN_ON() and
+WARN_RATELIMIT() in the KVM vSGI MMIO handlers now trigger on ITS
+failures instead of only logging.
 
 Signed-off-by: Jia He <justin.he@arm.com>
 ---
- arch/arm64/kvm/vgic/vgic-v4.c | 21 ++++++++++++++-------
- 1 file changed, 14 insertions(+), 7 deletions(-)
+ drivers/irqchip/irq-gic-v3-its.c | 26 +++++++++++++++-----------
+ 1 file changed, 15 insertions(+), 11 deletions(-)
 
-diff --git a/arch/arm64/kvm/vgic/vgic-v4.c b/arch/arm64/kvm/vgic/vgic-v4.c
-index ed236f083f0d..b4f8e5653bf9 100644
---- a/arch/arm64/kvm/vgic/vgic-v4.c
-+++ b/arch/arm64/kvm/vgic/vgic-v4.c
-@@ -155,28 +155,28 @@ static void vgic_v4_enable_vsgis(struct kvm_vcpu *vcpu)
- 	}
+diff --git a/drivers/irqchip/irq-gic-v3-its.c b/drivers/irqchip/irq-gic-v3-its.c
+index 282e4bafb084..b302d1ea446c 100644
+--- a/drivers/irqchip/irq-gic-v3-its.c
++++ b/drivers/irqchip/irq-gic-v3-its.c
+@@ -1212,7 +1212,7 @@ static int its_wait_for_range_completion(struct its_node *its,
+ 
+ /* Warning, macro hell follows */
+ #define BUILD_SINGLE_CMD_FUNC(name, buildtype, synctype, buildfn)	\
+-void name(struct its_node *its,						\
++int name(struct its_node *its,						\
+ 	  buildtype builder,						\
+ 	  struct its_cmd_desc *desc)					\
+ {									\
+@@ -1220,21 +1220,24 @@ void name(struct its_node *its,						\
+ 	synctype *sync_obj;						\
+ 	unsigned long flags;						\
+ 	u64 rd_idx;							\
++	int ret = 0;							\
+ 									\
+ 	raw_spin_lock_irqsave(&its->lock, flags);			\
+ 									\
+ 	cmd = its_allocate_entry(its);					\
+ 	if (!cmd) {		/* We're soooooo screewed... */		\
+ 		raw_spin_unlock_irqrestore(&its->lock, flags);		\
+-		return;							\
++		return -EBUSY;						\
+ 	}								\
+ 	sync_obj = builder(its, cmd, desc);				\
+ 	its_flush_cmd(its, cmd);					\
+ 									\
+ 	if (sync_obj) {							\
+ 		sync_cmd = its_allocate_entry(its);			\
+-		if (!sync_cmd)						\
++		if (!sync_cmd) {					\
++			ret = -EBUSY;					\
+ 			goto post;					\
++		}							\
+ 									\
+ 		buildfn(its, sync_cmd, sync_obj);			\
+ 		its_flush_cmd(its, sync_cmd);				\
+@@ -1245,8 +1248,11 @@ post:									\
+ 	next_cmd = its_post_commands(its);				\
+ 	raw_spin_unlock_irqrestore(&its->lock, flags);			\
+ 									\
+-	if (its_wait_for_range_completion(its, rd_idx, next_cmd))	\
++	if (its_wait_for_range_completion(its, rd_idx, next_cmd)) {	\
+ 		pr_err_ratelimited("ITS cmd %ps failed\n", builder);	\
++		ret = -ETIMEDOUT;					\
++	}								\
++	return ret;							\
  }
  
--static void vgic_v4_disable_vsgis(struct kvm_vcpu *vcpu)
-+static int vgic_v4_disable_vsgis(struct kvm_vcpu *vcpu)
+ static void its_build_sync_cmd(struct its_node *its,
+@@ -4333,7 +4339,7 @@ static struct irq_chip its_vpe_4_1_irq_chip = {
+ 	.irq_set_vcpu_affinity	= its_vpe_4_1_set_vcpu_affinity,
+ };
+ 
+-static void its_configure_sgi(struct irq_data *d, bool clear)
++static int its_configure_sgi(struct irq_data *d, bool clear)
  {
--	int i;
-+	int i, ret = 0;
- 
- 	for (i = 0; i < VGIC_NR_SGIS; i++) {
- 		struct vgic_irq *irq = vgic_get_vcpu_irq(vcpu, i);
- 		struct irq_desc *desc;
- 		unsigned long flags;
- 		bool pending;
--		int ret;
- 
- 		raw_spin_lock_irqsave(&irq->irq_lock, flags);
- 
- 		if (!irq->hw)
- 			goto unlock;
- 
--		irq->hw = false;
- 		ret = irq_get_irqchip_state(irq->host_irq,
- 					    IRQCHIP_STATE_PENDING,
- 					    &pending);
--		WARN_ON(ret);
-+		if (ret)
-+			goto unlock;
- 
-+		irq->hw = false;
- 		irq->pending_latch = pending;
- 
- 		desc = irq_to_desc(irq->host_irq);
-@@ -184,7 +184,11 @@ static void vgic_v4_disable_vsgis(struct kvm_vcpu *vcpu)
- 	unlock:
- 		raw_spin_unlock_irqrestore(&irq->irq_lock, flags);
- 		vgic_put_irq(vcpu->kvm, irq);
-+		if (ret)
-+			return ret;
- 	}
-+
-+	return 0;
+ 	struct its_vpe *vpe = irq_data_get_irq_chip_data(d);
+ 	struct its_cmd_desc desc;
+@@ -4350,7 +4356,7 @@ static void its_configure_sgi(struct irq_data *d, bool clear)
+ 	 * destination VPE is mapped there. Since we map them eagerly at
+ 	 * activation time, we're pretty sure the first GICv4.1 ITS will do.
+ 	 */
+-	its_send_single_vcommand(find_4_1_its(), its_build_vsgi_cmd, &desc);
++	return its_send_single_vcommand(find_4_1_its(), its_build_vsgi_cmd, &desc);
  }
  
- void vgic_v4_configure_vsgis(struct kvm *kvm)
-@@ -200,8 +204,11 @@ void vgic_v4_configure_vsgis(struct kvm *kvm)
- 	kvm_for_each_vcpu(i, vcpu, kvm) {
- 		if (dist->nassgireq)
- 			vgic_v4_enable_vsgis(vcpu);
--		else
--			vgic_v4_disable_vsgis(vcpu);
-+		else if (vgic_v4_disable_vsgis(vcpu)) {
-+			/* There is no way back from a partial switch */
-+			kvm_vm_dead(kvm);
-+			break;
-+		}
+ static void its_sgi_mask_irq(struct irq_data *d)
+@@ -4398,7 +4404,7 @@ static int its_sgi_set_irqchip_state(struct irq_data *d,
+ 		val |= FIELD_PREP(GITS_SGIR_VINTID, d->hwirq);
+ 		writeq_relaxed(val, its->sgir_base + GITS_SGIR - SZ_128K);
+ 	} else {
+-		its_configure_sgi(d, true);
++		return its_configure_sgi(d, true);
  	}
  
- 	kvm_arm_resume_guest(kvm);
+ 	return 0;
+@@ -4466,8 +4472,7 @@ static int its_sgi_set_vcpu_affinity(struct irq_data *d, void *vcpu_info)
+ 	case PROP_UPDATE_VSGI:
+ 		vpe->sgi_config[d->hwirq].priority = info->priority;
+ 		vpe->sgi_config[d->hwirq].group = info->group;
+-		its_configure_sgi(d, false);
+-		return 0;
++		return its_configure_sgi(d, false);
+ 
+ 	default:
+ 		return -EINVAL;
+@@ -4518,8 +4523,7 @@ static int its_sgi_irq_domain_activate(struct irq_domain *domain,
+ 				       struct irq_data *d, bool reserve)
+ {
+ 	/* Write out the initial SGI configuration */
+-	its_configure_sgi(d, false);
+-	return 0;
++	return its_configure_sgi(d, false);
+ }
+ 
+ static void its_sgi_irq_domain_deactivate(struct irq_domain *domain,
 -- 
 2.34.1
 
