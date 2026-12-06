@@ -1,58 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.121
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796566635;
-	b=QFNJq0e6opH9STj30+H2A8/g+VxbvkmP0I767Au9HbTrXDihWXQAqgpcLBoUvQbbms28
-	 4BZcRfRyKDYd11Nr+ZnmfAfln98ggAbcG5X3tm/POU0W0ObnFm03Dla8PGaKgbt7uoF0w
-	 YyAP6w4x6CsHWULz3jwNljtVKLUs1d5CzTHeUNqx11nBQck+GfxOvXCxPphl93Boryjag
-	 gnlVJ0Emtvp3bZsEWW8eNzxwBZR89MHm8tSoihYqlkHM2/7oYjwVHSRoNr9j5oFp2dK6A
-	 vUFyNQNvdk6Wbuj0wLQL1uDUwCW0qNfoQdJm3/qKUxWKVNfi/HL2Z0Q7R88Yi3MmMAQ==
+	t=1796566691;
+	b=jDbpcUdVRmSGoULiGozYQFvd6eCJf6yQpF9c/1oWWFvcWCeczhcUOrBl6J1HC0LTNqad
+	 J1lpC3gaSJ9Rl/hsjHebG0C7AYVcrVjB7PRfdKjA9clyWkpixyhld6b1UFGGTwOuxwF/n
+	 V3VX/v9/gTRnee1jRjGVsmOW/wsQRmJYseGfY4K14XSu5AynGvgKBYcSBO8u53MoIPPFo
+	 QDg4cVYONHRk+KhUz7+zX/1cunTU6PUvJBnFM2e8bwt47R6mzP2oGd59AYBPSD33yiiKA
+	 H8vGYpVgYrRg+oCCJIvzQKIVdyOO2Gs+PucfzdKGFXQFwyS8MZg2zTmLvhEBjxvoHhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796566635;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=j+CvaIjuIo5KNQRSpcMXGtFYAkVy05n7b1awvFNXEyc=;
-	b=ojFXr5r/ee5UpHXx+VAUY6k3M9xb2cZIbNgS17xfTDruw+/jN9YAmuVz3rXqJYdWPZXP
-	 W4aHFePeV+53ojPZs7sTAkkJ4nbfIVueD90QHypX7sZ0ezS903SKDElde2Yqcd66y0UK/
-	 ZvCtM+BZRsrQbTy8csrFEruBGdBPgDITmvlGlyT8IBEkb8BYJ34K8G7lqLPHB2DMrnxwH
-	 MyiMPHVGqPt/qb3GtgsBU5YSDg+P0425HDmJR/l+NVorsuov+pEf2yFoHqrX74SsKWjdJ
-	 ea+I0gTDcOgyTAtW3JwxVvvA+eB1RDrGnShZNzJV7NgC2y2tUPSjqJGpbyqjumrWMaw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796566691;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=8WSbhcnKbYRmj1ufS53m9yHIx/ryxM6w5MnXil91R0U=;
+	b=iY8m1s4207omblKkGEir3DIX+Ftse7B/70hB7QU8vfYDj+70v2YOXjGOAywacb7LqKvu
+	 plqxVsmep7GUiwgVYxlpJaGbdXsw6ayKWhFODP9jo3NY4vM9j+wbcRLvVVV2DWTmEKBre
+	 0CGb456uMD+dEGoneoZKdYI9623+SmiLEIEd35NOthyywfIfcGv/jsKGwnOx03NLUaHWm
+	 CQXOy7wC3g9JxRXjbZQMDhP9yZh1WO7t5Hcscxhj/yFl4LGq7O7dJGoAg5cJgywV7wRQj
+	 6X1J6JdFr/v3uL4BZqC9ZmQh1QwLU3HjTdPxi1b36pOVA3kzEmwP2DSohLITpFDG+oQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mvz7YxSC;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ZSSTdeOd;
+	arc=none smtp.remote-ip=95.215.58.121
+Received: from mta1.migadu.com (out-121.mta1.migadu.com [95.215.58.121])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4655E606A31F;
-	Sun,  6 Dec 2026 14:17:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3214606A31F
+	for <kvmarm@lists.linux.dev>; Sun,  6 Dec 2026 14:18:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3214606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mvz7YxSC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE6DD1F0092B;
-	Sun,  6 Dec 2026 14:17:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796566635;
-	bh=j+CvaIjuIo5KNQRSpcMXGtFYAkVy05n7b1awvFNXEyc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Mvz7YxSCPK8PnkSSOUKb77EqQdKfzVbvaweURXvK+bgcZYh2VMunifbpdFJdsJMPw
-	 OTgBTuuO5YCRHgTlO5Z5VJCkdH32sha3U4HG/jTpVwU5HvKu+X9EW2XFXmYEP/d2ch
-	 B/UOmDu6zTosV0yCfI8ZzC+0ey2YXY8hm1lH/xRXl0Zd/MCaQqHDDvVwbHwOtX6rGv
-	 X8t0jMILJ/LfrOkz/Kf2ssqq02se3x9s5zY/DYP5ltbF7Xf3bC3CcE6+NH1rZimxMV
-	 7rXSw8NlmlgwspRHii0g/zPEyOBlUjlQMWN0TaRBWSzdqt9wxNPHjIXWosF0Hlpx7m
-	 laTAAldxlL5Vg==
-Message-ID: <sashiko-outbox-252477@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 07/10] KVM: arm64: Synchronize vSGI state when restoring
- GICD_CTLR
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jia He" <justin.he@arm.com>
-Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, "Oliver Upton" <oupton@kernel.org>, "Marc
- Zyngier" <maz@kernel.org>
-In-Reply-To: <20261206135354.1519499-8-justin.he@arm.com>
-References: <20261206135354.1519499-1-justin.he@arm.com>
- <20261206135354.1519499-8-justin.he@arm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 14:17:14 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ZSSTdeOd
+X-Envelope-To: kvmarm@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=IOFx2xOrO5QC3gt/cI/MmCSdcDX0gn/kmX6ZpHvpn5M=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796566687; v=1; x=1797171487;
+ b=ZSSTdeOdRWTQy/Tp8Ob6YF4ZRBmGOx8Gyc6PatOXpzudJyXhi+Elnp8bOcllNjBDDK5QOUF6
+ 54HgQgcYpc4cSulCvABlHzVvbk4AcUwUEM5Kw3WNI/h8MRf4OovgoAWl9K2CzRBAqBHh22GzCUD
+ PnKKe4CtDkXQNmZsGO+OCZZg=
+X-Envelope-To: kvmarm@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id 0221ef282658f637;
+	Sun, 06 Dec 2026 14:18:06 +0000
+X-Mizu-Trace-ID: 0221ef282658f637
+X-Migadu-Flow: FLOW_OUT
+From: Fuad Tabba <fuad.tabba@linux.dev>
+To: Xuheng Li <xuheng@cs.columbia.edu>
+Cc: Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	linux-arm-kernel@lists.infradead.org,
+	kvmarm@lists.linux.dev,
+	Fuad Tabba <tabba@google.com>
+Subject: Re: [PATCH] KVM: arm64: pkvm: Roll back only the caller's own CPU_ON
+Date: Sun,  6 Dec 2026 14:18:01 +0000
+Message-ID: <20261206141801.1947386-1-fuad.tabba@linux.dev>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261204-pkvm-cpu-on-rollback-v1-1-958da5cb7337@cs.columbia.edu>
+References: <20261204-pkvm-cpu-on-rollback-v1-1-958da5cb7337@cs.columbia.edu>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -61,150 +75,80 @@ List-Subscribe: <mailto:kvmarm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] KVM: arm64: eager vgic_v4_configure_vsgis() amplifies ITS
-  restore commands
-- [Medium] KVM: arm64: vgic_v3_map_resources() ignores
-  vgic_v4_configure_vsgis() error
---
+Hi Xuheng,
 
-commit daa800de3d86d8c43f48f1209071a9a59ac9ec3b
-Author: Jia He <justin.he@arm.com>
+On Fri, 04 Dec 2026 20:08:27 +0000, Xuheng Li <xuheng@cs.columbia.edu> wrote:
+> When the host answers a protected vCPU's forwarded PSCI CPU_ON with a
+> failure, handle_pvm_entry_hvc64() rolls the target back by moving its
+> power_state from ON_PENDING to OFF. ON_PENDING does not say whose CPU_ON
+> made it so. Between the forward and the caller's next entry the target
+> can run, power itself off, and be targeted by another vCPU's CPU_ON. The
+> rollback then cancels that other CPU_ON:
+>
+>   vCPU i                  vCPU j                  target t
+>   CPU_ON(t): OFF ->
+>   ON_PENDING, publish;
+>   the host fails it but
+>   runs t anyway
+>                                                   reset, ON, ..., CPU_OFF
+>                           CPU_ON(t): OFF ->
+>                           ON_PENDING
+>   re-entry: rollback
+>   ON_PENDING -> OFF
+>                           publish pc/r0; SUCCESS
+>
+> i's caller is told INTERNAL_FAILURE although t ran its CPU_ON, and j's
+> caller is told SUCCESS, but t stays OFF and never runs j's entry point.
+> As the rollback leaves reset_state.reset set, the next CPU_ON of t can
+> also boot it from j's pc/r0, or from a mix of j's and its own values if
+> t's reset runs before that CPU_ON has written them.
+>
+> Only a host that fails a forwarded CPU_ON yet runs its target can set
+> this up, but that is exactly the case to defend against: pKVM does not
+> trust the host, and a protected guest must be able to rely on the PSCI
+> results and power-on semantics that EL2 gives it, whatever the host
+> does with its scheduling or its return values.
+>
+> Keep the protocol in power_state. An ON_PENDING value now also carries
+> its caller (vcpu_idx + 1, or 0 for the first run) and a PUBLISHED bit:
+> pvm_psci_vcpu_on() moves OFF to its own pending value, writes
+> reset_state, and publishes with a release of the published value; the
+> rollback moves only its own published value back to OFF; and
+> pkvm_reset_vcpu() resets only a published ON_PENDING, with an acquire
+> cmpxchg from the value it read, so the reset_state it reads is the one
+> that value published. reset_state.reset is no longer used at EL2.
+>
+> The caller tag only fits for vcpu_idx below 2^23, so __pkvm_init_vm()
+> now also rejects a VM with more than KVM_MAX_VCPUS vCPUs, which the host
+> never creates. Without that bound, a host could create a VM in which two
+> vCPUs share a tag.
+>
+> Fixes: 872383bd12e1 ("KVM: arm64: Add per-EC entry/exit state marshalling for protected guests")
+> Signed-off-by: Xuheng Li <xuheng@cs.columbia.edu>
 
-KVM: arm64: Synchronize vSGI state when restoring GICD_CTLR
+Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
 
-This commit moves the GICD_CTLR nASSGIreq switch and distributor-enable
-queueing into a shared helper called by both guest and userspace writes,
-queues pending SGIs when switching back to SW, and returns -EIO from
-vgic_v4_configure_vsgis() on failure.
+Tested on QEMU with a protected guest, with CPU hotplug and with a
+test-only host change that fails CPU_ON before or after it wakes the
+target:
+Tested-by: Fuad Tabba <fuad.tabba@linux.dev>
 
-> diff --git a/arch/arm64/kvm/vgic/vgic-mmio-v3.c b/arch/arm64/kvm/vgic/vgi=
-c-mmio-v3.c
-> index f97bf8fc3a79d..66d7dc71d7c75 100644
-> --- a/arch/arm64/kvm/vgic/vgic-mmio-v3.c
-> +++ b/arch/arm64/kvm/vgic/vgic-mmio-v3.c
+> diff --git a/arch/arm64/kvm/hyp/nvhe/pkvm.c b/arch/arm64/kvm/hyp/nvhe/pkvm.c
+[...]
+> @@ -479,8 +478,9 @@ static int pkvm_vcpu_init_psci(struct pkvm_hyp_vcpu *hyp_vcpu, u32 mp_state)
+>          host_vcpu = hyp_vcpu->host_vcpu;
+>          reset_state->pc = READ_ONCE(*vcpu_pc(host_vcpu));
+>          reset_state->r0 = READ_ONCE(vcpu_gp_regs(host_vcpu)[0]);
+> -        reset_state->reset = true;
+> -        hyp_vcpu->power_state = PSCI_0_2_AFFINITY_LEVEL_ON_PENDING;
+> +        /* The first run: published, with no caller to roll it back. */
+> +        hyp_vcpu->power_state = PSCI_0_2_AFFINITY_LEVEL_ON_PENDING |
+> +                                PKVM_POWER_PUBLISHED;
 
-[ ... ]
+nit: this assignment fits on one line.
 
-> @@ -205,6 +224,7 @@ static int vgic_mmio_uaccess_write_v3_misc(struct kvm=
-_vcpu *vcpu,
->  		}
->  	case GICD_CTLR: {
->  		bool was_enabled =3D dist->enabled;
-> +		bool was_hwsgi =3D dist->nassgireq;
-> =20
->  		/* Not a GICv4.1? No HW SGIs */
->  		if (!vgic_supports_direct_sgis(vcpu->kvm))
-> @@ -212,10 +232,7 @@ static int vgic_mmio_uaccess_write_v3_misc(struct kv=
-m_vcpu *vcpu,
-> =20
->  		dist->enabled =3D val & GICD_CTLR_ENABLE_SS_G1;
->  		dist->nassgireq =3D val & GICD_CTLR_nASSGIreq;
-> -
-> -		if (!was_enabled && dist->enabled)
-> -			vgic_queue_pending_irqs(vcpu->kvm);
-> -		return 0;
-> +		return vgic_v3_ctlr_updated(vcpu->kvm, was_enabled, was_hwsgi);
->  	}
->  	}
-
-[Severity: Medium]
-Does calling vgic_v4_configure_vsgis() immediately on a fresh VM
-(!dist->ready) multiply the synchronous ITS commands needed during
-live-migration restore?
-
-When userspace restores GICD_CTLR with GICD_CTLR_nASSGIreq set before the
-redistributor registers, vgic_v4_enable_vsgis() now runs against
-reset-default SGI state (up to 32*N its_send_single_vcommand() round-trips)
-and sets irq->hw =3D true.  Each subsequent redistributor write then hits t=
-he
-HW SGI path in vgic_mmio_write_group(), vgic_mmio_write_priority(),
-vgic_v3_uaccess_write_pending(), and the enable handlers, issuing synchrono=
-us
-VSGI + VSYNC commands under its->lock and busy-waiting with IRQs disabled
-under irq->irq_lock.
-
-For a fresh N-vCPU restore, this expands synchronous ITS round-trips from at
-most 32*N to 80*N-112*N, inflating live-migration downtime and host ITS
-contention, while vgic_v3_map_resources() still runs
-vgic_v4_configure_vsgis() on first KVM_RUN.
-
-Deferring vgic_v4_configure_vsgis() while !dist->ready keeps fresh restores
-to a single batched pass on first KVM_RUN while still synchronizing
-immediately on reset or in-place restore.
-
-> diff --git a/arch/arm64/kvm/vgic/vgic-v4.c b/arch/arm64/kvm/vgic/vgic-v4.c
-> index b2fd23366aff9..d9b3ea783bbd7 100644
-> --- a/arch/arm64/kvm/vgic/vgic-v4.c
-> +++ b/arch/arm64/kvm/vgic/vgic-v4.c
-
-[ ... ]
-
-> @@ -206,12 +211,12 @@ static int vgic_v4_disable_vsgis(struct kvm_vcpu *v=
-cpu)
->  	return 0;
->  }
-> =20
-> -void vgic_v4_configure_vsgis(struct kvm *kvm)
-> +int vgic_v4_configure_vsgis(struct kvm *kvm)
->  {
->  	struct vgic_dist *dist =3D &kvm->arch.vgic;
->  	struct kvm_vcpu *vcpu;
->  	unsigned long i;
-> -	int ret;
-> +	int ret =3D 0;
-> =20
->  	lockdep_assert_held(&kvm->arch.config_lock);
-> =20
-> @@ -225,11 +230,14 @@ void vgic_v4_configure_vsgis(struct kvm *kvm)
->  		if (ret) {
->  			/* There is no way back from a partial switch */
->  			kvm_vm_dead(kvm);
-> +			ret =3D -EIO;
->  			break;
->  		}
->  	}
-> =20
->  	kvm_arm_resume_guest(kvm);
-> +
-> +	return ret;
->  }
-
-[Severity: Medium]
-Should vgic_v3_map_resources() drop its call to vgic_v4_configure_vsgis(),
-or at least check and propagate its return value?
-
-vgic_v3_map_resources() in arch/arm64/kvm/vgic/vgic-v3.c still calls
-vgic_v4_configure_vsgis(kvm) and ignores the new -EIO return.  Because
-kvm_vcpu_ioctl() checks vm_dead before taking vcpu->mutex, a first KVM_RUN
-racing with a failing userspace GICD_CTLR restore can proceed into
-vgic_v3_map_resources() on the dead, partially switched VM:
-
-CPU0                              CPU1
-vgic_v3_attr_regs_access()
-  lock(&vcpu->mutex)
-  vgic_v4_configure_vsgis()       kvm_vcpu_ioctl(KVM_RUN)
-                                    if (kvm->vm_dead) /* false */
-                                    mutex_lock_killable(&vcpu->mutex)
-    kvm_vm_dead(kvm)
-    return -EIO
-  unlock(&vcpu->mutex)
-                                  kvm_arch_vcpu_run_pid_change()
-                                    kvm_vgic_map_resources()
-                                      vgic_v3_map_resources()
-                                        vgic_v4_configure_vsgis()
-                                          <-- ignores -EIO, returns 0
-
-vgic_v3_map_resources() then re-issues failing ITS commands on the dead VM
-and returns 0, letting kvm_vgic_map_resources() register dist_iodev and set
-dist->ready =3D true before check_vcpu_requests() catches KVM_REQ_VM_DEAD. =
- If
-userspace GICD_CTLR writes synchronize eagerly, the call in
-vgic_v3_map_resources() is also redundant on healthy VMs (unless deferred
-while !dist->ready, in which case its return value should be propagated).
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206135354.1519=
-499-1-justin.he@arm.com?part=3D7
+Cheers,
+/fuad
