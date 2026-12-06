@@ -1,46 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796565252;
-	b=mE2dYXWKzx4j9AD9lNO+6NM1QFOjWM+mu48fvI0tUZnpJT2nUMPVagcY6e9EBUA3I0Co
-	 VUDlwjkQATjok5u2EvXqYb3gqpYyV9f5Y9MIHl6vbo5CB/NvP7jx7ioM5SGRDfBv9JcD5
-	 h7QkjcWjBx6pbT+aYZpaDMDt6S+xOmVKFNMc+PItJP0uvjeVUP61uepTNfJSjW55X1lYc
-	 WAtipIKZJOEo0JNAkK7ql3vO/Nb3f+VUKndmdhpk1vEpvo8Bi6QNIBGSGC93V8vlYWFs2
-	 lW/O2DtUNSPgJhS4uPjfiQdrG1WwWX45On3r6fobDNHMgBu7P02Qs2T1K//IXo7rF1g==
+	t=1796565258;
+	b=uYDElAG7hkqpRDsPrbwjeXZLLW4Es9z1sfNN9yGOezsgxzq2QI20bmXbDZrERt86ciEE
+	 yp763M4YrXk/c0FPL6gHj5GlQeg7Pg/s9ogO3P4v6Py4iBrhWZFuxDfLQVfxRPNjmYOK/
+	 iagzF/HjAXl1m6qGdDsdJBeaf0m7VD5mUmh16RMH3PR0wXfL9Mg8kl0gKZD6Nhc/4cBtg
+	 wmdLqXlM33fR7EWdgB388cji5//OXeMnqG6LBqCnk55HNZy1lmLxKtdAWtmHpNcUN3j66
+	 nv8iHMecCQZfaxDHnyDfB4p7ZOFHbnO5/t/YHg8cSmGGB0Ie8xUKp74+09nPnG9JSXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796565252;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796565258;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=y45O7ejyAMyUoxJsbIjHjcu+tluEAW8T/+lF/jkYQVI=;
-	b=WJp4F7O72AAvbeNrAS1wX1S0gxoD693YRSp7Ic1J49DTLDVsJW7QZ+5ddTLZAKCSD0LM
-	 DU+c+lYILXTPFJjqTCkxp42XqWu23LLrUhJGNHVsHwfu+wWTpb7TD8vDvo12OM9bTdX6c
-	 NRW/5n4hdO35QRMRNZoP4uAV7eaBEeFJJAJH1EH10T/vaFnmoFd2BcNg6xk4IbedH3qh8
-	 3f2E11G/+TJWNvO3K+s0Q11zkdmMLkLHk1BOeupk1kQ5UQ7AH6aZ8Kyq8kIKdOsE75Yt+
-	 Y8r27R2J0R0mx9j8rTn7A8RkFqVQK/8oF4YEUbPVH10DoE2B9yqHdUvFxUh4v744rBA==
+	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=fvFTGEwFTzfuzgl/iPSDf0EbngdwbkYigofHrSEY5T0=;
+	b=pXOHofe6dwSuWQQuGsmerit2HpHkORdBKT6geuUG88RpEl7BsTsvrLhaKnwSJ54aVn8E
+	 6/Rses4bkEJ/IZILbaP3zdA7aASYyAWuVQalc/aX+7ac4p3qMFfhFMBWa7XHunMxRdHbR
+	 hdIm2lGApJmM7rBv1zwS60R3s/DE/JIL5LmGUbHnbpY0jQmYtMnKFP+vQYt+g2usUy2ee
+	 T9pJ0GXsOFnfXplNA5jgJ30UFjA/UQpx+AwFYp3S6qBztvleoWgAmdXk3VD0WiwU78Ooj
+	 ke08ZUK8NdS9A611uEJkX1qe7YwBpiuB+1clwmpiJlvs7TJBx67FKVczLVFQtAlKtYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="s/c5env4";
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ozCi1Pw+;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id AD3D5606A680
-	for <kvmarm@lists.linux.dev>; Sun,  6 Dec 2026 13:54:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD3D5606A680
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0B55D606A33F
+	for <kvmarm@lists.linux.dev>; Sun,  6 Dec 2026 13:54:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B55D606A33F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=s/c5env4
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ozCi1Pw+
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id DAF2A1477;
-	Sun,  6 Dec 2026 05:54:06 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 98A3A14BF;
+	Sun,  6 Dec 2026 05:54:14 -0800 (PST)
 Received: from entos-yitian-01.Arm.com (unknown [10.168.196.233])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id A6FB63F632;
-	Sun,  6 Dec 2026 05:54:02 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 694433F632;
+	Sun,  6 Dec 2026 05:54:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796565249; bh=avwWOl3KKAt0cGJEpF6DcEOFS2HJ0VtIbul6fWqufYY=;
-	h=From:To:Cc:Subject:Date:From;
-	b=s/c5env4OzMfWXrDahASMPUrf6Lbl80NCw9+9hwjWRFBHEawRuTiO0zV7aPuN0L0q
-	 7y5dV6sZs+NTCKOL/8niZ36rBdH9UscO1jfa2g2oCmNa7PS8joENyvVkQchiz5qxkq
-	 JOJGV+fTa3XdkGdaf7c0VB/l/YZO2xI4hhj2maSw=
+	t=1796565257; bh=29UySwpBfViTcbff4Bbwmu67EShRdoTOQC4/2s3kDPI=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=ozCi1Pw+dHpGO79mIQ7dTzarMZeMh69Or7Lm3JpOmeUp6fkBj845F0qEJzpu854np
+	 i9M+KwEaolwDEkmOyN8T+2Ia0QfK0Cp88S4TmlldAao1KA1r5U4SXXHvVMaMGNnTvD
+	 i79x/2SeXyewdS8i79/J13g9h200OOqPeN2t/ODo=
 From: Jia He <justin.he@arm.com>
 To: Marc Zyngier <maz@kernel.org>,
 	Oliver Upton <oupton@kernel.org>,
@@ -63,10 +64,12 @@ Cc: nd@arm.com,
 	kvm@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 00/10] KVM: arm64: GICv4.1 vSGI error handling and VGIC state fixes
-Date: Sun,  6 Dec 2026 13:53:44 +0000
-Message-Id: <20261206135354.1519499-1-justin.he@arm.com>
+Subject: [PATCH 01/10] KVM: arm64: Preserve vSGI state when pending queries fail
+Date: Sun,  6 Dec 2026 13:53:45 +0000
+Message-Id: <20261206135354.1519499-2-justin.he@arm.com>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261206135354.1519499-1-justin.he@arm.com>
+References: <20261206135354.1519499-1-justin.he@arm.com>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -78,83 +81,85 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This series fixes GICv4.1 vSGI error handling and VGIC state
-synchronisation bugs.
+vgic_v4_disable_vsgis() clears irq->hw before reading the pending state
+from the GIC. On failure, an uninitialised 'pending' is copied into
+pending_latch and the SGI is deactivated anyway.
 
-Patches 1-4 handle ITS and redistributor failures in the vSGI code.
-Previously, KVM ignored failed pending queries and only logged command
-queue errors, including failures to clear pending state when moving a
-vSGI to SW. On failure, KVM now keeps interrupt state consistent and
-marks the VM dead.
+Switch the SGI to SW only after reading its pending state. On failure,
+leave the SGI in HW, drop the lock and reference, and abort the switch.
+Because rolling back already-switched SGIs would rely on the same
+failing ITS/redistributor operations, mark the VM dead before resuming
+the guest.
 
-Patches 5-7 fix missed or unwanted interrupts when enabling the
-distributor or switching vSGIs between HW and SW, for both guest writes
-and userspace restore:
+Signed-off-by: Jia He <justin.he@arm.com>
+---
+ arch/arm64/kvm/vgic/vgic-v4.c | 21 ++++++++++++++-------
+ 1 file changed, 14 insertions(+), 7 deletions(-)
 
-- Patch 5: interrupts made pending while the distributor is disabled
-  were not delivered after re-enabling it.
-- Patch 6: SGI enable/disable writes from the guest or userspace did
-  not reach the ITS for direct vSGIs.
-- Patch 7: userspace writes to GICD_CTLR did not switch vSGIs between
-  HW and SW (depends on patch 6 because userspace restores GICD_CTLR
-  before the SGI enable bits).
-
-Patches 8-10 update the KVM selftests: patch 8 fixes GIC write-one
-register helpers in the selftest library, and patches 9 and 10 add
-selftests for the fixes above.
-
-Patch 2 touches drivers/irqchip and is needed by the following KVM
-patches. I'd suggest taking the whole series through the kvmarm tree,
-with an ack from the irqchip side.
-
-Testing (on GIC-700 / GICv4.1):
-
-- Existing and new vgic selftests plus guest boot and vSGI traffic pass.
-- vgic_dist_reenable fails without patch 5 (SPI, vtimer PPI, and LPI
-  are not delivered).
-- vgic_sgi_restore fails without patch 6 or 7: without patch 6 the
-  guest takes a disabled SGI in enable-warm and enable-guest (and in
-  enable-cold with patch 7 applied). Patch 8 was verified separately.
-- Patches 1-4 and patch 6's error paths were tested with local fault
-  injection failing the Nth pending query, activation, pending
-  transfer, or VSGI command on a 4-vCPU VM (triggered by userspace
-  GICD_CTLR write or guest toggle under concurrent SGI traffic).
-  Without patch 4 or patch 6's error handling, the guest takes an SGI
-  twice after switching to SW or takes a disabled SGI. With them, the
-  userspace write or KVM_RUN returns -EIO, the VM is marked dead, and
-  no warnings or leaked IRQs occur.
-
-Jia He (10):
-  KVM: arm64: Preserve vSGI state when pending queries fail
-  irqchip/gic-v3-its: Propagate vSGI command queue failures
-  KVM: arm64: Stop vSGI enablement on state transfer errors
-  KVM: arm64: Check clearing the pending state of vSGIs moved to SW
-  KVM: arm64: vgic: Queue pending interrupts when the distributor is
-    enabled
-  KVM: arm64: vgic: Pass the enable state of HW SGIs to the ITS
-  KVM: arm64: Synchronize vSGI state when restoring GICD_CTLR
-  KVM: arm64: selftests: Avoid read-modify-write for GIC write-one
-    registers
-  KVM: arm64: selftests: Add vgic_dist_reenable test
-  KVM: arm64: selftests: Check SGI delivery after VGIC restore
-
- arch/arm64/kvm/vgic/vgic-mmio-v2.c            |   4 +-
- arch/arm64/kvm/vgic/vgic-mmio-v3.c            |  36 ++-
- arch/arm64/kvm/vgic/vgic-mmio.c               |  69 ++--
- arch/arm64/kvm/vgic/vgic-v4.c                 |  71 ++--
- arch/arm64/kvm/vgic/vgic.c                    |  38 +++
- arch/arm64/kvm/vgic/vgic.h                    |   3 +-
- drivers/irqchip/irq-gic-v3-its.c              |  26 +-
- tools/testing/selftests/kvm/Makefile.kvm      |   2 +
- .../selftests/kvm/arm64/vgic_dist_reenable.c  | 228 +++++++++++++
- .../selftests/kvm/arm64/vgic_sgi_restore.c    | 306 ++++++++++++++++++
- .../testing/selftests/kvm/lib/arm64/gic_v3.c  |  14 +-
- 11 files changed, 740 insertions(+), 57 deletions(-)
- create mode 100644 tools/testing/selftests/kvm/arm64/vgic_dist_reenable.c
- create mode 100644 tools/testing/selftests/kvm/arm64/vgic_sgi_restore.c
-
-
-base-commit: eedaa7d61f1ec8ae053a9ece0d553785350ac486
+diff --git a/arch/arm64/kvm/vgic/vgic-v4.c b/arch/arm64/kvm/vgic/vgic-v4.c
+index ed236f083f0d..b4f8e5653bf9 100644
+--- a/arch/arm64/kvm/vgic/vgic-v4.c
++++ b/arch/arm64/kvm/vgic/vgic-v4.c
+@@ -155,28 +155,28 @@ static void vgic_v4_enable_vsgis(struct kvm_vcpu *vcpu)
+ 	}
+ }
+ 
+-static void vgic_v4_disable_vsgis(struct kvm_vcpu *vcpu)
++static int vgic_v4_disable_vsgis(struct kvm_vcpu *vcpu)
+ {
+-	int i;
++	int i, ret = 0;
+ 
+ 	for (i = 0; i < VGIC_NR_SGIS; i++) {
+ 		struct vgic_irq *irq = vgic_get_vcpu_irq(vcpu, i);
+ 		struct irq_desc *desc;
+ 		unsigned long flags;
+ 		bool pending;
+-		int ret;
+ 
+ 		raw_spin_lock_irqsave(&irq->irq_lock, flags);
+ 
+ 		if (!irq->hw)
+ 			goto unlock;
+ 
+-		irq->hw = false;
+ 		ret = irq_get_irqchip_state(irq->host_irq,
+ 					    IRQCHIP_STATE_PENDING,
+ 					    &pending);
+-		WARN_ON(ret);
++		if (ret)
++			goto unlock;
+ 
++		irq->hw = false;
+ 		irq->pending_latch = pending;
+ 
+ 		desc = irq_to_desc(irq->host_irq);
+@@ -184,7 +184,11 @@ static void vgic_v4_disable_vsgis(struct kvm_vcpu *vcpu)
+ 	unlock:
+ 		raw_spin_unlock_irqrestore(&irq->irq_lock, flags);
+ 		vgic_put_irq(vcpu->kvm, irq);
++		if (ret)
++			return ret;
+ 	}
++
++	return 0;
+ }
+ 
+ void vgic_v4_configure_vsgis(struct kvm *kvm)
+@@ -200,8 +204,11 @@ void vgic_v4_configure_vsgis(struct kvm *kvm)
+ 	kvm_for_each_vcpu(i, vcpu, kvm) {
+ 		if (dist->nassgireq)
+ 			vgic_v4_enable_vsgis(vcpu);
+-		else
+-			vgic_v4_disable_vsgis(vcpu);
++		else if (vgic_v4_disable_vsgis(vcpu)) {
++			/* There is no way back from a partial switch */
++			kvm_vm_dead(kvm);
++			break;
++		}
+ 	}
+ 
+ 	kvm_arm_resume_guest(kvm);
 -- 
 2.34.1
 
