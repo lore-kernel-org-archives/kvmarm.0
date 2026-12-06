@@ -1,62 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.239
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796570362;
-	b=lLtuJypguybsz+65kTXkmo+2g2jrhYoJpk8TTED8lsG4R7aiYfje3YTkkKYhKrbSD5PP
-	 G0AsYDxKpQvB3vqgSQJzShs3541cUs081i8q+EDF1H0U43SU8lVcBRMSI4ThUYj0/pa4S
-	 Fs76APfQJgbMPxYE3nqyLuokQqO28HKzllcH4rypdxhHXoq+inAFaWzm7xAr8KB77xEil
-	 skoid+PKVRXPgfBV/KgTGvQ5dN/Rl2HZYeIsdMQ9UeXX787yvKhl+I9oiWvWsYKblbf4B
-	 a8xF6UE16u+xEv0wwa3HlppoXaPmDz0k+S6i1ySzYVfTq0mp/xHECXDnxTpyZ5ez67g==
+	t=1796575681;
+	b=cey3eAsB4j3avQW0jzbj9MEaCipikXxkQsi3zSRHJyIBa/10MmrRjcskqNgbWRN0YRcE
+	 K4EvcW64zMHYutYyjMw+bAAULRVVevFUZlDzyRL0/MpPhbTLkdWmxzR5lSUFnLYcSlNjn
+	 8fxg0AbWssmwr/3/KeeeVXYckqKZEKDs0DBs0Ho08LW14euZ29M0RxoMyfD1uYmaNXNVE
+	 vEodjzU4AO5hC0gzLlw0S6ovLtIru2PVtQXXul0l/mk4lC11m420ExnPS7LQquyq4+Yqp
+	 jSJxyuOWVXWIlOZmLYKSq0xxJrnG0699KnN+jY/7CdNI9GX+x3Z0FVpgsmzEyeZ3OWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796570362;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=VjeF4szM/Li9JmeKPubrepgLQQ1LzW+z0zcbJ1YhCzQ=;
-	b=nX4I+T1MhIM+TCbaxm1VZgxywdgQEUdF82YInFcDN7e/CH1uSiV6J2nEsintwjMVs3PE
-	 nVeSTRreQCMf+U8ZiAr8JUlK2CEonL6f6vVibKlRJht+r/KS655i2VlK381+TenlrUzQV
-	 q0FtCrG4fUvd3G2439m91MnVjX27iGwL0+mVQ5Kcuw1631dVA95UnuLSLHIC/YL/Tb8XD
-	 YS+qPNYzRA71jei/PixvD4Nf2IsWOC3fdw2wOToeZBEIKyxv8qUn4LWqfLF3ttB3C4YHV
-	 Ahe4/7ksQO2jyMmtUBjAYcDTXyMsbP1A6LPW3/iuQjkX/FKEO/DWXoZ1yjvommHYlnA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796575681;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
+	 X-SA-Exim-Scanned;
+	bh=q8OHUbxSnFmRhOIuVxYR/a5Yz/ffchSZAxZ1a0ConMs=;
+	b=2ikbZX1jvAAEwU7ILlIkvMG4COXfbisK2QMhlt94ObBrpW1rSd/4VaD9ir0ernW4rIrb
+	 v+ww8FVv+AWKRPEFz9NCUHbB1F6wwR4ClSwDat4aHRz5a2rkfS9z1H5v49+7WMBxRoyyl
+	 LnC+8AZ25Q+lE2jy69x58El7mVDyiGLtXTc13el6cSroN9KO237yK+EYsMErNYyHPQy2T
+	 vacny4Iifd8FnSsSGdsXFuzst0AmLqnYrrVQgVUb0N1VNlMQAj8fPBpf5SYXgq+hgEgJO
+	 zThYvicvYmwzUp0ST5wL0NXPaJfYwd7igOA5Dov6jtj9RV33gYRPiZbTB6g7w6lGjVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ws63rbPK;
-	arc=none smtp.remote-ip=95.215.58.239
-Received: from mta1.migadu.com (out-239.mta1.migadu.com [95.215.58.239])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WEKypRUI;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD0BB606A31F
-	for <kvmarm@lists.linux.dev>; Sun,  6 Dec 2026 15:19:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD0BB606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAAB7606A321;
+	Sun,  6 Dec 2026 16:48:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ws63rbPK
-X-Envelope-To: kvmarm@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=VjeF4szM/Li9JmeKPubrepgLQQ1LzW+z0zcbJ1YhCzQ=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796570359; v=1; x=1797175159;
- b=ws63rbPK2nBjljuvcXhFTVuBtQEXkp4+FFcXBBZEAtxGQpCVQ30WuoWsPfwFpeb1vkDzGngs
- WOELbP1FkzKgoC/GrxqlA1aQLAaDLCJSzzpzCZv/ck/9HyvYe1vxtMaXL+Y2CsS3SLTBh7D3lpJ
- acm0AkCRFfVRhJvCQzE3tgt4=
-X-Envelope-To: kvmarm@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id ed1a1e87b3800362;
-	Sun, 06 Dec 2026 15:19:19 +0000
-X-Mizu-Trace-ID: ed1a1e87b3800362
-X-Migadu-Flow: FLOW_OUT
-Received: by mail-lf1-f44.google.com with SMTP id 2adb3069b0e04-5c35549daeaso6119e87.0
-        for <kvmarm@lists.linux.dev>; Sun, 06 Dec 2026 07:19:15 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEU3NZ5Zr6TzLMR0PByaWhyOksMCloDkzKb/dzOCxoOBG8ZkwGAfaIZlmvX/R0HXuDGhPAPc8k=@lists.linux.dev
-X-Gm-Message-State: AB4q+uEXZTDLuPcXPaTMZO7ErXjKKdYBqq6M6Hk/OLDdfuv/uvLo09RR
-	xrQgZOHLRj7oBOsEANEprNWP6LLpXFS1f9pLlWrnE83CnnsWdGcz2gM8nbcsE1or/lywpXAhq8y
-	l1kJR+ziblBPpkSrwfTEumC4iI5vwMU8CmvsSWmAg
-X-Received: by 2002:ac2:51d0:0:b0:5c3:a01c:2da6 with SMTP id
- 2adb3069b0e04-5c3a01c2f35mr56e87.22.1796570354739; Sun, 06 Dec 2026 07:19:14
- -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WEKypRUI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C0241F0093B;
+	Sun,  6 Dec 2026 16:48:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796575681;
+	bh=q8OHUbxSnFmRhOIuVxYR/a5Yz/ffchSZAxZ1a0ConMs=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=WEKypRUIiytlhpbD1qlC9eYnaVEUoK85Tr79CNW/PMLwu3x9Ghck/Uw7wFUX76g1G
+	 COOEw7KPkkNOflHuiggV27jBsUVh2Yhqf2PcNUo5UIkRgqQO3fXFLnm+prcK3qQyi/
+	 VvrRljWvft2vbrUdoqCdoLl0ggwWXRT2H9qlfjHUfhFEzVLBayMrSaRjWTCb+Og2FR
+	 v/dktoPU+x+TqZPksZsxUt9lj3OlGw0bO91hUC6AHVH+KpryLWhBJFNijz+8dsVJX4
+	 HR2R5JRD4UF3VeyBSW730Yq6Za1GYLp3yABJ6e0DTv55rO6a98lPRIRhuf6n0tJTHi
+	 FGzzATLYj7zhg==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=lobster-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xaFP4-00000007nsl-3XsK;
+	Sun, 06 Dec 2026 16:47:58 +0000
+Date: Sun, 06 Dec 2026 16:51:51 +0000
+Message-ID: <87ecbunyhk.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Jia He <justin.he@arm.com>
+Cc: Oliver Upton <oupton@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>,
+	nd@arm.com,
+	Joey Gouly <joey.gouly@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Radu Rendec <radu@rendec.net>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Sean Christopherson <seanjc@google.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Ricardo Koller <ricarkol@google.com>,
+	Andrew Jones <andrew.jones@linux.dev>,
+	kvmarm@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	kvm@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 00/10] KVM: arm64: GICv4.1 vSGI error handling and VGIC state fixes
+In-Reply-To: <20261206135354.1519499-1-justin.he@arm.com>
+References: <20261206135354.1519499-1-justin.he@arm.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -65,43 +84,35 @@ List-Subscribe: <mailto:kvmarm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-References: <20261204091225.775137-1-sesame_h@qq.com> <tencent_489D5738F7A00121BD68A81804E299C2C205@qq.com>
-In-Reply-To: <tencent_489D5738F7A00121BD68A81804E299C2C205@qq.com>
-From: Fuad Tabba <fuad.tabba@linux.dev>
-Date: Sun, 6 Dec 2026 15:18:00 +0000
-X-Gmail-Original-Message-ID: <CA+EHjTxr-8Pm=e5AC+kYWmbkNv==rFJMJJ6NhQeZ2FJQU9P+Xw@mail.gmail.com>
-X-Gm-Features: Aa3M54qqyL5v2glmsUtrP512gOX88p7M2UK7dSrg1u9AeGQLHOH1EgGrpWoff9k
-Message-ID: <CA+EHjTxr-8Pm=e5AC+kYWmbkNv==rFJMJJ6NhQeZ2FJQU9P+Xw@mail.gmail.com>
-Subject: Re: [PATCH 2/2] KVM: arm64: Only clamp MTE_frac when the VM has MTE
-To: Minhang Zhang <sesame_h@qq.com>
-Cc: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, Joey Gouly <joey.gouly@arm.com>, 
-	Steffen Eiden <seiden@linux.ibm.com>, Suzuki K Poulose <suzuki.poulose@arm.com>, 
-	Zenghui Yu <yuzenghui@huawei.com>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
-	Cornelia Huck <cohuck@redhat.com>, Christoffer Dall <christoffer.dall@linaro.org>, 
-	Dongjiu Geng <gengdongjiu@huawei.com>, James Morse <james.morse@arm.com>, 
-	Ben Horgan <ben.horgan@arm.com>, linux-arm-kernel@lists.infradead.org, 
-	kvmarm@lists.linux.dev, Minhang Zhang <zhangminhang@kylinos.cn>, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: justin.he@arm.com, oupton@kernel.org, tglx@kernel.org, nd@arm.com, joey.gouly@arm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, fuad.tabba@linux.dev, seiden@linux.ibm.com, radu@rendec.net, pbonzini@redhat.com, seanjc@google.com, shuah@kernel.org, ricarkol@google.com, andrew.jones@linux.dev, kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org, kvm@vger.kernel.org, linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-Hi Minhang,
-
-On Fri, 04 Dec 2026 09:12:25 +0000, Minhang Zhang <sesame_h@qq.com> wrote:
-[...]
-> Use the MTE field from KVM's sanitised ID register, which includes both
-> the VM's MTE capability and the nested virtualisation restrictions.
-> Only apply the compatibility rewrite when that field reports MTE2,
-> leaving MTE_frac at zero for VMs where KVM hides MTE.
+On Sun, 06 Dec 2026 13:53:44 +0000,
+Jia He <justin.he@arm.com> wrote:
+> 
+> This series fixes GICv4.1 vSGI error handling and VGIC state
+> synchronisation bugs.
 >
-> Fixes: fe21ff5d4b46 ("KVM: arm64: Make MTE_frac masking conditional on MTE capability")
-> Signed-off-by: Minhang Zhang <zhangminhang@kylinos.cn>
-> Cc: stable@vger.kernel.org
+> Patches 1-4 handle ITS and redistributor failures in the vSGI code.
+> Previously, KVM ignored failed pending queries and only logged command
+> queue errors, including failures to clear pending state when moving a
+> vSGI to SW. On failure, KVM now keeps interrupt state consistent and
+> marks the VM dead.
 
-As you note in the cover, this doesn't depend on 1/2, so it doesn't
-need to wait for a respin of that patch.
+What is the actual purpose of these patches? Have any of those
+actually fired? All these patches are extremely elusive about the
+failure mode.
 
-Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
+Because if SYNC or VSYNC fails, or if we fail to allocate a command
+queue entry because it doesn't train, the ITS has locked up, the
+*machine* is dead, and I don't think we need to worry too much about
+the VMs...
 
-Cheers,
-/fuad
+	M.
+
+-- 
+Jazz isn't dead. It just smells funny.
