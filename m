@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796599756;
-	b=r7X+u9f3HtPoiS4avNhYZ2Mo0SqyXsvQBklGoVcvcY6qWZW9PWgNbyr0ECn47MPUHO83
-	 IIcRRma02ypv0BpgYHihuJSyzVJINXEHpl3pZu6hLi8yZhfi8xU4IUnhb1BPoiF86bKl7
-	 DKl3eTnhRfFhapjg7PRXP85Wues4nbP/TtSWHKlYlo+6WpmvEEf49X2holS2VVvnHnN7G
-	 OLe9GGZjl1gmuY2QMZxkcUTd5Mx3XRH6lg9ll20UJYwUD3DQMcr7u4/CVgKq+fNBoznPA
-	 auv8c1PaCafAwvHt7D5wissuXMa4F7bNtErAzdl5oohO9m04+zWc80ORShCMtB+uvJw==
+	t=1796600900;
+	b=tHKuXew7qTtaK+TqdJxkaKZjxPeOElZM6xEE+Wq+Z+BhNr2xfocc05nslv0HTuOXK1Te
+	 K0ASzF/MM29XTjXnE6+AaamPr/FBLbskNJR3+hyoMd8JikJ0GLTGB/BFo/qtG/V5W60S+
+	 GwEMSOycPuLT5COGipQo0bfbk9fo6JrOYki1rIO9z4FX491yaWRfsUdSGfKPm7sDnXWOM
+	 AUlDXVcvx0xn6B/SWXsCWrEYTD68o0baOxxsgVJSsWNAWdufPD+gh4/Wr4UBoX84v6ZeI
+	 0ePiN7tuevmy/lx1hVd2YF8rA4iEDMy7PsOSQgiyZnwIZCikfozWOSXlQI8Ky1ew3vg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796599756;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796600900;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
 	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
 	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=V5bjPzoVXJGQEB59CAJBXUI1Q+XliWdFhv9kuMmwsIc=;
-	b=BDBOeaT2OC0P0KyBFVyQ5tmMuS9ZI5IWuUl45DDaNdMqCjqyAJBN4DDrjwvc5mVuK9fi
-	 UvIymr5V/L8qg5uB931Z5ymOGSrlbI+wYpS7xcbuqFbgxiKwZJ0ecRl8Zy2eYTAmpKbDw
-	 YHKcKeLsl9bZKITbcR8MRamspsfniE+QR1OBc3ak3BjynSs2N16+GXLOiLGaFK8Vmbdu7
-	 Qe8j87VSAaKnIykMIp2H6k0rkoRbu1EhEIH9WDeRrbaFR7Dp/ypFW0WTjZ7JG/iNbg7eO
-	 ufgeg4uMz0obSHSkhIZg0q5e23Ic3tEYIQgriwu8rOgFoIiUYTbj9xG/FOk4AaVO1tw==
+	bh=aV7mnithrJm0Ioj2XA3TAkR+momIzs6Xn4klUT7IJQs=;
+	b=eu4a9umBGhcCToo+7WNYyLii6DZFQtrW9XwApfMNsJa7x9Tj4aXpuE0ybay23+Pdez4V
+	 gcmwwIoeDel3rZ8JIGuBvKOc8ZED/rviHbklUyuzTg8rDQjVOGHL3lhLWxWewmKSMmoOI
+	 5eVUab0P4YsyzE2MH44dEGU/aILHA276CvAX6XLUmMv9SXI6Xem1yMzY6HnSw4K6rDiNs
+	 5/h1bLBQBF+VEPcqLKYmn7LLAfgOykroxXBb3JFFpvgU1fN++ixyFmia0sJMEhQZxMdwN
+	 Fl5COdbhy94WAP+3UIlGjcmkyXgR98QfIW6sbhHwOZt0y2Wope7P6wQUMiS/IzDtvGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=lZ18sUB7;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=GnMzDVDL;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 94B9A606A324;
-	Sun,  6 Dec 2026 23:29:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94B9A606A324
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 28050606A31F;
+	Sun,  6 Dec 2026 23:48:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28050606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=lZ18sUB7
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=GnMzDVDL
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id D60C81477;
-	Sun,  6 Dec 2026 15:29:11 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 2D51B497;
+	Sun,  6 Dec 2026 15:48:15 -0800 (PST)
 Received: from [10.57.33.69] (unknown [10.57.33.69])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id BF6143F86F;
-	Sun,  6 Dec 2026 15:29:13 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 0DBA93F86F;
+	Sun,  6 Dec 2026 15:48:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796599754; bh=yzYLPSdL++2d5Ehfrpi2iNndqmz5Ihae1/Dj7UVYY2w=;
+	t=1796600897; bh=dW4vPj3s+SsER7w2I9zXfycARktBVRukYEe+oWD9/PU=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=lZ18sUB7BfZbwPLuGX056l6d9HQaQNGvUEAeCfbRayjIcrSna6NxZ2bVlcrj95flX
-	 Mg6pl4NhhEDcbybU3plMUXmj/VYMX++ZCTVSloQQ0yCntmDtg6zi/SROPnuN2N2Rks
-	 UsJZqdo+xoRlcUY+GXgq6cWGvrvzvB/5i3eVpD+E=
-Message-ID: <a6757903-f03c-42d9-aeca-1b59965dc3a6@arm.com>
-Date: Sun, 6 Dec 2026 23:29:12 +0000
+	b=GnMzDVDLBWSTIsuAW2XIMx9NEvSQtIFXbOqNM77GTJWWJoiUEecWGAnXpx8vt/1wP
+	 2p7u+9A2OADRKYuNgdTNrZkF1qo7XfbjcZsXxFfxcCslB017my02A/ripkkElsKH2/
+	 LCGc0LbuVOQoXkLgxp542I+EMsrRBNSpv7kh5g7g=
+Message-ID: <6c6904b9-6f33-4ada-a1bb-82c29f84c41d@arm.com>
+Date: Sun, 6 Dec 2026 23:48:15 +0000
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -54,207 +54,226 @@ List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 10/11] KVM: arm64: CCA: Support runtime faulting of
- memory
+Subject: Re: [PATCH v6 11/11] KVM: arm64: CCA: Add Realm stage-2 MMU
+ operations
 Content-Language: en-GB
 To: sashiko-reviews@lists.linux.dev, Steven Price <steven.price@arm.com>,
  kvm@vger.kernel.org, kvmarm@lists.linux.dev
 Cc: Oliver Upton <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>
 References: <20261204115725.45272-1-steven.price@arm.com>
- <20261204115725.45272-11-steven.price@arm.com>
- <sashiko-outbox-249818@kernel.org>
+ <20261204115725.45272-12-steven.price@arm.com>
+ <sashiko-outbox-249829@kernel.org>
 From: Suzuki K Poulose <suzuki.poulose@arm.com>
-In-Reply-To: <sashiko-outbox-249818@kernel.org>
+In-Reply-To: <sashiko-outbox-249829@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 
-On 04/12/2026 12:39, sashiko-bot@kernel.org wrote:
+On 04/12/2026 12:44, sashiko-bot@kernel.org wrote:
 > Thank you for your contribution! Sashiko AI review found 5 potential
 > issues to consider:
-> - [Medium] KVM: arm64: realm_mem_abort() returns -EINVAL without
->    KVM_EXIT_MEMORY_FAULT
-> - [Medium] KVM: arm64: realm_map_protected() ignores
->    rmi_delegate_range() errors
-> - [Medium] KVM: arm64: realm_map_protected() leaves failed undelegate
->    page unpinned
-> - [Low] KVM: arm64: commit message describes changes moved to preceding
->    commit
-> - [Low] KVM: arm64: does realm_s2_fault_map() omit needed
->    sanitise_mte_tags()?
+> - [Critical] KVM: arm64: kvm_realm_unmap_stage2_all() omits shared
+>    mappings on mm release
+> - [High] KVM: arm64: realm stage-2 unmap aborts early on RMI_BLOCKED or
+>    undelegate
+> - [Low] KVM: arm64: handle_access_fault() unguarded for VM_REALM stage-2
+>    walk
+> - [Low] KVM: arm64: realm_map_unprotected() retries block map without
+>    RTT destroy
+> - [Low] KVM: arm64: realm unmap allocates RTT levels on RMI_ERROR_RTT
+>    err_level
 > --
 > 
-> commit b74285b1140496ce40baae3d7c0ccb94905144dd
-> Author: Steven Price <steven.price@arm.com>
+> commit 0969bc581a2fdc2d828121e71b83004a225097a1
+> Author: Suzuki K Poulose <suzuki.poulose@arm.com>
 > 
-> KVM: arm64: CCA: Support runtime faulting of memory
+> KVM: arm64: CCA: Add Realm stage-2 MMU operations
 > 
-> This commit adds runtime stage-2 fault handling for Realm guests,
-> introducing private guest_memfd and shared memory mapping helpers in
-> mmu.c and rmi.c along with IPA-to-GPA conversion helpers.
-> 
->> Realm faults may need to create RTTs, including when updating a
->> mapping after a permission fault. Take the write side of mmu_lock
->> and top up the MMU cache for these faults. Do not pre-fault Realm
->> memory.
->>
->> The lock helpers are in a header compiled by nVHE too. Make
->> kvm_vm_hyp_is_distrusting() available there for the lock choice.
-> 
-> [Severity: Low]
-> These two paragraphs appear to be stale after the v5 split into commit
-> "KVM: arm64: Select protected VM behaviour by VM flavour".  That preceding
-> patch already moves kvm_vm_hyp_is_distrusting() for nVHE, updates
-> kvm_fault_lock(), tops up the memcache on permission faults, and disables
-> pre-faulting, while this commit only adds a comment line in
-> user_mem_abort().
+> This commit defines realm_vm_s2_ops and registers it for VM_REALM, wiring
+> Realm stage-2 unmapping, fault handling, TLB flushing, and root PGD teardown
+> into the arm64 VM stage-2 operations table.
 > 
 >> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
->> index a1ae89ce37074..ee81d147336c2 100644
+>> index ee81d147336c2..8a4b4cfe1b4a6 100644
 >> --- a/arch/arm64/kvm/mmu.c
 >> +++ b/arch/arm64/kvm/mmu.c
 > 
 > [ ... ]
 > 
->> @@ -2297,8 +2364,63 @@ static int kvm_s2_fault_map(const struct kvm_s2_fault_desc *s2fd,
->>   	return ret;
+>> @@ -353,6 +366,15 @@ static void no_stage2_unmap_range(struct kvm_s2_mmu *mmu,
+>>   {
 >>   }
 >>   
->> +static int realm_s2_fault_map(const struct kvm_s2_fault_desc *s2fd,
->> +			      const struct kvm_s2_fault_vma_info *s2vi,
->> +			      enum kvm_pgtable_prot prot,
->> +			      void *memcache,
->> +			      struct kvm_s2_fault_result *result)
+>> +static void realm_stage2_unmap_range(struct kvm_s2_mmu *mmu,
+>> +				     phys_addr_t start, u64 size, bool may_block,
+>> +				     enum kvm_gfn_range_filter filter)
 >> +{
+>> +	struct kvm *kvm = kvm_s2_mmu_to_kvm(mmu);
+>> +
+>> +	kvm_realm_unmap_range_filter(kvm, start, size, may_block, filter);
+>> +}
+>> +
 > 
-> [ ... ]
+> [Severity: High]
+> Can realm_stage2_unmap_range() leave part of the requested range mapped when
+> an RMI call returns RMI_BLOCKED?
+
+We use the write_lock for the unmap, and serialize the unmaps. This 
+prevents the RMI_BLOCKED result for unmap case.
+
+
 > 
->> +	map_start = ALIGN_DOWN(s2fd->fault_ipa, mapping_size);
->> +	ret = realm_map_ipa(kvm, s2fd->fault_ipa, pfn, mapping_size,
->> +			    prot, memcache, &mapped_top);
+> rmi_smccc_invoke() only retries RMI_BLOCKED RMM_BLOCKED_RETRY_COUNT (2) times
+> and expects callers to reissue if needed.  Unlike realm_map_protected() and
+> realm_map_unprotected(), neither realm_unmap_shared_range() nor
+> realm_unmap_private_range() handles RMI_BLOCKED; both hit the default case
+> with WARN_ON(1) and return early, abandoning the rest of the range.
+> 
+> In realm_unmap_private_range(), a non-zero return from undelegate_range_desc()
+> (including RMI_BLOCKED from rmi_undelegate_range()) also logs WARN_ON(ret) and
+> returns immediately without undelegating the rest of out_range or unmapping
+> the remaining IPAs.
+> 
+> Because vm_stage2_unmap_range() returns void, callers such as MMU notifier
+> invalidations assume the whole range is gone.  Leaving shared mappings live
+> after Linux frees the backing pages allows guest-to-host physical memory
+> use-after-free, while leaving private granules mapped or delegated in Realm
+> PAS causes host Granule Protection Faults once Linux reuses them.
 > 
 > [Severity: Low]
-> This question rests on an RMM/RME architecture detail that could not be
-> confirmed from the kernel source: can a Realm guest on an MTE-capable host
-> observe MTE allocation tags on unprotected Normal Cacheable
-> (MT_S2_FWB_NORMAL) stage-2 mappings?
+> This question rests on an RMM architectural detail that could not be confirmed
+> from the kernel source: do SMC_RMI_RTT_UNPROT_UNMAP and SMC_RMI_RTT_DATA_UNMAP
+> return RMI_ERROR_RTT with err_level < level when walking an unassigned RTT
+> entry above the target page level (no child RTT exists), or do they return
+> RMI_SUCCESS for unassigned entries and only return RMI_ERROR_RTT for mapped
+> blocks that need splitting?
 
-No, RMM disables MTE for Realms by setting ﻿HCR_EL2.ATA = 0, preventing
-allocation tags and tag checks.
+They return RMI_SUCCESS on entries that are not mapped.
 
 > 
-> If so, realm_s2_fault_map() omits sanitise_mte_tags() before mapping
-> cacheable userspace pages into a shared IPA (and kvm_vm_ioctl_enable_cap()
-> does not reject KVM_CAP_ARM_MTE for Realms), which would expose stale host
-> allocation tags to the guest.  If the RMM unconditionally prevents Realm
-> access to MTE tags, a short comment here would clarify the invariant.
+> If they return RMI_ERROR_RTT for unassigned entries, unmapping a 4KB page in
+> an unpopulated 1GB or 2MB region (for example via madvise(MADV_DONTNEED) or
+> FALLOC_FL_PUNCH_HOLE) fails the err_level >= level check in both
+> realm_unmap_shared_range() and realm_unmap_private_range().  Both then call
+> realm_create_rtt_levels() to allocate and delegate new child RTT pages for
+> untouched memory, and realm_unmap_private_range() triggers KVM_BUG_ON(1, kvm)
+> if that allocation fails.
 > 
 > [ ... ]
 > 
->> +static int __maybe_unused realm_mem_abort(const struct kvm_s2_fault_desc *s2fd)
->> +{
->> +	struct kvm *kvm = s2fd->vcpu->kvm;
+>> @@ -2478,7 +2511,7 @@ static int kvm_vm_mem_abort(const struct kvm_s2_fault_desc *s2fd)
+>>   		return user_mem_abort(s2fd, NULL, kvm_s2_fault_map);
+>>   }
+>>   
+>> -static int __maybe_unused realm_mem_abort(const struct kvm_s2_fault_desc *s2fd)
+>> +static int realm_mem_abort(const struct kvm_s2_fault_desc *s2fd)
+>>   {
+>>   	struct kvm *kvm = s2fd->vcpu->kvm;
+>>   
+> 
+> [Severity: Low]
+> This question rests on an RMM architectural detail that could not be confirmed
+> from the kernel source: does SMC_RMI_RTT_UNPROT_MAP reject a 2MB block
+> descriptor (block_size == 1, req_level == 2) with RMI_ERROR_RTT at level >= 2
+> when the L2 RTT entry is a table pointing to an existing empty L3 RTT, rather
+> than replacing or folding the L3 RTT?
+
+RMM must map the entries at L3.
+
+> 
+> If it does, upgrading a previously 4KB-faulted shared userspace region to a
+> 2MB transparent huge page via realm_s2_fault_map() -> realm_map_ipa() ->
+> realm_map_unprotected() will fail.  Since realm_unmap_shared_range() never
+> folds or destroys child L3 RTTs, realm_map_unprotected() will unmap the range
+> on level >= req_level and retry the same 2MB block mapping until retries are
+> exhausted and KVM_RUN returns -ENXIO.
+> 
+> [ ... ]
+> 
+>> @@ -3357,6 +3390,16 @@ static const struct kvm_vm_s2_ops kvm_default_vm_s2_ops = {
+>>   	.vm_mem_abort			= kvm_vm_mem_abort,
+>>   };
+>>   
+>> +static const struct kvm_vm_s2_ops realm_vm_s2_ops = {
+>> +	.vm_stage2_destroy		= realm_stage2_destroy,
+>> +	.vm_flush_remote_tlbs		= realm_flush_remote_tlbs,
+>> +	.vm_flush_remote_tlbs_range	= realm_flush_remote_tlbs_range,
+>> +	.vm_age_gfn			= no_age_gfn,
+>> +	.vm_test_age_gfn		= no_age_gfn,
+>> +	.vm_stage2_unmap_range		= realm_stage2_unmap_range,
+>> +	.vm_mem_abort			= realm_mem_abort,
+>> +};
 >> +
->> +	VM_WARN_ON_ONCE(kvm_s2_fault_is_perm(s2fd) &&
->> +			!esr_abt_is_write_fault(s2fd->esr) &&
->> +			!kvm_s2_fault_is_exec(s2fd));
->> +
->> +	if (kvm_realm_is_private_address(&kvm->arch.realm, s2fd->fault_ipa) &&
->> +	    !kvm_slot_has_gmem(s2fd->memslot))
->> +		return -EINVAL;
+>>   #define KVM_VM_S2_OPS(flavor, ops)		\
+>>   		[(flavor)] = &(ops)
+>>   
+>> @@ -3365,7 +3408,7 @@ static const struct kvm_vm_s2_ops *arm64_vm_s2_ops[] = {
+>>   	KVM_VM_S2_OPS(VM_NVHE, kvm_default_vm_s2_ops),
+>>   	KVM_VM_S2_OPS(VM_PKVM, pkvm_vm_s2_ops),
+>>   	KVM_VM_S2_OPS(VM_PROTECTED_PKVM, protected_pkvm_vm_s2_ops),
+>> -	[VM_REALM] = NULL,
+>> +	KVM_VM_S2_OPS(VM_REALM, realm_vm_s2_ops),
+>>   };
 > 
-> [Severity: Medium]
-> Should a private-IPA fault on a non-guest_memfd memslot prepare a
-> KVM_EXIT_MEMORY_FAULT exit and return -EFAULT instead of -EINVAL?
+> [Severity: Critical]
+> Does registering realm_mem_abort() leave unprotected shared stage-2 mappings
+> live across kvm_mmu_notifier_release()?
+> 
+> realm_mem_abort() allows a Realm guest to install unpinned userspace-backed
+> shared mappings via user_mem_abort() -> realm_s2_fault_map(), which releases
+> its page reference immediately and relies on MMU notifiers to tear down all
+> stage-2 mappings before host pages are freed.  During exit_mmap(),
+> mn_hlist_release() invokes kvm_mmu_notifier_release() ->
+> kvm_uninit_stage2_mmu() -> kvm_realm_uninit_stage2() ->
+> kvm_realm_unmap_stage2_all() and unlinks the notifier before unmap_vmas()
+> frees the mm pages without calling invalidate_range_start().
+> 
+> arch/arm64/kvm/rmi.c:kvm_realm_unmap_stage2_all() {
+>      ...
+> 	write_lock(&kvm->mmu_lock);
+> 	kvm_realm_unmap_range_filter(kvm, 0,
+> 				     BIT(realm->ia_bits - 1), true,
+> 				     KVM_FILTER_PRIVATE);
+> 	write_unlock(&kvm->mmu_lock);
+>      ...
+> }
+> 
+> Because kvm_realm_unmap_stage2_all() omits KVM_FILTER_SHARED, shared RTT
+> entries remain live after exit_mmap() returns those physical pages to the
+> kernel allocator.  If another process holds the VM or vCPU fd, a Realm vCPU
+> can read and write reallocated host RAM (guest-to-host physical memory
+> use-after-free).  Passing KVM_FILTER_PRIVATE | KVM_FILTER_SHARED in
+> kvm_realm_unmap_stage2_all() would tear down shared mappings before the pages
+> are freed.
 
-No, we cannot support a private fault IPA without guest memfd. A page 
-backing the private ipa is delegated to Realm world and that could
-be disastrous for a host, if the VMM can map the page. We shouldn't
-be hitting this and this is not something the VMM should be able
-to fix.
+In both cases, before we call kvm_realm_unmap_stage2_all(), we mark the
+Realm as DYING. As long as we prevent REC enter when the REALM state
+is not ACTIVE, this is fine. No VCPU can access these pages. We can
+directly destroy the Unprotected RTTs with live mapping.
 
-> 
-> Per Documentation/virt/kvm/api.rst, userspace must treat
-> kvm_run.exit_reason as undefined when KVM_RUN returns anything other than
-> -EFAULT or -EHWPOISON, so returning -EINVAL leaves the VMM without the
-> faulting GPA, size, or KVM_MEMORY_EXIT_FLAG_PRIVATE metadata.  Both
-> realm_gmem_abort() on attribute mismatch and x86 kvm_mmu_faultin_pfn_gmem()
-> prepare KVM_EXIT_MEMORY_FAULT and return -EFAULT here.
-> 
->> diff --git a/arch/arm64/kvm/rmi.c b/arch/arm64/kvm/rmi.c
->> index f176ea9184d7c..d48481a33f8f7 100644
->> --- a/arch/arm64/kvm/rmi.c
->> +++ b/arch/arm64/kvm/rmi.c
-> 
-> [ ... ]
-> 
->> +static int realm_map_protected(struct kvm *kvm,
->> +			       unsigned long ipa,
->> +			       kvm_pfn_t pfn,
->> +			       unsigned long map_size,
->> +			       struct kvm_mmu_memory_cache *memcache,
->> +			       phys_addr_t *mapped_top)
->> +{
-> 
-> [ ... ]
-> 
->> +	if (rmi_delegate_range(phys, map_size, &delegated_phys)) {
->> +		if (delegated_phys == phys) {
->> +			/*
->> +			 * It's likely we raced with another VCPU on the same
->> +			 * fault. Assume the other VCPU has handled the fault
->> +			 * and return to the guest.
->> +			 */
->> +			return 0;
->> +		}
->> +		/* Partial delegation - map as much as we can */
->> +		map_size = delegated_phys - phys;
->> +	}
-> 
-> [Severity: Medium]
-> Can discarding the return value of rmi_delegate_range() here trap the vCPU
-> in an infinite stage-2 fault loop?
-> 
-> If a previous fault delegated the page, failed in rmi_rtt_data_map() (for
-> example returning -EAGAIN on an IRQ), and then failed to undelegate it in
-> err_undelegate, the guest_memfd page stays delegated while the IPA remains
-> unmapped.  On the next fault, rmi_delegate_range() fails with
-> delegated_phys == phys and realm_map_protected() returns 0 without checking
-> the error or verifying the mapping, so the guest re-enters and faults on
-> the same IPA indefinitely.
-
-This is a valid point, we should try to do the mapping even if the 
-delegate_range failed.
 
 > 
-> [ ... ]
-> 
->> +err_undelegate:
->> +	/*
->> +	 * Keep completed mappings: unmapping them would destroy their RIPAS.
->> +	 * A range which cannot be undelegated remains owned by the RMM.
->> +	 */
->> +	WARN_ON(rmi_undelegate_range(phys, ipa_top - ipa));
->> +	return ret < 0 ? ret : -ENXIO;
->> +}
-> 
-> [Severity: Medium]
-> If rmi_undelegate_range() fails here, does the still-delegated page risk
-> being freed back to the normal-world allocator?
-> 
-> kvm_gmem_get_pfn() drops its temporary folio reference before returning to
-> realm_gmem_abort(), so only the guest_memfd page cache holds a reference to
-> the page.  When userspace later punches a hole or closes the guest_memfd
-> inode, realm_unmap_private_range() finds no RTT entry to undelegate and the
-> still-delegated page is returned to the buddy allocator, where normal-world
-> access triggers a Granule Protection Fault.  Pinning the folio on
-> undelegation failure (matching rmi_free_delegated_page() leaking
-> undelegatable pages) would prevent it from being freed while owned by the
-> RMM.
+> [Severity: Low]
+> This question rests on an architecture detail that could not be confirmed from
+> the kernel source: can a Realm REC exit ever report a stage-2 access flag
+> fault FSC in ESR that reaches kvm_handle_guest_abort() (for example on a
+> shared IPA)?
 
-Ack, this is a valid suggestion too.
+No. Access faults are handled by the RMM. AF/Dirty bits are all managed
+by RMM.
+
+
+> 
+> If it can, kvm_handle_guest_abort() handles esr_fsc_is_access_flag_fault(esr)
+> via handle_access_fault() before dispatching to vm_mem_abort().  Unlike
+> protected pKVM, which guards pkvm_pgtable_stage2_mkyoung() with
+> WARN_ON(kvm_vm_is_protected(...)), is_protected_kvm_enabled() is false for
+> VM_REALM, so handle_access_fault() calls kvm_pgtable_stage2_mkyoung() directly
+> on mmu->pgt, walking the RMM-delegated root RTT pages from the host and
+> triggering a Granule Protection Fault.
+
+That said, it would be good to add some early exit with WARN_ON.
 
 Suzuki
-
 
 > 
 
