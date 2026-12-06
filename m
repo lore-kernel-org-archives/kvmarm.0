@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796592250;
-	b=lSE4poEc5w3Hbl4QQ+F8JtqoC1NUkKqb4oDDWe2Z0Wwcna36XMEDE4vas8rwxoAo8U8a
-	 XpaAs+n30I8th9k9Et1Mx6RvbYmHO7P2lT4utIyApBPakrhN5ddr+m4qI6Gw5Rpv/hJiY
-	 LV57gx9iIxYKMMG09qMU9DjQpE3yh2t9R59U///Z35LVZvt5wqZgpGXq1SlbkJtdHrqPK
-	 oVWwzDtWMMVEe8KL3dpnsh8YATdWNcqNoTA0Xz5xZljPVhE6kKrCfFtUuRC5XrQBq9D5K
-	 lA0lg305oPFuQFLttNwMedASVNeQHmu0n2tb3ZxcGfdRa0vp42pb3PkcFrKW4BXDb8w==
+	b=mpVVT948JREvg/pWK2SKaZrO2hURnMMU8owSRYT9mbmZCeu0fQ/HECCYSjZ6Kgk+l4SM
+	 fKReM4kELUPPew7Y+JCRpczvP6jkp4QYkWgiio09dReLzIOUWa+CLBWjMmI6YQL3B+w8j
+	 pM4ZXpJaODUV65sQRdMAKRCy0lIieN3iKxW/WJSF/6heB6x6dCvcJm1Joa9R33NlqauUd
+	 8j9UWEkbEw4UqbcHQQECZRf8SSAhLjL5o9Bo0CFSnhUhlK681z1YZnFhzgB7GL7Wu8Dgx
+	 eTaZpjEnzoJglka9j7+886YEcuXSj9u+X/NELsIQskMncLIQkNnacsyU4/j79t8aGXA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796592250;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Lyf3oETjW+ePvWnTCXvZHkjxYyjZ3DTqWY+FOUon5v0=;
-	b=nsSZgLy6WDCKG9XcFlu2JUZpztsoVNxFWgske73rOJKYbCKWM2aatERv8GpQPbVpmn+J
-	 ngw1IoZ3z4/81j4QycsyY7loBhU5JdoHs2yGONdWtaup5Nu2lheBKdAggiebLg03fif0O
-	 UwaKdyRg3NG9vfirZM+ornVZVj7DSFoBSka2KVfLkKnRQizOIu0UML2DA3+mLproLdSoE
-	 AyB6yhnOnC+fzR5lmSM4p0DmoOfMxf/WtJYayL7nlD4tDHqD/P8Sqo43v1F2tHPIeTk1A
-	 tRUIMUcVqCvrw8aR1s6sZs73hJLg1GAxp+noHcixD6we7ONEkWsEFDio8//h7KeG6+w==
+	bh=hJyvZSDpJn6OASvYvkMsHCMrhI46Dwtwm/aG16ZtoQg=;
+	b=L626oShGGaEnIngjx9HCH6PO3Z0x+kp7a6N3gaCaIBzaX4efAXco1RnxwYeLS8UWRQjn
+	 xNYoZ9SVPv2Ulocp002Ezyxw1YVqhZ9yBCff+hqC/cd0lQCRyF1TAN/beURE99Ctb3cmy
+	 2JZGydkdcQBS3QbseRlXZZcdQn1UZGuNUnWo2vldzEpT105P+VCgpmpIwI/OeZ5VhwmXD
+	 cNzyzMbQLH8N10WtxHrYV9TVs4XeBE7bQtphTeQpQC2Q62ZPdktfCwcFYNQl7+Rihx5+t
+	 nxRAPPflJb2FBxyCj0TFzawYJIxnLeNR9H1B7i+fiFK1gW4Lc1MQaHF/TGYCkzDmIWQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KkUWh0rJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hfeUUbtg;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E2F5606A326;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92D2C606A334;
 	Sun,  6 Dec 2026 21:24:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KkUWh0rJ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hfeUUbtg
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796592250;
-	b=xkJ6WWWi16h1kuL/2gV3Pw8x6K8j5G3qN93CwoxSLH1lU70fbgaGKCxZymVBkB2j/DkL
-	 dMGfY/nM8hXs4rHIlrqrhQhTj5j4arJkxppjN0vCe9TpNITDgcoUZ/3TA4BUTltFOfLNJ
-	 PMQ/iyAb/S23L0V8hr4kN/WkCcDeoGm1OB2vAbEgpZIVw2rS1R5lFyY0cZsRxaHkp/OhF
-	 MmOyHLI1liDZId6gUCPMc3+O+4N5Z4ymkB/5BOV+hyeQmfO/XgPrWX4pLGE+XwhjPEfw8
-	 6fSNgOKZUSu+ReyVnMwF6p1lsmODkSc1c1wCJ9xVAs9C0lC/nM8RWJdC7cABY5PWSmQ==
+	b=iUOT3D+JZXNWCivdKnc15ecPdx1bBGGjOGXTZdFhRM5Yxx6zIllKwVXbkwAgL2I6XdFe
+	 gpzq2sJTWiFYwlS2Z1BgSjk7Uk5orcOioJcbqhFY/5nTLENI+3qXq367lq/wYzSeSo4yg
+	 GdP9baTqPVP+qY21z9gm0P0VdRY6CXPIDtSEYADRSStM+ttlyuGMyq8TIgYbTQyr/PbIa
+	 TGszNpZzq8QqtnCX2ngaHu589urQEnFWw4vd4GQgsy6bU1jnNbZ0kfLEzHHPgUas+s+nE
+	 ljEqqkHaAYAx7+pNxI4YlNoJ692XzAau+6jGIQUkmzSL/aPoIoEHTc2BE0EK37QzHwg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796592250;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Lyf3oETjW+ePvWnTCXvZHkjxYyjZ3DTqWY+FOUon5v0=;
-	b=gSc3Ut1YtZYz4Tahig7SfkdbEA7et1L9BcvalhCehICBmEk2rXQsydLFztJ2R83OhZPY
-	 F5Zug2St6g8Y1Eta3ltm0Pk8jeDimG5S6kRtL7C+QEcewiw9YljlwYqxfgWHPS7RVH8CA
-	 w/I3nEbyEqDJkYD+CaqCx4j/sN1Cj/49NYx9iurHXvKqJet7Vr3vr2xU0LhqkSKVnSzTT
-	 v1FhObD2+atud1DcS+keJtkD/z6TI6mpMkZba/4qO/Kt6tNWgj1xPmdNzeRhkgwQ0P1Qk
-	 f/eZybqd7UhykjvlvGmGpV0RcEg/20Rly6tUpAgyrg0USb8YLJ5Tymp5WwC62TF+Kcg==
+	bh=hJyvZSDpJn6OASvYvkMsHCMrhI46Dwtwm/aG16ZtoQg=;
+	b=m/h7xoR9WSHTF+ep+KkJI74v6ylOlz9nnMcEsEFV6kZKJfJUuCz+TGiZxaVM6JSyzUBt
+	 /WfmB+rG4UUZpTPswziD1cqh/NAFZ/kkXrGUAf49wKzsMZE/EKtonZ5rLH2fW4lzg6FWL
+	 P6Mul8J6dTaa8um5X5Gci0hDBLH+qv93Oor+UANq8KI9M5oivrDsVVqH/sYvwfoD0zEmk
+	 tpeQuMdYGGf+V2/m2sawX2bpiaC0ePomnoCa/2bFVH62d0DqOnWwY0B2os1tuDmXlcE93
+	 dSfLgY9yIaAS1qMwd2tOKpD+d05t9GmMegZT560ZxTb0oTLOa3L0mY7ARrufwfbq0Xg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id AE1871F0093B;
+	by smtp.kernel.org (Postfix) with ESMTPS id D8B1B1F00A07;
 	Sun,  6 Dec 2026 21:24:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796592250;
-	bh=Lyf3oETjW+ePvWnTCXvZHkjxYyjZ3DTqWY+FOUon5v0=;
+	bh=hJyvZSDpJn6OASvYvkMsHCMrhI46Dwtwm/aG16ZtoQg=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=KkUWh0rJRK2RJRNi8WtgKRffk2hQVk2tjkqyd/WzeJOGwUtaTqLg3BxoTrSOORFLf
-	 Oj78dJRmdVrK+xFBlfppurzCZkIFLo4VmapjNS74FbVDNQxW1T3i4lSPniszjuKXPs
-	 BWqg5uwYxOtjJfSgj6Uvo6xvtTDRxbHTje13P23nDE+fEQrKlkXxj13MXfmgATTRyW
-	 RWK6oRUygbEwhKFuwJd+BIaI74EkUvmNVSKOF89hB7qIEJqUJpI2KGrjgksgXMK2Ea
-	 m0vtdPWEWtzRxixj067DMZzIrOkGTSSm8lLSmEMzCrTbRfZl/ub3wdJMx17X6ww1ZL
-	 Cienxtnw4MxFg==
+	b=hfeUUbtgTLc/HhaOZFChKQEIVtQ5NoU1HkCIzzE/RaIriRvqDlhlZgzwk1qw275dV
+	 olYIhs2Jz34N1FkmmKVguuMI/21vZm8jk8gwl9V2OsDjWXy0+iQTiYHQKb1f+DZieE
+	 5f+KLWUE4LwirTLZ3biPHlnA0mRg2nLtlHjtELNqXS6uA8GSuIkP3K/5IRYknMeHR8
+	 Mz1oNDLJuywP2N7K3RJeOX+y3tNzNGkwY7V8emQ0i8u4IZJpn4YpNb2InvGeBt7aAK
+	 cbBKXGIbej7MzksXXl0m8zYMHgW0SuifPjGxQQulSWpz+i32HNRHRV393eWbSlec1t
+	 jIwYhNgSvuZGw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 414CF5095F;
+	by lkml.kernel.org (Postfix) with ESMTP id 6A8CD50967;
 	Sun,  6 Dec 2026 21:24:09 +0000 (UTC)
 From: Xuheng Li via B4 Relay <devnull+xuheng.cs.columbia.edu@kernel.org>
-Date: Sun, 06 Dec 2026 21:23:50 +0000
-Subject: [PATCH v2 1/2] KVM: arm64: vgic-v3: Use the minimal BPR for the
- emulated active priority
+Date: Sun, 06 Dec 2026 21:23:51 +0000
+Subject: [PATCH v2 2/2] KVM: arm64: selftests: Test non-default binary
+ points in vgic_irq
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -84,7 +84,7 @@ List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261206-vgic-v3-active-priority-v2-1-5319af0896d2@cs.columbia.edu>
+Message-Id: <20261206-vgic-v3-active-priority-v2-2-5319af0896d2@cs.columbia.edu>
 References: <20261206-vgic-v3-active-priority-v2-0-5319af0896d2@cs.columbia.edu>
 In-Reply-To: <20261206-vgic-v3-active-priority-v2-0-5319af0896d2@cs.columbia.edu>
 To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, 
@@ -100,11 +100,11 @@ Cc: linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev,
  kvm@vger.kernel.org, linux-kselftest@vger.kernel.org, 
  Xuheng Li <xuheng@cs.columbia.edu>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796592248; l=4518;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796592248; l=4031;
  i=xuheng@cs.columbia.edu; s=20261028; h=from:subject:message-id;
- bh=rMD1Cn8usGnCkR9hIfInJIK0TGEbYxIjuA0aiGujPIk=;
- b=uvnTQQMy0YAGrHKHsDszgWMpN2ZJiG8B8cTD7vDcN60QRSSWnUIb1sDsyx3+7MmzMg8KEKUL1
- C9N55ca9Io/C9TByCDJKK51a7FlWIHff8JOcG2yLIfTpXfFGiA3NoVR
+ bh=b/iJvk0vpXfPzy/D8v1KhzdRnHEYQcIWtn6jj/xBWfw=;
+ b=u5QhOZSgSqOeTYFhsLmjYlmzHAzpwUHkKfhbjae94LiX6i2RwzNDptKrVjb3DWhPQmlNmjKXU
+ sj4OGAZGJkCCiHOpZAiifOkuRgH3j/fkNN//OfEdoqJ0lHSmQN96Ohp
 X-Developer-Key: i=xuheng@cs.columbia.edu; a=ed25519;
  pk=L1HVV+goqxYmEMO/OXakL6uf9isSpgk2QrLlFqyZ2Qs=
 X-Endpoint-Received: by B4 Relay for xuheng@cs.columbia.edu/20261028 with
@@ -115,115 +115,132 @@ Content-Transfer-Encoding: 7bit
 
 From: Xuheng Li <xuheng@cs.columbia.edu>
 
-When KVM traps the guest's GIC CPU interface accesses and emulates a
-read of ICC_IAR{0,1}_EL1, __vgic_v3_set_active_priority() sets a bit in
-ICH_AP{0,1}Rn_EL2 for the acknowledged interrupt. It picks that bit from
-the priority after masking it with the guest's binary point (BPR). The
-architecture uses the priority at the minimum binary point instead, as
-the comment above the function says.
+vgic_irq only runs with the guest's BPR at its reset value.
 
-So with a BPR above the minimum, the wrong bit gets set. For example,
-with ICC_BPR1_EL1 = 7, acknowledging an interrupt at priority 0x78 sets
-bit 0 of ICC_AP1R0_EL1 instead of bit 15, and ICC_RPR_EL1 reads 0x00
-instead of 0x78. While that interrupt is active, nothing can preempt it.
+Add a test that takes three SGIs at priorities 0x78, 0x70 and 0x40,
+first with ICC_BPR1_EL1 = 7, where none of them can preempt another,
+then with ICC_BPR1_EL1 = 4, where only 0x40 can preempt the other two.
+After each acknowledge and EOI, check ICC_AP1R0_EL1, ICC_RPR_EL1 and the
+active state.
 
-Fix this by using the unmasked priority. Also update the two checks that
-compare against the active priority: the preemption check in
-__vgic_v3_read_iar() now masks both priorities with the current BPR, and
-__vgic_v3_write_eoir() compares the list register's priority at the
-minimum binary point.
+This mostly matters when KVM emulates the GIC CPU interface (on
+ThunderX, on Apple M1/M2, or with kvm-arm.vgic_v3_group1_trap=1), where
+the previous patch fixes these values. QEMU's GICv3 model has the same
+bug (since v2.9, still in v10.2), so under QEMU the test also fails
+without the trap.
 
-Fixes: 132a324ab62f ("KVM: arm64: vgic-v3: Add ICV_IAR1_EL1 handler")
 Signed-off-by: Xuheng Li <xuheng@cs.columbia.edu>
 ---
- arch/arm64/kvm/hyp/vgic-v3-sr.c | 36 ++++++++++++++++++++++--------------
- 1 file changed, 22 insertions(+), 14 deletions(-)
+ tools/testing/selftests/kvm/arm64/vgic_irq.c | 89 ++++++++++++++++++++++++++++
+ 1 file changed, 89 insertions(+)
 
-diff --git a/arch/arm64/kvm/hyp/vgic-v3-sr.c b/arch/arm64/kvm/hyp/vgic-v3-sr.c
-index 2dfb5ff9db57..f58817967ab0 100644
---- a/arch/arm64/kvm/hyp/vgic-v3-sr.c
-+++ b/arch/arm64/kvm/hyp/vgic-v3-sr.c
-@@ -608,11 +608,9 @@ static int __vgic_v3_get_highest_active_priority(void)
- 		 * The ICH_AP0Rn_EL2 and ICH_AP1Rn_EL2 registers
- 		 * contain the active priority levels for this VCPU
- 		 * for the maximum number of supported priority
--		 * levels, and we return the full priority level only
--		 * if the BPR is programmed to its minimum, otherwise
--		 * we return a combination of the priority level and
--		 * subpriority, as determined by the setting of the
--		 * BPR, but without the full subpriority.
-+		 * levels, each recorded as its priority group for the
-+		 * minimal BPR. Return the highest of them, as
-+		 * GetHighestActiveVPriority() does.
- 		 */
- 		val  = __vgic_v3_read_ap0rn(i);
- 		val |= __vgic_v3_read_ap1rn(i);
-@@ -669,14 +667,13 @@ static u8 __vgic_v3_pri_to_pre(u8 pri, u32 vmcr, int grp)
-  * matter what the guest does with its BPR, we can always set/get the
-  * same value of a priority.
-  */
--static void __vgic_v3_set_active_priority(u8 pri, u32 vmcr, int grp)
-+static void __vgic_v3_set_active_priority(u8 pri, int grp)
+diff --git a/tools/testing/selftests/kvm/arm64/vgic_irq.c b/tools/testing/selftests/kvm/arm64/vgic_irq.c
+index 3cb85932ee85..2bcb7b5c2164 100644
+--- a/tools/testing/selftests/kvm/arm64/vgic_irq.c
++++ b/tools/testing/selftests/kvm/arm64/vgic_irq.c
+@@ -488,6 +488,93 @@ static void test_restore_active(struct test_args *args, struct kvm_inject_desc *
+ 		guest_restore_active(args, MIN_SPI, 31, f->cmd);
+ }
+ 
++static u64 gic_read_rpr(void)
++{
++	return read_sysreg_s(SYS_ICC_RPR_EL1);
++}
++
++static void gic_write_bpr1(u64 val)
++{
++	write_sysreg_s(val, SYS_ICC_BPR1_EL1);
++	isb();
++}
++
++static void bpr_ack(u32 intid, u64 ap1r0, u64 rpr)
++{
++	GUEST_ASSERT_EQ(wait_for_and_activate_irq(), intid);
++	GUEST_ASSERT_EQ(gic_read_ap1r0(), ap1r0);
++	GUEST_ASSERT_EQ(gic_read_rpr(), rpr);
++}
++
++static void bpr_eoi(struct test_args *args, u32 intid, u64 ap1r0, u64 rpr)
++{
++	gic_set_eoi(intid);
++	if (args->eoi_split)
++		gic_set_dir(intid);
++
++	GUEST_ASSERT(!gic_irq_get_active(intid));
++	GUEST_ASSERT_EQ(gic_read_ap1r0(), ap1r0);
++	GUEST_ASSERT_EQ(gic_read_rpr(), rpr);
++}
++
++/*
++ * Test acknowledge, EOI and preemption with non-default binary points.
++ * Acknowledging an interrupt of priority p always sets bit (p >> n) of the
++ * active priority registers, where n is the minimal BPR1, whatever the
++ * current BPR. The BPR only decides which interrupts can preempt.
++ */
++static void test_bpr(struct test_args *args)
++{
++	const u32 low = 1, mid = 2, high = 3;	/* SGIs */
++	const u64 idle = 0xff;			/* RPR with nothing active */
++	u64 bpr1 = read_sysreg_s(SYS_ICC_BPR1_EL1);
++	u64 n;
++
++	/* Writing 0 sets BPR1 to its minimum. */
++	gic_write_bpr1(0);
++	n = read_sysreg_s(SYS_ICC_BPR1_EL1);
++	if (n < 2) {
++		/* 0x78 >> n would be outside ICC_AP1R0_EL1. */
++		gic_write_bpr1(bpr1);
++		return;
++	}
++
++	gic_set_priority(low, 0x78);
++	gic_set_priority(mid, 0x70);
++	gic_set_priority(high, 0x40);
++
++	local_irq_disable();
++
++	/* BPR1 = 7: all three have group priority 0x00, none preempts. */
++	gic_write_bpr1(7);
++	gic_irq_set_pending(low);
++	bpr_ack(low, BIT(0x78 >> n), 0x78);
++	gic_irq_set_pending(high);
++	GUEST_ASSERT_IAR_EMPTY();
++	bpr_eoi(args, low, 0, idle);
++	bpr_ack(high, BIT(0x40 >> n), 0x40);
++	bpr_eoi(args, high, 0, idle);
++
++	/* BPR1 = 4: group priorities 0x70, 0x70 and 0x40, only high preempts. */
++	gic_write_bpr1(4);
++	gic_irq_set_pending(low);
++	bpr_ack(low, BIT(0x78 >> n), 0x78);
++	gic_irq_set_pending(mid);
++	GUEST_ASSERT_IAR_EMPTY();
++	gic_irq_set_pending(high);
++	bpr_ack(high, BIT(0x78 >> n) | BIT(0x40 >> n), 0x40);
++	bpr_eoi(args, high, BIT(0x78 >> n), 0x78);
++	GUEST_ASSERT_IAR_EMPTY();
++	bpr_eoi(args, low, 0, idle);
++	bpr_ack(mid, BIT(0x70 >> n), 0x70);
++	bpr_eoi(args, mid, 0, idle);
++
++	gic_write_bpr1(bpr1);
++	local_irq_enable();
++
++	reset_priorities(args);
++}
++
+ static void guest_code(struct test_args *args)
  {
--	u8 pre, ap;
-+	u8 ap;
- 	u32 val;
- 	int apr;
+ 	u32 i, nr_irqs = args->nr_irqs;
+@@ -526,6 +613,8 @@ static void guest_code(struct test_args *args)
+ 	for_each_supported_activate_fn(args, set_active_fns, f)
+ 		test_restore_active(args, f);
  
--	pre = __vgic_v3_pri_to_pre(pri, vmcr, grp);
--	ap = pre >> __vgic_v3_bpr_min();
-+	ap = pri >> __vgic_v3_bpr_min();
- 	apr = ap / 32;
++	test_bpr(args);
++
+ 	GUEST_DONE();
+ }
  
- 	if (!grp) {
-@@ -730,7 +727,7 @@ static void __vgic_v3_read_iar(struct kvm_vcpu *vcpu, u32 vmcr, int rt)
- {
- 	u64 lr_val;
- 	u8 lr_prio, pmr;
--	int lr, grp;
-+	int lr, grp, hap;
- 
- 	grp = __vgic_v3_get_group(vcpu);
- 
-@@ -746,13 +743,20 @@ static void __vgic_v3_read_iar(struct kvm_vcpu *vcpu, u32 vmcr, int rt)
- 	if (pmr <= lr_prio)
- 		goto spurious;
- 
--	if (__vgic_v3_get_highest_active_priority() <= __vgic_v3_pri_to_pre(lr_prio, vmcr, grp))
-+	/*
-+	 * Only an interrupt whose group priority is higher than that of the
-+	 * running priority can preempt it, both taken with the current BPR
-+	 * (CanSignalVirtualInt()).
-+	 */
-+	hap = __vgic_v3_get_highest_active_priority();
-+	if (hap != GICv3_IDLE_PRIORITY &&
-+	    __vgic_v3_pri_to_pre(hap, vmcr, grp) <= __vgic_v3_pri_to_pre(lr_prio, vmcr, grp))
- 		goto spurious;
- 
- 	lr_val &= ~ICH_LR_STATE;
- 	lr_val |= ICH_LR_ACTIVE_BIT;
- 	__gic_v3_set_lr(lr_val, lr);
--	__vgic_v3_set_active_priority(lr_prio, vmcr, grp);
-+	__vgic_v3_set_active_priority(lr_prio, grp);
- 	vcpu_set_reg(vcpu, rt, lr_val & ICH_LR_VIRTUAL_ID_MASK);
- 	return;
- 
-@@ -837,9 +841,13 @@ static void __vgic_v3_write_eoir(struct kvm_vcpu *vcpu, u32 vmcr, int rt)
- 
- 	lr_prio = (lr_val & ICH_LR_PRIORITY_MASK) >> ICH_LR_PRIORITY_SHIFT;
- 
--	/* If priorities or group do not match, the guest has fscked-up. */
-+	/*
-+	 * If priorities or group do not match, the guest has fscked-up. The
-+	 * dropped priority was recorded as the LR's priority group for the
-+	 * minimal BPR (VirtualWriteEOIR{0,1}()).
-+	 */
- 	if (grp != !!(lr_val & ICH_LR_GROUP) ||
--	    __vgic_v3_pri_to_pre(lr_prio, vmcr, grp) != act_prio)
-+	    (lr_prio & (GENMASK(7, 0) << __vgic_v3_bpr_min())) != act_prio)
- 		return;
- 
- 	/* Let's now perform the deactivation */
 
 -- 
 2.53.0
