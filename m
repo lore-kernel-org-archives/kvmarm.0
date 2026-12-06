@@ -1,58 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.236
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796567112;
-	b=VvEjw2f3NDeIwqq702PnLc3GrCOdbuYAGTCvdW4LBHzuEtG3SMVvka4JlbmdlPoe6dNY
-	 EUTd2ph4DUfl+TbS1DjxA6TaMaSrgC5IvPvCYSuvy1hr2OJckRN9acKt8Y05S8Gwtr/29
-	 vWPZAwp0xtHLPyt5k6OAujycdYjIVHps8/Dx9x49lGI9y/Bgp3tTj6Ki0TeMpHaG5eNrN
-	 m64kxrzPp46ZxjLcJFRxvyzkR2D8FKdzINmcHqmUr620NxfXof0FfTVy1aLmc60aF0UpL
-	 npj2i555TszMDrWd8dlR8P3a8jBnQCHbfTWyWWfkv2P/NjGoQJK156xNd3zhp71CMmA==
+	t=1796568141;
+	b=D+fEV2gfna6L18GY3tQaXQ0LlJzN5dpVGR4ntCyLRzl+tiPYtGZ09ce/oi1omVzUQ/7R
+	 1+CZhJdGhgw/Y4NZ5M73Xm7l1jZtcK4siaKYmIKZoyv1tIPSCu+G0c3gM5YmJA+qIPPrC
+	 21laNbkhfxayP8TgFmBkVHX3iKiiYCOuJQv/E6X1pDSP/3PkSZJmIZCBobpfk0yd8dhn5
+	 hX+vHMh53oTUkhXtN1jEwPF6tSOeAho9E4tlQJmOKCqrZrzHzzSJ9wMRp7JriD0CiZRQU
+	 7H02S1o6qCfvyjZyPkYJ+j3GNKiy73UOp9wtzKpqJ9d7nuqRERqNR9Hzk00GkrHywLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796567112;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=sH+l0PXiXO61egggNXgsVqmG/i3AcXm9mR90LBu48Wg=;
-	b=xhP/KZubScAogeDUhHaWmoVsvpyWrpW6X+FnmowEeopZE1M9nwTlsOtRw3qC90kFQs24
-	 +Oq1DLhAZZ4S5pTNefM63cQuS69BnqkKBB/w1OF6XuAVPTaoCAhhSdA4m15j5y020y51v
-	 MBOBB/DVd3/cFhrbqmfjPJkAnVEDsVdPAW1aJKsT6wrayFt8B9nRMz6xAU+OkeNS6fY/r
-	 rWNSDVqYwJoDp87GG37Ql8sjc1dCBVDU+JldTBGs5KOR+cZLPxao85H4N/nPH2lwr9Om4
-	 nk5Imwis7n0auaLCBJx+tMdePcdX4cQSq0GXCYRUGM/dtD2yzeXcQbriQeS7WqsuYJA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796568141;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type;
+	bh=jSnd4SKjfpiAufpNi2F9PswTY068UpBY1DA8Fs0AZuw=;
+	b=PVgyoNkTVgH3yWisVLkSTxg5XcN/dwxpcHlOElYksLL+PrxQKq4kR5VeGl9VMANDf2AZ
+	 EQDiPBE+FZfbUG/2mICJcdwieCLxuoMk+KvaDaomidnJhzkQRfIR6Ow/floPV7tmaydQO
+	 SRWKDY70X00v5KoTB2fhnl9s3ePMVf4/eKrNu6hbEyCgprxFMwA7GL2l9zSRfoqJvimM+
+	 nyeT8Q41qN+SwNFY3VfM+LDaQ0ltnyKwnjh4J4YWBRLOVYgA6C83BUJH0O2LPVqeR2yJ4
+	 bmk294Bu8nFGt8rAzjBaj821sW6q01GFj08Jrce+mU87OFgLRjpCbJbWvn0nKLZkykg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=byJ9usfd;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=oHALiAL6;
+	arc=none smtp.remote-ip=95.215.58.236
+Received: from mta1.migadu.com (out-236.mta1.migadu.com [95.215.58.236])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71E97606A330;
-	Sun,  6 Dec 2026 14:25:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD31A606A31F
+	for <kvmarm@lists.linux.dev>; Sun,  6 Dec 2026 14:42:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD31A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=byJ9usfd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE95E1F00A10;
-	Sun,  6 Dec 2026 14:25:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796567112;
-	bh=sH+l0PXiXO61egggNXgsVqmG/i3AcXm9mR90LBu48Wg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=byJ9usfdgj6NrDBmFq9mVJ5FLMEhF2/MX+GkAYP6CmuCadv5C49cQe6Y1jmou8thR
-	 uZk4emmDW0DIYqiD1S5RFizG2eps7j+V98J0t33ShVoTP4SkwBOy0KHevIaedCgAXI
-	 q0YruReOoIMbuGSp/ThY83gBLU5E0aSb+Jt4Q9E0GYFkNMrYkUYBf+HkdFrmZZhrHz
-	 LBlvNifKtIxlf50IdkVhcfx/qgZVbxBfaBt3RFv9h0PDuy4ULgiDeODsiMJNgWryJK
-	 hQtbqYCeF2oNTnsiACOkSNFe0SBRdM9w8srA8JJAdzSFulW0CewHMK42AlC9DgLHNF
-	 dnRL9jwbyoSDA==
-Message-ID: <sashiko-outbox-252481@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 10/10] KVM: arm64: selftests: Check SGI delivery after
- VGIC restore
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jia He" <justin.he@arm.com>
-Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, "Oliver Upton" <oupton@kernel.org>, "Marc
- Zyngier" <maz@kernel.org>
-In-Reply-To: <20261206135354.1519499-11-justin.he@arm.com>
-References: <20261206135354.1519499-1-justin.he@arm.com>
- <20261206135354.1519499-11-justin.he@arm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 14:25:11 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=oHALiAL6
+X-Envelope-To: kvmarm@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=jSnd4SKjfpiAufpNi2F9PswTY068UpBY1DA8Fs0AZuw=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796568138; v=1; x=1797172938;
+ b=oHALiAL6GzrYTq0rOOIK8qN7SVN7ysiY1sblFdRN5kQVMJqIo8zlvgZkDAsE6NUScMruh24H
+ sCxDy1i3HXcqTKut4QQqZFsBWO7vuVMu6TYOciSUW5qd0+XUOkBS/j5j1Jc6CD6bMcAHa9XiWwH
+ 9YtYU7kLs13mMRQkmmmGwVwM=
+X-Envelope-To: kvmarm@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id a4dd3f9409deb3f9;
+	Sun, 06 Dec 2026 14:42:17 +0000
+X-Mizu-Trace-ID: a4dd3f9409deb3f9
+X-Migadu-Flow: FLOW_OUT
+Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5c344fc3e3aso7604e87.0
+        for <kvmarm@lists.linux.dev>; Sun, 06 Dec 2026 06:42:13 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGr2BV7CIz4o2PTVRpi+EgP+mmPMm5P2NRd6DSDUjzOXd5ehOQQ/H4rUBhkFkMrytfvBRV/ktg=@lists.linux.dev
+X-Gm-Message-State: AB4q+uHaUfiQoKA5KlFPRWZf8+H8HYQPHF+qGRP17rSrZBKvmI7PAFkl
+	Ed28BBUiqNZi7ZiL/QCCuTrt4PsAzySqKiFxH8TcWciPTHEs7RbVeVQd/oPHmQ+InPR1Xum/0E0
+	362dcIOgeS0yBvttP/b25Op0RNt4Ss/K8W5B+zFb0
+X-Received: by 2002:a05:6512:15a2:b0:5c3:9e8a:9619 with SMTP id
+ 2adb3069b0e04-5c39e8a9918mr4489e87.33.1796568131038; Sun, 06 Dec 2026
+ 06:42:11 -0800 (PST)
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -61,119 +65,39 @@ List-Subscribe: <mailto:kvmarm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+References: <20261204091225.775137-1-sesame_h@qq.com> <tencent_D220D7CF2E1652BC42B9CA0D60E9DD43C908@qq.com>
+In-Reply-To: <tencent_D220D7CF2E1652BC42B9CA0D60E9DD43C908@qq.com>
+From: Fuad Tabba <fuad.tabba@linux.dev>
+Date: Sun, 6 Dec 2026 14:41:34 +0000
+X-Gmail-Original-Message-ID: <CA+EHjTxa8D_iBj1+zPdkUgMioKTdnmoVis8bzrf6_kP=Y+xjiw@mail.gmail.com>
+X-Gm-Features: Aa3M54qVv2_ww_UW3VkmlDf3fq40yZSaUk94TdV3EjMyRenu7exDcO1CobNwEDc
+Message-ID: <CA+EHjTxa8D_iBj1+zPdkUgMioKTdnmoVis8bzrf6_kP=Y+xjiw@mail.gmail.com>
+Subject: Re: [PATCH 1/2] KVM: arm64: Trap RAS error records whenever the host
+ has RAS
+To: Minhang Zhang <sesame_h@qq.com>
+Cc: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, Joey Gouly <joey.gouly@arm.com>, 
+	Steffen Eiden <seiden@linux.ibm.com>, Suzuki K Poulose <suzuki.poulose@arm.com>, 
+	Zenghui Yu <yuzenghui@huawei.com>, Catalin Marinas <catalin.marinas@arm.com>, 
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+	Cornelia Huck <cohuck@redhat.com>, Christoffer Dall <christoffer.dall@linaro.org>, 
+	Dongjiu Geng <gengdongjiu@huawei.com>, James Morse <james.morse@arm.com>, 
+	Ben Horgan <ben.horgan@arm.com>, linux-arm-kernel@lists.infradead.org, 
+	kvmarm@lists.linux.dev, Minhang Zhang <zhangminhang@kylinos.cn>, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] selftests/kvm: vgic_sgi_restore uses raw printf and return 0
-  instead of KTAP
-- [Low] selftests/kvm: duplicated helpers and dead write in
-  vgic_sgi_restore
---
+Hi Minhang,
 
-commit d405672301fceefe08584b39139b8a4fe96fb964
-Author: Jia He <justin.he@arm.com>
+On Fri, 04 Dec 2026 09:12:24 +0000, Minhang Zhang <sesame_h@qq.com> wrote:
+[...]
+> That capability is only registered when CONFIG_ARM64_RAS_EXTN is enabled.
+> On a RAS-capable host built without this option, accesses can reach the
+> physical error record registers instead of KVM's emulation.
 
-KVM: arm64: selftests: Check SGI delivery after VGIC restore
+Can you please fix the VDISR_EL2 save and restore as well, in a separate
+patch? It's also keyed on ARM64_HAS_RAS_EXTN. With HCR_EL2.AMO set,
+guest accesses to DISR_EL1 are redirected to VDISR_EL2, so a vCPU can
+read what a vCPU of another VM wrote.
 
-This commit adds the vgic_sgi_restore KVM arm64 selftest covering userspace
-GICD_CTLR restore and SGI enable state with direct vSGIs.
-
-> diff --git a/tools/testing/selftests/kvm/arm64/vgic_sgi_restore.c b/tools=
-/testing/selftests/kvm/arm64/vgic_sgi_restore.c
-> new file mode 100644
-> index 0000000000000..7fc17e8e50f92
-> --- /dev/null
-> +++ b/tools/testing/selftests/kvm/arm64/vgic_sgi_restore.c
-> @@ -0,0 +1,306 @@
-
-[ ... ]
-
-> +static void run_vcpu(struct kvm_vcpu *vcpu, unsigned int cmd, unsigned i=
-nt stage)
-> +{
-> +	struct ucall uc;
-> +
-> +	vcpu_run(vcpu);
-> +	if (get_ucall(vcpu, &uc) =3D=3D UCALL_ABORT)
-> +		REPORT_GUEST_ASSERT(uc);
-> +	TEST_ASSERT_EQ(uc.cmd, cmd);
-> +	if (cmd =3D=3D UCALL_SYNC)
-> +		TEST_ASSERT_EQ(uc.args[1], stage);
-> +}
-> +
-> +static void run_enable_test(int mode)
-> +{
-> +	struct kvm_vcpu *vcpu;
-> +	struct kvm_vm *vm;
-> +	u32 value;
-> +	int gic_fd;
-> +
-> +	irq_received =3D false;
-> +	vm =3D vm_create_with_one_vcpu(&vcpu, guest_code_enable);
-> +	vm_init_descriptor_tables(vm);
-> +	vm_install_exception_handler(vm, VECTOR_IRQ_CURRENT, guest_irq_handler_=
-raw);
-> +	vcpu_init_descriptor_tables(vcpu);
-> +	gic_fd =3D vgic_v3_setup(vm, 1, 64);
-> +	TEST_ASSERT(gic_fd >=3D 0, "Failed to create VGICv3");
-> +	kvm_device_attr_get(gic_fd, KVM_DEV_ARM_VGIC_GRP_DIST_REGS, GICD_TYPER2,
-> +			    &value);
-> +	TEST_REQUIRE(value & GICD_TYPER2_nASSGIcap);
-
-[Severity: Low]
-Could run_test() reuse run_vcpu() and share the VM setup helper with
-run_enable_test()?
-
-run_to_sync() duplicates run_vcpu(vcpu, UCALL_SYNC, stage), and run_test()
-inlines another copy of the same vcpu_run() and UCALL_ABORT handling for
-UCALL_DONE.  The VM creation, descriptor table, IRQ handler, and VGICv3 set=
-up
-block is also duplicated verbatim between run_test() and run_enable_test().
-
-Separately, irq_received =3D false in run_enable_test() only writes the host
-copy of the global.  vm_create_with_one_vcpu() loads a fresh zero-initializ=
-ed
-.bss from the ELF image without copying host globals, so that store is dead.
-
-[ ... ]
-
-> +	for (unsigned int index =3D 0; index < ARRAY_SIZE(cases); index++) {
-> +		if (argc =3D=3D 2 && strcmp(argv[1], cases[index].name))
-> +			continue;
-> +		run_test(cases[index].hardware, cases[index].enabled);
-> +		printf("PASS: %s pending restore and IRQ delivery\n",
-> +		       cases[index].name);
-> +		completed++;
-> +	}
-> +	for (unsigned int index =3D 0; index < ARRAY_SIZE(enable_cases); index+=
-+) {
-> +		if (argc =3D=3D 2 && strcmp(argv[1], enable_cases[index].name))
-> +			continue;
-> +		run_enable_test(enable_cases[index].mode);
-> +		printf("PASS: %s\n", enable_cases[index].name);
-> +		completed++;
-> +	}
-> +	TEST_ASSERT(completed, "Unknown restore mode: %s",
-> +		    argc =3D=3D 2 ? argv[1] : "");
-> +	return 0;
-> +}
-
-[Severity: Low]
-Should this test report results through the kselftest.h KTAP wrappers inste=
-ad
-of printing raw pass lines with printf() and returning 0 from main()?
-
-test_util.h already includes kselftest.h, so main() can use
-ksft_print_header(), ksft_set_plan(), ksft_test_result_pass(), and
-ksft_finished() like other arm64 KVM selftests such as set_id_regs.c.
-
-Probing GICD_TYPER2_nASSGIcap once up front before ksft_set_plan() instead =
-of
-calling TEST_REQUIRE() inside each subtest VM in run_test() and
-run_enable_test() would also avoid creating a VM per subtest only to skip a=
-nd
-let ksft_exit_skip() emit a clean skip on non-GICv4.1 systems.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206135354.1519=
-499-1-justin.he@arm.com?part=3D10
+Cheers,
+/fuad
