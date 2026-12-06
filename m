@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796565320;
-	b=IrYUZ0slQvFh+Psfrqy2tplsEwuDuaLxvS1wZihuvprKgRXPqTCHnu/09/7PfsDPLJeW
-	 CpGbPiaD7L9S/qZWE+ZrhfDgaewmSzzoBixYekk8HLGMpBz0vJa01ugMZx6ws0YmCb/5s
-	 JJipVq0DfW6dwqc0ZP9fCAgoWmaRVEJmRIoopAxq++qsuUyue9tiQp5CW+cRCyOUybyT9
-	 ZSExofCNXHxQdVTRrVRfGaPzFZ+69F4Ln/wH++WnM9H0DTJTg0SCr4CKIAZas9A82wxPv
-	 pImgNkBEh6PTGiduq9pnukaywHUTfBFIsah2bcxbMEq4PWAz+NOYVdd93VM2lerhawg==
+	t=1796565328;
+	b=m9ZpyOzALQUghjHFw4yiL2sebb3uxHjx1Z939ILPcZBqEIjxC6MeqI11iySqmFf+VecX
+	 QWeR2sQ8Nz+ET2y0Om//hyRYs6sWM+/ksAwhnUYEzB98G87LkEa8lXPOsCWQCGwPhKSr2
+	 zxJMq4kEFq/SE0gljQeAID6wP4XsOguil9rnRIvtqvrwQFgrHmcpfw4ObNRUllJtwgKZX
+	 m4cY8eFF9kuythx6vpuSK5KvERn/k9Q7Nu9MLNq6ex1d8wwN/sYijPEw0RhBq3pk19K06
+	 J1RdcR81u/zX4ehIs5Nr5wlq4KbOKdWX3SLvcxn9tIkPooCl1Ms8MiJH+hL/3fBhIbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796565320;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796565328;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
 	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=ErwJw6Qu7XMCT81SnUn8QPaGvcJBHTBoPmMTfFxbObY=;
-	b=I3aQLm5anNnZ8f2uIT+KHKv+IEyXfOV5Z6ErjLuKXe0yL96sIHknPnppnZ0CxKsVvIi8
-	 A4pm0Xwm1HZD7u2VqIWfnvfeG4V6wIMcC6hU1PstGabC/kvrMnSPer5sNuohrfGHWIp6a
-	 pIxyGimc9E7NAicOIIarwDj5bXlH/Ccmw8rbHT6DTJ/FKpCnTn+Med/7HkryRl2hHXnt1
-	 1R/1+P1tR+WCT+YfdqqrbQmPYSnCuvHE2AiCNGBboGONViBDoWZWCYNs4IO94iPWxLX+l
-	 jsiPPQKrT/ocu1lFU6uZ+pc/NmgZEDxEhgMJv78kLVSvd005yULo0UwtOmyBVKpsVCw==
+	bh=3co3rtaDcY6AzVgyEcGTVlBs7BHapoAcbuE4CJx+SQg=;
+	b=O/85zMGCVU9wW60owK9KR7ECBdcLVBDN4MPjEL6cKN53sn3Hj14HLzYGy4+BrSZf56DR
+	 aDQDCLUKTbmbjg9C41rySRbrDZCEWBMEghNVtvQxCiBOgpvwtEo8revlxoawhM41B33o1
+	 trnogsFOIrkwc/BOsNuN6dEkndMQrT7YRyaShUF48bkZhQfsUi52ZvIxYaXmk9gPn3YuF
+	 NcCv0eNrbxhXBdjBwaVR3+fmLNL/o9I1Hom/2AJo6O+ge/97zy2MCL9xGmbJo5V/7HKdI
+	 5iuqAUinmXYeA5wHaWYupQfbYu0igR3CH2/BjVZ1ts32AxGAtIfoK503bq54C7V+QiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=giQ3ZtEr;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=cMyeDfZ2;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id F3BE5606A32F
-	for <kvmarm@lists.linux.dev>; Sun,  6 Dec 2026 13:55:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3BE5606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A8A13606A326
+	for <kvmarm@lists.linux.dev>; Sun,  6 Dec 2026 13:55:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8A13606A326
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=giQ3ZtEr
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=cMyeDfZ2
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 883891477;
-	Sun,  6 Dec 2026 05:55:16 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 4722D1477;
+	Sun,  6 Dec 2026 05:55:24 -0800 (PST)
 Received: from entos-yitian-01.Arm.com (unknown [10.168.196.233])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 567E63F632;
-	Sun,  6 Dec 2026 05:55:12 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 173C73F632;
+	Sun,  6 Dec 2026 05:55:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796565319; bh=inTQ6eGh15JlqK5QvhYmUfzRjfSVnb9sLksVN/PILUc=;
+	t=1796565327; bh=QcrPxXrAI2iUYdGY6xneoWfBW3YE3eIjYEmBMNbh36s=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=giQ3ZtEreAQ6oeKzjFtC1EVWvhA0t0jvtWkCUrxXVoeKN7oVs3NeZKJZ1Wt3RkVfe
-	 7p1eFPy2GQRF/AsR05DCve1Jby0fa6HZiGyEP7ZcLL0KIhYIS4p7lzDX5ziGGvfWOf
-	 pwHSHdzcCjkF3DKS+rxn4Tb6cJSr6ywwprBJRzp0=
+	b=cMyeDfZ27xpE096gbAldthre7DBDHaWLqE9fmeOKqbwVRecGmexdwcCmLr4LkAMnh
+	 sbQwINx2CwFJqtd81JKscOClmMIWd2ie2hiiTzxTw3c3XxAygrO0J1PtRmW4JokqZj
+	 cBDmCp8SD393wttv8Hjy0s1a0CPeeShcvlmWFMXQ=
 From: Jia He <justin.he@arm.com>
 To: Marc Zyngier <maz@kernel.org>,
 	Oliver Upton <oupton@kernel.org>,
@@ -64,9 +64,9 @@ Cc: nd@arm.com,
 	kvm@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 09/10] KVM: arm64: selftests: Add vgic_dist_reenable test
-Date: Sun,  6 Dec 2026 13:53:53 +0000
-Message-Id: <20261206135354.1519499-10-justin.he@arm.com>
+Subject: [PATCH 10/10] KVM: arm64: selftests: Check SGI delivery after VGIC restore
+Date: Sun,  6 Dec 2026 13:53:54 +0000
+Message-Id: <20261206135354.1519499-11-justin.he@arm.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261206135354.1519499-1-justin.he@arm.com>
 References: <20261206135354.1519499-1-justin.he@arm.com>
@@ -81,263 +81,352 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add a selftest checking that interrupts made pending while
-GICD_CTLR.EnableGrp1 is clear are delivered once the distributor is
-re-enabled. Covers a level SPI (KVM_IRQ_LINE), the virtual timer
-(HW-mapped PPI), and an LPI (KVM_SIGNAL_MSI).
+Add a selftest covering userspace GICD_CTLR restore and SGI enable
+state with direct vSGIs:
+
+- native: restore nASSGIreq=1 with distributor disabled
+- software: restore nASSGIreq=0 with distributor disabled
+- software-enabled: restore nASSGIreq=0 with distributor enabled
+- enable-cold: restore SGI disabled and pending before first KVM_RUN
+- enable-warm: restore SGI disabled and pending in place after running
+- enable-guest: guest disables and re-enables a direct SGI itself
+
+The first three cases verify pending preservation across pending-table
+save and check active state in the guest handler to distinguish direct
+injection from LR injection. The last three verify a disabled pending
+vSGI is not taken until re-enabled. A single case can be selected on
+the command line.
 
 Signed-off-by: Jia He <justin.he@arm.com>
 ---
  tools/testing/selftests/kvm/Makefile.kvm      |   1 +
- .../selftests/kvm/arm64/vgic_dist_reenable.c  | 228 ++++++++++++++++++
- 2 files changed, 229 insertions(+)
- create mode 100644 tools/testing/selftests/kvm/arm64/vgic_dist_reenable.c
+ .../selftests/kvm/arm64/vgic_sgi_restore.c    | 306 ++++++++++++++++++
+ 2 files changed, 307 insertions(+)
+ create mode 100644 tools/testing/selftests/kvm/arm64/vgic_sgi_restore.c
 
 diff --git a/tools/testing/selftests/kvm/Makefile.kvm b/tools/testing/selftests/kvm/Makefile.kvm
-index 17a4256e9081..b51cdf07cb9c 100644
+index b51cdf07cb9c..8d4709ee6381 100644
 --- a/tools/testing/selftests/kvm/Makefile.kvm
 +++ b/tools/testing/selftests/kvm/Makefile.kvm
-@@ -194,6 +194,7 @@ TEST_GEN_PROGS_arm64 += arm64/set_id_regs
- TEST_GEN_PROGS_arm64 += arm64/smccc_filter
- TEST_GEN_PROGS_arm64 += arm64/stage2_block_transitions
- TEST_GEN_PROGS_arm64 += arm64/vcpu_width_config
-+TEST_GEN_PROGS_arm64 += arm64/vgic_dist_reenable
- TEST_GEN_PROGS_arm64 += arm64/vgic_init
+@@ -199,6 +199,7 @@ TEST_GEN_PROGS_arm64 += arm64/vgic_init
  TEST_GEN_PROGS_arm64 += arm64/vgic_irq
  TEST_GEN_PROGS_arm64 += arm64/vgic_its_save
-diff --git a/tools/testing/selftests/kvm/arm64/vgic_dist_reenable.c b/tools/testing/selftests/kvm/arm64/vgic_dist_reenable.c
+ TEST_GEN_PROGS_arm64 += arm64/vgic_lpi_stress
++TEST_GEN_PROGS_arm64 += arm64/vgic_sgi_restore
+ TEST_GEN_PROGS_arm64 += arm64/vgic_v5
+ TEST_GEN_PROGS_arm64 += arm64/vpmu_counter_access
+ TEST_GEN_PROGS_arm64 += arm64/no-vgic
+diff --git a/tools/testing/selftests/kvm/arm64/vgic_sgi_restore.c b/tools/testing/selftests/kvm/arm64/vgic_sgi_restore.c
 new file mode 100644
-index 000000000000..c3a05cc9c007
+index 000000000000..7fc17e8e50f9
 --- /dev/null
-+++ b/tools/testing/selftests/kvm/arm64/vgic_dist_reenable.c
-@@ -0,0 +1,228 @@
++++ b/tools/testing/selftests/kvm/arm64/vgic_sgi_restore.c
+@@ -0,0 +1,306 @@
 +// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * vgic_dist_reenable - check that interrupts made pending while the
-+ * distributor is disabled are taken once the guest enables it again.
-+ *
-+ * Each interrupt becomes pending with GICD_CTLR.EnableGrp1 clear: a level SPI
-+ * driven by userspace with KVM_IRQ_LINE, which stays high, the virtual timer,
-+ * which is a HW-mapped PPI, and an LPI signalled with KVM_SIGNAL_MSI.
-+ */
 +#include <linux/sizes.h>
++
 +#include "kvm_util.h"
 +#include "processor.h"
++#include "test_util.h"
 +#include "arch_timer.h"
 +#include "gic.h"
 +#include "gic_v3.h"
-+#include "gic_v3_its.h"
 +#include "vgic.h"
-+#include "ucall.h"
 +
-+#define SPI_ID		(MIN_SPI + 3)
-+#define LPI_ID		8192
-+#define WAIT_MS		100
-+#define TEST_MEMSLOT	1
++#define SGI 1
++#define SGI_MASK BIT(SGI)
++#define CTLR_BASE (GICD_CTLR_ARE_NS | GICD_CTLR_DS)
++#define WAIT_MS 100
 +
-+enum { SYNC_SPI_RAISE = 1, SYNC_SPI_LOWER, SYNC_LPI };
++static bool irq_received;
 +
-+static unsigned int spi_irqs, timer_irqs, lpi_irqs;
-+static u32 vtimer_irq;
-+
-+static struct {
-+	gpa_t	device_table;
-+	gpa_t	collection_table;
-+	gpa_t	cmdq;
-+	void	*cmdq_va;
-+	gpa_t	itt;
-+	gpa_t	prop_table;
-+	gpa_t	pend_table;
-+} its_data;
-+
-+static void guest_irq(struct ex_regs *regs)
++static void guest_irq_handler(struct ex_regs *regs)
 +{
 +	unsigned int intid = gic_get_and_ack_irq();
 +
 +	if (intid == IAR_SPURIOUS)
 +		return;
-+
-+	if (intid == SPI_ID) {
-+		/* Still high until userspace lowers it */
-+		gic_irq_disable(SPI_ID);
-+		WRITE_ONCE(spi_irqs, spi_irqs + 1);
-+	} else if (intid == vtimer_irq) {
-+		timer_set_ctl(VIRTUAL, CTL_IMASK);
-+		WRITE_ONCE(timer_irqs, timer_irqs + 1);
-+	} else if (intid == LPI_ID) {
-+		WRITE_ONCE(lpi_irqs, lpi_irqs + 1);
-+	} else {
-+		GUEST_FAIL("unexpected IRQ %u", intid);
-+	}
++	GUEST_ASSERT(!READ_ONCE(irq_received));
++	GUEST_ASSERT_EQ(intid, SGI);
++	GUEST_SYNC(1);
 +	gic_set_eoi(intid);
++	WRITE_ONCE(irq_received, true);
 +}
 +
-+static void dist_set(u32 ctlr)
++static void guest_code(bool initial_hardware, bool final_hardware)
 +{
-+	writel(ctlr, GICD_BASE_GVA + GICD_CTLR);
-+	while (readl(GICD_BASE_GVA + GICD_CTLR) & GICD_CTLR_RWP)
-+		cpu_relax();
-+}
++	u64 end;
 +
-+static void spin_ms(unsigned int ms)
-+{
-+	u64 end = timer_get_cntct(VIRTUAL) + msec_to_cycles(ms);
-+
-+	while (timer_get_cntct(VIRTUAL) < end)
-+		cpu_relax();
-+}
-+
-+static void wait_for(unsigned int *count)
-+{
-+	u64 end = timer_get_cntct(VIRTUAL) + msec_to_cycles(WAIT_MS);
-+
-+	while (!READ_ONCE(*count) && timer_get_cntct(VIRTUAL) < end)
-+		cpu_relax();
-+}
-+
-+/* Map event 0 of device 0 to LPI_ID on vCPU 0 */
-+static void guest_setup_lpi(void)
-+{
-+	gic_rdist_enable_lpis(its_data.prop_table, SZ_64K, its_data.pend_table);
-+	its_init(its_data.collection_table, SZ_64K, its_data.device_table, SZ_64K,
-+		 its_data.cmdq, SZ_64K);
-+	its_send_mapc_cmd(its_data.cmdq_va, 0, 0, true);
-+	its_send_mapd_cmd(its_data.cmdq_va, 0, its_data.itt, SZ_64K, true);
-+	its_send_mapti_cmd(its_data.cmdq_va, 0, 0, 0, LPI_ID);
-+	its_send_invall_cmd(its_data.cmdq_va, 0);
-+	its_send_sync_cmd(its_data.cmdq_va, 0);
-+}
-+
-+static void guest_code(void)
-+{
-+	u32 ctlr;
-+
++	local_irq_disable();
 +	gic_init(GIC_V3, 1);
-+	guest_setup_lpi();
-+	ctlr = readl(GICD_BASE_GVA + GICD_CTLR);
-+	gic_irq_enable(SPI_ID);
-+	gic_irq_enable(vtimer_irq);
-+
-+	/* SPI: raised by userspace while the distributor is off */
-+	local_irq_disable();
-+	dist_set(0);
-+	GUEST_SYNC(SYNC_SPI_RAISE);
-+	dist_set(ctlr);
++	gic_irq_enable(SGI);
++	writel(CTLR_BASE, GICD_BASE_GVA + GICD_CTLR);
++	dsb(sy);
++	writel(CTLR_BASE | (initial_hardware ? GICD_CTLR_nASSGIreq : 0),
++	       GICD_BASE_GVA + GICD_CTLR);
++	dsb(sy);
++	GUEST_SYNC(0);
++	GUEST_ASSERT_EQ(readl(GICD_BASE_GVA + GICD_CTLR) &
++			(GICD_CTLR_nASSGIreq | GICD_CTLR_ENABLE_SS_G1),
++			(final_hardware ? GICD_CTLR_nASSGIreq : 0) |
++			GICD_CTLR_ENABLE_SS_G1);
++	end = timer_get_cntct(VIRTUAL) + msec_to_cycles(WAIT_MS);
 +	local_irq_enable();
-+	wait_for(&spi_irqs);
-+	GUEST_SYNC(SYNC_SPI_LOWER);
-+
-+	/* vtimer: expires while the distributor is off */
-+	local_irq_disable();
-+	dist_set(0);
-+	timer_set_cval(VIRTUAL, timer_get_cntct(VIRTUAL) + msec_to_cycles(1));
-+	timer_set_ctl(VIRTUAL, CTL_ENABLE);
-+	while (!(timer_get_ctl(VIRTUAL) & CTL_ISTATUS))
++	while (!READ_ONCE(irq_received) && timer_get_cntct(VIRTUAL) < end)
 +		cpu_relax();
-+	/* Let the host observe the expiry before the distributor comes back */
-+	spin_ms(5);
-+	dist_set(ctlr);
-+	local_irq_enable();
-+	wait_for(&timer_irqs);
-+
-+	/* LPI: an MSI is sent while the distributor is off */
 +	local_irq_disable();
-+	dist_set(0);
-+	GUEST_SYNC(SYNC_LPI);
-+	dist_set(ctlr);
-+	local_irq_enable();
-+	wait_for(&lpi_irqs);
-+
-+	__GUEST_ASSERT(spi_irqs == 1 && timer_irqs == 1 && lpi_irqs == 1,
-+		       "raised while the distributor was disabled: SPI %u IRQs, vtimer %u IRQs, LPI %u IRQs",
-+		       spi_irqs, timer_irqs, lpi_irqs);
-+
++	GUEST_ASSERT(READ_ONCE(irq_received));
++	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ICC_RPR_EL1), 0xff);
++	GUEST_ASSERT_EQ(gic_get_and_ack_irq(), IAR_SPURIOUS);
 +	GUEST_DONE();
 +}
 +
-+static void setup_its_data(struct kvm_vm *vm)
++static u32 read_sgi_reg(int gic_fd, unsigned int offset)
 +{
-+	size_t pages_64k = vm_calc_num_guest_pages(vm->mode, SZ_64K);
-+	/* Device, collection and LPI property tables, command queue, ITT, LPI pending table */
-+	size_t sz = 6 * SZ_64K;
-+	gpa_t base = ((vm_compute_max_gfn(vm) + 1) * vm->page_size) - sz;
-+	u8 *prop;
++	u32 value;
 +
-+	vm_override_mem_region(vm, MEM_REGION_TEST_EXTRA, VM_MEM_SRC_ANONYMOUS,
-+			       base, TEST_MEMSLOT, sz / vm->page_size);
-+
-+	its_data.device_table = vm_phy_pages_alloc(vm, pages_64k, MEM_REGION_TEST_EXTRA);
-+	its_data.collection_table = vm_phy_pages_alloc(vm, pages_64k, MEM_REGION_TEST_EXTRA);
-+	its_data.cmdq = vm_phy_pages_alloc(vm, pages_64k, MEM_REGION_TEST_EXTRA);
-+	virt_map(vm, its_data.cmdq, its_data.cmdq, pages_64k);
-+	its_data.cmdq_va = (void *)its_data.cmdq;
-+	its_data.itt = vm_phy_pages_alloc(vm, pages_64k, MEM_REGION_TEST_EXTRA);
-+	its_data.prop_table = vm_phy_pages_alloc(vm, pages_64k, MEM_REGION_TEST_EXTRA);
-+	its_data.pend_table = vm_phy_pages_alloc(vm, pages_64k, MEM_REGION_TEST_EXTRA);
-+
-+	prop = addr_gpa2hva(vm, its_data.prop_table);
-+	prop[LPI_ID - 8192] = 0xa0 | LPI_PROP_GROUP1 | LPI_PROP_ENABLED;
-+
-+	sync_global_to_guest(vm, its_data);
++	kvm_device_attr_get(gic_fd, KVM_DEV_ARM_VGIC_GRP_REDIST_REGS,
++			    SZ_64K + offset, &value);
++	return value & 0xffff;
 +}
 +
-+static void signal_lpi(struct kvm_vm *vm)
++static void restore_ctlr(int gic_fd, bool hardware, bool enabled)
 +{
-+	gpa_t db = GITS_BASE_GPA + GITS_TRANSLATER;
-+	struct kvm_msi msi = {
-+		.address_lo	= db,
-+		.address_hi	= db >> 32,
-+		.data		= 0,
-+		.devid		= 0,
-+		.flags		= KVM_MSI_VALID_DEVID,
-+	};
++	u32 value = CTLR_BASE | (hardware ? GICD_CTLR_nASSGIreq : 0) |
++			 (enabled ? GICD_CTLR_ENABLE_SS_G1 : 0);
 +
-+	/* 1 means the MSI was translated by the ITS */
-+	TEST_ASSERT(__vm_ioctl(vm, KVM_SIGNAL_MSI, &msi) == 1,
-+		    "KVM_SIGNAL_MSI failed");
++	kvm_device_attr_set(gic_fd, KVM_DEV_ARM_VGIC_GRP_DIST_REGS, GICD_CTLR,
++			    &value);
 +}
 +
-+int main(void)
++static void run_to_sync(struct kvm_vcpu *vcpu, unsigned int stage)
++{
++	struct ucall uc;
++
++	vcpu_run(vcpu);
++	if (get_ucall(vcpu, &uc) == UCALL_ABORT)
++		REPORT_GUEST_ASSERT(uc);
++	TEST_ASSERT_EQ(uc.cmd, UCALL_SYNC);
++	TEST_ASSERT_EQ(uc.args[1], stage);
++}
++
++static void run_test(bool final_hardware, bool keep_enabled)
 +{
 +	struct kvm_vcpu *vcpu;
 +	struct kvm_vm *vm;
 +	struct ucall uc;
-+	int its_fd;
-+
-+	TEST_REQUIRE(kvm_supports_vgic_v3());
++	u32 value;
++	int gic_fd;
 +
 +	vm = vm_create_with_one_vcpu(&vcpu, guest_code);
 +	vm_init_descriptor_tables(vm);
++	vm_install_exception_handler(vm, VECTOR_IRQ_CURRENT, guest_irq_handler);
 +	vcpu_init_descriptor_tables(vcpu);
-+	vm_install_exception_handler(vm, VECTOR_IRQ_CURRENT, guest_irq);
-+	vtimer_irq = vcpu_get_vtimer_irq(vcpu);
-+	sync_global_to_guest(vm, vtimer_irq);
-+	its_fd = vgic_its_setup(vm);
-+	setup_its_data(vm);
++	gic_fd = vgic_v3_setup(vm, 1, 64);
++	TEST_ASSERT(gic_fd >= 0, "Failed to create VGICv3");
++	kvm_device_attr_get(gic_fd, KVM_DEV_ARM_VGIC_GRP_DIST_REGS, GICD_TYPER2,
++			    &value);
++	TEST_REQUIRE(value & GICD_TYPER2_nASSGIcap);
++	vcpu_args_set(vcpu, 2, !final_hardware, final_hardware);
++	run_to_sync(vcpu, 0);
++	value = SGI_MASK;
++	kvm_device_attr_set(gic_fd, KVM_DEV_ARM_VGIC_GRP_REDIST_REGS,
++			    SZ_64K + GICD_ISPENDR, &value);
++	TEST_ASSERT_EQ(read_sgi_reg(gic_fd, GICD_ISPENDR), SGI_MASK);
++	if (keep_enabled)
++		restore_ctlr(gic_fd, true, true);
++	restore_ctlr(gic_fd, final_hardware, keep_enabled);
++	/* As for a migration. The SGI must still be pending afterwards. */
++	kvm_device_attr_set(gic_fd, KVM_DEV_ARM_VGIC_GRP_CTRL,
++			    KVM_DEV_ARM_VGIC_SAVE_PENDING_TABLES, NULL);
++	TEST_ASSERT_EQ(read_sgi_reg(gic_fd, GICD_ISPENDR), SGI_MASK);
++	restore_ctlr(gic_fd, final_hardware, true);
++	run_to_sync(vcpu, 1);
++	TEST_ASSERT_EQ(read_sgi_reg(gic_fd, GICD_ISPENDR), 0);
++	/*
++	 * The guest syncs from its handler, before the EOI. KVM only reports
++	 * the SW active state, as GICv4.1 can't report it for a vSGI, so a SW
++	 * SGI reads as active here and a directly injected one doesn't. This
++	 * tells us which path delivered the SGI.
++	 */
++	TEST_ASSERT_EQ(read_sgi_reg(gic_fd, GICD_ISACTIVER),
++		       final_hardware ? 0 : SGI_MASK);
++	vcpu_run(vcpu);
++	if (get_ucall(vcpu, &uc) == UCALL_ABORT)
++		REPORT_GUEST_ASSERT(uc);
++	TEST_ASSERT_EQ(uc.cmd, UCALL_DONE);
++	TEST_ASSERT_EQ(read_sgi_reg(gic_fd, GICD_ISPENDR), 0);
++	TEST_ASSERT_EQ(read_sgi_reg(gic_fd, GICD_ISACTIVER), 0);
++	close(gic_fd);
++	kvm_vm_free(vm);
++}
 +
-+	for (;;) {
-+		vcpu_run(vcpu);
-+		TEST_ASSERT_KVM_EXIT_REASON(vcpu, KVM_EXIT_MMIO);
-+		switch (get_ucall(vcpu, &uc)) {
-+		case UCALL_SYNC:
-+			if (uc.args[1] == SYNC_LPI)
-+				signal_lpi(vm);
-+			else
-+				kvm_arm_irq_line(vm, SPI_ID,
-+						 uc.args[1] == SYNC_SPI_RAISE);
-+			break;
-+		case UCALL_ABORT:
-+			REPORT_GUEST_ASSERT(uc);
-+			break;
-+		case UCALL_DONE:
-+			pr_info("PASS: SPI, vtimer and LPI made pending while the distributor was disabled were delivered\n");
-+			close(its_fd);
-+			kvm_vm_free(vm);
-+			return 0;
-+		default:
-+			TEST_FAIL("unexpected ucall %lu", uc.cmd);
-+		}
++/*
++ * The SGI is disabled and pending with direct vSGIs, and must not be taken
++ * until it is enabled again:
++ * - ENABLE_COLD: userspace restores it before the first KVM_RUN, so the guest
++ *   only sets up its CPU interface, and enables the SGI itself afterwards.
++ * - ENABLE_WARM: the guest has enabled the SGI with direct vSGIs, userspace
++ *   restores it in place, and enables it afterwards.
++ * - ENABLE_GUEST: the guest disables the SGI itself with direct vSGIs, and
++ *   enables it itself afterwards. Userspace only makes it pending.
++ */
++enum { ENABLE_COLD, ENABLE_WARM, ENABLE_GUEST };
++
++static void guest_irq_handler_raw(struct ex_regs *regs)
++{
++	u32 intid = read_sysreg_s(SYS_ICC_IAR1_EL1) & 0xffffff;
++
++	if (intid == IAR_SPURIOUS)
++		return;
++	GUEST_ASSERT_EQ(intid, SGI);
++	write_sysreg_s(intid, SYS_ICC_EOIR1_EL1);
++	isb();
++	WRITE_ONCE(irq_received, true);
++}
++
++static void guest_code_enable(int mode)
++{
++	u32 ctlr = CTLR_BASE | GICD_CTLR_nASSGIreq | GICD_CTLR_ENABLE_SS_G1;
++	u64 end;
++
++	local_irq_disable();
++	if (mode == ENABLE_COLD) {
++		write_sysreg_s(0xff, SYS_ICC_PMR_EL1);
++		write_sysreg_s(ICC_IGRPEN1_EL1_MASK, SYS_ICC_IGRPEN1_EL1);
++		isb();
++	} else {
++		gic_init(GIC_V3, 1);
++		gic_irq_enable(SGI);
++		writel(CTLR_BASE, GICD_BASE_GVA + GICD_CTLR);
++		writel(ctlr, GICD_BASE_GVA + GICD_CTLR);
++		if (mode == ENABLE_GUEST)
++			gic_irq_disable(SGI);
++		GUEST_SYNC(0);
 +	}
++	GUEST_ASSERT_EQ(readl(GICD_BASE_GVA + GICD_CTLR) &
++			(GICD_CTLR_nASSGIreq | GICD_CTLR_ENABLE_SS_G1),
++			GICD_CTLR_nASSGIreq | GICD_CTLR_ENABLE_SS_G1);
++
++	end = timer_get_cntct(VIRTUAL) + msec_to_cycles(WAIT_MS);
++	local_irq_enable();
++	while (timer_get_cntct(VIRTUAL) < end)
++		cpu_relax();
++	local_irq_disable();
++	__GUEST_ASSERT(!READ_ONCE(irq_received),
++		       "SGI %d taken while disabled", SGI);
++
++	if (mode == ENABLE_WARM)
++		GUEST_SYNC(1);
++	else
++		writel(SGI_MASK, GICR_BASE_GVA + SZ_64K + GICR_ISENABLER0);
++
++	end = timer_get_cntct(VIRTUAL) + msec_to_cycles(WAIT_MS);
++	local_irq_enable();
++	while (!READ_ONCE(irq_received) && timer_get_cntct(VIRTUAL) < end)
++		cpu_relax();
++	local_irq_disable();
++	__GUEST_ASSERT(READ_ONCE(irq_received), "SGI %d not taken once enabled", SGI);
++	GUEST_DONE();
++}
++
++static void run_vcpu(struct kvm_vcpu *vcpu, unsigned int cmd, unsigned int stage)
++{
++	struct ucall uc;
++
++	vcpu_run(vcpu);
++	if (get_ucall(vcpu, &uc) == UCALL_ABORT)
++		REPORT_GUEST_ASSERT(uc);
++	TEST_ASSERT_EQ(uc.cmd, cmd);
++	if (cmd == UCALL_SYNC)
++		TEST_ASSERT_EQ(uc.args[1], stage);
++}
++
++static void run_enable_test(int mode)
++{
++	struct kvm_vcpu *vcpu;
++	struct kvm_vm *vm;
++	u32 value;
++	int gic_fd;
++
++	irq_received = false;
++	vm = vm_create_with_one_vcpu(&vcpu, guest_code_enable);
++	vm_init_descriptor_tables(vm);
++	vm_install_exception_handler(vm, VECTOR_IRQ_CURRENT, guest_irq_handler_raw);
++	vcpu_init_descriptor_tables(vcpu);
++	gic_fd = vgic_v3_setup(vm, 1, 64);
++	TEST_ASSERT(gic_fd >= 0, "Failed to create VGICv3");
++	kvm_device_attr_get(gic_fd, KVM_DEV_ARM_VGIC_GRP_DIST_REGS, GICD_TYPER2,
++			    &value);
++	TEST_REQUIRE(value & GICD_TYPER2_nASSGIcap);
++	vcpu_args_set(vcpu, 1, mode);
++	if (mode != ENABLE_COLD)
++		run_vcpu(vcpu, UCALL_SYNC, 0);
++
++	value = SGI_MASK;
++	if (mode != ENABLE_GUEST) {
++		/* In the order a VMM restores them: GICD_CTLR first */
++		restore_ctlr(gic_fd, true, true);
++		kvm_device_attr_set(gic_fd, KVM_DEV_ARM_VGIC_GRP_REDIST_REGS,
++				    SZ_64K + GICD_ICENABLER, &value);
++	}
++	kvm_device_attr_set(gic_fd, KVM_DEV_ARM_VGIC_GRP_REDIST_REGS,
++			    SZ_64K + GICD_ISPENDR, &value);
++
++	if (mode == ENABLE_WARM) {
++		run_vcpu(vcpu, UCALL_SYNC, 1);
++		kvm_device_attr_set(gic_fd, KVM_DEV_ARM_VGIC_GRP_REDIST_REGS,
++				    SZ_64K + GICD_ISENABLER, &value);
++	}
++	run_vcpu(vcpu, UCALL_DONE, 0);
++	close(gic_fd);
++	kvm_vm_free(vm);
++}
++
++int main(int argc, char **argv)
++{
++	static const struct {
++		const char *name;
++		bool hardware;
++		bool enabled;
++	} cases[] = {
++		{ "native", true, false },
++		{ "software", false, false },
++		{ "software-enabled", false, true },
++	};
++	static const struct {
++		const char *name;
++		int mode;
++	} enable_cases[] = {
++		{ "enable-cold", ENABLE_COLD },
++		{ "enable-warm", ENABLE_WARM },
++		{ "enable-guest", ENABLE_GUEST },
++	};
++	unsigned int completed = 0;
++
++	TEST_ASSERT(argc <= 2,
++		    "Usage: %s [native|software|software-enabled|enable-cold|enable-warm|enable-guest]",
++		    argv[0]);
++	TEST_REQUIRE(kvm_supports_vgic_v3());
++	test_disable_default_vgic();
++	for (unsigned int index = 0; index < ARRAY_SIZE(cases); index++) {
++		if (argc == 2 && strcmp(argv[1], cases[index].name))
++			continue;
++		run_test(cases[index].hardware, cases[index].enabled);
++		printf("PASS: %s pending restore and IRQ delivery\n",
++		       cases[index].name);
++		completed++;
++	}
++	for (unsigned int index = 0; index < ARRAY_SIZE(enable_cases); index++) {
++		if (argc == 2 && strcmp(argv[1], enable_cases[index].name))
++			continue;
++		run_enable_test(enable_cases[index].mode);
++		printf("PASS: %s\n", enable_cases[index].name);
++		completed++;
++	}
++	TEST_ASSERT(completed, "Unknown restore mode: %s",
++		    argc == 2 ? argv[1] : "");
++	return 0;
 +}
 -- 
 2.34.1
