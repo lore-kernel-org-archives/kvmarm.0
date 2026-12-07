@@ -1,51 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.104
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796633700;
-	b=FP5A3pTu6swAEeEtbfmWjTlyXsUsQcUgVpr2KY3DHZTmCpM10YEupWWWYDNmm6hoYwxK
-	 ApUC+X3+SeiDx7DsILT1pFebmTFNmV7PaATCrz630IJBFmSfG2CbAHBdlTjVWXFHvcOGd
-	 jdAET8IlPwPtddImZWpSvDXTHmp0A+GJKuXtk6ytk7/S4kSyAnaup2yz4D7JDTamXhmEH
-	 Rl6DC5S+S5z481fL8izKC7ixTBVMxkyO/3y4u23NLyLthAv0Xu+nivI4JNchN5ZW3AZ15
-	 d4DUIXsK6eTFX97nc/W6IvxXTDzvYrX1gwufehflx74SwUiCDblas67hWnCmselXrRQ==
+	b=0Kfay4NP+rM5t3kujdRiaYSCfq4RVnrXpwgrqeho5W2B3Jnx9b9gFvz4C91jWr48Lod6
+	 lTzYntvxwVUB+3PwmfFAGUVnGFqMk/DVt2m4zdjWyOEa8RLkNWGCvG+/8SxtVX1zn9KXJ
+	 JQypq/SQmnR3C8xcSXJsXuKJxWUwEt62VZlEqxHtLc6U8Re2HVC8aDVlvRWuKv/30j1X2
+	 eqPqg57T52dsSI9fNNmyFLSEof38LklemkrQvnuEa2K+Kc6NTrQqkNyC2Li/a2khCCdBu
+	 EAPt8YMOVoGU36OImIAblPPPKFsVxUOBDa36oGkTH2x2US784yi96e6UVIDTOu2BtSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796633700;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=t3BRhztAvcMPozSz6aYBY6kLtBdXGfhNLJl2AQxKGsc=;
-	b=g+gcNlg+drhzkkTAs+/RtDWv2bKn9hCfb6LsXI5b5BPbVJbfFydrnS9ReY+P5pm1S+PV
-	 l0vjrrW0za3S+6yG42Ba5rqdL+HeFPzHQtMwmFMVX9vhzAi2rA6rdVU/57oIz4BuJ4ftW
-	 HRqLckq/wExWxp61885CRVHtlMcuAuNoefcvA+nokYUVvRmS4kbIkbXwqcllOVIwbL9Wt
-	 kkg4UYRQjLi137z1XuskP5V/uzD9JvZER9Alu68cqMrU62+fM0dCOzMUYzpeqlNK8SP2u
-	 PkYbq3z+LXGXZkZK3hOu014pvaIS/WtoeUvfSGGN2ToXu8aPk0To+ZYKR1HV4TePaVg==
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=jSYbX2125q6Xd9A/UjSDmw8cTqqeK2ZqpfcyVkRFscc=;
+	b=25Pi1H1e1voptvjsA+VGVL3Wx+XByrmvOgJtFV6biFSByVkBluKGv6SKdjXX4Rx2T0Wl
+	 VIcSWFVDdEmWmM8C2H3IpvmBVtZWkIdpmJwRWqS08RR7Wi3Z536hafC2GpJRS9mOYA4Al
+	 u+8kuAgTHvF2wpOgOPj4VKq+SdqUQvJEZx3mNO2FAuI0gmzCosKFPgsLdG29yTN1FlhHK
+	 E0rvcziZhIL6JpGYYuK6gz2IdOAc7vQuGPowFgtJqRyrxO4Xnfq509fcNGtISJVkpmi33
+	 bM13zvGcIwcxshsYYt06fBYMXixn/94svZ0LhlnGOHVJD3E/TfJuxPINlmccjdUK7cg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=QlfZ0fYQ;
-	arc=none smtp.remote-ip=91.218.175.104
-Received: from mta0.migadu.com (out-104.mta0.migadu.com [91.218.175.104])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=L+wvo5ee;
+	arc=none smtp.remote-ip=95.215.58.34
+Received: from mta1.migadu.com (out-34.mta1.migadu.com [95.215.58.34])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76CB1606A324
-	for <kvmarm@lists.linux.dev>; Mon,  7 Dec 2026 08:54:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76CB1606A324
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46E16606A321
+	for <kvmarm@lists.linux.dev>; Mon,  7 Dec 2026 08:54:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46E16606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=QlfZ0fYQ
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=L+wvo5ee
 X-Envelope-To: kvmarm@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=OzI3oyF7E0ZiqlYog0UXjZBQlVU0k0G3sLKOVh467Nc=;
+DKIM-Signature: a=rsa-sha256; bh=gpzRMJdhrVErBOAnykpIMVEqHIuIgG9Imr5ZaCo+SPw=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
  t=1796633697; v=1; x=1797238497;
- b=QlfZ0fYQl++152bTtybl2tOYdGVJ8qe7ElBkSWniXU58EuV5kS/WNm4/q68cpGT9ArF/qVol
- 9ZDe/2iiScws4KR2OEzrRDrS13wtqlALuG9hX9N3vrDtqzvcdTG3EAyXoQ1aSfgRSgJN58Nz9kC
- U2XKe8bw7SQRVCLvtWv14p9M=
+ b=L+wvo5eet/91KytoFd1SKDkjJ5VlmzeAgq7ljvhKusyk1AmUjXmKCd9YItWnL+P2x/tjNDKA
+ U93jE3BIi899iS+HlFsBa0XMXrawMFSGRuwMiqqskVKKmWwBjDjK4OEepxSe3Iz0WVQyVuPO3QT
+ tjl0pWiDk6IlC6aZr8oes0JI=
 X-Envelope-To: kvmarm@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id adcb710dc2f4c8f4;
-	Mon, 07 Dec 2026 08:54:57 +0000
-X-Mizu-Trace-ID: adcb710dc2f4c8f4
+Received: by smtp.migadu.com with ESMTPS id ff9e6fe5099c9884;
+	Mon, 07 Dec 2026 08:54:56 +0000
+X-Mizu-Trace-ID: ff9e6fe5099c9884
 X-Migadu-Flow: FLOW_OUT
 From: Fuad Tabba <fuad.tabba@linux.dev>
 To: Marc Zyngier <maz@kernel.org>,
@@ -65,12 +64,10 @@ Cc: Joey Gouly <joey.gouly@arm.com>,
 	linux-arm-kernel@lists.infradead.org,
 	kvm@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 1/3] KVM: arm64: Check PGD alignment when creating a pVM
-Date: Mon,  7 Dec 2026 08:54:54 +0000
-Message-ID: <20261207085456.3756860-2-fuad.tabba@linux.dev>
+Subject: [PATCH v3 0/3] KVM: arm64: Honour KVM_VM_TYPE_ARM_IPA_SIZE under pKVM
+Date: Mon,  7 Dec 2026 08:54:53 +0000
+Message-ID: <20261207085456.3756860-1-fuad.tabba@linux.dev>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261207085456.3756860-1-fuad.tabba@linux.dev>
-References: <20261207085456.3756860-1-fuad.tabba@linux.dev>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -82,72 +79,62 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Quentin Perret <qperret@google.com>
+Hi folks,
 
-Martijn reported a hypervisor crash when providing pKVM with an
-undersized PGD allocation. Indeed, although the size of the PGD
-allocation at EL2 is not under host control, a smaller host-side
-allocation can lead to providing pKVM with a misaligned PGD, which will
-cause the guest stage-2 init to fail in a bad way. Specifically,
-guest_s2_zalloc_pages_exact() expects a successful allocation from
-hyp_alloc_pages(), which can only happen if the pool has been pre-filled
-with a physically aligned high-order page.
+Changes since v2 [1]:
+  - Dropped the patch aligning the PGD of EL2's selftest VM. (Vincent)
+  - Added patch 2, which removes map_donated_memory_noclear(). (Vincent)
+  - guest_s2_zalloc_pages_exact() returns NULL on a failed allocation,
+    rather than WARN. (Vincent)
+  - Marked EL2's copy of the IPA limit __ro_after_init. (Vincent)
+  - Rebased on 7.4-rc3.
+  - Collected a tag from Vincent. (thanks!)
 
-In order to guarantee allocation success in this path, check the
-host-provided PGD alignment early on.
+pKVM ignores KVM_VM_TYPE_ARM_IPA_SIZE and gives every VM the host's IPA
+limit, so the vgic_init selftest fails on any pKVM host whose limit
+exceeds 40 bits.
 
-Fixes: 60dfe093ec13 ("KVM: arm64: Instantiate guest stage-2 page-tables at EL2")
-Reported-by: Martijn Bogaard <martijnbogaard@google.com>
-Signed-off-by: Quentin Perret <qperret@google.com>
-[fuad: Returned -EINVAL, with the check ahead of hyp_alloc(). Cast
- pgd_hva, updated the comment and the Fixes: target. Made
- guest_s2_zalloc_pages_exact() return NULL on a failed allocation.]
-Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
----
- arch/arm64/kvm/hyp/nvhe/mem_protect.c | 3 +++
- arch/arm64/kvm/hyp/nvhe/pkvm.c        | 8 ++++++--
- 2 files changed, 9 insertions(+), 2 deletions(-)
+With patch 3, a VM gets the IPA size its VMM requested, or the default
+40 bits if the VMM didn't request one. An out-of-range size is
+rejected, and so is the default on a host whose limit is below 40 bits,
+as they are without pKVM. kvmtool and QEMU request a size that covers
+their memory map, and crosvm requests the host limit, so their guests'
+memory and devices stay in range.
 
-diff --git a/arch/arm64/kvm/hyp/nvhe/mem_protect.c b/arch/arm64/kvm/hyp/nvhe/mem_protect.c
-index d4c332a918035..bdcd0083b9d3c 100644
---- a/arch/arm64/kvm/hyp/nvhe/mem_protect.c
-+++ b/arch/arm64/kvm/hyp/nvhe/mem_protect.c
-@@ -186,6 +186,9 @@ static void *guest_s2_zalloc_pages_exact(size_t size)
- {
- 	void *addr = hyp_alloc_pages(&current_vm->pool, get_order(size));
- 
-+	if (!addr)
-+		return NULL;
-+
- 	WARN_ON(size != (PAGE_SIZE << get_order(size)));
- 	hyp_split_page(hyp_virt_to_page(addr));
- 
-diff --git a/arch/arm64/kvm/hyp/nvhe/pkvm.c b/arch/arm64/kvm/hyp/nvhe/pkvm.c
-index fc0475f0877d1..03e530e15b4a2 100644
---- a/arch/arm64/kvm/hyp/nvhe/pkvm.c
-+++ b/arch/arm64/kvm/hyp/nvhe/pkvm.c
-@@ -892,8 +892,8 @@ void teardown_selftest_vm(void)
-  *
-  * host_kvm: A pointer to the host's struct kvm.
-  * pgd_hva: The host va of the area being donated for the stage-2 PGD for
-- *	    the VM. Must be page aligned. Its size is implied by the VM's
-- *	    VTCR.
-+ *	    the VM. Must be aligned to its size, which is implied by the
-+ *	    VM's VTCR.
-  *
-  * Return 0 success, negative error code on failure.
-  */
-@@ -924,6 +924,10 @@ int __pkvm_init_vm(struct kvm *host_kvm, void __kern *pgd_hva)
- 
- 	vm_size = pkvm_get_hyp_vm_size(nr_vcpus);
- 	pgd_size = kvm_pgtable_stage2_pgd_size(host_mmu.arch.mmu.vtcr);
-+	if (!IS_ALIGNED((unsigned long)pgd_hva, pgd_size)) {
-+		ret = -EINVAL;
-+		goto err_unpin_kvm;
-+	}
- 
- 	hyp_vm = hyp_alloc(vm_size);
- 	if (!hyp_vm) {
+Patch 1 rejects a PGD donation that isn't aligned to its size, which
+crashes EL2 today. Patch 3 lets the host choose the PGD's size and
+relies on that check.
+
+Tested on QEMU, with a 64K/PA_BITS_48 pKVM host on a 52-bit part, where
+the IPA limit is 52 bits and EL2 sizes a guest's stage 2 at 48. Without
+patch 3, KVM_RUN fails on a 52-bit VM's first access to a memslot above
+2^48. With patch 3 the access succeeds.
+
+On an M4, a protected kvmtool guest boots with the 32 bits it requests.
+
+Based on Linux 7.4-rc3 (aebb727447640).
+
+Cheers,
+/fuad
+
+[1] https://lore.kernel.org/all/20261105075606.367005-1-fuad.tabba@linux.dev/
+
+Fuad Tabba (2):
+  KVM: arm64: Remove map_donated_memory_noclear()
+  KVM: arm64: Honour the requested IPA size under pKVM
+
+Quentin Perret (1):
+  KVM: arm64: Check PGD alignment when creating a pVM
+
+ arch/arm64/include/asm/kvm_hyp.h      |  1 +
+ arch/arm64/kvm/arm.c                  |  1 +
+ arch/arm64/kvm/hyp/nvhe/mem_protect.c |  3 ++
+ arch/arm64/kvm/hyp/nvhe/pkvm.c        | 51 ++++++++++++++-------------
+ arch/arm64/kvm/mmu.c                  |  4 +--
+ 5 files changed, 32 insertions(+), 28 deletions(-)
+
+
+base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
 -- 
 2.47.3
 
