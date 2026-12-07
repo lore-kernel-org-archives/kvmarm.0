@@ -1,103 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796632029;
-	b=VBfy9fDDDYyIirvtlE99wUB4ue4uzSnFGJThpHKMD5IxTtkOjcOeczTNRq4sKPfv/MtF
-	 IpnXcf9NyCPHZKh7pvrPZna2zFXnlsPU6S0svjg5602XIUT1YVC/qiwrhkUbXhivLpde+
-	 KMJOGD3qKZ2p9kLCBIlVmaSkB4HqcmfhaN4GxG543rtW94CNFhLU1X4K0PW5w4DOcknw2
-	 HxTT7R/E9hVELW2FYSdxO7eZnn1iBWPbgekHU/1kIucSORrRoYPPHY3wVUtJZzLiNKIkI
-	 6bsH7iZPcqNKPHckB//yt1ev8uBN7LQiq4Mmo/fPZJVBPOKMdrqgfzvX454S/AIatHw==
+	t=1796632257;
+	b=PHK7L6itDE+gerue+JvAssaYx1RACd1tSjIUeURPDy9DV+60UQjoW+PABW3OCuMVPaV9
+	 a4TOpx2zFu4yI0oln8Ty/Whx6MIyKlAkdLpxfHj29vbxaFpkGJgEztLW9ppllu1wMKplJ
+	 BTJHQgafxDqsbznJaZO7MC9kcftkUw0TCPrvfQo4HqYZu4KEyR4mOgRnwRTPt7XIiWKVQ
+	 ZVpY2WJz2jYzegY/U37XSjgoOXfTz2f9+bzb2I/CwtVPy7Y/J7VqB+L4bBWef2Fm+hJxq
+	 5F454t56YaeE1BT1hNmv2Lpx8+H+ZJIQQymVccRrkON2YO/N58ohl1Jjvtvo2HOOxCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796632029;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-Reinject:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=sLDFk8k8Sbgg9NycIEi1u+QK84vyjKMAnIS0VJDVv0k=;
-	b=EsryLKpybbcskoJ0rhi7eOra4H/6DV5AgTfEyyFdM/DO5wrqXedY7OU++sY4JELn3lOi
-	 vTokwjeZTXNY57mSq31f3vN1C8S/B13qU3HiITXQNHWH/IU8X92dYmEnHkFVX0qMFguyc
-	 AZCi5fqdYNWYZ/lRoLrdNFVlOi1zeVZFZpwStS57510M6/W91b33euyGFbvRK7LkwbsTq
-	 vIUbNqmBqk52OSc9jDdyHMVNKfPxWvCBmruYpCBdk8KXhCAoIytisBCi/N/zesRzjW4fa
-	 mfzQeTUS8ZtS63leiflXnkPTL907ArcG6t+PEmhrCMb9bMVrcis0oSH11mfGVfIekfg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796632257;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
+	 X-SA-Exim-Scanned;
+	bh=nStotUHskU0N/W15DpOmNPF0zp5vPsf79KdKtlTyNbk=;
+	b=Hl1ZGKYkbgLl5IGUSmoiFINLXf6syn1rvkwVJ+Das+hiQXrxnySrG7VkJ2KyT3ukeGLy
+	 dAXUOH8RLhMx9GREhefkwHopuF07RG2b1CEWoVzwvd9p1VTnkVVY4lvwElCK7MEXFisXn
+	 4nzPAJJtA+XH3cZ+Ts0kiXjaQocWreag71vyN3w5pY2vUYnzlnwZ8yw18OxhUbb5Auv4H
+	 Jb3z8GN+1FaRWWFiGG/jYH9frA98jI07YnIKsZjMUrcWgfXDeuFp95FvL8je9gqHTQazp
+	 gYjhc7MgvFgY2QTDDonWqyDslrqCA5pYoFRf7o3lMg24viDfLOFYScGMxRSo6IjP8PA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=qaMPVOoo;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VbHmnihR;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72BF9606A31D
-	for <kvmarm@lists.linux.dev>; Mon,  7 Dec 2026 08:27:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72BF9606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B16A9606A31D;
+	Mon,  7 Dec 2026 08:30:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=qaMPVOoo
-Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B770HuK1501077;
-	Mon, 7 Dec 2026 08:26:50 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pp1; bh=sLDFk8k8Sbgg9NycIEi1u+QK84vyjK
-	MAnIS0VJDVv0k=; b=qaMPVOooz/xsv1M1zFmFDR2OcZ/cCuAchdotsg8UmVtxj7
-	2n+FcBcsDOkqvkie1famMGhUCti+WwE56kykxrYHxTTFNlP/5RzHSh2+MTFIk4tV
-	AcG0anXpUDjG+vgOv94jxjdw6CCAh5MpMaUfPvNrH90a4jCq1ltrDA2TRe/gJw/d
-	9HkdX7ymP2WfYTS93ONeWQSIOnTsh+bqOUwYY//hpjsdRzsYUGREBUyVrSovhOKm
-	DhLo35FlPD+zEWohsQwGArlniUEwDBn4S+0s/eoaGf/pFplgi7jQNn39Or/0xcN6
-	GjU2BQy7zjyt0bePnH8pOfhLUMWLlnz3CrW7yCDQ==
-Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcab3qsm9-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 08:26:49 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B76nRMD2150037;
-	Mon, 7 Dec 2026 08:26:48 GMT
-Received: from smtprelay04.dal12v.mail.ibm.com ([172.16.1.6])
-	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jcymxm259-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 08:26:48 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
-	by smtprelay04.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B78QlBv21955130
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 7 Dec 2026 08:26:48 GMT
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id C797358071;
-	Mon,  7 Dec 2026 08:26:47 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 3AE5E5805A;
-	Mon,  7 Dec 2026 08:26:41 +0000 (GMT)
-Received: from osiris (unknown [9.68.29.29])
-	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTPS;
-	Mon,  7 Dec 2026 08:26:40 +0000 (GMT)
-Date: Mon, 7 Dec 2026 09:25:27 +0100
-From: Steffen Eiden <seiden@linux.ibm.com>
-To: Marc Zyngier <maz@kernel.org>
-Cc: Dan Carpenter <dan@pereq.eu>, Oliver Upton <oupton@kernel.org>,
-        Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>,
-        Suzuki K Poulose <suzuki.poulose@arm.com>,
-        Zenghui Yu <yuzenghui@huawei.com>,
-        Catalin Marinas <catalin.marinas@arm.com>,
-        Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-        Marcelo Tosatti <mtosatti@redhat.com>,
-        Rusty Russell <rusty@rustcorp.com.au>,
-        James Morse <james.morse@arm.com>, Eric Auger <eric.auger@redhat.com>,
-        Sebastian Ott <sebott@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>,
-        Sean Christopherson <seanjc@google.com>, Shuah Khan <shuah@kernel.org>,
-        Karthik Bhargavan <karthik@pereq.eu>,
-        =?iso-8859-1?Q?Cl=E9ment?= Blaudeau <clement@cryspen.com>,
-        linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev,
-        linux-kernel@vger.kernel.org, kvm@vger.kernel.org,
-        linux-kselftest@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v4 3/9] KVM: arm64: Reset SP_EL1, ELR_EL1 and SPSR_EL1
- when resetting a vcpu
-Message-ID: <20261207082527.20120-B-seiden@linux.ibm.com>
-References: <20261204-double_exception_v4-v4-0-523921511673@pereq.eu>
- <20261204-double_exception_v4-v4-3-523921511673@pereq.eu>
- <86mrqiwryq.wl-maz@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VbHmnihR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 468101F00A07;
+	Mon,  7 Dec 2026 08:30:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796632257;
+	bh=nStotUHskU0N/W15DpOmNPF0zp5vPsf79KdKtlTyNbk=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=VbHmnihRIH9rdec1ls0wy8P1axFnaamHdGyrk3FVOx//k1k0r8mb6ArlOHh6qB1Vx
+	 kNbt2sdfPaC/IScH35Q+8yOFASU12gf8o4QLJjM4CcSbKDil8SHgiIJJrsMT+QJMH0
+	 K5WMqgvkDfttSICnDLaXUl7dJkS6Xh6C92K4pVjxKY0zYPoVR1LZ7v5f8ocNnlHV3D
+	 6xxcqY+HP/WIFg55MAA+C0/QbSDNRCPKiEMLmxZ323XNBs0Y+oY260M+3I198NI4J1
+	 pMPMo0twUmI8JOS20L64XFYpe57kQTrJfw87lD2nk8HlOYzrlsN79zpaIap3W7vGgK
+	 6ic6qqpAxNwYA==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xaU7a-000000081Tz-3KJp;
+	Mon, 07 Dec 2026 08:30:54 +0000
+Date: Mon, 07 Dec 2026 08:30:54 +0000
+Message-ID: <86ik15wkzl.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Steffen Eiden <seiden@linux.ibm.com>
+Cc: Andreas Grapentin <gra@linux.ibm.com>,
+	Oliver Upton <oupton@kernel.org>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Janosch Frank <frankja@linux.ibm.com>,
+	Claudio Imbrenda <imbrenda@linux.ibm.com>,
+	David Hildenbrand <david@kernel.org>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Friedrich Welter <fritz@linux.ibm.com>,
+	Gautam Gala <ggala@linux.ibm.com>,
+	Hariharan Mari <hari55@linux.ibm.com>,
+	Hendrik Brueckner <brueckner@linux.ibm.com>,
+	Nico Boehr <nrb@linux.ibm.com>,
+	Ulrich Weigand <Ulrich.Weigand@de.ibm.com>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	linux-arm-kernel@lists.infradead.org,
+	kvmarm@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	kvm@vger.kernel.org,
+	linux-s390@vger.kernel.org
+Subject: Re: [PATCH 01/12] arm64: Prepare for sharing with s390
+In-Reply-To: <20261207081950.20120-A-seiden@linux.ibm.com>
+References: <20261202-smccc-v1-0-48340e2737b6@linux.ibm.com>
+	<20261202-smccc-v1-1-48340e2737b6@linux.ibm.com>
+	<86y0a5wb3y.wl-maz@kernel.org>
+	<axKh9IVloSuL1wbT@li-d8547bcc-2d90-11b2-a85c-a70f2a37009a.ibm.com>
+	<87fqwbo9ts.wl-maz@kernel.org>
+	<20261207081950.20120-A-seiden@linux.ibm.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -106,118 +100,137 @@ List-Subscribe: <mailto:kvmarm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <86mrqiwryq.wl-maz@kernel.org>
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAyMSBTYWx0ZWRfX5Js+Ky4oMtso
- ahpJj+MoFJuyM+DKtgLI+NtN1e/aD2/NY7AINZwU6ldYEp/qeZKa1LV2JSBZoltiGNg1ZpoWChc
- IbHgQ/LtGndGwim9oyf1R5qIm2Lg4+4JCdeICBok+6c6jguLMIaAKcmyok+53LgsHqzO3p/WCnp
- irOgoGHv4QKvFMXtCoKCtEOb1ylyly+XQKdDiB+7HS2sFMEBmOO5DLzn0hbN2XXTVSyezIlC46t
- 7hWcv6PsPHkczj28ww4Vic1qCb2AvM5ylKPySh3SPTczjL/2wLCnPpjVryHbyO2CMm7RWqe3uM6
- NavfH92FhYbVAriN0naYIO9lQ2u8izw9zApsa9vRYXhl8IMYNfpLLkj6Bfx15CHyYAu5QIx5+tO
- wvSQ8bcBFR1zx3jtm4ZCzTzRMYTOoXDUgRM6o/uS8d0B4Nh//01WGbjm/0HpkJF5Sb74cN1Ybs/
- 5QupRcguU6ozU8KhfXQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAyMSBTYWx0ZWRfX9KUrkxLHgXTL
- cK1nuWc7UnZTZbRGKPVmqOMPBxfC1FM8yCXJWGW4bkLztVVWFhdvf1wmhpPVY1eQe9HYnEuFaOe
- qvxM4KJOVx6lapLBRI9gOU84GTcr/gI=
-X-Proofpoint-GUID: wWlRDNwELJcBX6njD1NL-MHLpNwuMBM_
-X-Authority-Analysis: v=2.4 cv=IsKL47/g c=1 sm=1 tr=0 ts=6b166dca cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=9T-HPDOZAAAA:8
- a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8 a=wM18ePvb0p9YPsoSFzIA:9 a=CjuIK1q_8ugA:10
- a=PONNgiUjRR_v8ZwuZ4b9:22
-X-Proofpoint-ORIG-GUID: mJlelRVPogjMAfqnUZVh6RQw8hVqBEDQ
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_02,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 spamscore=0 clxscore=1015 malwarescore=0 lowpriorityscore=0
- adultscore=0 phishscore=0 suspectscore=0 priorityscore=1501 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070021
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: seiden@linux.ibm.com, gra@linux.ibm.com, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, borntraeger@linux.ibm.com, frankja@linux.ibm.com, imbrenda@linux.ibm.com, david@kernel.org, hca@linux.ibm.com, gor@linux.ibm.com, agordeev@linux.ibm.com, svens@linux.ibm.com, fritz@linux.ibm.com, ggala@linux.ibm.com, hari55@linux.ibm.com, brueckner@linux.ibm.com, nrb@linux.ibm.com, Ulrich.Weigand@de.ibm.com, arnd@arndb.de, pbonzini@redhat.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, linux-kernel@vger.kernel.org, kvm@vger.kernel.org, linux-s390@vger.kernel.org
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-On Sun, Dec 06, 2026 at 11:47:57AM +0000, Marc Zyngier wrote:
-> On Fri, 04 Dec 2026 08:48:07 +0000,
-> Dan Carpenter <dan@pereq.eu> wrote:
-> > 
-> > Resetting a vcpu keeps the old values of SP_EL1, ELR_EL1 and SPSR_EL1.
-> > Commit e47c2055c68e ("KVM: arm64: Make struct kvm_regs userspace-only")
-> > changed the reset to only clear the general purpose registers, SP, PC
-> > and PSTATE, and later commits moved these three registers to the system
-> > register array without a reset value.  Commit 85d703746154 ("KVM: arm64:
-> > Fully zero the vcpu state on reset") fixed the FP registers and the
-> > 32-bit SPSRs the same commit missed, but not these three.
-> > 
-> > The impact is that the guest that boots next can read the previous
-> > kernel's stack pointer and exception return address.  KVM_GET_ONE_REG
-> > also returns the old values to userspace, and a rebooted VM doesn't
-> > start in the same state as a new one.
-> > 
-> > Zero them in kvm_reset_vcpu_core(), which pkvm_reset_vcpu() also uses
-> > when a protected vcpu is turned on with PSCI CPU_ON.
-> > 
-> > Fixes: e47c2055c68e ("KVM: arm64: Make struct kvm_regs userspace-only")
-> > Fixes: 9d4ec80be2eb ("KVM: arm64: Handle PSCI calls for protected VMs at EL2")
-> > Cc: stable@vger.kernel.org
-> > Reviewed-by: Steffen Eiden <seiden@linux.ibm.com>
-> > Signed-off-by: Dan Carpenter <dan@pereq.eu>
-> > ---
-> > v4: Drop the "NULL on s390" comment (Steffen Eiden)
-> > v3: Suzuki K Poulose pointed out this should be done in
-> >     kvm_reset_vcpu_core() instead of kvm_reset_vcpu().
-> > v2: new patch
-> > ---
-> >  arch/arm64/include/asm/kvm_emulate.h | 7 +++++++
-> >  1 file changed, 7 insertions(+)
-> > 
-> > diff --git a/arch/arm64/include/asm/kvm_emulate.h b/arch/arm64/include/asm/kvm_emulate.h
-> > index 2d7c82cfb8a4..b66689818515 100644
-> > --- a/arch/arm64/include/asm/kvm_emulate.h
-> > +++ b/arch/arm64/include/asm/kvm_emulate.h
-> > @@ -777,6 +777,8 @@ static inline void kvm_reset_fpsimd(struct kvm_vcpu *vcpu)
-> >  /* Reset a vcpu's core registers. */
-> >  static inline void kvm_reset_vcpu_core(struct kvm_vcpu *vcpu)
-> >  {
-> > +	u64 *elr_el1 = __ctxt_sys_reg(&vcpu->arch.ctxt, ELR_EL1);
-> > +	u64 *spsr_el1 = __ctxt_sys_reg(&vcpu->arch.ctxt, SPSR_EL1);
-> >  	u32 pstate;
-> >  
-> >  	if (vcpu_el1_is_32bit(vcpu))
-> > @@ -790,6 +792,11 @@ static inline void kvm_reset_vcpu_core(struct kvm_vcpu *vcpu)
-> >  	memset(vcpu_gp_regs(vcpu), 0, sizeof(vcpu_gp_regs(vcpu)));
-> >  	*vcpu_pc(vcpu) = 0;
-> >  	*vcpu_sp_el0(vcpu) = 0;
-> > +	*vcpu_sp_el1(vcpu) = 0;
-> > +	if (elr_el1)
-> > +		*elr_el1 = 0;
-> > +	if (spsr_el1)
-> > +		*spsr_el1 = 0;
+On Mon, 07 Dec 2026 08:19:50 +0000,
+Steffen Eiden <seiden@linux.ibm.com> wrote:
 > 
-> I don't think we should be concerned with checking for NULL at all.
-> ELR_EL1 and SPSR_EL1 must exist, always, and if that is an issue for
-> S390, that's where it needs to be fixed.
+> On Sat, Dec 05, 2026 at 06:34:39PM +0000, Marc Zyngier wrote:
+> > On Fri, 04 Dec 2026 11:27:55 +0000,
+> > Andreas Grapentin <gra@linux.ibm.com> wrote:
+> > > 
+> > > On Dec 04 26, Marc Zyngier wrote:
+> > > > On Wed, 02 Dec 2026 14:11:39 +0000,
+> > > > Steffen Eiden <seiden@linux.ibm.com> wrote:
+> > > > > 
+> > > > > Add s390 guards for arm headers which reside in include/kvm. This allows
+> > > > > s390 to use headers placed in its arch include/arm64/ .
+> > > > 
+> > > > As I said in my reply to another patch, this isn't an acceptable
+> > > > outcome. If you are taking the full include file, you take it all,
+> > > > without s390 stuff in it.
+> > > > 
+> > > > > diff --git a/include/kvm/arm_hypercalls.h b/include/kvm/arm_hypercalls.h
+> > > > > index 2df152207ccd..5ce4c2d43f9a 100644
+> > > > > --- a/include/kvm/arm_hypercalls.h
+> > > > > +++ b/include/kvm/arm_hypercalls.h
+> > > > > @@ -4,7 +4,10 @@
+> > > > >  #ifndef __KVM_ARM_HYPERCALLS_H
+> > > > >  #define __KVM_ARM_HYPERCALLS_H>
+> > > > >
+> > > > > +/* s390 provides its own header view */
+> > > > > +#ifndef __s390__
+> > > > >  #include <asm/kvm_emulate.h>
+> > > > > +#endif // !__s390__
+> > > > >
+> > > > >  int kvm_smccc_call_handler(struct kvm_vcpu *vcpu);
+> > > >  
+> > > > The real question really is: why can't this directly target your own
+> > > > version of kvm_emulate.h? My hunch is that the problem is in the
+> > > > generated path:
+> > > > 
+> > > > $ find . -name kvm_emulate.h | grep arm64
+> > > > ./arch/s390/include/arm64/kvm_emulate.h
+> > > > ./arch/arm64/include/asm/kvm_emulate.h
+> > > > 
+> > > > Shouldn't the s390 path be arch/s390/include/arm64/asm/kvm_emulate.h
+> > > > so that <asm/kvm_emulate.h> reaches the correct file?
+> > > 
+> > > We tried this initially, but there were examples where a header with the
+> > > path ./arch/s390/include/asm/foo.h already exists, which would shadow
+> > > the generated header during compile time.
+> > > 
+> > > We tried to solve this with a bunch of unholy trickery in the include
+> > > paths, but in the end we settled for rewriting all the asm/ includes to
+> > > arm64/ during processing of the shared headers to separate the
+> > > namespaces cleanly.
+> > > 
+> > > The fallout of this decision is that actually verbatim shared headers
+> > > now disagree in their view of the include path.
+> > 
+> > There seem to be a pretty simple solution to this conundrum, in the
+> > form of a symbolic link. See the hack below, which allows me to build
+> > the kvms390/sea branch without any __s390__ horror.
+> >
 > 
-> I'll drop that when applying the fixes.
+> Yes I thought about symlinking as well but on a per file base but this
+> gerneral approach should also work. At least it is better than poisinig
+> arm code with __s390__. I agree with that. If-defing at this position is
+> more like a hack.
+> 
+> I'll evaluate this approach and add your patch to the series if
+> feasible.
 
-It will break executing s390 on 7.4 but not on 7.5, but not break
-building. Those two registers are introduced on s390 side with the
-sysreg series coming with 7.5.
-
-But TBH there will be no sane person running only the basic support
-anyways. I can try to come up with a hack for 7.4 but I am not sure if
-that is worth it if we overwrite this hack with the sysreg series for
-7.5 anyways.
-
-	Steffen
+Thanks. If you do, can you please fix the commit message as below?
 
 > 
-> Thanks,
+> > Or is there another set of nasty stuff lurking somewhere else?
+> >
 > 
-> 	M.
+> I did not smell anything nasty yet.
 > 
-> -- 
-> Without deviation from the norm, progress is not possible.
+> > Thanks,
+> > 
+> > 	M.
+> > 
+> > From cf64943fbd34b626d748b1fd101dbaf872bd1bb9 Mon Sep 17 00:00:00 2001
+> > From: Marc Zyngier <maz@kernel.org>
+> > Date: Sat, 5 Dec 2026 18:12:31 +0000
+> > Subject: [PATCH] KVM: s390: arm64: Allow asm/foo.h directives in inherited
+> >  arm64 code
+> > 
+> > Make sure that:
+> > 
+> > - arch/arm64/include/arm64 is in include path for code inherited
+> >   from arm64
+> > 
+> > - asm/foo.h can be located in arch/arm64/include/arm64 by having
+> >   an "asm" symlink pointing to that same directory
+
+Believe if or not, I find it almost impossible to write arch/s390, and
+automatically revert back to arch/arm64... Please translate
+accordingly.
+
+> > 
+> > This ensures that any foo.h include file that has is present in
+> > arch/arm64/include/arm64 can be reached using <asm/foo.h>, and
+> > avoids other unsavoury methods.
+> > 
+> 
+> This has one side effect: All files in <..>/arm64/ can be reached
+> directly. IMO tolerable, but requires vigilance when adding includes to
+> use the arm64/header.h path.
+
+If you want to address that, you need a different hack:
+
+- arch/s390/include/arm64 contains stuff that is s390-specific
+
+- arch/s390/include/arm64/asm contains stuff that is a "rewrite" of an
+  existing arm64 file
+
+Yes, the distinction is extremely subtle, and I'm not sure I grasp it
+myself. More coffee needed.
+
+In any case, I hope this paves the way for something more manageable.
+
+Thanks,
+
+	M.
+
+-- 
+Without deviation from the norm, progress is not possible.
