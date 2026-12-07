@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796653757;
-	b=tobWQ1hGwF/Ja3kNm65r324hcCYd6MyYCnyRIhyPFbQKKLkqC0PYHy2eO80einLjezdp
-	 C05g2N7W9oeWqXK4KzEwhkxkVmjDX6na4qpm/TtFC0+7O8VJNWWYE6JQMKWE1/NhcdUIH
-	 vsjLa7UR1uIgb7wW43MSl1PZoy8QCm4hNxc+yoFu5RDYBxCwtN2d27uRIDWDd51aLmgL9
-	 NiVrU9V8Rc2hxHxX1JvlErXr84alomFdQm79EukPbdqMc9C7CkODsBM3kCWgqhB8dPcY3
-	 ELElYXbjHToNqriLd+bHjQqSWia6nbldmkmYBxpUIxoluC2zdCY2DVHXRIPh71Yo0sQ==
+	t=1796653766;
+	b=ge40NZUQRuWZ0gI9/pwyZ9N++saXfgX3LtrqJqRBp/fKMxs5DT/a5/CM/nHTcQd7oR9D
+	 zfbC0b7nET9Qj+K2Rf0KiwAtrx2q3dPNSd+QBid0LFomXat2qQ8nZYSrIKvWCxBiY2iPM
+	 fVATJaCX5CBHCZflaKLkelRJqueCL+Be9o91vGTQDmv7TFJdKJUF/7TPGJgc4LNHFooay
+	 KHyFEvt6Oe9IwFXTTKR02FClHVWhPNVXzWJOjgnhoMZpLYUUZLVaUlInlLFuBDrWNoVy7
+	 U2sgTA6PzM1Wfo64GMAhhpaeZ7r9I1DnaairdKdJql+4Zoiz/pvP0GZTox6XZRjZxIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796653757;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796653766;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
 	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=U8ELMVbfMJ/3dUc3FJ1YhcSB7ZEAElyqOuZFCpAeGaU=;
-	b=E5kXOEkjSkNomgmf+GuPz+zG8keQsJzs+FygawQWikyWCKtMiSgSMyQiS46DF0qkm+6U
-	 8PH882eF2lQteyhgQKIVWvtHgSzLld8Za/6Ef21LJNVCY4h29tZwOK1q4eAvSXBNdlrJD
-	 0arRnZP5Kt1WkrGv0gO62stqHItpFd/nG2sA9EeJjNMKfZ/r843md2iYfNabhgiIOBr8K
-	 7uQONMA0sl0Rp8vJWsIaUBSbmyCrkD+1IqWkfFqf109yi5LaXEpCUZotzwbrKegeyZBnI
-	 S1G0xYYxsMhYhINIxqyNpI7zU5mpgknnzNvypEAs+hKR9FuX5WrELOoSM8KliRHbtPw==
+	bh=uS4FF8Bd4srYb3jKhXIwBYvQTjHTpZUU99yenudcUTw=;
+	b=FddK3hblKXBcL+FZbeh7JRSOdKJSRSIdLB5Hk0+S/Tf0qnoOsQ24BtOwOSX780MbcaW8
+	 DvIUUGYDmAdJyUzreiK6+ElWIaYDrHN6uMEugZ2Yuygch0k6AYYWzmFPc6i61pSsioX2N
+	 9a6Y91tfCTCqsQAkKUgsp6KdRN4pKdUzwm5UTkKH7XZ4QUq2S6j30av7vppbVDBavpLOb
+	 S0MiFbdLtWlqN7stHq2AYSWVwkpt5beimZkdt3ZjMVFgxG9Are8IcD/wONwVA0VoPOOYE
+	 qbBS/qTvkLmZ6KrTXguOH+Y/xcF5inrRJiwSS3FpfBppn191F7HFDNvH6hhagTgHK2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=CHXic2rw;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ux9tmQkh;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3B928606A333
-	for <kvmarm@lists.linux.dev>; Mon,  7 Dec 2026 14:29:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B928606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id CCAD8606A336
+	for <kvmarm@lists.linux.dev>; Mon,  7 Dec 2026 14:29:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCAD8606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=CHXic2rw
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ux9tmQkh
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id C64AD1477;
-	Mon,  7 Dec 2026 06:29:13 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 61D0F1476;
+	Mon,  7 Dec 2026 06:29:21 -0800 (PST)
 Received: from entos-yitian-01.Arm.com (unknown [10.168.196.233])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 501373F7B4;
-	Mon,  7 Dec 2026 06:29:09 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 28E043F7B4;
+	Mon,  7 Dec 2026 06:29:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796653756; bh=j58ZOVtNLFZf4912U8OFBtYqCZuR24n7QY1e7ZeoSV4=;
+	t=1796653764; bh=lTmUXDkyIB58qK1b9QMeuTvDeye7FS/RwAK+zQUmHiM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=CHXic2rwC1lX7D5yg8pkm+pM3bbuJLuZpUY259Av1/smsbLP6OP7IBO3jWuzvuwRb
-	 G/umHy+OIEkzUHncBGJtPAF7FQJ49aAwUC4BmwQRPc5Uil5RMhpXhzYTrl6u+RxGog
-	 C3tY4pjCYh8K76ndZZfQrc2+FD8UjOnxh9cK6EFk=
+	b=ux9tmQkhV7MSuEGxseza3qGx/bHqBPXHDLd34wGWxzFuUbGSt+n5a6HNqDaC5Gzo/
+	 qEmJPjPKttixwxXdjBvll32M+G02MNVGx9yo+HHnHafyetfE+0AJ55cfTtQrs/wBQ9
+	 IU9JJogTtiFtYG0rvC+Q+QoZedmRM8zgB2ubUlMQ=
 From: Jia He <justin.he@arm.com>
 To: Marc Zyngier <maz@kernel.org>,
 	Oliver Upton <oupton@kernel.org>,
@@ -67,11 +67,10 @@ Cc: nd@arm.com,
 	kvmarm@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	kvm@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v4 1/3] KVM: arm64: Initialise vCPU state before vcpu_load() in KVM_SET_VCPU_EVENTS
-Date: Mon,  7 Dec 2026 14:28:49 +0000
-Message-Id: <20261207142851.3709151-2-justin.he@arm.com>
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH v4 2/3] KVM: arm64: Initialise vCPU state before KVM_PRE_FAULT_MEMORY
+Date: Mon,  7 Dec 2026 14:28:50 +0000
+Message-Id: <20261207142851.3709151-3-justin.he@arm.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261207142851.3709151-1-justin.he@arm.com>
 References: <20261207142851.3709151-1-justin.he@arm.com>
@@ -86,233 +85,63 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-KVM_SET_VCPU_EVENTS calls vcpu_load() before the first KVM_RUN, whereas
+KVM_PRE_FAULT_MEMORY calls vcpu_load() before the first KVM_RUN, while
 arm64 only initialises sysreg_masks, trap configuration, vncr_tlb,
-nested vGIC state, timers and PMU on the first KVM_RUN in
-kvm_arch_vcpu_run_pid_change().
+nested vGIC state, timers and PMU on the first KVM_RUN.
 
 Running vcpu_load() before then reads unsanitised guest sysregs and
-touches uninitialised nested state. For instance, if userspace clears
-ID_AA64MMFR4_EL1.NV_frac to 0 (so vncr_tlb is never allocated), sets
-HCR_EL2.NV=1 at EL1 and calls KVM_SET_VCPU_EVENTS,
-kvm_vcpu_load_hw_mmu() queues KVM_REQ_MAP_L1_VNCR_EL2. The first
-KVM_RUN then dereferences a NULL vncr_tlb in kvm_map_l1_vncr() with
-preemption disabled and kvm->mmu_lock held for read:
+touches uninitialised nested state, allowing userspace with
+ID_AA64MMFR4_EL1.NV_frac=0 and HCR_EL2.NV=1 at EL1 to queue
+KVM_REQ_MAP_L1_VNCR_EL2 and trigger a NULL vncr_tlb dereference in
+kvm_map_l1_vncr() on the first KVM_RUN.
 
-  [   73.636014] Unable to handle kernel NULL pointer dereference at virtual address 0000000000000078
-  [   73.801972] pc : kvm_map_l1_vncr+0x48/0x2d0
-  [   73.884820] Call trace:
-  [   73.887253]  kvm_map_l1_vncr+0x48/0x2d0 (P)
-  [   73.891422]  check_nested_vcpu_requests+0xb8/0x168
-  [   73.896200]  check_vcpu_requests+0x2a0/0x428
-  [   73.900458]  kvm_arch_vcpu_ioctl_run+0x2d8/0x6d8
-  [   73.905062]  kvm_vcpu_ioctl+0x388/0xaf0
+Call kvm_vcpu_first_run_init() from kvm_arch_pre_fault_allowed() before
+vcpu_load(), matching KVM_RUN's init-before-load order. Keep the
+!kvm_vcpu_initialized() check ahead of an early signal_pending() check
+so that an immediate -EINTR does not finalise the VM, and document the
+behaviour in Documentation/virt/kvm/api.rst.
 
-In addition, for nested vCPUs, KVM_SET_VCPU_EVENTS evaluates exception
-routing against unfinalised sysreg masks if called before the first run.
-
-Extract the one-time initialisation from kvm_arch_vcpu_run_pid_change()
-into kvm_vcpu_first_run_init(), tracked by a dedicated VCPU_HAS_RUN_ONCE
-flag rather than vcpu->pid (which is only set by KVM_RUN). All existing
-vcpu_has_run_once() users check whether this one-time initialisation has
-completed rather than relying on vcpu->pid.
-
-In __kvm_arm_vcpu_set_events(), return 0 early when no exception is
-pending, validate the input before running the one-time init, and only
-run kvm_vcpu_first_run_init() and vcpu_load()/vcpu_put() for NV vCPUs.
-Non-NV event injection does not switch EL1/EL2 contexts or need loaded
-hardware state; for protected VMs, running kvm_vcpu_first_run_init()
-early would call pkvm_create_hyp_vcpu() and make pkvm_filter_vcpu_ioctl()
-reject subsequent KVM_SET_ONE_REG/KVM_GET_ONE_REG/KVM_ARM_VCPU_INIT
-calls with -EPERM.
-
-Fixes: 5651590be08a ("KVM: arm64: Load the vcpu in KVM_SET_VCPU_EVENTS")
-Cc: stable@vger.kernel.org
+Fixes: 34cfa9b3af17 ("KVM: arm64: Implement KVM_PRE_FAULT_MEMORY")
 Signed-off-by: Jia He <justin.he@arm.com>
 ---
- Documentation/virt/kvm/api.rst    |  6 +++++
- arch/arm64/include/asm/kvm_host.h |  6 ++++-
- arch/arm64/kvm/arm.c              | 21 ++++++++-------
- arch/arm64/kvm/guest.c            | 43 +++++++++++++++++++++++--------
- 4 files changed, 54 insertions(+), 22 deletions(-)
+ Documentation/virt/kvm/api.rst | 7 ++++++-
+ arch/arm64/kvm/mmu.c           | 4 +++-
+ 2 files changed, 9 insertions(+), 2 deletions(-)
 
 diff --git a/Documentation/virt/kvm/api.rst b/Documentation/virt/kvm/api.rst
-index e95c9cda085d..6cb904943722 100644
+index 6cb904943722..7c8f32dabc7b 100644
 --- a/Documentation/virt/kvm/api.rst
 +++ b/Documentation/virt/kvm/api.rst
-@@ -1331,6 +1331,12 @@ See KVM_GET_VCPU_EVENTS for the data structure.
- Calling this ioctl on a vCPU that hasn't been initialized will return
- -ENOEXEC.
+@@ -6578,7 +6578,12 @@ Accessed, and for s390 it is not applicable.
  
-+For a nested virtualisation (EL2) vCPU, injecting a pending exception
-+performs the one-time VM and vCPU initialisation normally done on the first
-+KVM_RUN, so VM and vCPU configuration must be completed beforehand. It can
-+return the same errors as the first KVM_RUN, including marking the VM dead
-+(-EIO on subsequent ioctls) if vGIC resource mapping fails.
-+
- 4.33 KVM_GET_DEBUGREGS
- ----------------------
+ On arm64, a GPA is interpreted as an IPA, and never interpreted as the IPA
+ of a nested guest. Pre-faulting only populates canonical stage-2 page
+-tables.
++tables. It also performs the one-time VM and vCPU initialisation normally
++done on the first KVM_RUN before faulting pages, so VM and vCPU
++configuration must be completed beforehand (and may already be finalised
++even if the ioctl later returns -ENOENT or -EINTR). It can therefore return
++the same errors as the first KVM_RUN, including marking the VM dead (-EIO
++on subsequent ioctls) if vGIC resource mapping fails.
  
-diff --git a/arch/arm64/include/asm/kvm_host.h b/arch/arm64/include/asm/kvm_host.h
-index c75b0c623824..9e5a71718867 100644
---- a/arch/arm64/include/asm/kvm_host.h
-+++ b/arch/arm64/include/asm/kvm_host.h
-@@ -1143,6 +1143,8 @@ struct kvm_vcpu_arch {
- #define VCPU_SVE_FINALIZED	__vcpu_single_flag(cflags, BIT(1))
- /* pKVM VCPU setup completed */
- #define VCPU_PKVM_FINALIZED	__vcpu_single_flag(cflags, BIT(2))
-+/* First-run initialisation completed */
-+#define VCPU_HAS_RUN_ONCE	__vcpu_single_flag(cflags, BIT(3))
+ The feature is not supported on arm64 if the protected KVM (pKVM) feature
+ is enabled.
+diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
+index a0d4981ebb99..435162c85bf9 100644
+--- a/arch/arm64/kvm/mmu.c
++++ b/arch/arm64/kvm/mmu.c
+@@ -3080,8 +3080,10 @@ int kvm_arch_pre_fault_allowed(struct kvm_vcpu *vcpu)
+ 		return -EOPNOTSUPP;
+ 	if (!kvm_vcpu_initialized(vcpu))
+ 		return -ENOEXEC;
++	if (signal_pending(current))
++		return -EINTR;
  
- int kvm_arm_vcpu_finalize(struct kvm_vcpu *vcpu, int feature);
- bool kvm_arm_vcpu_is_finalized(struct kvm_vcpu *vcpu);
-@@ -1361,7 +1363,9 @@ void kvm_arm_resume_guest(struct kvm *kvm);
- void kvm_pause_vcpu(struct kvm_vcpu *vcpu);
- void kvm_resume_vcpu(struct kvm_vcpu *vcpu);
- 
--#define vcpu_has_run_once(vcpu)	(!!READ_ONCE((vcpu)->pid))
-+#define vcpu_has_run_once(vcpu)	vcpu_get_flag(vcpu, VCPU_HAS_RUN_ONCE)
-+
-+int kvm_vcpu_first_run_init(struct kvm_vcpu *vcpu);
- 
- int handle_exit(struct kvm_vcpu *vcpu, int exception_index);
- void handle_exit_early(struct kvm_vcpu *vcpu, int exception_index);
-diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
-index 21cd872ea394..1403ab447919 100644
---- a/arch/arm64/kvm/arm.c
-+++ b/arch/arm64/kvm/arm.c
-@@ -1043,11 +1043,10 @@ static void kvm_init_mpidr_data(struct kvm *kvm)
- }
- 
- /*
-- * Handle both the initialisation that is being done when the vcpu is
-- * run for the first time, as well as the updates that must be
-- * performed each time we get a new thread dealing with this vcpu.
-+ * Perform the one-time VM and vCPU initialisation required before the
-+ * hardware vCPU state can be loaded.
-  */
--int kvm_arch_vcpu_run_pid_change(struct kvm_vcpu *vcpu)
-+int kvm_vcpu_first_run_init(struct kvm_vcpu *vcpu)
- {
- 	struct kvm *kvm = vcpu->kvm;
- 	int ret;
-@@ -1122,11 +1121,17 @@ int kvm_arch_vcpu_run_pid_change(struct kvm_vcpu *vcpu)
- 
- 	mutex_lock(&kvm->arch.config_lock);
- 	set_bit(KVM_ARCH_FLAG_HAS_RAN_ONCE, &kvm->arch.flags);
-+	vcpu_set_flag(vcpu, VCPU_HAS_RUN_ONCE);
- 	mutex_unlock(&kvm->arch.config_lock);
- 
- 	return ret;
- }
- 
-+int kvm_arch_vcpu_run_pid_change(struct kvm_vcpu *vcpu)
-+{
+-	return 0;
 +	return kvm_vcpu_first_run_init(vcpu);
-+}
-+
- bool kvm_arch_intc_initialized(struct kvm *kvm)
- {
- 	return vgic_initialized(kvm);
-@@ -2007,7 +2012,7 @@ static int kvm_arm_vcpu_get_events(struct kvm_vcpu *vcpu,
- static int kvm_arm_vcpu_set_events(struct kvm_vcpu *vcpu,
- 				   struct kvm_vcpu_events *events)
- {
--	int i, ret;
-+	int i;
- 
- 	/* check whether the reserved field is zero */
- 	for (i = 0; i < ARRAY_SIZE(events->reserved); i++)
-@@ -2019,11 +2024,7 @@ static int kvm_arm_vcpu_set_events(struct kvm_vcpu *vcpu,
- 		if (events->exception.pad[i])
- 			return -EINVAL;
- 
--	vcpu_load(vcpu);
--	ret = __kvm_arm_vcpu_set_events(vcpu, events);
--	vcpu_put(vcpu);
--
--	return ret;
-+	return __kvm_arm_vcpu_set_events(vcpu, events);
  }
  
- /*
-diff --git a/arch/arm64/kvm/guest.c b/arch/arm64/kvm/guest.c
-index b7d36c2abfdf..693e29b51bc1 100644
---- a/arch/arm64/kvm/guest.c
-+++ b/arch/arm64/kvm/guest.c
-@@ -790,8 +790,12 @@ int __kvm_arm_vcpu_set_events(struct kvm_vcpu *vcpu,
- 	bool has_esr = events->exception.serror_has_esr;
- 	bool ext_dabt_pending = events->exception.ext_dabt_pending;
- 	u64 esr = events->exception.serror_esr;
-+	bool need_load = vcpu_has_nv(vcpu);
- 	int ret = 0;
- 
-+	if (!ext_dabt_pending && !serror_pending)
-+		return 0;
-+
- 	/*
- 	 * EL2 injects an external abort only to complete a forwarded abort.
- 	 * SError injection is forwarded.
-@@ -799,6 +803,27 @@ int __kvm_arm_vcpu_set_events(struct kvm_vcpu *vcpu,
- 	if (vcpu_is_protected(vcpu) && ext_dabt_pending)
- 		return -EPERM;
- 
-+	if (serror_pending) {
-+		if (!cpus_have_final_cap(ARM64_HAS_RAS_EXTN) && has_esr)
-+			return -EINVAL;
-+
-+		if (has_esr && (esr & ~ESR_ELx_ISS_MASK))
-+			return -EINVAL;
-+	}
-+
-+	/*
-+	 * Nested exception injection switches between EL1 and EL2 contexts
-+	 * via kvm_arch_vcpu_{put,load}() and evaluates routing against the
-+	 * finalised sysreg masks.
-+	 */
-+	if (need_load) {
-+		ret = kvm_vcpu_first_run_init(vcpu);
-+		if (ret)
-+			return ret;
-+
-+		vcpu_load(vcpu);
-+	}
-+
- 	/*
- 	 * Immediately commit the pending SEA to the vCPU's architectural
- 	 * state which is necessary since we do not return a pending SEA
-@@ -809,17 +834,8 @@ int __kvm_arm_vcpu_set_events(struct kvm_vcpu *vcpu,
- 		commit_pending_events(vcpu);
- 	}
- 
--	if (ret < 0)
--		return ret;
--
--	if (!serror_pending)
--		return 0;
--
--	if (!cpus_have_final_cap(ARM64_HAS_RAS_EXTN) && has_esr)
--		return -EINVAL;
--
--	if (has_esr && (esr & ~ESR_ELx_ISS_MASK))
--		return -EINVAL;
-+	if (ret < 0 || !serror_pending)
-+		goto out;
- 
- 	if (has_esr)
- 		ret = kvm_inject_serror_esr(vcpu, esr);
-@@ -832,6 +848,11 @@ int __kvm_arm_vcpu_set_events(struct kvm_vcpu *vcpu,
- 	 * to inject more exceptions for some strange reason.
- 	 */
- 	commit_pending_events(vcpu);
-+
-+out:
-+	if (need_load)
-+		vcpu_put(vcpu);
-+
- 	return (ret < 0) ? ret : 0;
- }
- 
+ /**
 -- 
 2.34.1
 
