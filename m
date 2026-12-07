@@ -1,54 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796659116;
-	b=O5sn+CeVeREW9ZPZ3xhzFAew6t+6zd7Ng+/1tSCWBiFUiLPVL0jb03ciHfTdYdKrppXF
-	 fWWrhEcodFSvAitOJRBJ1w9J66DW4mbN55QZ0TAl1BROtkmZunsgjL07y+1zXxBQ4NgH7
-	 aeJW0OspTM8FpG3kDQWXceAaz5b5PPjRjVkuNPVdPxnM4e3T56nS1wmvhVzK+aFoAirCv
-	 t7tqgbt1+TP/rM6oOcR3Dw3lP9jglARUQm9jfbEmt5XZhqdhYzPTIsvB4jLzjWL2bbw2g
-	 Votsu61dykfryLQL5xZ2PWwlkxa2aGC4FjlXoA2FCoFWux+89BWNr3vptGArfU7Cvbg==
+	t=1796660014;
+	b=Vc2/yMsUeooN4I51CPTgtqk4lu43wbkia7W4VW6FrHxrMGhETPmE4SddfPho6hgRjDfJ
+	 Nq1TvYUuouK1hUTupXS6nFa6N00X8avmP04eGzjCteUwe5J36PLG+lnnv60erou+Cgojc
+	 mDX4e9FCsa/efPNJ7/41+i8x3RBkApRPWdDA1the4sqVra6sbfsTfsN/0PiSiKVTRm5Qz
+	 PIoe1fjtXT/KhXEo99dLeq9h6p3TKp5eQLUNME2GAFBA6/pYccCVRaYvj+Ra41ii7ljCY
+	 5nfIxNMPX4iOhu5VcKbq5L8jnb+HDWTiOt/jo/tDxgXRc+WKCLecquwSxfjHUZgCsZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796659116;
-	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
-	 References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=7g3OxjcNhjD1vkQOWuHSioqXfXEOBWGHVtC4AhJ1pY8=;
-	b=qYZ6vUUMcT5ol69XA5w8LLF3MDDTqoCwVpZ3of68FxvK32Ne7GAJ6FdffokMP6DJCXup
-	 XA8Qq2Spd/l3opsj6RtJh3Q6RAUTybY3YVFPxi/Pbmq0wgvakqE4v6smyJFp5JerPH/Pt
-	 TzXucaAlcveddrFt6pkslRTUIGqZh9qi0TyGojVE0aqkgJF4uHfTmJ4Pe/Hj2Phf+NFsN
-	 vD8p01d/9MMSsdy6tb8wFG/sM5t9M/1XagXwkmy6B1T7jPrOSIT/qxZDQ+Wv6BQtbNpoL
-	 BElQYrMVu/v/8fl71DuXXlxEK7ccQ2Ydw8XxL5M10GJfATh2EV0BGe1nW4l/59zrQeA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796660014;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=Jnk5MC2Qr08yCliQ1KqhEKiVdANkcEBPh8h6v/kQSV8=;
+	b=dtoVLuE0tFS2MeqeDL7WF510OmCsCrVtSnLMkFqrZ0G6ifk+TCjlIfSXJBtR2YER70Tk
+	 o4B+t06v5TUCO33HKjzzorVEFqpMeHOabE9BgqO3Tcwb3K33usKQ+JEsbbdL8aT6cwlhJ
+	 9ZKrvgte8+NFvg4edfu8gkUSLjE8opv6PRhVq2m1MAvfvRJohNfA585OFCpEPFra0Ep4l
+	 DXbF/PGawHb8iKFn3rDyU3SgtMsvnC1dFc/2etj7rLOSSqb1oOPgAztEZvTKr6QLAJAxD
+	 EN4j41s/0aZiWeoAroVE1c9wl+Cq8FrbYE3HiQEArp4/OnMkdEsB7ZPZIt0ZwWHIGSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QOaQjjx2;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=ziepe.ca;
+	spf=pass smtp.mailfrom=ziepe.ca;
+	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=foTKaSGL;
+	arc=none smtp.remote-ip=209.85.160.181
+Received: from mail-qt1-f181.google.com (mail-qt1-f181.google.com [209.85.160.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D48B606A31D;
-	Mon,  7 Dec 2026 15:58:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84DFD606A684
+	for <kvmarm@lists.linux.dev>; Mon,  7 Dec 2026 16:13:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84DFD606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QOaQjjx2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 395621F00936;
-	Mon,  7 Dec 2026 15:58:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796659116;
-	bh=7g3OxjcNhjD1vkQOWuHSioqXfXEOBWGHVtC4AhJ1pY8=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=QOaQjjx2KsBbTY2Mg0OvE6xJ5CWKPWCMqWsXP6udGfmSdrtyN+WbcMPq9dtDmEFOP
-	 Yredx/t0+GoahKOzG87kmSMc83BbfhKmqyWMrJ+dgNjdkyemY4hPJDEfT0ABe4vHcP
-	 NA5vi07JDu5PVj9rXINX7MSf6Xex+BswTx6U4oMOrPu+QWLEohr2w1vMJrBQg2BkxO
-	 gxH4xl/9QtNggcyr30tijYmhXmj5roBjMadfKo82lU/k6jQQ/fK0/Sg6d9GJGQOT5Z
-	 SUJGUQeUfxfHRfi66dvLdw/AWM0OtyRnaopcOcvQ9VuM+vQMlXFSuLncO+1bJiptYX
-	 IQOt+hmCc/tqA==
-X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
-From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
-To: Jason Gunthorpe <jgg@ziepe.ca>
-Cc: Marek Szyprowski <m.szyprowski@samsung.com>,
-	linux-coco@lists.linux.dev,
+	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=foTKaSGL
+Received: by mail-qt1-f181.google.com with SMTP id d75a77b69052e-53639b8903bso39277891cf.0
+        for <kvmarm@lists.linux.dev>; Mon, 07 Dec 2026 08:13:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=ziepe.ca; s=google; t=1796660013; x=1797264813; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Jnk5MC2Qr08yCliQ1KqhEKiVdANkcEBPh8h6v/kQSV8=;
+        b=foTKaSGLkh5ge+DwlHGCiAYUbZwE/6+oQh97CEPtblqR6wlW6Tg2rWeP2DYh9PWomX
+         6bk7P8MGoetF5Ec47BoRAy4DfFl7sXSHUR6R1aQpYtZrZcWpdmqbVThEc6HdbknqBHEl
+         gc4czceE+FIgulaB/7kio86lIFo1NRJP41TrXHZ3j4ANEtKnSe287cmh3WIcxarBcYaJ
+         zqSyyfqK2BbVouWcagGO7kMt459jN5RYWJVpzgtpt9P3q7+vRNqRMiz5Awx0DVlZP+gH
+         6UQrxCPdIJqolbe7MDYLg+Y/mNoAWZJqwyKFYayH/za8J57p+UokZkBjoPPem2qTwmB0
+         h1OQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796660013; x=1797264813;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Jnk5MC2Qr08yCliQ1KqhEKiVdANkcEBPh8h6v/kQSV8=;
+        b=COPHUILGrkWERkNr5UIGYEDRAQVts7Zy8Exs+T2NO0F3zoQJVrIVRhoiDyIckDOzMv
+         +IH0UhACMqYQnuorWsG8cE9arvtAovZNHML1rD9vmjMUBv0XqKgfXz9fZrAQJjkmJLgc
+         FJlFDVpr25odWJh77ShVMDgdOEHAX+Ic5lAz7V+msQoiLHA+M2p/u0XSBL4bznFUmQY5
+         uZRJQ/jWjR3KU3rRwFch6yCCvv7WTIC8+IYIsKDNddah40d7aBU6gHuHI32z/uSCXa/p
+         7D5OpdJelnuhlBqxm7SVDQosKlKMKgsppWouNuNQE3fmjzQuYR52G91pPElQSUlG6kB4
+         nBJA==
+X-Forwarded-Encrypted: i=1; AL+hErHmBGthxf+KpKVPebK5G9gW69aQRXaRop521qNXtsYw5DwO/zTkvto43eE/SICxyqwAqZfiYf8=@lists.linux.dev
+X-Gm-Message-State: APuU4Z+Dp+mJNEcLD0tJtWeKLMDZhfQr01VZ8EE3ZgHILMPysBldQTMl
+	NdFSgzgqJ+eePV0rCNLw2Tx/wE0mqRNsN8r3lXuGI9/Yig65e86LFRZbms0lE70pPp0=
+X-Gm-Gg: AZFdTZd5WawdCmtT6z37zR9elxYOqYXT2r88Trb70hRoQFDuqH+ogvW8MWaULzDHZTR
+	y6KEvteVrCdtmkljhQQcy1IRPt8qGttWCv5g1yMKC4v3FQ5TAt5PRSdWyqfh6ZjLOk6aZwcunOW
+	2wVhc+V+xGxe1hNBSACfrmyZdp3ADK+tZH0tu4324Io+SbO8HWRq54Bz1XtfOTx0pJvuz+Ri4Uq
+	To2sFZcttOCIrv/5MS256YObI9LmMcXMSrPBE07x4uUAnOgr/nVLSi0KHg0rzqzLASMkdUSXObW
+	SiNfZL1sfwxAz5RyH8pDTVPCidK/lIhy/Y7LRvOznB+gYeHj4UH6/412ltrfQBj4Qa+QTF7kdJh
+	KDzAXL7uCyvvlcARSZOKCU2JKN5qU2SyGXtlZAL1PrL2J4VtUdiuCTyIvqJYuEzkQOeCr6qPayl
+	9mcmlB8m6ptWzSO+ptR3Wj8amp8fQz2dxzrlSxV8JjI9+3XmZEaHUz0KfM9e6T6b76xj1nE6GBm
+	peygg0w07lYYel9o0CokUk2GIljWFp5TfppDmKRMVKMsVQhJsyFCQyLsb3ORk4BtI2H0nXJuSq4
+	jQrEdQY5sc1XpRj2h0lihJg=
+X-Received: by 2002:ac8:5cc8:0:b0:535:22e8:2fd3 with SMTP id d75a77b69052e-55e282568a1mr199551851cf.10.1796660013195;
+        Mon, 07 Dec 2026 08:13:33 -0800 (PST)
+Received: from ziepe.ca ([130.41.10.206])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921e057e490sm95177576d6.20.2026.12.07.08.13.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 08:13:32 -0800 (PST)
+Received: from jgg by wakko with local (Exim 4.97)
+	(envelope-from <jgg@ziepe.ca>)
+	id 1xabLH-00000000Lt8-3iuL;
+	Mon, 07 Dec 2026 12:13:31 -0400
+Date: Mon, 7 Dec 2026 12:13:31 -0400
+From: Jason Gunthorpe <jgg@ziepe.ca>
+To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
+Cc: Marek Szyprowski <m.szyprowski@samsung.com>, linux-coco@lists.linux.dev,
 	Andrew Morton <akpm@linux-foundation.org>,
 	Catalin Marinas <catalin.marinas@arm.com>,
-	Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>,
-	Joerg Roedel <joro@8bytes.org>,
-	Marc Zyngier <maz@kernel.org>,
+	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
+	Joerg Roedel <joro@8bytes.org>, Marc Zyngier <maz@kernel.org>,
 	Robin Murphy <robin.murphy@arm.com>,
 	Steven Price <steven.price@arm.com>,
 	Sumit Semwal <sumit.semwal@linaro.org>,
@@ -63,12 +105,10 @@ Cc: Marek Szyprowski <m.szyprowski@samsung.com>,
 	Kiryl Shutsemau <kas@kernel.org>,
 	Rick Edgecombe <rick.p.edgecombe@intel.com>,
 	Paolo Bonzini <pbonzini@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
 	Borislav Petkov <bp@alien8.de>,
 	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>,
-	Dexuan Cui <decui@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
 	Andy Lutomirski <luto@kernel.org>,
 	Peter Zijlstra <peterz@infradead.org>,
 	Alexander Gordeev <agordeev@linux.ibm.com>,
@@ -76,20 +116,19 @@ Cc: Marek Szyprowski <m.szyprowski@samsung.com>,
 	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
 	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
 	linaro-mm-sig@lists.linaro.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-media@vger.kernel.org, linux-mm@kvack.org,
-	kvmarm@lists.linux.dev, patches@lists.linux.dev
+	linux-arm-kernel@lists.infradead.org, linux-media@vger.kernel.org,
+	linux-mm@kvack.org, kvmarm@lists.linux.dev, patches@lists.linux.dev
 Subject: Re: [PATCH v11 15/23] dma-contiguous: Derive shared alignment from
  DMA attributes
-In-Reply-To: <20261207133015.GL1074888@ziepe.ca>
+Message-ID: <20261207161331.GO1074888@ziepe.ca>
 References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
  <CGME20261202095833eucas1p2ce446fc9ff49bb38124133a1604e4e2d@eucas1p2.samsung.com>
  <20261202095446.2029567-16-aneesh.kumar@kernel.org>
  <c70f20e8-ae51-490f-b85a-03dc73acb930@samsung.com>
- <20261203153644.GA1074888@ziepe.ca> <yq5aa4mhterq.fsf@kernel.org>
+ <20261203153644.GA1074888@ziepe.ca>
+ <yq5aa4mhterq.fsf@kernel.org>
  <20261207133015.GL1074888@ziepe.ca>
-Date: Mon, 07 Dec 2026 21:28:19 +0530
-Message-ID: <yq5a7bhlt750.fsf@kernel.org>
+ <yq5a7bhlt750.fsf@kernel.org>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -99,87 +138,39 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <yq5a7bhlt750.fsf@kernel.org>
 
-Jason Gunthorpe <jgg@ziepe.ca> writes:
+On Mon, Dec 07, 2026 at 09:28:19PM +0530, Aneesh Kumar K.V wrote:
 
-> On Mon, Dec 07, 2026 at 06:43:29PM +0530, Aneesh Kumar K.V wrote:
->> > This helper is quite close to what __dma_direct_alloc_pages() does, so
->> > perhaps there is some room for further sharing in this twisty maze of
->> > allocator paths we have :\
->> 
->> I can make that switch for the atomic pools. Backing memory successfully
->> added to a pool is never released, so we only need to remember whether
->> it came from CMA or alloc_cc_shared() locally, for pool expansion failure
->> cleanup.
->> 
->> For dma_direct_alloc(), the allocations are freed later. On release, CMA
->> backing needs its size rounded to the sharing granule, restored to
->> private state, and released to CMA. Buddy backing from alloc_cc_shared()
->> needs free_cc_shared(), which restores and releases the entire
->> allocation.
->> 
->> Even if we open-code free_cc_shared(), the backing sizes can differ. CMA
->> rounds to the sharing granule, while alloc_cc_shared() rounds further to
->> a power-of-two number of pages for the compound allocation.
->
-> Just like the normal allocator this should all be hidden inside CMA's
-> API and not leak out.
->
-> Since the CMA free takes a size it should also be able to compute the
-> matching rounding that the alloc did.
->
->> To use the same size when making either allocation private, we would
->> also need to round CMA allocations to that power-of-two size. Otherwise,
->> we still need to distinguish CMA from buddy backing before freeing it.
->
-> ? We already have dedicated free paths from CMA, you need just to
-> trigger a CC free in all these case.
->
+> If we replace the buddy fallback with alloc_cc_shared(), the shared
+> free path would conceptually become:
+> 
+> 	cma = find_cma_area_for_page(dev, page);
+> 	if (cma) {
+> 		if (cc_shared_round_size(size, &size))
+> 			return;
+> 
+> 		if (cc_make_private(page_address(page), size))
+> 			return;
+> 
+> 		cma_release(cma, page, size >> PAGE_SHIFT);
+> 	} else {
+> 		free_cc_shared(page_address(page));
+> 	}
+> 
+> Here, find_cma_area_for_page() determines whether the memory was
+> allocated from a CMA area, allowing us to compute the correct size for
+> cc_make_private() before calling cma_release().
 
-The current allocation path tries CMA:
+It should be cma_release_shared() and it should have the same API and
+do the find_cma_area_for_page() internally so you keep the same flow.
 
-	page = dma_alloc_contiguous(dev, size, gfp);
+Again the overall point was to move the manipulation of the
+shared/private into the allocator functions.
 
-and falls back to:
+Hacking shared/privates into the DMA API is only because we didn't
+make proper entry points for CMA.
 
-	va = alloc_pages_exact_nid(node, size, gfp);
-
-For shared memory, both use the same granule-rounded size. The free
-path can therefore make the memory private before identifying the
-backing:
-
-	dma_set_encrypted(dev, lm_addr, size);
-
-	if (cma_release(dev->cma_area, page, count))
-		return;
-
-	free_pages_exact(page_address(page), size);
-
-If we replace the buddy fallback with alloc_cc_shared(), the shared
-free path would conceptually become:
-
-	cma = find_cma_area_for_page(dev, page);
-	if (cma) {
-		if (cc_shared_round_size(size, &size))
-			return;
-
-		if (cc_make_private(page_address(page), size))
-			return;
-
-		cma_release(cma, page, size >> PAGE_SHIFT);
-	} else {
-		free_cc_shared(page_address(page));
-	}
-
-Here, find_cma_area_for_page() determines whether the memory was
-allocated from a CMA area, allowing us to compute the correct size for
-cc_make_private() before calling cma_release().
-
-The distinction I was trying to explain is that the current code
-identifies CMA backing by trying cma_release() after making the memory
-private. With the shared allocator, we need to identify the backing
-before that transition: CMA uses the granule-rounded size, while
-free_cc_shared() restores and frees the entire compound allocation.
-
--aneesh
+Jason
