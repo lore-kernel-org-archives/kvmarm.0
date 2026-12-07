@@ -1,121 +1,120 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796665404;
-	b=sMlFG7n03XLWu2lhxLglb7E5GHPugYTebhoesMYWn7WNwVIHUvTYxJotkcFqBdJAed65
-	 PlTS/oVQYP9osY3Q0cIvEn4RSeWNC73isyGDUJFuFMSCQ1HAVZIN7mcHpI+czrXLjpUOm
-	 SUpo6ky8yeAmYmKZyLLyVdo112yhLkoItqnT22+p06PnDHxWxStjcBF2KNH7ySkx/v2wE
-	 uyrrNPscEEAxC8K5H1PnQwuXw6QF4cXKxrRkEUmym+2/jE+USJuHjh0JwuYe2BcFurxL0
-	 AZis+tYrnt5JBYb2DfugSZVeDphvFMYQ+nn3yvRelznkS31j8+EsabEeoeiCq6/TSTA==
+	t=1796665739;
+	b=ISK0KdzQHuV3ogE+G1Eajg/Q/vYW8htdg+9kB/OUqRMEGopsywZdWJM7MWqOPVYDGbsN
+	 5DYpjo+UTDwVHPMSNroKitj0quRs2UkIglCqo05IV6THzYGEV/x8RhVGib0d8Ni53POmj
+	 YZXsSJ7pREOuDRzu0ywRdS5Vuu8TzrM5l3Epw6fcXmkkyaw2DMusMqB5sJFBdoZ/NW2/Z
+	 WfiPKNGYH2qidbWVDwFuOSsG71c8gTAdRvziKHdjM+y0PDjm8h3aYlLG4Va3TAGoGbFRF
+	 mrHQZNi5WvhtzhzGhmoZB2yEUg4MTwpWBrwosCHBVLh2yMA4/LowsrZ1LEBS7GjRoTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796665404;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796665739;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
 	 To:Cc:Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=AfTd8jxpDMwfBWhKI2zChsbtyoWbZpjTxTl9VIkvbZk=;
-	b=ih2dilol+MQtSQrbOjhF8n58JOCcPCC3F8F0WPtZNsgQEwzbu9zlx+SeDNS/+iCVjjh0
-	 xtWMBZpljI+IVB/902ljzje8SKi+4Ch+t3LhaffZXsniVMO2wHuOuv5c3Y9+QGHD6164o
-	 ciQ4gsXT9Mxy1xXfyRYS8D/RSngkG/zEG84N/oqIBFMSMOQk8YF/NYXdX8CKcQ5H0k1oj
-	 snBqAF9/LtCJPxJfOWnPIRdILHvzVSSQHCux44r2ORLde1tMsKnrZv/3zZhFWeBWMukX2
-	 t7SlSdHTE9lTh/t6r4yYSl02EWmRxjAb2oSplBaqjF0NG8O5nnaV94etm2pyBddmnvA==
+	bh=8vkKxS8/Z/m6RWwc6XRBmOi4flkG8sHiFxl02EG2+VM=;
+	b=IzR351nE7m0zIr00uW5I5nYDFbG5/cOKYpkSzNkfWXh6cTyQGltF+COQlwdMbF3PeYwk
+	 rYBrv+p8RYhmtHLrFIfKMh1GOvog4Ir1NTiUQ/LJw1JMKbFheYS3Ou/SKUiGQGmnrMvTs
+	 PxO0VhFANo0aSlngEXj6ylheFGNYmuTES2AJrmpii7w29Bk7CArNEcizQa2YTbcgADE9l
+	 gA5iM2Exko6a0OuhdVmXI8p9QvTrkOKGeygDGoMbXr6wuhdjNIdscGDzapJcU3WYGCgVR
+	 JEcWtzedXuiK/9pZJtrF76WMdM2EPFNM3pGMyeWEnXBf3w97d36UTcZ/EaXXl/WrXjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=KgUdczsR;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fDQwy2br;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=E3zHSQPw;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=hhqXqBZy;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFD2B606A333
-	for <kvmarm@lists.linux.dev>; Mon,  7 Dec 2026 17:43:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFD2B606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E2A7606A32F
+	for <kvmarm@lists.linux.dev>; Mon,  7 Dec 2026 17:48:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E2A7606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=KgUdczsR;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fDQwy2br
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7GVv0l887499
-	for <kvmarm@lists.linux.dev>; Mon, 7 Dec 2026 17:43:23 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=E3zHSQPw;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=hhqXqBZy
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7GVTTf062436
+	for <kvmarm@lists.linux.dev>; Mon, 7 Dec 2026 17:48:58 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	AfTd8jxpDMwfBWhKI2zChsbtyoWbZpjTxTl9VIkvbZk=; b=KgUdczsRABA589fm
-	UeP2OWr2LQep9aNTuEO/6lkxpOnnYt3d8bCYK2LVTdcxS6MjiVmYyPcXGZ1wlTN4
-	/yOeyMukmoUpr1vcQ8REOdGVwG7PLr1y7ltDrOZiePEReHEC6Ut6UkqS3AsGk1Kk
-	NLM0uLS1Wl0uPqZrW6grPKGSlNP5kOy7PKXWcYKT5J4VBO0ngjQN4+cqXOpcaOLy
-	7FsxVO4Xp2FwgR921+6trNvCRULm6g9wM/NXGrPvvDUqovpIEILh9NZLq0xG9vI/
-	NGRAvNCA6mgmo6WiiMf3qTIJqI8qcX48NlG/C6sTAZcwZ/2kXl33HTh5LWwE6kJ1
-	DcGqNw==
-Received: from mail-dl1-f71.google.com (mail-dl1-f71.google.com [74.125.82.71])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jdst8j6ty-1
+	8vkKxS8/Z/m6RWwc6XRBmOi4flkG8sHiFxl02EG2+VM=; b=E3zHSQPw7R27L1VG
+	x+++mTvNuONo012TCIMsH0OvTkh+MjSTQmFjn9qbYKcNRmDNkiSBMIHPv+qfZn6n
+	dyl+krukd7yHCaXGguWyULCzVhrOqhqKH2J6nBZM3HX7p2YjU4ocfIgIAHUBeqbu
+	0/gvAKaXgQj50Y9wpiwa2GpmiZ4O9kZO7qAaN3Gk0Jn3yMJJfD979EOwEZ8bpdV7
+	W1gbbo89FltX0OOdnqE0JChBZoG2WZqO9ICcELiQVzm/z7/SZZTJSZyv308HkxIG
+	hzBxM3NNW3TldX2bfdgB37vfRgv2wuJ8Aj57r4GwBynDwn/De5Vz9tZbInfgy0sv
+	0unScg==
+Received: from mail-ot1-f70.google.com (mail-ot1-f70.google.com [209.85.210.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jdunh1unp-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <kvmarm@lists.linux.dev>; Mon, 07 Dec 2026 17:43:22 +0000 (GMT)
-Received: by mail-dl1-f71.google.com with SMTP id a92af1059eb24-1b5d5fa8e99so10367590c88.1
-        for <kvmarm@lists.linux.dev>; Mon, 07 Dec 2026 09:43:22 -0800 (PST)
+	for <kvmarm@lists.linux.dev>; Mon, 07 Dec 2026 17:48:58 +0000 (GMT)
+Received: by mail-ot1-f70.google.com with SMTP id 46e09a7af769-862ad1e3959so2390058a34.2
+        for <kvmarm@lists.linux.dev>; Mon, 07 Dec 2026 09:48:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796665402; x=1797270202; darn=lists.linux.dev;
+        d=oss.qualcomm.com; s=google; t=1796665737; x=1797270537; darn=lists.linux.dev;
         h=content-transfer-encoding:content-type:mime-version:organization
          :references:in-reply-to:message-id:subject:cc:to:from:date:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=AfTd8jxpDMwfBWhKI2zChsbtyoWbZpjTxTl9VIkvbZk=;
-        b=fDQwy2brXdPRLXlZThRHxf9YCgs/tNgVfyzpkrSmVupKHqfv0UPoNdfgrT6dRob+q+
-         8UPF33yaDfUvLDbW1oAaRF/iemGcY/nLLQ/IPaWxK5nIRIH9232N5A3IHysUTgrC5cJX
-         MyYMs4DmeJBe3jlPGX2ZxaRYct5QI0gwXUP8Nd6xzIWA66tVwc2qN47eQXfrABrxmc/J
-         V1zdzCZFmBHGIgBpdhYzyRUDrqImk69vaKDYUze7Y09AigFddCPdhuJVDtRA7yvxppr9
-         mLfzIjqGDxOuY2i09d1rvW6DyoJ/sfu2I9H5MpmGu0yFr204nz2244Ct1khLdgHtK2vq
-         zgzA==
+        bh=8vkKxS8/Z/m6RWwc6XRBmOi4flkG8sHiFxl02EG2+VM=;
+        b=hhqXqBZyismud0tAf70f3YREShdrgglVWgGgSKvvUP5Oc3CmC/38KnAQkXK+IV0raz
+         hFEPYCRRGEZ++DJ5EUMzMjsVPhTk+YJMpVy8OvgjCRGl7NEHwrGp2qWYI7ShOIn8QAkl
+         6rcyeUh6iI6A+nc2QvX223nBP43xecQZycbaiwrAE45bqNI/q/21Z6mJd0UUudxbdd0y
+         0J/VLzNuCJbyRHsM926z7qc/TCrjG4mjx5U78k82cJ7Vn9a9Z4lMv03NH6egPPPiId1N
+         OJRkXciT/25mlWbuY6irNm7KgcXCaQkYGYNSAwsjkzPFRhZZlv1ZGOeaFHV3laGsvF83
+         cl9A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796665402; x=1797270202;
+        d=1e100.net; s=20260707; t=1796665737; x=1797270537;
         h=content-transfer-encoding:content-type:mime-version:organization
          :references:in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=AfTd8jxpDMwfBWhKI2zChsbtyoWbZpjTxTl9VIkvbZk=;
-        b=j14jbltcj5eo47e92/qAU1ccefq1GxQKpZTi/yF/j+recN+1hUjfWVTQZkhIgN/mTI
-         027utYq+1VY5q4TRrmmCDbm/2t77EUlWbjndrMAI6z3uL60OJyhjgvPX4tbblBEHowzw
-         jG6bCWPO61E/dcW+W9DnbO3lnRq69qTBjrV8JvJsG9oh/pz621FnoeYEHiN1G5b7ZC1H
-         TvrUFrEgOBKc55u5CXrqmi7pm0FhMekmSjJUyDBsrL32NGk9XinewDxJ2XFpambyhyRu
-         +Bp4i3wCrCbmaayYAaVMjqhJ4azmomb/ZAgxDmhTeQqrVfpIRBfJSBmuGRfso/qTH77O
-         DQXA==
-X-Forwarded-Encrypted: i=1; AL+hErHKU/Q17sX4VBbf8zqc6FZyjKcQjW805bKAaHUuJtKDHuQEbfqdppXufoP50Ofh1lzAumCQUyg=@lists.linux.dev
-X-Gm-Message-State: APuU4Z/0EWL42fE9ZpgJrloId78/Q6nWflOdLRNugPGwUIzFIm1YyMKf
-	4knjZN3XrW3Lx0HE6ovju1rd2eBcl3UfsqLi6hDpqbMi0G0FejgVxtfx6Ojd6jpphUrpHjWH1G+
-	Qt6vjNIbZCtKJ9gkiQIY3Xu5uNsQeFggj3TxU4JlMPjYXIKnp/zgmtF47SU0=
-X-Gm-Gg: AZFdTZdzAC2mYTcIVcbrr/Ex3AKMTIxYKrh6Q1FnwGeplUOuOOL/gZFBTX7o7kHOTSA
-	Yfp+KsXKtEP6woQXwYu+N1DdtJPFIMSLY7Q3SpUclG/7F9Yfpu1xLoiw5+nw8Sp2hlH8CSNWcrm
-	4adttjctLLpnDPgvZREqvPIApQ+1H9FdTu8d/l1PiKzYz1nuVOVlpIdT9So/ED6AKxdS3ssrT7X
-	y0Xav86qZpR0wgw0+lXLvi3D6WYnNpH08FJV2v+BdxYTjONScyGy8mBWiBEotYe8k/jY8VUCz8B
-	9ecrn3xN/NZIpWBiQqfeFYSQsL/QtDO2+i3FtX6DUHHbQ2Xve+yQ2/Tui3W/9ts3wwHqZrdHMpR
-	PxVKTC+JcH2h20OsOqO7zQPN5t3RBVnFsLh12V+HuJcdaJxdf9Yr30gj4n56qVw7GH8pGEGFy
-X-Received: by 2002:a05:7022:6628:b0:14d:cb67:afc4 with SMTP id a92af1059eb24-1b5d71249d2mr19647567c88.41.1796665402046;
-        Mon, 07 Dec 2026 09:43:22 -0800 (PST)
-X-Received: by 2002:a05:7022:6628:b0:14d:cb67:afc4 with SMTP id a92af1059eb24-1b5d71249d2mr19647511c88.41.1796665401492;
-        Mon, 07 Dec 2026 09:43:21 -0800 (PST)
+        bh=8vkKxS8/Z/m6RWwc6XRBmOi4flkG8sHiFxl02EG2+VM=;
+        b=Oodi+cujPY/6cu9JLVw1c73ZFPPEQFUPEq7WyRpjtrg3nx1QU1c/O5iBJXJhEDpg0C
+         GCSgLU6/euEKNeywL2cO6WW4eNgmQ9fykKlxTxl0IvcJPvj1x4/JhZnOV8x/nFXOzut6
+         gxgwENGaj/CtkkRgV2gDCndAdtkgTN6Uz8XB+sXzMDUx2cTBcAyWCqq4EHkrHpn4zQbU
+         MMtsWsXHz0l/Ib7tKQo5cSlszj42Oe8nP7FLFZB5JXpUEiEN9l5+mH3fRTgP1A6gFjTv
+         ImABGqek08YCxQwSRmXZyyXpQREbL32Nh1+7CQoAXr9HzJBd8uCXYV96NZhdinSrT1Lu
+         UkzQ==
+X-Forwarded-Encrypted: i=1; AL+hErEVkaA2eRCDbM+aC+PUooaPzaJKflvStyZsu80Ml8VoXQeCCexE/kj9+rQwiESHPShz5A1en5o=@lists.linux.dev
+X-Gm-Message-State: APuU4Z8NIBUjBmRtKXdt+CoBB5X/aR1S6v/JHYcEu38BMQ59kw/NGBsC
+	YNaG0iYIBxKdXo49M1Kke2Tk3iwGBLhuRnpjwYnXrDaND6mx1w5xlx7Fmlp5gg/idUIC1ulKHsM
+	OoD5HG972vlONhBBaBANeiNmyl3V+S4LNQJ7qiVben1Hap2JPE7IbTx5Q4SI=
+X-Gm-Gg: AZFdTZdm0OW3saSJ+Ei5C/Bg46O2/Ti/rbXN8Nq+ZNvZ6vvO9d54j83HPulx6j/W8wv
+	dJSHFulBLmZiFPWiVnDTrd/kN3dFdlfc7RiHe71r1LmI/Wxg8am9sui32lYAcJ5bV1p+XLwgyhO
+	5ZNxkMHM6NVqmSb2CQlV/Ps4m4WGyMV3jbzFS+0VLDwcTkOAuZ7VnExQgRVgVw9PaqQzOP4kl7Q
+	r4naD24KdnKnVyzacW52KuEl3aHLD+P641IAYPB6kWd64STqQnEIE4uf+eS5P4pB06i6GEBKPoS
+	M/8lkjPPRi+Hsw+ozs7ypS5GM4RcyCyyn2XHv5625BgIH/hUDfK1wMu7ykX3LbTaIFtPzt9vSu2
+	GAYFkBFtjozHzOouObFyPyV9fO17IXUUFqBDRBiHMNcQqvjuYiXvzRSU1hcYGDw0+wMinfgbx
+X-Received: by 2002:a05:6820:a297:10b0:71b:e304:1cd5 with SMTP id 006d021491bc7-71bf22e9beamr5661978eaf.88.1796665737455;
+        Mon, 07 Dec 2026 09:48:57 -0800 (PST)
+X-Received: by 2002:a05:6820:a297:10b0:71b:e304:1cd5 with SMTP id 006d021491bc7-71bf22e9beamr5661926eaf.88.1796665736869;
+        Mon, 07 Dec 2026 09:48:56 -0800 (PST)
 Received: from localhost ([50.35.35.18])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d64706d3sm36399474c88.13.2026.12.07.09.43.19
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71bef0ccbd5sm10580814eaf.5.2026.12.07.09.48.53
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 09:43:21 -0800 (PST)
-Date: Mon, 7 Dec 2026 09:43:17 -0800
+        Mon, 07 Dec 2026 09:48:56 -0800 (PST)
+Date: Mon, 7 Dec 2026 09:48:52 -0800
 From: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 To: Steven Price <steven.price@arm.com>
 Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev,
-        Suzuki K Poulose
- <suzuki.poulose@arm.com>,
-        Catalin Marinas <catalin.marinas@arm.com>,
-        Marc
- Zyngier <maz@kernel.org>, Will Deacon <will@kernel.org>,
-        James Morse
- <james.morse@arm.com>,
-        Oliver Upton <oliver.upton@linux.dev>,
-        Zenghui Yu
- <yuzenghui@huawei.com>,
+        Catalin Marinas
+ <catalin.marinas@arm.com>,
+        Marc Zyngier <maz@kernel.org>, Will Deacon
+ <will@kernel.org>,
+        James Morse <james.morse@arm.com>,
+        Oliver Upton
+ <oliver.upton@linux.dev>,
+        Suzuki K Poulose <suzuki.poulose@arm.com>,
+        Zenghui Yu <yuzenghui@huawei.com>,
         linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
         Joey Gouly <joey.gouly@arm.com>,
         Alexandru
@@ -137,12 +136,12 @@ Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev,
         Kohei Enju
  <enju.kohei@fujitsu.com>,
         Fuad Tabba <fuad.tabba@linux.dev>
-Subject: Re: [PATCH v6 02/11] KVM: arm64: Pass range filter to
- stage2_unmap_range
-Message-ID: <20261207094317.0000472c@oss.qualcomm.com>
-In-Reply-To: <20261204115725.45272-3-steven.price@arm.com>
+Subject: Re: [PATCH v6 03/11] KVM: arm64: Dispatch stage-2 destruction by VM
+ flavor
+Message-ID: <20261207094852.00004788@oss.qualcomm.com>
+In-Reply-To: <20261204115725.45272-4-steven.price@arm.com>
 References: <20261204115725.45272-1-steven.price@arm.com>
-	<20261204115725.45272-3-steven.price@arm.com>
+	<20261204115725.45272-4-steven.price@arm.com>
 Organization: Qualcomm
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.51; x86_64-w64-mingw32)
 X-Mailing-List: kvmarm@lists.linux.dev
@@ -156,167 +155,45 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA2MCBTYWx0ZWRfX39VtOWr6UI4n
- iK8HfA9G+ufsspXlQ12KiqsEHlrW0SpCn79SA59b4X6S2yMMp7v2GkKkgeer2wZzYA16srG9CYT
- tWjmyB9Am4+u9Rp/ggbAUjq+w/xXKUQ=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA2MCBTYWx0ZWRfX2QJAMFbqQVIe
- HUix+AQZdJauzgQQm/YDTvx80RVyquLquBmDEbeaA699wUyj1cuB4SUCpvgdX4VMRe1cxbIb0Ga
- 6Z3at0xviI3q2wwqn0A099QNylj5JKhvT7xd6AB4O2EgUszqNgBcAUIvgPGfZZIAznlYBHPzC4R
- Fbp29mjZq0JFR5Q0iATB2sZp3I+6W4TPgiK5hAQf9rqt/sXa0Ar64aSogymcO+wZXL1YHSqJbR9
- MD5g4HfMrJgYPqvEim2HX2dVlqyC5Ms5MOIpAuh44AgInIyd46yUddelD4RKLDXlf5cWXwnlKZv
- 01YDi7KFvBQkiINXs2dejrAau3rq5cJI7+68Howpqwnj7SntWKn7EETKWaQ3jUscNrs4Cxaxrlz
- dBcd92aR12q2a7/wDjqrkb6VzeoVAaDeXi4z1/US4liCzJiql1nIXiLdhAsoEXALtaFQth1aq/m
- InkDhqQpTXAXpz5eLjQ==
-X-Proofpoint-GUID: YdPhJdUg6dEHVbuuv8RbbEA60FMXmBhk
-X-Authority-Analysis: v=2.4 cv=Mt/HeGae c=1 sm=1 tr=0 ts=6b16f03a cx=c_pps
- a=JYo30EpNSr/tUYqK9jHPoA==:117 a=ucCbU8Wrat84Z2cCMeoi0g==:17
+X-Proofpoint-GUID: YZC5RHiTz5kK5QwXWqt0ljsECYRn3ZDy
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA2MCBTYWx0ZWRfXx/nksD8NLCM7
+ /eE17sxKK/FQ6RqV21QlZf6xCF4z/qMBER8BD6fVvXODvizunDWmTgJu/r/ah+x1qNk1sckkJ0p
+ PoiYUb0i7xL5XKjSBYenJt/34RmVtMs=
+X-Authority-Analysis: v=2.4 cv=QeTzLcbv c=1 sm=1 tr=0 ts=6b16f18a cx=c_pps
+ a=7uPEO8VhqeOX8vTJ3z8K6Q==:117 a=ucCbU8Wrat84Z2cCMeoi0g==:17
  a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=7CQSdrXTAAAA:8 a=EUspDBNiAAAA:8 a=EVoZ0LkqcxtRmrcllzEA:9 a=CjuIK1q_8ugA:10
- a=Fk4IpSoW4aLDllm1B1p-:22 a=a-qgeE7W1pNrGK8U0ZQC:22
-X-Proofpoint-ORIG-GUID: YdPhJdUg6dEHVbuuv8RbbEA60FMXmBhk
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
+ a=7CQSdrXTAAAA:8 a=EUspDBNiAAAA:8 a=6sauSU7HKS4tPATi3bIA:9 a=CjuIK1q_8ugA:10
+ a=EXS-LbY8YePsIyqnH6vw:22 a=a-qgeE7W1pNrGK8U0ZQC:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA2MCBTYWx0ZWRfXzX1BA68VISEq
+ u7NvlKelmDrtxiMeX3ewgBR0h0l3UrMLdkkrdFVMfWPxf4LS9KN807UEs8rzoXz6R2k5vhvWqCA
+ fHzpf+M5AsBrD2kn9PxnfP7+vnmQhnYozqxHzURrA6/3wSgg6AMm4VeLP7+0U2Q121qpawoWx0G
+ f216U2iFrxAECwYMBSmt37zTjIZNlzY6GxMA+H0cJpLva0dxfkEDsIzETVwrrWboXaBjqA/dJ0k
+ /maVwsfwkZjZn76O+zdhCK0+JXW8ote6pFAgyaN/4kb938AYheTujnMl/FItl56jSv5vb1zZ0WF
+ 2IAfrTAqZU7ENk6lc8/oPpgxp0bRE+KeCP8wgPIvt0V1572qHBl9jDsF67WKAOcVY43EqgS8TJa
+ J87nul3PJEL6IVrrrrU3xTX3L8Rn0XUgnrLg+8gQREbrlcom1Kv2G9UX93/HObsJc8uIem80cVe
+ bzi5Ev9JiT3x1hvKrlA==
+X-Proofpoint-ORIG-GUID: YZC5RHiTz5kK5QwXWqt0ljsECYRn3ZDy
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-07_03,2026-12-07_02,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 malwarescore=0 impostorscore=0 adultscore=0 suspectscore=0
- bulkscore=0 lowpriorityscore=0 clxscore=1015 priorityscore=1501 phishscore=0
+ clxscore=1015 suspectscore=0 malwarescore=0 lowpriorityscore=0 adultscore=0
+ priorityscore=1501 impostorscore=0 phishscore=0 spamscore=0 bulkscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070060
 
-On Fri,  4 Dec 2026 11:57:09 +0000
+On Fri,  4 Dec 2026 11:57:10 +0000
 Steven Price <steven.price@arm.com> wrote:
 
-> From: Suzuki K Poulose <suzuki.poulose@arm.com>
+> Select the stage-2 destruction functions through the VM's stage-2
+> operations. This keeps the native and pKVM paths explicit and lets a
+> Realm provide its own destruction callback when Realm stage-2
+> operations are registered.
 > 
-> With the introduction of private memory support, we need to
-> handle invalidation requests with filters for a given type.
-> Pass the range filter down to the stage-2 unmap operation.
-
-Very short commit message wrap. Convention is somewhere near 75 chars
-(some go for 72, but not 60!)
-
-Personally I always find the boolean operations on enum values passed
-as parameters ugly but it is valid C and used a bit in the kernel so
-I guess one more case isn't too bad.
-
-Meh, not my code to maintain, so I'm not that fussed.
+> Reviewed-by: Suzuki K Poulose <suzuki.poulose@arm.com>
+> Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
+> Signed-off-by: Steven Price <steven.price@arm.com>
+Seems like a reasonable refactor to me.
 
 Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-
-> 
-> Signed-off-by: Suzuki K Poulose <suzuki.poulose@arm.com>
-> Signed-off-by: Steven Price <steven.price@arm.com>
-> Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
-> ---
->  arch/arm64/include/asm/kvm_host.h |  4 +++-
->  arch/arm64/kvm/mmu.c              | 31 +++++++++++++++++++++++--------
->  2 files changed, 26 insertions(+), 9 deletions(-)
-> 
-> diff --git a/arch/arm64/include/asm/kvm_host.h b/arch/arm64/include/asm/kvm_host.h
-> index 8438251e1d1b..9d6258b213d1 100644
-> --- a/arch/arm64/include/asm/kvm_host.h
-> +++ b/arch/arm64/include/asm/kvm_host.h
-> @@ -233,6 +233,7 @@ struct kvm_vcpu_ops {
->  };
->  
->  struct kvm_gfn_range;
-> +enum kvm_gfn_range_filter;
->  struct kvm_s2_fault_desc;
->  
->  struct kvm_vm_s2_ops {
-> @@ -243,7 +244,8 @@ struct kvm_vm_s2_ops {
->  					  u64 nr_pages);
->  	void (*vm_stage2_unmap_range)(struct kvm_s2_mmu *mmu,
->  				      phys_addr_t start, u64 size,
-> -				      bool may_block);
-> +				      bool may_block,
-> +				      enum kvm_gfn_range_filter filter);
->  	int (*vm_mem_abort)(const struct kvm_s2_fault_desc *s2fd);
->  };
->  
-> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
-> index 7ebc8959d6fd..1c72c7a622b3 100644
-> --- a/arch/arm64/kvm/mmu.c
-> +++ b/arch/arm64/kvm/mmu.c
-> @@ -324,7 +324,8 @@ static int kvm_pgtable_stage2_unmap_tracked(struct kvm_pgtable *pgt,
->  
->  static void kvm_vm_stage2_unmap_range(struct kvm_s2_mmu *mmu,
->  				      phys_addr_t start,
-> -				      u64 size, bool may_block)
-> +				      u64 size, bool may_block,
-> +				      enum kvm_gfn_range_filter filter)
->  {
->  	struct kvm *kvm = kvm_s2_mmu_to_kvm(mmu);
->  	int (*fn)(struct kvm_pgtable *, u64, u64);
-> @@ -339,14 +340,16 @@ static void kvm_vm_stage2_unmap_range(struct kvm_s2_mmu *mmu,
->  
->  static void pkvm_stage2_unmap_range(struct kvm_s2_mmu *mmu,
->  				    phys_addr_t start,
-> -				    u64 size, bool may_block)
-> +				    u64 size, bool may_block,
-> +				    enum kvm_gfn_range_filter filter)
->  {
->  	WARN_ON(stage2_apply_range(mmu, start, start + size,
->  				   pkvm_pgtable_stage2_unmap, may_block));
->  }
->  
->  static void no_stage2_unmap_range(struct kvm_s2_mmu *mmu,
-> -				  phys_addr_t start, u64 size, bool may_block)
-> +				  phys_addr_t start, u64 size, bool may_block,
-> +				  enum kvm_gfn_range_filter filter)
->  {
->  }
->  
-> @@ -388,25 +391,36 @@ static int kvm_pgtable_stage2_unmap_tracked(struct kvm_pgtable *pgt, u64 addr, u
->  }
->  
->  /**
-> - * kvm_stage2_unmap_range -- Clear stage2 page table entries to unmap a range
-> + * kvm_stage2_unmap_range_filter -- Clear stage2 page table entries to unmap a
-> + * range
->   * @mmu:   The KVM stage-2 MMU pointer
->   * @start: The intermediate physical base address of the range to unmap
->   * @size:  The size of the area to unmap
->   * @may_block: Whether or not we are permitted to block
-> + * @filter: Filter for the ipa range (private and/or shared)
->   *
->   * Clear a range of stage-2 mappings, lowering the various ref-counts.  Must
->   * be called while holding mmu_lock otherwise another faulting VCPU may
->   * come in and mess with things behind our backs.
->   */
-> -void kvm_stage2_unmap_range(struct kvm_s2_mmu *mmu, phys_addr_t start,
-> -			    u64 size, bool may_block)
-> +static void kvm_stage2_unmap_range_filter(struct kvm_s2_mmu *mmu, phys_addr_t start,
-> +					  u64 size, bool may_block,
-> +					  enum kvm_gfn_range_filter filter)
->  {
->  	struct kvm *kvm = kvm_s2_mmu_to_kvm(mmu);
->  
->  	lockdep_assert_held_write(&kvm->mmu_lock);
->  	WARN_ON(size & ~PAGE_MASK);
->  
-> -	kvm->arch.vm_s2_ops->vm_stage2_unmap_range(mmu, start, size, may_block);
-> +	kvm->arch.vm_s2_ops->vm_stage2_unmap_range(mmu, start, size,
-> +						   may_block, filter);
-> +}
-> +
-> +void kvm_stage2_unmap_range(struct kvm_s2_mmu *mmu, phys_addr_t start,
-> +			    u64 size, bool may_block)
-> +{
-> +	kvm_stage2_unmap_range_filter(mmu, start, size, may_block,
-> +				      KVM_FILTER_PRIVATE | KVM_FILTER_SHARED);
->  }
->  
->  void kvm_stage2_flush_range(struct kvm_s2_mmu *mmu, phys_addr_t addr, phys_addr_t end)
-> @@ -2597,7 +2611,8 @@ bool kvm_unmap_gfn_range(struct kvm *kvm, struct kvm_gfn_range *range)
->  	if (!kvm->arch.mmu.pgt)
->  		return false;
->  
-> -	kvm_stage2_unmap_range(&kvm->arch.mmu, gpa, size, may_block);
-> +	kvm_stage2_unmap_range_filter(&kvm->arch.mmu, gpa, size, may_block,
-> +				      range->attr_filter);
->  	kvm_nested_unmap_cipa_range(kvm, gpa, size, may_block);
->  
->  	return false;
-
