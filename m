@@ -1,72 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796652581;
-	b=racdnJKxOkoREBuIbhNy0hVjoiiB1r90M4ApXoFfD+BMznl8q8WEYFhXDV1mbPGmz2Ws
-	 qyfFwUI0paQksE946ATM139kKejjsfEa+CRx5AvKZ8ycEn63EQUC6XOQ7HltipTI4F8bF
-	 8oynDeRjSK+rQwjuwgmw9F0507779P+jr6xXAnzziTAQKUFVOIBw+S0zPgexVuNVMlvW9
-	 3ongP2fY6eTGquLzv06fToTBGD6ji7L8P6KEM70qxV26eXz+dVc+eCGfScf0zq8iG2h99
-	 2WhcXuJOhvPg4BKZTtkeG5P517pREyQw0/h2KLFvR6mX6GCCmSS65nLiHSfLn0C4fVg==
+	t=1796653750;
+	b=ld1afEZ1OmTrim1pCrL3Fl4idc7wa7sAj+/JmaWOVX9lcN2uBm/7S+CHAhafQEg71MJf
+	 4LAwv5HI5jz2j4GWBzaBVudenB4HpUQ21Mr2qmm2+LR2ZwYAjngddSBf2GP71Qb9ejV+x
+	 3+T8cCr9HOpucKt0TIppWOo6iO0EwO2/qYHp88OdXTBiH4g/lTDxL7AuYT7+qyDrlY6YV
+	 fusUL9fAr6Ikn7PEk9hzwOfEC0MeVb8gz03ct/YOJU4TLSNfDbTsR0jNx+PTchrP4qu+6
+	 n3quiMiaMMbyTqSwjt3z7WVD5c2O6ucqkq+GmiddFt8mIYmXJOG/9yAcRScMM82OO7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796652581;
-	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
-	 X-SA-Exim-Scanned;
-	bh=JhU8Hrfka6fMZi0e+3XsHa1DL9q3WKzCDWrXOBPYVMw=;
-	b=XHAfE5cBXXhHFwlAuaKNg637iAFiSr7YLwbDPsx+/8pBfk3byClVheKRyKUs71evOaNt
-	 joWO7N5+8cD9fXCf95jjvCRZd7kQ7O93orJ5XKar33I6MaGb1ouza9zRuLB/fwyd1YndA
-	 P3YBEEJxys0ToQGuj2HzoNkrG2KQ58DGHf0F8iOC58uRQDErWPGFuN8Vvfp1FMBHhbv+z
-	 lE+W9qLgcixtalyzuLl2Ah25/8WSy99jMXJ2PvZrwiwEO3NZ/AKXllyuJIWqM8d/EmNKa
-	 8PqB7JIAVMoKfaiHQE0hhWeZUBbBw7Gn/s65A54vSnL5ikdSZ6toKm2tROT2Vhc5l4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796653750;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=o3nd8AGoGCU3YEg8XuSa7zzeQonzSkBa30P9tEaLmJ0=;
+	b=V/dejf3UbzvBkgdmFzaMBVb6Pm+2bFPXypO01XoyWd7pO73zOzUXtQUxZtWgq08qjRzk
+	 Xk0N5iSQ74f2/C0aDJdOK8CpAgqOZQKGl2h/0I+c1dPzMry8rQc1YsHaZPVBnYPYsyIzX
+	 hJp3S7oBMTUR3yQhQJt54DOSGVPFn0F16BwSE5SMDkfseZBuyv0v6rrUDPcL0399iJUr/
+	 qmjYHmu0eo8JkfzZWV0Qh6QYpg4cUjHtq4bvSn5ywuh2tIic6tr4oxBWuZ1MHHsBHA1ow
+	 6V/LKzwIQ789oRBLx00S9jtOfxZxe/8Z88oSyZ08GCTiqgJSUSi6KiycdQ0wn17mNHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mCs0sOGe;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6C33606A31D;
-	Mon,  7 Dec 2026 14:09:41 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=k3oGS23J;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D4967606A322
+	for <kvmarm@lists.linux.dev>; Mon,  7 Dec 2026 14:29:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4967606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mCs0sOGe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4113F1F00936;
-	Mon,  7 Dec 2026 14:09:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796652581;
-	bh=JhU8Hrfka6fMZi0e+3XsHa1DL9q3WKzCDWrXOBPYVMw=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=mCs0sOGeqKWW8vrNhbXfCoHRtpR5PCw1yWAxFhWGy5NeJhoJykQxXdWmqKK05+eDu
-	 iLDursRSJ8pyXLCU7qvGNFrALu/Eo+tZZYxfO8qC/ZmLev25B4YGKrddPzfc0AYA0K
-	 0FhQRCeqqbjhyRcfHJLJnsbtiLruTG1yZv/5qNvDf71E8/HZlDEIfOgvYF5za0f9aj
-	 /GwDyGaSQ2Kk4nTo82GcBlMVIPDNOtaTBqzrn/KC8xZQfkWF1OEB8P1rSGzqLbMxvI
-	 voCh3OkSi6DfDUcqpa57C6dQsnbXzYcftxWxQ7wXraDyY6cY1p9B8usvLvumMPDzX5
-	 XPeRsddGO1DBg==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xaZPO-00000008BJR-45lD;
-	Mon, 07 Dec 2026 14:09:39 +0000
-Date: Mon, 07 Dec 2026 14:09:38 +0000
-Message-ID: <86cxrdw5b1.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Dan Carpenter <dan@pereq.eu>
-Cc: Oliver Upton <oupton@kernel.org>,	Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,	Zenghui Yu
- <yuzenghui@huawei.com>,	Catalin Marinas <catalin.marinas@arm.com>,	Will
- Deacon <will@kernel.org>,	Mark Rutland <mark.rutland@arm.com>,	Karthik
- Bhargavan <karthik@pereq.eu>,	=?UTF-8?B?Q2zDqW1lbnQ=?= Blaudeau
- <clement@cryspen.com>,	linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev,	stable@vger.kernel.org
-Subject: Re: [PATCH v4 2/5] KVM: arm64: Load no-access permissions when S1PIE or S1POE is hidden
-In-Reply-To: <86ecbtw6ak.wl-maz@kernel.org>
-References: <20261202-nv-tcr2-v4_send-v4-0-6baf9cfdae8e@pereq.eu>
-	<20261202-nv-tcr2-v4_send-v4-2-6baf9cfdae8e@pereq.eu>
-	<86ecbtw6ak.wl-maz@kernel.org>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=k3oGS23J
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id EF2751476;
+	Mon,  7 Dec 2026 06:29:05 -0800 (PST)
+Received: from entos-yitian-01.Arm.com (unknown [10.168.196.233])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id B4F183F7B4;
+	Mon,  7 Dec 2026 06:29:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796653748; bh=YEQ/I4a01q0X3Ad+CqrbAOTf7CS2h2dlO+up+vHZ4vw=;
+	h=From:To:Cc:Subject:Date:From;
+	b=k3oGS23JS7b6ADEhutbPJoJtS4jqmDlzgW7h5k788xSzl9NeB6q9yMrT+vYKXrd/A
+	 Wl3q0lE/Hqgd7gzNaVQiZQXVsNBH9e9SxQDWZu88/4donFldoPAVzgCMRm5a+22AvA
+	 jvpCjrjPHVMcv99dVZcv7CiE9Fkwkap/F4LqVqnM=
+From: Jia He <justin.he@arm.com>
+To: Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>,
+	Fuad Tabba <fuad.tabba@linux.dev>
+Cc: nd@arm.com,
+	Jia He <justin.he@arm.com>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Sean Christopherson <seanjc@google.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Sascha Bischoff <Sascha.Bischoff@arm.com>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Dan Carpenter <dan@pereq.eu>,
+	Yao Yuan <yaoyuan@linux.alibaba.com>,
+	Wei-Lin Chang <weilin.chang@arm.com>,
+	linux-arm-kernel@lists.infradead.org,
+	kvmarm@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	kvm@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH v4 0/3] KVM: arm64: Initialise vCPU state before vcpu_load() in pre-fault and set-events
+Date: Mon,  7 Dec 2026 14:28:48 +0000
+Message-Id: <20261207142851.3709151-1-justin.he@arm.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -75,127 +79,84 @@ List-Subscribe: <mailto:kvmarm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: dan@pereq.eu, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, karthik@pereq.eu, clement@cryspen.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, stable@vger.kernel.org
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Mon, 07 Dec 2026 13:48:19 +0000,
-Marc Zyngier <maz@kernel.org> wrote:
-> 
-> On Wed, 02 Dec 2026 10:08:57 +0000,
-> Dan Carpenter <dan@pereq.eu> wrote:
-> > 
-> > A VMM can offer FEAT_TCR2 to a guest but hide FEAT_S1PIE or FEAT_S1POE,
-> > for example to keep the VM migratable.
-> > 
-> > But the complication is that the guest can still write to the PIE, POE
-> > and E0POE bits in TCR2_EL1, and when those bits are set the CPU uses
-> > the permission registers.  So the guest runs with the permissions that
-> > another VM left in PIR_EL1, PIRE0_EL1 and POR_EL1, or with the VMM's
-> > POR_EL0.  By checking which accesses fault, the guest can work out
-> > another VM's permission settings.  This is a kind of small information
-> > leak.
-> > 
-> > Currently, KVM doesn't save or load PIR_EL1, PIRE0_EL1, POR_EL1 and
-> > POR_EL0 for a guest where S1PIE or S1POE is hidden.  After this patch,
-> > KVM switches these registers whenever the CPU has the feature, even for
-> > a guest that doesn't have it: PIR_EL1, PIRE0_EL1 and POR_EL1 when the
-> > vcpu is loaded and put, and POR_EL0, which the VMM uses, on every guest
-> > entry and exit.  For a guest that doesn't have the feature, KVM loads 0
-> > instead of the guest's value.  A permission of 0 allows no access, so if
-> > the guest sets PIE, POE or E0POE anyway, the accesses all fault and the
-> > information leak is gone.
-> > 
-> > Fixes: 58627b722ee2 ("KVM: arm64: Make PIR{,E0}_EL1 UNDEF if S1PIE is not advertised to the guest")
-> > Fixes: b86c9bea6349 ("KVM: arm64: Save/restore POE registers")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Dan Carpenter <dan@pereq.eu>
-> > ---
-> > v3: Load no-access permissions instead of trapping TCR_EL1 and TCR2_EL1
-> >     writes, as Marc suggested.  This also covers nested virtualization, so
-> >     the follow-up patch for it is gone.
-> > ---
-> >  arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h | 40 ++++++++++++++++++++++--------
-> >  arch/arm64/kvm/hyp/vhe/sysreg-sr.c         | 15 +++++++----
-> >  2 files changed, 40 insertions(+), 15 deletions(-)
-> > 
-> > diff --git a/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h b/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
-> > index 4a008c8a696b..ca9c2f6ae5da 100644
-> > --- a/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
-> > +++ b/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
-> > @@ -17,6 +17,7 @@
-> >  #include <asm/kvm_mmu.h>
-> >  
-> >  static inline bool ctxt_has_s1poe(struct kvm_cpu_context *ctxt);
-> > +static inline u64 ctxt_s1poe_val(struct kvm_cpu_context *ctxt, u64 val);
-> >  static inline bool ctxt_has_accdata(struct kvm_cpu_context *ctxt);
-> >  
-> >  static inline struct kvm_vcpu *ctxt_to_vcpu(struct kvm_cpu_context *ctxt)
-> > @@ -60,7 +61,7 @@ static inline void __sysreg_save_common_state(struct kvm_cpu_context *ctxt)
-> >  	*ctxt_mdscr_el1(ctxt)	= read_sysreg(mdscr_el1);
-> >  
-> >  	// POR_EL0 can affect uaccess, so must be saved/restored early.
-> > -	if (ctxt_has_s1poe(ctxt))
-> > +	if (system_supports_poe())
-> >  		ctxt_sys_reg(ctxt, POR_EL0)	= read_sysreg_s(SYS_POR_EL0);
-> >  }
-> >  
-> > @@ -117,6 +118,21 @@ static inline bool ctxt_has_s1poe(struct kvm_cpu_context *ctxt)
-> >  	return kvm_has_s1poe(kern_hyp_va(vcpu->kvm));
-> >  }
-> >  
-> > +/*
-> > + * A guest can turn on TCR2_EL1.PIE, POE or E0POE even when the feature is
-> > + * hidden from it.  Give it permissions of 0, which allow no access, instead
-> > + * of whatever another context left in the registers.
-> > + */
-> > +static inline u64 ctxt_s1pie_val(struct kvm_cpu_context *ctxt, u64 val)
-> > +{
-> > +	return ctxt_is_guest(ctxt) && !ctxt_has_s1pie(ctxt) ? 0 : val;
-> > +}
-> > +
-> > +static inline u64 ctxt_s1poe_val(struct kvm_cpu_context *ctxt, u64 val)
-> > +{
-> > +	return ctxt_is_guest(ctxt) && !ctxt_has_s1poe(ctxt) ? 0 : val;
-> > +}
-> > +
-> 
-> I'd rather we leverage the concept of effective value for a register.
-> It is basically what you have here, only taking a register number
-> instead of a raw value. I came up with the following hack, which I'm
-> happy to squash into the patch if you're OK with it.
-> 
-> Thanks,
-> 
-> 	M.
-> 
-> diff --git a/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h b/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
-> index 2a99b1cec8baf..459f89620863f 100644
-> --- a/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
-> +++ b/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
-> @@ -114,14 +114,14 @@ static inline bool ctxt_has_s1poe(struct kvm_cpu_context *ctxt)
->   * hidden from it.  Give it permissions of 0, which allow no access, instead
->   * of whatever another context left in the registers.
->   */
-> -static inline u64 ctxt_s1pie_val(struct kvm_cpu_context *ctxt, u64 val)
-> +static inline u64 ctxt_effective_s1pie_reg_val(struct kvm_cpu_context *ctxt, enum vcpu_sysreg reg)
->  {
-> -	return ctxt_is_guest(ctxt) && !ctxt_has_s1pie(ctxt) ? 0 : val;
-> +	return ctxt_is_guest(ctxt) && !ctxt_has_s1pie(ctxt) ? 0 : ctxt_sys_reg(ctxt, reg);
->  }
->  
-> -static inline u64 ctxt_s1poe_val(struct kvm_cpu_context *ctxt, u64 val)
-> +static inline u64 ctxt_effective_s1poe_reg_val(struct kvm_cpu_context *ctxt, enum vcpu_sysreg reg)
->  {
-> -	return ctxt_is_guest(ctxt) && !ctxt_has_s1poe(ctxt) ? 0 : val;
-> +	return ctxt_is_guest(ctxt) && !ctxt_has_s1pie(ctxt) ? 0 : ctxt_sys_reg(ctxt, reg);
+KVM_PRE_FAULT_MEMORY and KVM_SET_VCPU_EVENTS call vcpu_load() before
+the first KVM_RUN, while arm64 only initialises sysreg_masks, traps,
+vncr_tlb and nested vGIC state on the first KVM_RUN. On NV, this lets
+userspace trigger a NULL vncr_tlb dereference in kvm_map_l1_vncr() and
+evaluate KVM_SET_VCPU_EVENTS routing against unfinalised sysreg masks.
 
-Grmbl... this should obviously be ctxt_has_s1poe() here...
+Following the v3 discussion with Marc and Wei-Lin, v4 replaces the
+partial-loading approach with early one-time vCPU initialisation
+(kvm_vcpu_first_run_init(), tracked by VCPU_HAS_RUN_ONCE instead of
+vcpu->pid) before vcpu_load(). The kernel fix is split into patch 1
+(KVM_SET_VCPU_EVENTS, Cc: stable for 5651590be08a) and patch 2
+(KVM_PRE_FAULT_MEMORY, new in 7.4). Patch 3 updates
+nv_pre_fault_memory_test.
 
-	M.
+A few points for review:
+- KVM_SET_VCPU_EVENTS only runs early init (and vcpu_load()/vcpu_put())
+  for NV vCPUs with a pending exception. Non-NV injection does not need
+  loaded hardware state, and for protected VMs early init would call
+  pkvm_create_hyp_vcpu() and make subsequent SET/GET_ONE_REG and
+  KVM_ARM_VCPU_INIT return -EPERM. All-zero calls remain a no-op.
+- Calling either ioctl before vGIC configuration is complete will fail
+  in kvm_vgic_map_resources() and mark the VM dead (-EIO on subsequent
+  ioctls), matching the first KVM_RUN. Please let me know if you prefer
+  dropping Cc: stable on patch 1 because of this setup-order change for
+  NV KVM_SET_VCPU_EVENTS.
+- For KVM_PRE_FAULT_MEMORY, early init runs before faulting pages, so
+  VM/vCPU configuration may already be finalised even if the ioctl
+  later returns -ENOENT or -EINTR.
 
+Tested on a Neoverse-N2 host (4 KiB pages, lockdep enabled) and on a
+64 KiB kernel for selftest alignment:
+- nv_pre_fault_memory_test passes 5/5 (EL1 and EL2) on 4 KiB and passes
+  EL1 cases on 64 KiB; pre_fault_memory_test passes across all modes.
+- Neither ioctl triggers the NULL vncr_tlb oops (10 runs each), and
+  pre-first-run SEA with RAS hidden and raw HCR_EL2.TEA=1 routes to EL1.
+- No new kernel warnings or lockdep splats.
+
+Based on kvmarm/fixes (kvmarm-fixes-7.4-3), for commit 5651590be08a.
+
+Changes since v3:
+- Switch from partial loading to early kvm_vcpu_first_run_init(), split
+  into patches 1 and 2, and update api.rst (Marc, Wei-Lin).
+- Patch 3: adapt SVE test to expect -EPERM before finalisation, add
+  pre-first-run KVM_SET_VCPU_EVENTS coverage, and drop the staged-ctxt
+  test that assumed vcpu_load() was skipped.
+
+Changes since v2:
+- Guard kvm_pmu_nested_transition() and use getpagesize() in selftest
+  (sashiko-bot).
+
+Changes since v1:
+- Rebased on kvmarm/fixes, covered KVM_SET_VCPU_EVENTS, dropped v1
+  patch 2 and vgic_maintenance_handler() hunk (Marc, Lorenzo, Yao Yuan).
+
+v3: https://lore.kernel.org/r/20261206031105.497206-1-justin.he@arm.com
+v2: https://lore.kernel.org/r/20261204090914.459990-1-justin.he@arm.com
+v1: https://lore.kernel.org/r/20261123150917.2679600-1-justin.he@arm.com
+
+Jia He (3):
+  KVM: arm64: Initialise vCPU state before vcpu_load() in
+    KVM_SET_VCPU_EVENTS
+  KVM: arm64: Initialise vCPU state before KVM_PRE_FAULT_MEMORY
+  KVM: selftests: arm64: Test pre-first-run KVM_PRE_FAULT_MEMORY and
+    KVM_SET_VCPU_EVENTS
+
+ Documentation/virt/kvm/api.rst                |  13 +-
+ arch/arm64/include/asm/kvm_host.h             |   6 +-
+ arch/arm64/kvm/arm.c                          |  21 +-
+ arch/arm64/kvm/guest.c                        |  43 +-
+ arch/arm64/kvm/mmu.c                          |   4 +-
+ .../kvm/arm64/nv_pre_fault_memory_test.c      | 416 ++++++++++++++++--
+ 6 files changed, 439 insertions(+), 64 deletions(-)
+
+
+base-commit: 012e4bc01e339a65dc7c59181b5efb33b171d12c
 -- 
-Without deviation from the norm, progress is not possible.
+2.34.1
+
