@@ -1,94 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.139.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.104
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796632665;
-	b=IFubSkvrHtGxIYSqIWRNBPheakdpzFaehV6ASfRs7CNR/s3owO9/bVsVm8VMXP0VGbo1
-	 aWWGEp1Ez/IdtuIEv+mYncXzmv7q5lRtoWusW4xPl3d5G7zWEiIXJIYrll2nha670FxXf
-	 4trd/x4QlupHAA7t7+1SH/SLvQX5p7vDZz2x3NaQ1sXdLpM3oZIADFzwVhQpMdMjfWFV7
-	 XAnEhJ6d06GBaetFUUExXzKbwC7cMxWpO1YRxR6zON5CGp9UH2npT4xpQR0Krv9TyPhdI
-	 6GUKUfjO1C6AytPGoFBs4t+vYyJpx89xv96mLu0i9E86zZ9bgW3V7e32DSdXmla9ZTw==
+	t=1796633700;
+	b=FP5A3pTu6swAEeEtbfmWjTlyXsUsQcUgVpr2KY3DHZTmCpM10YEupWWWYDNmm6hoYwxK
+	 ApUC+X3+SeiDx7DsILT1pFebmTFNmV7PaATCrz630IJBFmSfG2CbAHBdlTjVWXFHvcOGd
+	 jdAET8IlPwPtddImZWpSvDXTHmp0A+GJKuXtk6ytk7/S4kSyAnaup2yz4D7JDTamXhmEH
+	 Rl6DC5S+S5z481fL8izKC7ixTBVMxkyO/3y4u23NLyLthAv0Xu+nivI4JNchN5ZW3AZ15
+	 d4DUIXsK6eTFX97nc/W6IvxXTDzvYrX1gwufehflx74SwUiCDblas67hWnCmselXrRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796632665;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:Received:Received:Received:Date:
-	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=t/Y4T5YBUwNpbFJyPWBCLAHzlVsDNoHKkCF3kkj7xQ0=;
-	b=ElukvfFzdFcgJN3MJDRlYukMcj9wAYQsTaV2uxizFW8wsOYG/uoTKl5cWJDJWpEgnINQ
-	 m2AVko5fAzeH+Wo3Q7RAO3zVZuV4dNcPomILkOEDPKEZiyYo1Nn9JPpKk+aD7s/LizcuT
-	 1Y/4gMDQ7X5hw74mC3BhvnwmLVTPZDrRgFO/9waytuvkUXSXg2NP84L9nVgZvz5Csc2gi
-	 WYhwBUoD7ZBDN73i/39Ap197XPkcjs7B9pR+JkxFaQAsSqeDUPAW4hhbRnqkYWP0q3ard
-	 DRW7iX5aPl40amU131CKKwDEGgpsyJypYKxFLrc+yhGGX8DomOx+VMu+qvkGRR3h9Ww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796633700;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=t3BRhztAvcMPozSz6aYBY6kLtBdXGfhNLJl2AQxKGsc=;
+	b=g+gcNlg+drhzkkTAs+/RtDWv2bKn9hCfb6LsXI5b5BPbVJbfFydrnS9ReY+P5pm1S+PV
+	 l0vjrrW0za3S+6yG42Ba5rqdL+HeFPzHQtMwmFMVX9vhzAi2rA6rdVU/57oIz4BuJ4ftW
+	 HRqLckq/wExWxp61885CRVHtlMcuAuNoefcvA+nokYUVvRmS4kbIkbXwqcllOVIwbL9Wt
+	 kkg4UYRQjLi137z1XuskP5V/uzD9JvZER9Alu68cqMrU62+fM0dCOzMUYzpeqlNK8SP2u
+	 PkYbq3z+LXGXZkZK3hOu014pvaIS/WtoeUvfSGGN2ToXu8aPk0To+ZYKR1HV4TePaVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fujitsu.com;
-	spf=pass smtp.mailfrom=fujitsu.com;
-	dkim=pass header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=UubWCpaB;
-	arc=none smtp.remote-ip=68.232.139.130
-Received: from esa5.hc1455-7.c3s2.iphmx.com (esa5.hc1455-7.c3s2.iphmx.com [68.232.139.130])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=QlfZ0fYQ;
+	arc=none smtp.remote-ip=91.218.175.104
+Received: from mta0.migadu.com (out-104.mta0.migadu.com [91.218.175.104])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A766606A330;
-	Mon,  7 Dec 2026 08:37:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A766606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=fujitsu.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fujitsu.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76CB1606A324
+	for <kvmarm@lists.linux.dev>; Mon,  7 Dec 2026 08:54:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76CB1606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=UubWCpaB
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
-  d=fujitsu.com; i=@fujitsu.com; q=dns/txt; s=fj2;
-  t=1796632664; x=1828168664;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=BLJHLYGNxwp+S5P4gNONcClfhpRGuy7s1o7YTgjnvHg=;
-  b=UubWCpaBr7ozq17RA2G+nv+8uecDnw8hDoxZ49IC4zA4RpW9E+MFLH3d
-   E2msWGuNYND0kOWZmn9UB4xL1Y1nyHgL900wbMGhXPJqKIK0VVfUn9bqg
-   Fmvu+61D/tW0FRnHn2j6mfE+M81e9j8uOfYPRcdYCvFA1DfM5mNDjwR+X
-   zPws+CUay7vSkDgVkg80Dd9j2QZX+oVl2REUrl/CYrwHGEIx2utqAmFjc
-   iFfDo+axc1+v8qAwky6dAi5VyENpRGcEu4nUtTNCH8gLw9RO6Hw1DQ4Jw
-   ebFXHd2wvdronxZmFYhvHQRPYaj/GKdcMUowo79CKLahHWXGufLXYBd3+
-   g==;
-X-CSE-ConnectionGUID: 61YmjvTzSFW9a4wmq8E2Pw==
-X-CSE-MsgGUID: 7/M3MFm6RCqzomTq98q3tg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="262700901"
-X-IronPort-AV: E=Sophos;i="6.29,83,1794841200"; 
-   d="scan'208";a="262700901"
-Received: from gmgwuk01.global.fujitsu.com ([172.187.114.235])
-  by esa5.hc1455-7.c3s2.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 17:37:36 +0900
-Received: from az2uksmgm1.o.css.fujitsu.com (unknown [10.151.22.198])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by gmgwuk01.global.fujitsu.com (Postfix) with ESMTPS id DD4B91002B98;
-	Mon,  7 Dec 2026 08:37:35 +0000 (UTC)
-Received: from az2nlsmom1.o.css.fujitsu.com (unknown [10.150.26.198])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by az2uksmgm1.o.css.fujitsu.com (Postfix) with ESMTPS id 8D75A8D65FB;
-	Mon,  7 Dec 2026 08:37:35 +0000 (UTC)
-Received: from FCCLS0092175.localdomain (unknown [10.9.119.68])
-	by az2nlsmom1.o.css.fujitsu.com (Postfix) with SMTP id 1A4E282B553;
-	Mon,  7 Dec 2026 08:37:26 +0000 (UTC)
-Date: Mon, 7 Dec 2026 17:37:24 +0900
-From: Kohei Enju <enju.kohei@fujitsu.com>
-To: Steven Price <steven.price@arm.com>
-Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev, 
-	Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>, Will Deacon <will@kernel.org>, 
-	James Morse <james.morse@arm.com>, Oliver Upton <oliver.upton@linux.dev>, 
-	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, Joey Gouly <joey.gouly@arm.com>, 
-	Alexandru Elisei <alexandru.elisei@arm.com>, Christoffer Dall <christoffer.dall@arm.com>, 
-	Fuad Tabba <tabba@google.com>, linux-coco@lists.linux.dev, 
-	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>, Gavin Shan <gshan@redhat.com>, 
-	Shanker Donthineni <sdonthineni@nvidia.com>, Alper Gun <alpergun@google.com>, 
-	"Aneesh Kumar K . V" <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>, 
-	Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com, Lorenzo Pieralisi <lpieralisi@kernel.org>
-Subject: Re: [PATCH v6 10/11] KVM: arm64: CCA: Support runtime faulting of
- memory
-Message-ID: <axZqlVJi7peWdzhs@FCCLS0092175.localdomain>
-References: <20261204115725.45272-1-steven.price@arm.com>
- <20261204115725.45272-11-steven.price@arm.com>
- <axLa231LNq3xPN1Z@FCCLS0092175.localdomain>
- <43120ed4-55de-459d-b860-7e57ac0c3fd5@arm.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=QlfZ0fYQ
+X-Envelope-To: kvmarm@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=OzI3oyF7E0ZiqlYog0UXjZBQlVU0k0G3sLKOVh467Nc=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796633697; v=1; x=1797238497;
+ b=QlfZ0fYQl++152bTtybl2tOYdGVJ8qe7ElBkSWniXU58EuV5kS/WNm4/q68cpGT9ArF/qVol
+ 9ZDe/2iiScws4KR2OEzrRDrS13wtqlALuG9hX9N3vrDtqzvcdTG3EAyXoQ1aSfgRSgJN58Nz9kC
+ U2XKe8bw7SQRVCLvtWv14p9M=
+X-Envelope-To: kvmarm@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id adcb710dc2f4c8f4;
+	Mon, 07 Dec 2026 08:54:57 +0000
+X-Mizu-Trace-ID: adcb710dc2f4c8f4
+X-Migadu-Flow: FLOW_OUT
+From: Fuad Tabba <fuad.tabba@linux.dev>
+To: Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>
+Cc: Joey Gouly <joey.gouly@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Quentin Perret <qperret@google.com>,
+	Vincent Donnefort <vdonnefort@google.com>,
+	Martijn Bogaard <martijnbogaard@google.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Fuad Tabba <tabba@google.com>,
+	kvmarm@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	kvm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v3 1/3] KVM: arm64: Check PGD alignment when creating a pVM
+Date: Mon,  7 Dec 2026 08:54:54 +0000
+Message-ID: <20261207085456.3756860-2-fuad.tabba@linux.dev>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261207085456.3756860-1-fuad.tabba@linux.dev>
+References: <20261207085456.3756860-1-fuad.tabba@linux.dev>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -98,93 +80,74 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <43120ed4-55de-459d-b860-7e57ac0c3fd5@arm.com>
+Content-Transfer-Encoding: 8bit
 
-On 12/04 16:27, Steven Price wrote:
-> [...]
-> >> Realm faults may need to create RTTs, including when updating a
-> >> mapping after a permission fault. Take the write side of mmu_lock
-> >> and top up the MMU cache for these faults. Do not pre-fault Realm
-> >> memory.
-> > 
-> > Hello Steve,
-> > 
-> > Not a review comment, but just a question for clarification.
-> > 
-> > My understanding is that this series and the following ones aim to
-> > provide basic CCA/KVM functionality, leaving out optional features for
-> > the initial upstream support.
-> > 
-> > I've been looking into supporting pre-faulting for CCA/KVM in the
-> > future, and I'm not aware of any architectural blockers.
-> > 
-> > Are you aware of any potential blockers or limitations that might
-> > prevent us from supporting pre-faulting in the future, or is it simply
-> > being left out for now as an *optional* feature, as I assume?
-> 
-> (I assume you mean stage-2 pre-faulting - i.e. populating the guest's
-> IPA-to-PA translations with KVM_PRE_FAULT_MEMORY, pre-faulting the
-> guest_memfd itself isn't specific to CCA.)
+From: Quentin Perret <qperret@google.com>
 
-Yes, exactly. Sorry for the ambiguity.
+Martijn reported a hypervisor crash when providing pKVM with an
+undersized PGD allocation. Indeed, although the size of the PGD
+allocation at EL2 is not under host control, a smaller host-side
+allocation can lead to providing pKVM with a misaligned PGD, which will
+cause the guest stage-2 init to fail in a bad way. Specifically,
+guest_s2_zalloc_pages_exact() expects a successful allocation from
+hyp_alloc_pages(), which can only happen if the pool has been pre-filled
+with a physically aligned high-order page.
 
-> 
-> There's nothing architectural preventing pre-faulting. The host is free
-> to proactively map the protected memory into the guest before the first
-> fault.
+In order to guarantee allocation success in this path, check the
+host-provided PGD alignment early on.
 
-Thanks for the clarification.
+Fixes: 60dfe093ec13 ("KVM: arm64: Instantiate guest stage-2 page-tables at EL2")
+Reported-by: Martijn Bogaard <martijnbogaard@google.com>
+Signed-off-by: Quentin Perret <qperret@google.com>
+[fuad: Returned -EINVAL, with the check ahead of hyp_alloc(). Cast
+ pgd_hva, updated the comment and the Fixes: target. Made
+ guest_s2_zalloc_pages_exact() return NULL on a failed allocation.]
+Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
+---
+ arch/arm64/kvm/hyp/nvhe/mem_protect.c | 3 +++
+ arch/arm64/kvm/hyp/nvhe/pkvm.c        | 8 ++++++--
+ 2 files changed, 9 insertions(+), 2 deletions(-)
 
-> 
-> My reasons for leaving it out now are:
-> 
->  * It's obviously an "optional" feature - and I'm trying to focus on
-> getting enough support to boot a guest before looking at more features.
-> 
->  * As a feature it could hide bugs - faulting is the more complex path,
-> so I've wanted to focus testing on that path rather than the pre-fault
-> path which is naturally less racy.
-> 
->  * It's a performance feature and I'm currently doing most of my testing
-> on a model. So I've no way of meaningfully telling whether it's actually
-> useful in reality. Although my suspicion is that it could turn out to be
-> important.
+diff --git a/arch/arm64/kvm/hyp/nvhe/mem_protect.c b/arch/arm64/kvm/hyp/nvhe/mem_protect.c
+index d4c332a918035..bdcd0083b9d3c 100644
+--- a/arch/arm64/kvm/hyp/nvhe/mem_protect.c
++++ b/arch/arm64/kvm/hyp/nvhe/mem_protect.c
+@@ -186,6 +186,9 @@ static void *guest_s2_zalloc_pages_exact(size_t size)
+ {
+ 	void *addr = hyp_alloc_pages(&current_vm->pool, get_order(size));
+ 
++	if (!addr)
++		return NULL;
++
+ 	WARN_ON(size != (PAGE_SIZE << get_order(size)));
+ 	hyp_split_page(hyp_virt_to_page(addr));
+ 
+diff --git a/arch/arm64/kvm/hyp/nvhe/pkvm.c b/arch/arm64/kvm/hyp/nvhe/pkvm.c
+index fc0475f0877d1..03e530e15b4a2 100644
+--- a/arch/arm64/kvm/hyp/nvhe/pkvm.c
++++ b/arch/arm64/kvm/hyp/nvhe/pkvm.c
+@@ -892,8 +892,8 @@ void teardown_selftest_vm(void)
+  *
+  * host_kvm: A pointer to the host's struct kvm.
+  * pgd_hva: The host va of the area being donated for the stage-2 PGD for
+- *	    the VM. Must be page aligned. Its size is implied by the VM's
+- *	    VTCR.
++ *	    the VM. Must be aligned to its size, which is implied by the
++ *	    VM's VTCR.
+  *
+  * Return 0 success, negative error code on failure.
+  */
+@@ -924,6 +924,10 @@ int __pkvm_init_vm(struct kvm *host_kvm, void __kern *pgd_hva)
+ 
+ 	vm_size = pkvm_get_hyp_vm_size(nr_vcpus);
+ 	pgd_size = kvm_pgtable_stage2_pgd_size(host_mmu.arch.mmu.vtcr);
++	if (!IS_ALIGNED((unsigned long)pgd_hva, pgd_size)) {
++		ret = -EINVAL;
++		goto err_unpin_kvm;
++	}
+ 
+ 	hyp_vm = hyp_alloc(vm_size);
+ 	if (!hyp_vm) {
+-- 
+2.47.3
 
-I agree with all the reasons above.
-
-> 
-> Note that KVM_PRE_FAULT_MEMORY is a VCPU ioctl, but the RMI API executes
-> it on the realm descriptor - so I'm not sure how much benefit there
-> would be to running multiple in parallel.
-
-Yes, pre-faulting itself might not provide much benefit. However, I
-think we could batch realm_map_ipa() calls for contiguous IPA ranges
-when implementing pre-faulting, which could improve performance. (Of
-course I understand that this is obviously an *optional* feature.)
-
-> 
-> My assumption is that KVM_PRE_FAULT_MEMORY would be treated as a "first
-> VCPU run" and would trigger the realm setup (kvm_activate_realm()), but
-> that's certainly an area of uAPI that needs nailing down.
-
-Yes, that's exactly my concern. Currently, Realm activation and the
-first vCPU run are tightly coupled, leaving no opportunity to pre-fault
-memory after activation but before the first vCPU run. I think we may
-need to decouple them to support pre-faulting.
-
-One possible approach would be to provide an explicit Realm activation
-uAPI, allowing VMMs to perform pre-faulting before the first vCPU run.
-This might offer more flexibility.
-
-> 
-> Let me know if you do come up with an implementation - hopefully it
-> won't be too long before we move on past the basic functionality.
-
-Sure, I'd like to continue exploring this feature.
-
-Thanks for the clarification and detailed explanation!
-
-Thanks,
-Kohei
