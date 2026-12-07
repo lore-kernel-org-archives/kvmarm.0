@@ -1,102 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.22
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796653959;
-	b=WEgrV+9gZS3h4OOgobnRikr/3bRsHTnHWMMk0olr3hSfmUCXJCT+lIYh5PNhPNRwaHiS
-	 vJpz26VbTR1UIrkxHYR29sLWCQ1TMfdcgvo55j9Mzsmcbw1YF3pagz9ycT8/TgsWv4EhB
-	 xq4YMkb0hwxxBVdY0ye4AsPkSdJKpEUxuBYzZb07mKBXu6jjK/q3z4LJ/ltMR8l6OjKmF
-	 XPQ8voOe9LTMnqGYfrHI03X5J7J8t+6srL6A8hH473gd0x/R2cgnbrSA+ocvXdEZmgllL
-	 /Jv1WBcPequgpfktMnFt2fLTnJX2nwhNdFJUXGSdqjODukHJO0+/gm7cc/2otL5DN8g==
+	t=1796654715;
+	b=t1XXwDvrF3RWnbg8qnsZzG6bNIzKjSuLoOB/KjX0nWsjlbfOejmIyT2LXxvFitUdxgQc
+	 X+NrbF7xPVFzl5GHbw7Ck5OSDmwSxUzbKYE33Puofbau5yk34W0naZuTyxNQFx9M7FT2k
+	 FYijtlDnNx+FkLldgojN1vJv5u1MwHtzgPPyr8KO223mfNNbZkemDy5ncwDwl5hNscJ0M
+	 99WdZmh+O57H8hVlQlTPqENsJyFTurulV1T/9Q7L9F/Jxlx9ttl/DEx8840xd4/tmxSct
+	 6gszRZ+2wBALHfavYdQ7CawsWTLvFXJw/X8gl0/qsEgljIV6edxh0jn/Lqn0+TYmPVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796653959;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=cWFaGpytmW+igCHeDcIRd4hAeg0Kw1+9HgA65V5mr2Q=;
-	b=hD4dTAo59Pqxtcph8ScMtHJLytmuDN6m/haUynWYz4ooBxmejWjRmRkMUN+ay21aQp+g
-	 EMP34WRwcw9Lu27h//CuXrbwUX27Ixom4/xYb/ftRCKVRuoXX3DbnBPugylqEpUH8KcRi
-	 Lw+zODX36UaiU9yL+cqSa07ugquY1qXTFGMzq28Mg/qlIi8qZBteZmUYIOmZxrv4m235f
-	 +WftXcL1g72EpEStfXUWvTpvmKQsqiIpIGCbRqudRIY2XGRbGQ1vdUdtBh1Seb7wCdj4Q
-	 yE8Mgebo8KPgaMGjf4U+apsxfGYKbeqQz5ihdkU67j35p0PKbRWuCYNka3FUH8CfO/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796654715;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=kWQz3o8xExQBWuy53MIsrHJnhse8n2X4FY471/faCJA=;
+	b=ENSRI1bNeXBiaQWzAS0fLFOjOq8y31RExbJmYeCfdG7q5XckFZjY4wgy9R+N2tEVr20g
+	 Wd9ozqk3R0xA+Z5KEsQEuLb6kvlR6FzNJjJ9mlSsd4bBmTA74k/rNtBCfgd35V4EQ6jsA
+	 PLICXOCh/PW0We/bEkWOOPyZSUwnfrTpMpZkGgJRR98cVrt2OuNPnD2e+8Z6NMCgguHbN
+	 DhOQU2/U3xwrDOrJNSraFjihNhSLhq7yWVFdbNETwOgfWfi4DzCTq/hkyHqnWdIkATJKQ
+	 G5XX+c4d1fFD6VSJxet/1QH8fSs6YZmn/J7/kQLlpogKoNzAJuvbeKzmsr81FzUCn3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uCs6aBH0;
-	arc=none smtp.remote-ip=209.85.210.171
-Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=jlQzdElO;
+	arc=none smtp.remote-ip=95.215.58.22
+Received: from mta1.migadu.com (out-22.mta1.migadu.com [95.215.58.22])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DFA9606A321
-	for <kvmarm@lists.linux.dev>; Mon,  7 Dec 2026 14:32:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DFA9606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67126606A32F
+	for <kvmarm@lists.linux.dev>; Mon,  7 Dec 2026 14:45:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67126606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uCs6aBH0
-Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8b2382bf051so1776528b3a.3
-        for <kvmarm@lists.linux.dev>; Mon, 07 Dec 2026 06:32:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796653958; x=1797258758; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=cWFaGpytmW+igCHeDcIRd4hAeg0Kw1+9HgA65V5mr2Q=;
-        b=uCs6aBH0X7mvPs01dv1QTzNfjheFho9DOVp4Ja/66A2giIJJECZvqz52Lc/SbbwNbH
-         FGdMe8cdN9BLAkvE32189G1eVlpjtmJ5Ir8DtngCniEhBEDaUdoQcSmMKHAIJRXulP7K
-         n/9jWzySy9j5kYIFMqUFMj/FsM8OR99xVDycu3Fm0pu5UR0UZOPIhpLNcLaN80Bl3SN6
-         ZlGl7rN6elt2gS4FvsV62vYfriMR6QFRODNnF9RkQN25SNl5M22vNDEOTuwBJ3OorPSF
-         K8F6rB/tijRI5M8KILWp5DwrjmVICrSfJ4OLdVuz8nY9z+KOFaXS1mclx08rX7sdo8dM
-         YddQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796653958; x=1797258758;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=cWFaGpytmW+igCHeDcIRd4hAeg0Kw1+9HgA65V5mr2Q=;
-        b=W8hB2qHNdeKccSoV9sOzitdFMf6KBxtxetqZyb+UJLFLpNbji+ZusAE/o7Ua+QPF4O
-         FwvDgwBWHqFg59dTFlnW2y42aEvMsMq7yj1OaUBp5HC9nq3TS7qRKPV1alyX5a2mMEIU
-         PsLcfvY6JU36T4oK4uGHzgsAskQL1QYFb4ljCViJJ7CjAgcoZFsZ9fm/914YMsHmEIqM
-         rZYuKQC2HQDPTDuv+baumKJZFBfjNOHjzElIrBiAZJuLzlav4JG3Z7A6WM/CUFJ6wbVr
-         Eg7EXoVMgwG0nVQz2oqX0/D1XHsQoFYFu5T57jCnZeEYQ2GlV7tHpot7d9T7xySO44Po
-         7pVQ==
-X-Forwarded-Encrypted: i=1; AL+hErFuEFnOa1cOT1jOCss7DiRXYJJuNOWV9H6j+4lU0CHAV9C5xfwF7cQZYuDeKmjkDy2uaM8ZSas=@lists.linux.dev
-X-Gm-Message-State: AB4q+uGpDAsKfv0MKWHp6A2pt1oJBLW4h4alShhQJQBE/DZ3gvgi6UAC
-	5GBn/itqxjYxU8NHEvODzlYgz32d6LhtAXLaa5gxdWMCwdxYE4rL1ECm
-X-Gm-Gg: AZFdTZfhBN+rRLS+bxPguotl/IFFOS/AprLfdwbUz3P05PE7tnzmJqFKOlKnvnWjC+o
-	13s4F6pBdWbgUShkCTG2VR3YgeM7dCvjPdpv0oGLcoMLrAP+y38O5qqurT9EJZcM0kgdHk47jDh
-	icVAmJ6+UJKK7vMOc38RM4jTW9iSuls670kSIxuAijqLnDHQKmCTxI+TpNetZtveWPH4qplNBV2
-	kzq74DpkGAZYDBonF9FGBDVkw6xlsaLur2eH2vi1bEgcK2YlWRXJTDYsry980lFBxXo+kFR0zsq
-	zXlooS/o/N6F44DqL8gs0FUVujRMw+z/OKLF9eth/v0pI1iu5hYHb5vb7p+ByyGcReyg0pjCkZK
-	v7pztez+IeIKgN4QthfROXzBF+rkhkhvQbxf0nhC3Ws5ENhvn+Q4sJlQQ4EpeOXefEynRtJa9dw
-	1xHSKgaGRRTgTdK4Thu1M/2a8nIB+X35cWR6tUSDXoTM43N6vCHjemdzWKZ06AUahqfN2MHQuh+
-	zuCGKMmWFGzpYGzUB9c22D4Trlh4QDbCVy4ezSOx1twpUAih7Sy3uyXDl+zIt5sNgsLP1FKM390
-	FQpLfja41gv0ULijs66oJNRQXcJsVTG46y4FuUfpnRgzwYitX39t
-X-Received: by 2002:a17:90b:4d0d:b0:3b5:460d:eb80 with SMTP id 98e67ed59e1d1-3b5e0536d9bmr9995859a91.5.1796653958427;
-        Mon, 07 Dec 2026 06:32:38 -0800 (PST)
-Received: from localhost.localdomain ([2001:569:fe33:d600:f41a:cfd7:aa3a:31b8])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b61660944fsm7059360a91.1.2026.12.07.06.32.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 06:32:38 -0800 (PST)
-From: Kenyan Nagy <kenyan.nagy@gmail.com>
-To: Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>,
-	kvmarm@lists.linux.dev
-Cc: Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Sean Christopherson <seanjc@google.com>,
-	Shuah Khan <shuah@kernel.org>,
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=jlQzdElO
+X-Envelope-To: kvmarm@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=NuG2oqtVTtUyhsYRCSqCPeMPj9RBcpJofq/3/VQ+mDY=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796654711; v=1; x=1797259511;
+ b=jlQzdElO9AtOlpDCBpAfOHXHtyEpiUmgmAgul80xjY9UmDji6+MRcZq4svHJgwksWQYWfijw
+ JkNCJEJDR4TPnr2oCvg80jCL/HRz+/2SZw4ZJe34pIQGJ6AnOMsbEQIo7XX0ujwYMyXUg6ze2Xx
+ 2X9t23NqPlwMUmY/69ByBMK4=
+X-Envelope-To: kvmarm@lists.linux.dev
+Received: by mta12.migadu.com with ESMTPS id 784bf229a6b0cbde;
+	Mon, 07 Dec 2026 14:45:08 +0000
+X-Mizu-Trace-ID: 784bf229a6b0cbde
+X-Migadu-Flow: FLOW_OUT
+From: Usama Arif <usama.arif@linux.dev>
+To: ljs@kernel.org,
+	leo.bras@arm.com,
+	maz@kernel.org,
+	oupton@kernel.org,
+	fuad.tabba@linux.dev,
+	joey.gouly@arm.com,
+	seiden@linux.ibm.com,
+	suzuki.poulose@arm.com,
+	yuzenghui@huawei.com,
+	catalin.marinas@arm.com,
+	will@kernel.org,
+	mark.rutland@arm.com,
+	kvmarm@lists.linux.dev,
 	linux-arm-kernel@lists.infradead.org,
-	kvm@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] KVM: arm64: selftests: Verify resumption after a forwarded SMCCC call
-Date: Mon,  7 Dec 2026 07:32:10 -0700
-Message-Id: <20261207143210.1445-1-kenyan.nagy@gmail.com>
-X-Mailer: git-send-email 2.36.1.windows.1
+	linux-kernel@vger.kernel.org,
+	riel@surriel.com,
+	shakeel.butt@linux.dev,
+	kernel-team@meta.com,
+	rkeilty@meta.com,
+	atish.patra@linux.dev,
+	dgreid@meta.com
+Cc: Usama Arif <usama.arif@linux.dev>
+Subject: [PATCH v3] KVM: arm64: Size the stage-2 memcache from kvm_mmu_cache_min_pages()
+Date: Mon,  7 Dec 2026 06:45:04 -0800
+Message-ID: <20261207144504.1408220-1-usama.arif@linux.dev>
+X-Mailer: git-send-email 2.53.1
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -108,73 +84,89 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Kenyan Nagy <kenyan.nagy@msvu.ca>
+When fewer than kvm_mmu_cache_min_pages() pages are left, a stage-2
+fault that may need new tables refills the vCPU's memcache to
+KVM_ARCH_NR_OBJS_PER_MEMORY_CACHE, 40 on arm64, although one map
+allocates at most kvm_mmu_cache_min_pages(), 3 or fewer. Only vCPU
+destruction frees the memcache, so the rest stays allocated: up to
+2.5 MiB per vCPU with 64 KiB pages. On a 64 KiB host running 101 VMs
+with 4 vCPUs and 1 GiB each, the memcaches held 986 MiB, against 25 MiB
+of stage-2 tables in use.
 
-test_filter_fwd_to_user() checks the hypercall exit and its metadata,
-then frees the VM. It does not check that userspace can supply a return
-value and resume the guest.
+Size the memcaches at kvm_mmu_cache_min_pages() of the deepest stage-2
+the host supports, the one for kvm_ipa_limit, so that a refill covers
+one map on any of a VM's stage-2s. A memcache's capacity can't change
+once it has been used, and with NV the vCPU's memcache also feeds the
+shadow stage-2s, which are sized from kvm_ipa_limit.
+kvm_phys_addr_ioremap()'s temporary memcache uses the same capacity.
+The pKVM hypervisor memcache and the eager split cache are unchanged.
 
-Verify the function ID in x0, write a known return value to x0 and run
-the vCPU again. Require a synchronization ucall carrying that value.
-Reuse the existing guest code and conduit selection.
+With a 48-bit IPA limit, that is 3 pages with 4 KiB pages and 2 with
+16 KiB and 64 KiB pages, so the memcaches on the host above hold at
+most 51 MiB instead of 986 MiB, saving at least 935 MiB. Stage-2 faults
+took as long as with 40 on 4 KiB, 16 KiB and 64 KiB kernels, and so did
+block splits under dirty logging with 4 KiB pages. With 16 KiB and
+64 KiB pages, splits were up to about 0.1 ms per VM faster with 40,
+which allocates their tables in advance and in bigger batches.
 
-Tested the selftest built from v7.4-rc3 on Raspberry Pi 4 (Cortex-A72,
-Linux 6.18.60+rpt-rpi-v8), with HVC and SMC at EL1, and on a modeled
-KVM host (QEMU 11.1.3 TCG, Linux 7.0.0-44-generic) with HVC and SMC
-at EL1 and SMC at vEL2. The modeled guest exception level was verified
-using a separate diagnostic build.
-
-A test-only wrong-return mutation (0x12345679 instead of 0x12345678)
-failed at the expected assertion on the Pi and in both modeled modes.
-A separate SMC-only mutation also failed in both modeled modes.
-Restored binaries matched the candidate and passed again. Physical
-nested virtualization was not tested.
-
-AI assistance: ChatGPT (GPT-6.2) helped identify the test coverage gap,
-draft the change, and prepare the qualification harness and changelog.
-The work was prompted by downstream ARM64 KVM bring-up and the request
-to extend existing upstream regression coverage. Claude reviewed the
-reported physical result and suggested additional mode coverage.
-
-Signed-off-by: Kenyan Nagy <kenyan.nagy@msvu.ca>
+Suggested-by: Marc Zyngier <maz@kernel.org>
+Suggested-by: Leonardo Bras <leo.bras@arm.com>
+Signed-off-by: Usama Arif <usama.arif@linux.dev>
 ---
- tools/testing/selftests/kvm/arm64/smccc_filter.c | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+v2 -> v3: ttps://lore.kernel.org/all/20261130143039.867874-1-usama.arif@linux.dev/
+- One capacity per host from kvm_ipa_limit, computed at top-up, instead
+  of one per VM in struct kvm_arch (Leo).
+- Cover one map instead of two. 2x and 4x were no faster than 1x [2].
 
-diff --git a/tools/testing/selftests/kvm/arm64/smccc_filter.c b/tools/testing/selftests/kvm/arm64/smccc_filter.c
-index a41ed3e01..4e1aaec1b 100644
---- a/tools/testing/selftests/kvm/arm64/smccc_filter.c
-+++ b/tools/testing/selftests/kvm/arm64/smccc_filter.c
-@@ -242,9 +242,11 @@ static void expect_call_fwd_to_user(struct kvm_vcpu *vcpu, u32 func_id,
- /* SMCCC calls forwarded to userspace cause KVM_EXIT_HYPERCALL exits */
- static void test_filter_fwd_to_user(void)
- {
-+	const u64 ret = 0x12345678;
- 	enum smccc_conduit conduit;
- 	struct kvm_vcpu *vcpu;
- 	struct kvm_vm *vm;
-+	struct ucall uc;
- 
- 	for_each_conduit(conduit) {
- 		vm = setup_vm(&vcpu);
-@@ -255,6 +257,15 @@ static void test_filter_fwd_to_user(void)
- 		vcpu_run(vcpu);
- 		expect_call_fwd_to_user(vcpu, PSCI_0_2_FN_PSCI_VERSION, conduit);
- 
-+		TEST_ASSERT_EQ(vcpu_get_reg(vcpu, ARM64_CORE_REG(regs.regs[0])),
-+			       PSCI_0_2_FN_PSCI_VERSION);
-+		vcpu_set_reg(vcpu, ARM64_CORE_REG(regs.regs[0]), ret);
-+		vcpu_run(vcpu);
-+		if (get_ucall(vcpu, &uc) != UCALL_SYNC)
-+			TEST_FAIL("Unexpected ucall: %lu", uc.cmd);
-+
-+		TEST_ASSERT_EQ(uc.args[1], ret);
-+
- 		kvm_vm_free(vm);
- 	}
+[2] https://lore.kernel.org/all/25bc8bdf-53b4-40ad-ad56-db71aedd0d23@linux.dev/
+---
+ arch/arm64/kvm/mmu.c | 19 ++++++++++++++++---
+ 1 file changed, 16 insertions(+), 3 deletions(-)
+
+diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
+index 042dc53267cb36..4491a4ce67b1ba 100644
+--- a/arch/arm64/kvm/mmu.c
++++ b/arch/arm64/kvm/mmu.c
+@@ -994,6 +994,18 @@ static int kvm_init_ipa_range(struct kvm_s2_mmu *mmu, unsigned long type)
+ 	return 0;
  }
-
-base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
+ 
++/*
++ * Cover the deepest stage-2 the host supports, which is the size of the shadow
++ * stage-2s that share a vCPU's memcache with the VM's stage-2. Like
++ * kvm_get_vtcr(), use at least 2 levels.
++ */
++static int kvm_mmu_cache_capacity(void)
++{
++	int levels = max_t(int, stage2_pgtable_levels(get_kvm_ipa_limit()), 2);
++
++	return levels - 1;
++}
++
+ /*
+  * Assume that @pgt is valid and unlinked from the KVM MMU to free the
+  * page-table without taking the kvm_mmu_lock and without performing any
+@@ -1317,8 +1329,8 @@ int kvm_phys_addr_ioremap(struct kvm *kvm, phys_addr_t guest_ipa,
+ 	guest_ipa &= PAGE_MASK;
+ 
+ 	for (addr = guest_ipa; addr < guest_ipa + size; addr += PAGE_SIZE) {
+-		ret = kvm_mmu_topup_memory_cache(&cache,
+-						 kvm_mmu_cache_min_pages(mmu));
++		ret = __kvm_mmu_topup_memory_cache(&cache, kvm_mmu_cache_capacity(),
++						   kvm_mmu_cache_min_pages(mmu));
+ 		if (ret)
+ 			break;
+ 
+@@ -1672,7 +1684,8 @@ static int topup_mmu_memcache(struct kvm_s2_mmu *mmu, void *memcache)
+ 	int min_pages = kvm_mmu_cache_min_pages(mmu);
+ 
+ 	if (!is_protected_kvm_enabled())
+-		return kvm_mmu_topup_memory_cache(memcache, min_pages);
++		return __kvm_mmu_topup_memory_cache(memcache, kvm_mmu_cache_capacity(),
++						    min_pages);
+ 
+ 	return topup_hyp_memcache(memcache, min_pages);
+ }
 -- 
-2.47.3
+2.53.1-Meta
 
