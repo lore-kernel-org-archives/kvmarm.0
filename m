@@ -1,75 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796771038;
-	b=HJgwr1m3LEe61ee0hIkNxsetxRMbLH1vz3a+/u3JzQq5/uZStX4HuciS0KHpAzP48FCK
-	 vW5y1zAgFFWSXwBtpRXOZcTGxJdEqdnCB4DO78PjNCbkFc7iqhC0d/q+VXCUkM4jnrXOZ
-	 c0OQgcR3tjEBTSSPBJJvG7X7UGnkP2RWl07bYgvlX6iZSmFToBnoEwSsWYnEYH6Zskpgm
-	 zhY2nJs6kxpwMWP3z6JMhvVGBnqtOTDqndO7nfMfcu3GArq45WBxTTjXOa4IeW3teJPdL
-	 Mf/CFpxEjiIn0CWTevkegG9zIbbgfF4a8jm1PevHffUv/ep6F06E2OMgU73u6e/jifQ==
+	t=1796772216;
+	b=5T/HLpfrHP/9/r9Y+OsUIerPoPR6ExklYDtzBB49KfELwxOLW31fmfZ4tlZ61iG08EqO
+	 iaoFPAdpWNXlvt91Vu3TxjtD4msgqKU/5HaoPW23eme4JyqLHjcIv7yJiymn9pxdHUYj0
+	 d65I0NVxhHzFSqg/w+LigAb7r1gcgw/lgziMYv3Vhu9nmkBqxLj0eTg44M9BTl4GEkL8z
+	 S9pBkUGROiD8W2cp3u62M3HU1Ab/amZumd8nfXh3xWlMr07KqlncfJOnmf2hHCxaSbaup
+	 b8JbpPQEemuLtOTU2ZRkIwsKqy0kPt7YdCedTAgqGPvlG0ROBiFhVCZ+QjAGsJUiWyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796771038;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=peE2uOvzaFQ8i3Fgs/Xc688UXnZasS1WRH+CkLb2h24=;
-	b=zaNpwSbX/grEUDUsWWikMlYIDMmnN2yhUYkmgcdL7KfLLQXCVdN5B8n9xq5FJRuvU/E9
-	 9HUq62r5mMLbfCoXChYywW2pmXuwWcJ5hu+gFvblcjjUJZtg+zuTR2DTtL1pqNfoNB7So
-	 6eGdBoF6FXiQ+zr+8zBR0EV06f5pnMcLfhI8/S01VV70xNxynByRbMVVRRRHxyEwk6BYh
-	 otm0PIymuZBIpo/OC8bVY01cGFYxMM+fGjwue/P+wtnsUvRoIbqYPr6XxUrNF0JsPClZb
-	 9ifDKkuIkwePByHzxqkpvKBzdy9j6SjvyYamnFcg9R4TsTBAzuRaaKrcLTMnHP48agg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796772216;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=pXV2mbNkosMshWaEDKnFXrERtRXHRr6N+0gU3F+mK4M=;
+	b=QSjB112UXifVUxKiPY+opTqtslTUDNOppNasb42LLSPmGiw8ILhfsc6Q2vSY1PJKJmHQ
+	 8IkOdHR2J64+2FJEVNicUjReHmXgJNIj9jTWsfrX0klmgeC7BUamvUyy2qxbPCBynvtv3
+	 XWt2+wNfA6lfDsFaKSixSIaPc/g6Y8HwJ6ZNMw+mM1VzsgS5SgfBGpCQgLtd7EeuGSHGZ
+	 +BzqQo+uP5CrRg8gcg4T9QXCa5YbW4ZBCG44RKEyIoDcGy7WfaPrha7pDMtS4BGTSh+Qt
+	 ySCRBCOKXcEVFrkNsRVyHQYUw25H+4CfnkmeRVg8kgG7EF8/zHvp7kdhnsEIkMdCBAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jqWwidUs;
-	arc=none smtp.remote-ip=209.85.210.69
-Received: from mail-ot1-f69.google.com (mail-ot1-f69.google.com [209.85.210.69])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n4o5Qvfg;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76AD2606A31D
-	for <kvmarm@lists.linux.dev>; Tue,  8 Dec 2026 23:03:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76AD2606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D15D1606A32D;
+	Tue,  8 Dec 2026 23:23:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jqWwidUs
-Received: by mail-ot1-f69.google.com with SMTP id 46e09a7af769-851f720d7afso140384a34.3
-        for <kvmarm@lists.linux.dev>; Tue, 08 Dec 2026 15:03:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796771037; x=1797375837; darn=lists.linux.dev;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=peE2uOvzaFQ8i3Fgs/Xc688UXnZasS1WRH+CkLb2h24=;
-        b=jqWwidUsNBZrqXrT/1heYoW0JZ3vAj01I6gLwSejQOHMhgCutB6WY1wCDCyZ8jSPsK
-         UtuB54cncqAL6Fz3HSlU0omt1r5H2HER5shh/jiaYi6GgccrVeLOzJGUEuk2EinagQEZ
-         oXj7GV0rr49MT/GXIT3mgQeeBPGPbnjZoYBbq4vT4MoA9y6YFHG1bJZxOGTF4/bFJEOf
-         7baJW+O7rcQ05kFRM9K6yR4hu6om0+iWMHjizLj5ePhT9lDS7iYuU0FshQz2HXfS6zLF
-         SL4AEebD5cJFKY/qDKJhVYkMSWlB8P3xTrHN6utjvhDlNRM6jSxqitCTvqOGCmE6IiI3
-         U4Yw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796771037; x=1797375837;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=peE2uOvzaFQ8i3Fgs/Xc688UXnZasS1WRH+CkLb2h24=;
-        b=unYez5BjXmBU6nIE+uLRSSN5THtq1ih8+UOgKe65ObFT7ulwti1bKZptq9TF0yNpCh
-         XRyZHjfjU6G+pl4mVFDjrWPCNryHphEiYUWX0W7ip65wIyDuw6q6c4OK+5fsJakPZRtP
-         Y1NOAGRD/ZsGyPQstPFw0x6cpGzfakFNxYdVasL+NLeXQD9YcIVfBHSIAdqRA+O9MJWM
-         4GA0jVHv9B4NTZQXF2ZJSR1Ck+w8X6WFUsE2I6nkmteGeouUT4ccalHjRZYSBYPbRqF5
-         HUN/GExfHjwoKn/f5NpJcpRW8wnFocqAu3sIsHOoOZjVpdAc8APL9MEfkgRZKh64C7vK
-         JYpg==
-X-Forwarded-Encrypted: i=1; AL+hErH5NVVDYAToj6W+6NSFd5WlHQL4IP/71YbnZuZghM1TzDCLi8vNaf20EsdxF4My8xQjOiflXoM=@lists.linux.dev
-X-Gm-Message-State: APuU4Z/nfrkcnT7pdTvoqWKBEObCGKIiQN13lOX77TLL48xlAKTc9eft
-	Qxy4kq5NEYl41vnim3Lbdl2DPxruFpAZFMoehWKMQqCRlSjphvaErb/Bxr8p4brszYdxSpPh4Hl
-	pB+Wo2JxlNMr1A27m54AjmD5K3Q==
-X-Received: from jabkq10.prod.google.com ([2002:a05:6638:900a:b0:624:4683:b9])
- (user=coltonlewis job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6808:3a0b:b0:57e:6453:87cc with SMTP id 5614622812f47-57f93fc05dbmr759340b6e.66.1796771037209;
- Tue, 08 Dec 2026 15:03:57 -0800 (PST)
-Date: Tue,  8 Dec 2026 23:03:53 +0000
-In-Reply-To: <20261208230353.1005512-1-coltonlewis@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n4o5Qvfg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 336841F0092B;
+	Tue,  8 Dec 2026 23:23:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796772216;
+	bh=pXV2mbNkosMshWaEDKnFXrERtRXHRr6N+0gU3F+mK4M=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=n4o5QvfgZBTEShUwxhYwhVouQD/el+E7xS1I1F33P3txPz31iPmX6BmWkpzluYedm
+	 G0NS0CVY0QzKBrNH2fpEqxeY23k/t9ZqagiU5/9Zb1sr/UyJ3NEYDvPFWeS/9FeQNQ
+	 yN4Df7LRdAa5xdqdw1ylwrre9Ynvw4ym+ninmsz0nEojshFv4tVtLYRJE7FpH4dBgm
+	 mHptC8S6RjYi2p/Zq8+3DbkyrmZ3Dn+leYMNvFMkVvz1li12F8pMCljFjPuHm5Ozs7
+	 E6cvqWq7x6MTruHfILalrts4izK120GQkljQULmHt/DMcktGmiy+gqtjl+bPOF15Bj
+	 3rmZ1Lr6xCYKw==
+Message-ID: <sashiko-outbox-257655@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 2/2] KVM: arm64: nv: Avoid duplicate guest stage-2
+ mapping entries
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Colton Lewis" <coltonlewis@google.com>
+Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, "Oliver Upton" <oupton@kernel.org>, "Marc
+ Zyngier" <maz@kernel.org>
+In-Reply-To: <20261208230353.1005512-3-coltonlewis@google.com>
+References: <20261208230353.1005512-1-coltonlewis@google.com>
+ <20261208230353.1005512-3-coltonlewis@google.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -78,83 +61,94 @@ List-Subscribe: <mailto:kvmarm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-References: <20261208230353.1005512-1-coltonlewis@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261208230353.1005512-3-coltonlewis@google.com>
-Subject: [PATCH v4 2/2] KVM: arm64: nv: Avoid duplicate guest stage-2 mapping entries
-From: Colton Lewis <coltonlewis@google.com>
-To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>
-Cc: Wei-Lin Chang <weilin.chang@arm.com>, Fuad Tabba <fuad.tabba@linux.dev>, 
-	Joey Gouly <joey.gouly@arm.com>, Steffen Eiden <seiden@linux.ibm.com>, 
-	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
-	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, kvmarm@lists.linux.dev, 
-	linux-arm-kernel@lists.infradead.org, kvm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Colton Lewis <coltonlewis@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Date: Tue, 08 Dec 2026 23:23:35 +0000
 
-kvm_record_guest_s2_mapping() unconditionally inserts a new entry into
-both guest_s2_mappings interval trees. Parallel stage-2 faults on the
-same IPA or retries after -EAGAIN can therefore insert identical
-entries for the same nested and canonical IPA range.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] KVM: arm64: O(N) spinlock scan in guest_s2_mapping_exists()
+--
 
-Check mmu->guest_s2_mappings under guest_s2_tracking_lock before
-inserting, querying mapping->nested.start to skip entries starting
-later, and free the new entry if an identical one is already present.
+commit 356bced7199347ab4c3a1c05e3fa2e0eb32b6690
+Author: Colton Lewis <coltonlewis@google.com>
 
-Signed-off-by: Colton Lewis <coltonlewis@google.com>
----
- arch/arm64/kvm/nested.c | 29 +++++++++++++++++++++++++++++
- 1 file changed, 29 insertions(+)
+KVM: arm64: nv: Avoid duplicate guest stage-2 mapping entries
 
-diff --git a/arch/arm64/kvm/nested.c b/arch/arm64/kvm/nested.c
-index 3dcf2ea54873e..29ca039a90e9c 100644
---- a/arch/arm64/kvm/nested.c
-+++ b/arch/arm64/kvm/nested.c
-@@ -904,6 +904,30 @@ static unsigned long s2_mapping_to_nested_start(struct kvm_guest_s2_mapping *map
- 	return mapping->nested.start & ~S2_MMU_IDX_MASK;
- }
- 
-+static bool guest_s2_mapping_exists(struct kvm_s2_mmu *mmu,
-+				    struct kvm_guest_s2_mapping *mapping)
-+{
-+	struct interval_tree_node *node;
-+
-+	for (node = interval_tree_iter_first(&mmu->guest_s2_mappings,
-+					     mapping->nested.start,
-+					     mapping->nested.start);
-+	     node;
-+	     node = interval_tree_iter_next(node, mapping->nested.start,
-+					    mapping->nested.start)) {
-+		struct kvm_guest_s2_mapping *curr;
-+
-+		curr = container_of(node, struct kvm_guest_s2_mapping, nested);
-+		if (curr->nested.start == mapping->nested.start &&
-+		    curr->nested.last == mapping->nested.last &&
-+		    curr->canonical.start == mapping->canonical.start &&
-+		    curr->canonical.last == mapping->canonical.last)
-+			return true;
-+	}
-+
-+	return false;
-+}
-+
- void kvm_record_guest_s2_mapping(struct kvm_s2_mmu *mmu, gpa_t canonical_ipa,
- 				 gpa_t nested_ipa, size_t map_size,
- 				 struct kvm_guest_s2_mapping *mapping)
-@@ -924,6 +948,11 @@ void kvm_record_guest_s2_mapping(struct kvm_s2_mmu *mmu, gpa_t canonical_ipa,
- 	tag_s2_mapping_mmu(mapping, mmu);
- 
- 	guard(spinlock)(&kvm->arch.guest_s2_tracking_lock);
-+	if (guest_s2_mapping_exists(mmu, mapping)) {
-+		kfree(mapping);
-+		return;
-+	}
-+
- 	interval_tree_insert(&mapping->nested, &mmu->guest_s2_mappings);
- 	interval_tree_insert(&mapping->canonical, &kvm->arch.mmu.guest_s2_mappings);
- }
--- 
-2.56.1.987.g2ec0ab4260-goog
+This commit checks mmu->guest_s2_mappings under guest_s2_tracking_lock in
+kvm_record_guest_s2_mapping() and frees the new entry if an identical
+nested and canonical IPA mapping is already tracked.
 
+> diff --git a/arch/arm64/kvm/nested.c b/arch/arm64/kvm/nested.c
+> index 3dcf2ea54873e..29ca039a90e9c 100644
+> --- a/arch/arm64/kvm/nested.c
+> +++ b/arch/arm64/kvm/nested.c
+> @@ -904,6 +904,30 @@ static unsigned long s2_mapping_to_nested_start(stru=
+ct kvm_guest_s2_mapping *map
+>  	return mapping->nested.start & ~S2_MMU_IDX_MASK;
+>  }
+> =20
+> +static bool guest_s2_mapping_exists(struct kvm_s2_mmu *mmu,
+> +				    struct kvm_guest_s2_mapping *mapping)
+> +{
+> +	struct interval_tree_node *node;
+> +
+> +	for (node =3D interval_tree_iter_first(&mmu->guest_s2_mappings,
+> +					     mapping->nested.start,
+> +					     mapping->nested.start);
+> +	     node;
+> +	     node =3D interval_tree_iter_next(node, mapping->nested.start,
+> +					    mapping->nested.start)) {
+> +		struct kvm_guest_s2_mapping *curr;
+> +
+> +		curr =3D container_of(node, struct kvm_guest_s2_mapping, nested);
+> +		if (curr->nested.start =3D=3D mapping->nested.start &&
+> +		    curr->nested.last =3D=3D mapping->nested.last &&
+> +		    curr->canonical.start =3D=3D mapping->canonical.start &&
+> +		    curr->canonical.last =3D=3D mapping->canonical.last)
+> +			return true;
+> +	}
+> +
+> +	return false;
+> +}
+> +
+>  void kvm_record_guest_s2_mapping(struct kvm_s2_mmu *mmu, gpa_t canonical=
+_ipa,
+>  				 gpa_t nested_ipa, size_t map_size,
+>  				 struct kvm_guest_s2_mapping *mapping)
+> @@ -924,6 +948,11 @@ void kvm_record_guest_s2_mapping(struct kvm_s2_mmu *=
+mmu, gpa_t canonical_ipa,
+>  	tag_s2_mapping_mmu(mapping, mmu);
+> =20
+>  	guard(spinlock)(&kvm->arch.guest_s2_tracking_lock);
+> +	if (guest_s2_mapping_exists(mmu, mapping)) {
+> +		kfree(mapping);
+> +		return;
+> +	}
+> +
+>  	interval_tree_insert(&mapping->nested, &mmu->guest_s2_mappings);
+>  	interval_tree_insert(&mapping->canonical, &kvm->arch.mmu.guest_s2_mappi=
+ngs);
+>  }
+
+[Severity: High]
+Can guest_s2_mapping_exists() turn kvm_record_guest_s2_mapping() into an
+O(N) scan under guest_s2_tracking_lock?
+
+Without issuing a TLBI, an L1 guest can alternate nested_ipa 0 between a
+2MB read-only block and a 4KB writable page backed by distinct canonical
+IPAs. On the L2 write fault, kvm_s2_fault_map() breaks the 2MB block into
+an L3 table and records the 4KB entry without pruning prior ones.
+
+Restoring the 2MB block in L1 and faulting at 0x1000 makes
+stage2_map_walk_table_pre() collapse the L3 table back into a 2MB block
+without removing the 4KB entry. Repeating this across distinct canonical
+IPAs accumulates up to VM_RAM_SIZE / PAGE_SIZE entries at nested.start.
+
+Each subsequent fault at that nested IPA then linearly walks all N entries
+while holding guest_s2_tracking_lock and read-locking kvm->mmu_lock,
+allowing an untrusted guest to stall host CPUs and starve host MMU
+notifiers waiting for write_lock(&kvm->mmu_lock).
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208230353.1005=
+512-1-coltonlewis@google.com?part=3D2
