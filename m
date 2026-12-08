@@ -1,57 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796748054;
-	b=3CTsXnSqDtmF989rl03o8PO1eGdsC2WZaV/fIRH2RpbfQRX9gImxBsvCkVs9g5v4nuKW
-	 4UqffHAMWew5ZXsOh3o9utAJEA17WnV+j5HAd/x1tg90e2tJ6SzL8kU2VtJ9+Wkzeugv5
-	 HOS7PQn9l1l+DEDeXqdQvuPPiC1N/VrreIhCYWl771PJVNcbPvyDNJvDeBDyIhdbshzTC
-	 G99HCPKLV6OQETLbSnSK+Zam+fEtOfd+/bwu4qvOeRCDuM+u3rRoXaMfpj72W/VCTZVEB
-	 qhr5Mhth7iLJ+OeznMmZdnNmOvRz3gYDEXPKNmoverNXqpGbbkmZWKCs6cJECwfiZFA==
+	t=1796748755;
+	b=KNfryCi8cymomEGeynDIf3vwg26REWhgsKoDs6/me9IWxgl3i7ZJHqJHA5kM++ngqyhO
+	 l0ZsVfRllVQPTKaBE7ZFSoc7LbVMg5qBedhLmONp2KGM/wZjX60F/Qt5kOp0WPEMdvkfd
+	 AhfY69Fwd602RKADFZaNpgoyPJjoWpOCMCP0mJXL3nZuP+uZKFEp8nIGLSjfsJslSzbGX
+	 UFK8ohlR5WNcEImMx+K+CICTfQxFv8W78AmSQYOjLNLgoxQAThhWLyq7HuLb4iOBwP87O
+	 o3ZuDiACAXeT5Ah0Gyss3NrOMMmnQy8yWGlJ3oLxgp99kzBZNC4Szr3/wX8iCW1eO1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796748054;
-	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
-	 X-SA-Exim-Scanned;
-	bh=bbW6B1Mq6ruzq6BVqepQY1SZUcciCMPbCEeLqx6xsX8=;
-	b=FI+Des8r0MNrhVPZOaqW5xNKHJejYiXdCl+tlLJd4DiUmxfu2kq6klGKKnIir9t8f8RC
-	 Pp/+Suka7FAGZRst3AZAuv59YyLM6zHfydfsjeM1Q/EGTKlbLe+eOBtM6gOLTJaeQdght
-	 uBzwiqnD626yLoo1/82lQ/xETfwW6jOG9rnuFlWj9iDUfN+0rtu6xtLarp/nRhJGskCAS
-	 TGNJWBb/7Voj+jIZfW0313gfARwCH2hzvY0Q2dJ1wF6L5l7saXYJhL7WsXQKLQhIUXIyA
-	 4nrgojYefDhL1TAYxykxBp0zAELHQ7hT6qBGI0yGkO2I4zlpLYsrZnuU5YXelYz9hPQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796748755;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:X-Developer-Signature:
+	 X-Developer-Key:Content-Transfer-Encoding;
+	bh=Z0TmscMZAkk4OmDexP6iWLTfcEDbVbDAncE0/DIeL8g=;
+	b=4QsMtcKiqmPJv3kEExRF0tSd6jSSTiOrR1xy0sk8wLu5n/d4pHSrkp+SoVtHGkLHo1jq
+	 N07EmyEKCe1Ea9l8QmFSYxWCrhz/n6EtB06nffueHhU770LBNfDDP8lpi1aB8JKgHomce
+	 g5qN219rWgzxZt2xRT2embdZoigphGZjYVYBP6FGO/WOpTi7QHbSUWuR4e48OJT5DnnI8
+	 ek5AA+/UtnS/S1PdCmZn4etipbFMvv4KnuzeD02jjXqK9TAGtunm4zA1cGFecWyujXoMe
+	 HFr1cQyhi3n/6Gsnyp2LVztdmtBNWn1dcfeJyxMqVw3CYrZx0gMjAhyXhqhRNjV39EQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hWAbnwbQ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 355D8606A330
-	for <kvmarm@lists.linux.dev>; Tue,  8 Dec 2026 16:40:53 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="le/46DQf";
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3616F606A339
+	for <kvmarm@lists.linux.dev>; Tue,  8 Dec 2026 16:52:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3616F606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hWAbnwbQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CAA751F00A06;
-	Tue,  8 Dec 2026 16:40:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796748053;
-	bh=bbW6B1Mq6ruzq6BVqepQY1SZUcciCMPbCEeLqx6xsX8=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=hWAbnwbQcrr7VDgCD1pY0hdi8D6hAnWklX2+PEUFv2Zw0M6L9MaIlrEGj/N/LgPxJ
-	 HLz6lfLfVn6MZVB2HU3ubzrNcDW8cAvSxmUo0X0HwhBSqZMSRaa4boV78H7xzcE6Yn
-	 UNa19s6+2m88XTTtDpVGIObHTu+p+YswfaRVtVk7VJpqIXQbDYQi0AOumLLoHXNPB5
-	 W/NPQtSbu9dXs9FFi8y1G7n87rrxqxH9uaipts6utHeIeukrLF/2DL0nmOfiQJLbvk
-	 gS8/MiherkRXMezJlkvS8JtP8C5ZT03Hnbk4tR0rx4A+q01sUj/cqwuaQr/uE5sFbb
-	 z793qG1c8qQ+A==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xayFH-00000008kAh-3uyJ;
-	Tue, 08 Dec 2026 16:40:52 +0000
-Date: Tue, 08 Dec 2026 16:40:51 +0000
-Message-ID: <865wx3wwrw.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Kajetan Puchalski <kajetan.puchalski@arm.com>
-Cc: Oliver Upton <oupton@kernel.org>,
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=le/46DQf
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 858991476;
+	Tue,  8 Dec 2026 08:52:30 -0800 (PST)
+Received: from LeoBrasDK.cambridge.arm.com (LeoBrasDK.cambridge.arm.com [10.2.212.21])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 304FC3F86F;
+	Tue,  8 Dec 2026 08:52:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796748753; bh=cbJ8vMqFMG086D+xMSgoeqSBG16sxCdRU1Y3Atwdy8g=;
+	h=From:To:Cc:Subject:Date:From;
+	b=le/46DQf5Q9I4GrYJRqgmdF5hv5txCt5bLNtrgrlY/lp0lnZx8YMOBzj+rwwt0vfR
+	 z8r/yAYnCcyDr0+DAZpoRRt7b+ELMxWQrv44XG40QOgjexr+zKYiclX0RN57/1RUi2
+	 6vXvJXKCclOGRTqzctx16blTlKh2O4Mon7dA5994=
+From: Leonardo Bras <leo.bras@arm.com>
+To: Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>,
 	Fuad Tabba <fuad.tabba@linux.dev>,
 	Joey Gouly <joey.gouly@arm.com>,
 	Steffen Eiden <seiden@linux.ibm.com>,
@@ -60,14 +53,14 @@ Cc: Oliver Upton <oupton@kernel.org>,
 	Catalin Marinas <catalin.marinas@arm.com>,
 	Will Deacon <will@kernel.org>,
 	Mark Rutland <mark.rutland@arm.com>,
-	linux-arm-kernel@lists.infradead.org,
+	Leonardo Bras <leo.bras@arm.com>,
+	Xuheng Li <xuheng@cs.columbia.edu>
+Cc: linux-arm-kernel@lists.infradead.org,
 	kvmarm@lists.linux.dev
-Subject: Re: [PATCH] KVM: arm64: Fix transfault level in setup_s1_walk()
-In-Reply-To: <20261208152521.703937-2-kajetan.puchalski@arm.com>
-References: <20261208152521.703937-2-kajetan.puchalski@arm.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+Subject: [PATCH v5 0/3] Optimize S2 hugepage splitting, introduce skip-level flags
+Date: Tue,  8 Dec 2026 16:50:42 +0000
+Message-ID: <20261208165047.3499840-2-leo.bras@arm.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -76,34 +69,130 @@ List-Subscribe: <mailto:kvmarm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: kajetan.puchalski@arm.com, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4756; i=leo.bras@arm.com; h=from:subject; bh=cbJ8vMqFMG086D+xMSgoeqSBG16sxCdRU1Y3Atwdy8g=; b=kA0DAAoW7HZo80cCoa8ByyZiAGsYNVujvmf/4yTNAcauUZlb+jLo9VMQl2sgvudB3n2DvsJSe Yh1BAAWCgAdFiEEHeKfqgz3lGjE1Pig7HZo80cCoa8FAmsYNVsACgkQ7HZo80cCoa+3BAD/c1Kk M0sbEMIDNHmYd+oGCUgnnAHa9C6Lz3fUE+V/1EUA/RrHZr41lpyCmGZyQRO+Z/PFbnJGZ6ZILUG 4Lkl1e4EL
+X-Developer-Key: i=leo.bras@arm.com; a=openpgp; fpr=36E6C95AE0F111CC5B6F4D2E688C33F8A0C5B0C5
+Content-Transfer-Encoding: 8bit
 
-On Tue, 08 Dec 2026 15:25:21 +0000,
-Kajetan Puchalski <kajetan.puchalski@arm.com> wrote:
-> 
-> All 6 conditions in setup_s1_walk() which result in a goto transfault
-> should, according to their referenced Arm ARM rules, be generating a
-> level 0 Translation fault as opposed to a Translation fault at the
-> configured starting level.
-> 
-> This is in contrast to the transfault label in walk_s1, which should be
-> generating a Translation fault at the current level.
-> 
-> Fix the transfault label to generate level 0 faults accordingly.
-> 
-> Fixes: dabf9f73fed8 ("KVM: arm64: Report faults from S1 walk setup at the expected start level")
-> Signed-off-by: Kajetan Puchalski <kajetan.puchalski@arm.com>
+While playing with dirty-bit tracking, I decided to take a look on how page
+splitting works. Found out all entries are walked, even though we don't need
+to walk the level-3 entries, as they don't need to be split. 
 
-You're (slightly) late to the party:
+This patches' idea is to introduce new walking flags to skip pagetable
+levels 0-3.
 
-https://patch.msgid.link/20261207124227.1569755-1-maz@kernel.org
+Optimization measured on two scenarios involving eager-splitting on a
+VM with 32 memslot of 2GB (total 64GB), and vcpu per slot:
+- Scenario 1: No manual protect, whole memslot split at dirty-track enable
+  (KVM_SET_USER_MEMORY_REGION2 ioctl with KVM_MEM_LOG_DIRTY_PAGES)
+  - Split happens only once, whole region
+  - Evalutes improved batch performance of splitting
+- Scenario 2: Manual protect, split happens during every dirty-bit clean
+  (KVM_CLEAR_DIRTY_LOG ioctl), average for 2 iterations.
+  - Split called multiple times, for smaller 64-page sections.
+  - Evaluate improved performance for multiple calls
 
-	M.
+Scenario 1, improvement on dirty-track enable ioctl for the memslot:
+- Memory was already split (4k pages):  -45.24% runtime
+- THP backed memory:                    -27.80% runtime
+- 64x1GB hugetlb memory:                -29.17% runtime
 
+Scenario 2, improvement on dirty-log clean ioctl for the memslot:
+- Memory was already split (4k pages):  -42.39% runtime
+- THP backed memory:                    -28.77% runtime
+- 64x1GB hugetlb memory:                -28.79% runtime
+
+For collecting above numbers, the following script was ran in both vanilla
+and patched kernels, with kernel parameter 'default_hugepagesz=1G', on an
+TX2 with 128GB RAM.
+
+--- dirty_test.sh
+#!/bin/bash
+filename=$(uname -r |cut -d'-' -f 4-)
+
+run_test(){
+  base_test="./dirty_log_perf_test -b 2G -v 32 -m 6 -m 8"
+
+  # Manual cleaning disable
+  ${base_test} -g
+  ${base_test} -g -s anonymous_thp
+  echo 64 > /proc/sys/vm/nr_hugepages  
+  ${base_test} -g -s shared_hugetlb
+  echo 0 > /proc/sys/vm/nr_hugepages
+
+  # Manual cleaning enable
+  ${base_test}
+  ${base_test} -s anonymous_thp
+  echo 64 > /proc/sys/vm/nr_hugepages  
+  ${base_test} -s shared_hugetlb
+  echo 0 > /proc/sys/vm/nr_hugepages
+}
+
+run_test 2>&1 | tee ${filename}
+---
+
+Above dirty_log_perf_test command is the standard kvm selftest found in the
+kernel tree. It tested the following guest modes:
+Testing guest mode: PA-bits:40,  VA-bits:48,  4K pages
+Testing guest mode: PA-bits:40,  VA-bits:48, 64K pages
+(Modes with PA-bits:36 were discarted in this version, given the amount
+of RAM being used for testing, and the similarity of previous results)
+
+Performance numbers from above modes were used to calculate average showed
+in the optimization improvements.
+
+Changes since v4:
+- Added Suzuki's R-b
+- Receive as parameter the number of last-levels to skip (Oliver)
+- Instead of using a bit for each skippable level, use a 3-bit field with
+  enconded uint of last levels to skip (Oliver)
+- Rebased on top of v7.4-rc6
+v4 Link: https://lore.kernel.org/all/20261106161240.1345126-1-leo.bras@arm.com/
+
+Changes since v3:
+- Check if root level should be skipped,
+- Improve commit messages (Marc)
+- Improve skip_level documentation (Marc & Wei Lin)
+- Improved skip_level code (Marc)
+- Dropped skip_children explanation in the cover letter (Dev)
+- Rebased on top of v7.3-rc5
+v3 Link: https://lore.kernel.org/all/20260708134101.2514759-1-leo.bras@arm.com/
+
+Changes since v2:
+- Rebased on top of v7.2-rc1
+- Improved testing, added more memory, re-tested
+  - Now: 32 vcpus @ total of 64G
+  - Before: 1cpu @ 16G
+v2 Link: https://lore.kernel.org/all/20260618131447.764085-1-leo.bras@arm.com/
+
+Changes since v1:
+- Fixed inverted flag verification priority (Sashiko)
+- Fixed incorrectly skipping POST call if level was skipped (Sashiko), and to that
+- New pre-patch that changes goto-out -> return to avoid re-testing walk_continue 
+v1 Link: https://lore.kernel.org/lkml/20260610202112.2695205-2-leo.bras@arm.com/
+
+Changes since RFC:
+- Changed approach from return value to walk flags (Will Deacon)
+- Discarted skip_child approach (Oliver Upton)
+- Measured in real hardware, and from userspace perspective (Marc Zyngier)
+- Better explanation of what and how numbers were collected
+RFC Link: https://lore.kernel.org/all/20260515195904.2466381-1-leo.bras@arm.com/
+
+Thanks!
+Leo
+
+
+Leonardo Bras (3):
+  KVM: arm64: Avoid re-testing walk_continue
+  KVM: arm64: Add support skipping last levels on a table walk
+  KVM: arm64: Make stage2_split_walker() skip unnecessary walks
+
+ arch/arm64/include/asm/kvm_pgtable.h |  3 +++
+ arch/arm64/kvm/hyp/pgtable.c         | 28 +++++++++++++++++++++-------
+ 2 files changed, 24 insertions(+), 7 deletions(-)
+
+
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
 -- 
-Without deviation from the norm, progress is not possible.
+2.56.1
+
