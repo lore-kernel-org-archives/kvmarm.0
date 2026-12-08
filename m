@@ -1,71 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796729184;
-	b=QNmtgmZSqd1JTsdZVLcF3ofbwT5R44qpjd9AVvgLM0tOtuKJEuTX2lFPDMPs7mUfe1SZ
-	 WifPV6KLFpTj4E+Xd+EfGeTg+yAMfVwILaz9x0UndfEVu8BN2uLzh4RB7ZXpBihDn0qsA
-	 PlL/u+qplFiivcpbNVrtsbbPMZQud2VAp/b6WGd+ysNYEiVdKMlrizb/et2IAuebBKk2s
-	 /qjLPSrCycEl1RjTP/fjLaV+QbDk/+lzrKqXq2+i4MsAjWsWBOk3Yp0WyoJGBPPzk15YA
-	 LsD8bgXdzqzfLQf3fjpTRJBNHZEjQ2d3hjysdfKv9TIR0kHcWrSTuFioRe/1P1iuXfg==
+	t=1796731761;
+	b=OHZbyIderdTKee+VvYBr8YJ0d7/MrpBPW+RDJwIbWygLLcUGCkvxmmOrNt6eXIvYu5zP
+	 0V/4UJoypVbVw3USybanljlm0S1QnSDeDLo/tnhLuDKrr6Sub/kHaw5ppl//+YCOc2WOC
+	 qb33uFrmeiLNUHpo+zdP83AvN301GuJOJPR+NPIN9OBOCHHXw4e+jqz7ckoDfbWYO0iKM
+	 TwCmbHCJXkrA36DqmBghwovmBIUljKM9w40ef67dCIblQNky3RSWpn8pOmB3qVaH0zfYd
+	 Qx0QtvcL2youKPJXP5RhDNg31bG/Q7U0TX8ylSQAVlnPMGU3q/rvIZhAjyYppPuTSUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796729184;
-	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:
-	 X-SA-Exim-Mail-From:X-SA-Exim-Scanned;
-	bh=IMuObdratN6NiZIzH+r9DSivKdKLUBWn+T3tYp3E1jc=;
-	b=LhD30j4Zt1CSMrfBCFQuUjt2RyOkr3YSswHoqvRGhj+0JaBfyA1ZScRFpHaQKjtsxENu
-	 Vf5oXka3Tiz9Ho5kGEt0d6ju/3xy7vD3T7MS1t7K8iwuY0Gr1w9rDZMJaSG2CFaB38OIS
-	 rzPEyDKsWUeEHmRklBxX/o5IJBYyjH0dlnzkmUTOZUJ8TolqLw9iBiyi13vd7rYJwWGIr
-	 n1sf9fzfNZmsqx5E/pYMXDDnmq3Uw7/MNcz4Kf+Jdakh+m/ADMzFxypmJjxiK0iC4eaMy
-	 /NUkQOIZjozsLi1anHgufsYyatDBD5VWXXSs54JfVSvQ5rqXiWUJ5lNUrq3f7nCECmw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796731761;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=x6uJUS+NE68KVlvdSWY5NgqtuoBQisGAnEr/ETYRISs=;
+	b=KX2Tpt59LjZVCxa82j9tr7k9UXd3hNLH4XLphJkaQ/BZASaH5h41Oirrwi0VDB34kRUt
+	 S4NZTYo4wlRRF92GmJ2PGVXfzkrHY1DQwpX+dCQ4jxxBVvYqToqu5KHohpqyHo64foiay
+	 2dccJR7qq88xMHlH+pEpP9S2O3I6mCBQq46+hTUGYJI/bUXwjDNxK102V70PTkZsdmLGw
+	 ihnjcRDNRO60PVOgiQ3zvTApJkLgZCEgLmxjjqZoHddd2qDAREpFZ8ECuRvKIOQUiJfH9
+	 AnEdiAT6Hw/bqzh8G4Zi7FDe0+2d5m6vKesp6uJDwX6S5ULAOL4zw/gxxiSgE2d6I0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZWxo7l1N;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r+V8fIOE;
+	arc=none smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD98B606A333;
-	Tue,  8 Dec 2026 11:26:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DF73606A69B
+	for <kvmarm@lists.linux.dev>; Tue,  8 Dec 2026 12:09:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DF73606A69B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZWxo7l1N
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D4AA1F00A04;
-	Tue,  8 Dec 2026 11:26:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796729184;
-	bh=IMuObdratN6NiZIzH+r9DSivKdKLUBWn+T3tYp3E1jc=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZWxo7l1NAlSryV6wRAyogxHrfyyC+Lbj8T+KtWYuNNx0Wxe7uFAOK9FhZD96M6wnl
-	 3NQDrpKCFlZ6pKQEkl0FeyOM0viAlfon5myzeoEZcG/EL365XgvPC6PKB4tOuyzfAz
-	 LcwOGNVNQPnmKU63ZpdQSNhNhonhrSZJHjs2bZDL87Nu2djLs3gWpHs4JnetDOrQi+
-	 ZvdfqU8vg40+opR0iZYQCyG8XIQ8T2vIyAdQZ4vj/+LbbZVHsZbVuUTFOSIIeTYdN5
-	 eHt13sx5Z8JezSPvMMScigOpeg/XyU4Nx1PI473eDCPRI9heF+38Lq72cAVN6jD5An
-	 e3nPng9W+6Sew==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=valley-girl.lan)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xatKw-00000008c1p-2PED;
-	Tue, 08 Dec 2026 11:26:22 +0000
-From: Marc Zyngier <maz@kernel.org>
-To: kvmarm@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	kvm@vger.kernel.org,
-	Marc Zyngier <maz@kernel.org>
-Cc: Steffen Eiden <seiden@linux.ibm.com>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Oliver Upton <oupton@kernel.org>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Dan Carpenter <dan@pereq.eu>,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] KVM: arm64: Fix fault reporting when the walk configuration is invalid
-Date: Tue,  8 Dec 2026 11:26:18 +0000
-Message-ID: <179672917121.1589750.10130052983369130190.b4-ty@b4>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261207124227.1569755-1-maz@kernel.org>
-References: <20261207124227.1569755-1-maz@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r+V8fIOE
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-48dee593f18so4423424f8f.3
+        for <kvmarm@lists.linux.dev>; Tue, 08 Dec 2026 04:09:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796731759; x=1797336559; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=x6uJUS+NE68KVlvdSWY5NgqtuoBQisGAnEr/ETYRISs=;
+        b=r+V8fIOEj5ljgfZyBYVwH7assEWY6Qv42MlOkfCAKY15Rgd4vPq3Yhm7ypE0xsK2o8
+         Z9usB6/aSzXz7b9g3fVPiOkKR6MjGzNIGZ/RKekekyCcoOQ0pLTh3Krwi0cwOBu8TJwP
+         HPAsRNbUgpt+4lnGFeBPMY6verGyZklHfJGYTnkplrInCaBYg3iTydA5WZMhsUu3pDM9
+         XJApFBqoS5mwd9iD8tyT1AahtvIrPlzLzBhQzua1anC5eFf934vJOUbP7bAY4LG60kpR
+         oaViDfsRkLvCmURSsEn3GSuBxtPPYloAKe9g4bvsTGE0hTkJInLzHnEr0DbTJDoOUsFd
+         Rq2w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796731759; x=1797336559;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=x6uJUS+NE68KVlvdSWY5NgqtuoBQisGAnEr/ETYRISs=;
+        b=whzMle2FRMuMUwBfWUg0hGtjXgljtqy0kHbw59G2jkMLfPKd9Yhp5ZCmHluv5RRWdo
+         mghDNAQEJaeksFZImCbSogKbhF0h3VQ3EHtlpHjF/s6/uVNTPIShsE3dbvpPywjsi224
+         Fw30YLea+ZvaxJ7o0F//a0brUq4j+8sgL4uRY8lyb/O+0j90e4OSQCszQBuciyS88P6P
+         nG5kHJsMeOJvedNlgcpJ7uNLwQaFGe8VOV+qMhxaexwysLDda1Nk+yY+uwLNu6IsR0K4
+         zDe1wo4sz50bEIf5gdW4+d95/0HRgZanJ0VMnZwHqkwdOduSO6k2yl0BCwHORg+m5VEx
+         3mEw==
+X-Forwarded-Encrypted: i=1; AL+hErHz3GdpwLh+pCfLGlPQ6g0pK7vhKinYJPcCCf6oHlcgT7AjzHMqg2jF2wFU1Ixs+BX91dBCono=@lists.linux.dev
+X-Gm-Message-State: AB4q+uGhqDbafUFw4UAsvk9FxaqUUh+a3gtG5kSPfhsWb8Q4clBo+Lz5
+	O6nbjibaXDU1+SyDP+aA0CVEYFqdv/ju0yWJdhrfayW/ZshqU3qB/s/i
+X-Gm-Gg: AZFdTZfIkwL7IsxKCsI7AgApx1bhcskBiZuDz2+DmO/BC87Fip0DrMgJz/BSsDop71y
+	6rc2sE+sk9LSwCA809dVp8UaWAwbovcy29IBO0ZzUeyH9Z2tCQu3VhPJkW7gS9bSfNAOANE/0VK
+	QgaIBhqRDp//2Cwief9fmKprCOzhlKl++wPshS2M9YlBUWn1GNjiW/axhgZuy2oyECh2zLsJAmy
+	WyOuyPvpmTaiCW8I4QHAlAJVMb0ma03ZEZkw65251LCwU/CBVASDXPnRNoNsaXHBqmmOrvepQa2
+	ORcfc0EYBeFHwGh7s3hJOcEz9AKnfHXwnxUfxsx1rzsF18rXZVVPWDoGmYGd9E9UQRu1jRVc/5A
+	No+8aIvY1jKcC49R1SkAS5FTYWEUBnPKu4+2O+JMdGaDouMwSb6bxcc3Os3O13PPeA2xOebu6Yz
+	vuSjdRrYvplaWzoJpT54wOh/YDj/gWMHkApGG3/MrokzfVnpjqXne/F07ei6uLSb4q3ZapwB9US
+	vLFGauh0ix8lIclymxVrNx6DxK1at8dVoVIYoCYfpB3C5ZFruQMTbG6chWLRnjMhNIt4uE1xHC2
+	esk7S/sYQFLBK9bMxRU7r7qAEZffuip1nNhKOARJGeFdOlo6mP9DzVXgoMS9BQMaqiXOMKiyFCw
+	Y6ugiig==
+X-Received: by 2002:adf:e183:0:b0:4a7:9630:7b5a with SMTP id ffacd0b85a97d-4d1ec6343admr26390242f8f.47.1796731758475;
+        Tue, 08 Dec 2026 04:09:18 -0800 (PST)
+Received: from andreayoga.localdomain ([195.96.200.116])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1724ace7csm28325402f8f.14.2026.12.08.04.09.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 04:09:18 -0800 (PST)
+From: Andrea Parri <parri.andrea@gmail.com>
+To: Steven Rostedt <rostedt@goodmis.org>,
+	Vincent Donnefort <vdonnefort@google.com>,
+	Masami Hiramatsu <mhiramat@kernel.org>
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org,
+	kvmarm@lists.linux.dev
+Subject: [PATCH v2] tracing: Fix simple_ring_buffer writer moving onto the reader page
+Date: Tue,  8 Dec 2026 13:09:14 +0100
+Message-ID: <20261208120915.178328-1-parri.andrea@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -75,32 +99,61 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org, kvm@vger.kernel.org, maz@kernel.org, seiden@linux.ibm.com, joey.gouly@arm.com, suzuki.poulose@arm.com, oupton@kernel.org, yuzenghui@huawei.com, fuad.tabba@linux.dev, dan@pereq.eu, stable@vger.kernel.org
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-On Mon, 07 Dec 2026 12:42:27 +0000, Marc Zyngier wrote:
-> In all cases where the parameters defining a walk are invalid, the
-> reported fault is at level 0, and just 0. The start level is never used.
-> 
-> Fix the nonsense introduced by dabf9f73fed86 ("KVM: arm64: Report faults
-> from S1 walk setup at the expected start level") and stick to 0.
-> 
-> 
-> [...]
+When the page after the tail is the head, simple_rb_move_tail() moves
+the HEAD flag past it with a cmpxchg() on tail->link.next.  If
+simple_ring_buffer_swap_reader_page() swaps that page out first, the
+cmpxchg() fails and the writer moves onto the page anyway, although it
+is now the reader page:
 
-Applied to fixes, thanks!
+  CPU 1 (writer)                    CPU 0 (reader)
+  simple_rb_move_tail()             simple_ring_buffer_swap_reader_page()
+    new_tail = B  (A->next == B|HEAD)
+                                      cmpxchg(A->next, B|HEAD, R)
+                                      reader_page = B
+    cmpxchg(A->next) fails
+    simple_bpage_reset(B)
+    tail_page = B
 
-[1/1] KVM: arm64: Fix fault reporting when the walk configuration is invalid
-      commit: bdd5de47555c10470e0f708f58ef635f2c8f087f
+The writer then overwrites the page being read and, after it, unread
+pages without counting them in overrun.  These events are lost without
+a "[LOST n EVENTS]" notice, and once the buffer is drained a trace_pipe
+reader spins in trace_pipe_read() and cannot be killed.
 
-Cheers,
+When the cmpxchg() fails, read tail->link.next again: after the swap it
+points to the previous reader page, which the reader is done with.
 
-	M.
+Reproduced and tested with remote_test.  The bug was found with the help
+of an LLM, which was also used to write the fix, the changelog and the
+tests.
+
+Fixes: 34e5b958bdad ("tracing: Introduce simple_ring_buffer")
+Cc: stable@vger.kernel.org # 7.1.x: 2a6d7231c79e: ring-buffer: Skip remote reader page swap when on tail
+Cc: stable@vger.kernel.org # 7.1.x
+Signed-off-by: Andrea Parri <parri.andrea@gmail.com>
+---
+v2: Shorten the changelog; drop the herd7 test and the reproducer from
+    the notes (Vincent).
+v1: https://lore.kernel.org/r/20261204164610.37936-1-parri.andrea@gmail.com
+
+ kernel/trace/simple_ring_buffer.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/kernel/trace/simple_ring_buffer.c b/kernel/trace/simple_ring_buffer.c
+index 2dddaef638dc6..f7ec0b9a2df92 100644
+--- a/kernel/trace/simple_ring_buffer.c
++++ b/kernel/trace/simple_ring_buffer.c
+@@ -200,6 +200,9 @@ static struct simple_buffer_page *simple_rb_move_tail(struct simple_rb_per_cpu *
+ 
+ 		simple_bpage_set_head_link(new_tail);
+ 		simple_bpage_set_normal_link(tail);
++	} else {
++		/* new_tail may have been swapped out by the reader */
++		new_tail = simple_bpage_from_link(READ_ONCE(tail->link.next));
+ 	}
+ 
+ 	simple_bpage_reset(new_tail);
 -- 
-Without deviation from the norm, progress is not possible.
-
+2.53.0
 
