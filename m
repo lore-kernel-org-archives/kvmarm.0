@@ -1,78 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796717635;
-	b=CUw2BNfBnASmwepc2+gLQkCHe5uyVgsevo7uuy+w3NPVxFFNLph7LcorJuX8Lz0UWCD4
-	 WOh9wX4gcR5B8AKZKzMaq7SURhq0AzC++BeKlO01U12AEyJVVxrlResqX7YV49KBDVO+u
-	 0LWHIiAMn+y5IGenglrWTzzoU9ZgFUMWpSNrhkQj2MmvSxnAqo4+ukg2ktfVo/UOnh3gI
-	 WBS4gy69uxwXMZ1iJnt/75plzYsxe+cE9XKRKgs1u57szPLw7sBuVJXfFnkxd7aMifN1O
-	 FqSMb9HICO4/7h44YOonmUxS2WXmeH/ntCKQRep47pXKw9/U7VdxsYRQhHqMehqmSNg==
+	t=1796719585;
+	b=TtqMHAa9JFh3hY5O2Y/AeTPFpBz8l66JIGvW3PsvN5vF+oD7OgB3iu/jvDmOG9WMlil/
+	 R1N5D3OY8tE7ODpULvNv6WOQcwih122KzVcdNH7ZPtNEBbe987qo9irumsxYz9WbQnuxZ
+	 1Na8NHdhsiCJiPkMzucrjqOskufNEzCLIqEU8YsqUXvbd+omdstu6wkYtUSzQaRI94xPT
+	 /FtIoaXzPMK5nyr2axK8UpXbphiKJiRNIxYxpnq/awEhvlGGW0A+mIMfkPqXMobkRGnKa
+	 9D7Cai7gbqaC8nvFqBJ9giI2pgTA5LPCXcYVNpnMT7aGg9rgeKkYdNAIMrl7sixKvWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796717635;
-	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
-	 X-SA-Exim-Scanned;
-	bh=FgzHBr3CGXXFunONAlX2LZdZqiq8H016daPE9+2AD3Y=;
-	b=G/raix9sHijiYi8eudS4HnqYMzY2KbkNgKhYKVqNDXFnzbo0yFBsFT1XUjrUZ7zpk/v1
-	 GZL6rQz1yB9USg5BGhp7HgcQ6LsGmHSMFBo+s4s6xn+dOXF5lkwM0LFMmJPjcufJqehPJ
-	 CacatKUVQ1hOvGx/qlFgMFkzJQULiXVW3JPcA2T+sok2ubJ1IZu6EIbmDsRljWM3uk5Z8
-	 9wogN9FUSG3wH7O13vQiHNX3ksy8ME7kWypBL5kraYcvzzZwyt5ueLH5ufa8bUD5/9oC6
-	 62SPrkb/rGg5Irbq6Q6J+UmxaBWHQT2jrtDq4PcGJLNLY2+bOQ6aOlhhoIBv4W1kvTg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796719585;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=ezKcVJPJgxKTVnBuphpjFzt5CyO9PQC2BY3PXoLAUZg=;
+	b=ytkblItVV+RK52zdPGNmdzKO6HQ548Q0RrtI/ye0Wij6Y9dFB4bq/DJhmU9vom9IHRw0
+	 jSI/qw7ji1SrW4xeHwDLuRq8ev5Urd2Gu2tYhE8lHmdrQEMvE8jAR3mgKZd5OLs9Yn/4U
+	 KkHMPoaSAF2B22GQUbMwdAVmCkF9XYjB/2KrBKY8NjF+nqpCeV2mIyn6OuVBHoHcxaBKr
+	 Yr3y/J5NCrrP5O1K8ngCU+fhPGDbygRurvVVf85LkNM8yGbH7+rOnEcZrf0oIawZ5RMrE
+	 XvnhA4giBZSx3R9iPiBc+M+PUvOMbV+3F2jL642yg6p8TH/+wW8wWLjXTqGZu3kk1cQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N89ZVzOK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JcNFqzcX;
+	arc=none smtp.remote-ip=95.215.58.50
+Received: from mta1.migadu.com (out-50.mta1.migadu.com [95.215.58.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6ED28606A31D
-	for <kvmarm@lists.linux.dev>; Tue,  8 Dec 2026 08:13:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1402E606A336
+	for <kvmarm@lists.linux.dev>; Tue,  8 Dec 2026 08:46:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1402E606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N89ZVzOK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48CA61F0092B;
-	Tue,  8 Dec 2026 08:13:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796717635;
-	bh=FgzHBr3CGXXFunONAlX2LZdZqiq8H016daPE9+2AD3Y=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=N89ZVzOKpXGuDO6rCktmULaRFgOEPDH2fLD4qtOMhD4ENwgfSAEU08q6WSR/tKUOQ
-	 4ahLA8cIjmcg6ivDf61AoLD3dqLSur3dGNg4Yq1xG6e4hDR34mp7Ga5rl4PUsRSlTu
-	 fp//EFqueTxyztepVV72GCnyx+KDw3cF1VAEnmtg5QrLoD/CO7aiXmNr/DrN0PH2o7
-	 qoQkS3QE20Vb/TD2+GTvPGmF7g9gFEjKZeiZ/QdM+4Qn6urpXRKxI2xoCsvzzken6E
-	 2Qsv/TDJbUhZl0rVJM2Imh330HdX7vbkBktRQf0FLiSBor82ZqTHoKw7e4nX+0OGLu
-	 ZQh/pSQZF5sWA==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xaqKe-00000008Y31-3vEP;
-	Tue, 08 Dec 2026 08:13:53 +0000
-Date: Tue, 08 Dec 2026 08:13:52 +0000
-Message-ID: <86bj6ww5of.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Minhang Zhang <sesame_h@qq.com>
-Cc: Oliver Upton <oupton@kernel.org>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JcNFqzcX
+X-Envelope-To: kvmarm@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=EJnlU54/mGcNDqTnW96hOz863RihLxfHoTROmhUCRyc=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796719583; v=1; x=1797324383;
+ b=JcNFqzcX9Xjol/ravxc5sU60+aXMynl6g4oilmO98PgWPzB+V0FlmQphi8FnAf2AD6KAMazt
+ 7DWER2pZNO7zLBs7gWNpWHYwrqvtFyG0QIXZeCcAMvc7D6x+idyHiWRGTSEe56He+mozN1WtaU/
+ BxhVK94+hC4OROBDRsgAWm0c=
+X-Envelope-To: kvmarm@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id 98389048b1aec167;
+	Tue, 08 Dec 2026 08:46:22 +0000
+X-Mizu-Trace-ID: 98389048b1aec167
+X-Migadu-Flow: FLOW_OUT
+From: Fuad Tabba <fuad.tabba@linux.dev>
+To: Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>
+Cc: Joey Gouly <joey.gouly@arm.com>,
 	Steffen Eiden <seiden@linux.ibm.com>,
 	Suzuki K Poulose <suzuki.poulose@arm.com>,
 	Zenghui Yu <yuzenghui@huawei.com>,
 	Catalin Marinas <catalin.marinas@arm.com>,
 	Will Deacon <will@kernel.org>,
 	Mark Rutland <mark.rutland@arm.com>,
-	Christoffer Dall <christoffer.dall@linaro.org>,
-	James Morse <james.morse@arm.com>,
-	Ben Horgan <ben.horgan@arm.com>,
+	Vincent Donnefort <vdonnefort@google.com>,
+	Fuad Tabba <tabba@google.com>,
 	linux-arm-kernel@lists.infradead.org,
 	kvmarm@lists.linux.dev,
-	Minhang Zhang <zhangminhang@kylinos.cn>
-Subject: Re: [PATCH v2 0/3] KVM: arm64: Fix RAS trapping, DISR state and MTE_frac validation
-In-Reply-To: <tencent_1EE9D143682071CF561664BC2FB95E0DFA08@qq.com>
-References: <CA+EHjTxa8D_iBj1+zPdkUgMioKTdnmoVis8bzrf6_kP=Y+xjiw@mail.gmail.com>
-	<tencent_1EE9D143682071CF561664BC2FB95E0DFA08@qq.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2 0/4] KVM: arm64: Fixes for a vCPU caught in a disallowed AArch32 mode
+Date: Tue,  8 Dec 2026 08:46:14 +0000
+Message-ID: <20261208084618.2006915-1-fuad.tabba@linux.dev>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -81,46 +73,55 @@ List-Subscribe: <mailto:kvmarm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: sesame_h@qq.com, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, christoffer.dall@linaro.org, james.morse@arm.com, ben.horgan@arm.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, zhangminhang@kylinos.cn
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Tue, 08 Dec 2026 01:09:01 +0000,
-Minhang Zhang <sesame_h@qq.com> wrote:
-> 
-> From: Minhang Zhang <zhangminhang@kylinos.cn>
-> 
-> This series fixes RAS trapping, virtual deferred SError state switching,
-> and MTE_frac validation in arm64 KVM.
+Hi folks,
 
-FWIW:
+Changes since v1 [1]:
+  - Kill the VM if a guest enters AArch32 when it isn't allowed. (Marc)
+  - New patches to kill a protected VM in that case as well.
 
-https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/Documentation/process/maintainer-kvm-arm64.rst?id=292ac9b693fa0ccb541abb54c60a8507507ce364#n75
+If a guest enters AArch32 when it isn't allowed, KVM lets the VMM
+initialize the vCPU again. With NV, that can free the VNCR page that
+the virtual timer still reads. This series kills the VM instead.
 
-Please fix your email setup, preferably using 'git send-email" rather
-than gmail, as there is no usable threading in this series:
+The series kills a protected VM in that case as well, which KVM doesn't
+do today. For that, the host tests the VM's ID_AA64PFR0_EL1 for AArch32
+at EL0. This also kills a non-protected VM if its VMM removed AArch32
+from the register and the guest runs AArch32 code at EL0 anyway. Let me
+know if you'd rather keep that guest running.
 
- From: Minhang Zhang <sesame_h@qq.com>
- Subject: [PATCH v2 0/3] KVM: arm64: Fix RAS trapping, DISR state and MTE_frac validation
- Message-ID: <tencent_1EE9D143682071CF561664BC2FB95E0DFA08@qq.com>
- References: <CA+EHjTxa8D_iBj1+zPdkUgMioKTdnmoVis8bzrf6_kP=Y+xjiw@mail.gmail.com>
+Tested on QEMU. When a protected guest drops to AArch32 EL0, KVM_RUN
+fails once with -EINVAL, and with -EIO from then on. Under KASAN with
+NV, v1's reproducer gets -EIO from the second KVM_ARM_VCPU_INIT and
+KASAN doesn't report anything, also with only the first patch applied.
 
- From: Minhang Zhang <sesame_h@qq.com>
- Subject: [PATCH v2 1/3] KVM: arm64: Trap RAS error records whenever the host has RAS
- Message-ID: <tencent_04B8CFA4167BBC14B9730D44E96743202008@qq.com>
- References: <CA+EHjTxa8D_iBj1+zPdkUgMioKTdnmoVis8bzrf6_kP=Y+xjiw@mail.gmail.com>
+Based on Linux 7.4-rc3 (aebb727447640).
 
-If your email infrastructure doesn't allow you do to the right thing,
-please switch to b4:
+Cheers,
+/fuad
 
-https://b4.docs.kernel.org/en/latest/contributor/send.html
+[1] https://lore.kernel.org/all/20261130144438.3176276-1-fuad.tabba@linux.dev/
 
-Thanks,
+Fuad Tabba (4):
+  KVM: arm64: Kill the VM if a guest enters AArch32 when it isn't
+    allowed
+  KVM: arm64: Remove AArch32 from the host's view of protected VMs
+  KVM: arm64: Update the host's copy of a protected vCPU's mode on every
+    exit
+  KVM: arm64: Use the VM's ID_AA64PFR0_EL1 to check if AArch32 is
+    allowed
 
-	M.
+ Documentation/arch/arm64/asymmetric-32bit.rst |  4 ++--
+ arch/arm64/kvm/arm.c                          |  8 +++-----
+ arch/arm64/kvm/hyp/nvhe/hyp-main.c            | 16 ++--------------
+ arch/arm64/kvm/hyp/nvhe/switch.c              | 11 +++--------
+ arch/arm64/kvm/sys_regs.c                     | 11 +++++++++++
+ 5 files changed, 21 insertions(+), 29 deletions(-)
 
+
+base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
 -- 
-Without deviation from the norm, progress is not possible.
+2.47.3
+
