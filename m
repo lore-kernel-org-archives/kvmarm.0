@@ -1,57 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796738561;
-	b=iYir5W/ZkrsJMLQG/GYjjI6Hb1RB+1fbqP8+GAsxlCv2RTq0J/+UfNNTlH4WmelPhrhO
-	 NUXkg2w0ecVSVpCu12NBq5SRSmKeTyRwWgqU0Tm4rRFJ4xVPx3qkZ16saqri51hXMg+ni
-	 bzGln0AZSG1Xdq0halH4ufDatqZEFJWs3GNhcB64keTLdcmyrG0zym4rFnSjEWQaCbhEF
-	 LH8o/fAUuK9w7LyCMJXR3T6oNI7DuCszL9n2L6AGjqHcMfBa7oxQ5xHyHGH0YSVji2ssQ
-	 svNLTGK6FAvKmZ1GawhohXLNPkNHzFWnOrtf33uX8cCP2pTchrPCGeqmRP8/wciQu4A==
+	t=1796739219;
+	b=mUkFAIUDJQurZKSexNAp583t3ttzPe61yWYj+GBx8TOy4o3kYu16+GGmh/SSePndk4OR
+	 QHMH0uvPR4LFelsek26lqkzY0ORIlGSrG+29peOIb/4F/O06c95gEyDUrW2eLVE0r7v7L
+	 5QbyyRq4feAQN1oviXtKW1ZPPZ9saQzjBj5wJMtWPCAHfBwoE+uBteWzi6r0noL0xLyIb
+	 9OEYi/PMyBAriem3uCgipSFB6ctaRU51safmafzDfoklRLKSR0nwdmTDaJKiBKrIri4Ta
+	 eluh4LTr2m+3yoi4lbmcz9TUGL1+4t8AbCCdbwKwfkGj3isGbjPw9RCFn1qmX7/rCSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796738561;
-	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
-	 X-SA-Exim-Scanned;
-	bh=ImMVecBOBwh55IEaEvJ+6deAl5WMu7uUTbkcFh97X3I=;
-	b=tlLo3fO/+wUDD/gc+cC9qoEG8eaKXAlvqe0+VRjhYIEpbTtiWa9qiKe8UxPoKiITqiNz
-	 MqWhgjxt2wUBdVaUT/BevcyEZe1EppR/WpieWQcKGPG2nQ/0rBdra/kE2sPg7dDkRAeVe
-	 CnHeRVuBZJjZOku/XnAvdkClvUC+NVcU2j6rwi6wgJ4YKcbCupRVCiRq/yaObB5E5JYwA
-	 PLlUN+dZJlhdAJgXLPq/O3eY36/JT0XSijbWqp0g2ED/ie0AZRdWN/9pnEL6pKZw0neo3
-	 TVeTJFaE7chKeA9kHkCn/zS2u2KnDMfEHzYTCwYkh7IFUAoP7PWf2eD39HOwF+61ZGQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796739219;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=VimKZ2WOo+r6WC1UgdoUZuhGQU5PxWVllAIWTPZ/UgU=;
+	b=fIwJRJBZQzf+ZrBKm5ttwSXsspNmbJvDfsXKIiZTX0PT8tGVhDI+TehfPazbzLWKQRUe
+	 dvouHBrr3jN8tvbO5oa/Vf5Fb0x99M0aCdXoxrvHYCvjYKVnenREW50lx/ibmqE/wf8Pr
+	 03H/2uWNEPnp8ZApFxmw6qHgHxDxBAVnCbhlmgyp1tfSGNY8LEfzQJtZD7mR7NAgBf9bV
+	 +rqsYOxpRDi7sT+5WenwImm+B6OipfoVNju+jQGkkfIjeQWbLvkvaB63+mfnM2tJPEBeK
+	 FUM9heGwhAECti/OeUyEfvKL6rnEtMKWEBWtzTpGp9k68tLtCeQRF8+6Ckx4INVvJ8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oZwk0HZu;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DE7B606A686;
-	Tue,  8 Dec 2026 14:02:41 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=d83iHo7m;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 73E59606A68F
+	for <kvmarm@lists.linux.dev>; Tue,  8 Dec 2026 14:13:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73E59606A68F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oZwk0HZu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1F721F0092B;
-	Tue,  8 Dec 2026 14:02:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796738561;
-	bh=ImMVecBOBwh55IEaEvJ+6deAl5WMu7uUTbkcFh97X3I=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=oZwk0HZuf2L+NM3HeCXV3hyDoA3Q8JBUoagiv045L6krgECwfaMmgvpGyeP+och77
-	 1iOKFvUzY/9E4L3uMhBM8pqWPiqcOMgOq4ghvSz6Klf7Rt2/XOE9Al53gmvgnZqhpt
-	 PnWIoHyYiyEJjc2kya2kcZ6gAo6KUjUC1sTKOre0kvu0RiZbQnIbVGOXPmCjktQgU/
-	 HuIapM8MGfFUsWrRyxwgeXP+BSDOeESzors35K+hiFjHcTlQszF9SbMWtsO9wme5Qn
-	 vG3nW7gclx7mp+F/MtqouQmfAWhTKriCwEfkpNUa+mzElfg924ZeKmaIYaSHFbIebE
-	 CjbOcoLXGLMjg==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xavmA-00000008fDS-23cF;
-	Tue, 08 Dec 2026 14:02:38 +0000
-Date: Tue, 08 Dec 2026 14:02:37 +0000
-Message-ID: <868q1zx43m.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: xuheng@cs.columbia.edu
-Cc: Oliver Upton <oupton@kernel.org>,
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=d83iHo7m
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id E45611476;
+	Tue,  8 Dec 2026 06:13:32 -0800 (PST)
+Received: from gentoo-vm (kajpuc01-mac-mini.manchester.arm.com [10.33.9.44])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id D13C63F632;
+	Tue,  8 Dec 2026 06:13:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796739215; bh=EotoGhUED+mDb4AqTU3v9le279t7u09ATa6SYV4xtEs=;
+	h=From:To:Cc:Subject:Date:From;
+	b=d83iHo7mr/u8BZDV2hEoDIZrrHCCdQa8d+Axw2QnNoYmesBHWpNwjyIOwqpqmnrVN
+	 zjYxWkNaQQsO2VaD6Tcfn45GYbWNRHJwCNi53IFY7b86vEK3BITvR9qTe4GLhb+g5R
+	 2nBfyDPZqwIY7h3QNjhL/3SMOKJ6IN5IHHp4I/gk=
+From: Kajetan Puchalski <kajetan.puchalski@arm.com>
+To: Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>,
 	Fuad Tabba <fuad.tabba@linux.dev>,
 	Joey Gouly <joey.gouly@arm.com>,
 	Steffen Eiden <seiden@linux.ibm.com>,
@@ -59,22 +51,14 @@ Cc: Oliver Upton <oupton@kernel.org>,
 	Zenghui Yu <yuzenghui@huawei.com>,
 	Catalin Marinas <catalin.marinas@arm.com>,
 	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Eric Auger <eric.auger@redhat.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Sean Christopherson <seanjc@google.com>,
-	Shuah Khan <shuah@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>
+Cc: Kajetan Puchalski <kajetan.puchalski@arm.com>,
 	linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev,
-	kvm@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH v2 2/2] KVM: arm64: selftests: Test non-default binary points in vgic_irq
-In-Reply-To: <20261206-vgic-v3-active-priority-v2-2-5319af0896d2@cs.columbia.edu>
-References: <20261206-vgic-v3-active-priority-v2-0-5319af0896d2@cs.columbia.edu>
-	<20261206-vgic-v3-active-priority-v2-2-5319af0896d2@cs.columbia.edu>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	kvmarm@lists.linux.dev
+Subject: [PATCH] KVM: arm64: Mark HACR_EL2 as non-VNCR
+Date: Tue,  8 Dec 2026 14:12:27 +0000
+Message-ID: <20261208141227.696880-2-kajetan.puchalski@arm.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -83,191 +67,34 @@ List-Subscribe: <mailto:kvmarm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: xuheng@cs.columbia.edu, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, eric.auger@redhat.com, pbonzini@redhat.com, seanjc@google.com, shuah@kernel.org, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, kvm@vger.kernel.org, linux-kselftest@vger.kernel.org
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Sun, 06 Dec 2026 21:23:51 +0000,
-Xuheng Li via B4 Relay <devnull+xuheng.cs.columbia.edu@kernel.org> wrote:
-> 
-> From: Xuheng Li <xuheng@cs.columbia.edu>
-> 
-> vgic_irq only runs with the guest's BPR at its reset value.
-> 
-> Add a test that takes three SGIs at priorities 0x78, 0x70 and 0x40,
-> first with ICC_BPR1_EL1 = 7, where none of them can preempt another,
-> then with ICC_BPR1_EL1 = 4, where only 0x40 can preempt the other two.
-> After each acknowledge and EOI, check ICC_AP1R0_EL1, ICC_RPR_EL1 and the
-> active state.
-> 
-> This mostly matters when KVM emulates the GIC CPU interface (on
-> ThunderX, on Apple M1/M2, or with kvm-arm.vgic_v3_group1_trap=1), where
-> the previous patch fixes these values. QEMU's GICv3 model has the same
-> bug (since v2.9, still in v10.2), so under QEMU the test also fails
-> without the trap.
+HACR_EL2 is marked as a VNCR register, despite it not having a VNCR slot
+and already having a non-VNCR storage slot allocated to it.
+This results in the "bad_vncr_trap" path being hit on access.
 
-Has this been reported? Given that QEMU is a rather important part of
-the ecosystem, it'd be good to make sure it gets fixed...
+Fix the register classification by marking it as access_rw.
 
-> 
-> Signed-off-by: Xuheng Li <xuheng@cs.columbia.edu>
-> ---
->  tools/testing/selftests/kvm/arm64/vgic_irq.c | 89 ++++++++++++++++++++++++++++
->  1 file changed, 89 insertions(+)
-> 
-> diff --git a/tools/testing/selftests/kvm/arm64/vgic_irq.c b/tools/testing/selftests/kvm/arm64/vgic_irq.c
-> index 3cb85932ee85..2bcb7b5c2164 100644
-> --- a/tools/testing/selftests/kvm/arm64/vgic_irq.c
-> +++ b/tools/testing/selftests/kvm/arm64/vgic_irq.c
-> @@ -488,6 +488,93 @@ static void test_restore_active(struct test_args *args, struct kvm_inject_desc *
->  		guest_restore_active(args, MIN_SPI, 31, f->cmd);
->  }
->  
-> +static u64 gic_read_rpr(void)
-> +{
-> +	return read_sysreg_s(SYS_ICC_RPR_EL1);
-> +}
-> +
-> +static void gic_write_bpr1(u64 val)
-> +{
-> +	write_sysreg_s(val, SYS_ICC_BPR1_EL1);
-> +	isb();
-> +}
-> +
-> +static void bpr_ack(u32 intid, u64 ap1r0, u64 rpr)
-> +{
-> +	GUEST_ASSERT_EQ(wait_for_and_activate_irq(), intid);
-> +	GUEST_ASSERT_EQ(gic_read_ap1r0(), ap1r0);
+Fixes: 9b9cce60be85 ("KVM: arm64: nv: Add EL2_REG_VNCR()/EL2_REG_REDIR() sysreg helpers")
+Signed-off-by: Kajetan Puchalski <kajetan.puchalski@arm.com>
+---
+ arch/arm64/kvm/sys_regs.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Yes, but no:
-
-Random seed: 0x7750383e
-nr-irqs=64 level-sensitive=0 eoi-split=0
-
-==== Test Assertion Failure ====
-  arm64/vgic_irq.c:505: gic_read_ap1r0() == ap1r0
-  pid=24964 tid=24964 errno=4 - Interrupted system call
-     1	0x00000000004047af: test_vgic at vgic_irq.c:885
-     2	0x00000000004024eb: main at vgic_irq.c:1162
-     3	0x0000ff0de004225b: ?? ??:0
-     4	0x0000ff0de004233b: ?? ??:0
-     5	0x00000000004026ef: _start at ??:?
-  0x0 != 0x100 (gic_read_ap1r0() != ap1r0)
-
-You're missing a rather fundamental trick about reads from registers
-modified by an indirect write. They require a CSE to guarantee that
-the indirect write coming from the activation is effective. Otherwise,
-the read can be freely speculated, or not be visible. This is what
-happens on this test box.
-
-This does the trick:
-
-diff --git a/tools/testing/selftests/kvm/arm64/vgic_irq.c b/tools/testing/selftests/kvm/arm64/vgic_irq.c
-index 2bcb7b5c21640..c5cb59a70d729 100644
---- a/tools/testing/selftests/kvm/arm64/vgic_irq.c
-+++ b/tools/testing/selftests/kvm/arm64/vgic_irq.c
-@@ -502,6 +502,7 @@ static void gic_write_bpr1(u64 val)
- static void bpr_ack(u32 intid, u64 ap1r0, u64 rpr)
- {
- 	GUEST_ASSERT_EQ(wait_for_and_activate_irq(), intid);
-+	isb();
- 	GUEST_ASSERT_EQ(gic_read_ap1r0(), ap1r0);
- 	GUEST_ASSERT_EQ(gic_read_rpr(), rpr);
- }
-
-
-> +	GUEST_ASSERT_EQ(gic_read_rpr(), rpr);
-> +}
-> +
-> +static void bpr_eoi(struct test_args *args, u32 intid, u64 ap1r0, u64 rpr)
-> +{
-> +	gic_set_eoi(intid);
-> +	if (args->eoi_split)
-> +		gic_set_dir(intid);
-> +
-> +	GUEST_ASSERT(!gic_irq_get_active(intid));
-> +	GUEST_ASSERT_EQ(gic_read_ap1r0(), ap1r0);
-> +	GUEST_ASSERT_EQ(gic_read_rpr(), rpr);
-
-This one is fine as both EOI and DIR have an ISB.
-
-> +}
-> +
-> +/*
-> + * Test acknowledge, EOI and preemption with non-default binary points.
-> + * Acknowledging an interrupt of priority p always sets bit (p >> n) of the
-> + * active priority registers, where n is the minimal BPR1, whatever the
-> + * current BPR. The BPR only decides which interrupts can preempt.
-> + */
-> +static void test_bpr(struct test_args *args)
-> +{
-> +	const u32 low = 1, mid = 2, high = 3;	/* SGIs */
-> +	const u64 idle = 0xff;			/* RPR with nothing active */
-> +	u64 bpr1 = read_sysreg_s(SYS_ICC_BPR1_EL1);
-> +	u64 n;
-> +
-> +	/* Writing 0 sets BPR1 to its minimum. */
-> +	gic_write_bpr1(0);
-
-But you're not setting BPR0, so the notion of minimum is pretty
-relative (it is at least BPR0+1).
-
-> +	n = read_sysreg_s(SYS_ICC_BPR1_EL1);
-> +	if (n < 2) {
-> +		/* 0x78 >> n would be outside ICC_AP1R0_EL1. */
-> +		gic_write_bpr1(bpr1);
-> +		return;
-
-I'm not sure what this checks for. In any case, abandoning the test
-with no indication of what is happening feels odd.
-
-> +	}
-> +
-> +	gic_set_priority(low, 0x78);
-> +	gic_set_priority(mid, 0x70);
-> +	gic_set_priority(high, 0x40);
-> +
-> +	local_irq_disable();
-> +
-> +	/* BPR1 = 7: all three have group priority 0x00, none preempts. */
-> +	gic_write_bpr1(7);
-> +	gic_irq_set_pending(low);
-> +	bpr_ack(low, BIT(0x78 >> n), 0x78);
-> +	gic_irq_set_pending(high);
-> +	GUEST_ASSERT_IAR_EMPTY();
-> +	bpr_eoi(args, low, 0, idle);
-> +	bpr_ack(high, BIT(0x40 >> n), 0x40);
-> +	bpr_eoi(args, high, 0, idle);
-> +
-> +	/* BPR1 = 4: group priorities 0x70, 0x70 and 0x40, only high preempts. */
-> +	gic_write_bpr1(4);
-> +	gic_irq_set_pending(low);
-> +	bpr_ack(low, BIT(0x78 >> n), 0x78);
-> +	gic_irq_set_pending(mid);
-> +	GUEST_ASSERT_IAR_EMPTY();
-> +	gic_irq_set_pending(high);
-> +	bpr_ack(high, BIT(0x78 >> n) | BIT(0x40 >> n), 0x40);
-> +	bpr_eoi(args, high, BIT(0x78 >> n), 0x78);
-> +	GUEST_ASSERT_IAR_EMPTY();
-> +	bpr_eoi(args, low, 0, idle);
-> +	bpr_ack(mid, BIT(0x70 >> n), 0x70);
-> +	bpr_eoi(args, mid, 0, idle);
-> +
-> +	gic_write_bpr1(bpr1);
-> +	local_irq_enable();
-> +
-> +	reset_priorities(args);
-
-The elephant in the room is what happens for potential implementation
-that have more than 5 bits of priority (which I think is what sashiko
-is moaning about).
-
-Thanks,
-
-	M.
-
+diff --git a/arch/arm64/kvm/sys_regs.c b/arch/arm64/kvm/sys_regs.c
+index 5555e17a7710..b1736b56ef38 100644
+--- a/arch/arm64/kvm/sys_regs.c
++++ b/arch/arm64/kvm/sys_regs.c
+@@ -3860,7 +3860,7 @@ static const struct sys_reg_desc sys_reg_descs[] = {
+ 	EL2_REG_VNCR_FILT(HFGRTR_EL2, fgt_visibility),
+ 	EL2_REG_VNCR_FILT(HFGWTR_EL2, fgt_visibility),
+ 	EL2_REG_VNCR(HFGITR_EL2, reset_val, 0),
+-	EL2_REG_VNCR(HACR_EL2, reset_val, 0),
++	EL2_REG(HACR_EL2, access_rw, reset_val, 0),
+ 
+ 	EL2_REG_FILTERED(ZCR_EL2, access_zcr_el2, reset_val, 0,
+ 			 sve_el2_visibility),
 -- 
-Without deviation from the norm, progress is not possible.
+2.56.1
+
