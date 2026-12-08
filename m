@@ -1,49 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796743543;
-	b=0C9Oz2S4X56K3q1dATj/W0Ze39Byp61YWj12Q8dBAgd/pn5G1DWvowxfLzhJB7sPIgCk
-	 BnWD+whFF7yzoyE5HGlmK7R9jPvnTm8vcRw8bVg0uLVx9SFBVsHupdoHftXi3TuksGcxx
-	 TKLCq8R7Oj54nkMP3Ra6ORMB2ztNTuNEInsCu1camjAaF8TTpHwBshLg6+YPG03m8iFVD
-	 Al0NAgBB25Q69rwJ00IpsJejbjU6zdn95ySh1dbJm6zS3hv8q2I6jP4tr4cxvZ2GzyhGi
-	 7rk3R4HkyLKzpNjnFUnPMyVxrXGjMI5IFAyFieixAOFGXT4sSJYVxlyDtUZ2TgsaeVQ==
+	t=1796748054;
+	b=3CTsXnSqDtmF989rl03o8PO1eGdsC2WZaV/fIRH2RpbfQRX9gImxBsvCkVs9g5v4nuKW
+	 4UqffHAMWew5ZXsOh3o9utAJEA17WnV+j5HAd/x1tg90e2tJ6SzL8kU2VtJ9+Wkzeugv5
+	 HOS7PQn9l1l+DEDeXqdQvuPPiC1N/VrreIhCYWl771PJVNcbPvyDNJvDeBDyIhdbshzTC
+	 G99HCPKLV6OQETLbSnSK+Zam+fEtOfd+/bwu4qvOeRCDuM+u3rRoXaMfpj72W/VCTZVEB
+	 qhr5Mhth7iLJ+OeznMmZdnNmOvRz3gYDEXPKNmoverNXqpGbbkmZWKCs6cJECwfiZFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796743543;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=cuh9lfYhQTX173QnJCeg1gJf1p8kSJXwaq//efn1+bg=;
-	b=i8DXiaUxQbksvEEgyn3HD/nGWnfVbRNU+wzdZYPYuZ6X/zXSGa2qdTrwNfzMOHhqto/e
-	 i2W+SP3AKxeJHsoh3vx18p4mY/gzU2owNsdZRtUMTTWZDGieiL9gHob5kIWE8USmtgH85
-	 3hTVsi2BGMaf5WS4psZ1FiOjPikJKVnRTZgwjop5CJXe8Ap9DF9xUXad2WPYTZ/8RR2ZX
-	 U9n2QzybQdDCOlQVqq5CFTxG2dIEt1U3UkEaf5ONdX1uH1RYN10+aYqu0J4o6/YAEj0L+
-	 gcvYHae2Iu9Qw1zj3L+7NMOjnj6hdzumZA9O7K6qq6vdRxoyrW2Xoyn+hUJqSnnS0HA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796748054;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
+	 X-SA-Exim-Scanned;
+	bh=bbW6B1Mq6ruzq6BVqepQY1SZUcciCMPbCEeLqx6xsX8=;
+	b=FI+Des8r0MNrhVPZOaqW5xNKHJejYiXdCl+tlLJd4DiUmxfu2kq6klGKKnIir9t8f8RC
+	 Pp/+Suka7FAGZRst3AZAuv59YyLM6zHfydfsjeM1Q/EGTKlbLe+eOBtM6gOLTJaeQdght
+	 uBzwiqnD626yLoo1/82lQ/xETfwW6jOG9rnuFlWj9iDUfN+0rtu6xtLarp/nRhJGskCAS
+	 TGNJWBb/7Voj+jIZfW0313gfARwCH2hzvY0Q2dJ1wF6L5l7saXYJhL7WsXQKLQhIUXIyA
+	 4nrgojYefDhL1TAYxykxBp0zAELHQ7hT6qBGI0yGkO2I4zlpLYsrZnuU5YXelYz9hPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=e1FeXWGC;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 48B69606A31D
-	for <kvmarm@lists.linux.dev>; Tue,  8 Dec 2026 15:25:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48B69606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hWAbnwbQ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 355D8606A330
+	for <kvmarm@lists.linux.dev>; Tue,  8 Dec 2026 16:40:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=e1FeXWGC
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 6DE601476;
-	Tue,  8 Dec 2026 07:25:39 -0800 (PST)
-Received: from gentoo-vm (kajpuc01-mac-mini.manchester.arm.com [10.33.9.44])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 933C23F632;
-	Tue,  8 Dec 2026 07:25:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796743542; bh=yiGvN7Ls3CqIGD0csEmGnYZuhCuacBcXaX/fvtSNwDg=;
-	h=From:To:Cc:Subject:Date:From;
-	b=e1FeXWGClWe8JC+TPbUZrls6HKLdcp6rrxksUym5q+gm94wzVaaSccwjLqqUpYgbF
-	 BPb5AJ1bdc7naEVloRu5X3e8yby1DphYX2rXNbTyzaZBDGlRyba/dc2sTUQLTyPyrM
-	 8Klr+aZfSCIc+JiOif5E0VzfEQSttOfrWe0ixGXs=
-From: Kajetan Puchalski <kajetan.puchalski@arm.com>
-To: Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hWAbnwbQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CAA751F00A06;
+	Tue,  8 Dec 2026 16:40:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796748053;
+	bh=bbW6B1Mq6ruzq6BVqepQY1SZUcciCMPbCEeLqx6xsX8=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=hWAbnwbQcrr7VDgCD1pY0hdi8D6hAnWklX2+PEUFv2Zw0M6L9MaIlrEGj/N/LgPxJ
+	 HLz6lfLfVn6MZVB2HU3ubzrNcDW8cAvSxmUo0X0HwhBSqZMSRaa4boV78H7xzcE6Yn
+	 UNa19s6+2m88XTTtDpVGIObHTu+p+YswfaRVtVk7VJpqIXQbDYQi0AOumLLoHXNPB5
+	 W/NPQtSbu9dXs9FFi8y1G7n87rrxqxH9uaipts6utHeIeukrLF/2DL0nmOfiQJLbvk
+	 gS8/MiherkRXMezJlkvS8JtP8C5ZT03Hnbk4tR0rx4A+q01sUj/cqwuaQr/uE5sFbb
+	 z793qG1c8qQ+A==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xayFH-00000008kAh-3uyJ;
+	Tue, 08 Dec 2026 16:40:52 +0000
+Date: Tue, 08 Dec 2026 16:40:51 +0000
+Message-ID: <865wx3wwrw.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Kajetan Puchalski <kajetan.puchalski@arm.com>
+Cc: Oliver Upton <oupton@kernel.org>,
 	Fuad Tabba <fuad.tabba@linux.dev>,
 	Joey Gouly <joey.gouly@arm.com>,
 	Steffen Eiden <seiden@linux.ibm.com>,
@@ -51,14 +59,15 @@ To: Marc Zyngier <maz@kernel.org>,
 	Zenghui Yu <yuzenghui@huawei.com>,
 	Catalin Marinas <catalin.marinas@arm.com>,
 	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>
-Cc: Kajetan Puchalski <kajetan.puchalski@arm.com>,
+	Mark Rutland <mark.rutland@arm.com>,
 	linux-arm-kernel@lists.infradead.org,
 	kvmarm@lists.linux.dev
-Subject: [PATCH] KVM: arm64: Fix transfault level in setup_s1_walk()
-Date: Tue,  8 Dec 2026 15:25:21 +0000
-Message-ID: <20261208152521.703937-2-kajetan.puchalski@arm.com>
-X-Mailer: git-send-email 2.56.1
+Subject: Re: [PATCH] KVM: arm64: Fix transfault level in setup_s1_walk()
+In-Reply-To: <20261208152521.703937-2-kajetan.puchalski@arm.com>
+References: <20261208152521.703937-2-kajetan.puchalski@arm.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -67,40 +76,34 @@ List-Subscribe: <mailto:kvmarm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: kajetan.puchalski@arm.com, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-All 6 conditions in setup_s1_walk() which result in a goto transfault
-should, according to their referenced Arm ARM rules, be generating a
-level 0 Translation fault as opposed to a Translation fault at the
-configured starting level.
+On Tue, 08 Dec 2026 15:25:21 +0000,
+Kajetan Puchalski <kajetan.puchalski@arm.com> wrote:
+> 
+> All 6 conditions in setup_s1_walk() which result in a goto transfault
+> should, according to their referenced Arm ARM rules, be generating a
+> level 0 Translation fault as opposed to a Translation fault at the
+> configured starting level.
+> 
+> This is in contrast to the transfault label in walk_s1, which should be
+> generating a Translation fault at the current level.
+> 
+> Fix the transfault label to generate level 0 faults accordingly.
+> 
+> Fixes: dabf9f73fed8 ("KVM: arm64: Report faults from S1 walk setup at the expected start level")
+> Signed-off-by: Kajetan Puchalski <kajetan.puchalski@arm.com>
 
-This is in contrast to the transfault label in walk_s1, which should be
-generating a Translation fault at the current level.
+You're (slightly) late to the party:
 
-Fix the transfault label to generate level 0 faults accordingly.
+https://patch.msgid.link/20261207124227.1569755-1-maz@kernel.org
 
-Fixes: dabf9f73fed8 ("KVM: arm64: Report faults from S1 walk setup at the expected start level")
-Signed-off-by: Kajetan Puchalski <kajetan.puchalski@arm.com>
----
- arch/arm64/kvm/at.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+	M.
 
-diff --git a/arch/arm64/kvm/at.c b/arch/arm64/kvm/at.c
-index 30d8f062b2c2..b4da308ff532 100644
---- a/arch/arm64/kvm/at.c
-+++ b/arch/arm64/kvm/at.c
-@@ -422,8 +422,8 @@ static int setup_s1_walk(struct kvm_vcpu *vcpu, struct s1_walk_info *wi,
- 	return -EFAULT;
- 
- transfault:
--	/* Translation Fault on start level */
--	fail_s1_walk(wr, ESR_ELx_FSC_FAULT_L(wi->sl), false);
-+	/* R_YXNYW, R_SXWGM, R_VZZSZ: Translation fault at level 0. */
-+	fail_s1_walk(wr, ESR_ELx_FSC_FAULT_L(0), false);
- 	return -EFAULT;
- }
- 
 -- 
-2.56.1
-
+Without deviation from the norm, progress is not possible.
