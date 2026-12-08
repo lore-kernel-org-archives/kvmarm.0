@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.100
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.67
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796719591;
-	b=sqesAx93H9vPrvpu6D2XMJTc5zuRhW606fk1DXD5Sa9We1D0fXgCHCJId+ACc1HARLiT
-	 zWYWQVmtXBnfkFcUGyO8BxD70Hg5OcdXjX+c8rfqMaRE+L5T74vp8Kn4+SZaW8o4ROUed
-	 j+nEuz0NCTPd00uUotzFkTfa5+JmY7AKHgFgPW1UHEObZb7W8mU5mxohyOFBuFslykCO4
-	 OquthdCSAPpOLwVrJv0jeXSdmMMhoTByInid1Sa6T859hGhmCyaJR+hEczofgzBw8qDMS
-	 tIUfRmt68AxwXePgzhYz5IUjWrgaPMhVsv4XmY6EhNPYcI/icFfbfBH8pA4t6wK/Llg==
+	t=1796719592;
+	b=IGQJ4KNQ9C0sV8SoD61DT4knAIgXKT6x749o+Kd9KJkI2Dhz8VT9Fol1wL1Rd1ezpL9L
+	 eN+yIpSfreJ1eklOSUtVpmMyGW30uEw54tsooH1pCjGICQDWkU7DyvYbXOf7md6VjL5tW
+	 pTptdYuSMuTPORgtXZfoEyQtAv1wyYB1GS4w8MncwbmlfGG34HByHtZJwAD04SKVF3IhQ
+	 rWBsRV5AyfEpNuUTjsU3G/Rhm0wW7GowCi94KDE5vdMsjC6N9PudOq2XzHL6dhjv6FY6a
+	 RdwqA9uXTBA4azIej0GQUK/mykrYwYLOUVK1pE/Av1bgBqbq+tZDANzzmrPAx4dprCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796719591;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796719592;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=xfswpfc8GImxniwLGZzVaNTaU5kGkoB+/S9pfXvPiSg=;
-	b=SMc8uu86kaRbw+md3XdJabD/5RcSCpEQv3d3uoUTuDDuINTiXS2QSdceawS1oac6CBXn
-	 DBX7UMkOFmAp4oVYHWqICR2LvJx6xPz2ir+izIbbHemHgYljT8PAUOCBICBKufrmm7ZyY
-	 +BdmLI3OPP0WWC1bTi1bjYOmk61RgW7pKS3lVOAXkulgpiTYlqPiNbAlSyl6lGOcfLIUU
-	 L+PiMVN7EfWfoj6xlZGpVzrul5rhcVN2d8ZoiRM4hcHgc9Vb5n64PW84iIzSfymMugsIP
-	 WmTryfHhqXmuJdSSCCzJV24hb4PZgRUPil56je6Xf9QGZO4fiEJ7LCpXY5IXSOLuqiA==
+	bh=PPpmaDFfcUh2+HlrARq35jaC4r/IdORcVEy7KziGolg=;
+	b=q7nQwB83tZaYuLsrr8So4QjkoV6Qr1TG2ny/8rpnP9nSzbf7N7B0YGsAyssV2OTnhDIu
+	 A7ftuNpAqrxZFjsnwLMBXnBSxRffhicuGxVbbhanH/Z60TEb2Li9y8MvIiWjjztsDRDRZ
+	 EhQlXaU2DbpoLbDmH8eXp57f8L9Q/Jq5owf7X3wBKBbTPs4RFupPAI5sCjTKKE56gV1Qo
+	 YCQb/27tSNVGj3G299t2cx9e1LclzXjmUisdIsNIWZDyoWQ6Ps2r3RXB/DObG6BjFQFtz
+	 vU82kjlZTlXwQPO1MEQvgSuuY8VxvqiX7QLL/G78IVjPxutXCdTYDIGiz9Diwbjkd9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=mSU5xody;
-	arc=none smtp.remote-ip=91.218.175.100
-Received: from mta0.migadu.com (out-100.mta0.migadu.com [91.218.175.100])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=eVVGEvoN;
+	arc=none smtp.remote-ip=95.215.58.67
+Received: from mta1.migadu.com (out-67.mta1.migadu.com [95.215.58.67])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3684606A33A
-	for <kvmarm@lists.linux.dev>; Tue,  8 Dec 2026 08:46:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3684606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB3DB606A68E
+	for <kvmarm@lists.linux.dev>; Tue,  8 Dec 2026 08:46:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB3DB606A68E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=mSU5xody
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=eVVGEvoN
 X-Envelope-To: kvmarm@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=OY9ztjk7SczBV8lzJ558a0n4tvurDtXRtyQVZzzUq7M=;
+DKIM-Signature: a=rsa-sha256; bh=k14QExqC0QH6QkXHM1MLEeIARGhlNtWM5ID+3eQ6kJQ=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
  t=1796719589; v=1; x=1797324389;
- b=mSU5xodyFtQRDzK7fysNNCH6FXfj5bO6LTmrZc7sdZrcuZAA2VTKy1RFb2Tci4INs8egLFkg
- FAMZtG+YHkty/vx9ZULSu07jBImdmMUBpZfBY+UzTJMuW5crD48VqJHwHTdvr+851wysAFxjs2D
- KbDxrl0K4nqhmZWCK768pzXY=
+ b=eVVGEvoNyhNSZqMlcqw/NP5z38Dn4PAxnqkfzOrjHC8KxITdP9jxfOvCUnuLnPgtQXVOXzkX
+ 3ExtCYQ/xsdAiOoBVW4KStaOL2D248GulqKXYaicyLb65mpHI4ltS3hEbL2jLEzczOgEePt3j+m
+ sCAHh9WWdPPt9LQG8K5g7Pls=
 X-Envelope-To: kvmarm@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 6c7b2b39b9c77f7f;
+Received: by smtp.migadu.com with ESMTPS id 466a2e45614013ad;
 	Tue, 08 Dec 2026 08:46:29 +0000
-X-Mizu-Trace-ID: 6c7b2b39b9c77f7f
+X-Mizu-Trace-ID: 466a2e45614013ad
 X-Migadu-Flow: FLOW_OUT
 From: Fuad Tabba <fuad.tabba@linux.dev>
 To: Marc Zyngier <maz@kernel.org>,
@@ -62,9 +62,9 @@ Cc: Joey Gouly <joey.gouly@arm.com>,
 	linux-arm-kernel@lists.infradead.org,
 	kvmarm@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 3/4] KVM: arm64: Update the host's copy of a protected vCPU's mode on every exit
-Date: Tue,  8 Dec 2026 08:46:17 +0000
-Message-ID: <20261208084618.2006915-4-fuad.tabba@linux.dev>
+Subject: [PATCH v2 4/4] KVM: arm64: Use the VM's ID_AA64PFR0_EL1 to check if AArch32 is allowed
+Date: Tue,  8 Dec 2026 08:46:18 +0000
+Message-ID: <20261208084618.2006915-5-fuad.tabba@linux.dev>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261208084618.2006915-1-fuad.tabba@linux.dev>
 References: <20261208084618.2006915-1-fuad.tabba@linux.dev>
@@ -79,76 +79,65 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The host's copy of a protected vCPU's PSTATE holds only the mode bits,
-with SErrors masked, but EL2 updates it only on WFx, system register
-and data abort exits, and leaves out PSR_MODE32_BIT. After any other
-exit the host reads an older mode, or what the VMM wrote before the
-vCPU first ran. These exits include the one that EL2 forces when it
-finds the guest in AArch32, after which the host tests the mode for
-AArch32.
+When the host catches a guest in AArch32, it kills the VM only if the
+VM has NV, or on an asymmetric 32-bit system. A protected guest isn't
+allowed AArch32 either, but the host doesn't kill its VM. EL2 fails the
+run, and the next KVM_RUN runs the guest again.
 
-Update the copy on every exit, and include PSR_MODE32_BIT.
+Replace the NV test with a test of the VM's ID_AA64PFR0_EL1, which
+doesn't have AArch32 at EL0 for a VM with NV or for a protected VM. If
+a VMM removes AArch32 from the register, its VM is now also killed when
+the guest runs AArch32 code at EL0.
+
+EL2 clears VCPU_INITIALIZED on its copy of the vCPU when it fails the
+run, but never reads the flag. Remove the clear.
 
 Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
 ---
- arch/arm64/kvm/hyp/nvhe/hyp-main.c | 16 ++--------------
- 1 file changed, 2 insertions(+), 14 deletions(-)
+ arch/arm64/kvm/arm.c             |  2 +-
+ arch/arm64/kvm/hyp/nvhe/switch.c | 11 +++--------
+ 2 files changed, 4 insertions(+), 9 deletions(-)
 
-diff --git a/arch/arm64/kvm/hyp/nvhe/hyp-main.c b/arch/arm64/kvm/hyp/nvhe/hyp-main.c
-index 179d7c8277b88..e082aace630cc 100644
---- a/arch/arm64/kvm/hyp/nvhe/hyp-main.c
-+++ b/arch/arm64/kvm/hyp/nvhe/hyp-main.c
-@@ -347,15 +347,7 @@ static u64 pvm_host_esr(u64 esr)
-  */
- static unsigned long pvm_host_pstate(unsigned long pstate)
- {
--	return (pstate & PSR_MODE_MASK) | PSR_A_BIT;
--}
--
--static void handle_pvm_exit_wfx(struct pkvm_hyp_vcpu *hyp_vcpu)
--{
--	struct kvm_vcpu *host_vcpu = hyp_vcpu->host_vcpu;
--	struct kvm_vcpu *vcpu = &hyp_vcpu->vcpu;
--
--	*vcpu_cpsr(host_vcpu) = pvm_host_pstate(*vcpu_cpsr(vcpu));
-+	return (pstate & (PSR_MODE_MASK | PSR_MODE32_BIT)) | PSR_A_BIT;
- }
+diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
+index 3121434684d07..1cde977074fc3 100644
+--- a/arch/arm64/kvm/arm.c
++++ b/arch/arm64/kvm/arm.c
+@@ -1325,7 +1325,7 @@ static bool vcpu_mode_is_bad_32bit(struct kvm_vcpu *vcpu)
+ 	if (likely(!vcpu_mode_is_32bit(vcpu)))
+ 		return false;
  
- static void handle_pvm_exit_sys64(struct pkvm_hyp_vcpu *hyp_vcpu)
-@@ -364,9 +356,6 @@ static void handle_pvm_exit_sys64(struct pkvm_hyp_vcpu *hyp_vcpu)
- 	struct kvm_vcpu *vcpu = &hyp_vcpu->vcpu;
- 	u64 esr = kvm_vcpu_get_esr(vcpu);
+-	if (vcpu_has_nv(vcpu))
++	if (!kvm_has_feat(vcpu->kvm, ID_AA64PFR0_EL1, EL0, AARCH32))
+ 		return true;
  
--	/* The mode is required for the host to emulate some sysregs */
--	*vcpu_cpsr(host_vcpu) = pvm_host_pstate(*vcpu_cpsr(vcpu));
--
- 	/* r0 as transfer register between the guest and the host. */
- 	if (pvm_sys64_is_write(esr)) {
- 		int rt = kvm_vcpu_sys_get_rt(vcpu);
-@@ -407,7 +396,6 @@ static void handle_pvm_exit_dabt(struct pkvm_hyp_vcpu *hyp_vcpu)
- 		vcpu_set_reg(host_vcpu, 0, rt_val);
+ 	return !kvm_supports_32bit_el0();
+diff --git a/arch/arm64/kvm/hyp/nvhe/switch.c b/arch/arm64/kvm/hyp/nvhe/switch.c
+index 89fb9dd351ad5..7c11e9efb4bed 100644
+--- a/arch/arm64/kvm/hyp/nvhe/switch.c
++++ b/arch/arm64/kvm/hyp/nvhe/switch.c
+@@ -255,19 +255,14 @@ static inline bool fixup_guest_exit(struct kvm_vcpu *vcpu, u64 *exit_code)
+ 	 * AArch32.  The ARMv8 architecture does not give the hypervisor a
+ 	 * mechanism to prevent a guest from dropping to AArch32 EL0 if
+ 	 * implemented by the CPU. If the hypervisor spots a guest in such a
+-	 * state ensure it is handled, and don't trust the host to spot or fix
+-	 * it.  The check below is based on the one in
+-	 * kvm_arch_vcpu_ioctl_run().
++	 * state ensure it's handled, and don't trust the host to spot it.
++	 * The check below is based on the one in kvm_arch_vcpu_ioctl_run().
+ 	 */
+ 	if (unlikely(vcpu_is_protected(vcpu) && vcpu_mode_is_32bit(vcpu))) {
+ 		/*
+ 		 * As we have caught the guest red-handed, decide that it isn't
+-		 * fit for purpose anymore by making the vcpu invalid. The VMM
+-		 * can try and fix it by re-initializing the vcpu with
+-		 * KVM_ARM_VCPU_INIT, however, this is likely not possible for
+-		 * protected VMs.
++		 * fit for purpose anymore.
+ 		 */
+-		vcpu_clear_flag(vcpu, VCPU_INITIALIZED);
+ 		*exit_code &= BIT(ARM_EXIT_WITH_SERROR_BIT);
+ 		*exit_code |= ARM_EXCEPTION_IL;
  	}
- 
--	*vcpu_cpsr(host_vcpu) = pvm_host_pstate(*vcpu_cpsr(vcpu));
- 	host_vcpu->arch.fault.far_el2 = vcpu->arch.fault.far_el2 & GENMASK(11, 0);
- 	host_vcpu->arch.fault.hpfar_el2 = vcpu->arch.fault.hpfar_el2;
- 	sctlr = __vcpu_sys_reg(vcpu, SCTLR_EL1) & (SCTLR_ELx_EE | SCTLR_EL1_E0E);
-@@ -466,7 +454,6 @@ static const hyp_entry_exit_handler_fn entry_hyp_pvm_handlers[] = {
- 
- static const hyp_entry_exit_handler_fn exit_hyp_pvm_handlers[] = {
- 	[0 ... ESR_ELx_EC_MAX]		= NULL,
--	[ESR_ELx_EC_WFx]		= handle_pvm_exit_wfx,
- 	[ESR_ELx_EC_SYS64]		= handle_pvm_exit_sys64,
- 	[ESR_ELx_EC_IABT_LOW]		= handle_pvm_exit_iabt,
- 	[ESR_ELx_EC_DABT_LOW]		= handle_pvm_exit_dabt,
-@@ -773,6 +760,7 @@ static void sync_hyp_vcpu(struct pkvm_hyp_vcpu *hyp_vcpu, u32 exit_reason)
- 			.esr_el2 = pvm_host_esr(hyp_vcpu->vcpu.arch.fault.esr_el2),
- 			.disr_el1 = hyp_vcpu->vcpu.arch.fault.disr_el1,
- 		};
-+		*vcpu_cpsr(host_vcpu) = pvm_host_pstate(*vcpu_cpsr(&hyp_vcpu->vcpu));
- 	} else {
- 		/* Non-protected: the host gets the full fault. */
- 		host_vcpu->arch.fault = hyp_vcpu->vcpu.arch.fault;
 -- 
 2.47.3
 
