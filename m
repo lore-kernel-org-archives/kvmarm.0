@@ -1,58 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=207.54.90.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796694120;
-	b=hD7qQRkmgYgRxzUyoQLnUo/4vdPe5ic2pdJprKFj8vW2qoMmrkdpZvMSBjI0p5mY3Yna
-	 zeqQN6+hbYK7ND17NYqZHLzl/KVQILdLko7V5wafGQJiL3EHHBP/fLz+2oeJMhQpNMrp8
-	 ZHlLEgM39rm4dwBPBkaDsRqMkcqbZuXYBqlSG1eOUWt20Yp0AKyexlQFlTzJikyCGax5s
-	 vcJCsumAJv5q4qU1GOp8TIcVw1Y0ux/P2yn3kYtgk/k209DA3Oc9WBXX/fbbhzE6Ib5rz
-	 XTqOfc6JLQaGj6e0yVKZ4edbxsdIDfisGGA7cZkuIBmp2DopYXnTeCEAbDE/GCX1JQw==
+	t=1796698014;
+	b=ZPoQTdZk9+kkkeL8Iedgm+DpAzo1ik32SfOP0n5Gq7mepTdEMBUghkFoNmAFYuWeKUDP
+	 g/WsZWfApTBoHG7GV2PLkW+0UhDJgzWKwNx9+Ym0Fb4L1Le6Wc3WHViRmrFU7gJYH+CWS
+	 CXdwOLIVOuaa3REeB84Z7v1Mw94gj0GQMRwhWL6x8CwyG4eYkAXexbzLHQEQCEeFI6Bxk
+	 8Kzc9nQ4RA8Kk98Oy1PDL1GZQdM3aOjaho3NKIK4eHOR5JpiSkmvBB83SZG8xSicAHLQr
+	 Jfws7lK+XvGtsCdnPgmmYv71lVjpXdK+LXlWVAfUen+xKG6miRErzlP4Gc53Wirl3jg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796694120;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Fl3xoeDzU8rzRayl1PsLA7+0xDt4CDDndVXdS5FCiqA=;
-	b=JfHas3U8MjKkzdA4eCRXaiDVpVeSpKuyh0BiXJXOyx2RKFwAY6EzLYzT0WJbYK2m93nK
-	 4gA9rpe6IiwY8tbE+b8IDVreJG2e6QOOMP7GEwqHWTEZXZgNVZTOPRpGkZ2HfxCmnXG5H
-	 +ZLMPxAV3njNsahk9u1L+nvsDAtUPMdeFXtxdmFCGVJk4cFTUfbNDU6oj6vEpwnSsNcK5
-	 XcoCL8f4RXR2Fbn3iXYjWkun5Iq48IcRjoHUQPIsaB8gk3HU6ocN/BfxPfhG+L6zxOMwg
-	 wbqJPahwIp3NflR4bF+E+al9QTb2W+s03Y99UJWNBX6AwlTLRsEMoqop+u/WhyQKRmw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796698014;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:Received:Received:Received:Date:
+	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=eCGKrLfxQYn3zH+/9l1wDkAnmETVgWxJhhQKZLUdVqI=;
+	b=FQ9ICN65cM9eZFgw8mCApzdfuds8NNmN58/WHbc8ZewtgP/y3V2SMdEVlV7wTHyGCvLj
+	 CLk5Ui1AkGT1sdkQ8ltI0bJqkGznHb++MJyQNX4Wx7V1VMTPhDOqCPMnVehLtMjzlp6xm
+	 Te6ZYc4zi+5tyqXqrKAqaYa78Afj7Nwrh16HSFsB7mkHPsTdow9Iku463NvrtaBqE7EJu
+	 YMQ2n/O8GE4D82E8XkLSyg1ouRXg5S//SaqhRAio34GA0+oMFP1osTmC0zXC54CQN5Vn2
+	 C6XyFSF/jkcF6BFNf4xSPH1zLZixFqDIVuDmKAP+EyWYsbwl9pLG+KY9ne5QOsM9NAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cr+cj57A;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=fujitsu.com;
+	spf=pass smtp.mailfrom=fujitsu.com;
+	dkim=pass header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=JNYtVIQZ;
+	arc=none smtp.remote-ip=207.54.90.48
+Received: from esa2.hc1455-7.c3s2.iphmx.com (esa2.hc1455-7.c3s2.iphmx.com [207.54.90.48])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C121F606A32D
-	for <kvmarm@lists.linux.dev>; Tue,  8 Dec 2026 01:42:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5531606A334;
+	Tue,  8 Dec 2026 02:46:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5531606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=fujitsu.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fujitsu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cr+cj57A
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0BA5B1F0092B;
-	Tue,  8 Dec 2026 01:42:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796694120;
-	bh=Fl3xoeDzU8rzRayl1PsLA7+0xDt4CDDndVXdS5FCiqA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Cr+cj57AZfd9NoYW2//h3wAn9TZpKOB31xgovL9cg8vgjFITT2TXJN6HScJJUFZAq
-	 5iteesFhxto8nnDK0xp3YaEIRzSa4xu6pCCK1BXUNKO2uW23wS8kZIO2AdNLotM/Jh
-	 g/76ZOkwAYiDCUuay0vYaAI6IkelQc7fXA4a/ZQjgxQQ55oqOCtb1aqI8BjftraCLZ
-	 lLQqPWbNmVLWw+dDT/zqFgvgdSVvqp8GKxdsvFdOvnbGWBf3GdGphi2vwcZGp1Qfar
-	 WJD2TvW27tqQvCdABhDd5fl6caz9kro799yU7SEUFcaXjfhzNYCzqZpgsw9xg3kuBh
-	 VBSf8MRKrc0eg==
-Message-ID: <sashiko-outbox-255545@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/3] KVM: arm64: Save/Restore guest DISR_EL1 whenever
- the host has RAS
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Minhang Zhang" <sesame_h@qq.com>
-Cc: kvmarm@lists.linux.dev, "Oliver Upton" <oupton@kernel.org>, "Marc
- Zyngier" <maz@kernel.org>
-In-Reply-To: <tencent_161611BC45B9F60D8EE931433F2011CF1C08@qq.com>
-References: <CA+EHjTxa8D_iBj1+zPdkUgMioKTdnmoVis8bzrf6_kP=Y+xjiw@mail.gmail.com>
- <tencent_161611BC45B9F60D8EE931433F2011CF1C08@qq.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=JNYtVIQZ
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
+  d=fujitsu.com; i=@fujitsu.com; q=dns/txt; s=fj2;
+  t=1796698014; x=1828234014;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=fXlHOy+DBuQjEjZiMk6fdzWx38zlmgpmYAJwNlzFBEk=;
+  b=JNYtVIQZXm5lqd5LQuZELdBYalae8Atd63hU9km90iBCCGcBt2jHE5fi
+   uP1QPBRHLGq1BjB4V9Hg6WNtirTUkOZOYNupZjXVZDtY+DcTiivLs0j++
+   cnU/GUUyMoP21SmdJzvd3N1nSmt2ofg7/IYjJBrpJbFfRl94SF1GQwHCS
+   CxyL21vs3bP01u9Tq4EXEoAlBcaoq+NIG9r7hcGvifSn40ZjJNcf9jO6z
+   sCKy/mkIU9x2X8Tvt2TmONiMNVhwcc3qcO4/ugwJh378pmMpL4NX0cPJc
+   lHbVbWHqT4JnWdgyPTqe14I8OvNCgpGF69RHX8m3Jg+27J+oNkCBc6tYF
+   Q==;
+X-CSE-ConnectionGUID: 0GJwKKQLS8+rhUos5jbcrw==
+X-CSE-MsgGUID: TxelGH1sS4mKGXgbHdKjPg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="264578233"
+X-IronPort-AV: E=Sophos;i="6.29,85,1794841200"; 
+   d="scan'208";a="264578233"
+Received: from gmgwnl01.global.fujitsu.com ([52.143.17.124])
+  by esa2.hc1455-7.c3s2.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 11:46:39 +0900
+Received: from az2nlsmgm2.o.css.fujitsu.com (unknown [10.150.26.202])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by gmgwnl01.global.fujitsu.com (Postfix) with ESMTPS id 0242E1C000BE;
+	Tue,  8 Dec 2026 02:46:39 +0000 (UTC)
+Received: from az2uksmom3.o.css.fujitsu.com (unknown [10.151.22.205])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by az2nlsmgm2.o.css.fujitsu.com (Postfix) with ESMTPS id ABE651C002DA;
+	Tue,  8 Dec 2026 02:46:38 +0000 (UTC)
+Received: from FCCLS0092175.localdomain (unknown [10.9.100.101])
+	by az2uksmom3.o.css.fujitsu.com (Postfix) with SMTP id 530FC10003C7;
+	Tue,  8 Dec 2026 02:46:28 +0000 (UTC)
+Date: Tue, 8 Dec 2026 11:46:26 +0900
+From: Kohei Enju <enju.kohei@fujitsu.com>
+To: Steven Price <steven.price@arm.com>
+Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev, 
+	Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>, Will Deacon <will@kernel.org>, 
+	James Morse <james.morse@arm.com>, Oliver Upton <oliver.upton@linux.dev>, 
+	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, Joey Gouly <joey.gouly@arm.com>, 
+	Alexandru Elisei <alexandru.elisei@arm.com>, Christoffer Dall <christoffer.dall@arm.com>, 
+	Fuad Tabba <tabba@google.com>, linux-coco@lists.linux.dev, 
+	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>, Gavin Shan <gshan@redhat.com>, 
+	Shanker Donthineni <sdonthineni@nvidia.com>, Alper Gun <alpergun@google.com>, 
+	"Aneesh Kumar K . V" <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>, 
+	Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com, Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+	Fuad Tabba <fuad.tabba@linux.dev>
+Subject: Re: [PATCH v6 03/11] KVM: arm64: Dispatch stage-2 destruction by VM
+ flavor
+Message-ID: <axdvHI-nRQyfRiu7@FCCLS0092175.localdomain>
+References: <20261204115725.45272-1-steven.price@arm.com>
+ <20261204115725.45272-4-steven.price@arm.com>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -62,114 +97,26 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 01:41:59 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261204115725.45272-4-steven.price@arm.com>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] KVM: arm64: kprobe hyp_panic() from read_sanitised_ftr_reg() in
-  host_has_ras()
-- [Medium] KVM: arm64: VHE world-switch bsearch() overhead in
-  host_has_ras()
---
+On 12/04 11:57, Steven Price wrote:
+> Select the stage-2 destruction functions through the VM's stage-2
+> operations. This keeps the native and pKVM paths explicit and lets a
+> Realm provide its own destruction callback when Realm stage-2
+> operations are registered.
+> 
+> Reviewed-by: Suzuki K Poulose <suzuki.poulose@arm.com>
+> Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
+> Signed-off-by: Steven Price <steven.price@arm.com>
+> 
 
-commit 14845a1edfb3a9825741a4684d435286acea1028
-Author: Minhang Zhang <zhangminhang@kylinos.cn>
+It looks good to me.
 
-KVM: arm64: Save/Restore guest DISR_EL1 whenever the host has RAS
+Reviewed-by: Kohei Enju <enju.kohei@fujitsu.com>
 
-This commit replaces the ARM64_HAS_RAS_EXTN capability check in the
-VDISR_EL2 save/restore paths with a new host_has_ras() helper that reads
-the sanitised ID_AA64PFR0_EL1.RAS field, so guest DISR_EL1 is preserved
-even when CONFIG_ARM64_RAS_EXTN is disabled.
+> [...]
 
-> diff --git a/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h b/arch/arm64/kvm/=
-hyp/include/hyp/sysreg-sr.h
-> index 4a008c8a696ba..e90040d4c53c9 100644
-> --- a/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
-> +++ b/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
-> @@ -117,11 +117,35 @@ static inline bool ctxt_has_s1poe(struct kvm_cpu_co=
-ntext *ctxt)
->  	return kvm_has_s1poe(kern_hyp_va(vcpu->kvm));
->  }
-> =20
-> +/*
-> + * Whether the host implements RAS is a property of the hardware, not of
-> + * CONFIG_ARM64_RAS_EXTN: ARM64_HAS_RAS_EXTN is only registered when that
-> + * config is enabled, yet HCR_EL2.AMO is set unconditionally, so VDISR_E=
-L2
-> + * must be saved and restored whenever the host implements RAS.
-> + *
-> + * Read the sanitised ID_AA64PFR0_EL1.RAS field. VHE can reach the host's
-> + * sanitised register table directly; nVHE cannot, so it uses the copy m=
-ade
-> + * at hyp init time. has_vhe() is a compile-time constant in hyp code, so
-> + * each object only references the branch it can link against.
-> + */
-> +static inline bool host_has_ras(void)
-> +{
-> +	u64 pfr0;
-> +
-> +	if (has_vhe())
-> +		pfr0 =3D read_sanitised_ftr_reg(SYS_ID_AA64PFR0_EL1);
-> +	else
-> +		pfr0 =3D kvm_nvhe_sym(id_aa64pfr0_el1_sys_val);
-> +
-> +	return SYS_FIELD_GET(ID_AA64PFR0_EL1, RAS, pfr0) !=3D
-> +		ID_AA64PFR0_EL1_RAS_NI;
-> +}
-
-[Severity: High]
-Can calling read_sanitised_ftr_reg() here trigger hyp_panic() when a kprobe
-is placed on it?
-
-On VHE, __kvm_vcpu_run_vhe() calls sysreg_restore_guest_state_vhe() and
-sysreg_save_guest_state_vhe() while VBAR_EL2 points to kvm_hyp_vector.
-Both are marked NOKPROBE_SYMBOL, whereas read_sanitised_ftr_reg() and its
-cpufeature.c callees are neither NOKPROBE_SYMBOL nor notrace.
-
-A kprobe BRK in read_sanitised_ftr_reg() while kvm_hyp_vector is active
-routes through el2_sync -> kvm_unexpected_el2_exception() -> hyp_panic(),
-crashing the host on the next VHE vCPU entry or exit.  Ftrace or BPF fentry
-probes would also run with kvm_hyp_vector active and HCR_EL2.TGE cleared.
-
-An always-registered CPU capability or a static key initialized once from
-sanitised ID_AA64PFR0_EL1.RAS would avoid calling out into cpufeature.c
-from the world-switch path.
-
->  static inline bool ctxt_has_ras(struct kvm_cpu_context *ctxt)
->  {
->  	struct kvm_vcpu *vcpu;
-> =20
-> -	if (!cpus_have_final_cap(ARM64_HAS_RAS_EXTN))
-> +	if (!host_has_ras())
->  		return false;
-> =20
->  	vcpu =3D ctxt_to_vcpu(ctxt);
-> @@ -208,7 +232,7 @@ static inline void __sysreg_save_el2_return_state(str=
-uct kvm_cpu_context *ctxt)
->  	if (!has_vhe() && ctxt->__hyp_running_vcpu)
->  		ctxt->regs.pstate	=3D read_sysreg_el2(SYS_SPSR);
-> =20
-> -	if (!cpus_have_final_cap(ARM64_HAS_RAS_EXTN))
-> +	if (!host_has_ras())
->  		return;
-> =20
->  	if (!vserror_state_is_nested(ctxt_to_vcpu(ctxt)))
-
-[Severity: Medium]
-Does calling read_sanitised_ftr_reg() in host_has_ras() introduce a
-per-world-switch bsearch() regression on VHE?
-
-Previously this was a boot-patched static branch via ARM64_HAS_RAS_EXTN.
-Now every VHE VM entry and exit runs read_sanitised_ftr_reg() ->
-get_arm64_ftr_reg() -> get_arm64_ftr_reg_nowarn() -> bsearch() over
-arm64_ftr_regs[] with indirect calls to search_cmp_ftr_reg().
-
-For nested vSError switches, both __sysreg_save_el2_return_state() and
-__sysreg_restore_el2_return_state() also call ctxt_has_ras() right after
-host_has_ras(), and the compiler cannot eliminate the second out-of-line
-call, resulting in four bsearch() lookups per round-trip.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/tencent_1EE9D143682=
-071CF561664BC2FB95E0DFA08@qq.com?part=3D2
+Thanks,
+Kohei
