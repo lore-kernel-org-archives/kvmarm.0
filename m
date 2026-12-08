@@ -1,71 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.221
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796736401;
-	b=0xQvKjVxMdhIBuqT366JXrPJPFfLMABptbIIMMZzukeoOeIYQ+1WYJBpcIVvbrEX9h8s
-	 4F3rGVA4VMCBcPwFUvg8bzrqlWAzHlnwfOtFnfvSDaie4PxWiIX1Hbmg7p/Wsde8eQY4C
-	 pEC9/4UHSuYxwk0hb3OldtI+hSY1V0nG6XsZ5hTRLIZkLQMM5arcC5nsw28S2KdwR7C88
-	 LBzdLFaW+KJrX3R2W4Lm03gkRL/c9Y0W6N24W0G5fHgasMNMXT+Bjaq5X6QCWEef+nBv6
-	 ieK3V5esqebCvMW31Q0BEl+zV7k1p0Skys3Ys4lIHge9F/RQPCa/1v2GzErBgEAERUg==
+	t=1796738561;
+	b=iYir5W/ZkrsJMLQG/GYjjI6Hb1RB+1fbqP8+GAsxlCv2RTq0J/+UfNNTlH4WmelPhrhO
+	 NUXkg2w0ecVSVpCu12NBq5SRSmKeTyRwWgqU0Tm4rRFJ4xVPx3qkZ16saqri51hXMg+ni
+	 bzGln0AZSG1Xdq0halH4ufDatqZEFJWs3GNhcB64keTLdcmyrG0zym4rFnSjEWQaCbhEF
+	 LH8o/fAUuK9w7LyCMJXR3T6oNI7DuCszL9n2L6AGjqHcMfBa7oxQ5xHyHGH0YSVji2ssQ
+	 svNLTGK6FAvKmZ1GawhohXLNPkNHzFWnOrtf33uX8cCP2pTchrPCGeqmRP8/wciQu4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796736401;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:Subject:To:CC:
-	 References:From:Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:
-	 Content-Type:Content-Language:Content-Transfer-Encoding:
-	 X-Originating-IP:X-ClientProxiedBy;
-	bh=dL9q3HaziSe9FbHQps8HA9s4YJWqcqPmIwrRWy4UF08=;
-	b=hMNP2RoZF6Ze5jgvZRQ0zBqWyaC2SpyqtrPBQQkYGmMTeasYrSNcukQYDlYKb8mqgXB1
-	 cA9eWl+n7Sd96VmaGlheMTJGpz+zl+ZsvnM/dlL3tTB1153doZR8f9wuW/wOuESneTxGS
-	 oSBOALTT0i1MfUxjL/Aso5tIvTYAJdkDEvR++dQ8rn0+TB0pDceY60TGNt6W94ii+7XlC
-	 W1BYEnZXBWqyLRGYFhpUDO1UA2yTZmiVxu0A2NDFyS9SpHH4a8YI3TipmznWYv9s1dbt4
-	 TWtfJAXGQRxUHkSjsB7j1Y/5xJwG1NlRIvISFHt0sDwR6h8O7sbxAK5Ba8geUT0LQ1Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796738561;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
+	 X-SA-Exim-Scanned;
+	bh=ImMVecBOBwh55IEaEvJ+6deAl5WMu7uUTbkcFh97X3I=;
+	b=tlLo3fO/+wUDD/gc+cC9qoEG8eaKXAlvqe0+VRjhYIEpbTtiWa9qiKe8UxPoKiITqiNz
+	 MqWhgjxt2wUBdVaUT/BevcyEZe1EppR/WpieWQcKGPG2nQ/0rBdra/kE2sPg7dDkRAeVe
+	 CnHeRVuBZJjZOku/XnAvdkClvUC+NVcU2j6rwi6wgJ4YKcbCupRVCiRq/yaObB5E5JYwA
+	 PLlUN+dZJlhdAJgXLPq/O3eY36/JT0XSijbWqp0g2ED/ie0AZRdWN/9pnEL6pKZw0neo3
+	 TVeTJFaE7chKeA9kHkCn/zS2u2KnDMfEHzYTCwYkh7IFUAoP7PWf2eD39HOwF+61ZGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=ODy3HyeM;
-	arc=none smtp.remote-ip=113.46.200.221
-Received: from canpmsgout06.his.huawei.com (canpmsgout06.his.huawei.com [113.46.200.221])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oZwk0HZu;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F6EA606A32D
-	for <kvmarm@lists.linux.dev>; Tue,  8 Dec 2026 13:26:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F6EA606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DE7B606A686;
+	Tue,  8 Dec 2026 14:02:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=ODy3HyeM
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=dL9q3HaziSe9FbHQps8HA9s4YJWqcqPmIwrRWy4UF08=;
-	b=ODy3HyeMejr9cTs/bqJrU6rkrdLHLcZjUd6SbhK60V5NMixCxX3WwmIMMXbI359/J22RU0YeM
-	/QqgwxwA5lxFBwQbXVD55skqrPEu8Zy89MBe2ap4hxYIL8tafz4ny9mrhQdYzWt+cDWOnpEa1cj
-	iPwN1/BqkEN/zxb00MCUelc=
-Received: from mail.maildlp.com (unknown [172.19.162.140])
-	by canpmsgout06.his.huawei.com (SkyGuard) with ESMTPS id 4jkKTH2LsrzRhTn;
-	Tue,  8 Dec 2026 21:25:07 +0800 (CST)
-Received: from whupemo200006.china.huawei.com (unknown [7.152.185.252])
-	by mail.maildlp.com (Postfix) with ESMTPS id BC1AD2017D;
-	Tue,  8 Dec 2026 21:26:35 +0800 (CST)
-Received: from [10.174.178.219] (10.174.178.219) by
- whupemo200006.china.huawei.com (7.152.185.252) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Tue, 8 Dec 2026 21:26:34 +0800
-Subject: Re: [PATCH v3 2/2] irqchip/gic-v5: Replace the dead linear IST ID cap
- with a build-time check
-To: <linux-arm-kernel@lists.infradead.org>, <kvmarm@lists.linux.dev>,
-	<linux-kernel@vger.kernel.org>
-CC: <maz@kernel.org>, <lpieralisi@kernel.org>, <tglx@kernel.org>,
-	<radu@rendec.net>, <sascha.bischoff@arm.com>, <oupton@kernel.org>,
-	<fuad.tabba@linux.dev>, <joey.gouly@arm.com>, <seiden@linux.ibm.com>,
-	<suzuki.poulose@arm.com>, <wangzhigang17@huawei.com>
-References: <20261208130904.643-1-yuzenghui@huawei.com>
- <20261208130904.643-3-yuzenghui@huawei.com>
-From: Zenghui Yu <yuzenghui@huawei.com>
-Message-ID: <cad2ab15-8059-41ef-8b4e-6f5ebb0f143c@huawei.com>
-Date: Tue, 8 Dec 2026 21:26:33 +0800
-User-Agent: Mozilla/5.0 (Windows NT 10.0; WOW64; rv:68.0) Gecko/20100101
- Thunderbird/68.12.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oZwk0HZu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1F721F0092B;
+	Tue,  8 Dec 2026 14:02:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796738561;
+	bh=ImMVecBOBwh55IEaEvJ+6deAl5WMu7uUTbkcFh97X3I=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=oZwk0HZuf2L+NM3HeCXV3hyDoA3Q8JBUoagiv045L6krgECwfaMmgvpGyeP+och77
+	 1iOKFvUzY/9E4L3uMhBM8pqWPiqcOMgOq4ghvSz6Klf7Rt2/XOE9Al53gmvgnZqhpt
+	 PnWIoHyYiyEJjc2kya2kcZ6gAo6KUjUC1sTKOre0kvu0RiZbQnIbVGOXPmCjktQgU/
+	 HuIapM8MGfFUsWrRyxwgeXP+BSDOeESzors35K+hiFjHcTlQszF9SbMWtsO9wme5Qn
+	 vG3nW7gclx7mp+F/MtqouQmfAWhTKriCwEfkpNUa+mzElfg924ZeKmaIYaSHFbIebE
+	 CjbOcoLXGLMjg==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xavmA-00000008fDS-23cF;
+	Tue, 08 Dec 2026 14:02:38 +0000
+Date: Tue, 08 Dec 2026 14:02:37 +0000
+Message-ID: <868q1zx43m.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: xuheng@cs.columbia.edu
+Cc: Oliver Upton <oupton@kernel.org>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Eric Auger <eric.auger@redhat.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Sean Christopherson <seanjc@google.com>,
+	Shuah Khan <shuah@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
+	kvmarm@lists.linux.dev,
+	kvm@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH v2 2/2] KVM: arm64: selftests: Test non-default binary points in vgic_irq
+In-Reply-To: <20261206-vgic-v3-active-priority-v2-2-5319af0896d2@cs.columbia.edu>
+References: <20261206-vgic-v3-active-priority-v2-0-5319af0896d2@cs.columbia.edu>
+	<20261206-vgic-v3-active-priority-v2-2-5319af0896d2@cs.columbia.edu>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -74,26 +83,191 @@ List-Subscribe: <mailto:kvmarm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-In-Reply-To: <20261208130904.643-3-yuzenghui@huawei.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Language: en-US
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: kwepems200001.china.huawei.com (7.221.188.67) To
- whupemo200006.china.huawei.com (7.152.185.252)
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: xuheng@cs.columbia.edu, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, eric.auger@redhat.com, pbonzini@redhat.com, seanjc@google.com, shuah@kernel.org, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, kvm@vger.kernel.org, linux-kselftest@vger.kernel.org
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-On 2026/12/8 21:09, Zenghui Yu wrote:
-> @@ -317,9 +313,9 @@ static int __init gicv5_irs_init_ist(struct gicv5_irs_chip_data *irs_data)
->  	 * number of IDs.
->  	 *
->  	 * For 1-level tables, we should support a number of bits that
-> -	 * is >= min_lpi_id_bits but cap it to LPI_ID_BITS_LINEAR lest
-> -	 * the level 1-table gets too large and its memory allocation
-> -	 * may fail.
-> +	 * is >= min_lpi_id_bits but default to LPI_ID_BITS_LINEAR to keep
-> +	 * the table small. The worst case is checked at build time, see
-> +	 * GICV5_IRS_LINEAR_MAX_ID_BITS.
+On Sun, 06 Dec 2026 21:23:51 +0000,
+Xuheng Li via B4 Relay <devnull+xuheng.cs.columbia.edu@kernel.org> wrote:
+> 
+> From: Xuheng Li <xuheng@cs.columbia.edu>
+> 
+> vgic_irq only runs with the guest's BPR at its reset value.
+> 
+> Add a test that takes three SGIs at priorities 0x78, 0x70 and 0x40,
+> first with ICC_BPR1_EL1 = 7, where none of them can preempt another,
+> then with ICC_BPR1_EL1 = 4, where only 0x40 can preempt the other two.
+> After each acknowledge and EOI, check ICC_AP1R0_EL1, ICC_RPR_EL1 and the
+> active state.
+> 
+> This mostly matters when KVM emulates the GIC CPU interface (on
+> ThunderX, on Apple M1/M2, or with kvm-arm.vgic_v3_group1_trap=1), where
+> the previous patch fixes these values. QEMU's GICv3 model has the same
+> bug (since v2.9, still in v10.2), so under QEMU the test also fails
+> without the trap.
 
-s/GICV5_IRS_LINEAR_MAX_ID_BITS/GICV5_LINEAR_IST_ID_BITS_MAX/
+Has this been reported? Given that QEMU is a rather important part of
+the ecosystem, it'd be good to make sure it gets fixed...
 
-My hands clearly need a fixup...
+> 
+> Signed-off-by: Xuheng Li <xuheng@cs.columbia.edu>
+> ---
+>  tools/testing/selftests/kvm/arm64/vgic_irq.c | 89 ++++++++++++++++++++++++++++
+>  1 file changed, 89 insertions(+)
+> 
+> diff --git a/tools/testing/selftests/kvm/arm64/vgic_irq.c b/tools/testing/selftests/kvm/arm64/vgic_irq.c
+> index 3cb85932ee85..2bcb7b5c2164 100644
+> --- a/tools/testing/selftests/kvm/arm64/vgic_irq.c
+> +++ b/tools/testing/selftests/kvm/arm64/vgic_irq.c
+> @@ -488,6 +488,93 @@ static void test_restore_active(struct test_args *args, struct kvm_inject_desc *
+>  		guest_restore_active(args, MIN_SPI, 31, f->cmd);
+>  }
+>  
+> +static u64 gic_read_rpr(void)
+> +{
+> +	return read_sysreg_s(SYS_ICC_RPR_EL1);
+> +}
+> +
+> +static void gic_write_bpr1(u64 val)
+> +{
+> +	write_sysreg_s(val, SYS_ICC_BPR1_EL1);
+> +	isb();
+> +}
+> +
+> +static void bpr_ack(u32 intid, u64 ap1r0, u64 rpr)
+> +{
+> +	GUEST_ASSERT_EQ(wait_for_and_activate_irq(), intid);
+> +	GUEST_ASSERT_EQ(gic_read_ap1r0(), ap1r0);
+
+Yes, but no:
+
+Random seed: 0x7750383e
+nr-irqs=64 level-sensitive=0 eoi-split=0
+
+==== Test Assertion Failure ====
+  arm64/vgic_irq.c:505: gic_read_ap1r0() == ap1r0
+  pid=24964 tid=24964 errno=4 - Interrupted system call
+     1	0x00000000004047af: test_vgic at vgic_irq.c:885
+     2	0x00000000004024eb: main at vgic_irq.c:1162
+     3	0x0000ff0de004225b: ?? ??:0
+     4	0x0000ff0de004233b: ?? ??:0
+     5	0x00000000004026ef: _start at ??:?
+  0x0 != 0x100 (gic_read_ap1r0() != ap1r0)
+
+You're missing a rather fundamental trick about reads from registers
+modified by an indirect write. They require a CSE to guarantee that
+the indirect write coming from the activation is effective. Otherwise,
+the read can be freely speculated, or not be visible. This is what
+happens on this test box.
+
+This does the trick:
+
+diff --git a/tools/testing/selftests/kvm/arm64/vgic_irq.c b/tools/testing/selftests/kvm/arm64/vgic_irq.c
+index 2bcb7b5c21640..c5cb59a70d729 100644
+--- a/tools/testing/selftests/kvm/arm64/vgic_irq.c
++++ b/tools/testing/selftests/kvm/arm64/vgic_irq.c
+@@ -502,6 +502,7 @@ static void gic_write_bpr1(u64 val)
+ static void bpr_ack(u32 intid, u64 ap1r0, u64 rpr)
+ {
+ 	GUEST_ASSERT_EQ(wait_for_and_activate_irq(), intid);
++	isb();
+ 	GUEST_ASSERT_EQ(gic_read_ap1r0(), ap1r0);
+ 	GUEST_ASSERT_EQ(gic_read_rpr(), rpr);
+ }
+
+
+> +	GUEST_ASSERT_EQ(gic_read_rpr(), rpr);
+> +}
+> +
+> +static void bpr_eoi(struct test_args *args, u32 intid, u64 ap1r0, u64 rpr)
+> +{
+> +	gic_set_eoi(intid);
+> +	if (args->eoi_split)
+> +		gic_set_dir(intid);
+> +
+> +	GUEST_ASSERT(!gic_irq_get_active(intid));
+> +	GUEST_ASSERT_EQ(gic_read_ap1r0(), ap1r0);
+> +	GUEST_ASSERT_EQ(gic_read_rpr(), rpr);
+
+This one is fine as both EOI and DIR have an ISB.
+
+> +}
+> +
+> +/*
+> + * Test acknowledge, EOI and preemption with non-default binary points.
+> + * Acknowledging an interrupt of priority p always sets bit (p >> n) of the
+> + * active priority registers, where n is the minimal BPR1, whatever the
+> + * current BPR. The BPR only decides which interrupts can preempt.
+> + */
+> +static void test_bpr(struct test_args *args)
+> +{
+> +	const u32 low = 1, mid = 2, high = 3;	/* SGIs */
+> +	const u64 idle = 0xff;			/* RPR with nothing active */
+> +	u64 bpr1 = read_sysreg_s(SYS_ICC_BPR1_EL1);
+> +	u64 n;
+> +
+> +	/* Writing 0 sets BPR1 to its minimum. */
+> +	gic_write_bpr1(0);
+
+But you're not setting BPR0, so the notion of minimum is pretty
+relative (it is at least BPR0+1).
+
+> +	n = read_sysreg_s(SYS_ICC_BPR1_EL1);
+> +	if (n < 2) {
+> +		/* 0x78 >> n would be outside ICC_AP1R0_EL1. */
+> +		gic_write_bpr1(bpr1);
+> +		return;
+
+I'm not sure what this checks for. In any case, abandoning the test
+with no indication of what is happening feels odd.
+
+> +	}
+> +
+> +	gic_set_priority(low, 0x78);
+> +	gic_set_priority(mid, 0x70);
+> +	gic_set_priority(high, 0x40);
+> +
+> +	local_irq_disable();
+> +
+> +	/* BPR1 = 7: all three have group priority 0x00, none preempts. */
+> +	gic_write_bpr1(7);
+> +	gic_irq_set_pending(low);
+> +	bpr_ack(low, BIT(0x78 >> n), 0x78);
+> +	gic_irq_set_pending(high);
+> +	GUEST_ASSERT_IAR_EMPTY();
+> +	bpr_eoi(args, low, 0, idle);
+> +	bpr_ack(high, BIT(0x40 >> n), 0x40);
+> +	bpr_eoi(args, high, 0, idle);
+> +
+> +	/* BPR1 = 4: group priorities 0x70, 0x70 and 0x40, only high preempts. */
+> +	gic_write_bpr1(4);
+> +	gic_irq_set_pending(low);
+> +	bpr_ack(low, BIT(0x78 >> n), 0x78);
+> +	gic_irq_set_pending(mid);
+> +	GUEST_ASSERT_IAR_EMPTY();
+> +	gic_irq_set_pending(high);
+> +	bpr_ack(high, BIT(0x78 >> n) | BIT(0x40 >> n), 0x40);
+> +	bpr_eoi(args, high, BIT(0x78 >> n), 0x78);
+> +	GUEST_ASSERT_IAR_EMPTY();
+> +	bpr_eoi(args, low, 0, idle);
+> +	bpr_ack(mid, BIT(0x70 >> n), 0x70);
+> +	bpr_eoi(args, mid, 0, idle);
+> +
+> +	gic_write_bpr1(bpr1);
+> +	local_irq_enable();
+> +
+> +	reset_priorities(args);
+
+The elephant in the room is what happens for potential implementation
+that have more than 5 bits of priority (which I think is what sashiko
+is moaning about).
+
+Thanks,
+
+	M.
+
+-- 
+Without deviation from the norm, progress is not possible.
