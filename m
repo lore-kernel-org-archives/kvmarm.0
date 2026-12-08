@@ -1,49 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796739219;
-	b=mUkFAIUDJQurZKSexNAp583t3ttzPe61yWYj+GBx8TOy4o3kYu16+GGmh/SSePndk4OR
-	 QHMH0uvPR4LFelsek26lqkzY0ORIlGSrG+29peOIb/4F/O06c95gEyDUrW2eLVE0r7v7L
-	 5QbyyRq4feAQN1oviXtKW1ZPPZ9saQzjBj5wJMtWPCAHfBwoE+uBteWzi6r0noL0xLyIb
-	 9OEYi/PMyBAriem3uCgipSFB6ctaRU51safmafzDfoklRLKSR0nwdmTDaJKiBKrIri4Ta
-	 eluh4LTr2m+3yoi4lbmcz9TUGL1+4t8AbCCdbwKwfkGj3isGbjPw9RCFn1qmX7/rCSg==
+	t=1796739861;
+	b=hG2ErZXpyEGUSapeJ/g8GqrUozV3MP8cP1IHT1dtIwBYns2K6Qwr2bVXaG0/9QRmYAoq
+	 uumG6CY8ykMx9gS6jjluD3CfI8nGSjrGXcK7UIkGCywo4Vzhjpquyrl6Q7OQi12nnIsxo
+	 vYXpUz5V23+RSkGfKGLtS/9BUmcXpyrfLIWCg1f9OkZKYNde0oyQwsSfRX/B1bLcvlpIZ
+	 e7gOXLKzjhZlMrNYQ/PPLzoO1rNbxbaeL0LBtPaLXMqTswpu+hxtgd021JKFFU9h7bUi4
+	 NFA+5BpJJIsSIdv3iDqcOS4nMydv+XPxG7h2oH/NYKd87Ges4f1LQsfgrst8vfQX1HA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796739219;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=VimKZ2WOo+r6WC1UgdoUZuhGQU5PxWVllAIWTPZ/UgU=;
-	b=fIwJRJBZQzf+ZrBKm5ttwSXsspNmbJvDfsXKIiZTX0PT8tGVhDI+TehfPazbzLWKQRUe
-	 dvouHBrr3jN8tvbO5oa/Vf5Fb0x99M0aCdXoxrvHYCvjYKVnenREW50lx/ibmqE/wf8Pr
-	 03H/2uWNEPnp8ZApFxmw6qHgHxDxBAVnCbhlmgyp1tfSGNY8LEfzQJtZD7mR7NAgBf9bV
-	 +rqsYOxpRDi7sT+5WenwImm+B6OipfoVNju+jQGkkfIjeQWbLvkvaB63+mfnM2tJPEBeK
-	 FUM9heGwhAECti/OeUyEfvKL6rnEtMKWEBWtzTpGp9k68tLtCeQRF8+6Ckx4INVvJ8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796739861;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
+	 X-SA-Exim-Scanned;
+	bh=SjW23HTjaETJ0ChUGoy3jkuOx8gFbdQVfOSWdpY9qFg=;
+	b=CBxVDXKb12aQhilcdPX8hHYqQAUDuT2BfacnCJ/WmYVLtqGBYTdhNT1wDKwxFx8AJnQa
+	 kwtCYHDQvkyMo0YR44yaJf/0hBCgv5xuuv3mSTmj40+PMZoVVciwc4CGmcHASvfFLffvj
+	 ELWjWrKJnZXmUpZm6dmU5vCKmv2zKH7l6LE9vQNXsSDloH8JRKvlSbsmyEAfV7jdbxIC3
+	 G8JvUvUsHX5zUGdfjP+ATZaoWxVIKqxVrk6TJTM8xQc3BGNGfbQnv1eODjI2URUu/QDue
+	 FTNj/6FHSea/VdskSwIkpLxePumZ2raHvMsjf2yuqj7FWFUo1zsF8SH62Cxit0toEtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=d83iHo7m;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 73E59606A68F
-	for <kvmarm@lists.linux.dev>; Tue,  8 Dec 2026 14:13:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73E59606A68F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Km5ZfEzt;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CEAF606A31D
+	for <kvmarm@lists.linux.dev>; Tue,  8 Dec 2026 14:24:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=d83iHo7m
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id E45611476;
-	Tue,  8 Dec 2026 06:13:32 -0800 (PST)
-Received: from gentoo-vm (kajpuc01-mac-mini.manchester.arm.com [10.33.9.44])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id D13C63F632;
-	Tue,  8 Dec 2026 06:13:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796739215; bh=EotoGhUED+mDb4AqTU3v9le279t7u09ATa6SYV4xtEs=;
-	h=From:To:Cc:Subject:Date:From;
-	b=d83iHo7mr/u8BZDV2hEoDIZrrHCCdQa8d+Axw2QnNoYmesBHWpNwjyIOwqpqmnrVN
-	 zjYxWkNaQQsO2VaD6Tcfn45GYbWNRHJwCNi53IFY7b86vEK3BITvR9qTe4GLhb+g5R
-	 2nBfyDPZqwIY7h3QNjhL/3SMOKJ6IN5IHHp4I/gk=
-From: Kajetan Puchalski <kajetan.puchalski@arm.com>
-To: Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Km5ZfEzt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D716C1F00A04;
+	Tue,  8 Dec 2026 14:24:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796739860;
+	bh=SjW23HTjaETJ0ChUGoy3jkuOx8gFbdQVfOSWdpY9qFg=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=Km5ZfEztlMqo90kjjS2ixRK26e1QmhGIXRu0AK/QdCKc54F14mcRXiW/dYyWAX4D0
+	 688AchHPH19tmX6WjKK2a8Ecl2lgrtR9tOasLUzWwe3NlIuIbR8tW/+DDZ2dARUPFR
+	 W1Ulo7kRn7vuoJn3XqY6hx+QwilqaM1fMGs9i6TFMwC3eUQoZPDOMXGHFgB42j3e6o
+	 MDO6q6vz7v+HoqlvdQrdaVImt2prGLaT4nmvvkYykeApdeacbU6qCtVIb1KaZ5LwTs
+	 xy9wwHLudk0nnaRYAefKXvH3rW8B6PRqRsTdM8yRrruOZN3BFNkv703vU03tPdff8P
+	 lup6tLDNESg+g==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xaw78-00000008fry-0wpG;
+	Tue, 08 Dec 2026 14:24:18 +0000
+Date: Tue, 08 Dec 2026 14:24:17 +0000
+Message-ID: <867bhjx33i.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Kajetan Puchalski <kajetan.puchalski@arm.com>
+Cc: Oliver Upton <oupton@kernel.org>,
 	Fuad Tabba <fuad.tabba@linux.dev>,
 	Joey Gouly <joey.gouly@arm.com>,
 	Steffen Eiden <seiden@linux.ibm.com>,
@@ -51,14 +59,15 @@ To: Marc Zyngier <maz@kernel.org>,
 	Zenghui Yu <yuzenghui@huawei.com>,
 	Catalin Marinas <catalin.marinas@arm.com>,
 	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>
-Cc: Kajetan Puchalski <kajetan.puchalski@arm.com>,
+	Mark Rutland <mark.rutland@arm.com>,
 	linux-arm-kernel@lists.infradead.org,
 	kvmarm@lists.linux.dev
-Subject: [PATCH] KVM: arm64: Mark HACR_EL2 as non-VNCR
-Date: Tue,  8 Dec 2026 14:12:27 +0000
-Message-ID: <20261208141227.696880-2-kajetan.puchalski@arm.com>
-X-Mailer: git-send-email 2.56.1
+Subject: Re: [PATCH] KVM: arm64: Mark HACR_EL2 as non-VNCR
+In-Reply-To: <20261208141227.696880-2-kajetan.puchalski@arm.com>
+References: <20261208141227.696880-2-kajetan.puchalski@arm.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -67,34 +76,52 @@ List-Subscribe: <mailto:kvmarm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: kajetan.puchalski@arm.com, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-HACR_EL2 is marked as a VNCR register, despite it not having a VNCR slot
-and already having a non-VNCR storage slot allocated to it.
-This results in the "bad_vncr_trap" path being hit on access.
+On Tue, 08 Dec 2026 14:12:27 +0000,
+Kajetan Puchalski <kajetan.puchalski@arm.com> wrote:
+> 
+> HACR_EL2 is marked as a VNCR register, despite it not having a VNCR slot
+> and already having a non-VNCR storage slot allocated to it.
+> This results in the "bad_vncr_trap" path being hit on access.
+> 
+> Fix the register classification by marking it as access_rw.
+> 
+> Fixes: 9b9cce60be85 ("KVM: arm64: nv: Add EL2_REG_VNCR()/EL2_REG_REDIR() sysreg helpers")
+> Signed-off-by: Kajetan Puchalski <kajetan.puchalski@arm.com>
+> ---
+>  arch/arm64/kvm/sys_regs.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/arch/arm64/kvm/sys_regs.c b/arch/arm64/kvm/sys_regs.c
+> index 5555e17a7710..b1736b56ef38 100644
+> --- a/arch/arm64/kvm/sys_regs.c
+> +++ b/arch/arm64/kvm/sys_regs.c
+> @@ -3860,7 +3860,7 @@ static const struct sys_reg_desc sys_reg_descs[] = {
+>  	EL2_REG_VNCR_FILT(HFGRTR_EL2, fgt_visibility),
+>  	EL2_REG_VNCR_FILT(HFGWTR_EL2, fgt_visibility),
+>  	EL2_REG_VNCR(HFGITR_EL2, reset_val, 0),
+> -	EL2_REG_VNCR(HACR_EL2, reset_val, 0),
+> +	EL2_REG(HACR_EL2, access_rw, reset_val, 0),
+>  
+>  	EL2_REG_FILTERED(ZCR_EL2, access_zcr_el2, reset_val, 0,
+>  			 sve_el2_visibility),
 
-Fix the register classification by marking it as access_rw.
+Err. Nice one. This definitely wants a:
 
-Fixes: 9b9cce60be85 ("KVM: arm64: nv: Add EL2_REG_VNCR()/EL2_REG_REDIR() sysreg helpers")
-Signed-off-by: Kajetan Puchalski <kajetan.puchalski@arm.com>
----
- arch/arm64/kvm/sys_regs.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Cc: stable@vger.kernel.org
 
-diff --git a/arch/arm64/kvm/sys_regs.c b/arch/arm64/kvm/sys_regs.c
-index 5555e17a7710..b1736b56ef38 100644
---- a/arch/arm64/kvm/sys_regs.c
-+++ b/arch/arm64/kvm/sys_regs.c
-@@ -3860,7 +3860,7 @@ static const struct sys_reg_desc sys_reg_descs[] = {
- 	EL2_REG_VNCR_FILT(HFGRTR_EL2, fgt_visibility),
- 	EL2_REG_VNCR_FILT(HFGWTR_EL2, fgt_visibility),
- 	EL2_REG_VNCR(HFGITR_EL2, reset_val, 0),
--	EL2_REG_VNCR(HACR_EL2, reset_val, 0),
-+	EL2_REG(HACR_EL2, access_rw, reset_val, 0),
- 
- 	EL2_REG_FILTERED(ZCR_EL2, access_zcr_el2, reset_val, 0,
- 			 sve_el2_visibility),
+It'd be interesting to expand the get-reg-list test to at least
+perform an access to the listed registers, which would find those.
+
+Thanks,
+
+	M.
+
 -- 
-2.56.1
-
+Without deviation from the norm, progress is not possible.
