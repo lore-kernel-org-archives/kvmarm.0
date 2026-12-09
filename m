@@ -1,58 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796772452;
-	b=i6FqR4ICm+m1f/aXTUOgTCxVwPshNNWyWn/rTBwEAbUn4nzrLGSlLnFQ9iwixL6ed64u
-	 ZUIK4pCKglzLqV0QATfgkMOP/21OnBc3jpl23o6oEjvRuGLoYRp3FFf3DcJAAh0OlQSkV
-	 azOd7PNDkL4icmgXBgagxJ8k+sbY1c7BMqexhqBUUyzwUCqQaz732TS0ClSfz6a6Se3m7
-	 nkAyb1pQ1HPKRmZFJPc/KdxaF2lDmVfizE5Fz8YQHcRa7GMjvy3pkxhI0FDZt4veaft35
-	 YXnuj7DgI3LWoqg7eRGWvdiKHJhq+FfOaO1GWgYBd9kzZvaHjAtl4cFNhjORTgjEUrw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796772452;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=pl+Pe1vfRU8FpHIUa6xB7Ct3W4QL2q92YoOQ+WEJ2wM=;
-	b=Tpzh/9ySreUHFaFkREUlqQdf7yIIo50ZJRmnKCdm0oeQUL+lngYvs+gx0Z1jbgT0X5fT
-	 OpC5EIP3YSTbOEO6k1bNxPAiEWRFNxZ0WNNfkLRE5Z0Bffij1U1X/vz4rJseLElONDC0G
-	 AU0TcHNsNn8QtY/TSLmxNgXxNOwM8HF3AEztsXzQeC+f4vT62ZzclYbwRPLS23JkYrKXW
-	 48P1VJm83QiT/5+Y57VRVhTbabB9tLfR1qHEoO28rL7AarRpCnR1OI1gThTWGe1Zc36yF
-	 AVLSohDvvK7S2LoyH59k5XKI//u539Jk2Jxz9TJJTlAv7WsnzdtyewECDjkVHbgHpIg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Ii1zzM/v";
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796778401;
+	b=lDM7fpF4xZAPki83B3Y2RRqUNH7+6uInQxTnev9q6PJqY6Wzp+ci5VdnZ8wEW5qMJXH4
+	 ct9BJ2DYIoxmEIbccxyuA92VCKcpTV1/Dw7kaIBCp3VfgWEThV5AbulArEsHppgEMe8Rb
+	 251vjZ+EvYuOA6KrHDLFAWvx5W26B3aGlnlZ4gEzunm7c9s4mTkHkvu0NoU9Gwdm1BKNh
+	 s00imBBtGCXwoV2cM7zi4G97FXV+f0bbiTJcgqvgAost4nKTyKcIfMm5l8414VmJRePeW
+	 6kT/dF2lqa+6ukg6Qsc/mKp4klE8h2GrFZDVZeCdD49cd7EYGonG3qmZk6Xc201zexQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796778401;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=WSWJwObv5eEgjUVINVQsTKGl45mqCNxPrrdZf3Lai/w=;
+	b=TIHo+31S2xU9Jv9aN89b8qm41Ift9/uvUYvAFoO9CkIwGZIez/5VFhU3uTYXn2IuoWRp
+	 NptJSeXFes/MqMYS9y2KHijmk5076NBgiYLCb7lrbyoRc2ZcrM7pPAWX6NxWFyT2WIVpC
+	 VSxPHp41YUHdbDVRtpofV8255otzlHtZEHwXjTcJ4LMRVh7otyofai3WVtpgocyvJaam8
+	 whs+jhPaGsJ4rgkJBGMFMiDIFHZTxWfQhhc4/vljhwLajLJK7QJlzLPMAX7iuNZRfeRLE
+	 DgSNjUn8ljkx0i9TrDhc0P+Ry5y3eD+g7oPivIGBzxRShE6M04HI65zKphKfs1r8zHw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N87xmF9B;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4176606A330;
-	Tue,  8 Dec 2026 23:27:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98C48606A31D;
+	Wed,  9 Dec 2026 01:06:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ii1zzM/v
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 322E31F00936;
-	Tue,  8 Dec 2026 23:27:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N87xmF9B
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796778401;
+	b=qkFw/HdtTRY1mZTzjBBickHou7DiqCfWA8oI45E2PhL7EbBYi/6v6rwFze7iEnYPA6Nu
+	 HSEoz0EuCgZFIvDRnfiJN/mNvCGMOmZ6LYV1+YIKszWCh/GNyzAdR4Ofp+TiMd0A0yVHZ
+	 uHU7NjaaUOGmmZOsQ/YVJsireVYgR3sFeTNhQWCsTs73gqXG5PNV5yZq5BJNn6cDj9ixx
+	 2u4mOFoHTcC1HQUGPV4/rmbnohI9plp23UyXlix3P3VO0rpj+JhqBNmVLHJP+tELAzDuz
+	 +EZSSKl2jHON1f3xc3bRL1/fy4bH3HWYWyDq0yG0LVHKB9SbCz076mxOUXpLcYiz3Hw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796778401;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=WSWJwObv5eEgjUVINVQsTKGl45mqCNxPrrdZf3Lai/w=;
+	b=0ieJz7C6HBzIEJXn97p23PZmwHpqmjZtAXsNiK22Vr1Fe7RwkzxTuSL2768i76zL0NPq
+	 ZPa21tXpwO6vbHOgvLUOYP7E71KOnWDJfRP7fUyCSRvW9d53x4fYUkL6gJ3GsViDqLXBR
+	 wFoc5Op42TZvnUiPV94Rpx6x8kAoDxhEogF2B+E1s9UBGYh09Mzhnka8028MhDEUiWc+t
+	 l+WC4YU1QdvHRqsgt6+wGC/TEleJGEgC1yETw3bOWy5G8PtfQpm0eB9V1nSm7PVJOYNZx
+	 ANGjicMmm0cLtPHoGW5/dvuiSffSvfKRE6Azj3+Aa7zCnyRsmEQBDizGMh6CHt91P3g==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 8F2EA1F0092B;
+	Wed,  9 Dec 2026 01:06:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796772452;
-	bh=pl+Pe1vfRU8FpHIUa6xB7Ct3W4QL2q92YoOQ+WEJ2wM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Ii1zzM/vdAkkp6lBCnDsup+ClGezfvuH4pliyZZbGIqBcrItO6wSNm9qTyBD6kea8
-	 TV3tQ5CZjtapJQYO5NZMyniW3xVAtDXAEcxjtR1Ne6CYBJ/YRZjqU9JuVywtZzvgoI
-	 61fms5k3UxzEpOsfM9st/AsPxdpdiUR1ft6W/HSU2Et2pqWklwv341CYGkQhJoLpu5
-	 VpSFARhT74sUF7IsLEKxoxwRadZ+YMeipgYnjmrE2D6M3WaENREaCgE7q9VVN5ZyLv
-	 3g8Xddb/+/5KnFjZh/I7tsN4Vsc52S1UMzpQJLRsgAM8TOe9h+wPWqxXivL2OP2czq
-	 yd+a7JS2sPr2A==
-Message-ID: <sashiko-outbox-257661@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 1/2] KVM: arm64: nv: Remove unmapped guest stage-2
- mapping entries
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Colton Lewis" <coltonlewis@google.com>
-Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, "Oliver Upton" <oupton@kernel.org>, "Marc
- Zyngier" <maz@kernel.org>
-In-Reply-To: <20261208230353.1005512-2-coltonlewis@google.com>
-References: <20261208230353.1005512-1-coltonlewis@google.com>
- <20261208230353.1005512-2-coltonlewis@google.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796778401;
+	bh=WSWJwObv5eEgjUVINVQsTKGl45mqCNxPrrdZf3Lai/w=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=N87xmF9BHtDGn+t52vhhdf2VlKdr/gO9d+KKSVp/HAh8Cjcblqa5ZUM/8bTnpVM4p
+	 LGpmg1Om62qdDSlr/qb9tE9G9ff3DjUtXbkPszPAgF0iF/HxtTFVrsW7Qtqjf//e+5
+	 GpEfYvjvepeccP7QRaFIa1FxqCr/31MD9AWvpcKHjfca4PDhVl21nppgn+dlSha5BO
+	 LUycUB2wcw3u2qpNTo+SAfC+XgcozX1qIwMo2HzafXx5DZnRN4NSNEG5zKZwVf1t69
+	 Dh2q6QbtSFHaF0OkeGl1yI3tFbOymV2VIbxJlfaU4awQVFwBBbvrrkOWd+Sns8cVZd
+	 9M3/v4OHl0VUg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id DD3995164E;
+	Wed,  9 Dec 2026 01:06:39 +0000 (UTC)
+From: Minhang Zhang via B4 Relay <devnull+sesame_h.qq.com@kernel.org>
+Subject: [PATCH RESEND v2 0/3] KVM: arm64: Fix RAS trapping, DISR state and
+ MTE_frac validation
+Date: Wed, 09 Dec 2026 09:06:30 +0800
+Message-Id: <20261209-kvmarm-resend-v2-20261208-v2-0-d5668bd97691@qq.com>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -62,136 +84,97 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 23:27:31 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAJapGGsC/z2MwQrCMBAFf6Xs2YW4WFHP9upBj+Jhk2ztIo2yg
+ SCU/rupoMd5w5sJsphKhkMzgUnRrM9UgVYNhIHTXVBjZSBH2zW5HT7KyDaiSZYUsRD+TZB9G31
+ 03FML9f8y6fX9bV/h3F260xFudfecBb1xCsNS9ptfbBEwzx/YQDORlAAAAA==
+X-Change-ID: 20261208-kvmarm-resend-v2-20261208-ce95dbd0af25
+To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>
+Cc: Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
+ Steffen Eiden <seiden@linux.ibm.com>, 
+ Suzuki K Poulose <suzuki.poulose@arm.com>, 
+ Zenghui Yu <yuzenghui@huawei.com>, 
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+ Mark Rutland <mark.rutland@arm.com>, James Morse <james.morse@arm.com>, 
+ Ben Horgan <ben.horgan@arm.com>, linux-arm-kernel@lists.infradead.org, 
+ kvmarm@lists.linux.dev, Minhang Zhang <zhangminhang@kylinos.cn>, 
+ stable@vger.kernel.org
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796778398; l=2927;
+ i=sesame_h@qq.com; s=20261208-kvmarm-qq; h=from:subject:message-id;
+ bh=VmXqA9FlLRsrv6OmqZwuNt0sHUfhtCgIfZcvHkvOjSI=;
+ b=MOqvkd82ydCQpn+9yehzkCQdlQW5pC865ssciwfPPBWVMRacBkx3AoUirllC8qxZhs4Rq+e8G
+ IPvKlxRWEJBBqHicpeMRUG78v0KWIEt92rpSlvWhCUNP7ojiDdewatg
+X-Developer-Key: i=sesame_h@qq.com; a=ed25519;
+ pk=3LJtvnpnyAoAfSPUlwnVpl5KvsgRTVX/LO+lD7i9MMU=
+X-Endpoint-Received: by B4 Relay for sesame_h@qq.com/20261208-kvmarm-qq
+ with auth_id=1795
+X-Original-From: Minhang Zhang <sesame_h@qq.com>
+Reply-To: sesame_h@qq.com
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Critical] KVM: arm64: guest_s2_mapping_unmapped() drops entry despite
-  skipped TLBI
-- [Low] KVM: arm64: question on sub-block deferred TLBI before tracking
-  removal
---
+Resending v2 to correct the email threading and submission transport.
+The code and commit messages are unchanged from the previous v2.
+The cover starts a new thread and each patch replies to this cover.
 
-commit 6c88acca5f58828645195c464c3ba6ce6f3e8f16
-Author: Colton Lewis <coltonlewis@google.com>
+Previous v2:
+https://lore.kernel.org/kvmarm/tencent_1EE9D143682071CF561664BC2FB95E0DFA08@qq.com/
 
-KVM: arm64: nv: Remove unmapped guest stage-2 mapping entries
+This series fixes RAS trapping, virtual deferred SError state switching,
+and MTE_frac validation in arm64 KVM.
 
-This commit updates kvm_remove_guest_s2_mappings() to check the shadow
-stage-2 page table on partial unmaps and remove tracking entries when no
-valid leaf PTE or child table remains at the tracked granule size.
+Patch 1 traps RAS error record accesses whenever the host's sanitised
+ID registers report RAS, even with CONFIG_ARM64_RAS_EXTN disabled. Both
+host and protected-mode hyp HCR initialisation are covered.
 
-> diff --git a/arch/arm64/kvm/nested.c b/arch/arm64/kvm/nested.c
-> index 78d5b18dbd2d6..3dcf2ea54873e 100644
-> --- a/arch/arm64/kvm/nested.c
-> +++ b/arch/arm64/kvm/nested.c
-> @@ -928,6 +928,27 @@ void kvm_record_guest_s2_mapping(struct kvm_s2_mmu *=
-mmu, gpa_t canonical_ipa,
->  	interval_tree_insert(&mapping->canonical, &kvm->arch.mmu.guest_s2_mappi=
-ngs);
->  }
-> =20
-> +/*
-> + * Each tracked range [nested_start, nested_start + map_size - 1] is ali=
-gned
-> + * to one host stage-2 granule. After kvm_pgtable_stage2_unmap() unlinks=
- any
-> + * empty child tables, an invalid leaf at or above that granule level me=
-ans
-> + * neither a block mapping nor a child table remains in the tracked rang=
-e.
-> + */
-> +static bool guest_s2_mapping_unmapped(struct kvm_s2_mmu *mmu,
-> +				      gpa_t nested_start, size_t map_size)
-> +{
-> +	kvm_pte_t pte;
-> +	s8 level;
-> +
-> +	if (!mmu->pgt)
-> +		return true;
-> +
-> +	if (kvm_pgtable_get_leaf(mmu->pgt, nested_start, &pte, &level, 0))
-> +		return false;
-> +
-> +	return !kvm_pte_valid(pte) && kvm_granule_size(level) >=3D map_size;
-> +}
+Patch 2 is a separate fix requested by Fuad Tabba. It saves and restores
+VDISR_EL2 based on host RAS support, rather than the configuration-gated
+ARM64_HAS_RAS_EXTN capability. With HCR_EL2.AMO set, guest DISR_EL1 uses
+VDISR_EL2, so leaving it unswitched can expose syndrome state between
+vCPUs scheduled on the same PE, including vCPUs belonging to different VMs.
 
-[Severity: Critical]
-Can guest_s2_mapping_unmapped() drop a tracking entry even when
-kvm_pgtable_stage2_unmap() performed no TLB invalidation?
+Patch 3 only applies the MTE_frac compatibility rewrite when KVM's
+sanitised MTE field reports MTE2. It retains Fuad's Reviewed-by.
 
-On a 16KB or 64KB host with FEAT_TLBIRANGE and ARM64_HAS_STAGE2_FWB, an L1
-guest can issue TLBI IPAS2E1IS with a 4KB TTL hint on a page in a non-empty
-leaf table.  s2_mmu_unmap_ipa() -> compute_tlb_inval_range() then passes
-SZ_4K (< PAGE_SIZE) to kvm_pgtable_stage2_unmap().
+The fixes address separate paths. Patch 3 is independent of the RAS fixes
+and can be picked independently. Patch 2 does not depend on a source
+change introduced by patch 1.
 
-That clears the leaf PTE, skips per-PTE invalidation because
-stage2_unmap_defer_tlb_flush() is true and the table is non-empty, and calls
-kvm_tlb_flush_vmid_range() with SZ_4K.  There, pages =3D size >> PAGE_SHIFT=
- is
-0, so no TLB invalidation runs.
+Changes since v1:
+- 1/3: No code or commit-message changes (formerly 1/2).
+- 2/3: New separate VDISR_EL2 save/restore fix following Fuad's request.
+- 3/3: No code changes; add Fuad's Reviewed-by (formerly 2/2).
 
-Previously, kvm_remove_guest_s2_mappings() kept the entry on partial unmaps,
-so later host reclamation via kvm_unmap_gfn_range() ->
-kvm_nested_unmap_cipa_range() still flushed the shadow stage-2 TLB.
+v1 cover:
+https://lore.kernel.org/kvmarm/tencent_7F4786FE41389F6D2DF278CF72951B9CD209@qq.com/
+Fuad's request:
+https://lore.kernel.org/kvmarm/CA+EHjTxa8D_iBj1+zPdkUgMioKTdnmoVis8bzrf6_kP=Y+xjiw@mail.gmail.com/
 
-With this regression, the entry is freed immediately and host reclamation
-skips the shadow stage-2 TLB flush, leaving the nested guest with a live
-hardware TLB entry pointing to a freed host physical page (guest-to-host
-use-after-free).
+Validation:
+Based on Linux v7.4-rc5 (fe6ff8d5d675). The host sys_regs.o and nVHE
+aggregate were build-checked with CONFIG_KVM=y and ARM64_RAS_EXTN=y/n
+for v1. The new VDISR code was object-build-checked in both VHE and nVHE
+with ARM64_RAS_EXTN=y/n; the retained build objects match their logs.
+The final three-patch sequence applies to the base and produces the
+reviewed source state. No full vmlinux link, KVM runtime testing, or
+hardware reproduction of either RAS issue or the MTE issue was performed.
 
-[ ... ]
+---
+Minhang Zhang (3):
+      KVM: arm64: Trap RAS error records whenever the host has RAS
+      KVM: arm64: Save/Restore guest DISR_EL1 whenever the host has RAS
+      KVM: arm64: Only clamp MTE_frac when the VM has MTE
 
-> @@ -944,18 +965,24 @@ void kvm_remove_guest_s2_mappings(struct kvm_s2_mmu=
- *mmu, gpa_t nipa,
-> =20
->  	node =3D interval_tree_iter_first(&mmu->guest_s2_mappings, nipa, nipa_e=
-nd);
->  	while (node) {
-> -		unsigned long nested_start;
-> +		unsigned long nested_start, nested_end;
-> +		size_t map_size;
-> =20
->  		next =3D interval_tree_iter_next(node, nipa, nipa_end);
->  		mapping =3D container_of(node, struct kvm_guest_s2_mapping,
->  				       nested);
->  		/*
-> -		 * Tracking must be conservative on removal, only remove
-> -		 * mappings that are within the unmap range.
-> +		 * Remove the tracking entry if it is fully enclosed by the
-> +		 * unmap range, or if a partial unmap left no shadow mappings
-> +		 * anywhere in its tracked range.
->  		 */
->  		nested_start =3D s2_mapping_to_nested_start(mapping);
-> -		if (nipa <=3D nested_start && nipa_end >=3D mapping->nested.last) {
-> -			interval_tree_remove(&mapping->nested, &mmu->guest_s2_mappings);
-> +		nested_end =3D mapping->nested.last;
-> +		map_size =3D nested_end - nested_start + 1;
-> +		if ((nipa <=3D nested_start && nipa_end >=3D nested_end) ||
-> +		    guest_s2_mapping_unmapped(mmu, nested_start, map_size)) {
-> +			interval_tree_remove(&mapping->nested,
-> +					     &mmu->guest_s2_mappings);
->  			interval_tree_remove(&mapping->canonical,
->  					     &kvm->arch.mmu.guest_s2_mappings);
->  			kfree(mapping);
+ arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h | 30 +++++++++++++++++++++++++++---
+ arch/arm64/kvm/hyp/nvhe/pkvm.c             |  8 +++++---
+ arch/arm64/kvm/sys_regs.c                  | 17 +++++++++++++----
+ 3 files changed, 45 insertions(+), 10 deletions(-)
+---
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+change-id: 20261208-kvmarm-resend-v2-20261208-ce95dbd0af25
 
-[Severity: Low]
-This rests on an ARM64 architecture detail that could not be confirmed from
-the kernel source: after clearing a stage-2 block PTE for [nested_start,
-nested_start + map_size), may hardware retain cached TLB entries outside
-[addr, addr + size) after a TTL =3D 0 TLBI covering only [addr, addr + size=
-)?
+Best regards,
+-- 
+Minhang Zhang <sesame_h@qq.com>
 
-On a sub-block TLBI (PAGE_SIZE <=3D size < map_size) with
-stage2_unmap_defer_tlb_flush() enabled, kvm_pgtable_stage2_unmap() clears
-the entire block PTE, skips per-PTE invalidation, and calls
-kvm_tlb_flush_vmid_range(pgt->mmu, addr, size) for only the sub-range.
 
-If TLB entries outside [addr, addr + size) can survive, freeing the block's
-tracking entry here makes later host reclamation via kvm_unmap_gfn_range()
--> kvm_nested_unmap_cipa_range() skip shadow stage-2 TLB invalidation for
-the remaining pages, leaving stale TLB entries to freed host pages.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208230353.1005=
-512-1-coltonlewis@google.com?part=3D1
