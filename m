@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796838340;
-	b=EtSKJNcAooJL7qD7qdMkQQMrugD4wJ4ysDMWTDo3Bs0ggeO9vrq5+Ec9roxaTvtddhzC
-	 rEPUhCuXJp5zSMMzOUqLBLhsLRKC+ufgC01SR8Hu95SP+M6alhFN5do6Fe7pGJCUsqhBz
-	 IUtfRIykxSsWjyYDNXjf9XDXg0IPqk1wy/6tobR7T8cWpyaHiwutwmTDXPnMfKqX6QkoA
-	 8lKEZQNZAyLkG9Ug22pLuHStcMafjnwQOo4C9cHhgXLBgwzsS1CdY7eTfkoCWOfaeVPLr
-	 XBiC/eo6NE97EU/bJRklUrbxmMAdVgsI40MvLULdgUiurgzo+aLvF4bY0p+lgaRA84Q==
+	t=1796838545;
+	b=UqXwfLMu490j/Ba1nxzGa0eDuAjbYEOnTHWdpxSei0BHeudPLeHSL854RKhIfgtUy3Dm
+	 nbiV+WDqFdNlsmp4zEdzVhnKfdXscIzvs7d/cxeUp7QO+S/cWplm0oBY0yzG5tz73UuHI
+	 goYSecXzW+9X1DIg0G7FY7SS6qsFmIuWcYeMim5iWJt8vbHOlMW7RMNqCx2mphXasdGBW
+	 J+fCZ/5GJ/nLDPBOoOg/V2FKD35sESpRzsmd+KoANviW7XoRj+rVe7A9X4uET7RatDJFJ
+	 U4RzNQorq55Vq/30v3OZA1wqow7mPdaBmyyP2b92Y7z0T1RdwbD3HnT5kYvumo96szg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796838340;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding;
-	bh=9a6TLAPAUNabB1gDoeyhoTxF+zKU4fIQHKVBZC3cIE4=;
-	b=QxOgt+G7UJ3UCZI26gkHM5yuD2CZM0ydl6D7ORasrK+fNVTFPzIy90oiDSyDacYv9vy7
-	 iKHt/HuqxHehPfqQnaCP6jA/99jcqrVBF/D/udKqxIkW2UNnzRKql8OcVZBtgUP9MAPtZ
-	 mceGLv87WzKNFx1UEys4e0xK3MUVeZbqZr0AQOsG+oQjkhJRjBlJ5hYIjMWkZZsy8TBgk
-	 roue7NtvQJHMCreq85NJcI8s5zq8GuM35TMi4Xb6SvPchpjIAiqQ/FXoG2I1Ujxj6exQf
-	 RlsyqCWV/3Hn9mjtyXkdKpXDOpcPS3z7WCYcziXdSa2WZ0iuZv/Eo82Rt5LKA8Q7ZJA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796838545;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=Nv09/SR2O+jN+WuGN9OIZPl+V3VZNA8C7WXfi1/vBc4=;
+	b=KyGcejEvyr1RgIRhNdKXEQabaRytYWmulVf/ZUpnLZ+XKgJCFOBLDIZgKeGyVXq+UL7D
+	 fo6ElvlcmY60VEphJ2V+TJZPyLUzHFUQj5GqYOUkbh9P0n30aNlHyjRItxCfPCNZVmmWp
+	 t0M3VC6gd3BtYjvjA8c3zoNiZL7RtMEGwYpZy28Ae49BLTwHHMbqzqeqf8n7mUasa9SsD
+	 ATaaZn+DPjUzRG8aBwqQ5F/VhEaXn5Syl02Xsk10ZSwrSloa9g7KsQEhlNnWtE/NVwwD4
+	 vDkUJHLKM794/KzOn1CmhsXW6fDMNKm/hMuE0g3eIGbjEyDS/CLiD9TdvGDrpUqH/wg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Qv4OhM9G;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=eWlekov3;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 35200606A31A;
-	Wed,  9 Dec 2026 17:45:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35200606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1E596606A31D;
+	Wed,  9 Dec 2026 17:49:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E596606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Qv4OhM9G
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=eWlekov3
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 8C6751476;
-	Wed,  9 Dec 2026 09:45:36 -0800 (PST)
-Received: from LeoBrasDK.cambridge.arm.com (LeoBrasDK.cambridge.arm.com [10.2.212.21])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 7C3303F632;
-	Wed,  9 Dec 2026 09:45:38 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id BAF611476;
+	Wed,  9 Dec 2026 09:49:01 -0800 (PST)
+Received: from thinkpad-e142931.arm.com (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id B421D3F632;
+	Wed,  9 Dec 2026 09:49:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796838339; bh=6btyG3z8mbxK23rpEIHl6AZIzqDbGbyCS198Vu0x67o=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=Qv4OhM9Gs22Tx3XfC7je23oTmyVK/qwJ96ZK5ne6JH59SL6RQcclZmDAL0K1vKGQm
-	 y7VOs9dUT+ajbGSuio4qeueVsLF6TUGsmAKf0Dx+9fZEoV0hC3A4322irQmJ04pTfh
-	 1W2NuHQ7rRbyeTtbFmQ992BOnwhJdO5p/6nmBqu4=
-From: Leonardo Bras <leo.bras@arm.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: Leonardo Bras <leo.bras@arm.com>,
-	kvmarm@lists.linux.dev,
-	Oliver Upton <oupton@kernel.org>,
-	Marc Zyngier <maz@kernel.org>
-Subject: Re: [RFC PATCH 1/1] KVM: arm64: nv: TLBI shadow stage2 after write-protection
-Date: Wed,  9 Dec 2026 17:45:36 +0000
-Message-ID: <axmTwDJb7r8XlKhH@LeoBrasDK>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <sashiko-outbox-259306@kernel.org>
-References: <20261209172720.3677984-2-leo.bras@arm.com> <sashiko-outbox-259306@kernel.org>
+	t=1796838544; bh=kDVAv2fh3eIV9qLvtaEQInUgVQGiJYtCrGGTL7jlduM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=eWlekov3GEWgQF28ATUSRfMh0ITZFIAhuiCTAZhmQ6VtHlzSmKb3prO9CeH7I2cVN
+	 vgdQpLKJQ7LGIGCmc5ZRTxYyWMJii3hGB86TJgkxjjIOISjbBBTAOualCU09DLeU3h
+	 adWZEnQrpxGmwtAO21k0MoSLqpLw7ZAsM8Sqm6i8=
+Date: Wed, 9 Dec 2026 17:48:55 +0000
+From: Wei-Lin Chang <weilin.chang@arm.com>
+To: sashiko-reviews@lists.linux.dev, Colton Lewis <coltonlewis@google.com>
+Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, 
+	Oliver Upton <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>
+Subject: Re: [PATCH v4 2/2] KVM: arm64: nv: Avoid duplicate guest stage-2
+ mapping entries
+Message-ID: <o4p7kck3ikkkkjvaddysv4722wpizf2ehnylz7dsgyz6b6vco7@cumxvvedapgv>
+References: <20261208230353.1005512-1-coltonlewis@google.com>
+ <20261208230353.1005512-3-coltonlewis@google.com>
+ <sashiko-outbox-257655@kernel.org>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -63,62 +62,108 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <sashiko-outbox-257655@kernel.org>
 
-On Wed, Dec 09, 2026 at 05:40:52PM +0000, sashiko-bot@kernel.org wrote:
+On Tue, Dec 08, 2026 at 11:23:35PM +0000, sashiko-bot@kernel.org wrote:
 > Thank you for your contribution! Sashiko AI review found 1 potential
 > issue to consider:
-> - [Medium] KVM: arm64: unbatched broadcast TLBI storm in
->   kvm_nested_s2_wp()
+> - [High] KVM: arm64: O(N) spinlock scan in guest_s2_mapping_exists()
 > --
 > 
-> commit b65025529d47b35e0202bcfc97fdb62166919d47
-> Author: Leonardo Bras <leo.bras@arm.com>
+> commit 356bced7199347ab4c3a1c05e3fa2e0eb32b6690
+> Author: Colton Lewis <coltonlewis@google.com>
 > 
-> KVM: arm64: nv: TLBI shadow stage2 after write-protection
+> KVM: arm64: nv: Avoid duplicate guest stage-2 mapping entries
 > 
-> This commit calls __kvm_tlb_flush_vmid() for each valid shadow stage-2 MMU
-> in kvm_nested_s2_wp() after write-protecting its mappings.
+> This commit checks mmu->guest_s2_mappings under guest_s2_tracking_lock in
+> kvm_record_guest_s2_mapping() and frees the new entry if an identical
+> nested and canonical IPA mapping is already tracked.
 > 
 > > diff --git a/arch/arm64/kvm/nested.c b/arch/arm64/kvm/nested.c
-> > index 4d83281a7a28b..5c7c3b4fc6ecd 100644
+> > index 3dcf2ea54873e..29ca039a90e9c 100644
 > > --- a/arch/arm64/kvm/nested.c
 > > +++ b/arch/arm64/kvm/nested.c
-> > @@ -1371,8 +1371,10 @@ void kvm_nested_s2_wp(struct kvm *kvm)
-> >  	for (i = 0; i < kvm->arch.nested_mmus_size; i++) {
-> >  		struct kvm_s2_mmu *mmu = kvm->arch.nested_mmus[i];
+> > @@ -904,6 +904,30 @@ static unsigned long s2_mapping_to_nested_start(struct kvm_guest_s2_mapping *map
+> >  	return mapping->nested.start & ~S2_MMU_IDX_MASK;
+> >  }
 > >  
-> > -		if (kvm_s2_mmu_valid(mmu))
-> > +		if (kvm_s2_mmu_valid(mmu)) {
-> >  			kvm_stage2_wp_range(mmu, 0, kvm_phys_size(mmu));
-> > +			__kvm_tlb_flush_vmid(mmu);
-> > +		}
-> >  	}
+> > +static bool guest_s2_mapping_exists(struct kvm_s2_mmu *mmu,
+> > +				    struct kvm_guest_s2_mapping *mapping)
+> > +{
+> > +	struct interval_tree_node *node;
+> > +
+> > +	for (node = interval_tree_iter_first(&mmu->guest_s2_mappings,
+> > +					     mapping->nested.start,
+> > +					     mapping->nested.start);
+> > +	     node;
+> > +	     node = interval_tree_iter_next(node, mapping->nested.start,
+> > +					    mapping->nested.start)) {
+> > +		struct kvm_guest_s2_mapping *curr;
+> > +
+> > +		curr = container_of(node, struct kvm_guest_s2_mapping, nested);
+> > +		if (curr->nested.start == mapping->nested.start &&
+> > +		    curr->nested.last == mapping->nested.last &&
+> > +		    curr->canonical.start == mapping->canonical.start &&
+> > +		    curr->canonical.last == mapping->canonical.last)
+> > +			return true;
+> > +	}
+> > +
+> > +	return false;
+> > +}
+> > +
+> >  void kvm_record_guest_s2_mapping(struct kvm_s2_mmu *mmu, gpa_t canonical_ipa,
+> >  				 gpa_t nested_ipa, size_t map_size,
+> >  				 struct kvm_guest_s2_mapping *mapping)
+> > @@ -924,6 +948,11 @@ void kvm_record_guest_s2_mapping(struct kvm_s2_mmu *mmu, gpa_t canonical_ipa,
+> >  	tag_s2_mapping_mmu(mapping, mmu);
+> >  
+> >  	guard(spinlock)(&kvm->arch.guest_s2_tracking_lock);
+> > +	if (guest_s2_mapping_exists(mmu, mapping)) {
+> > +		kfree(mapping);
+> > +		return;
+> > +	}
+> > +
+> >  	interval_tree_insert(&mapping->nested, &mmu->guest_s2_mappings);
+> >  	interval_tree_insert(&mapping->canonical, &kvm->arch.mmu.guest_s2_mappings);
+> >  }
 > 
-> [Severity: Medium]
-> Can calling __kvm_tlb_flush_vmid() inside kvm_nested_s2_wp() cause an
-> unbatched broadcast TLB shootdown storm during dirty logging?
+> [Severity: High]
+> Can guest_s2_mapping_exists() turn kvm_record_guest_s2_mapping() into an
+> O(N) scan under guest_s2_tracking_lock?
 > 
-> kvm_clear_dirty_log_protect() calls
-> kvm_arch_mmu_enable_log_dirty_pt_masked() -> kvm_nested_s2_wp() once per
-> non-zero 64-page bitmap word while holding kvm->mmu_lock for write, deferring
-> the remote TLB flush until after unlocking.
-> 
-> Each __kvm_tlb_flush_vmid() disables local IRQs and broadcasts a synchronous
-> vmalls12e1is invalidation for every valid shadow MMU.  Over many dirty words,
-> this repeatedly wipes L2 TLBs while holding kvm->mmu_lock for write, starving
-> concurrent vCPU faults and hurting L2 throughput and migration convergence.
-> 
-> Meanwhile, kvm_vm_flush_remote_tlbs() and kvm_vm_flush_remote_tlbs_range()
-> only flush &kvm->arch.mmu.  Flushing the shadow stage-2 MMUs in the remote TLB
-> flush path outside kvm->mmu_lock would batch the invalidations and keep those
-> helpers complete for nested VMs.
+> Without issuing a TLBI, an L1 guest can alternate nested_ipa 0 between a
+> 2MB read-only block and a 4KB writable page backed by distinct canonical
+> IPAs. On the L2 write fault, kvm_s2_fault_map() breaks the 2MB block into
+> an L3 table and records the 4KB entry without pruning prior ones.
 
-Right,
-Will resend with a new routine doing the tlbi for every nested mmu after 
-releasing the lock.
+Tough... Yes this can theorectically happen and accumulate many stale
+interval tree entries and slow down the linear scan.
 
-Thanks!
-Leo
+So either we take the potentially O(N) scan, or allow identical entries
+to be inserted. Both are not perfect, but other than these options I
+can't think of other ways to deal with this unfortunately.
+
+All this originates from the fact that we don't know what happens in
+kvm_pgtable_stage2_map() e.g. whether some leaves got overwritten, or a
+block got split, or someone else raced with us by writting a PTE first,
+etc.
+
+Thanks,
+Wei-Lin Chang
+
+> 
+> Restoring the 2MB block in L1 and faulting at 0x1000 makes
+> stage2_map_walk_table_pre() collapse the L3 table back into a 2MB block
+> without removing the 4KB entry. Repeating this across distinct canonical
+> IPAs accumulates up to VM_RAM_SIZE / PAGE_SIZE entries at nested.start.
+> 
+> Each subsequent fault at that nested IPA then linearly walks all N entries
+> while holding guest_s2_tracking_lock and read-locking kvm->mmu_lock,
+> allowing an untrusted guest to stall host CPUs and starve host MMU
+> notifiers waiting for write_lock(&kvm->mmu_lock).
+> 
+> -- 
+> Sashiko AI review · https://sashiko.dev/#/patchset/20261208230353.1005512-1-coltonlewis@google.com?part=2
