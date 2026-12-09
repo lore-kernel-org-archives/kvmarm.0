@@ -1,66 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.95
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796827636;
-	b=XKXlLxFkKFArpW2I2Wb48Z8OGygscEr+RwJeue2cK5T8xVyEgaWQneel7FFbxnvLliqR
-	 6N2WL0x5dcTDx6BAnDzJz61Z7PMUzhFSESKrADZ7PpMEV+rmFnTYZrLzwblb7QTcV4PCA
-	 qUee6DfPYVq2alTi/AdKuOFkPO7xMtSRBdbp5Y1P4Jdt4i8pu8hLYNH/zNbD4vN0+ZPrc
-	 mCJ4lZFBQOWOTStDmP8MymL/uWsNefuOsNwmfEixHpdxnnxR/w8/4av4w92O62piqYRHB
-	 fHiUxaeAHOghIrHwQeWlkS+NhhXQoUYSUE0RVrYzm1HVmyO4qdgnwDuRLup6Fe3izGQ==
+	t=1796828011;
+	b=5C2FX24hWF7/V4Nq93PvZ4bfvmw9cVu6fUz4wqA8ipSryn1WoA41LK0ql4jDAXaCJENk
+	 mp/Y0/Mq/vTqAoZh3xwP88qD5HHn9z1T50/0XhT30zA26/6A+TEZBCpRNxy2rYD5nZlfm
+	 T0UFmvW6VK+tkzEjUn9rQryV2NOgkf6KfMO88Gmcr6BcJ0G5Z7J155674KQ9tMuY9Ivb6
+	 GjtVZgerw/mQ7aAVgb4h6AcgLBDe3OjBNq+jhHKoOx9BW5J/vHjcSCwWvqONSUC1Xo6wh
+	 s0mobA2Uo+zn8N1ZDgir6dTvzQbeHmELmuNzyNONQWLA35Ppu6Ml8pvi3FqmlVsumRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796827636;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=e3K8yHjbwhzE+WWEn7Au0kHKcvZ4GHk7+Qp8qXenlOk=;
-	b=cs1rOUZclLgntId7TOjnTZWOBPUakP8p7T/6fjo+nn7Zwm5+2GsSZnw6ko6UrRFsf3pC
-	 Fgf4rya89SrDivixsvLaUeuTCFAsPWc16pDeN+ZZjFS93LAdSIzHdY4EcM+PAYm/aDAb8
-	 oJLFUQiLyZsjZurqdAh/LEtr8mMiBr39peH9Xqq4FwktdlLrQ6uzSx6d6BejEkGHJzac/
-	 Pa2GsSZHsay9m62CTWpgJBucMynFxesjtD7z/nnAdyNpqbrtmIJVYYiIK4C8gEpRvd5vI
-	 tKaZuDCC8Hxj5CAItUVJqH3jEwOLaRxyP//wD7aFA84v4k1r480rYHsfDrDGO7dlxQg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796828011;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type;
+	bh=0Ro3VAXec/a/pbycHT0fToOAlhVOsDjNIjxsK6x7Do0=;
+	b=TNBjAg/wlS5B2Y3Cds6HDU7FUJ0tkir0GvLAJ2kHbvFlisf6eR5ulE9Reokw9BHilPXl
+	 aKPX9/zD7AY4CRm8h7Ya0odcN2hDNzvNEJc2+no+QWMkuHDkGwjJJXt9/t36rA6pVM3s5
+	 Lbiz98YS1fSkToFBWkuuGGn8WYa3j07b82kMhoB/KlNcsde160EgPL0Ji0MvuA43R04XZ
+	 rZO17raFSZBBhgCBu1wtrQt608bM22eG2nxKPUMtarzrSayxx3xF6qs7Y0pWfJV3BTXRq
+	 iiqfoooKr65ETM/Tt20tlOuemUkgWHb3y8EKgZSAyAj8W/rOB2BO5ooF5qFXSraqq9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=DN9Gagx4;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1F7D9606A32D;
-	Wed,  9 Dec 2026 14:47:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F7D9606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=HTTDcqDv;
+	arc=none smtp.remote-ip=91.218.175.95
+Received: from mta0.migadu.com (out-95.mta0.migadu.com [91.218.175.95])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94464606B539
+	for <kvmarm@lists.linux.dev>; Wed,  9 Dec 2026 14:53:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94464606B539
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=DN9Gagx4
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 5498B1476;
-	Wed,  9 Dec 2026 06:47:12 -0800 (PST)
-Received: from e142392.arm.com (e142392.arm.com [10.2.213.23])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 78F833F7B4;
-	Wed,  9 Dec 2026 06:47:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796827635; bh=m6v+p9+hno+svb69XvEvzoXh2XVJvlndqZBV3i4c4ws=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=DN9Gagx47mLjl45sJ+jDc/4hciqrf77Y9da+3hUqUbXOhH9sK5ZikjDnTtEIi3rbJ
-	 wT88Au/M1/AjlV48FKFcOJyv4tyJBgxSQqs8EQcKtazIe8azrKOMJxmE5lGyMLYBoZ
-	 /ykXsWjsp4jBSRmnvH9MDgXKP5BNh0wZgXkYa2ww=
-Date: Wed, 9 Dec 2026 14:47:05 +0000
-From: Kristina =?utf-8?Q?Mart=C5=A1enko?= <kristina.martsenko@arm.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: kvmarm@lists.linux.dev, linux-efi@vger.kernel.org, 
-	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, Ryan Roberts <ryan.roberts@arm.com>, 
-	David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, 
-	Linu Cherian <linu.cherian@arm.com>, Anshuman Khandual <anshuman.khandual@arm.com>, 
-	Lorenzo Pieralisi <lpieralisi@kernel.org>, Hanjun Guo <guohanjun@huawei.com>, 
-	Sudeep Holla <sudeep.holla@kernel.org>, Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, 
-	Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
-	Steffen Eiden <seiden@linux.ibm.com>, Suzuki K Poulose <suzuki.poulose@arm.com>, 
-	Zenghui Yu <yuzenghui@huawei.com>, Ard Biesheuvel <ardb@kernel.org>, 
-	Ilias Apalodimas <ilias.apalodimas@linaro.org>, Jinqian Yang <yangjinqian1@huawei.com>, Zi Yan <ziy@nvidia.com>
-Subject: Re: [RFC v2 07/13] ACPI: TLBI: Parse domains from table
-Message-ID: <yexnhyozep6uknbjwe7dqz267snbvabkoqy635iwuyj4s3fluv@lehmqtac5iuy>
-References: <20261126114936.864256-1-kristina.martsenko@arm.com>
- <20261126114936.864256-8-kristina.martsenko@arm.com>
- <sashiko-outbox-235472@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=HTTDcqDv
+X-Envelope-To: kvmarm@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=0Ro3VAXec/a/pbycHT0fToOAlhVOsDjNIjxsK6x7Do0=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796828007; v=1; x=1797432807;
+ b=HTTDcqDvXukQIZWxU4VXq9k6kcfTv8cjpjaAgiNcpoEyaIvPWgDBTpoz6/+jYJd60QxbDkBp
+ pWqolgXq5/JeDBELrwTzLKK7p6m5nIyLjhNICzRNuVTtVwtC56Qcu93cdXEsFopLDBpfD/w1vgl
+ 8hfQexhufhcfudqzWeWdGeIM=
+X-Envelope-To: kvmarm@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id 058b8f365096d572;
+	Wed, 09 Dec 2026 14:53:27 +0000
+X-Mizu-Trace-ID: 058b8f365096d572
+X-Migadu-Flow: FLOW_OUT
+Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6b869ea8224so13060a12.0
+        for <kvmarm@lists.linux.dev>; Wed, 09 Dec 2026 06:53:26 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFeU1zXerSBvoH46DsCFR+Tfa+HtjOP7+ttq8H7W+ha3u583slWUPXFiwlXMwcdiJJUa/95EWY=@lists.linux.dev
+X-Gm-Message-State: AB4q+uHNVsMtsp1wocSw9YzG+hruJSeDGB0SS/fCtJVsOgVU+A/MlCvZ
+	iMgWsm5GgA7/oqMVoyCrUrTimQW/rk60e856Zw2Wly7gKR8sqG318GoBS8Su/NztCvJhSnBLLla
+	TEOAYGUzWc6xmiC1m7mPF4KfQsdbVwa0GQBPOxsgC
+X-Received: by 2002:a05:6402:23c3:b0:6bb:c9ea:bb82 with SMTP id
+ 4fb4d7f45d1cf-6beed037b27mr45821a12.2.1796828005496; Wed, 09 Dec 2026
+ 06:53:25 -0800 (PST)
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -70,74 +66,42 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-235472@kernel.org>
+References: <20260928152507.2116110-1-fuad.tabba@linux.dev>
+ <20260928152507.2116110-3-fuad.tabba@linux.dev> <axlmAlb8ILqZKDph@gremlin>
+In-Reply-To: <axlmAlb8ILqZKDph@gremlin>
+From: Fuad Tabba <fuad.tabba@linux.dev>
+Date: Wed, 9 Dec 2026 14:52:48 +0000
+X-Gmail-Original-Message-ID: <CA+EHjTwRxpe_8dWhuLfrGWf2Q3s1Yn12Bx8ZKgTd3fLk8F3MgQ@mail.gmail.com>
+X-Gm-Features: Aa3M54qgXjQcVNAtotTtPZ4YAQCe7LBzmv6_zN4oN1EoiE3llxn1LVy0z4IPU7g
+Message-ID: <CA+EHjTwRxpe_8dWhuLfrGWf2Q3s1Yn12Bx8ZKgTd3fLk8F3MgQ@mail.gmail.com>
+Subject: Re: [PATCH v1 02/10] KVM: arm64: nv: Don't WARN on an invalid VTCR_EL2
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, kvmarm@lists.linux.dev, 
+	linux-arm-kernel@lists.infradead.org, Joey Gouly <joey.gouly@arm.com>, 
+	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
+	Steffen Eiden <seiden@linux.ibm.com>, Catalin Marinas <catalin.marinas@arm.com>, 
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+	Jing Zhang <jingzhangos@google.com>, Karl Mehltretter <kmehltretter@gmail.com>, kvm@vger.kernel.org, 
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Thu, Nov 26, 2026 at 12:04:36PM +0000, sashiko-bot@kernel.org wrote:
-> > diff --git a/drivers/acpi/arm64/tlbi.c b/drivers/acpi/arm64/tlbi.c
-> > new file mode 100644
-> > index 0000000000000..1a4b591f8f706
-> > --- /dev/null
-> > +++ b/drivers/acpi/arm64/tlbi.c
-> > @@ -0,0 +1,211 @@
-> [ ... ]
-> > +static int __init validate_tlbi_domains(void)
-> > +{
-> > +	u64 tlbididr = read_sanitised_ftr_reg(SYS_TLBIDIDR_EL1);
-> > +	int domain_bits = FIELD_GET(TLBIDIDR_EL1_NIS, tlbididr);
-> > +	int domain0_idx = -1;
-> > +	int cpu;
-> > +
-> > +	if (domain_bits > 16)
-> > +		return -EINVAL;
-> > +
-> > +	for (int i = 0; i < domain_count; i++) {
-> > +		u16 max_domain_id = (1 << domain_bits) - 1;
-> > +
-> > +		if (domains[i].id > max_domain_id &&
-> > +		    !cpumask_empty(domains[i].cpus))
-> > +			return -EINVAL;
-> > +
-> > +		if (!domains[i].id)
-> > +			domain0_idx = i;
-> > +	}
-> 
-> [Severity: Low]
-> This rests on an architecture and specification detail that could not be
-> confirmed from the kernel source alone: can a system with FEAT_TLBID and
-> TLBIDIDR_EL1.NIS == 0 validly present an ACPI TLBI table (for example,
-> describing domain 0 alongside SMMU or Outer Shareable domains), 
+Hi Lorenzo,
 
-Yes, that would be valid.
+On Wed, 09 Dec 2026 14:40:56 +0000, "Lorenzo Stoakes (ARM)"
+<ljs@kernel.org> wrote:
+[...]
+> I think Mark said he wanted you to split this up, but since this is easily
+> repro, could you possibly prioritise this one and send it out separately as
+> a single fixup at least to address this since it's quite easily repro?
+>
+> Feel free to add:
+>
+> Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+>
+> To it.
 
-> and are TLBIP instructions permitted when NIS == 0?
+Thanks a lot for testing this and for the review. I'll send this patch
+on its own soon, and the rest of the series in the next cycle.
 
-Yes, they would be permitted (to domain 0 or to outer shareable domains).
-
-> 
-> __init_vtlbid_regs in arch/arm64/include/asm/el2_setup.h anticipates that
-> TLBIDIDR_EL1.NIS can be 0 when ID_AA64MMFR4_EL1.TLBID is implemented.  If
-> such a system presents a TLBI table, validate_tlbi_domains() only checks
-> domain_bits > 16 and does not reject domain_bits == 0, 
-
-We shouldn't reject that, as the table could validly contain just domain
-0 (and possibly outer shareable domains).
-
-> nor does it reject
-> domains[i].id > max_domain_id when cpumask_empty(domains[i].cpus) is true.
-
-We shouldn't reject that, as it could validly be an outer shareable
-domain containing only SMMUs.
-
-> In addition, duplicate id == 0 entries are not rejected and overwrite
-> domain0_idx, so an earlier id == 0 entry covering only a subset of CPUs
-> passes validation if the final id == 0 entry covers all possible CPUs.
-
-That wouldn't cause problems at the moment, as each CPU would still get
-domain 0 added to its domain mask. That said, it might be useful to
-check for duplicate domain IDs more generally.
-
-Thanks,
-Kristina
-
+Cheers,
+/fuad
