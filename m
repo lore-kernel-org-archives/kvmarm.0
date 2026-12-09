@@ -1,49 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796830079;
-	b=G1xuQvQcouVXzJBZpOnsmpJInP5a295DLY1WM7TE+Jj7PNv1jxq1+ICWc7XEEyMFmGb2
-	 E9uO2I1QfJwpQvwizLJckgGB57S/CF+TFQQsK0qT5DpvPhjYZzqFXm6M58rv2HWDgZEs2
-	 OVQHIGElN2cb2tJ6+r1Xz6PgBCIeOeMgpsV9CxvxbHkF8Hr5SzNnssK3uFpmDvibwlVni
-	 oAmwdkszpuDAfDFVlZidno+PCpbO2Q3UKlEK1w4G8Rq9Mx1Ngd1lj7W1Mrasev2JF6y0s
-	 VQen27h6kMy8LLCYLXkzqPRbXWWRdmTe0SDYC9mqDgj1iu16PA66WXvcuQtRm3ly0+w==
+	t=1796832292;
+	b=EhhodUS7uvpZNcxE69/8mZzOlTIym3kSXT1popRU3eI0He/BkCsv0BWqIUZT8obhgekk
+	 jQG8IcWxPgYQhKGBJn/2SDOYUS7SX3OYNIuaA9f3tnLBPWYba/cLPB3R8ipLUHLzb+TuW
+	 deOTrEChdWN7yKsL5Dymt1vZ98vefhxIJdIgt9VSIHw/Tqj7OglvJ0aKUA3i5Mgp9M0ou
+	 Al1YA5UDPG7GuEjLTl0R4gUnFqr7wQo9fqG+eYi6BEOV2ETtPrKogVAxQw5s5q6jS/Tuk
+	 9tRxgm6Y9vq8ysSUhnB+BQkvkvP0tAzU5dLQy6W2m/BjZ8IE+wrCYKfg93GRS1h7BRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796830079;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=yeT5DmrRBHnHzcMUirJzyfnMFSqTb+CUNh9SMK18a/4=;
-	b=EZsCtJXHn8WKO5LWTz0zfyxjdJe2E3J2T8sKBv9J7Xi8fN8RjW7KRW1nRaTnw4fBU49e
-	 0xwmtdGeOFlsWDL7VPlJx+BYfC4BkT+tY5BtvWgaJzGt68hTHdttJ0V1Cyv0X84eQId/+
-	 TvujwcecFNeleX2+cuSsXHtUpAWPDCzMDZZQQMBrwImi9kJ3IERzcoL27YsQBH8NIutCU
-	 m8ZIL79DTFtWmD5fEOd5RaYxf7aA4ypFU/ABsYtOx7CsNOWHc7sfAXDBevlIB4MBSv5cr
-	 Ok+ubsBML++hgPH3cKbue2qaBZ7yVu4kCXe8l4j6LLaeOWoF0qUMOrgtdDgkHlOH+Lg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796832292;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=ZPB7r2YHHCOniEvjIHqC2iP4qBQsaG9OEcDdOUUhrXI=;
+	b=U+Q+pxdtCbaNLEZ94eVIVxJ+++oo6FewLKsMzguiVsgAYTOlB38IJgGGwaLY1b2/GWOD
+	 9Vgpr4dzg0HV+f2U5SwO/5NYo1wLOzvY2vFpw41VS+YYg8/fmNlX/OdupffDm5vTIem4C
+	 Exxv/W6G9Gi8k0GcUZsnu9PSdJWpUo5IfYykOyucQGwAgaIo4eZdIxEIImaOTZIbXn4I8
+	 3xGY7bnvr+LMiLI7eAHzZBpxaVf05rGgaZPUKr5NJTaRzbv5FY+Ru1ecoEVFzQkJhMJrp
+	 /LPIx79oNJP0O6Jl8wTY3N3TFj1h/Ui5izFBkiBYGV3fp1IgjyN7PKt76XEF5Y8t5Zw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=AR5teQ5I;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 98BB9606A684;
-	Wed,  9 Dec 2026 15:27:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98BB9606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=alien8.de;
+	spf=pass smtp.mailfrom=alien8.de;
+	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=ADYdLREE;
+	arc=none smtp.remote-ip=65.109.113.108
+Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6665606A68B;
+	Wed,  9 Dec 2026 16:04:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6665606A68B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=AR5teQ5I
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 02DE2143D;
-	Wed,  9 Dec 2026 07:27:55 -0800 (PST)
-Received: from [10.57.33.5] (unknown [10.57.33.5])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 064AB3F632;
-	Wed,  9 Dec 2026 07:27:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796830077; bh=ZpZ7sqt1tQRzdr5FkzL2p0fJKkA+sju1xZIaL+JGSjA=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=AR5teQ5IoMfGpj0XuuXobqFcDhOhFiPOMZI7tTlWD38a7wBBiRDxs8KQzz+ydK8j3
-	 P6ULzUfi18IbVxyAuBGEqHEr3f2zA5k+Qpu2C9U1C8Nm6Pnh6yssnYjI9s/hvTnhyc
-	 /xh7DOQn9ZGWUXKGKkTZH9gl9Ct1CyBTROIf9fU0=
-Message-ID: <bcec7c73-cd16-460a-96ec-240c3165f3af@arm.com>
-Date: Wed, 9 Dec 2026 15:27:50 +0000
+	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=ADYdLREE
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id A783B40E0268;
+	Wed,  9 Dec 2026 16:04:48 +0000 (UTC)
+X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
+Received: from mail.alien8.de ([127.0.0.1])
+	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
+	with ESMTP id b48BPOLk8cvc; Wed,  9 Dec 2026 16:04:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
+	t=1796832285; bh=ZPB7r2YHHCOniEvjIHqC2iP4qBQsaG9OEcDdOUUhrXI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=ADYdLREEDY/wEEdNY5xloPsVyjY4yczRUvl1FAsHPFTH0rLrImzNNhXx1N2gRY33p
+	 W8rOXJK6k9bPF9xRviPEoF+YGB31jWOIfnL9ftWLMo4P7PCLgoczrbugQF+7qc53Og
+	 Cmk7PA/bpAk2ek6TGYElQtLNATa5a+nvQWRXnaTY1D08Aqq6yQxCFNw8SyoUUPOFcl
+	 wEkjtAcwD4WyZixd80P7Vz1V1eIaQFxN1z56XXS5sCAn0Ruaa7NyD6rpX2Yti7gebi
+	 g20Lf8+Wh2V20g4QlPGV7fBp0CVg2mFazPt1PMKIIjTJycSR74EUH1TYBOFwB2vJGZ
+	 h6mbiE+DpduDwE8SZgF9klnuEMIHaRdXPeU1GFMQKfQg8Y1LHqfGOa7TCwzNfAO9Nu
+	 UJw1ss39eLesIkt0nSA91gUY9zLZa7yUjU5W9EJ8oYPVJZYkQdBNsB40iAqZJaSuk4
+	 yFNgyfAUFSzSrao659Y1ovQQ2ij7DHlCf31/qKRG2mClS4pfx6365kFpzurlCrel5O
+	 qXEat6HxelZJgdViCI8OvQOluaHOTDm8Z8L/UyNbxMtSmbp8Os+PS9xVt+3zoVZRze
+	 zGADi9bC3Y50CA15/+Su8BdjmOWs3Q9+ts2te5R+3DW7w9AROZcIT1pae5F5gcjqmL
+	 mZsAHOgOLNwMKG/q/JkR8+Zg=
+Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
+	(No client certificate requested)
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 6A0B640E0244;
+	Wed,  9 Dec 2026 16:04:02 +0000 (UTC)
+Date: Wed, 9 Dec 2026 08:03:59 -0800
+From: Borislav Petkov <bp@alien8.de>
+To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
+Cc: linux-coco@lists.linux.dev, Andrew Morton <akpm@linux-foundation.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
+	Marc Zyngier <maz@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Will Deacon <will@kernel.org>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+	linaro-mm-sig@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org, linux-media@vger.kernel.org,
+	linux-mm@kvack.org, kvmarm@lists.linux.dev, patches@lists.linux.dev
+Subject: Re: [PATCH v11 07/23] x86/mm: Clear memory after successful
+ decryption transitions
+Message-ID: <20261209160359.GAaxl774VMtTFOAMH-@fat_crate.local>
+References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
+ <20261202095446.2029567-8-aneesh.kumar@kernel.org>
+ <20261209064954.GHaxj6ErRX06c_GdtI@fat_crate.local>
+ <yq5a1p7qud3z.fsf@kernel.org>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -53,221 +111,24 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 06/11] KVM: arm64: CCA: Destroy RTTs
-To: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev,
- Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>,
- Will Deacon <will@kernel.org>, James Morse <james.morse@arm.com>,
- Oliver Upton <oliver.upton@linux.dev>,
- Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu
- <yuzenghui@huawei.com>, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org, Joey Gouly <joey.gouly@arm.com>,
- Alexandru Elisei <alexandru.elisei@arm.com>,
- Christoffer Dall <christoffer.dall@arm.com>, Fuad Tabba <tabba@google.com>,
- linux-coco@lists.linux.dev,
- Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
- Gavin Shan <gshan@redhat.com>, Shanker Donthineni <sdonthineni@nvidia.com>,
- Alper Gun <alpergun@google.com>, "Aneesh Kumar K . V"
- <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>,
- Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com,
- Lorenzo Pieralisi <lpieralisi@kernel.org>,
- Kohei Enju <enju.kohei@fujitsu.com>
-References: <20261204115725.45272-1-steven.price@arm.com>
- <20261204115725.45272-7-steven.price@arm.com>
- <20261207110358.00003dbf@oss.qualcomm.com>
-From: Steven Price <steven.price@arm.com>
-Content-Language: en-GB
-In-Reply-To: <20261207110358.00003dbf@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <yq5a1p7qud3z.fsf@kernel.org>
 
-On 07/12/2026 19:03, Jonathan Cameron wrote:
-> On Fri,  4 Dec 2026 11:57:13 +0000
-> Steven Price <steven.price@arm.com> wrote:
-> 
->> The RMM owns the stage 2 page tables for a realm, and KVM must request
->> that the RMM creates/destroys entries as necessary. The physical pages
->> to store the page tables are delegated to the realm as required, and can
->> be undelegated when no longer used.
->>
->> Creating new RTTs is the easy part, destroying them is a little more
->> tricky. The result of realm_rtt_destroy() can be used to effectively
->> walk the tree and destroy the entries (undelegating pages that were
->> given to the realm).
->>
->> REALM_DESTROY requires no RECs, live mappings, or non-root RTTs. Unmap
->> the protected IPA half, then use REALM_TERMINATE to move the Realm to
->> ZOMBIE. Destroy non-root RTTs before destroying the RD. Unprotected
->> entries are not live and need no explicit unmap. Undelegate the root
->> RTTs only after the RD has gone away.
->>
->> Signed-off-by: Steven Price <steven.price@arm.com>
->>
-> 
-> One of the corner cases below took more reasoning out than I think
-> it needs to.  Maybe for that unaligned last chunk an early exit
-> would be better than iterating off the end and relying on the final
-> call being a noop.
-> 
-> More than possible I'm missing something though!
-> 
->> diff --git a/arch/arm64/kvm/rmi.c b/arch/arm64/kvm/rmi.c
->> index ee16f5364b9a..f176ea9184d7 100644
->> --- a/arch/arm64/kvm/rmi.c
->> +++ b/arch/arm64/kvm/rmi.c
-> 
->> +
->>  static int realm_create_rtt_levels(struct realm *realm,
->>  				   unsigned long ipa,
->>  				   int level,
->> @@ -143,6 +167,125 @@ static int realm_create_rtt_levels(struct realm *realm,
->>  	return ret;
->>  }
->>  
->> +static int realm_destroy_rtt_level(struct realm *realm, int level,
->> +				   unsigned long start, unsigned long end)
->> +{
->> +	ssize_t map_size;
->> +	unsigned long addr, next_addr;
->> +
->> +	if (WARN_ON(level > KVM_PGTABLE_LAST_LEVEL))
->> +		return -EINVAL;
->> +
->> +	map_size = kvm_granule_size(level - 1);
->> +	if (WARN_ON(!IS_ALIGNED(start, map_size)))
->> +		return -EINVAL;
->> +
->> +	for (addr = start; addr < end; addr = next_addr) {
-> 
-> As previous up to you but you could do
-> 
-> 	for (unsigned long addr = start;
+On Wed, Dec 09, 2026 at 12:58:32PM +0530, Aneesh Kumar K.V wrote:
+> For x86, clearing after __set_memory_enc_dec() succeeds ensures that the
+> final shared mapping contains zeros.
 
-Ack.
+Sounds to me like something you decided. And you're changing the behavior of
+an interface which might not need to zero the memory. Instead of adding the
+*choice* for callers of that interface to make and not touch existing users.
 
->> +		phys_addr_t rtt_granule;
->> +		long ret;
->> +		unsigned long align_addr = ALIGN(addr, map_size);
->> +
->> +		next_addr = ALIGN(addr + 1, map_size);
->> +
->> +		if (next_addr > end || align_addr != addr) {
->> +			/*
->> +			 * The target range is smaller than what this level
->> +			 * covers, recurse deeper.
->> +			 */
->> +			ret = realm_destroy_rtt_level(realm,
->> +						      level + 1,
->> +						      addr,
->> +						      min(next_addr, end));
->> +			if (ret)
->> +				return ret;
->> +			continue;
-> 
-> I'm a little confused by this path. If next_addr > end is the reason we entered
-> here we destroy the next level, then when we continue here we set
-> addr = next_addr and there for come here again but this time addr is past end
-> as well which seems odd. Maybe if this is that end (rather than the start of
-> the loop where align_addr != addr applies) a break is appropriate?
-> 
-> I assume is functionally fine as is because that extra realm_destroy_rtt_level()
-> call will just be a noop.
+Or better yet do explicit clearing calls where it is absolutely needed.
 
-If next_addr > end then "continue" will process the 'for' iteration
-expression (addr = next_addr) and then test (addr < end) which will be
-false, so 'continue' is effectively the same as 'break'.
+So no, not what you're doing now.
 
-So there's no extra realm_destroy_rtt_level() call. But this is perhaps
-not especially obvious - so I can put in an explicit:
+-- 
+Regards/Gruss,
+    Boris.
 
-	if (next_addr >= end)
-		break;
-
->> +		}
->> +
->> +		ret = realm_rtt_destroy(realm, addr, level,
->> +					&rtt_granule, &next_addr);
->> +		if (ret < 0)
->> +			return ret;
->> +
->> +		switch (RMI_RESULT_STATUS(ret)) {
->> +		case RMI_SUCCESS:
->> +			free_rtt(rtt_granule);
->> +			break;
->> +		case RMI_ERROR_RTT:
->> +			if (next_addr > addr) {
->> +				/* Missing RTT, skip */
->> +				break;
->> +			}
->> +			/*
->> +			 * We destroy the RTT range for the full IPA
-> 
-> wrap to 80 chars.
-
-Ack
-
->> +			 * space, after everything is unmapped. Also we
->> +			 * descend down only if we cannot destroy a
->> +			 * top level RTT. Thus RMM must be able to walk
->> +			 * to the requested level. e.g., a block mapping
->> +			 * exists at L1 or L2.
->> +			 */
->> +			if (WARN_ON(RMI_RESULT_DATA_LEVEL(ret) != level))
->> +				return -EBUSY;
->> +			if (WARN_ON(level == KVM_PGTABLE_LAST_LEVEL))
->> +				return -EBUSY;
->> +
->> +			/*
->> +			 * The table has active entries in it, recurse deeper
->> +			 * and destroy the RTTs.
->> +			 */
->> +			next_addr = ALIGN(addr + 1, map_size);
->> +			ret = realm_destroy_rtt_level(realm,
->> +						      level + 1,
->> +						      addr,
->> +						      next_addr);
-> 
-> wrap to 80 chars.
-
-Ack
-
->> +			if (ret)
->> +				return ret;
->> +			/*
->> +			 * Now that the child RTTs are destroyed,
->> +			 * retry at this level.
->> +			 */
->> +			next_addr = addr;
->> +			break;
->> +		default:
->> +			WARN_ON(1);
->> +			return -ENXIO;
->> +		}
->> +	}
->> +
->> +	return 0;
->> +}
->> +
->> +static int realm_destroy_rtts(struct kvm *kvm)
->> +{
->> +	struct realm *realm = &kvm->arch.realm;
->> +	unsigned int ia_bits = realm->ia_bits;
->> +
->> +	lockdep_assert_held(&kvm->arch.config_lock);
->> +	if (WARN_ON_ONCE(!realm->stage2_unmapped))
->> +		return -EINVAL;
->> +
->> +	/* Root RTTs remain until after the RD has been destroyed. */
->> +	return realm_destroy_rtt_level(realm, realm->start_level + 1,
->> +				       0, 1UL << ia_bits);
-> 
-> You've used BIT() for this elsewhere. Why a bare shift for this one?
-
-I think I must have missed it when switching over to BIT() a few
-revisions ago - thanks for spotting.
-
-Thanks,
-Steve
-
-
+https://people.kernel.org/tglx/notes-about-netiquette
