@@ -1,64 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.162
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796808273;
-	b=sSaUe4lzfLyTNF4klCuYhsgvDt4sqaPFj4lKlIcbFYODGUlmGkuiU3uFVLn9HPi4jiVI
-	 Uncnr0NCYf9Pvbz+P2l4A6hbd+JLiJSgowNvy4f6RmyHo3p1Wc8YI8Gbo9e3H40RqecQg
-	 556wPnDVu4/sJC15GQrLO7Y+/g8jbv1GPPMDX5UhZ8tdBBoS121hL5IwsZsV51qejxCDi
-	 Q4lL55Tz5bMuqAZUl6DN6CD6tIO91RQvyPlej/kYqX4HW1+tBWwJXz+/zW+HXUYPG8fsP
-	 jlQRQNW/m7PD0TZqzuI23yWHZnAhL34ZHM5GCJ6ufSOYBr9TuzL7UNNW2bqLygIZypg==
+	t=1796808353;
+	b=D+qDnfG0bdo7KnKt4WD2J78HT/0O916cdM874cIaAhFmoYflV2Bk9gyywdjj35VSq0LQ
+	 kX+P3rarZ2WBpQiAnrcL07JPC3vWm+8wRYOiXUvO5VkxQuwYDExxNqSnxKjG40339sYR4
+	 ilwygEZjiZPN0/2akSeQ3nyVqog0wsqxR6LxV3M0/PoYLot+juQ6OhMKWRATKinFucmgP
+	 J02U7/Rf/ULd8rBmItIxEBKPq4Fz6EwmHxLoiuI+5rIJEsNPV/eFCk/X/rCmrZbp8O1w8
+	 nQ6GHzzr1jf9aUB/xl2/LteYQJ9EIPJcfZbnND0UoTkY011Zolnwd3AQaWTs29Upe+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796808273;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=30RFVa2tRepf2rUbdEiY71JZG5tWDhHD5ws5fU+4vLo=;
-	b=Cs9dy5uAzEW7ws2qNg2c0yDxSs9Iqg88Nv8n7TcU3XSGfMAiT3qFb2Gw5nceieQZKKzH
-	 wMEx7TtGuHCUPL+OreynX/0prP19MFJxMYHPmTLqPo2jYW66At3U1TqzhU7x7fT1YmnH3
-	 u0fuDfDnGwjXF9ehvq+jfBNaZGG9nlP1wnJoLOF6PDFqVwa/v9oL6c3Q/gD+PBFbJYcf+
-	 KPPrpakUmvP3UaCgZRx1Q4B59RDyiRCfnT8ZHZ2N4SEBzYjydd3LGloPPHxFI5xrSSPtb
-	 gWdoFfqiCIPGUYRqKpevJiV1uOnD9xi20e3jLr1M4hNGiQPAKDbsSDwwZD147YKGp0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796808353;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:
+	 X-SA-Exim-Mail-From:X-SA-Exim-Scanned;
+	bh=qakV9BziegF8FYIZVeIaE9QOEeKqVaGZR46OWo3taVE=;
+	b=5oLG6rTWu27h8tz56HOEZdcBno8w+wFrMcL6Zhb5bjZ6uU5lf4kW34TG//vfDxlbrN0C
+	 sLNjaoOjvX9gxaILYGr1kZ75H+Lv90l6a9G++UYB8yQVtP21uFqlUQsAeMQrsxI7uRa/T
+	 sQ0TatLoqwGHbJvyKKRm5Eh9ojIsUTMZ/tcVgh6An37GEHNGsWJIFmMoTWbqQHdUOc80/
+	 8pQtQkDNsW/9fnVGzkWLRAjuzkLvQP6Xxq6lu9t1iDIzoapgLAXbxYZUUPwQCIHyL5NL0
+	 vdlK5cZ3Ew+bCDhcFGNlUSVC5y0qrA2hOuOpjuOi2epWV+KYT88GfbVtAmof6k6J17w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=m89TSIa9;
-	arc=none smtp.remote-ip=91.218.175.162
-Received: from mta0.migadu.com (out-162.mta0.migadu.com [91.218.175.162])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UdMQqhbJ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09B58606A32D
-	for <kvmarm@lists.linux.dev>; Wed,  9 Dec 2026 09:24:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09B58606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C497606A32F;
+	Wed,  9 Dec 2026 09:25:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=m89TSIa9
-X-Envelope-To: kvmarm@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=xiCtEimGYmYWfMVTA9dr4nZlKkmFYaR/7sd5JpruOkg=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796808271; v=1; x=1797413071;
- b=m89TSIa9bo1rGsCBRK7XOFNrHkcD0zaqzvqyBT6V+Sz6IorP0MPkkGOUpcXJeB0JDEHq7iDY
- 0pCBkgsCUFadht/fQgkxfP5PnYNyvfrwn5l/blpUbxscGYs7X18MrkocHsE5yJaO7gxzNmr3dl0
- ASM7El5TDSGvjZve9ZZXDCIs=
-X-Envelope-To: kvmarm@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 0f6ce0f7752a0762;
-	Wed, 09 Dec 2026 09:24:31 +0000
-X-Mizu-Trace-ID: 0f6ce0f7752a0762
-X-Migadu-Flow: FLOW_OUT
-From: Fuad Tabba <fuad.tabba@linux.dev>
-To: sashiko-bot@kernel.org
-Cc: kvmarm@lists.linux.dev,
-	Oliver Upton <oupton@kernel.org>,
-	Marc Zyngier <maz@kernel.org>,
-	Fuad Tabba <tabba@google.com>
-Subject: Re: [PATCH] KVM: arm64: Retry a long-term pin of a protected guest page on -ENOMEM
-Date: Wed,  9 Dec 2026 09:24:30 +0000
-Message-ID: <20261209092430.1016954-1-fuad.tabba@linux.dev>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <sashiko-outbox-258336@kernel.org>
-References: <20261209082612.248647-1-fuad.tabba@linux.dev> <sashiko-outbox-258336@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UdMQqhbJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 666A21F00A10;
+	Wed,  9 Dec 2026 09:25:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796808352;
+	bh=qakV9BziegF8FYIZVeIaE9QOEeKqVaGZR46OWo3taVE=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=UdMQqhbJunwyzZhnMP7Fk30DKAmngCKek7arQ5hOXVvF/6BXqWYfBsLDRNPhWD7P7
+	 3zGBWPRcE0wlNcZ7ViKN2omM6n4rrZevUns5izzh36YOJi2bJ4462UILrWVO+Ua6Nv
+	 k9v7JEL6egcUBb2j+Bl3qtIUSomgayfWn/7H9DNYuFkvf3GXkgSrJ42s/AJjHMciXC
+	 9iWvQybhhUlqsbx/S/zBR5tLH6GZFQSCkVXrWM8tgmYyul+C3vaBndRwRB2q+quu4n
+	 Q0/vPvAAFL6xbAzw9oyNit9k3mvXBP2Plx6BFXfFDUmneiCF+X1mwMDFCE8P9+hBeD
+	 Tctznnk4o2ozQ==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xbDvp-000000091rR-3tJT;
+	Wed, 09 Dec 2026 09:25:50 +0000
+Date: Wed, 09 Dec 2026 09:25:49 +0000
+Message-ID: <864icmx0te.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: sesame_h@qq.com
+Cc: Oliver Upton <oupton@kernel.org>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	James Morse <james.morse@arm.com>,
+	Ben Horgan <ben.horgan@arm.com>,
+	linux-arm-kernel@lists.infradead.org,
+	kvmarm@lists.linux.dev,
+	Minhang Zhang <zhangminhang@kylinos.cn>,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v3 0/3] KVM: arm64: Fix RAS trapping, DISR state and MTE_frac validation
+In-Reply-To: <20261209-kvmarm-resend-v2-20261208-v3-0-ff55f7fc1709@qq.com>
+References: <20261209-kvmarm-resend-v2-20261208-v3-0-ff55f7fc1709@qq.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -67,28 +80,92 @@ List-Subscribe: <mailto:kvmarm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: quoted-printable
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: sesame_h@qq.com, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, james.morse@arm.com, ben.horgan@arm.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, zhangminhang@kylinos.cn, stable@vger.kernel.org
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-On Wed, 09 Dec 2026 09:06:12 +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Medium] KVM: arm64: unkillable mmap_write_lock() across
->   pin_user_pages() retry
+On Wed, 09 Dec 2026 06:10:15 +0000,
+Minhang Zhang via B4 Relay <devnull+sesame_h.qq.com@kernel.org> wrote:
+>=20
+> v3 reworks the host RAS check in patch 2 following review of the resent
+> v2. The code changes are limited to patch 2. The cover still starts a
+> new thread and each patch replies to this cover.
+>=20
+> Previous v2:
+> https://lore.kernel.org/kvmarm/tencent_1EE9D143682071CF561664BC2FB95E0DFA=
+08@qq.com/
+>=20
+> This series fixes RAS trapping, virtual deferred SError state switching,
+> and MTE_frac validation in arm64 KVM.
+>=20
+> Patch 1 traps RAS error record accesses whenever the host's sanitised
+> ID registers report RAS, even with CONFIG_ARM64_RAS_EXTN disabled. Both
+> host and protected-mode hyp HCR initialisation are covered.
+>=20
+> Patch 2 is a separate fix requested by Fuad Tabba. It saves and restores
+> VDISR_EL2 based on host RAS support, rather than the configuration-gated
+> ARM64_HAS_RAS_EXTN capability. With HCR_EL2.AMO set, guest DISR_EL1 uses
+> VDISR_EL2, so leaving it unswitched can expose syndrome state between
+> vCPUs scheduled on the same PE, including vCPUs belonging to different VM=
+s.
+>=20
+> Patch 3 only applies the MTE_frac compatibility rewrite when KVM's
+> sanitised MTE field reports MTE2. It retains Fuad's Reviewed-by.
+>=20
+> The fixes address separate paths. Patch 3 is independent of the RAS fixes
+> and can be picked independently. Patch 2 does not depend on a source
+> change introduced by patch 1.
 
-The retry only runs after a pin has failed, and
-protected_pkvm_mem_abort() already takes the mmap write lock on every
-fault, in account_locked_vm(), which isn't killable either. The OOM
-reaper uses a trylock, attempted ten times over one second, so this
-write lock delays it like any other. The per-VM rw_semaphore suggested
-here is the alternative in the note under the patch.
+Frankly, when it comes to RAS, this series goes the wrong way.
+FEAT_RAS is mandatory from ARMv8.2, and that covers most of the useful
+HW out there (yes, I do have museum pieces as well, but still...).
 
-> - [Medium] KVM: arm64: protected_pkvm_mem_abort() retry misses
->   non-mmap_lock folio refs
+I'd rather have something like the hack below.
 
-That's intended. The retry only keeps the VM's other vCPUs out of
-pin_user_pages(), and a reference held by anything else fails KVM_RUN
-as it does without the patch.
+	M.
 
-Cheers,
-/fuad
+=46rom 942e5c9ae2258497bef978ecd6ebee631cbb182b Mon Sep 17 00:00:00 2001
+From: Marc Zyngier <maz@kernel.org>
+Date: Wed, 9 Dec 2026 09:13:03 +0000
+Subject: [PATCH] KVM: arm64: Mandate CONFIG_ARM64_RAS_EXTN for KVM support
+
+When running on HW that supports FEAT_RAS without in-kernel support for
+it, we end-up in the weird situation where some registers need to be
+trapped because the guest cannot be shown any of the FEAT_RAS registers,
+but the kernel doesn't know how to do that since CONFIG_ARM64_RAS_EXTN
+is not selected. Bad emulation and side channels follow.
+
+Rather than going after each and every register and complicate the code
+to deal with this nonsense, mandate CONFIG_ARM64_RAS_EXTN when KVM is
+enabled. Snowflakes that can't stomach the added kernel code can disable
+KVM altogether, and I get some peace of mind.
+
+Reported-by: Minhang Zhang <zhangminhang@kylinos.cn>
+Signed-off-by: Marc Zyngier <maz@kernel.org>
+Cc: stable@vger.kernel.org
+---
+ arch/arm64/kvm/Kconfig | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/arch/arm64/kvm/Kconfig b/arch/arm64/kvm/Kconfig
+index cecea0820e523..ed574d42700d7 100644
+--- a/arch/arm64/kvm/Kconfig
++++ b/arch/arm64/kvm/Kconfig
+@@ -34,6 +34,7 @@ menuconfig KVM
+ 	select GUEST_PERF_EVENTS if PERF_EVENTS
+ 	select KVM_GUEST_MEMFD
+ 	select KVM_GENERIC_PRE_FAULT_MEMORY
++	select ARM64_RAS_EXTN
+ 	help
+ 	  Support hosting virtualized guest machines.
+=20
+--=20
+2.47.3
+
+
+--=20
+Without deviation from the norm, progress is not possible.
