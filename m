@@ -1,58 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796797513;
-	b=jj2DW+Wr7LVIpMXQjwygkp+JLjwDrl8nFIoXrbjFaHgLgXksZYbXYoRQBI3KXpAXtfkj
-	 VF7Lh7r8bqQ16gEis7Zbd30GsvymXziBPncz/Tza3/N5ED3PgTpryFPT8zlTkAh2C7FZu
-	 thjIzkZVz0gof5k8BRXCqzyBHRKyIYwR6K6M2ncMDDAlhryBXtHSVzI3urMGbejPctBdq
-	 cuLGOd9nALZKsojUDLgsf7TPxmupUbChA71lFOvUTp9P/5qp0qM8oQweG1YjjmNjlCXX7
-	 QF34F7ow6PrkSF/0aRVcO0fmsxR11kumrtPHuB6CeLrV2CYy9euXZR8mIeYQtckqtAw==
+	t=1796799047;
+	b=3hE7L4bOGzzD9qZjL9klrimzr9sqrm2p01G8Wyz0NaWRvcYREBj5V/9/5UU4dIbfAsaH
+	 GVag/RbaYtF/6XwbJELCXQ08xeANx+cidmEHsH3Ns4YC96oEwz0wVTfUnE2COqhxrYmZ1
+	 BOcIRtAX4/0kJhlNDSyDgv/m6yAvNLMO4iFF++qhzNqFz/f752lkfUtoKGAvoxYGF9oFu
+	 aHFf7YCJXQdwDLr92XcNlKGNCtDFnqYzZ1iv7PawLtAA2vYTT0xCjQqAk816VLmAiXmCy
+	 NjXlUwRgeRAXkNlXmj/OUFeZ42YK9HCK6rBp+twuUcpqz1uwwAqGNGDuV2k/e1DgQkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796797513;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=PfCT5OFFSck+b9fnRxRHCdssYqFqIQKZg5mzI01qpJ0=;
-	b=1VddNwXSP9EehrbhGemLbbCDRlWUBtPzHno3KI1cwiW7Hr4hnaIW1o9Ri4i+Z8UG/Ahj
-	 VueBjz9OxdnzGOq9Y+y5TXlbAAKBMPfEX0kFAgyx4oAZ15CMAWkGsiiWdsdXLWjoJQBSz
-	 du+iLRiwrHGlsFFKrLkQhe43I0d0QVQNaI8D9UMmKYinJcHpz0jcWo98zxbq0a1n8AINe
-	 57TfEj63CaTuBW9FMeLf+JZojL2rYHKryZsjWXO8chsvyiYFNb8h66GIzJOz5EFTS0iaZ
-	 ynGT9MKEn64+GTaMMyzkwVWGW+LDPK72Ng7ixMYABOnI+S9fJ8XFeR0ETK73tw7r/rQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796799047;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=616q+PFiJoDWa4hzaY0nl5CWpT0ScGV9Ibz03EZ6Nc0=;
+	b=D1ogkTxRQLjPI1V2acg2eJ5oIu8M9rm9XsQ2OLBll57cuEIoHRO67qpmnxI1a5SpFwvY
+	 QF0cwMK3yWAycPrtvRnme+eJEyzwOZHphTQPdnTypTFSO2NwMJD+mnkWttuH9tEBxRqRu
+	 VjIITlEjIPhX9T3vovWLhL8MNX4/QEwze87f2dLJh0Ami6j5zxCOp7/G08MTRFrOzS+ux
+	 gz1BJcVIs4EqyFIZWcxwipAV+vZWjPx4bxOEC36xzNDV505V62Bc81rc+qXK5mdd0P8W6
+	 H/x/E/02yNmfJxruYCGo8B2hRRsHeV+un4pU+BFHT7WsCeiMYcWFaRLPpy9ECylZe+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GJzbLDSg;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=alien8.de;
+	spf=pass smtp.mailfrom=alien8.de;
+	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=H2jwLVQn;
+	arc=none smtp.remote-ip=65.109.113.108
+Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7065606A31D
-	for <kvmarm@lists.linux.dev>; Wed,  9 Dec 2026 06:25:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 072DD606A32D;
+	Wed,  9 Dec 2026 06:50:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 072DD606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GJzbLDSg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2774D1F00936;
-	Wed,  9 Dec 2026 06:25:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796797513;
-	bh=PfCT5OFFSck+b9fnRxRHCdssYqFqIQKZg5mzI01qpJ0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=GJzbLDSgNBG5RKJ9VAgG/wogFy2SrtJBoeNY/+d5BcygithpTiZwafjYXgZxlVE2F
-	 rEYcms1xZwJoBd7X9ULr8DHYjvUpHoxSULhD70G8fToW8cHtE8EtEDkqjAXVguGp8z
-	 abHpY7RQUgAa00ketBsXN5CaCTkwy9MR0VGmX8/hQEojIAhadzqahKY1IbX21QcOp9
-	 57zPgR8xuT/H7vpfrdh4R56bFNuwuBFUrv2UWYrUMJK1bt8nZ1PwCJT2RjM/tw8YMC
-	 xU6yWl7xhdJ7j8Ur1t9MGC+nQL8jJGqBurlSkXcAOQCxtV/0WRon1wYOsJdmoXgo4q
-	 ELD7kiv51QNDQ==
-Message-ID: <sashiko-outbox-258119@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 2/3] KVM: arm64: Save/Restore guest DISR_EL1 whenever
- the host has RAS
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Minhang Zhang" <sesame_h@qq.com>
-Cc: kvmarm@lists.linux.dev, "Oliver Upton" <oupton@kernel.org>, "Marc
- Zyngier" <maz@kernel.org>
-In-Reply-To: <20261209-kvmarm-resend-v2-20261208-v3-2-ff55f7fc1709@qq.com>
-References: <20261209-kvmarm-resend-v2-20261208-v3-0-ff55f7fc1709@qq.com>
- <20261209-kvmarm-resend-v2-20261208-v3-2-ff55f7fc1709@qq.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=H2jwLVQn
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 48CB540E0268;
+	Wed,  9 Dec 2026 06:50:44 +0000 (UTC)
+X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
+Received: from mail.alien8.de ([127.0.0.1])
+	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
+	with ESMTP id yFHH3XdEe6Ee; Wed,  9 Dec 2026 06:50:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
+	t=1796799041; bh=616q+PFiJoDWa4hzaY0nl5CWpT0ScGV9Ibz03EZ6Nc0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=H2jwLVQnJVe+BKpmDMnCvr2RSV/Qa2KgFaW80xJ+eI1ZDzk9SOmCH+o+iTh4ryZMi
+	 PfYIc+F82CPC9dGdEUlSS5760YocAXmX2jvgl2P5uyBzzLU+SUyeeSbprTFWdLNo51
+	 1F9nmC14ICaB4OKvb4rYE5FcJSa8KJm5lmddxtyKmlWisQTmHi/mhUCrVyAhOBuplz
+	 HtwGFJe+Va77YCflydypTxzqJdNBlGLMexTGRR9NsiDDgp85tHn8BknWc+2YbiGtV+
+	 Wh/wsQpd23oVhSBC75GIyOlGPSpQjZqFfrfqg67FgZuB9cM+01NFDayLCoNJ11jeVv
+	 TjmImG3GQ/DBCJ3JkxsVP+Zn0jxxcJUDB6n0uMsXxXiIL4RP8uZ5wptCfguuAexqe0
+	 SWf4uVyqvNpE80W/cNFCcd1WnXL2w+NwDK0aZTSZbaDF+BmN9S0rR0j6M9TVGRy9LP
+	 JQXCc3PwHDf5HV/uMK7cbt4u8YAYV0v8b+Xl5oy77/OzgIdR4meAhKkLtfIjvvnU75
+	 xVeblXcp0NdMOtpXND/bDrJY6ab4iMwC6UHbumHwb890nwh6/1Wmf/kLS0nD/hFaMz
+	 VZKo4thiAnjEKv8D/Y6MbpsaPNQwHetRM+npp7u9BTnyuRsf/XMpseHIA+LQHajrOn
+	 /hH2J6aT6xbSGtwu5VYeK1Ek=
+Received: from stx.tnic (108-77-136-24.lightspeed.sntcca.sbcglobal.net [108.77.136.24])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
+	(No client certificate requested)
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 070EF40E0244;
+	Wed,  9 Dec 2026 06:49:58 +0000 (UTC)
+Date: Tue, 8 Dec 2026 22:49:54 -0800
+From: Borislav Petkov <bp@alien8.de>
+To: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
+Cc: linux-coco@lists.linux.dev, Andrew Morton <akpm@linux-foundation.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
+	Marc Zyngier <maz@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Will Deacon <will@kernel.org>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+	linaro-mm-sig@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org, linux-media@vger.kernel.org,
+	linux-mm@kvack.org, kvmarm@lists.linux.dev, patches@lists.linux.dev
+Subject: Re: [PATCH v11 07/23] x86/mm: Clear memory after successful
+ decryption transitions
+Message-ID: <20261209064954.GHaxj6ErRX06c_GdtI@fat_crate.local>
+References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
+ <20261202095446.2029567-8-aneesh.kumar@kernel.org>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -62,78 +109,19 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 06:25:12 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261202095446.2029567-8-aneesh.kumar@kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] KVM: arm64: host_has_ras() loads .hyp.bss on every world
-  switch
---
+On Wed, Dec 02, 2026 at 03:24:30PM +0530, Aneesh Kumar K.V (Arm) wrote:
+> Clear the final mapping after __set_memory_enc_dec() succeeds.
+> Conversion may change the contents, so zeroing must follow the
+> successful transition.
 
-commit 142d9bda3b05c0c9119fac71673a3d1068ab742e
-Author: Minhang Zhang <zhangminhang@kylinos.cn>
+Must? Why?
 
-KVM: arm64: Save/Restore guest DISR_EL1 whenever the host has RAS
+-- 
+Regards/Gruss,
+    Boris.
 
-This commit replaces the ARM64_HAS_RAS_EXTN check in the EL2 return-state
-save/restore paths and ctxt_has_ras() with host_has_ras(), reading
-id_aa64pfr0_el1_sys_val populated in kvm_arm_init() so VHE can access it.
-
-> diff --git a/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h b/arch/arm64/kvm/=
-hyp/include/hyp/sysreg-sr.h
-> index 4a008c8a696ba..3f3bc0af09d62 100644
-> --- a/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
-> +++ b/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
-> @@ -117,11 +117,30 @@ static inline bool ctxt_has_s1poe(struct kvm_cpu_co=
-ntext *ctxt)
->  	return kvm_has_s1poe(kern_hyp_va(vcpu->kvm));
->  }
-> =20
-> +/*
-> + * Whether the host implements RAS is a property of the hardware, not of
-> + * CONFIG_ARM64_RAS_EXTN: ARM64_HAS_RAS_EXTN is only registered when that
-> + * config is enabled, yet HCR_EL2.AMO is set unconditionally, so VDISR_E=
-L2
-> + * must be saved and restored whenever the host implements RAS.
-> + *
-> + * Read the sanitised ID_AA64PFR0_EL1.RAS field from the copy populated
-> + * at KVM init time. VHE cannot call read_sanitised_ftr_reg() from the
-> + * world-switch path: the cpufeature lookup is neither cheap nor safe to
-> + * instrument while running with the KVM EL2 vector installed.
-> + */
-> +static inline bool host_has_ras(void)
-> +{
-> +	u64 pfr0 =3D kvm_nvhe_sym(id_aa64pfr0_el1_sys_val);
-> +
-> +	return SYS_FIELD_GET(ID_AA64PFR0_EL1, RAS, pfr0) !=3D
-> +		ID_AA64PFR0_EL1_RAS_NI;
-> +}
-
-[Severity: Medium]
-Can host_has_ras() use a static key instead of loading id_aa64pfr0_el1_sys_=
-val
-from .hyp.bss on every world switch?
-
-Replacing cpus_have_final_cap(ARM64_HAS_RAS_EXTN) turns a patched branch in=
-to
-a runtime data load and bitfield check twice per vCPU run in VHE and four
-times in nVHE/pKVM, even when CONFIG_ARM64_RAS_EXTN=3Dy.
-
-Under pKVM, mem_protect.o is linked right before sys_regs.o with no cacheli=
-ne
-alignment between their .bss sections, placing id_aa64pfr0_el1_sys_val next
-to host_mmu.lock and host_s2_pool and exposing world switches to false
-sharing during concurrent host Stage-2 faults or memory transitions.
-
-Reading kvm_nvhe_sym(id_aa64pfr0_el1_sys_val) from VHE hyp code also crosses
-the VHE/nVHE symbol boundary and splits its initialization out of
-kvm_hyp_init_symbols().
-
-A DEFINE_STATIC_KEY_FALSE enabled in kvm_arm_init() and exported via
-KVM_NVHE_ALIAS (like vgic_v3_has_v2_compat or broken_cntvoff_key) would keep
-the world-switch check a patched branch, avoid .hyp.bss false sharing, and
-unify the host-RAS checks in pkvm_vcpu_reset_hcr() and vcpu_set_hcr().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-kvmarm-res=
-end-v2-20261208-v3-0-ff55f7fc1709@qq.com?part=3D2
+https://people.kernel.org/tglx/notes-about-netiquette
