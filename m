@@ -1,49 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.240.8.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796810172;
-	b=3N7KY5yPWdZFQZrpr0Rp0eFwy2/wwYk0lUHMn2JX+uPHPjp5isojtpvrZeeDQq9pIrBs
-	 Ozo82UlffZnIhTEZvgNqGFx5sBOuWF7Rr2MwuXtCIRcDYwasLsTZVv3H7j3Oxn55rmG8p
-	 g7N1VHQnWEdszNBBTNgo+Ob0/EKATd2s208ErXNeO6am5r+rBtoaSRMut4hd43M5viErd
-	 +lMEJn26XmrC7GJC1Fh8C+8dvpOGJ1akH8QsU2AS8RWSd5T4P9PXxmLBcyqRgVhuT8TCo
-	 t1ffx1RMVbwE4zI7G6fOWLtcFdB6k9EVJYI9gSHCa18rpOl2KJ0G89niDR9kEpuYKrA==
+	t=1796811700;
+	b=KxMEkliuBuu2Fix7DB/mAgaqEAX/IwrL0FF4ex8Vagk6GDCJk8SnRq9wysu/rfNk9x5w
+	 V4JDhhczHgsHodoUfVspKlrofk2PCh/i07LTwT352gzfdjFIFyYyLB9KLx4rpQ1RpGObw
+	 h5hqWF5hm6pBt/jjP5t6GglajP9yy+ywHGCumtzbdS+w8F8ZC6EwpO4WaRgJ/WzEX0VEG
+	 qQOg3/uY55BsmK31VY8GgqN2nlgIUfPeh9Qqi/v0J1+qIanLJBKtXFq0D2dEwvzVPT6Ln
+	 89DWovPnJHYa3hMU8xVaR9CFPddXX36yhsHIZzv3s7pyWVdR0b7ushd06EJg73UyEVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796810172;
-	h=DMARC-Filter:DKIM-Signature:From:To:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-ID:Date:Feedback-ID:
-	 X-SES-Outgoing;
-	bh=pnIRHoOXnX6S5HttxiJ93f/OVTK2/AQrZOttLVbrpek=;
-	b=4ogtgc85nm5/gx8AaqDjBsjYxM7ze2zHPcsURgu1+kYTC3+M64B0dpWHX7/Dp6j2yYnp
-	 JB0OfaftOz8G1G7+RsB0ZVH3K5niI3cxu+nX0Au8Bwzh8req4s35a4c4ccvPfwUVxEC7Y
-	 BfpA/bKs0dC+tda8deNl1i8rVnM4keiDkPVEnXr9X2DRswM0vBl/LaJkaEQ4RAklCFhaB
-	 KjvWddpnMNaYeg4BFrI8vcHEJKLs8IBZFO7XN+MJnSj3ZqC/+VRO6YHQppoclUHq2pIKr
-	 L2dptWuIIrT2h/h5GCsDup/YimfHREvVrMtM7JGSquvsbzIvycpHdANHd5ucEsD2p8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796811700;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
+	 X-SA-Exim-Scanned;
+	bh=R2WYxkjft7C0IVhO1K+MmuzFGkcwwLYVfE+GsL5Xfgs=;
+	b=5M5N5G+UVemHTknE912wOVwlJOIahF4HPioLoc1D2t3vrBJNnUj+htUJjZydyL0YXOaj
+	 oh4h7oFihoDk7YZ1blknh7hzC/bf6DJw7zzYFapRBUa6TbE4GnA9wkSjFMsmnQ57ZhV26
+	 NHgUApi2Tm9NaP2XydXdXzBVm0qf8ebJic6r/JSBkfO+Gqf5jqtVWB01s7Yl5r20Jlg7u
+	 r3ZJs+OTpZlvRVn0+gsjeXvec3MfCLyhyxtn4i89rER0mCwHY4+h3fV0PIV77gB6lM+zI
+	 Ym+pmJXuGUjDQPQX7kj5fwIDU4fdGD0wJEoABf8re/PEO1pXdGriYz+eb2HZFOHYWhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mslogicmx.net;
-	spf=pass smtp.mailfrom=amazonses.com;
-	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=VM4lfTAi;
-	arc=none smtp.remote-ip=54.240.8.200
-Received: from a8-200.smtp-out.amazonses.com (a8-200.smtp-out.amazonses.com [54.240.8.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jg6e6jFK;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8202606A31D
-	for <kvmarm@lists.linux.dev>; Wed,  9 Dec 2026 09:56:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8202606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mslogicmx.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazonses.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A01EA606A31D
+	for <kvmarm@lists.linux.dev>; Wed,  9 Dec 2026 10:21:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=VM4lfTAi
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=224i4yxa5dv7c2xz3womw6peuasteono; d=amazonses.com; t=1796810170;
-	h=From:To:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date:Feedback-ID;
-	bh=pnIRHoOXnX6S5HttxiJ93f/OVTK2/AQrZOttLVbrpek=;
-	b=VM4lfTAi1pxvBU5lrImvn/bxCkQOW3cCXAU6sraaSL4hxCWzdQDJYk6doYlGnXTz
-	UiTUaB5AqIbQK+/XFlPIaeF3v6pyqxojEnYi1Hxcgkzn4z4atjUm4k5bTUH050ZaAzq
-	TcPASIIX+4HNIygqGxSblDiS0d2k2s9fqbDV3kY0=
-From: Customer Billing <support@mslogicmx.net>
-To: kvmarm@lists.linux.dev
-Subject: =?UTF-8?Q?About_your_AWS_account_(?=
- =?UTF-8?Q?suspension_12_December)=E2=80=8C=E2=80=8D?=
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jg6e6jFK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42EC81F0092B;
+	Wed,  9 Dec 2026 10:21:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796811700;
+	bh=R2WYxkjft7C0IVhO1K+MmuzFGkcwwLYVfE+GsL5Xfgs=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=Jg6e6jFKmwWljCzmZZgE3Cd4T35d+XtgwaG3PGAGbHQQ9L1hajxo8CprXUe+fuCJt
+	 1feLgZghNSrki3lhAfnteFwr1caRBmGuh2dQVpt6iYwrm7auqKT4teE8PjPWtv6SK3
+	 aNx7/wIPrDuXKP947VOqWChZsJxDM/A240vRkRfo86Gw2iPgN8v8nmlez397DyGv9M
+	 aRiMIsSe0twHIyVPB8KqHaHG5m+d30dG0ella9vEGPkHjCkkPpnDOS5gRO0YQfVzpO
+	 kI/zrXUu08gXMWR/0Rm5hjyiXvSZmZajTv2lI9skEOWyXJ3x2/Z8mlLb8OJ0jvX+7u
+	 Hmr8zSyO6Q0vg==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xbEnp-000000093Lv-4BV0;
+	Wed, 09 Dec 2026 10:21:38 +0000
+Date: Wed, 09 Dec 2026 10:21:37 +0000
+Message-ID: <8633s6wy8e.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Oliver Upton <oupton@kernel.org>
+Cc: kvmarm@lists.linux.dev,
+	Joey Gouly <joey.gouly@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Wei-Lin Chang <weilin.chang@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Leonardo Bras <leo.bras@arm.com>,
+	Vladimir Murzin <vladimir.murzin@arm.com>
+Subject: Re: [PATCH v2 19/28] arm64: Add command line switch to disable FEAT_S2FWB
+In-Reply-To: <20261023205610.1044532-20-oupton@kernel.org>
+References: <20261023205610.1044532-1-oupton@kernel.org>
+	<20261023205610.1044532-20-oupton@kernel.org>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -52,23 +75,45 @@ List-Subscribe: <mailto:kvmarm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-Message-ID: <010001a25a3b6180-5866e0d2-699b-4667-836c-1da1a1facf05-000000@email.amazonses.com>
-Date: Wed, 9 Dec 2026 09:56:10 +0000
-Feedback-ID: ::1.us-east-1.n+24UPVcaYZJiGnc8Dt+DsYB4MesNF1Vay6PuGlAPgo=:AmazonSES
-X-SES-Outgoing: 2026.12.09-54.240.8.200
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: oupton@kernel.org, kvmarm@lists.linux.dev, joey.gouly@arm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, weilin.chang@arm.com, seiden@linux.ibm.com, fuad.tabba@linux.dev, leo.bras@arm.com, vladimir.murzin@arm.com
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-Hello,
+On Fri, 23 Oct 2026 21:56:01 +0100,
+Oliver Upton <oupton@kernel.org> wrote:
+> 
+> Assigning noncoherent devices to KVM guests does not work when guest
+> memory is forced writeback. There's absolutely no reason to support
+> this configuration, especially when disabling FWB is a valid fallback.
+> 
+> Add a command line switch to disable FWB in anticipation of KVM
+> mandating it for noncoherent DMA. Use a kvm_arm alias that can be
+> remapped in the distant future to select passthough S2 attributes
+> when FEAT_S2FWB becomes mandatory in the architecture.
 
-We need to let you know that your AWS account will be suspended on 12 Decem=
-ber 2026 because a recent payment did not go through.
+This seems to be going in the wrong direction.
 
-Please sign in to your AWS console to settle the balance:
+If we have non-coherent devices, then the solution is not to expose
+something that says "no FWB", but to have a way to make the S1
+mappings be the source for attributes, just like we do for the pKVM
+host mappings.
 
-https://us-east-2-final-notice-0ffd.s3.us-east-2.amazonaws.com/account/fina=
-l.html?ref=3Dbilling&utm_medium=3Daccount-notice
+And it should be done on a per-VM basis when such a non-coherent
+device is assigned to the guest, not as a blanket statement that
+affects everything.
 
-Kind regards,
-Customer Billing Team=E2=80=8C=E2=80=8B
+Yes, this will require some extra plumbing, which feels like the polar
+opposite of 0c67288e0c8bc ("KVM: arm64: Allow cacheable stage 2
+mapping using VMA flags"). This will also have interesting ripple
+effects when it comes to safety, and will probably require some
+improvement on the RAS handling side...
+
+Thanks,
+
+	M.
+
+-- 
+Without deviation from the norm, progress is not possible.
