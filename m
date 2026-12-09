@@ -1,75 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796825757;
-	b=XJL7AAl9ptWIGiDd8D+cY0T8urg0f/b0LlJ0QkeoNxb1y4ZEoD0+pAB6cUsitgodP8K4
-	 v3PRkTH0gd7ozfG9R9zXbynST0kkfrXGJi1uHFyUTC9zMW1KcNuf+gsE1gGS+v5M8EWnI
-	 2C8ixE43v6ee5o6uwn1EDen9g1G6S2hiLp1Xjlfn/FhQotjc5AnnieyQGHNiBijR7HHqg
-	 lGHpqhIJJiR8UciSv/Y+vpCiITiJ82rYo7VmL0Vjp078SgiXFfQxK8AiZIkljbGwS/Ant
-	 nj6I+UYLYPHHm7X73FBV0nJ3FGDe5QgRPPf7o/Ax99gb4z9I86bhPoDxJxww8exFBWg==
+	t=1796827263;
+	b=IfRmi3w++k3kiC3COL8RIrjW400kxyxK/cSo4wvwD40+sPSpxS50cjWjf/5ZvKiVi3/a
+	 lro/DTZI26vN+K8au6JUbD4u+jeizf73SjbDw0DwIKVyw3r7fY3zWNspkv00Qzv+8JqQh
+	 LZvzR4j0FN6rmZ/OcmRUyByeI5fbl2HXEARk6A0ErDIG0AFYL4JZuICBgj5qtq9rMht/A
+	 V5lj5gGk1cGx2ou40ByWqtR/rL86ysE4NlhfnH1beMZF3YTuCnyqQmfjWoZV8SreXcVNf
+	 ReUGHGhuBNG2wtHP2tQjDnobNPYUc+xDUjyX8WXoN73e0Q7P7ANf/lK9vl5IYYKBUcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796825757;
-	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
-	 X-SA-Exim-Scanned;
-	bh=uTdn86K6IY5BdTzfcCiVP1gz69DCI+wN1wulqj0Sd2U=;
-	b=xKM7pnsAEhrUumHbWHcjJOwID26EEJd51LFwaOvAWmHyX2rs6tjrihr6yf05qlbwcdnx
-	 HPqgNUqRRDkRnnRXs9T90v8gDzICbyBGhZOPF7tPRgOXwPTWhLrezeIsik2X9ntBdz/Sn
-	 z8YQk8mxbzFg2GD5eZAK8DRAo7Kxyi0SBmDUG0kBsCFwEtW6zDu6rgF7pLYD6N7lAj7Gb
-	 wctrPD4J4vCSmkZY/XsVjIc+jjUF41moDJgSyw6VuWLQ5HzEHiZ/rvXX/Ybu+n9fqfQWR
-	 /5slv7kK32+pTUoZS9UvSaTOTaowtF3k/7ync9VCgFYEiNLmC8//Di4q6HXvrLzlWCQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796827263;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=xhVuo21L9B85NdLgxKbMcKhWn6pmpd/QnrGtU33NZOk=;
+	b=J4GqubGruuoUZ30K1zdpMEcqLxVmhFe/LKE9MhkueDTMawMceSa0nZ+DJ1wXTabXJi9l
+	 c1DIoeuaOOCE4r1MrudRyebki6lEtS8kyvr6ZLg2u3G/XLuy529CqAH1ZZdowGMe2qiV5
+	 uEUGDhvimO3aizjSMhvwa9eyaM64caDJ15ryRtmEYsDcltj9Y9B4sptKDDua5HK+IQfXq
+	 XZ57zXr82H7qL5rq2m7zY3en1+e/76+4nqmN7Htz/APi/+6sM4pUwN8q1oawXm4Q1T653
+	 Z5LO6RVmwo9AYED/VtC71m4fcf7SzirNn3cYq0J/RaAk5Ens/W+IYu5QhOovBRjj58w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nT8sTvSj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SXMjaGr0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6846A606A685
-	for <kvmarm@lists.linux.dev>; Wed,  9 Dec 2026 14:15:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4679D606A31D;
+	Wed,  9 Dec 2026 14:41:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nT8sTvSj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A94C1F00A04;
-	Wed,  9 Dec 2026 14:15:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SXMjaGr0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D6C4A1F00A06;
+	Wed,  9 Dec 2026 14:40:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796825757;
-	bh=uTdn86K6IY5BdTzfcCiVP1gz69DCI+wN1wulqj0Sd2U=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=nT8sTvSjrOpn5m3xFdS6jd1tue3yNLd7g4h5pvA5kUVkS/22GzsfLjTv7uetWrWub
-	 rgvJNb0zP6uEq11azo91kBoA5/VFwkaOUAtKNaIt+aQo1X+5MI37yieE2Enf5hz//O
-	 mzOl4sd9AQbPa85qfzq8v4V9woAGsWF+gILvFtPkPiXLxRsuR9IVD4vKVH8c7CdfyZ
-	 7pTI5tDGqLHs3MFC8DevEb4fPn4QjmmrEx3lvZGLZva5HxUhmhr4r+s+/ZI7iKaq25
-	 y2kuxY91tLbSxjy37jzxiIDICytelMzQBNFuaWlxv9fDOq3Vjl2tauwpWgoGEPhAyJ
-	 7d8w5/z1eOyMA==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xbISY-0000000991l-3B7W;
-	Wed, 09 Dec 2026 14:15:54 +0000
-Date: Wed, 09 Dec 2026 14:15:54 +0000
-Message-ID: <861p7qwndx.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Mostafa Saleh <smostafa@google.com>
-Cc: Oliver Upton <oupton@kernel.org>,
-	kvmarm@lists.linux.dev,
-	Joey Gouly <joey.gouly@arm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Wei-Lin Chang <weilin.chang@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Leonardo Bras <leo.bras@arm.com>,
-	Vladimir Murzin <vladimir.murzin@arm.com>
-Subject: Re: [PATCH v2 19/28] arm64: Add command line switch to disable FEAT_S2FWB
-In-Reply-To: <axlC4hUOh5ipboLk@google.com>
-References: <20261023205610.1044532-1-oupton@kernel.org>
-	<20261023205610.1044532-20-oupton@kernel.org>
-	<8633s6wy8e.wl-maz@kernel.org>
-	<axlC4hUOh5ipboLk@google.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	s=k20260515; t=1796827263;
+	bh=xhVuo21L9B85NdLgxKbMcKhWn6pmpd/QnrGtU33NZOk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=SXMjaGr0vGuX+v2ywhjWq13mFPpWtBQ+HAMKplB/DJOXkPu41xk7RrylNBLbx08cR
+	 UgdJT7aOSbXoObICFNhppUCbrfk1wXp2zmskrFNwe7cfnxDUn5fswE42aH9sKiHNPS
+	 z6VRhvQ1XGnegc3+ewUnbr/z2EL6r2tuUArtKC9CZ/jeXyfleZFNio64oNBlx7+y3D
+	 Ise0rVtGunl2fcG1uoZ2zcAWGrNik8zbSynkLhrz+vWKWXNC6/KNsr2PmJxxG1RF+i
+	 9t6g+2AjOifa9HhgdRT8/Q2s4JYeQgf+X65DxkJO8YnxoiReyCqd54q3UoA4jpWvQ3
+	 BxixGyYOIuMNw==
+Date: Wed, 9 Dec 2026 14:40:56 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Fuad Tabba <fuad.tabba@linux.dev>
+Cc: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, 
+	kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
+	Joey Gouly <joey.gouly@arm.com>, Suzuki K Poulose <suzuki.poulose@arm.com>, 
+	Zenghui Yu <yuzenghui@huawei.com>, Steffen Eiden <seiden@linux.ibm.com>, 
+	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, Jing Zhang <jingzhangos@google.com>, 
+	Karl Mehltretter <kmehltretter@gmail.com>, Fuad Tabba <tabba@google.com>, kvm@vger.kernel.org, 
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v1 02/10] KVM: arm64: nv: Don't WARN on an invalid
+ VTCR_EL2
+Message-ID: <axlmAlb8ILqZKDph@gremlin>
+References: <20260928152507.2116110-1-fuad.tabba@linux.dev>
+ <20260928152507.2116110-3-fuad.tabba@linux.dev>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -78,88 +63,69 @@ List-Subscribe: <mailto:kvmarm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: smostafa@google.com, oupton@kernel.org, kvmarm@lists.linux.dev, joey.gouly@arm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, weilin.chang@arm.com, seiden@linux.ibm.com, fuad.tabba@linux.dev, leo.bras@arm.com, vladimir.murzin@arm.com
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20260928152507.2116110-3-fuad.tabba@linux.dev>
 
-On Wed, 09 Dec 2026 12:00:34 +0000,
-Mostafa Saleh <smostafa@google.com> wrote:
-> 
-> On Wed, Dec 09, 2026 at 10:21:37AM +0000, Marc Zyngier wrote:
-> > On Fri, 23 Oct 2026 21:56:01 +0100,
-> > Oliver Upton <oupton@kernel.org> wrote:
-> > > 
-> > > Assigning noncoherent devices to KVM guests does not work when guest
-> > > memory is forced writeback. There's absolutely no reason to support
-> > > this configuration, especially when disabling FWB is a valid fallback.
-> > > 
-> > > Add a command line switch to disable FWB in anticipation of KVM
-> > > mandating it for noncoherent DMA. Use a kvm_arm alias that can be
-> > > remapped in the distant future to select passthough S2 attributes
-> > > when FEAT_S2FWB becomes mandatory in the architecture.
-> > 
-> > This seems to be going in the wrong direction.
-> > 
-> > If we have non-coherent devices, then the solution is not to expose
-> > something that says "no FWB", but to have a way to make the S1
-> > mappings be the source for attributes, just like we do for the pKVM
-> > host mappings.
-> > 
-> > And it should be done on a per-VM basis when such a non-coherent
-> > device is assigned to the guest, not as a blanket statement that
-> > affects everything.
-> > 
-> > Yes, this will require some extra plumbing, which feels like the polar
-> > opposite of 0c67288e0c8bc ("KVM: arm64: Allow cacheable stage 2
-> > mapping using VMA flags"). This will also have interesting ripple
-> > effects when it comes to safety, and will probably require some
-> > improvement on the RAS handling side...
-> 
-> I was looking into this recently, I just referred to this patch in
-> another thread [1].
-> At the moment, VFIO/IOMMUFD reject non-coherent devices anyway, I
-> was looking into extending support for those devices and my idea
-> for KVM/arm64 was a per-VM FWB disable (likely called from
-> KVM/VFIO bridge or earlier).
-> 
-> Would that be completely unacceptable?
+On Mon, Sep 28, 2026 at 04:24:59PM +0100, Fuad Tabba wrote:
+> Before walking an L1 guest's stage-2 tables, KVM checks the starting
+> level in VTCR_EL2.SL0 and the IPA size from T0SZ against the granule
+> and PA size, and sets a stage-2 level 0 Translation fault when either
+> is invalid. The check also WARNs, so an L1 guest that programs an
+> invalid VTCR_EL2 triggers the WARN on every walk.
+>
+> Drop the WARN.
+>
+> Fixes: 61e30b9eef7ff ("KVM: arm64: nv: Implement nested Stage-2 page table walk logic")
+> Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
 
-It isn't that is unacceptable, it is that the ability to set FWB to 0
-is going away. The architecture is moving to FWB being RES1, so
-anything that relies on setting FWB=0 is ultimately doomed. See
-FEAT_HCRMAC in the latest JSON/XML.
+Hey Fuad,
 
-So instead of adding something in we will have to abandon in 5 years,
-I want to see an infrastructure that recognises the issue and make it
-work without this FWB kludge.
+I can trigger this WARN_ON() locally on my M2 mac by running local test code
+which, in a nested guest, writes to its VNCR-virtualised VTCR_EL2 with TG0 =
+0b00 (4K), SL0 = 0b10 (level 0), T0SZ = 16, on a host with pa_max 36, then runs
+a guest of its own.
 
-We have the following constraints:
+On the first S2 fault this makes check_base_s2_limits() fail which triggers
+the warning.
 
-- people want to be able to map random pieces of memory (PFNMAP) and
-  for the hypervisor to take the coherency at face value (that's the
-  nvidia horror we've already merged)
+Since this is guest-controlled, it shouldn't be producing a host kernel
+warning.
 
-- other (or maybe the same?) people want to have non-coherent DMA, for
-  which we need to follow what S1 imposes for the memory attributes
-  (because KVM cannot realistically enforce everything to be NC at S2)
+I think Mark said he wanted you to split this up, but since this is easily
+repro, could you possibly prioritise this one and send it out separately as
+a single fixup at least to address this since it's quite easily repro?
 
-The only way to achieve these two goals at the same time while keeping
-FWB=1 is to go into "attribute passthrough" mode by setting the
-KVM_PGTABLE_S2_AS_S1 attributes everywhere, and be done with it (and
-preferably only do that when a non-coherent device is assigned).
+Feel free to add:
 
-I don't think this is worse than what we have today with FWB=0, as
-long as only *memory* gets these attributes, and that you reintroduce
-the CMOs. It *will* break NV, which relies on FWB==1 for VNCR, but I
-really don't care about that, and people who combine non-coherent
-devices and NV will be laughed out of the room.
+Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 
-Thanks,
+To it.
 
-	M.
+Thanks!
 
--- 
-Without deviation from the norm, progress is not possible.
+> ---
+>  arch/arm64/kvm/nested.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+>
+> diff --git a/arch/arm64/kvm/nested.c b/arch/arm64/kvm/nested.c
+> index 3c4fc566eafc6..98c1f8c193319 100644
+> --- a/arch/arm64/kvm/nested.c
+> +++ b/arch/arm64/kvm/nested.c
+> @@ -279,7 +279,7 @@ static int walk_nested_s2_pgd(struct kvm_vcpu *vcpu, phys_addr_t ipa,
+>  		return -EFAULT;
+>
+>  	ret = check_base_s2_limits(vcpu, wi, level, input_size, stride);
+> -	if (WARN_ON(ret)) {
+> +	if (ret) {
+>  		out->esr = compute_fsc(0, ESR_ELx_FSC_FAULT);
+>  		return ret;
+>  	}
+> --
+> 2.39.5
+>
+>
+
+--
+Cheers, Lorenzo
