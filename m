@@ -1,58 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.96
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796892516;
-	b=tqNoda/xgdQD8y3BT8S7dVbDkBKD+SPTrTPDZXirO7g2yWcDAstQEDYlXalJx6gDeReI
-	 D622VExvGNkPs+CA1nQk5E8HmLPCLQ0JAPldppF8D+TIxPPUs6L9BpvSwBx524Uhlk545
-	 awgdTna1TBzvmfxD+Ksjw0dmJVQPb0MC4XRx+6C7MFSlewLr3mO0vFJeznfJoF4BMHOW/
-	 5TTT7g5eDTrTtwIRCJoM03MA67tjd1j7nUfmJaklcitI5BguWmcK3dSzCkVdplXf9iQGt
-	 kEIvjdKc5RZ8Xa8mYLSgkia4BOQid7L9d1Jsig0rtLZqz/X/NcdGyv7YJwxzlPVk1lA==
+	t=1796892649;
+	b=blicWsixW6S2Zk7YS5MK23ECKHLHbvxlStmftIpiLmDFtY/y/qF55GXuUD+Omei1fP5n
+	 nzmQffSKdoE9Z4e3Y4+/lry3scpG3VCOrNYx/7Wfk72Hc4D9vbFO1EOlNRYM2mO2ORuvi
+	 /dq/wSTPXWKvygp3hXy9lSJZxTDb1T7DjKjiZ5p2Rayz8jNH0SFcvoWm3mPHyB9e31p4Q
+	 uji8AH023Na/jyaJFljfN7WhPXdpxbkQE8kwLAT4oiHgz9gDorGHAfBnLBsfz+c7cOCy7
+	 JL39rzZtop5KjxL+5V4hHq81B3zTAHDTOL7/OjegNSz0KmyKcnJ3nuyNwn3YlfoxtPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796892516;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=cCSoB+Kaf3Uir98uFtxHP55yrpkxeeDomuv0PdGtgyo=;
-	b=OqmzHg1qcDnj/mcI4oNzGejBZ6LLJRRnOoxCDWOxpdYKayd9t6Fi8fu/JjxNScbWHWYe
-	 68ne9DE031xNFM5b/VFnOKDfHFt5m5JNpHXLURteYxCE7SHcK13kJXax/0aPWx3jRQFWD
-	 J7YrYgoVzT1+ngtA+jvrUuWUc6kWCy42Qi1H1msgx/9VFC1S/NIgQiqFzm+0I+M5txv3Q
-	 pmYT3RIkHMA/iEen2CIuxqnINyOEAimOXsvwmOPqQi1E+TVJiJ9izKCezSGw1WcT7Gmjs
-	 SecklwuFjYLS6L7P22bAxwhis1Ogx0D9H4Mvtle/pYT+3OePK7wVAiSfRDsz73lFkZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796892649;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Received:X-Gm-Message-State:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=27J+y7IvCIRk3GZHnOwGxqhmNz8VKm6LFapvNlEusX8=;
+	b=fRvqe84ppuJl9b+mxYYz0CrujBHlFIwGXRF1hKiFmamHfViKuRYRYyxODnwfuXIeyd7H
+	 VT+qtDT0Fpi8eITVe8FoJHBDCglMbaIwgnGHQoG3rbTLys4ek9eckU9FMnTU40AInsmfn
+	 MoNjbzBIb3TAxhDhPiDZeF+jayX6knb3tF77pH8gTGlVseranS3mQGNRIjmrfabsE8VU1
+	 E1jjud5ltA6FFdeALrdaia+CqldPM+zfFHP9Wg7dC71cCpBubzJHuaIdyUVZPqvgl5C1t
+	 fDLk1n7cIF55aPFLdvx09v7RxZPb9LWTE1DNIL1NlKSu6hmPwx0G9um098JNEE8H2YQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TQydSTXd;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=j+9zGrfi;
+	arc=none smtp.remote-ip=95.215.58.96
+Received: from mta1.migadu.com (out-96.mta1.migadu.com [95.215.58.96])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88728606A31D;
-	Thu, 10 Dec 2026 08:48:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25151606A31A
+	for <kvmarm@lists.linux.dev>; Thu, 10 Dec 2026 08:50:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25151606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TQydSTXd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E06E51F0092B;
-	Thu, 10 Dec 2026 08:48:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796892516;
-	bh=cCSoB+Kaf3Uir98uFtxHP55yrpkxeeDomuv0PdGtgyo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=TQydSTXdRif+em/oUItdWRyc8rSVI7QM590VlK2XJGtaVaRAiiDpIlwi+ZP5fy8is
-	 tqgc2fXsukp4UYmQN3DakAXP0E2XNKsHczUJiUFU+KFLRRK3gcIeqhumBCCdLApw9p
-	 xGTFXw52Zd3YcQC2xz39jN5M3IHDEK/LEF8WOFoB9NhMAa2m22AqswNMDnhUaE8D2V
-	 SWfYkJb5PYSxYa9YCzK2lobMQOlF2a+DRcSJNJoBmx+2iVd5BQRl5PsflhcVh5RrF4
-	 x6SSf2ZfLViOfWk69BoMx8qhVu1rLXtl6A7Bagz7IQaZ2W39PHSAOUV8dHhvHFLzkw
-	 cFKTDOWS0Tz5g==
-Message-ID: <sashiko-outbox-260572@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 10/18] KVM: arm64: selftests: Add pkvm_smccc
- hypercall test
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Fuad Tabba" <fuad.tabba@linux.dev>
-Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, "Oliver Upton" <oupton@kernel.org>, "Marc
- Zyngier" <maz@kernel.org>
-In-Reply-To: <20261210083513.2257593-11-fuad.tabba@linux.dev>
-References: <20261210083513.2257593-1-fuad.tabba@linux.dev>
- <20261210083513.2257593-11-fuad.tabba@linux.dev>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=j+9zGrfi
+X-Envelope-To: kvmarm@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=27J+y7IvCIRk3GZHnOwGxqhmNz8VKm6LFapvNlEusX8=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796892646; v=1; x=1797497446;
+ b=j+9zGrfi5Xjun5mpewnYW2pg1YMu/MLKNvbopY5L9bY/AWbbRR5ykxLY/dAN+sOrw6IAnNU4
+ HlXKUbuId/6MPhLPH8cBYpSeHWTGPfvi6EG8vYyUu/bPDjQ/nNHph2Ws62QKJeDco821Ecp3nXS
+ FICc06EJYLtRHLNNxKQm/pJ0=
+X-Envelope-To: kvmarm@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id 8a09e11cb0a436ce;
+	Thu, 10 Dec 2026 08:50:41 +0000
+X-Mizu-Trace-ID: 8a09e11cb0a436ce
+X-Migadu-Flow: FLOW_OUT
+Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5c35549daeaso6026e87.0
+        for <kvmarm@lists.linux.dev>; Thu, 10 Dec 2026 00:50:41 -0800 (PST)
+X-Gm-Message-State: AB4q+uHSbLr67ZdSjB9RC/chQcrNm3GR7QVMf9un+LkYkAgDnbzZk6GN
+	BJEEKi36Y0AqdmYvDdTWJR37mPEXdUN/VQiMSxcSFtMtABAWY0ZiNqEF3jvHPuSe9o40nKVpcbQ
+	0N7n5Yuf2sLPfmBTXygW7A3lGFqKTeTy0dnp/ALmn
+X-Received: by 2002:a05:6512:3a93:b0:5c3:a201:eff6 with SMTP id
+ 2adb3069b0e04-5c4e22f98ffmr57776e87.18.1796892640691; Thu, 10 Dec 2026
+ 00:50:40 -0800 (PST)
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -62,59 +65,28 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 08:48:35 +0000
+References: <20261210083513.2257593-1-fuad.tabba@linux.dev>
+ <20261210083513.2257593-2-fuad.tabba@linux.dev> <sashiko-outbox-260561@kernel.org>
+In-Reply-To: <sashiko-outbox-260561@kernel.org>
+From: Fuad Tabba <fuad.tabba@linux.dev>
+Date: Thu, 10 Dec 2026 08:50:04 +0000
+X-Gmail-Original-Message-ID: <CA+EHjTwg25oERndxVjJwox1SAmaYyVWdMPydObu0XJjvDqW-bQ@mail.gmail.com>
+X-Gm-Features: Aa3M54p0-ToKMY9zmJnuorcXj2nY108PBLFwZVLMSGOuYhqX1kJGsYAhYDuqWxI
+Message-ID: <CA+EHjTwg25oERndxVjJwox1SAmaYyVWdMPydObu0XJjvDqW-bQ@mail.gmail.com>
+Subject: Re: [PATCH v3 01/18] KVM: arm64: selftests: Inject an abort before a
+ vCPU's first run
+To: sashiko-reviews@lists.linux.dev
+Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, 
+	Oliver Upton <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] KVM: arm64: selftests: missing SMCCC clobbers in guest_smc()
-  inline asm
---
+On Thu, 10 Dec 2026 at 08:44, <sashiko-bot@kernel.org> wrote:
+[...]
+> [Severity: Low]
+> Should test_sea_before_run() call vcpu_assert_serror_pending(vcpu, false)
+> before kvm_vm_free(vm)?
 
-commit c7edf5fb9112aa820c74ea3db5b157184db4a6fd
-Author: Fuad Tabba <fuad.tabba@linux.dev>
+Yes, the other cases check it. I'll add it if I respin.
 
-KVM: arm64: selftests: Add pkvm_smccc hypercall test
-
-This patch adds the pkvm_smccc arm64 KVM selftest to verify the SMCCC
-surface EL2 exposes to protected guests and that an SMC from a protected
-guest injects an UNDEF.
-
-> diff --git a/tools/testing/selftests/kvm/arm64/pkvm_smccc.c b/tools/testi=
-ng/selftests/kvm/arm64/pkvm_smccc.c
-> new file mode 100644
-> index 0000000000000..a07e8db56b6f2
-> --- /dev/null
-> +++ b/tools/testing/selftests/kvm/arm64/pkvm_smccc.c
-
-[ ... ]
-
-> +/* EL2 injects an UNDEF for a protected guest's SMC. */
-> +static void guest_smc(void)
-> +{
-> +	pkvm_guest_init();
-> +
-> +	{
-> +		register u64 x0 asm("x0") =3D ARM_SMCCC_VENDOR_HYP_KVM_FEATURES_FUNC_I=
-D;
-> +
-> +		asm volatile("smc_insn: smc #0" : "+r"(x0) : : "memory");
-> +	}
-> +	GUEST_ASSERT_EQ(undef_pc, (u64)&smc_insn);
-> +	GUEST_DONE();
-> +}
-
-[Severity: Medium]
-Should this inline asm clobber x1-x3 (or x1-x7, like __smccc_call())?
-
-If a regression causes EL2 to handle the SMC as an SMCCC call instead of
-injecting an UNDEF, smccc_set_retval() zeroes x1-x3 for
-ARM_SMCCC_VENDOR_HYP_KVM_FEATURES_FUNC_ID while undef_pc stays 0.
-
-Because &smc_insn is a link-time constant, the compiler can keep
-(u64)&smc_insn in one of those registers across smc #0.  That makes
-GUEST_ASSERT_EQ(undef_pc, (u64)&smc_insn) compare 0 =3D=3D 0 and silently
-pass.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210083513.2257=
-593-1-fuad.tabba@linux.dev?part=3D10
+Cheers,
+/fuad
