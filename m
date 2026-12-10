@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796902015;
-	b=fJg9dx+x7j2voJyGpANtqdXVojbarAZUDJ1oKu34XTnE7/avNHkttE653UUQM96UihL0
-	 3GbJmvOugaeQ3SnS2TvdbwgvLp5WimeGOd/fywOea105Gmrg5fIeQEKkpCxn34iK+DlAD
-	 i5sN1FY/ztORD3SCyd7LSi66tkTnIEup1n1rDl4RMPhDD8qRzvzLSo3D+il9J4HYfOUsP
-	 KPWUndApn3ooz7ipSVr6uijrR/9744GYbCbjk/DCuk+PctW0mVYiOpxJK56vULGmLHlwF
-	 x6o0inxssCai0yB91ol+Pvn4jYafgs5tXcdL9M9rh5UaJ+ydYowuwl3yFC728mIfoNA==
+	t=1796902242;
+	b=g/Vbq9z3MAN5Qc6Akpwl+Yq1MJSamL5WVzzAWIvWWeHqnVzYylLrwiL/10Y0NtEcrjKl
+	 H9jCnrKTCrffeYvusStbWu2BNubnR+zvr5431xI4MwV8Ol0ubJLf3dBl0znwuJpOQHJtP
+	 RrVHor+LGyg5/QX2QKVFmxvPA2tY+xxNJ+hT0iN3V0pvvflwVzwwJgpqZTJx9dkBrMgfo
+	 9tHlXN5fXCPkU8cafVh2/Gp8BS7LtxKxF91MyaX2THkJ3Nodtdv2FwaT/SXmVstKAx6Kn
+	 6Ru/n0TVTDTVgMitQVbQyY+tH9QS8wA9psNVETXcrg5ntmh/HFHgBNNqvO8zP9tpkpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796902015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796902242;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=SG/W8ITpRoENTjYmvM7iC2tAyrYEFF2tLwDYEGgN+W4=;
-	b=ftlAE7dFsDsoa5UBHA06WzaonBNGpYf/T44I8eXpRZ+Z2l+U7R+cQk7kfuigxILQAE35
-	 u4MIOW0U2FlFwlCzjC19g+/ddj75dZViiV4w7nxNf0XISj2asynLsXg/bY02GUxz4XRlu
-	 qujn51BVYDn6R176om0qjermkjis3dJS0vpzUiqb7xq8DHM7knSiFrCjutFxaZYNCZX4q
-	 MWtrBzYe7OK/HLmy58zP5+WY6lXSgJIdBijWZ2j5kF1zBJM/bJWufmn6lSv35FXOiBQ70
-	 1C/FfCFuKgA549Bx573Q9WWh8Y20L2IJ/3j02wIqck20zzQP34aOrbf62a48lANv0hQ==
+	bh=u52wa4AojUwMwo1IlrrhRJZssLFuX7hlLrmE4qLzx5g=;
+	b=ZGXS9DzK2n4Etenzn5pdGcLQ7l9XtOvQ9YUKHVOUg6+bwqTQJVoIUQO/5SmC2NscNPY7
+	 4df7BVbIXzMoH5YFfMi5uHDs3VRrhcvMt6DTcw+xjE8PPfAKCyXrUsDvNgT2EB3pTFXsF
+	 SZETzopv7hJ/MbG5q97B5E/29LuV7UgA+qVbcn00Q9elPJk9gN/QHA9i2mBl3zj9PmRcd
+	 PNc542lyon56vN338O9j61Syo/Jlw/8/IncJbuH7eOhW0bTG0mhRhBBSIUMsqjgwTGyfu
+	 JDTZ4zbU0PRP9J7vbr7d4jMdExihuKrgbYLUAj75OGtIflXcS0XIxAYUzpmBu+MAIyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VqgqVqrK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DgmBMK2B;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E12B606A680;
-	Thu, 10 Dec 2026 11:26:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5ECB606A31A;
+	Thu, 10 Dec 2026 11:30:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VqgqVqrK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0656C1F00A07;
-	Thu, 10 Dec 2026 11:26:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DgmBMK2B
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54D601F00A04;
+	Thu, 10 Dec 2026 11:30:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796902015;
-	bh=SG/W8ITpRoENTjYmvM7iC2tAyrYEFF2tLwDYEGgN+W4=;
+	s=k20260515; t=1796902242;
+	bh=u52wa4AojUwMwo1IlrrhRJZssLFuX7hlLrmE4qLzx5g=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=VqgqVqrKJTSAUPjTPuYQUE6ANgxb2ATrlv+Ra4tDJA60F27WYS9gtHJVhGHeKeF4y
-	 CmhM4rIDxm72MMZ8RkWUaTj28O1ooiyOjJ+IplTygJ69rPjhW7YoW6e4u2E83Tw0/r
-	 XDqXu3tNhYY352561ihhGTLwwmfFa+gZy3CQrC+RTrasR1ppKmLN6LyfvLOUuvwBNb
-	 3p+BTpwkNS/0wkOf2YkMEmJrbB6sqQfqo5NhMDxq5c0t3Q5S1VsRrZKJz0xHYpu43V
-	 ptPMNX/Ute1v6qi8weCVt9ioTPsx6hHzCrr4Uo3LUQkNz+u/p1HBbaQicnLLlXm+LB
-	 U2MveqxKluNZQ==
-Message-ID: <sashiko-outbox-260906@kernel.org>
+	b=DgmBMK2B3Gn8d7+Yr4LhgL3CGPxskcECTeQqXWT0Mzq2mL3nYABHWmTCqoRfC+DUH
+	 NdSmAivP52cXW5wa3+resBMMMMsUfJgyzJliMICXRnSxHI168mbHSafmxJ2XqnE2vh
+	 SVzCACfzJb2o+2S1PGf/33qwu3kE4awFZTkLaEU5SsJrw8RYI1VxDejcMWfZWrUwwy
+	 9a4HxcPd4WELUdG1xubpdXg+GWxU/a3JecIx4+fWCdZgPWg73KGeiDSFh4OCnjR5km
+	 jWB1IlK9hY81MLPuulb03RKEIhhgp3h49ocnKPX7VLQV/uyURMgv/EBG2pMX3XtdSM
+	 hCG69v4SZl6IQ==
+Message-ID: <sashiko-outbox-260910@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 08/11] KVM: arm64: CCA: Advertise private memory
- support for Realms
+Subject: Re: [PATCH v7 05/11] KVM: arm64: CCA: Add Realm RTT mapping and
+ invalidation helpers
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Steven Price" <steven.price@arm.com>, kvm@vger.kernel.org, kvmarm@lists.linux.dev
 Cc: "Oliver Upton" <oupton@kernel.org>, "Marc Zyngier" <maz@kernel.org>
-In-Reply-To: <20261210110722.31693-9-steven.price@arm.com>
+In-Reply-To: <20261210110722.31693-6-steven.price@arm.com>
 References: <20261210110722.31693-1-steven.price@arm.com>
- <20261210110722.31693-9-steven.price@arm.com>
+ <20261210110722.31693-6-steven.price@arm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvmarm@lists.linux.dev
@@ -61,63 +61,117 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 11:26:52 +0000
+Date: Thu, 10 Dec 2026 11:30:41 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] KVM: arm64: gmem_in_place_conversion bypasses non-Realm gmem
-  guards
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] KVM: arm64: undelegate_range_desc() does not pin pages or
+  retry on failure
+- [Low] KVM: arm64: question on RMI_ERROR_RTT handling in
+  realm_create_rtt_levels()
 --
 
-commit f07cf83458fcfcf458b5d19733e6cbdd6946cbb8
+commit f92fcb86c7bc271e2ccca23700313a3b3e8e992f
 Author: Steven Price <steven.price@arm.com>
 
-KVM: arm64: CCA: Advertise private memory support for Realms
+KVM: arm64: CCA: Add Realm RTT mapping and invalidation helpers
 
-This commit defines kvm_arch_has_private_mem() for arm64 to return true
-for Realm VMs, which also enables gmem_in_place_conversion in generic
-KVM.
+This commit adds RMI RTT creation and stage-2 unmap helpers for CCA Realms,
+and moves rmi_addr_block_size_to_bytes() to include/linux/arm-rmi-cmds.h so
+KVM can share it with the RMM driver.
 
-> diff --git a/arch/arm64/include/asm/kvm_host.h b/arch/arm64/include/asm/k=
-vm_host.h
-> index 3ddeddfacd062..55673d08e3ebc 100644
-> --- a/arch/arm64/include/asm/kvm_host.h
-> +++ b/arch/arm64/include/asm/kvm_host.h
-> @@ -1607,6 +1607,8 @@ struct kvm *kvm_arch_alloc_vm(void);
-> =20
->  #define kvm_vm_is_realm(kvm)		((kvm)->arch.vm_flavor =3D=3D VM_REALM)
-> =20
-> +#define kvm_arch_has_private_mem(kvm) kvm_vm_is_realm(kvm)
+> diff --git a/arch/arm64/kvm/rmi.c b/arch/arm64/kvm/rmi.c
+> index e20d71f5553f3..1f83b8390b280 100644
+> --- a/arch/arm64/kvm/rmi.c
+> +++ b/arch/arm64/kvm/rmi.c
+> @@ -16,6 +16,332 @@ u32 kvm_rmm_ipa_limit(void)
+
+[ ... ]
+
+> +static int realm_create_rtt_levels(struct realm *realm, unsigned long ip=
+a,
+> +				   int level, int max_level,
+> +				   struct kvm_mmu_memory_cache *mc)
+> +{
+> +	long result;
+> +	phys_addr_t rtt =3D PHYS_ADDR_MAX;
+> +	int ret =3D 0;
 > +
->  #define kvm_has_mte(kvm)					\
->  	(system_supports_mte() &&				\
->  	 test_bit(KVM_ARCH_FLAG_MTE_ENABLED, &(kvm)->arch.flags))
+> +	while (level++ < max_level) {
+> +		if (rtt =3D=3D PHYS_ADDR_MAX)
+> +			rtt =3D alloc_rtt(mc);
+> +		if (rtt =3D=3D PHYS_ADDR_MAX)
+> +			return -ENOMEM;
+> +
+> +		result =3D realm_rtt_create(realm, ipa, level, rtt);
+> +		if (result < 0) {
+> +			ret =3D result;
+> +			break;
+> +		}
+> +
+> +		if (RMI_RESULT_STATUS(result) =3D=3D RMI_ERROR_RTT &&
+> +		    RMI_RESULT_DATA_LEVEL(result) =3D=3D level - 1) {
+> +			/* The RTT already exists, reuse the granule at the next level. */
+> +			continue;
+> +		}
+
+[Severity: Low]
+This question rests on an RMM architectural detail that could not be confir=
+med
+from the kernel source: can SMC_RMI_RTT_CREATE at level return RMI_ERROR_RTT
+with RMI_RESULT_DATA_LEVEL(result) =3D=3D level - 1 for any RTTE state at
+level - 1 other than a table entry?
+
+If so, realm_create_rtt_levels() skips creation, frees the unused granule, =
+and
+returns 0.  Both realm_unmap_shared_range() and realm_unmap_private_range()
+then set next_addr =3D addr and retry the unmap without a retry bound, which
+would spin indefinitely while holding write_lock(&kvm->mmu_lock).
+
+[ ... ]
+
+> +static void realm_unmap_private_range(struct kvm *kvm, unsigned long sta=
+rt,
+> +				      unsigned long end, bool may_block,
+> +				      struct kvm_mmu_memory_cache *mc)
+> +{
+> +	struct realm *realm =3D &kvm->arch.realm;
+> +	unsigned long next_addr, addr;
+> +	bool try_topup =3D may_block;
+> +	long ret;
+> +
+> +	for (addr =3D start; addr < end; addr =3D next_addr) {
+> +		unsigned long out_range;
+> +		unsigned long flags =3D RMI_ADDR_TYPE_SINGLE;
+> +		/* TODO: Optimise using RMI_ADDR_TYPE_LIST */
+> +
+> +		ret =3D rmi_rtt_data_unmap(realm->rd_phys, addr, end, flags, 0,
+> +					 &next_addr, &out_range, NULL);
+> +		if (WARN_ON(ret < 0))
+> +			return;
+> +
+> +		switch (RMI_RESULT_STATUS(ret)) {
+> +		case RMI_SUCCESS:
+> +			ret =3D undelegate_range_desc(out_range);
+> +			WARN_ON(ret);
+> +			break;
 
 [Severity: Medium]
-Does enabling gmem_in_place_conversion bypass the non-Realm guest_memfd
-guard and let non-Realm VMs map private guest_memfd pages?
+Does this leave still-delegated pages unpinned when undelegate_range_desc()
+fails?
 
-Defining kvm_arch_has_private_mem() sets gmem_in_place_conversion to true,
-so kvm_gmem_prepare_memory_region() marks every guest_memfd slot
-KVM_MEMSLOT_GMEM_ONLY.  The !kvm_memslot_is_gmem_only(new) guard in
-kvm_arch_prepare_memory_region() then becomes dead code.
+rmi_smccc_invoke() only retries RMI_BLOCKED twice before returning it, and
+rmi_undelegate_range() stops on any non-RMI_SUCCESS result expecting the
+caller to leak pages that cannot be undelegated.
 
-Binding a non-mappable, private-by-default guest_memfd (flags =3D=3D 0) now
-succeeds on non-Realm VMs instead of returning -EINVAL.
+Because this path only logs WARN_ON(ret) and kvm_realm_unmap_range_filter()
+returns void, callers such as kvm_gmem_punch_hole() immediately free those
+still-delegated folios back to the Normal-world page allocator.  Any later
+host access to them will trigger a fatal Granule Protection Fault.
 
-Because gmem_abort() and kvm_translate_vncr() call kvm_gmem_get_pfn()
-without checking kvm_is_private_gfn(), non-Realm VMs silently map
-KVM_MEMORY_ATTRIBUTE_PRIVATE pages instead of exiting with
-KVM_EXIT_MEMORY_FAULT, contrary to the commit message.
-
-For VM_PROTECTED_PKVM, binding a flags =3D=3D 0 guest_memfd also succeeds
-even though protected_pkvm_mem_abort() ignores guest_memfd and pins
-userspace_addr instead.
-
-Rejecting non-mappable guest_memfd slots for non-Realm VMs in
-kvm_arch_prepare_memory_region() and checking kvm_is_private_gfn() in the
-non-Realm gmem fault paths would preserve the non-Realm restrictions.
+Should undelegate_range_desc() retry RMI_BLOCKED or pin the affected pages
+with get_page() on failure, matching rmi_free_delegated_page()?
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210110722.3169=
-3-1-steven.price@arm.com?part=3D8
+3-1-steven.price@arm.com?part=3D5
