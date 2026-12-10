@@ -1,79 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.20
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.152
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796891826;
-	b=NihC7kv6GzZoJkLM9PJXXslvmHPI3AX7nIU40JFrs2nbnF4vI3LfrXG1PJLP1j2TZfjC
-	 pkYSTx3l9CrW5/hnenkVV5tW8ZKkjmiyD8ZtTgx1aDaoG+QcnzqEO9P39OtOlJYaFulWL
-	 1aLo4D611MJKfCil13dLmDVt+2l+i8sso2dKEpSxk7xyaaIsw6eMAabjUoKPCVX7Steba
-	 wXD9AdUlXhSwXeiXogMXieiSn0LrZfp3KV7VgcNwoBgrEhVsDDgJxz7TO/FvyGOwhYmXm
-	 Qj0jTWinql679wkivIOpnDKKzUEP+jgHjKkK/9wWMZ6qJ8pVxNPxRN+toEiAyMwCZqg==
+	t=1796892184;
+	b=Cr/iXSdEmBdOas5jk+DZ5p4WliLEaOSqF62GyTMf5SQsl85LEBmnKd/VeBLRCrpqS+du
+	 XaT0Oe5+CPJpTPVRFV/weudb7dpn8uUUIIel2MrOFEA01CFb4cEzvjG5JozdMwBR3dj8i
+	 4fhJbHnTBE0FNyMpzQ6UL9mtBPWvhKhWazcbwH4+5yClQk5X2hgjNkrIw7SubMA6PVwn+
+	 Nm+Sxd5quS2JaKcdTBBjDr4mtJHt4zTJiF4LXiq0kBqBhpTiJxpuu6TIBrLSzG44hxU/E
+	 H+FklvzvAG7MAWr4tYRJ4H5RWK1aY8UaOQXLjQ9LfTbHFvVYU1G+L3dJmUMSfpS88ZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796891826;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796892184;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=+YBuQHILaIzxk0c53uVDdoMAacRDHZ6uF/7D07KLjjc=;
-	b=KiBmV4cgpsZLIYoXjDGSrHOEyPFwNJoXh0MZ+4Qhs/IG4fiJM88JqMUUciVrPvFiv0SW
-	 vHDHB2Fhu6G45mUo18egWRZPrIdaxHPQAHvJ+nLgMorzg0S8YOR9VE0jYyj+abICNos4o
-	 71JJz7nT2MCzfFg6yrxN7IQcg1UTT3rf9ld6d1DycA61Cho/EiMoSX0rennY3r8Gmo6KD
-	 k81AfBoAWhtCIWhnXZQXVd3Kt+sqWnKwQESbrAbR2eQJs/xdOGenxjDDRdCpUSllugsHC
-	 wv4vvEFxiXkcgc6EzEV52dfJCztt9GWmIi83yNQvFkLLqB75ImFIJbzgjSbmnD2vbiQ==
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:To:Cc:
+	 X-Mailer;
+	bh=/byawfY533mxcYLKIzwU2BH0+e5OIUEIB/91+GOs86A=;
+	b=F9UvBqKwDStwwUW4SyfQaEtJS+D5I0UH1lfDmgi19WUyG6K/xPn6EaV9xYNq4AqGtLgU
+	 w6GxnkAEtDjMe2k/3sdAXcbYaMb9Ds/zWSXolDD7LPKgItGPX3gV8f4FBP+frxVV3TShm
+	 GFe/grY5JgBL27udx1QTtiHdQTmj1VspDGJGRldtJhpfjJcu9OP1+RuzDLXHCM0BOpv3Z
+	 TercC/jGEh8tSHzVk5hDFvruiYQn0m8nmlwQtRG2aNAChPZMzYsTw+zFdkwtxkwJFn9YW
+	 tq9i7kCzFs7AP7svyQMnsZOu2GDp5DQ8Pf1hJoTteVo0miVMcW3SvZCpS2yxHpu7uxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=h4n8F6hI;
-	arc=none smtp.remote-ip=95.215.58.20
-Received: from mta1.migadu.com (out-20.mta1.migadu.com [95.215.58.20])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=xJsYFoEM;
+	arc=none smtp.remote-ip=91.218.175.152
+Received: from mta0.migadu.com (out-152.mta0.migadu.com [91.218.175.152])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F343A606A692
-	for <kvmarm@lists.linux.dev>; Thu, 10 Dec 2026 08:37:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F343A606A692
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2299F606A31A
+	for <kvmarm@lists.linux.dev>; Thu, 10 Dec 2026 08:43:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2299F606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=h4n8F6hI
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=xJsYFoEM
 X-Envelope-To: kvmarm@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=5syyat97LlL3SAI7sMGDM+gG1bNiwGpnChMt3d/0jKM=;
+DKIM-Signature: a=rsa-sha256; bh=3nmCa7RrZvNhNYKgwjfNkW346XNGccag4pkjHYjk1yw=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796891824; v=1; x=1797496624;
- b=h4n8F6hIfAWnWRC2QyGs/zBe2GDApcuGOl8deTbdAotkGtP9TJoYUaBvL92WAuC4aFrUG00B
- 9+PlospDAlnld6UJZN/0fXmJHahcAgn0cM3bZ9nfTsGaOFYFQ/zO/9HuE9A9oLxn9XA5xspWxpI
- H0jWP2CKeiSjxMFvD2p8313k=
+ t=1796892182; v=1; x=1797496982;
+ b=xJsYFoEM+cSO/xOI23qVvSk9zVi6ymcsfYlcaW/fRtUh3R4A2ttQ0mgdZCMulaza5uBn+oSA
+ VSTRr3Lz74+p5nyXopHRif6qzjbKykn07XweVTKz16avRzzD+l63pQ1BShw2n+clwNX0WT/rGl2
+ 2sIxPtSdK69fWIi1ir0jRSyc=
 X-Envelope-To: kvmarm@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 035c0cf0c606a9dc;
-	Thu, 10 Dec 2026 08:37:04 +0000
-X-Mizu-Trace-ID: 035c0cf0c606a9dc
+Received: by mta12.migadu.com with ESMTPS id d031b0cff546c7fa;
+	Thu, 10 Dec 2026 08:43:01 +0000
+X-Mizu-Trace-ID: d031b0cff546c7fa
 X-Migadu-Flow: FLOW_OUT
-From: Fuad Tabba <fuad.tabba@linux.dev>
-To: Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>
-Cc: Will Deacon <will@kernel.org>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Sean Christopherson <seanjc@google.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Vincent Donnefort <vdonnefort@google.com>,
-	Quentin Perret <qperret@google.com>,
-	=?UTF-8?q?=C8=98tefania=20Ion?= <stefion@google.com>,
-	Mihai Moldovanu <mmol@google.com>,
-	Fuad Tabba <tabba@google.com>,
-	kvmarm@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	kvm@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 18/18] KVM: arm64: selftests: Check MOPS, PIE, POE and FPMR in a protected VM
-Date: Thu, 10 Dec 2026 08:35:13 +0000
-Message-ID: <20261210083513.2257593-19-fuad.tabba@linux.dev>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261210083513.2257593-1-fuad.tabba@linux.dev>
-References: <20261210083513.2257593-1-fuad.tabba@linux.dev>
+From: Atish Patra <atish.patra@linux.dev>
+Date: Thu, 10 Dec 2026 00:42:59 -0800
+Subject: [PATCH] KVM: arm64: Skip deferred TLB invalidation for empty
+ unmaps
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -83,126 +60,126 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261210-kvm-arm64-s2-empty-unmap-tlbi-v1-1-5bc8ec92fd4e@meta.com>
+X-B4-Tracking: v=1; b=H4sIABJmGmsC/x3MwQ6CMAwA0F8hPdukFFnQXzEc5izQ6OayAcEQ/
+ t2F47u8HbIklQz3aockq2b9hoL6UoGbbBgF9VUMTGxqphu+V482eXPFzCg+zj9cgrcR589T0XR
+ Mg3NE3LRQjphk0O38H/1x/AGHowIubwAAAA==
+To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, 
+ Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
+ Steffen Eiden <seiden@linux.ibm.com>, 
+ Suzuki K Poulose <suzuki.poulose@arm.com>, 
+ Zenghui Yu <yuzenghui@huawei.com>, 
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+ Mark Rutland <mark.rutland@arm.com>, 
+ Raghavendra Rao Ananta <rananta@google.com>, 
+ Shaoqin Huang <shahuang@redhat.com>, Atish Patra <atish.patra@linux.dev>
+Cc: linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, 
+ Atish Patra <atishp@meta.com>
+X-Mailer: b4 0.13.0
 
-For each of MOPS, S1PIE, S1POE and FPMR that a protected VM's ID
-registers advertise, EL2 has to set up the HCRX_EL2 enables and the
-fine-grained traps to match.
+From: Atish Patra <atishp@meta.com>
 
-Check from the guest that each feature works when its ID field is set,
-and UNDEFs when it's clear. Working means that its registers read back
-what the guest writes or, for MOPS, that a SETP/SETM/SETE fill
-completes. Also check that ID_AA64PFR2_EL1, ID_AA64ISAR3_EL1 and
-ID_AA64MMFR3_EL1 expose only what pKVM supports, and that WFxT and the
-128-bit System register features stay hidden.
+Since commit 7657ea920c54 ("KVM: arm64: Use TLBI range-based instructions
+for unmap"), kvm_pgtable_stage2_unmap() on CPUs with FEAT_TLBIRANGE and
+stage-2 FWB defers the invalidation to one range TLBI after the walk.
+But it gets issued even if the walk did not find a valid PTE.
+Before that commit and CPUs without the above features doesn't issue
+a TLBI if PTE is not cleared.
 
-Tested-by: Ștefania Ion <stefion@google.com>
-Tested-by: Mihai Moldovanu <mmol@google.com>
-Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
+This is costly in the usecase where guest memory was never touched and
+has no stage-2 mapping. As unmapping still pays a broadcast TLBI and DSB.
+For example, a VMM that discards ballooned pages hits this for every page
+the guest has not used.
+
+Only issue the range TLBI if the walk found a valid PTE.
+
+Here are some test results On NVIDIA Grace with this patch on
+top of 7.4-rc5+(kvmarm/next). The VMs are configured with a 6GB initial
+inflated virtio-balloon and init_on_alloc was set to zero.
+
+                 kvmarm/next   patched
+  wall time       494/517 ms    345 ms
+  VMM CPU time   1.26/1.28 s    0.76 s
+  range TLBIs          98304        68
+
+Fixes: 7657ea920c54 ("KVM: arm64: Use TLBI range-based instructions for unmap")
+Signed-off-by: Atish Patra <atishp@meta.com>
 ---
- .../selftests/kvm/arm64/pkvm_id_regs.c        | 67 +++++++++++++++++++
- 1 file changed, 67 insertions(+)
+ arch/arm64/kvm/hyp/pgtable.c | 22 +++++++++++++++++-----
+ 1 file changed, 17 insertions(+), 5 deletions(-)
 
-diff --git a/tools/testing/selftests/kvm/arm64/pkvm_id_regs.c b/tools/testing/selftests/kvm/arm64/pkvm_id_regs.c
-index 57e0eca14de7b..0e6fa9d658ec2 100644
---- a/tools/testing/selftests/kvm/arm64/pkvm_id_regs.c
-+++ b/tools/testing/selftests/kvm/arm64/pkvm_id_regs.c
-@@ -33,6 +33,11 @@
- #define DBGBCR_VAL	((0xfUL << 5) | (1UL << 1))
- #define DBGWCR_VAL	((0xffUL << 5) | (3UL << 3) | (1UL << 1))
- 
-+/* The patterns set only allocated field values, since a reserved one reads back UNKNOWN. */
-+#define PIR_PATTERN	0xeca87653210eca87UL
-+#define POR_PATTERN	0x76543210UL
-+#define FPMR_PATTERN	0x2a5a55c000UL
-+
- extern unsigned char brk_insn;
- 
- static volatile bool undef_expected, undef_seen;
-@@ -124,6 +129,19 @@ static void assert_id_regs(void)
- 	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_AA64ISAR2_EL1) &
- 			(ID_AA64ISAR2_EL1_APA3_MASK | ID_AA64ISAR2_EL1_GPA3_MASK), 0);
- 
-+	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_AA64ISAR2_EL1) &
-+			(ID_AA64ISAR2_EL1_WFxT_MASK | ID_AA64ISAR2_EL1_SYSREG_128_MASK |
-+			 ID_AA64ISAR2_EL1_SYSINSTR_128_MASK), 0);
-+
-+	/* Of these registers, only the fields of the features pKVM supports may be non-zero. */
-+	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_AA64PFR2_EL1) & ~ID_AA64PFR2_EL1_FPMR_MASK, 0);
-+	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_AA64ISAR3_EL1) &
-+			~(ID_AA64ISAR3_EL1_FPRCVT_MASK | ID_AA64ISAR3_EL1_LSFE_MASK |
-+			  ID_AA64ISAR3_EL1_FAMINMAX_MASK | ID_AA64ISAR3_EL1_LSUI_MASK), 0);
-+	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_AA64MMFR3_EL1) &
-+			~(ID_AA64MMFR3_EL1_TCRX_MASK | ID_AA64MMFR3_EL1_SCTLRX_MASK |
-+			  ID_AA64MMFR3_EL1_S1PIE_MASK | ID_AA64MMFR3_EL1_S1POE_MASK), 0);
-+
- 	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_AA64DFR1_EL1), 0);
- 	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_AA64AFR0_EL1), 0);
- 	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_AA64AFR1_EL1), 0);
-@@ -179,6 +197,54 @@ static void assert_undef_regs(void)
- 	GUEST_ASSERT_UNDEF(asm volatile(".arch_extension sve\n rdvl x0, #1" : : : "x0"));
+diff --git a/arch/arm64/kvm/hyp/pgtable.c b/arch/arm64/kvm/hyp/pgtable.c
+index 3ae165789ba85..45bb3247312c4 100644
+--- a/arch/arm64/kvm/hyp/pgtable.c
++++ b/arch/arm64/kvm/hyp/pgtable.c
+@@ -914,11 +914,17 @@ static bool stage2_unmap_defer_tlb_flush(struct kvm_pgtable *pgt)
+ 	return system_supports_tlb_range() && cpus_have_final_cap(ARM64_HAS_STAGE2_FWB);
  }
  
-+/* setp [x0]!, x1!, x2; setm; sete */
-+static void mops_set(void *dst, u64 len, u64 val)
-+{
-+	register void *d asm("x0") = dst;
-+	register u64 n asm("x1") = len;
-+	register u64 v asm("x2") = val;
++struct stage2_unmap_data {
++	struct kvm_pgtable	*pgt;
++	bool			flush_required;
++};
 +
-+	asm volatile(".inst 0x19c20420\n\t.inst 0x19c24420\n\t.inst 0x19c28420"
-+		     : "+r"(d), "+r"(n) : "r"(v) : "cc", "memory");
-+}
-+
-+/* A feature's registers and instructions work when it's advertised and UNDEF when hidden. */
-+static void assert_feature_access(void)
-+{
-+	u64 mmfr3 = read_sysreg_s(SYS_ID_AA64MMFR3_EL1);
-+	u64 buf[4] = {};
-+	int i;
-+
-+	if (SYS_FIELD_GET(ID_AA64MMFR3_EL1, S1PIE, mmfr3)) {
-+		GUEST_ASSERT_RW(SYS_PIR_EL1, PIR_PATTERN);
-+		GUEST_ASSERT_RW(SYS_PIRE0_EL1, PIR_PATTERN);
-+	} else {
-+		GUEST_ASSERT_UNDEF((void)read_sysreg_s(SYS_PIR_EL1));
-+		GUEST_ASSERT_UNDEF((void)read_sysreg_s(SYS_PIRE0_EL1));
-+	}
-+
-+	if (SYS_FIELD_GET(ID_AA64MMFR3_EL1, S1POE, mmfr3)) {
-+		GUEST_ASSERT_RW(SYS_POR_EL1, POR_PATTERN);
-+		GUEST_ASSERT_RW(SYS_POR_EL0, POR_PATTERN);
-+	} else {
-+		GUEST_ASSERT_UNDEF((void)read_sysreg_s(SYS_POR_EL1));
-+		GUEST_ASSERT_UNDEF((void)read_sysreg_s(SYS_POR_EL0));
-+	}
-+
-+	if (SYS_FIELD_GET(ID_AA64PFR2_EL1, FPMR, read_sysreg_s(SYS_ID_AA64PFR2_EL1)))
-+		GUEST_ASSERT_RW(SYS_FPMR, FPMR_PATTERN);
-+	else
-+		GUEST_ASSERT_UNDEF((void)read_sysreg_s(SYS_FPMR));
-+
-+	if (SYS_FIELD_GET(ID_AA64ISAR2_EL1, MOPS, read_sysreg_s(SYS_ID_AA64ISAR2_EL1))) {
-+		mops_set(buf, sizeof(buf), 0x5a);
-+		for (i = 0; i < ARRAY_SIZE(buf); i++)
-+			GUEST_ASSERT_EQ(buf[i], 0x5a5a5a5a5a5a5a5aUL);
-+	} else {
-+		GUEST_ASSERT_UNDEF(mops_set(buf, sizeof(buf), 0x5a));
-+	}
-+}
-+
- static void assert_host_handled(void)
+ static void stage2_unmap_put_pte(const struct kvm_pgtable_visit_ctx *ctx,
+ 				struct kvm_s2_mmu *mmu,
+ 				struct kvm_pgtable_mm_ops *mm_ops)
  {
- 	(void)read_sysreg_s(SYS_CTR_EL0);
-@@ -192,6 +258,7 @@ static void guest_baseline(void)
- 	assert_id_regs();
- 	assert_debug_regs();
- 	assert_undef_regs();
-+	assert_feature_access();
- 	assert_host_handled();
+-	struct kvm_pgtable *pgt = ctx->arg;
++	struct stage2_unmap_data *data = ctx->arg;
++	struct kvm_pgtable *pgt = data->pgt;
  
- 	asm volatile("brk_insn: brk #0");
+ 	/*
+ 	 * Clear the existing PTE, and perform break-before-make if it was
+@@ -931,7 +937,9 @@ static void stage2_unmap_put_pte(const struct kvm_pgtable_visit_ctx *ctx,
+ 		if (kvm_pte_table(ctx->old, ctx->level)) {
+ 			kvm_call_hyp(__kvm_tlb_flush_vmid_ipa, mmu, ctx->addr,
+ 				     TLBI_TTL_UNKNOWN);
+-		} else if (!stage2_unmap_defer_tlb_flush(pgt)) {
++		} else if (stage2_unmap_defer_tlb_flush(pgt)) {
++			data->flush_required = true;
++		} else {
+ 			kvm_call_hyp(__kvm_tlb_flush_vmid_ipa, mmu, ctx->addr,
+ 				     ctx->level);
+ 		}
+@@ -1178,7 +1186,8 @@ int kvm_pgtable_stage2_annotate(struct kvm_pgtable *pgt, u64 addr, u64 size,
+ static int stage2_unmap_walker(const struct kvm_pgtable_visit_ctx *ctx,
+ 			       enum kvm_pgtable_walk_flags visit)
+ {
+-	struct kvm_pgtable *pgt = ctx->arg;
++	struct stage2_unmap_data *data = ctx->arg;
++	struct kvm_pgtable *pgt = data->pgt;
+ 	struct kvm_s2_mmu *mmu = pgt->mmu;
+ 	struct kvm_pgtable_mm_ops *mm_ops = ctx->mm_ops;
+ 	kvm_pte_t *childp = NULL;
+@@ -1221,14 +1230,17 @@ static int stage2_unmap_walker(const struct kvm_pgtable_visit_ctx *ctx,
+ int kvm_pgtable_stage2_unmap(struct kvm_pgtable *pgt, u64 addr, u64 size)
+ {
+ 	int ret;
++	struct stage2_unmap_data data = {
++		.pgt = pgt,
++	};
+ 	struct kvm_pgtable_walker walker = {
+ 		.cb	= stage2_unmap_walker,
+-		.arg	= pgt,
++		.arg	= &data,
+ 		.flags	= KVM_PGTABLE_WALK_LEAF | KVM_PGTABLE_WALK_TABLE_POST,
+ 	};
+ 
+ 	ret = kvm_pgtable_walk(pgt, addr, size, &walker);
+-	if (stage2_unmap_defer_tlb_flush(pgt))
++	if (data.flush_required)
+ 		/* Perform the deferred TLB invalidations */
+ 		kvm_tlb_flush_vmid_range(pgt->mmu, addr, size);
+ 
+
+---
+base-commit: 2d3be14a288207e28386fccef2d5eae2dde8e082
+change-id: 20261209-kvm-arm64-s2-empty-unmap-tlbi-6820fcc00235
+
+Best regards,
 -- 
-2.47.3
+Atish Patra <atishp@meta.com>
 
