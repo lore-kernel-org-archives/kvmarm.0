@@ -1,58 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.251.234.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796893180;
-	b=mT+1akKwfWR7HNtgZlLaxsEX8V0F5UstbdL7AMXT3Cdg7NG4c36I1NErryvPkF9rnq7q
-	 x3EBexeCfwyIPe1zfhXE4ACdKIIYlaJP8Nrwd5BD2RVUyWuPmZzQQeGRx7QWi+tvnxgku
-	 X9bimRtumAr593d84+XFEPIl0eGGOHGHCmu/BJTsMYy2FH+jdOge1qFL1ENPimA4QthZj
-	 h8laJs+0KsvDeKN4f9RC64zgYz7SSk/EHM5QJSJ/3bUtlX0zXbS9RydgSsHMFyLT19RyE
-	 d9yzohMfjBoy9y7VxKx3J0ioBJMXw1Mdm2UX+5abtlBbiu6VEKM3gdTil/gdGvih+4A==
+	t=1796893254;
+	b=kgGqZwHMvNIM/3z7eeRqVKYMq3haEgz7LhwJrIRexLUKKoqRKaPUBGgjgj/0emU4C+sV
+	 n+CM3GRtJ6POWjyRVQak5iLekfQyQjoqVs0wW+n0xEV9e0m9FRWgieSh6ptUV7ctDIv4P
+	 4TyRmiolyROxaNQAX1B2QiknbJiHnvZ6Nuz//3Hq8AXDhkP71dvMw7gVdNkh9L1Qje6Ct
+	 AYPDUkK3rSfHo+g9WM7GNkJNEaKXcr7GV2/4DEdSeSK+lHIi4MyXDhum22KFxNPGNyaQ0
+	 HjjKOEkvZI7NhnuOTz3Sb6TcXVdJBYkDZ4mXuEucyM1lPkOerQpY1H4Miqw6U/K5jZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796893180;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=IDauWOOxgT8IpURFehiqEYrKIbUMQg4Ek8jsBlFSYnA=;
-	b=1u3S6CUESehlrddsSlIgt4677EmRRhwWss4tT0w2zoNAeWoEOGxK+6zFZnrO4VNg4Vdv
-	 UOcprB/JvexjDHsPX2drolXo+L1k9fdRUIFUmjJW3Xy45WDYATDxIyCfemWbt9soil2sg
-	 GgFa6OcWNieiXjkVBYfmlaIMAuy+O6h7YmAZyeCMjTuBrgf1LvHe0GnMPgnxDHBM3DWuT
-	 dddl+GSDJc4fj60RTvmU2pVrkpmk4o8ZaAkmOCSE/0mdxk23Qdo+B1s9mA2IN6+fqUP9o
-	 IqvsnArTy3uy8gxqx87qrhoOdNBu9tX2bE1evJLF2v0Z0qujeCVzppkmlEW9oAZvY+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796893254;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:From:To:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date:
+	 Feedback-ID:X-SES-Outgoing;
+	bh=9T/VbXy9/x8+jJJDz+sJ2RjP8zIMoqsPbX2Gn3Abm1o=;
+	b=YSgMtTcUm+47K9LH2qCXLurDUmuMnhBSG5139s1+RD8so6mxQhwXF61AApm05olZUeb9
+	 W7QYom6wJ1OeaCoAbC7UqnBTPwZ+QAyq+E9r5UtkeTho5HZRvPOqPDERJJbIVBz1A3BLE
+	 +O/izhynOMO95dNWuRAveeC7NTmZnDkYTRBBfJkc0hxD0++l0g6ejSlkH1RWgXm4UaXjc
+	 Qet4PTBn9/dhLdgveplVotq8BeUMJLvpxUMfO8aJOkYQPTwi/oB1wom7QTjhtaWTiYHZU
+	 aRZOdQcI7ODWoqV/qzMJZvQnuQm1tnDlKm/wOwhRss1VQC9vOa6V4NZExqjP0ksSB5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XfSxFSp+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=chinamailservice.com;
+	spf=pass smtp.mailfrom=ap-northeast-1.amazonses.com;
+	dkim=pass header.d=chinamailservice.com header.i=@chinamailservice.com header.a=rsa-sha256 header.s=dhsz5z7vkfw4ydv63ebsk4cxzpnfwm3n header.b=ftKVjUW2;
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=fND3Uq1h;
+	arc=none smtp.remote-ip=23.251.234.101
+Received: from e234-101.smtp-out.ap-northeast-1.amazonses.com (e234-101.smtp-out.ap-northeast-1.amazonses.com [23.251.234.101])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5385B606A6A7;
-	Thu, 10 Dec 2026 08:59:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94A22606A31A
+	for <kvmarm@lists.linux.dev>; Thu, 10 Dec 2026 09:00:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94A22606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=chinamailservice.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ap-northeast-1.amazonses.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XfSxFSp+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C39BA1F00936;
-	Thu, 10 Dec 2026 08:59:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796893180;
-	bh=IDauWOOxgT8IpURFehiqEYrKIbUMQg4Ek8jsBlFSYnA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=XfSxFSp+IhriiF8Bbf/HGJZzZ9M/Jb6fatjO6B7Do1pu+DJ3N+7WQ3XPlP7txT7Tl
-	 jZPiQpD7IKyXyrV3qiJjBh6XKgMv91pVbEQsIc4uzdfPNzP7x+0ajTnl5lESG6wCDI
-	 438+W8t1eimwIxRcpH4YVwsG9YDabPfGW1zrH84dvUuWT9G7R1dx5U6tAuTJvIyHdT
-	 pupIgyUmxXM2rE2sLy05Jnsl+xUZpm7ZcJFBFDEEkaetQK1yt6jHd4Uu1B2ETzx5At
-	 RJ264ooEza5lOwJDQzW42kDo0A8lgA5o7SdVy1LSF8As9Uus/UosgCkTxttGYz/EUJ
-	 U8FZFL34HXQOQ==
-Message-ID: <sashiko-outbox-260603@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 14/18] KVM: arm64: selftests: Add pkvm_isolation
- host-access test
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Fuad Tabba" <fuad.tabba@linux.dev>
-Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, "Oliver Upton" <oupton@kernel.org>, "Marc
- Zyngier" <maz@kernel.org>
-In-Reply-To: <20261210083513.2257593-15-fuad.tabba@linux.dev>
-References: <20261210083513.2257593-1-fuad.tabba@linux.dev>
- <20261210083513.2257593-15-fuad.tabba@linux.dev>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=chinamailservice.com header.i=@chinamailservice.com header.a=rsa-sha256 header.s=dhsz5z7vkfw4ydv63ebsk4cxzpnfwm3n header.b=ftKVjUW2;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=fND3Uq1h
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=dhsz5z7vkfw4ydv63ebsk4cxzpnfwm3n; d=chinamailservice.com;
+	t=1796893252;
+	h=From:To:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date;
+	bh=9T/VbXy9/x8+jJJDz+sJ2RjP8zIMoqsPbX2Gn3Abm1o=;
+	b=ftKVjUW2K/h/0nEMtLwUQHNvBy6A4h7ruh+YZ7Jg2FSTlU0iBkUUsTaFvI/u1/Az
+	acHvzAPC0Qm+BHlpsk3P+a3Sz2r1SSYIHdq+tS6vYNnjGwsORzQXiRHGk1+1tPsWPxi
+	OsbvWscxVl2xTz5ejAYrLAN7QG9GUnBDwmHZaP5/2rhdRPLEb2UR3gkd+6tPKDkYDdU
+	WFao6D1s+9qg8SFfagfBSGPIXpHIjzuL7qDklEcKE/PNuwrCT3Kc5OkRhwZkNzdQlR+
+	K7e2PRXJ6r9F65AzYhMo9JFNe57k+I/JL6JMxO4muJ/x562ZoGL4bib3XciGCIhTUwF
+	XmqwPGc0MQ==
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=zh4gjftm6etwoq6afzugpky45synznly; d=amazonses.com; t=1796893252;
+	h=From:To:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date:Feedback-ID;
+	bh=9T/VbXy9/x8+jJJDz+sJ2RjP8zIMoqsPbX2Gn3Abm1o=;
+	b=fND3Uq1h04oW/7cn7nmDEt29x1uYimwzgzudUSHil8sDvp0BTkOJf2byUsWKk2GF
+	moa3bwUMr3WillwZFRJtNJtt/SpSloPQPKf44Wyu30gmkeFKGHyW/V6uMkePzfrn711
+	RGDiEPPvdhgnytD/DbZvvWzaK5omS6NmeDf1s3Vc=
+From: Customer Care <care@chinamailservice.com>
+To: kvmarm@lists.linux.dev
+Subject: =?UTF-8?Q?Scheduled_suspension_of_your_AWS_account=E2=80=8B=E2=80=8C?=
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -62,65 +65,24 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 08:59:39 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+Message-ID: <010601a25f2f1afc-7f3d80de-0bda-441a-9b24-c17729b07960-000000@ap-northeast-1.amazonses.com>
+Date: Thu, 10 Dec 2026 09:00:52 +0000
+Feedback-ID: ::1.ap-northeast-1.Ft7eluOYmSKQUkTcnI8PM+9Xat6Asi8qc1bS/8WgUkQ=:AmazonSES
+X-SES-Outgoing: 2026.12.10-23.251.234.101
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] KVM: selftests: missing ENOSYS skip in test_process_vm_readv()
---
+Hello,
 
-commit 1516118dc9565b6d589fb91bf33fbac4b64bd1c3
-Author: Fuad Tabba <fuad.tabba@linux.dev>
+An unpaid balance on your AWS account has placed it in the suspension queue=
+. The suspension takes effect on 15 December 2026.
 
-KVM: arm64: selftests: Add pkvm_isolation host-access test
+Sign in to your AWS console to settle the balance and remove the account fr=
+om suspension.
 
-This commit adds a KVM arm64 selftest exercising host accesses (read/write,
-MADV_DONTNEED, munmap, process_vm_readv, and a non-protected VM) against a
-protected VM's private memory.
+Kind regards,
+Customer Care
 
-> diff --git a/tools/testing/selftests/kvm/arm64/pkvm_isolation.c b/tools/t=
-esting/selftests/kvm/arm64/pkvm_isolation.c
-> new file mode 100644
-> index 0000000000000..f4dcfa8bbc1b9
-> --- /dev/null
-> +++ b/tools/testing/selftests/kvm/arm64/pkvm_isolation.c
-
-[ ... ]
-
-> +static void test_process_vm_readv(void)
-> +{
-> +	u64 buf[2] =3D { HOST_VAL, HOST_VAL };
-> +	struct iovec local =3D { .iov_base =3D buf, .iov_len =3D sizeof(buf) };
-> +	struct kvm_vcpu *vcpu;
-> +	struct iovec remote;
-> +	struct kvm_vm *vm;
-> +	struct ucall uc;
-> +	ssize_t ret;
-> +	int i;
-> +
-> +	vm =3D vm_create_with_data(&vcpu);
-> +	vcpu_run(vcpu);
-> +	TEST_ASSERT_EQ(get_ucall(vcpu, &uc), UCALL_SYNC);
-> +
-> +	remote =3D (struct iovec){ .iov_base =3D addr_gpa2hva(vm, DATA_GPA), .i=
-ov_len =3D sizeof(buf) };
-> +	ret =3D process_vm_readv(getpid(), &local, 1, &remote, 1, 0);
-> +	TEST_ASSERT_EQ(ret, sizeof(buf));
-
-[Severity: Low]
-Should test_process_vm_readv() skip the subtest when process_vm_readv() fai=
-ls
-with ENOSYS?
-
-process_vm_readv() is gated by CONFIG_CROSS_MEMORY_ATTACH, which is optional
-and not enabled in tools/testing/selftests/kvm/config.  When it is disabled,
-TEST_ASSERT_EQ() aborts the entire test binary and prevents the remaining
-host_np_vm_on_private subtest and ksft_finished() from running.
-
-Checking for ret =3D=3D -1 && errno =3D=3D ENOSYS, freeing the VM with
-kvm_vm_free(vm), and calling ksft_test_result_skip() with a reason string
-would let the remaining subtests finish cleanly.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210083513.2257=
-593-1-fuad.tabba@linux.dev?part=3D14
+https://us-east-2-suspension-notice-c529.s3.us-east-2.amazonaws.com/account=
+/suspension.html
+=E2=80=8B=E2=80=8B
