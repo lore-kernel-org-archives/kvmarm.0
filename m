@@ -1,76 +1,75 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796896498;
-	b=Q3jdKHRWOiwhL2mwB837s1Bi/nTDFE8phzq0s2prwaGH4lJ5Pvlo7331tXEsrO+VkQWD
-	 GV34mD8BCPQCQlAjevv3QlWJgVX3OxHMLq+n4TigiBJqZINb0AmOngsQ5J/6DBeYc1gNX
-	 h+WvVsPPjUnX+qGvBgTkI+gF/s3e2+xdGZghs7rnASWQHjODIn7IxppCwz9HnW0dLXVQD
-	 p+4dcuNMibzCt9sjA6Napx9z5l+7tM41K4vdqgJNxWuLpAy3FIwG5+LJ7zYbkBp8AiyYM
-	 j1iiUJDazC/UebMqx4TVNBtAKvLuVcHpFGWyv5XgxR0WLSptOnCxQlhbLmxfLmLivIQ==
+	t=1796896511;
+	b=ceBXD2xrQyCmYwWJVgFzm76e79sU/xSGCff6Uy1k83wUW8awbeykC+tLiHkYx2N4Y+Ph
+	 dcm5BxtWjh7Bh3rKoyBkNtqI69LUkWCr7wp9IRDIaXSQPB6j9In2/etYh6bktgJmYLrT7
+	 G+K+i+78LVfCzPjVrZZlJNXpczPmZTr0YZe0yV1Lg8qge9m84gCf89ERVbLbekFebe4A3
+	 QRGoIBW0c8zwPzCRiREuySW1c7otU4z2RrMs09C96J5oxUMCzpEoCt78Bgl5aDjkAbVHF
+	 2Ixv/+rQw1ZtOHlBQfytMsBsPgPOmL9h3URDsUzQIIqw9BAGF5KcR5JToKyfZqeSUVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796896498;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796896511;
 	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
 	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
 	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
 	 X-SA-Exim-Scanned;
-	bh=Di+1nrh+B0sMB+hmpTfaCTk0xHPmq86h18hHQ2Pive0=;
-	b=d+My6k5eERp3DmaXQs2bqNgLzZHNzE3Lgpqhxy8yK2hG/bUNNSy1Fjt9XtaJd0iNttXj
-	 C5dl4EsATB0pqJrUX/AbLY9WOwGZwlhC/CT+wB4EVNKh3hw4IetAt/+1twGYs0hH4teg9
-	 8dkZ8rSv/vS5UmSiZwB2ieZVgDesiiiCAfDyZyYk5KUlyIaLGcNypPVAgSZggoxe2GS8Y
-	 CSNggZMdx9/s2JBTd7bCW0ZGfEFdqsOwZgS8FYTlmxTURLDhS590r+Wi2uXLB5cB8bpvk
-	 prn9C4at2s+fREQLbiFjYh2/kf4Ie/KE82njx6QG+4BTgKA2iO7eTAZToRjDesVa9CA==
+	bh=RQdtoQ9bZVFJ9n6BH+Ad15Uc+TE8Wh99EZNQp0WuYOE=;
+	b=rpotpUcgGaeVeCAoMXXNpS0GOIxn9uVuKaas11/2GoqcYbnAlF7zkwSnHKSpEl8EBz0Z
+	 ptfgK+my9cxqAv/UF+vV0b/6EbVr4/N1h3JeKSlt6T+zFtH/rZjWSFh0l8vJks9ZibDV6
+	 MIgHpHHVM7MCLS6byYK/g56B9GG9cjutNPdr3GC/KcdtJ1q7pRK2KblglQhu9LF3WYEv4
+	 G+oMsESNVO0kBeQbMiP0P11YkMSm6E9aLreWVR/+KH4Y4pplZfUqo2QnSA+A1cRqpeP7e
+	 S51hrrZT7NgfOTUuw3y9fq+acdaM7iut6nCuULY9ww1R86j3B72h5RbTWlVfh5D2IbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MOf2oxCi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a2GNHiSV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BB32606A31A;
-	Thu, 10 Dec 2026 09:54:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7ABA3606A31A;
+	Thu, 10 Dec 2026 09:55:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MOf2oxCi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE74A1F0092B;
-	Thu, 10 Dec 2026 09:54:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a2GNHiSV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54E751F0092B;
+	Thu, 10 Dec 2026 09:55:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796896497;
-	bh=Di+1nrh+B0sMB+hmpTfaCTk0xHPmq86h18hHQ2Pive0=;
+	s=k20260515; t=1796896511;
+	bh=RQdtoQ9bZVFJ9n6BH+Ad15Uc+TE8Wh99EZNQp0WuYOE=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=MOf2oxCikZEA3wWi1FUrIatFqkbGD171xgB3/x8h6t0h0TuM7HMf2JXDYf0SvzMHT
-	 z81gI4GqVjXYfK94KKbk1QCYGOGmSZIpJXR961qujC+pCfJpvT1knWJt3ku0Ejq5eE
-	 Q7GTRwVADbW9oZ0o/Mumq2CvG9cO/nJP0pyXKOUUQfnQiGEhrgbKTYGEmI1BPyBR8K
-	 nwgSwoGc6cMwg5Q5D//+6eW9Xo5g+AvhOlHCVBwsbKsh4AUE+veHwksH4ggQgCdqy0
-	 JtsoxUX3Bfk0HyVFiLbU+4K+QfXy44LcshB75gabLHgEynkANMLao1uyLN3OQpQ57L
-	 QneojXBjJUJkA==
+	b=a2GNHiSVye48MeNvALdKHRwBEvm4OgfvUcs/kywY0VldgjxpsU1hv5UsiTrnD8pHH
+	 5r5XKzvIJwN3OB7VE3I4CE1s8igiCFxlE6EPXZhZkmIUfei7zSepywANWPl3e2houd
+	 nYlFt0s0LuMOo4XSIqWyoPrvUgsHyDMG0ynC5sSX95hvhg5Ef1AZnbuUCXGLu4hKpI
+	 VO3ULhRdCpSEJgghfcYOP4X5g/J39pbRYuh/1Tu7j6eykCzoTmsPTq26VRteLwwUkj
+	 3W59NTau07RQ3/lIIJlAasdhLynnoSxAet2qODJJiZbOvWmST9yTeO9tzVmimh5SS6
+	 8Ih5Ay+Y6j1AA==
 Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
 	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.98.2)
 	(envelope-from <maz@kernel.org>)
-	id 1xbarX-00000009WXy-1kYl;
-	Thu, 10 Dec 2026 09:54:55 +0000
-Date: Thu, 10 Dec 2026 09:54:54 +0000
-Message-ID: <86y09xv4sx.wl-maz@kernel.org>
+	id 1xbarl-00000009WYn-1ysg;
+	Thu, 10 Dec 2026 09:55:09 +0000
+Date: Thu, 10 Dec 2026 09:55:09 +0000
+Message-ID: <86wlphv4si.wl-maz@kernel.org>
 From: Marc Zyngier <maz@kernel.org>
-To: Lorenzo Pieralisi <lpieralisi@kernel.org>
-Cc: Zenghui Yu <yuzenghui@huawei.com>,
+To: sesame_h@qq.com
+Cc: Oliver Upton <oupton@kernel.org>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	James Morse <james.morse@arm.com>,
+	Ben Horgan <ben.horgan@arm.com>,
 	linux-arm-kernel@lists.infradead.org,
 	kvmarm@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	tglx@kernel.org,
-	radu@rendec.net,
-	sascha.bischoff@arm.com,
-	oupton@kernel.org,
-	fuad.tabba@linux.dev,
-	joey.gouly@arm.com,
-	seiden@linux.ibm.com,
-	suzuki.poulose@arm.com,
-	wangzhigang17@huawei.com
-Subject: Re: [PATCH v3 2/2] irqchip/gic-v5: Replace the dead linear IST ID cap with a build-time check
-In-Reply-To: <axptcp8LWUyysHLs@red-moon>
-References: <20261208130904.643-1-yuzenghui@huawei.com>
-	<20261208130904.643-3-yuzenghui@huawei.com>
-	<axk42VnJmO_C7KY4@red-moon>
-	<7a9e2b7a-9539-29be-7d51-41f0431b613f@huawei.com>
-	<axptcp8LWUyysHLs@red-moon>
+	Minhang Zhang <zhangminhang@kylinos.cn>,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v3 2/3] KVM: arm64: Save/Restore guest DISR_EL1 whenever the host has RAS
+In-Reply-To: <20261209-kvmarm-resend-v2-20261208-v3-2-ff55f7fc1709@qq.com>
+References: <20261209-kvmarm-resend-v2-20261208-v3-0-ff55f7fc1709@qq.com>
+	<20261209-kvmarm-resend-v2-20261208-v3-2-ff55f7fc1709@qq.com>
 User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
  FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
  (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
@@ -85,81 +84,93 @@ Precedence: list
 MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
 Content-Type: text/plain; charset=US-ASCII
 X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: lpieralisi@kernel.org, yuzenghui@huawei.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, linux-kernel@vger.kernel.org, tglx@kernel.org, radu@rendec.net, sascha.bischoff@arm.com, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, wangzhigang17@huawei.com
+X-SA-Exim-Rcpt-To: sesame_h@qq.com, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, james.morse@arm.com, ben.horgan@arm.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, zhangminhang@kylinos.cn, stable@vger.kernel.org
 X-SA-Exim-Mail-From: maz@kernel.org
 X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-On Thu, 10 Dec 2026 09:14:26 +0000,
-Lorenzo Pieralisi <lpieralisi@kernel.org> wrote:
+On Wed, 09 Dec 2026 06:10:17 +0000,
+Minhang Zhang via B4 Relay <devnull+sesame_h.qq.com@kernel.org> wrote:
 > 
-> On Thu, Dec 10, 2026 at 03:40:56PM +0800, Zenghui Yu wrote:
-> > Hi Lorenzo,
-> > 
-> > On 2026/12/9 19:17, Lorenzo Pieralisi wrote:
-> > > On Tue, Dec 08, 2026 at 09:09:04PM +0800, Zenghui Yu wrote:
-> > > > @@ -15,11 +14,22 @@
-> > > >  #include <linux/irqchip/arm-gic-v5.h>
-> > > >  
-> > > >  /*
-> > > > - * Hardcoded ID_BITS limit for systems supporting only a 1-level IST
-> > > > - * table. Systems supporting only a 1-level IST table aren't expected
-> > > > - * to require more than 2^12 LPIs. Tweak as required.
-> > > > + * On hardware that only supports a 1-level IST, gicv5_irs_init_ist() asks for
-> > > > + * at most max(LPI_ID_BITS_LINEAR, MIN_LPI_ID_BITS) LPI ID bits.
-> > > > + * LPI_ID_BITS_LINEAR is the hardcoded LPI_ID_BITS limit for such systems, which
-> > > > + * aren't expected to require more than 2^12 LPIs. MIN_LPI_ID_BITS is at most 14
-> > > 
-> > > You should not mentioned 2^12 because you are making the check generic on the
-> > > macro value right ?
-> > > 
-> > > > + * as per the architecture, so currently the table is at most 256KB (with
-> > > 
-> > > Remove "currently" and I think you should also remove "at most 256KB" because
-> > > that depends on the static defined value.
-> > > 
-> > > The current values belong to the commit log, the comment is there to stay
-> > > and should be clear independently.
-> > > 
-> > > Make it generic and explain the reasoning behind it, that's it.
-> > > 
-> > > > + * 16-byte ISTEs).
-> > > > + *
-> > > > + * On hardware with 2-level IST support, it uses a linear table only when the
-> > > 
-> > > s/it uses/the driver opts into/
-> > > 
-> > > > + * whole ID space fits in one L2 table. The table is then at most 64KB.
-> > > 
-> > > "which is smaller than the size required in the linear table worst case scenario
-> > > outline above".
-> > 
-> > Do you suggest something like:
-> > 
-> > /*
-> >  * On hardware that only supports a 1-level IST, gicv5_irs_init_ist() asks for
-> >  * at most max(LPI_ID_BITS_LINEAR, MIN_LPI_ID_BITS) LPI ID bits.
-> >  * LPI_ID_BITS_LINEAR is the default LPI_ID_BITS for such systems, which aren't
-> >  * expected to require too many LPIs. MIN_LPI_ID_BITS is at most 14 as per the
-> >  * architecture.
+> From: Minhang Zhang <zhangminhang@kylinos.cn>
 > 
-> Replace:
+> __sysreg_save_el2_return_state() and __sysreg_restore_el2_return_state()
+> gate the save/restore of VDISR_EL2 on ARM64_HAS_RAS_EXTN. That capability
+> is only registered when CONFIG_ARM64_RAS_EXTN is enabled. However,
+> HCR_EL2.AMO is part of HCR_GUEST_FLAGS and is set independently of that
+> configuration option. With AMO set, guest accesses to DISR_EL1 are
+> redirected to VDISR_EL2 on a RAS-capable host.
 > 
-> "LPI_ID_BITS_LINEAR is the default LPI_ID_BITS for such systems, which aren't
-> expected to require too many LPIs."
+> On such a host built with CONFIG_ARM64_RAS_EXTN=n, KVM skips saving and
+> restoring VDISR_EL2 when switching guest contexts. A value left by one
+> vCPU can therefore be observed by a subsequently scheduled vCPU on the
+> same physical CPU, including one from another VM. The guest's own
+> DISR_EL1 state is also not preserved correctly.
 > 
-> With:
+> Use the host's sanitised ID_AA64PFR0_EL1.RAS field to decide whether to
+> save and restore VDISR_EL2, independently of CONFIG_ARM64_RAS_EXTN.
+> Introduce host_has_ras() and use it in both paths and ctxt_has_ras().
+> Both VHE and nVHE read id_aa64pfr0_el1_sys_val, the copy of the
+> sanitised ID register populated at KVM init time: VHE cannot call
+> read_sanitised_ftr_reg() from the world-switch path, as the cpufeature
+> lookup is neither cheap nor safe to instrument while running with the
+> KVM EL2 vector installed. Populate the copy in the common kvm_arm_init()
+> path so that it is also filled in VHE builds, where init_hyp_mode() is
+> skipped.
 > 
-> "LPI_ID_BITS_LINEAR represents the default number of LPI bits for such systems
-> and it is set as a compile time constant that can be tweaked if needed."
+> Fixes: c773ae2b3476 ("KVM: arm64: Save/Restore guest DISR_EL1")
+> Signed-off-by: Minhang Zhang <zhangminhang@kylinos.cn>
+> Cc: stable@vger.kernel.org
+> ---
+>  arch/arm64/kvm/arm.c                       | 10 +++++++++-
+>  arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h | 25 ++++++++++++++++++++++---
+>  2 files changed, 31 insertions(+), 4 deletions(-)
+> 
+> diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
+> index a148e80d0aef..fc7ae86ca394 100644
+> --- a/arch/arm64/kvm/arm.c
+> +++ b/arch/arm64/kvm/arm.c
+> @@ -2835,7 +2835,6 @@ static u64 get_hyp_id_aa64pfr0_el1(void)
+>  
+>  static void kvm_hyp_init_symbols(void)
+>  {
+> -	kvm_nvhe_sym(id_aa64pfr0_el1_sys_val) = get_hyp_id_aa64pfr0_el1();
+>  	kvm_nvhe_sym(id_aa64pfr1_el1_sys_val) = read_sanitised_ftr_reg(SYS_ID_AA64PFR1_EL1);
+>  	kvm_nvhe_sym(id_aa64pfr2_el1_sys_val) = read_sanitised_ftr_reg(SYS_ID_AA64PFR2_EL1);
+>  	kvm_nvhe_sym(id_aa64isar0_el1_sys_val) = read_sanitised_ftr_reg(SYS_ID_AA64ISAR0_EL1);
+> @@ -3299,6 +3298,15 @@ static __init int kvm_arm_init(void)
+>  		return err;
+>  	}
+>  
+> +	/*
+> +	 * Populate the sanitised ID_AA64PFR0_EL1 copy for hyp code. Unlike
+> +	 * the rest of kvm_hyp_init_symbols(), this copy is also read by VHE
+> +	 * hyp code (host_has_ras()), so it must be filled in the common
+> +	 * path: init_hyp_mode() only runs when the kernel itself is not at
+> +	 * EL2.
+> +	 */
+> +	kvm_nvhe_sym(id_aa64pfr0_el1_sys_val) = get_hyp_id_aa64pfr0_el1();
+> +
+>  	if (!in_hyp_mode) {
+>  		err = init_hyp_mode();
+>  		if (err)
+> diff --git a/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h b/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
+> index 4a008c8a696b..3f3bc0af09d6 100644
+> --- a/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
+> +++ b/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
+> @@ -117,11 +117,30 @@ static inline bool ctxt_has_s1poe(struct kvm_cpu_context *ctxt)
+>  	return kvm_has_s1poe(kern_hyp_va(vcpu->kvm));
+>  }
+>  
+> +/*
+> + * Whether the host implements RAS is a property of the hardware, not of
+> + * CONFIG_ARM64_RAS_EXTN: ARM64_HAS_RAS_EXTN is only registered when that
+> + * config is enabled, yet HCR_EL2.AMO is set unconditionally, so VDISR_EL2
+> + * must be saved and restored whenever the host implements RAS.
 
-Absolutely NOT.
-
-The moment you say this, you'll get an avalanche of AI-kiddies adding
-random config options for that purpose, or bump it up for no reason.
-This is a *reasonable* value, and that's all there is to say.
-
-I really wish we'd stop bickering about this sort of stuff and get
-this patch merged instead.
+VDISR_EL2 should be *discarded*, not preserved, if the guest can't
+observe FEAT_RAS being implemented. To the guest, there is no
+expectations that DISR_EL1 actually exists, and the fact that we can't
+even trap that is yet another architecture bug.
 
 Thanks,
 
