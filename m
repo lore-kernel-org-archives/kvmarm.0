@@ -1,61 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.154
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.88
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796898438;
-	b=0Z5LGMqiE6iFHl4E65UzqaXHj2s+PZBUD6DtBd3MoMQihf5t686Eyz8vmNNIZ01dc+BU
-	 2xQgElTDamCuY8MmzKW+Vsr+pl68bzZVeuoEb5ccW4F0oBvlwYIPedMzI1Ri8Pzay4ZGO
-	 vCCnuRZyQNRMow6o3GBx22ZoKdmjRqJTgcWvcCVfHB5rhyYWKeRULt7/c7bHLOIELJda3
-	 vyFAlACTHTL4HpsFSCEuvN8Gl2DlGhgo8RCnm7bFYPNnYd7w2oGyEk+gynaN7RWjOMFis
-	 ZxU99G2gKHruUkAETMnoNRkKClDPtt1/hHAJFTUd8pmoAQGcekHtinNoGZfIt8PJS8w==
+	t=1796898666;
+	b=rHsPXjd+bKbj04Fwu3lMl+0UHOzK2z7kbbcip0TBvfEhb5TfGSoVNvg3btpvQmbkmco7
+	 WukA5G1lMRlZLo+06h+3wgK+ce+5ppCXCBPObXOvyiSoj5z+uP+KK0y/2l31KoPJD0bPE
+	 RYYiBRw5jNtnG9QJyXFntWkaeHalCCrRPOjO1rxU9uOoZHEux26eMXJ4V+rcnYbN3o6Gh
+	 +FT1aXZ07dHWtAL1yLSZgRaKocteES+SfV6YlwEcCUIH2BcNFshKvDFfy7aU2ORAMyEP9
+	 28j1717pALf77qVx5VhHd5i0iisORj+8Msz234cuXeanp0qCt5u+LUoovv3y8iIJ5HA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796898438;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796898666;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:Received:X-Gm-Message-State:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:
 	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
 	 Content-Type;
-	bh=s8GDZAzUsqPYG88ja+fLOAZyqbEyrIV9Nk2RzciU6gY=;
-	b=ClEcEJXNcupZK6VSZ42rk63h0LLqWC7ZmTUZF/2dlAWjkyrsdT9A0AX3SOTWUjdrn9GG
-	 Sgbirjz58nly7OAtVjMB9dVzMiLAWI0/SXXx3QPslDzxFmfAPbYROjH4Pg2DQyG4rDNMT
-	 E7uBEr91NzqpPI8uylve6XIUkvhwsizJ10Kww1IaXonFL3JxHGWXRsTscdyGH1/5et0Mz
-	 st0KVRqWjrz4dxbSa391jhuoDhDxTtG+pa5G1k1bjo5QZl1F/Lm7D0pn9ZuL0Z59663Oe
-	 c9Fs5eiptWmj2LnTaAoN9sUeAve18TZldnKFWbwpJPHW9n8TrXeAiMG+ps2KmN6bJ3w==
+	bh=Ub/EQU2evO5nL+Kxh4XihEREZH4/p2GOPy9CN71jHnk=;
+	b=fLkd7NYMAzuGc6seVIxH3CGNdW9VI62QaroACBkEftbBgvzcDeOtWUfVxnRdMy1sVt1a
+	 zyoiF9r0DTAGU1DqPbHGWU+ORD+G/A0entZuQGNAuQq75lBqQyUXOqySMP5AB+uJSBAoH
+	 dj68Nu07hXJbm0lzXw+hAI/AjGMylAAe65EtOAL+zvlmA4RLojP1EtmNVyFBgiPd0TNB2
+	 E7U4xDmwKlX4sN9ixX+36IiKe4wITn7vr3AnL3zyGYQKJZh3nN0u0qoR0mxwSdysmTmje
+	 oCuODYDbrmedg+GxPg5PZE42bBllFqtM6IJ2ueREWellsSYvy2uPy+f3sotiO8NKjfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="pHAkJc0/";
-	arc=none smtp.remote-ip=95.215.58.154
-Received: from mta1.migadu.com (out-154.mta1.migadu.com [95.215.58.154])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=S7y7y7sT;
+	arc=none smtp.remote-ip=91.218.175.88
+Received: from mta0.migadu.com (out-88.mta0.migadu.com [91.218.175.88])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 153A2606A31A
-	for <kvmarm@lists.linux.dev>; Thu, 10 Dec 2026 10:27:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 153A2606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E237C606A329
+	for <kvmarm@lists.linux.dev>; Thu, 10 Dec 2026 10:31:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E237C606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pHAkJc0/
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=S7y7y7sT
 X-Envelope-To: kvmarm@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=s8GDZAzUsqPYG88ja+fLOAZyqbEyrIV9Nk2RzciU6gY=;
+DKIM-Signature: a=rsa-sha256; bh=Ub/EQU2evO5nL+Kxh4XihEREZH4/p2GOPy9CN71jHnk=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796898436; v=1; x=1797503236;
- b=pHAkJc0/YalhbCqHObp43xoorwdGr294WCCRXHjSPjfmTQG3BDwuju365lR/CdAXkIT0jNGB
- OtHtrIBif9Qi0ga1zErKh4KW3sqWb5FsgUIvph2hM/IsVlEE9CvfJAtJT9gBk1WFee4A7dxjFaY
- V0u8kTyKf6B98o9rGoHfUlkw=
+ t=1796898664; v=1; x=1797503464;
+ b=S7y7y7sTU1hSYBCcYhTHSNNtg+ThwUyM4bBzwN7B3pao5EMcl9hUfc6w3Wrh3TL3/9vOoZUD
+ mTpsb8b7WWMyZECrwZFIrQaWagyuLrvsz94qatBwR2vpF+AJQHKmobJmgrcwjchW8WxmEudrajS
+ 0dwpZhlkPcIGtzyMo8PDtcxs=
 X-Envelope-To: kvmarm@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id de235a11eb957826;
-	Thu, 10 Dec 2026 10:27:16 +0000
-X-Mizu-Trace-ID: de235a11eb957826
+Received: by smtp.migadu.com with ESMTPS id 4972ab6f3eb2452e;
+	Thu, 10 Dec 2026 10:31:03 +0000
+X-Mizu-Trace-ID: 4972ab6f3eb2452e
 X-Migadu-Flow: FLOW_OUT
-Received: by mail-lf1-f42.google.com with SMTP id 2adb3069b0e04-5c00d7ac49dso5486e87.1
-        for <kvmarm@lists.linux.dev>; Thu, 10 Dec 2026 02:27:12 -0800 (PST)
-X-Gm-Message-State: AB4q+uF+0H+3YW1dOpUrfE1Tk7o4+deKEP5T618lqlsu00DxvnS5fxKB
-	cv+KkxJ/O9FP3cW72Tm32mstuYw2/dgP4cUaJgf72VpN50WhkprFeSbGzUHuTay0e4rEWMa1XXk
-	muun7c2yNGQHOZKjUITdOC6vjfqO0QHhlgqKRMHaT
-X-Received: by 2002:a05:6512:a8a:b0:5c3:858a:6fcc with SMTP id
- 2adb3069b0e04-5c4e997f034mr66581e87.29.1796898431067; Thu, 10 Dec 2026
- 02:27:11 -0800 (PST)
+Received: by mail-lf1-f41.google.com with SMTP id 2adb3069b0e04-5c344fc3e3aso9232e87.0
+        for <kvmarm@lists.linux.dev>; Thu, 10 Dec 2026 02:31:03 -0800 (PST)
+X-Gm-Message-State: AB4q+uF7u5W3Fvg8OiBoYBjOidrnS+4be2IAHJQZVkbKE8Hq3vlRPpyw
+	uRbVCKDfHRNz8rzB/nXFAaeNGdmbikF+lMsZoX9TmuSOaDn/+dGFj0e66xGXQe/b23PqZL4ZI9H
+	MjxEFkc4cJchWZw7tVfV37enjsqxR1rVBzZ2LrmQe
+X-Received: by 2002:a05:6512:3e07:b0:5bf:c3e1:532b with SMTP id
+ 2adb3069b0e04-5c472a599bcmr91505e87.5.1796898662781; Thu, 10 Dec 2026
+ 02:31:02 -0800 (PST)
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -66,56 +66,27 @@ List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 References: <20261210083513.2257593-1-fuad.tabba@linux.dev>
- <20261210083513.2257593-12-fuad.tabba@linux.dev> <sashiko-outbox-260598@kernel.org>
-In-Reply-To: <sashiko-outbox-260598@kernel.org>
+ <20261210083513.2257593-15-fuad.tabba@linux.dev> <sashiko-outbox-260603@kernel.org>
+In-Reply-To: <sashiko-outbox-260603@kernel.org>
 From: Fuad Tabba <fuad.tabba@linux.dev>
-Date: Thu, 10 Dec 2026 10:26:34 +0000
-X-Gmail-Original-Message-ID: <CA+EHjTzBi7tAPd0dakT0YzFAkAvhkN6XwkVzYmRTfZnRP4s-jA@mail.gmail.com>
-X-Gm-Features: Aa3M54o7Bdcni7EhB9G_HW2GEZUyu9PCY1EtfEnJsE-GsliA9tVzdEfBRTw-mV0
-Message-ID: <CA+EHjTzBi7tAPd0dakT0YzFAkAvhkN6XwkVzYmRTfZnRP4s-jA@mail.gmail.com>
-Subject: Re: [PATCH v3 11/18] KVM: arm64: selftests: Add pkvm_id_regs register
- and trap test
+Date: Thu, 10 Dec 2026 10:30:26 +0000
+X-Gmail-Original-Message-ID: <CA+EHjTyETvFqV3VgAM+EYwq85njfGiG2f0CfuvM4NWuTc30_bQ@mail.gmail.com>
+X-Gm-Features: Aa3M54rCI49NSt-1OUL2BOc32BriMY5Hlp0qZUx5F2-bVsR4XC5o0op_aETLGIE
+Message-ID: <CA+EHjTyETvFqV3VgAM+EYwq85njfGiG2f0CfuvM4NWuTc30_bQ@mail.gmail.com>
+Subject: Re: [PATCH v3 14/18] KVM: arm64: selftests: Add pkvm_isolation
+ host-access test
 To: sashiko-reviews@lists.linux.dev
 Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, 
 	Oliver Upton <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>
 Content-Type: text/plain; charset="UTF-8"
 
-On Thu, 10 Dec 2026 at 08:57, <sashiko-bot@kernel.org> wrote:
-[...]
-> [Severity: Medium]
-> Can this assertion fail on pre-FEAT_FGT CPUs running pKVM?
-
-Right, without FEAT_FGT the read might not trap, and then reads 0.
-
+On Thu, 10 Dec 2026 at 08:59, <sashiko-bot@kernel.org> wrote:
 [...]
 > [Severity: Low]
-> This rests on an ARM64 architecture detail that could not be confirmed from
-> the kernel source: can DBGBCR0_EL1, DBGWCR0_EL1, DBGBVR0_EL1, or DBGWVR0_EL1
-> read back any bit differently from DBGBCR_VAL, DBGWCR_VAL, addr, or
-> addr & ~7UL (such as RES1, RAO, RAZ/WI, or unimplemented bits)?
+> Should test_process_vm_readv() skip the subtest when process_vm_readv() fails
+> with ENOSYS?
 
-Yes, LBN reads as UNKNOWN in DBGBCR and DBGWCR when the breakpoint or
-watchpoint isn't linked.
-
-[...]
-> [Severity: Low]
-> Does SYS_ICC_SRE_EL1 actually trap to EL2 on all hosts?
-
-No, not without GICv2 compatibility on the host. The comment is wrong there.
-
-[...]
-> This also rests on an ARM64 architecture detail that could not be confirmed
-> from the kernel source: with ICC_SRE_EL2.Enable == 1 and ICH_HCR_EL2.En ==
-> 1, can an untrapped EL1 read of SYS_ICC_SRE_EL1 return DIB or DFB as 0?
-
-Yes, where the GIC supports interrupt bypass.
-
-[...]
-> [Severity: Low]
-> Can this equality check fail on newer CPUs whose ID_AA64ZFR0_EL1 fields
-> exceed pKVM's caps?
-
-Yes, it can.
+Yes, the test fails without CONFIG_CROSS_MEMORY_ATTACH.
 
 Cheers,
 /fuad
