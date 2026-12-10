@@ -1,62 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.193
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917094;
-	b=v9wr7FPhQMB8TJwNF0w57ZaffPax/SsFjNIR/NhODd3Y7LA/NnOgF1l5J70UFCORuMal
-	 wtcAeMYTzzvlDe2coXJ29zD115mlgy3StVap6xOw7btxkWOriJ80ND+3qCm95avlE365z
-	 DDUgFbV7dkcB7189wgsLlajkVTWve7UwMjhEyPt4QneZ5eYpq2VOsACIKsvD/ky87X5aa
-	 DMXXiSarYoUAIeYmcWWyS+YpYKEzq6t92KSX/CuKh7TQOdWuulChVDsxNkHbQ1K20uOA7
-	 n33eipsIYvota2GFI+akn3V2qtpC5HQ3UdWt/H8mlvMQTu5cV8cgSuuidqw2odEsjiQ==
+	t=1796919014;
+	b=A7NovxO/BwFt6e04FgQLJgTPd2FVSL+5faafVMqwYrYjcoZufEEnnbTn6adjSJ1hwWCC
+	 xPOjzk891/dUxiHlcW6f76JNM16/lD5u5v28KAW/c2h0dwg1g+tTpv6x5h3j2fi+IkhKP
+	 X9hDAUobXc1QqXuvhebeg+dNUlUDFJUbz8MJA9+I/r/h37nuJ/0RDXSrv391cXxG31m1e
+	 0bTKUK59oy6qsq05k5tJZLkd51CuNN1JJWxsgA5E/s2VDd2SzvFqk+nJXqrGD71J+/EZB
+	 rvtmHW2m0Ux5SqASfL3b8E4AR2V3Ccod350zWsEcC/2LDXzO9BkqCqCRFGrnHLfhxIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917094;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=ps2EKE9dr6anmWEvbvgLkatjIfKu5MZ98nF6+z/h6ds=;
-	b=o6J9G8fBgAKIer8WnxNrb2IRx/IQ/VNdNtn/k2PjFkK6yuOCUDcnqDvTSA14TJctxfCx
-	 qTODO7whgKmQt8hWBNVMvM+r6aRRRDBzx7AclqwyF5s69ihuao2qXNosIN9hSom+qT6ea
-	 iO9+cir/q8HtemfpuBKGn9mgHCDkMPXDABcS2/dz4EP/MOsdUeQEj3Tjt7KyYIyt69DDJ
-	 FtFY7Ssw7BECyQfu6yjk/PILrsUsnhDzgeJdDd85GEPxaVdXaowZYSPRmK1jQYmjjIspO
-	 yugt/yLLM8MLhrG/2fuKOoUEJYWD6u8ZtbI7axZoACTLnNE0wg3ju5NaFLikj4ThQmA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796919014;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=e6LhQZNZhNWDf722fZCC8UPcrYeGr9NW8VlWDkYXMkE=;
+	b=b/Nqxd46UDyfuPGbvqeSTsD2ijBtC3+VzUWnTNwNABryz1u2cGflzeWEPzaLrstYEG6S
+	 sEUMeG4eGvQ0YN5+hywUSawVywXWtagu/y2M4A/x5EtwMmgv49BOUyCBV+DRMu+plxKIZ
+	 C81dOuSjoM1+9nh+CqD8yfS9BZSXO8c6sEXAr0x9j4+U7XvDxqVpfRS1Jy0CMIu9YL9QX
+	 mg5z3FpQ4qLhC/SefsfqQX39nEMPiPAUAq4SSA7taGrd0m2S6iERhWPoDibN94Z6nPgcz
+	 vpZbw0wqwW7/6ryq7Pj7vWN8xbTnbFikFA9nRpPiGvAvMAXkNtxF9l5LqMNpYOCa5Eg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Yz6X6qt+;
-	arc=none smtp.remote-ip=91.218.175.193
-Received: from mta0.migadu.com (out-193.mta0.migadu.com [91.218.175.193])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 122A7606A31D
-	for <kvmarm@lists.linux.dev>; Thu, 10 Dec 2026 15:38:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 122A7606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=AjPuFhmq;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B4AD0606A31D;
+	Thu, 10 Dec 2026 16:10:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4AD0606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Yz6X6qt+
-X-Envelope-To: kvmarm@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=lmxu63FWp3XPAHXwXGVodKkeBBNWXr3e8+BiSZ9o540=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796917091; v=1; x=1797521891;
- b=Yz6X6qt+nS8ZE9sWyLr1jkgngo0Hbz7KfX4zVKCm9SZQQ/uNSV5y3wX2Jhk5cES3yT5RbDS/
- rlNTuxOAdwMWvj14nLYKXvD28CwW4uzdHQ5IGNJf3X4fdvWvugG1W0l9Z6wBms40DsdRrFqh3hk
- zhY6LS8ZIq4qCS7eN5T8EEtk=
-X-Envelope-To: kvmarm@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 2067fe4ca766bccc;
-	Thu, 10 Dec 2026 15:38:09 +0000
-X-Mizu-Trace-ID: 2067fe4ca766bccc
-X-Migadu-Flow: FLOW_OUT
-Received: by mail-lf1-f54.google.com with SMTP id 2adb3069b0e04-5c35549daeaso9414e87.0
-        for <kvmarm@lists.linux.dev>; Thu, 10 Dec 2026 07:38:09 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHe23S5cz8JO4Kb2IM9Z9zBoTFYM1M5rZqeVBert57ALIKhk7avng7E1jpOI+IxR2uBSXpJlLg=@lists.linux.dev
-X-Gm-Message-State: AB4q+uEy2h4EjdxSBNuwIpVuKxAEWZ5CSBMkXR2Vj7m8h1SyodsVZvRC
-	Uc+Wpb491ORLXp3S0U/SyP/bWS/0f+p0c+8H+0GISXG+FiaO1ym+dqRzFU4n04vf7IEXf3qol4x
-	BFNiv0lbrdJJ7wxWvf2H2BsnksmO+SmdzbuK5P3mb
-X-Received: by 2002:a05:6512:a8a:b0:5c3:858a:6fcc with SMTP id
- 2adb3069b0e04-5c4e997f034mr95003e87.29.1796917088767; Thu, 10 Dec 2026
- 07:38:08 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=AjPuFhmq
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 16F5B1476;
+	Thu, 10 Dec 2026 08:10:09 -0800 (PST)
+Received: from [10.0.130.28] (Suzukis-MBP.cambridge.arm.com [10.0.130.28])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 831AC3F632;
+	Thu, 10 Dec 2026 08:10:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796919011; bh=cxeSjybCneCAh+nm/4ko74xn66BbEa5RUNp87ivKo9I=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=AjPuFhmqeM2RISvPquETRWAYVka14jZhfAsdcj5Qhhm/TS/A/+pn40TgxvjFzx4GU
+	 bT6F/RlgAd6TbCHYj0TZw40Xz8/5jd0E88x12ntu4pgqDIedc6Wc7rMlJgnE8CkIJS
+	 kzQFi/BN/OKQWOnStL+dwzcBBfUSBtcMGZxw5IcQ=
+Message-ID: <37432847-bd49-4271-a8aa-b72b25c00a4e@arm.com>
+Date: Thu, 10 Dec 2026 16:10:09 +0000
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -66,48 +53,141 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207142851.3709151-1-justin.he@arm.com> <20261207142851.3709151-4-justin.he@arm.com>
-In-Reply-To: <20261207142851.3709151-4-justin.he@arm.com>
-From: Fuad Tabba <fuad.tabba@linux.dev>
-Date: Thu, 10 Dec 2026 15:37:32 +0000
-X-Gmail-Original-Message-ID: <CA+EHjTxV0WpkBaaTCQ1Smbhx=m31Eu=dhQ1pVJhCFY0vnXPRmg@mail.gmail.com>
-X-Gm-Features: Aa3M54peUTKjEVvCo3OOdci8NIObjUJo_GVUAUCRWpEjbfRLEKKRhyva5oWVVPk
-Message-ID: <CA+EHjTxV0WpkBaaTCQ1Smbhx=m31Eu=dhQ1pVJhCFY0vnXPRmg@mail.gmail.com>
-Subject: Re: [PATCH v4 3/3] KVM: selftests: arm64: Test pre-first-run
- KVM_PRE_FAULT_MEMORY and KVM_SET_VCPU_EVENTS
-To: Jia He <justin.he@arm.com>
-Cc: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, nd@arm.com, 
-	Joey Gouly <joey.gouly@arm.com>, Steffen Eiden <seiden@linux.ibm.com>, 
-	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
-	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, Paolo Bonzini <pbonzini@redhat.com>, 
-	Sean Christopherson <seanjc@google.com>, Shuah Khan <shuah@kernel.org>, 
-	Sascha Bischoff <Sascha.Bischoff@arm.com>, Lorenzo Stoakes <ljs@kernel.org>, Dan Carpenter <dan@pereq.eu>, 
-	Yao Yuan <yaoyuan@linux.alibaba.com>, Wei-Lin Chang <weilin.chang@arm.com>, 
-	linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, kvm@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7 05/11] KVM: arm64: CCA: Add Realm RTT mapping and
+ invalidation helpers
+Content-Language: en-GB
+To: sashiko-reviews@lists.linux.dev, Steven Price <steven.price@arm.com>,
+ kvm@vger.kernel.org, kvmarm@lists.linux.dev
+Cc: Oliver Upton <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>
+References: <20261210110722.31693-1-steven.price@arm.com>
+ <20261210110722.31693-6-steven.price@arm.com>
+ <sashiko-outbox-260910@kernel.org>
+From: Suzuki K Poulose <suzuki.poulose@arm.com>
+In-Reply-To: <sashiko-outbox-260910@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hi Jia,
+On 10/12/2026 11:30, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] KVM: arm64: undelegate_range_desc() does not pin pages or
+>    retry on failure
+> - [Low] KVM: arm64: question on RMI_ERROR_RTT handling in
+>    realm_create_rtt_levels()
+> --
+> 
+> commit f92fcb86c7bc271e2ccca23700313a3b3e8e992f
+> Author: Steven Price <steven.price@arm.com>
+> 
+> KVM: arm64: CCA: Add Realm RTT mapping and invalidation helpers
+> 
+> This commit adds RMI RTT creation and stage-2 unmap helpers for CCA Realms,
+> and moves rmi_addr_block_size_to_bytes() to include/linux/arm-rmi-cmds.h so
+> KVM can share it with the RMM driver.
+> 
+>> diff --git a/arch/arm64/kvm/rmi.c b/arch/arm64/kvm/rmi.c
+>> index e20d71f5553f3..1f83b8390b280 100644
+>> --- a/arch/arm64/kvm/rmi.c
+>> +++ b/arch/arm64/kvm/rmi.c
+>> @@ -16,6 +16,332 @@ u32 kvm_rmm_ipa_limit(void)
+> 
+> [ ... ]
+> 
+>> +static int realm_create_rtt_levels(struct realm *realm, unsigned long ipa,
+>> +				   int level, int max_level,
+>> +				   struct kvm_mmu_memory_cache *mc)
+>> +{
+>> +	long result;
+>> +	phys_addr_t rtt = PHYS_ADDR_MAX;
+>> +	int ret = 0;
+>> +
+>> +	while (level++ < max_level) {
+>> +		if (rtt == PHYS_ADDR_MAX)
+>> +			rtt = alloc_rtt(mc);
+>> +		if (rtt == PHYS_ADDR_MAX)
+>> +			return -ENOMEM;
+>> +
+>> +		result = realm_rtt_create(realm, ipa, level, rtt);
+>> +		if (result < 0) {
+>> +			ret = result;
+>> +			break;
+>> +		}
+>> +
+>> +		if (RMI_RESULT_STATUS(result) == RMI_ERROR_RTT &&
+>> +		    RMI_RESULT_DATA_LEVEL(result) == level - 1) {
+>> +			/* The RTT already exists, reuse the granule at the next level. */
+>> +			continue;
+>> +		}
+> 
+> [Severity: Low]
+> This question rests on an RMM architectural detail that could not be confirmed
+> from the kernel source: can SMC_RMI_RTT_CREATE at level return RMI_ERROR_RTT
+> with RMI_RESULT_DATA_LEVEL(result) == level - 1 for any RTTE state at
+> level - 1 other than a table entry?
 
-On Mon, 07 Dec 2026 14:28:51 +0000, Jia He <justin.he@arm.com> wrote:
-[...]
-> 2. Pre-first-run KVM_SET_VCPU_EVENTS: all-zero events do not trigger
->    early init, while SEA injection with NV_frac=0 and RAS hidden masks
->    HCR_EL2.{NV,TEA} RES0, commits the SEA to EL1, and runs the EL1
->    handler on the first KVM_RUN.
+No. For RTT_CREATE, the only reason why it would fail at the parent
+level is because there is an RTT already. If there was any other
+entry, (invalid or valid), the table would be unfolded to the next
+level with the new RTT installed.
 
-With the change suggested for patch 1, could you also add a case that
-injects an SEA into a 32-bit EL1 vCPU before its first run?
 
-Maybe you could also add a case that calls KVM_PRE_FAULT_MEMORY with a
-signal pending, for the -EINTR path from patch 2? pre_fault() retries on
-EINTR today.
+> 
+> If so, realm_create_rtt_levels() skips creation, frees the unused granule, and
+> returns 0.  Both realm_unmap_shared_range() and realm_unmap_private_range()
+> then set next_addr = addr and retry the unmap without a retry bound, which
+> would spin indefinitely while holding write_lock(&kvm->mmu_lock).
+> 
+> [ ... ]
+> 
+>> +static void realm_unmap_private_range(struct kvm *kvm, unsigned long start,
+>> +				      unsigned long end, bool may_block,
+>> +				      struct kvm_mmu_memory_cache *mc)
+>> +{
+>> +	struct realm *realm = &kvm->arch.realm;
+>> +	unsigned long next_addr, addr;
+>> +	bool try_topup = may_block;
+>> +	long ret;
+>> +
+>> +	for (addr = start; addr < end; addr = next_addr) {
+>> +		unsigned long out_range;
+>> +		unsigned long flags = RMI_ADDR_TYPE_SINGLE;
+>> +		/* TODO: Optimise using RMI_ADDR_TYPE_LIST */
+>> +
+>> +		ret = rmi_rtt_data_unmap(realm->rd_phys, addr, end, flags, 0,
+>> +					 &next_addr, &out_range, NULL);
+>> +		if (WARN_ON(ret < 0))
+>> +			return;
+>> +
+>> +		switch (RMI_RESULT_STATUS(ret)) {
+>> +		case RMI_SUCCESS:
+>> +			ret = undelegate_range_desc(out_range);
+>> +			WARN_ON(ret);
+>> +			break;
+> 
+> [Severity: Medium]
+> Does this leave still-delegated pages unpinned when undelegate_range_desc()
+> fails?
+> 
+> rmi_smccc_invoke() only retries RMI_BLOCKED twice before returning it, and
+> rmi_undelegate_range() stops on any non-RMI_SUCCESS result expecting the
+> caller to leak pages that cannot be undelegated.
+> 
 
-Both could come as a follow-up...
+This is not possible as the "unmap" is done under the write_lock mmu and
+serialises all unmap and "map" requests. So, we must not see
+RMI_BLOCKED.
 
-As mentioned, I tested this patch with that change, and it passes.
+> Because this path only logs WARN_ON(ret) and kvm_realm_unmap_range_filter()
+> returns void, callers such as kvm_gmem_punch_hole() immediately free those
+> still-delegated folios back to the Normal-world page allocator.  Any later
+> host access to them will trigger a fatal Granule Protection Fault.
+> 
+> Should undelegate_range_desc() retry RMI_BLOCKED or pin the affected pages
+> with get_page() on failure, matching rmi_free_delegated_page()?
 
-Cheers,
-/fuad
+When the "unmap" succeeds we should be able to UNDELEGATE the pages
+back. But as a safe measure, we should pin the pages on failure
+to undelegate.
+
+Suzuki
