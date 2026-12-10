@@ -1,57 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796903133;
-	b=pARbtDJbx2lStRdTZZJlc5C427QdaPfnXH3/Rq8w5I4sbMq264BLHg+av6pkmIVevEv7
-	 OfUM0Z+9Rtk+Y/GoP+MAgG5UDqCKNwlW+s6hZKdPD3GBWM/8788S7XJnjlHLY7k0Y0UhV
-	 fMjrVEmMk9ZotkEcqquMgcjHBVoxY0G1A0yNtMHVV8MrND711lZWzS37ckVBma7Yd1Uhg
-	 ncKhAtw4yWzDvqCli5k8rfQZiLKNB+iu+3WL0zQNEmdbckCmKZE7Yt7BMW9Qie4zw0RHA
-	 mE7TQhHI7J4uci4OxMR4A5dWbmbbFpbnqQpk0NQDAAYqaFUNFm5EiQ1AGgUo9tNpWpQ==
+	t=1796906170;
+	b=J/b9VKfHtXPSrVQtlOxZJuPo+XeRZGoQx1i18dHWzxsjRemNiuE0MH7qoT1ROQiUTweq
+	 9xYgTiD9GAdESNuu65N5ziM8wraxtQ3eqJjrzwShKg4PjdaMJTxCs7+PbyTKTeNqd+NV+
+	 N3TEOwDys+C71RSOOe8PwmktfKtaTXiqQSuhszsQLlBELLe+hmuqMcsy/CYAOyUUhFjAs
+	 m6MWB1x2H0XcFGyPSaAKF7Dfna87Mb0WBDrfvmPFDIpMoYiJwc/4IzfiKnv/YHOMfPCPq
+	 PA0iH8E05OkCN6uCKk6rsaeaXUuaWOPJDI/CEWTl5g+LXRS2zpbQORin3R+a3WhcpyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796903133;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=ChnhzOfLtZIhmymCSAafF3Zu8PjQkudi0Aaqc9P5csM=;
-	b=Qgvras7AfOzqR6E64BQBcmeoDIe/ojMGQcE5eXJxgwyhzryqtxn7nUFQcLwbArDV+JmU
-	 VpEWm3jODr5J/tyPGreeb0F/vW6sGBrrxJyctl2/qWqTJM1jk6sis3aHeImrq3q34t6KQ
-	 GwsuPB0lWJkxeNzbEyfIHjdOQeQaMzo2ZG9532/uK+wtogjNhbwEOTQy3pfI1Onb5aALq
-	 1HK6PoO3Q1uH3r72jLfoAAjlm3qxHs12aCDuCqdEK0CutCtVjvWcARsWyWvz14IOR3ze2
-	 nOtcPsoWYXqHdOE5CRWWkV5r8LjbITONFgDCyljLR3oe3I3MauZ0TdGGWAetiL/181Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796906170;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=DT1NhL2aaT/eFhNLFDZUCqJsGlQxIaLpB4shYEleLfg=;
+	b=pOwi2pAksMNEIlswSQwaF4GHeozQSXSk/L75FkHNvzKfYUGsLHT62jExkz1t1UK6VpBK
+	 l2RX73Y72MlWVGenbkqftUUCqX6nueyphvz2ll4ODE86Mdlnig4rQP/3xme2Myl95plPx
+	 4YLUrlrlzWEKeg2r0V8jhlrhqqFbzkxTeYNnSKmnlN6pD7e1fFXqr89sUj+prGlyPx4IA
+	 e/OE/iIAB2G+M6M5/ZmIyPZMOOn5u07Gceluxaev8XKa2wzGY/HiSrmDdjpbHtvEAF8cW
+	 zDSSgk8Tltjfh9WAOApYcauGRzqtmOiNCQ7j9QnLeaKTw+xtuvxRwF6i1AXDnuC8XUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gVv6Swul;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VPpJaApz;
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1E28606A31D;
-	Thu, 10 Dec 2026 11:45:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CC37606A329
+	for <kvmarm@lists.linux.dev>; Thu, 10 Dec 2026 12:36:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CC37606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gVv6Swul
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D0101F0092B;
-	Thu, 10 Dec 2026 11:45:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796903133;
-	bh=ChnhzOfLtZIhmymCSAafF3Zu8PjQkudi0Aaqc9P5csM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=gVv6Swultah4JZAU2rABXbkVePaI608uJ4UUijWHaTuD/P/kDXo0ZBJcwtM2WsMGz
-	 Wxc3bMr44bu3/4X1v3zOPJwYveJ3fzz+wqwoGjoC/1kb8ShA2Tp+gu9hSgpBhNu9Kz
-	 GrwPd1h0c4U444eDXG1VLWAI9fBt9B1mEMMlKPxU6F/XI4ebVbcYbnrgXAL7auMGf/
-	 PZ9y0dFgV8J+pOTGv+BZKJyAsttFjFF8xVWU8CFLxM4nF860vzaZ2L7U5vZOPuA7i4
-	 WUGyxrA42iyo98JNuQDsW7QD7bKZXfr/vhNBd4xuDg04uczqc2gjHVd6q5cx4N997X
-	 rxbWw1cSK2CXw==
-Message-ID: <sashiko-outbox-260938@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 11/11] KVM: arm64: CCA: Add Realm stage-2 MMU
- operations
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Steven Price" <steven.price@arm.com>, kvm@vger.kernel.org, kvmarm@lists.linux.dev
-Cc: "Oliver Upton" <oupton@kernel.org>, "Marc Zyngier" <maz@kernel.org>
-In-Reply-To: <20261210110722.31693-12-steven.price@arm.com>
-References: <20261210110722.31693-1-steven.price@arm.com>
- <20261210110722.31693-12-steven.price@arm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VPpJaApz
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4acb44dcd7bso607913f8f.0
+        for <kvmarm@lists.linux.dev>; Thu, 10 Dec 2026 04:36:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796906168; x=1797510968; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=DT1NhL2aaT/eFhNLFDZUCqJsGlQxIaLpB4shYEleLfg=;
+        b=VPpJaApzrp35i3Oy3VhCwKsfevrRRFgwxO7HAvFolZQg7JJFkufHXIV0Ys54fal8Oe
+         yLeaSu/L8SaK3FxuRtEUAMWWHk4wvc6xt7ytj8Sr1mlZJOtKCJkw0pIHdlmJZIuotNhB
+         FqdCeoPkHHsLAPhymb3pixFTLN1tND6JrItCIlQXZVn/N9ad5iGhqF1QIvJKwfHUlkMd
+         uN6loxzlQXLFeahCzMLhgBo3GtNcU6Z/MIJlUEf7xEg27DuS4zYX5Arwo5y16XhgaMD8
+         UoWYyp/Cy9XwRixK7y8107TUlOfSakHEILAlyW5go831Gm5DesHb0iLOInvINAVILUut
+         P/rg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796906168; x=1797510968;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=DT1NhL2aaT/eFhNLFDZUCqJsGlQxIaLpB4shYEleLfg=;
+        b=23dGdNSzXiurQmxNLxlLSw1S/VA8UhmlupoDbk2WB1+2PvK03ygp4XGigxOtgtgY+K
+         nlAoQwMYkLzmcnwbG8wVLL8KDBQo0BTwx3Wyw8T7vgbKB7j+DxZG0Ysl6Ha5dK7rMZ0/
+         1cNL3/jMlkNQcycxkSOZd9REzy95BQR5FjPXu6lse6kdD6/YYMkNcPJWnUjeEEmELPf2
+         ZZoJp7fbrwPgfL0XPKrFKT6jWfpIlURXvlX8KY+c5NM94wSH5QUabgOBgahnfyam+f8e
+         JTFZRjb4n5Tz5jX3fvdVwzKXvVliiP7Dib3HaiZCCy2UA2lD8iJeSqy6N1vLve23WXHj
+         +iOg==
+X-Forwarded-Encrypted: i=1; AL+hErE5IV+9neGeaoGEgFEaCD3l3e7pGK77PN7MxBs9/f62TBbpE8VAbxCvjsMSzy3C90kuDE+rvOw=@lists.linux.dev
+X-Gm-Message-State: AB4q+uGfGjuglpMF4xTz/SD+DLIl4lB4rMiysK+Jm82DYDe1fgEz/0lh
+	ji2wUMh/UP591PdCAIKoZCTJuQ9f9C29j8DUKEfn+r6TEeiGBJbZ1nPG2k3+UQcl+6KmcHlJWfu
+	4i3sLSA==
+X-Gm-Gg: AZFdTZcoCh6l1iMsEl8l+FFRLKoGL2BZgNwc4SFQVfbkA/tLFY7rlG2SVvbAH4lJz6Z
+	MdEaR2+QNkxNDKMDy0UJMeTpq1CuXGZTS+RNk4gQbuCg0OBlcGQLZU1FETDrWjwOiBF88JGkker
+	KV75EvPxDtv9f2wljnX0t/204VvyYC2uzk9mlGpbP6jDin1b97zYGAvkDJEyi4HgUsaQyAWox34
+	S5lwjJTfkqywRrTd3kgsY7rlpvm07+a8L/8T3Z/l6FZFrqCpsx4H8nl5GPHfb3dRQjgJPkkMd7U
+	jnpzM0gfqdvjYy6Q77D0ipa/DiE+d7nyb0u9xJaZBeoS8nrMS3vqmb8QuknBVozEpTeyJsz5xah
+	mPO3YoPRRP55BfEyyPlgCR93vLE4R8PZ5LJxqdqtwHW9Yqk3jp0I6gMzqLzltx+lH3RZn0cimHu
+	DTnaUnfM1XKqhzP0v9qXy5dQMEBJ5jqKjs6JYFtzxkUQ7dRoojPFX4uNa13VfkfCnh4GNSDQQVy
+	geZPvSB4mFXIqirEy/OleJWZSTUdQ4uB6vY1KDDiaCF52wiSCchZHOspD3mHd7oVcXShFhXX+Fp
+	kANG5DtXgcxzgXwuuS5eQE2EDjQApfNSqXsz/NdmNgRJ3j4nxDFQsBbiU6Nb0+t5G1huQ6G712U
+	QyXQVfXultvdcQuF1TkxvNg6GmBXSo8j+X90uJ6sEGrg=
+X-Received: by 2002:a05:6000:2c05:b0:4d0:6f3e:382b with SMTP id ffacd0b85a97d-4e03a35b41fmr11075736f8f.0.1796906167745;
+        Thu, 10 Dec 2026 04:36:07 -0800 (PST)
+Received: from google.com (0.182.34.34.bc.googleusercontent.com. [34.34.182.0])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e02a338ef7sm13722289f8f.57.2026.12.10.04.36.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 04:36:07 -0800 (PST)
+Date: Thu, 10 Dec 2026 12:36:04 +0000
+From: Vincent Donnefort <vdonnefort@google.com>
+To: Fuad Tabba <fuad.tabba@linux.dev>
+Cc: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>,
+	kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org, Joey Gouly <joey.gouly@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+	Quentin Perret <qperret@google.com>
+Subject: Re: [PATCH] KVM: arm64: Retry a long-term pin of a protected guest
+ page on -ENOMEM
+Message-ID: <axqctLSQhiokrMU4@google.com>
+References: <20261209082612.248647-1-fuad.tabba@linux.dev>
+ <axpsPsUK67f2h7HA@google.com>
+ <CA+EHjTzS2MLmwh5AM8PCzMvb6SwgVvMvhSFEqiu-JG+2y295Ag@mail.gmail.com>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -61,120 +108,33 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 11:45:32 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CA+EHjTzS2MLmwh5AM8PCzMvb6SwgVvMvhSFEqiu-JG+2y295Ag@mail.gmail.com>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] KVM: arm64: realm_map_protected() concurrent fault race leaks
-  page ref
-- [Medium] KVM: arm64: realm_unmap_private_range() skips get_page() on
-  undelegate error
---
+On Thu, Dec 10, 2026 at 11:06:10AM +0000, Fuad Tabba wrote:
+> Hi Vincent,
+> 
+> On Thu, 10 Dec 2026 09:09:18 +0000, Vincent Donnefort
+> <vdonnefort@google.com> wrote:
+> [...]
+> > It feels like we might as well take the write lock directly? The hypervisor
+> > abort path is serialized anyway.
+> 
+> Will do in v2.
+> 
+> > Alternatively, I am not sure I understand why return -EAGAIN isn't a good
+> > solution either?
+> 
+> Returning to the guest fixes the race between vCPUs. However, GUP
+> returns the same -ENOMEM when something other than a vCPU holds the
+> reference and doesn't drop it, e.g. a page vmspliced into a pipe that
+> isn't read. KVM_RUN fails there, with or without this patch. If KVM
+> returned to the guest instead, the vCPU would keep taking the fault.
 
-commit 6497ff20a6340b9e03e2d4cc381d914be28d90be
-Author: Suzuki K Poulose <suzuki.poulose@arm.com>
+I see, and returning an error is probably better than looping the fault as this
+state is probably not just transient.
 
-KVM: arm64: CCA: Add Realm stage-2 MMU operations
-
-This commit wires up the Realm stage-2 MMU callbacks in realm_vm_s2_ops
-and registers them for VM_REALM, routing stage-2 faults, unmaps, and
-destruction through the Realm helpers.
-
-> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
-> index 14ffbbaecad4c..2659dfaaf1393 100644
-> --- a/arch/arm64/kvm/mmu.c
-> +++ b/arch/arm64/kvm/mmu.c
-
-[ ... ]
-
-> @@ -353,6 +366,15 @@ static void no_stage2_unmap_range(struct kvm_s2_mmu =
-*mmu,
->  {
->  }
-> =20
-> +static void realm_stage2_unmap_range(struct kvm_s2_mmu *mmu,
-> +				     phys_addr_t start, u64 size, bool may_block,
-> +				     enum kvm_gfn_range_filter filter)
-> +{
-> +	struct kvm *kvm =3D kvm_s2_mmu_to_kvm(mmu);
-> +
-> +	kvm_realm_unmap_range_filter(kvm, start, size, may_block, filter);
-> +}
-
-[Severity: Medium]
-Can realm_stage2_unmap_range() return still-delegated pages to the host
-allocator when undelegation fails?
-
-arch/arm64/kvm/rmi.c:realm_unmap_private_range() {
-	...
-	switch (RMI_RESULT_STATUS(ret)) {
-	case RMI_SUCCESS:
-		ret =3D undelegate_range_desc(out_range);
-		WARN_ON(ret);
-		break;
-	...
-}
-
-Unlike realm_map_protected(), this only warns on a failed undelegation
-instead of pinning the affected range with get_page().  Because
-realm_stage2_unmap_range() returns void, callers such as
-kvm_gmem_punch_hole() immediately proceed to
-truncate_inode_pages_range() and free pages that remain owned by the
-RMM, risking a host crash when normal-world code later accesses them.
-
-[ ... ]
-
-> @@ -3359,6 +3396,16 @@ static const struct kvm_vm_s2_ops kvm_default_vm_s=
-2_ops =3D {
->  	.vm_mem_abort			=3D kvm_vm_mem_abort,
->  };
-> =20
-> +static const struct kvm_vm_s2_ops realm_vm_s2_ops =3D {
-> +	.vm_stage2_destroy		=3D realm_stage2_destroy,
-> +	.vm_flush_remote_tlbs		=3D realm_flush_remote_tlbs,
-> +	.vm_flush_remote_tlbs_range	=3D realm_flush_remote_tlbs_range,
-> +	.vm_age_gfn			=3D no_age_gfn,
-> +	.vm_test_age_gfn		=3D no_age_gfn,
-> +	.vm_stage2_unmap_range		=3D realm_stage2_unmap_range,
-> +	.vm_mem_abort			=3D realm_mem_abort,
-> +};
-
-[Severity: High]
-Can a concurrent private stage-2 fault across two vCPUs leak a
-guest_memfd page reference and abort KVM_RUN with -ENXIO?
-
-vCPU0                             vCPU1
-realm_gmem_abort()                realm_gmem_abort()
-  kvm_gmem_get_pfn() -> phys        kvm_gmem_get_pfn() -> phys
-  kvm_fault_lock(kvm)
-  realm_map_protected()
-    rmi_delegate_range(phys)
-    rmi_rtt_data_map(ipa, phys)
-  kvm_fault_unlock(kvm)
-                                    kvm_fault_lock(kvm)
-                                    realm_map_protected()
-                                      rmi_delegate_range(phys) -> fails
-                                      rmi_rtt_data_map() -> -ENXIO
-                                      err_undelegate:
-                                        rmi_undelegate_range(phys)
-                                          <-- fails, WARN_ON + get_page()
-
-Mapping a page does not increment mmu_invalidate_seq, so vCPU1 passes
-mmu_invalidate_retry() and calls arch/arm64/kvm/rmi.c:realm_map_protected()
-for the same ipa and phys.  When rmi_delegate_range() fails with
-delegated_phys =3D=3D phys, realm_map_protected() sets map_size =3D PAGE_SI=
-ZE
-without recording that it delegated nothing.  rmi_rtt_data_map() then
-fails on the already-mapped entry and jumps to err_undelegate, where
-rmi_undelegate_range() fails on vCPU0's live granule, triggering a
-guest-drivable WARN_ON(), permanently pinning the page with get_page(),
-and returning -ENXIO.
-
-Separately, discarding the return value of rmi_delegate_range() means
-that an RMI_BLOCKED failure with delegated_phys =3D=3D phys proceeds to
-rmi_rtt_data_map() with RMI_OP_MEM_DELEGATED on an undelegated page
-instead of returning -EAGAIN.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210110722.3169=
-3-1-steven.price@arm.com?part=3D11
+> 
+> Cheers,
+> /fuad
