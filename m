@@ -1,71 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.163
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913719;
-	b=IUAbiv/c1eNGkaS3V4f0akZf64zCYgdsSp0btvvVLPJYyu8rzkspAZTYmcUpvUo6bhLr
-	 i6DKckAaqVq/qCSrQV3vd9vYsFX3az2LY6X3fRAxCEN7vlp2U9mAAQMoac1NY55yhqFnc
-	 839mmhj7T6HbUqFS6A/5lW/zEKy5iADbROHxayZvrHlMjz0FiSrahQ/V+2TGGLxN92/ie
-	 /EQER9vQBqa9KTdD4CupZyOcHxwCCOPLGvF2hew4RJN0yO14MUGyv6pI0dQ3xNduIvEMt
-	 qMhxoXaw2BFEDOa4s5oX+9PoVaGFzxoqI18ZiNOIbb/h/5Tc30RtI6BNWl+zadjS00A==
+	t=1796914467;
+	b=VVHHZqauhhG0V4kGzvVGuHAvlFYSAowdwbiUplJ0i9uwB1idRFA6Vro/kyb9mJlsEqHv
+	 DebT8HPMBqFT+yQFVt52dgZsDf4ovP2sYgGmSPE2kqW9b43hzteQNa0Mh6PFvRk8DrsNL
+	 tMGg0lHWGFFIa6vpKtDyjbVRIn74DExyE7/wNSUAtVRorSRPcsgauqrHWk4JyrmdDZA8d
+	 UawfD6V6txinhY/71cDB8WR2FDB6YfnsxFPkjPARijmGbzGC4kA4/7vyosf4yhsuEwNXy
+	 4I+hjh0EyUSDF+OSuWQTUKLElMpBzNvYQADA7MntSp/FWn94p95ew5qVPXiXTRBJlJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913719;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=C4h7pUf9LX3sfQ0LsoegjE9+pX9neZwP2J6Ux0nGQsA=;
-	b=1mJmTXFDSicpldDyjxIPFXk5fBM/q+Kr1DXvjb+RJAwPV/CmQdDnwWH25XEHK8c8zhcf
-	 8QlG8g35uNLngo7y3/+Tse4YmMc0x02I2V1rg64VLeR2jTYYgOBKK40dns84JLQY+5BfK
-	 HIzh9W6VXcTMvGvTALY7PRLuLdjlcOZsky0fmbaqENn6R29EEoWrbMzifNtBVFs4af9Ey
-	 baAk2WOnaN942Rm+Rek/prAFb0DQkBkc+p/yodn8NWSo6hgdNwpKbqzbtZg1Lgs7soLyr
-	 N0on0WZ93dBQFn9IJzAExDuhuZm0HC1vInTobAVLKUdjCWrIBgH9iirkfBRzn5esi0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914467;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=rQpc4EFpLCX+6KR3RuqKif7mrGN2brJaDUCyxljoohs=;
+	b=pkrWspq3vOJtIr03IpwH0+ZXauA0MoGNEDXD75+5arThBSFmgLSYoWbHIqj8QkRk6eB7
+	 uyM5v32WlcV2VWsAyXm3k8URD0A92dHwDkUPMyJa+9jHJZiSIxB6KAiwq9NOobVvjTuEJ
+	 RIQNg+f8U66fJWxZkNsbvx+D+0MAdJUlN1qRsKbdZ44CSt6g205uikVkzD54UG0iCmjgt
+	 FH7cZJCSJqWAbHV9Vywg0/wGrZYR/J8zbEdFav9wCELyKCZYuc6Lpo4dtRt75jT04yHsY
+	 MV8PKJvPUtSXxER/I/J8AIrM1tg1FDwemsbgakmsyn/5rDKXmoA0vjOb6pvwbb25HyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="U/5RE+wV";
-	arc=none smtp.remote-ip=91.218.175.163
-Received: from mta0.migadu.com (out-163.mta0.migadu.com [91.218.175.163])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LKOWZ8zc;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01D3E606A32D
-	for <kvmarm@lists.linux.dev>; Thu, 10 Dec 2026 14:41:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01D3E606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 753B5606A31A;
+	Thu, 10 Dec 2026 14:54:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=U/5RE+wV
-X-Envelope-To: kvmarm@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=GbDWi8JKBq5RYtueLBQUFn9b6sEoXzjcnItEnQdzoUU=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796913716; v=1; x=1797518516;
- b=U/5RE+wVJZn9JEAM+VIrCLadX1Zh7ER7wnrQEZJqMMPM0fyeIBDOeNcLlOlkk31PzdAnkTri
- gGbZJy85pO5aQV8OAUB/4PMeor+p7EQd7t3ZV/y95ygR/TNJUjx1qmEAbsE1f+dkMsjLXYQUvqF
- Ovp57IOYjlX1rEsHh+OtyUIw=
-X-Envelope-To: kvmarm@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 35ee7b223c262e06;
-	Thu, 10 Dec 2026 14:41:56 +0000
-X-Mizu-Trace-ID: 35ee7b223c262e06
-X-Migadu-Flow: FLOW_OUT
-From: Fuad Tabba <fuad.tabba@linux.dev>
-To: Marc Zyngier <maz@kernel.org>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LKOWZ8zc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 769AB1F00936;
+	Thu, 10 Dec 2026 14:54:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796914467;
+	bh=rQpc4EFpLCX+6KR3RuqKif7mrGN2brJaDUCyxljoohs=;
+	h=From:To:Cc:Subject:Date;
+	b=LKOWZ8zcjO6hyEJr7TY5UKhWnkf9CvGssqpl0D9ziNCYZVsGFWiJ2VVl/KivUqVEJ
+	 pYXtzi9J4mV+A3Wr6A+TCIrUZahqFiv5FgJvCZBr+awMz45ZyGZPeKpnTZmh7w+JQY
+	 4uy1Yi6bYh0/4FrzT7cOcUHCEyZe8QLgXnh7GNvUJsuUhhBs8IJyOhscM2OU4si2Bm
+	 wWchTdGL0lzCV9HlCj6tvGa0e/L1KKGJ9Y+OHwwlSNkqg4wNmIiYSNALAvLiXskQMg
+	 uqffypbxcI2y3QB0ALMVQgrD8yO66vod27O6Mfiwefomnnzpb2t9SlhBh8H14D4nkY
+	 6rkA/eOe/c49g==
+From: Arnd Bergmann <arnd@kernel.org>
+To: Catalin Marinas <catalin.marinas@arm.com>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Will Deacon <will@kernel.org>
+Cc: Arnd Bergmann <arnd@arndb.de>,
+	apais@microsoft.com,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	hargar@linux.microsoft.com,
+	Joey Gouly <joey.gouly@arm.com>,
+	Marc Zyngier <maz@kernel.org>,
+	Navneet Singh <navneetsingh@microsoft.com>,
 	Oliver Upton <oupton@kernel.org>,
+	rlmenge@gmail.com,
+	Siddharth Chintamaneni <sidchintamaneni@gmail.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Yicong Yang <yangyicong@hisilicon.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Zhou Wang <wangzhou1@hisilicon.com>,
 	kvmarm@lists.linux.dev,
+	kvm@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Cc: Joey Gouly <joey.gouly@arm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
-	Kajetan Puchalski <kajetan.puchalski@arm.com>,
-	Fuad Tabba <tabba@google.com>
-Subject: [PATCH] KVM: arm64: nv: Return 1 for every stage-2 walk fault the guest causes
-Date: Thu, 10 Dec 2026 14:41:52 +0000
-Message-ID: <20261210144152.3588019-1-fuad.tabba@linux.dev>
-X-Mailer: git-send-email 2.47.3
+Subject: [PATCH v3 0/4] arm64: st64bv0 support in iommu-sva
+Date: Thu, 10 Dec 2026 15:54:02 +0100
+Message-ID: <20261210145406.2786343-1-arnd@kernel.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -77,75 +79,104 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-KVM's walk of an L1 guest's stage-2 tables returns 1 for a fault. An
-invalid VTCR_EL2.SL0, an out of range T0SZ and a descriptor that KVM
-can't read return -EFAULT instead. For those, KVM never retires an
-AT S12E{0,1}{R,W}, so the guest executes it forever, and on an L2 abort
-KVM injects a fault into L1 and then returns -EFAULT from KVM_RUN. KVM
-also WARNs each time check_base_s2_limits() fails, and the T0SZ range
-check leaves the syndrome at 0, an Address size fault.
+From: Arnd Bergmann <arnd@arndb.de>
 
-Return 1 for all three and drop the WARN. Set a stage-2 level 0
-Translation fault for an invalid SL0 (AArch64_S2InvalidSL(),
-AArch64_S2InconsistentSL()) and for an out of range T0SZ, which KVM
-doesn't clamp (AArch64_S2TxSZFaults()). A failed descriptor read keeps
-its external abort syndrome, as a failed descriptor update does.
+This is an updated set of patches to enable ls64_accdata with the
+st64bv0 instruction in Linux, based on additional review from
+Catalin and more sashiko-bot replies.
 
-Fixes: 61e30b9eef7ff ("KVM: arm64: nv: Implement nested Stage-2 page table walk logic")
-Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
----
+There is still an open question on whether the signal delivery
+should include the esr value as the status for all SIGILL and
+SIGBUS traps, as far as I can tell this was left out intentionally
+from the other ones
 
-Notes:
-    Lorenzo hit the WARN from an L1 guest and asked for its fix to be
-    sent ahead of the rest of the series [1]. I've squashed it with
-    the two patches that followed it, since all three fix the same
-    bug. The remaining fixes from that series will follow as their own
-    series.
-    
-    Tested on QEMU: npVM and pVM boots. With kvm-arm.mode=nested,
-    AT S12E1R with an invalid VTCR_EL2.SL0 reports the fault in PAR_EL1,
-    and an L2 load through a stage-2 table that KVM can't read no longer
-    fails KVM_RUN.
-    
-    Based on Linux 7.4-rc3 (aebb727447640).
-    
-    [1] https://lore.kernel.org/all/axlmAlb8ILqZKDph@gremlin/
+Changes since v3:
 
- arch/arm64/kvm/nested.c | 11 ++++-------
- 1 file changed, 4 insertions(+), 7 deletions(-)
+ - Change HWCAP again: only report ls64accdata if both kernel
+   and hardware support it, make this consistent with signal
+   delivery.
+ - fix NULL pointer dereference when racing process exit
+   against __switch_to
+ - Only save/restore the host ACCDATA_EL1 in KVM if the guest is
+   able to access the register
+ - clarify various code comments
 
-diff --git a/arch/arm64/kvm/nested.c b/arch/arm64/kvm/nested.c
-index 4d83281a7a28b..5c3c9e9d19c66 100644
---- a/arch/arm64/kvm/nested.c
-+++ b/arch/arm64/kvm/nested.c
-@@ -286,13 +286,10 @@ static int walk_nested_s2_pgd(struct kvm_vcpu *vcpu, phys_addr_t ipa,
- 
- 	stride = wi->pgshift - 3;
- 	input_size = get_ia_size(wi);
--	if (input_size > 48 || input_size < 25)
--		return -EFAULT;
--
--	ret = check_base_s2_limits(vcpu, wi, level, input_size, stride);
--	if (WARN_ON(ret)) {
-+	if (input_size > 48 || input_size < 25 ||
-+	    check_base_s2_limits(vcpu, wi, level, input_size, stride)) {
- 		out->esr = compute_fsc(0, ESR_ELx_FSC_FAULT);
--		return ret;
-+		return 1;
- 	}
- 
- 	base_lower_bound = 3 + input_size - ((3 - level) * stride +
-@@ -318,7 +315,7 @@ static int walk_nested_s2_pgd(struct kvm_vcpu *vcpu, phys_addr_t ipa,
- 		ret = read_guest_s2_desc(vcpu, paddr, &desc, wi);
- 		if (ret < 0) {
- 			out->esr = ESR_ELx_FSC_SEA_TTW(level);
--			return ret;
-+			return 1;
- 		}
- 
- 		new_desc = desc;
+https://lore.kernel.org/all/20261203095703.655796-1-arnd@kernel.org/
 
-base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
+Changes since v2:
+
+ - split out kvm context save/restore change
+ - turn off fine grained traps for ACCDATA_EL1
+ - fix thread switch by moving ACCDATA_EL1 access to __switch_to
+ - report invalid access consistently as SIGBUS when
+   ls64_accdata is supported by CPU
+
+https://lore.kernel.org/all/20261126155339.1349218-1-arnd@kernel.org/
+
+Changes since v1:
+
+ - fix SCTLR_USER_MASK and reset feature on fork/exec
+ - add a testcase for the HWCAP
+ - fix compilation with old assembler version
+ - enable HCRX_EL2_EnAS0 when booting in EL2
+ - restore ACCDATA_EL1 in cpu_resume
+ - context-switch host ACCDATA when entering KVM guest
+
+https://lore.kernel.org/all/20261117222224.1465328-1-arnd@kernel.org/
+
+     Arnd
+
+Arnd Bergmann (4):
+  arm64: kvm: save and restore ACCDATA_EL1 if used by host
+  arm64: dynamically enable st64bv0 for SVA
+  arm64: add HWCAP3_LS64_ACCDATA
+  kselftest/arm64: Add HWCAP test for FEAT_LS64_ACCDATA
+
+ Documentation/arch/arm64/booting.rst       |  6 ++
+ Documentation/arch/arm64/elf_hwcaps.rst    |  9 +++
+ arch/arm64/Kconfig                         | 13 +++++
+ arch/arm64/include/asm/cpufeature.h        |  6 ++
+ arch/arm64/include/asm/el2_setup.h         | 12 ++++
+ arch/arm64/include/asm/exception.h         |  1 +
+ arch/arm64/include/asm/mmu_context.h       | 14 +++++
+ arch/arm64/include/asm/processor.h         |  2 +-
+ arch/arm64/include/asm/sysreg.h            |  2 -
+ arch/arm64/include/uapi/asm/hwcap.h        |  1 +
+ arch/arm64/kernel/cpufeature.c             |  1 +
+ arch/arm64/kernel/cpuinfo.c                |  1 +
+ arch/arm64/kernel/entry-common.c           | 11 ++++
+ arch/arm64/kernel/process.c                | 42 ++++++++++++++
+ arch/arm64/kernel/signal.c                 | 10 +++-
+ arch/arm64/kernel/suspend.c                | 18 ++++++
+ arch/arm64/kernel/traps.c                  | 64 ++++++++++++++++++++++
+ arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h |  9 ++-
+ arch/arm64/tools/sysreg                    |  5 ++
+ tools/testing/selftests/arm64/abi/hwcap.c  | 54 ++++++++++++++++++
+ 20 files changed, 274 insertions(+), 7 deletions(-)
+
 -- 
-2.47.3
+2.53.0
 
+Cc: apais@microsoft.com
+Cc: Catalin Marinas <catalin.marinas@arm.com>
+Cc: Christian Borntraeger <borntraeger@linux.ibm.com>
+Cc: Fuad Tabba <fuad.tabba@linux.dev>
+Cc: hargar@linux.microsoft.com
+Cc: Joey Gouly <joey.gouly@arm.com>
+Cc: Marc Zyngier <maz@kernel.org>
+Cc: Mark Rutland <mark.rutland@arm.com>
+Cc: Navneet Singh <navneetsingh@microsoft.com>
+Cc: Oliver Upton <oupton@kernel.org>
+Cc: rlmenge@gmail.com
+Cc: Siddharth Chintamaneni <sidchintamaneni@gmail.com>
+Cc: Steffen Eiden <seiden@linux.ibm.com>
+Cc: Suzuki K Poulose <suzuki.poulose@arm.com>
+Cc: Sven Schnelle <svens@linux.ibm.com>
+Cc: Will Deacon <will@kernel.org>
+Cc: Yicong Yang <yangyicong@hisilicon.com>
+Cc: Zenghui Yu <yuzenghui@huawei.com>
+Cc: Zhou Wang <wangzhou1@hisilicon.com>
+Cc: kvmarm@lists.linux.dev
+Cc: kvm@vger.kernel.org
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-kernel@vger.kernel.org
