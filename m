@@ -1,49 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916293;
-	b=SHwdNkAgVmweCFTLynPvGUIhvN7hOuFKYnKUON59Bep7MoVr1vaeW3/a5rvc9BsRn9c1
-	 g5XiSNnW2yZo012jWxB7urJWCyi7Q/8eeNFYzgXy8tJRJB8xG3cX2XkORN41XNS+i9KhW
-	 9aelk17uFtqTOv7iusbhz/Q5N4++H1SF+orVuD/k/YY9rloTSpPrxn/Epl0RCKbBEC5n5
-	 d6MShGhJVJgzivolbz/0zHgC6B4frtaFFHU68KAUVgKYhuzhBv4IQYoBYX8iGCon3ktNN
-	 Bvnzbhd7j37jAcmdW4bzh4putjhghT5v4aYROtBvLBuKevSoT6o5m/mSKsb9bcEBQLA==
+	t=1796916793;
+	b=2bz248AifyUko5IMcvLfWCRJFURAeuaqT01QNY8Wq4Gy8p7unx3/1VW0aCbXO99OKHL9
+	 jIx5SkG0wk4Lvk9vO2UfbRKlUKnNczxDW4Arh9OgOPkXe7nBr0Wg36RoktQ6SOxK7yt59
+	 /BY/pgylugWY3kIQQ2ghKH1IEzliAH9Sg9IM7iaGPjDcBVVC4pd6iFDX3ZlbcL5Myb3Ps
+	 Y6N8GGJJFYBj7KGRk9272rmhnjSe3yKodrPHhOvK9ca2qsUSdYuDMNuDPbmyd7WkxXM51
+	 OKsdBdhDvrvhu83kFi9VbDlmnD2svubw9yuM7cFakCh4MypJR3rDHZRj59pNEgLGOSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916293;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=1eROFiYd3lQvFgPz2yku5ptaYK9zwbttRMI1jRTPSAE=;
-	b=EURCt5STa8z/d4Mvkdvkl0BGbqkZpbpS8/aMhiQjWm/IkiMqj+uXDhA9jFakuvVr/+Uo
-	 Et5hLjxGrfBmrMuMdLs882uC8YywhtqNEj26uRA6DRDmfaeqfR/h8DNid57wXeNRT9RAw
-	 IUJl9FaD6B0b1lk0beJjI6cD7qNfYL939Durikz9ItFt/GdS+T/2ZxsP8uHcaNChtr6Ne
-	 a0HD9UPQR0Y4kcMVNlWvRPrMNx9cC+yfx0AQem0xzKVgsFi3jwhZIrPdlfaHSiugMsXP/
-	 7RDTUwimUPwTrLqy78qbihI/9QdCzzgth4BcMmjbDJZ4qsO0OyKgxi27rHZZLcM05Tg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916793;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=BqH83S2YoApdqrqh3x8lxwTnClwtBsgS6UNP3EL1Bj8=;
+	b=HDChnORJNVvoqaA4CvSFg3Ei+xQsnbFOU/TfG9sytWN9sGT7ckh7GcYLymVnm1OY1+Al
+	 tQJPyOez50LOCmQmQhBnBUy2hNqbfAE8Wt9fbPYtWkfgoAXV8U7cOPq5tdiBovOq93m3Q
+	 SlwMQHnn9RMMAKVlLOk7pDNOgJ3dXQOCmLGCbWyjpcN1e7BTxJkBAJpRUrFQ37hXRw78t
+	 oargRT0h/3TpW3e8OUyfEb4uAQBcX2az+TbZnL2qfdyb52K6ZaaN0iW4PjSYS4Bl8NW0N
+	 yz9pYvyOmwZqUTgivSNYjogZ6iSBIjo5YfAOwufgxgDu4GRNiKAKcpVEY61YV6+yoOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=t5Fsc+Xt;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7EFB8606A327;
-	Thu, 10 Dec 2026 15:24:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7EFB8606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iFmb5EdQ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15065606A31D;
+	Thu, 10 Dec 2026 15:33:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=t5Fsc+Xt
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 1DC101476;
-	Thu, 10 Dec 2026 07:24:50 -0800 (PST)
-Received: from [10.0.130.28] (Suzukis-MBP.cambridge.arm.com [10.0.130.28])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id EEA633F7B4;
-	Thu, 10 Dec 2026 07:24:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796916292; bh=oOFtHWMBritnDGLJXhhy0zjEd3Nqg+z1nXSZFNAPsfU=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=t5Fsc+XtfhPJJVSJg450YQVaWfOoq3OlvgAWLHR1Z8ZbmbaKxWyFWCQeF3w05m4lK
-	 3NvukB+4nEMD+OvNuR1f9zIdUroTTbuiWKD1H1PRpYnMAB9Q9AtmVi8KOa9lZq8IDf
-	 XU/7Vl8IVUaDDlfovlVTEh5cMW93lw69Zn0gtQf0=
-Message-ID: <79a199d0-b6b2-4a2c-8530-5f1f585174fa@arm.com>
-Date: Thu, 10 Dec 2026 15:24:50 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iFmb5EdQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 765051F00A04;
+	Thu, 10 Dec 2026 15:33:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796916792;
+	bh=BqH83S2YoApdqrqh3x8lxwTnClwtBsgS6UNP3EL1Bj8=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=iFmb5EdQooV9ch5hj0o47hDeCnUdji8b+aEmlQZYyHm58Q46bM8G5hHV0nsmTSLXE
+	 OHvlLj3Xsb+W4paMTJHNA9ZB9QycGDAErxPQ7BxZW6C8z+jXZAwEAcHaMdMDNAsOR3
+	 lOPhH0gyc6KLDjVu/D+xiz9+7CRtuEhm+EfPjZzfO1z+jdZ71Q6PrMkjyddM6xicv6
+	 TH2HHwOHicd5E4VX+7rJgUUpLymKFg9kz1nmb4d5ltwTI/GhlaPGDHQdkRi0NcCoUT
+	 HW76F/LK9Vd84E4XhByZLETD75D/fe9RHC5vx52a55g6ER9Ce4VJbVhUhiM/T2kV35
+	 MJ0hS/AviAqig==
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfauth.ams.internal (Postfix) with ESMTP id C6BF0198003A;
+	Thu, 10 Dec 2026 10:33:10 -0500 (EST)
+Received: from ams-imap-03 ([10.64.2.23])
+  by ams-compute-02.internal (MEProxy); Thu, 10 Dec 2026 10:33:10 -0500
+X-ME-Sender: <xms:NcYaa7NXY5RwNgFLn9VyyxqXRPsfutAu8yr8KDrGSJwKo7wEY8gbyg>
+    <xme:NcYaawz9qV1dfkFG0BRZRR6NBJtE6kaDvP8ug3bb8M8QP0KfwR8m_6RmjzxnNDo-w
+    ffsDEsCxc7rGT9imzjRKfWn5qAyJO1FsV4Vsrt3CYdxyj-qdbJV9MHY>
+X-ME-Proxy-Cause: dmFkZTF2/6PXUMaJLtvqM+ujQ4Xov3c9sGmd4R0cmFF7VVLylTqo1BP2xRy/nqyI5Dsz7p
+    qhdWzUB4IP3d/YSuwSd6pS2PpBY4REAr0JcC8PoCPdhf1FpMsZW2NU/5O6mDb/vx5QDwnU
+    Z8Ohxrn2awIyl7TlZFKbih4XHRBbewPRuBFQKa0UANASS4vJ4cnhM6egoY3UCcKMZaOwQP
+    dGaqa4ifcfH8HT3UZJGHkctKEsM+puW/tpfnJs/DwMb2nTlkDjy9EXFGyf+iJTgZjc1zJT
+    CX3kV76IutwR2r3P1fpb3rCnXSbP/c26gVQK7UZPBSvlOhV5T7pnHdv/g8riRaNtRyePrG
+    IJRpN1WRcsrrHIkAx1BPfFZAUuF26I2X7X9GDA1Q6Fl6h+aGZ/wtOfZ4vDePL8ERhznbUs
+    vaWSjvMbQC2Yw7vPMSXvyfeg5lLDKER58J+GW6MvQLWOZkFtV3v9UVs0PEb47eZHCGwoY9
+    vr/QpggrLzrWnvS9TqYF55pEENB0b1fA4hobNyHgqRE9oHC2O8rm342gLuaXLvv9F2TCN9
+    64YZNctXOyME0CJgVMuXdb0QPVxR+1ImR1vdVMRm4swEwnvGyTNTG66OS9kznHmtTQE+IS
+    A4Wq9cD+lo8lOuNY2/LJKUVk6LUc+gIPnYg9Mhr4LcvsYMlFqrl0C4gkDWQA
+X-ME-Proxy: <xmx:NsYaa7iWG8t6ZiVUlCO1OBMKfYCXSOnUAiuOlcfLUKOs-loxcXxC1w>
+    <xmx:NsYaa7u9Ob1CmwAZ6Ctd5pSSJCQiV6ysftMScCxhIevcQFbUUEbE_A>
+    <xmx:NsYaa04lM81CVWSNsii_dI0eeSGZC1mxnW3bDdMioj49yT7eROQzow>
+    <xmx:NsYaa_NlID7j9iBYwdkPgFZH-QXEnjyILfuLAAmoNun1826a6eyosA>
+    <xmx:NsYaa6uJ3avFwDX3mv6k3ySaMWjxjCXB6rJsjPnF4AAGRfVGXJAhm301>
+Feedback-ID: i36794607:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 8D0F332A009E; Thu, 10 Dec 2026 10:33:09 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -53,76 +77,44 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 09/11] KVM: arm64: Select protected VM behaviour by VM
- flavour
-Content-Language: en-GB
-To: sashiko-reviews@lists.linux.dev, Steven Price <steven.price@arm.com>,
- kvm@vger.kernel.org, kvmarm@lists.linux.dev
-Cc: Oliver Upton <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>
-References: <20261210110722.31693-1-steven.price@arm.com>
- <20261210110722.31693-10-steven.price@arm.com>
- <sashiko-outbox-260911@kernel.org>
-From: Suzuki K Poulose <suzuki.poulose@arm.com>
-In-Reply-To: <sashiko-outbox-260911@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+X-ThreadId: A3ORITGpy1Lo
+Date: Thu, 10 Dec 2026 16:32:49 +0100
+From: "Arnd Bergmann" <arnd@kernel.org>
+To: sashiko-reviews@lists.linux.dev
+Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org,
+ "Oliver Upton" <oupton@kernel.org>, "Marc Zyngier" <maz@kernel.org>
+Message-Id: <490102f0-0339-433a-93f9-f51913290b24@app.fastmail.com>
+In-Reply-To: <sashiko-outbox-261413@kernel.org>
+References: <20261210145406.2786343-1-arnd@kernel.org>
+ <20261210145406.2786343-2-arnd@kernel.org> <sashiko-outbox-261413@kernel.org>
+Subject: Re: [PATCH v4 1/4] arm64: kvm: save and restore ACCDATA_EL1 if used by host
+Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
 
-On 10/12/2026 11:30, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] KVM: arm64: KVM_CAP_PRE_FAULT_MEMORY still advertised for Realm
->    VMs
-> --
-> 
-> commit c403737a615a88d04b4a89959059e901a4bd85ae
-> Author: Steven Price <steven.price@arm.com>
-> 
-> KVM: arm64: Select protected VM behaviour by VM flavour
-> 
-> This commit switches the stage-2 fault lock, fault memcache topup, pre-fault
-> policy, and stage-2 ptdump visibility checks from is_protected_kvm_enabled()
-> to kvm_vm_hyp_is_distrusting() to prepare for Realm VMs.  It also moves
-> kvm_vm_hyp_is_distrusting() outside the __KVM_NVHE_HYPERVISOR__ guard.
-> 
-> [ ... ]
-> 
->> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
->> index 8a34579485cb1..9356683074483 100644
->> --- a/arch/arm64/kvm/mmu.c
->> +++ b/arch/arm64/kvm/mmu.c
-> 
-> [ ... ]
-> 
->> @@ -3136,7 +3136,7 @@ pre_fault_bytes_consumed(gpa_t gpa, unsigned long granule_size,
->>   
->>   int kvm_arch_pre_fault_allowed(struct kvm_vcpu *vcpu)
->>   {
->> -	if (is_protected_kvm_enabled())
->> +	if (kvm_vm_hyp_is_distrusting(vcpu->kvm))
->>   		return -EOPNOTSUPP;
->>   	if (!kvm_vcpu_initialized(vcpu))
->>   		return -ENOEXEC;
-> 
-> [Severity: Low]
-> Should kvm_vm_ioctl_check_extension() also stop advertising
-> KVM_CAP_PRE_FAULT_MEMORY for VMs where kvm_vm_hyp_is_distrusting() is true?
+On Thu, Dec 10, 2026, at 16:13, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+>>  
+>> -	/* The host never uses ACCDATA_EL1 */
+>> -	if (!cpus_have_final_cap(ARM64_HAS_LS64_ACCDATA) || !ctxt_is_guest(ctxt))
+>> +	/* The hardware does not support ACCDATA_EL1 */
+>> +	if (!cpus_have_final_cap(ARM64_HAS_LS64_ACCDATA))
+>> +		return false;
+>> +
+>> +	/* Host context is unused without CONFIG_ARM64_LS64_ACCDATA */
+>> +	if (!IS_ENABLED(CONFIG_ARM64_LS64_ACCDATA) &&
+>> +	    !ctxt_is_guest(ctxt))
+>>  		return false;
+>>  
+>>  	vcpu = ctxt_to_vcpu(ctxt);
+>
+> [Severity: High]
+> Can ctxt_has_accdata() race with concurrent ID_AA64ISAR1_EL1 updates on VHE
+> and corrupt host ACCDATA_EL1?
 
-This is part of the later CCA series which will actually allow Realm 
-creation. As of now with this series it is not allowed.
+Right, the described race looks plausible, so I'll revert to the
+v3 version that did this in a more robust but slightly slower version:
 
-Cheers
-Suzuki
+https://lore.kernel.org/all/f7f2033d-80c5-42d4-9e55-90f2589814a0@app.fastmail.com/#t
 
-
-> 
-> Previously, kvm_pkvm_ext_allowed() hid KVM_CAP_PRE_FAULT_MEMORY whenever
-> is_protected_kvm_enabled() was true, matching the old check here.  For Realm
-> VMs, is_protected_kvm_enabled() is false, so a per-VM KVM_CHECK_EXTENSION
-> query still returns 1 even though KVM_PRE_FAULT_MEMORY fails with -EOPNOTSUPP.
-> 
-> Returning !kvm || !kvm_vm_hyp_is_distrusting(kvm) for KVM_CAP_PRE_FAULT_MEMORY
-> in kvm_vm_ioctl_check_extension() would keep capability advertisement in sync
-> with kvm_arch_pre_fault_allowed().
-> 
-
+     Arnd
