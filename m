@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.138
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.146
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796891741;
-	b=GrvrsTGDIfrfp0i3zs9SuhiuY90kjjtK2S0CUWQL0CTR9Q/iknGmRfYQySxW/wboKU7L
-	 WlgVcBcPFOaBw+O7K1M4bYcHZ6urPf90KIcrWyxN1fxarYcFpO8tkzU8/znzBfvdQ2DNt
-	 ZDgjyJR3uITHnWWUIi34dc5mWPjiLVOv6Dyp6pIW8ls04V6WABov58m4Pm2Tfv0bBkn8z
-	 aCuunjdCtrfdjCT5UTmN+bKskKLP1rDzUpHENyM+vOiPklCucVdPbkhHTHzYJ6djgCVkl
-	 6Cb8+I4+Gg/qYZrc3aP7LJ8MtFcWwHhZO+OKUAHiSOc2n7JlXAxkUHS20xEMZrE8WvQ==
+	t=1796891747;
+	b=nYk6dAz+mPPSvqtCwydQ1R8Eby7AoH9cLRsvLN16Y7wb7YKu+TkWWB9PcZXl2aVWdDou
+	 iAk1OSB5xye5KDNUjBgo8wY/QHA/KYfATVKBY/bu8HtzMS391t8AhLkXdvjm9qFAQodtc
+	 7xkpVwkztRx47pXvs0BQKnyIbkx5EVwS8bh8D0xnqnjjhZFj/YTGJDwEt/FMpS1XhhPxz
+	 iYOTIp1h+qz6llIjb98g1XH6oeI3G+SPcdWKG10wkM08hc9hUJvi9rQreV8tpQzr7aqRd
+	 qVuxQcPbhJWu4vdqY6AfWyAp+D/aSJN8OMVEsMtU/E0R1D0V0f57yRHlXYtcO6XTF6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796891741;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796891747;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=paD3FUxf/oX9OijmLpig6jr5zvh4SuKT5qNf8ciA82A=;
-	b=ocWnxH43g+leJer38XoRxyxQdIKgyEW0reHCcra2B21YVy3ErOjPaPfp+axleX17v5uO
-	 75NYVXSjUP8js0k12IBTk5afhrulvYwvZ9yoNeo42Xu85XRKIYfmLiqm9wTbr4iCUmsI+
-	 7x4N5eA5BjozRFso9NXRpYB3UOcJ620S15BRnanz9UMwmUQWjdUyRxvnaVCTt67oxNn85
-	 6TDAmJTC7oG++ON+/U8lsXhKZpVBDCZRENLWMe2THTLcF/nXcZ+WZFwj4WUuJp0PD7Oyi
-	 nU1sW55T26Ig5c2Xzkxgo9WXDrxXnL6TAfeQcx1rzUCFbvsIdiq2TBaayndu2InQtlQ==
+	bh=XLq91Zs/nnwpkHzQufu1V2k84Z74s/APdRL8BrFoMdA=;
+	b=3xd8vqChUsGqCpShdmESUU7G/7rn0xnk0ExbCy1nGp01kM+85CF5sqYUscn20GtdA8SN
+	 nZyNd4o6xjmVB66LrBlFh17Oflc+LyRv+S020FkuaEu+VW7MCtIUkr4DoKfgefNtW8b+C
+	 xuESepCwEdtAxBgTxCjyPeDmnlscBMI2QIXdCd3sQaLdtGauJ/DhRqXwDXqiqkudhydDX
+	 RMaIihntVjb8JvriiyaZFPqK4VP4ob6qkv3HMO3RwpMlIqrB5ApuE25SACpCRkYU9CC5o
+	 mU7QVnHaLn4jv3PMrv+5QAbjsRZFj5i2YsFpxMQwR4nXVJ+WQ5G/bWYqICK/UEb4FWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="LoXhLIy/";
-	arc=none smtp.remote-ip=95.215.58.138
-Received: from mta1.migadu.com (out-138.mta1.migadu.com [95.215.58.138])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=b8ghksS5;
+	arc=none smtp.remote-ip=95.215.58.146
+Received: from mta1.migadu.com (out-146.mta1.migadu.com [95.215.58.146])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AE16606A68F
-	for <kvmarm@lists.linux.dev>; Thu, 10 Dec 2026 08:35:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2AE16606A68F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06097606A323
+	for <kvmarm@lists.linux.dev>; Thu, 10 Dec 2026 08:35:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06097606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=LoXhLIy/
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=b8ghksS5
 X-Envelope-To: kvmarm@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=ySt4Txsq7zQxaetgL+PJzwj8DuhCsJIhtmLSff7rqzg=;
+DKIM-Signature: a=rsa-sha256; bh=A+Nmt/87X6Jk8oa2o69789OShuQj2YwxY9joHAmyr0s=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796891739; v=1; x=1797496539;
- b=LoXhLIy/Sxm7p5uXZjTmLSgdleiWdbp2TAw1G1Be9XgWXVAstBahDQ5pKNEkr09bflaWwQWH
- P2kKQi3vy6a6NvSeNrmj9OL4Z7Ht8O6BR8vGgw/FibScFpNIkQYd9pPcbgKHkIAURKLs7wWCXPr
- IKIsCvUecFIU1CsRl9khsH7k=
+ t=1796891744; v=1; x=1797496544;
+ b=b8ghksS5YT3NND2TGZgZf+udQ8n0v1r3hYFmAF33baL7hOPuQ0uJBoeblrNHcbe2LcGhYIEC
+ g9x2qGdKAdCZCwENU+TiYnu7zHkuKk3tM1aiNm3hlpRpni5N0AgVkh7UNxtxmpT13VodpdpkVVl
+ SVYOxGshXzDLAtQ6fhFOCyxQ=
 X-Envelope-To: kvmarm@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 5c0296c6350676c6;
-	Thu, 10 Dec 2026 08:35:38 +0000
-X-Mizu-Trace-ID: 5c0296c6350676c6
+Received: by smtp.migadu.com with ESMTPS id 22d008d4c648696f;
+	Thu, 10 Dec 2026 08:35:43 +0000
+X-Mizu-Trace-ID: 22d008d4c648696f
 X-Migadu-Flow: FLOW_OUT
 From: Fuad Tabba <fuad.tabba@linux.dev>
 To: Marc Zyngier <maz@kernel.org>,
@@ -68,9 +68,9 @@ Cc: Will Deacon <will@kernel.org>,
 	kvm@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 02/18] KVM: selftests: Allow arm64 tests to create protected VMs
-Date: Thu, 10 Dec 2026 08:34:57 +0000
-Message-ID: <20261210083513.2257593-3-fuad.tabba@linux.dev>
+Subject: [PATCH v3 03/18] tools: arm-smccc: Add the pKVM memory sharing function IDs
+Date: Thu, 10 Dec 2026 08:34:58 +0000
+Message-ID: <20261210083513.2257593-4-fuad.tabba@linux.dev>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261210083513.2257593-1-fuad.tabba@linux.dev>
 References: <20261210083513.2257593-1-fuad.tabba@linux.dev>
@@ -86,37 +86,60 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The selftest library rejects any VM type an arm64 test sets in
-vm_shape.type, so a test can't create a protected VM.
+The protected-VM selftests make the pKVM guest hypercalls, which the
+tools copy of arm-smccc.h doesn't have.
 
-Accept KVM_VM_TYPE_ARM_PROTECTED, and add the IPA size to it as for any
-other VM.
+Copy the function numbers and IDs of HYP_MEMINFO, MEM_SHARE and
+MEM_UNSHARE rather than sync the whole header, since the kernel's
+header uses UUID_INIT() and tools doesn't have linux/uuid.h.
 
 Tested-by: Ștefania Ion <stefion@google.com>
 Tested-by: Mihai Moldovanu <mmol@google.com>
-Reviewed-by: Joey Gouly <joey.gouly@arm.com>
 Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
 ---
- tools/testing/selftests/kvm/lib/kvm_util.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ tools/include/linux/arm-smccc.h | 22 ++++++++++++++++++++++
+ 1 file changed, 22 insertions(+)
 
-diff --git a/tools/testing/selftests/kvm/lib/kvm_util.c b/tools/testing/selftests/kvm/lib/kvm_util.c
-index d42e201eba763..96c1e70dba3d3 100644
---- a/tools/testing/selftests/kvm/lib/kvm_util.c
-+++ b/tools/testing/selftests/kvm/lib/kvm_util.c
-@@ -400,9 +400,10 @@ struct kvm_vm *____vm_create(struct vm_shape shape)
- 	}
+diff --git a/tools/include/linux/arm-smccc.h b/tools/include/linux/arm-smccc.h
+index 63ce9bebccd32..8c8f4ad639018 100644
+--- a/tools/include/linux/arm-smccc.h
++++ b/tools/include/linux/arm-smccc.h
+@@ -111,6 +111,10 @@
+ /* KVM "vendor specific" services */
+ #define ARM_SMCCC_KVM_FUNC_FEATURES		0
+ #define ARM_SMCCC_KVM_FUNC_PTP			1
++/* Start of pKVM hypercall range */
++#define ARM_SMCCC_KVM_FUNC_HYP_MEMINFO		2
++#define ARM_SMCCC_KVM_FUNC_MEM_SHARE		3
++#define ARM_SMCCC_KVM_FUNC_MEM_UNSHARE		4
+ #define ARM_SMCCC_KVM_FUNC_FEATURES_2		127
+ #define ARM_SMCCC_KVM_NUM_FUNCS			128
  
- #ifdef __aarch64__
--	TEST_ASSERT(!vm->type, "ARM doesn't support test-provided types");
-+	TEST_ASSERT(!(vm->type & ~KVM_VM_TYPE_ARM_PROTECTED),
-+		    "ARM supports only KVM_VM_TYPE_ARM_PROTECTED as a test-provided type");
- 	if (vm->pa_bits != 40)
--		vm->type = KVM_VM_TYPE_ARM_IPA_SIZE(vm->pa_bits);
-+		vm->type |= KVM_VM_TYPE_ARM_IPA_SIZE(vm->pa_bits);
- #endif
+@@ -133,6 +137,24 @@
+ 			   ARM_SMCCC_OWNER_VENDOR_HYP,			\
+ 			   ARM_SMCCC_KVM_FUNC_PTP)
  
- 	vm_open(vm);
++#define ARM_SMCCC_VENDOR_HYP_KVM_HYP_MEMINFO_FUNC_ID			\
++	ARM_SMCCC_CALL_VAL(ARM_SMCCC_FAST_CALL,				\
++			   ARM_SMCCC_SMC_64,				\
++			   ARM_SMCCC_OWNER_VENDOR_HYP,			\
++			   ARM_SMCCC_KVM_FUNC_HYP_MEMINFO)
++
++#define ARM_SMCCC_VENDOR_HYP_KVM_MEM_SHARE_FUNC_ID			\
++	ARM_SMCCC_CALL_VAL(ARM_SMCCC_FAST_CALL,				\
++			   ARM_SMCCC_SMC_64,				\
++			   ARM_SMCCC_OWNER_VENDOR_HYP,			\
++			   ARM_SMCCC_KVM_FUNC_MEM_SHARE)
++
++#define ARM_SMCCC_VENDOR_HYP_KVM_MEM_UNSHARE_FUNC_ID			\
++	ARM_SMCCC_CALL_VAL(ARM_SMCCC_FAST_CALL,				\
++			   ARM_SMCCC_SMC_64,				\
++			   ARM_SMCCC_OWNER_VENDOR_HYP,			\
++			   ARM_SMCCC_KVM_FUNC_MEM_UNSHARE)
++
+ /* ptp_kvm counter type ID */
+ #define KVM_PTP_VIRT_COUNTER			0
+ #define KVM_PTP_PHYS_COUNTER			1
 -- 
 2.47.3
 
