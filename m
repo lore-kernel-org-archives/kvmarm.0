@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.168
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796891767;
-	b=i/uRCe3zkyqCk0+FKnvTJEYiPOJZwF2DxjXhbmnQL1GAo9xnIbj6WMLdxh2fXSny0/dJ
-	 dES9nw7C2+BoNkV0ETSNklIQ5RpbyK1sQpKUQfyD3DNZJAoP7H7qobHaX73oSU6vQZnFE
-	 WaetEKn+P9CDLyHWnMpNlSV9OoCMTLQOABqwoCJ1I6+GjaZarPtucWIJWhy9qUm2kKhyo
-	 sZbOlrrls5nMSqlmCPJE3id87O7hc3W3Fl6qdUpT/xEpywDE0ZR18RpEFtfGqOkFo0cib
-	 E1eTN9hGUDQesQRT0EaYvAQeuaaQeAuKi+PMG7oQ/5v6iX9SerFNSu1Gg3dqs/1+JSg==
+	t=1796891768;
+	b=zb2YIrBUjEYfhZHf1Xnq/i52gdEIpWtz8yjsRThLDhAlmwkDqUNdb0SteT0CyL+VKMPE
+	 reOvrQy4Lp4KJ/dIQwIud4djtcpSsBHj1pDBu7N7ejo4C6nxLQlTwjlg88l/AWaKeA9sq
+	 c4Ey3tdPcXhLby86Mt6eDTgEIMQ8+uNweAQ/jcVy5pQ/DdYrAdwWst1DClKpyk/8fo76h
+	 Kkilyb5xCaB08gqI+y3jxm3aBng6Z1zo/Mb8XMWZmsojZ78wDa3xce4JcPdLPrvrRnQDQ
+	 Q0xgBHXRZ7fWGtSnyfggXGO0UEx5Cu0NHv1MP2GdyjCH3rQcpLWVzYcmtO4momjPfYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796891767;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796891768;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=hV7BdXQRjb4eMzLATyiMBB1Rl96CIQrDUnjxiRk6XvU=;
-	b=RzxJHY3tvM2HBS8kUiXz+R0G3Tbt48KU3hUX3n5lnrPbxzkJIq6QRECWLwHTAqZ6j/0K
-	 WuZ+NraBrBD6FVMnzlP2SoAVmyIgwfryvj7LPhAVg99lsNJff6PN8ymiMImKXKl70ferU
-	 /WBvYaY6KHZX0E2fwdj4xtAPeZ644HFYKBUGIcsd9dHPq8ICEQX/Lq73TYqtSIS1vBPaj
-	 qFxIQ0srchQilpa09LN0Sr6GtOlX6AzE43ZpOsDDHouU5lhzQ5fkG2O9NEG6qyIq9Bib8
-	 SzML4vhWXeQ27Lx9pOBox4HlGwsoN5w0oNrC8YdMlkLJ8bULO06qrIE0jwCYm9PMkDw==
+	bh=pX5tY1H7olsQ7dApx//DWiYK9N/2Yc5YNAdp7ZS3VK8=;
+	b=nmk/agVS1Cnlkc8QGNxYL73YOcNgekO2kJ3SzFDu1AYKuAdppptFwcsCRoEdsji21M3s
+	 ZqMf6PJk8CxPR5STJzl25eEWlxJigR0culNgUOLQbFZjiHhQThPfJv87cOJaQXmo7/YzL
+	 UxiR0hNGtrPELl9HsTU/d3I3MqzIX+6zJZADQofhh3XdvmBE8pVcW6bJ0ou183OI7H9kS
+	 XjJFb5D3IFSSlfQvblnHUxt7HaIJHz2GIS1kycsr1mpLDt6TkK4Rob9LZLEQliYPvv5j+
+	 ZiqHsctXybUETkBBjsX23VdA12FKkJL9cI4lRKKfeIQD6oIGaKTsR4bYFt9Yv9VKMdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=gaNEqFb2;
-	arc=none smtp.remote-ip=95.215.58.168
-Received: from mta1.migadu.com (out-168.mta1.migadu.com [95.215.58.168])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=L2hAnl0k;
+	arc=none smtp.remote-ip=95.215.58.179
+Received: from mta1.migadu.com (out-179.mta1.migadu.com [95.215.58.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7EEA606A31A
-	for <kvmarm@lists.linux.dev>; Thu, 10 Dec 2026 08:36:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7EEA606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA7A7606A32E
+	for <kvmarm@lists.linux.dev>; Thu, 10 Dec 2026 08:36:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA7A7606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=gaNEqFb2
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=L2hAnl0k
 X-Envelope-To: kvmarm@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=0V5K6pqrzWB3wl7Fp+h5Yy49Ak6/VyIOq0GDEif5wwM=;
+DKIM-Signature: a=rsa-sha256; bh=9q0HqyGPLrPV6Mse9izy7fTbSSwIj3xv+BjvsnT23X8=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796891764; v=1; x=1797496564;
- b=gaNEqFb2dBGG3SWM4EG+0XqbQncdY0PehHR8lbagOGm2/gpXMqg+h1RxTdXpDJO1iavA84sO
- gYx4mFam57rzi9RbobWGo4hq9xAz3Pj4YxG1GndjgAihcsEivlpdCKgb7I/MIEiAdFk1c0t1q2m
- 1VeiVpfsaF0UeHJtFDzqHxeg=
+ t=1796891765; v=1; x=1797496565;
+ b=L2hAnl0k82zPfn3BXRqVg2JqfUHJzqpqi2KGNvriJR7KYh0sDD8w974W9bJc++AdbHLMi/Yu
+ U/tfc5bFQaEiDSNFVNvXib4sJiR3JxduwIpdFDC5bhs6QI6bZyb3aEbpYdU7kfyBSHSKgCdtbcm
+ SmkbUcDdq+/WiSYDwSdWScHA=
 X-Envelope-To: kvmarm@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 43ae19903204b19a;
-	Thu, 10 Dec 2026 08:36:04 +0000
-X-Mizu-Trace-ID: 43ae19903204b19a
+Received: by smtp.migadu.com with ESMTPS id 95f3a826bba1ad40;
+	Thu, 10 Dec 2026 08:36:05 +0000
+X-Mizu-Trace-ID: 95f3a826bba1ad40
 X-Migadu-Flow: FLOW_OUT
 From: Fuad Tabba <fuad.tabba@linux.dev>
 To: Marc Zyngier <maz@kernel.org>,
@@ -68,9 +68,9 @@ Cc: Will Deacon <will@kernel.org>,
 	kvm@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 05/18] KVM: arm64: selftests: Add protected-VM boot trampoline
-Date: Thu, 10 Dec 2026 08:35:00 +0000
-Message-ID: <20261210083513.2257593-6-fuad.tabba@linux.dev>
+Subject: [PATCH v3 06/18] KVM: arm64: selftests: Add protected-VM library helpers
+Date: Thu, 10 Dec 2026 08:35:01 +0000
+Message-ID: <20261210083513.2257593-7-fuad.tabba@linux.dev>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261210083513.2257593-1-fuad.tabba@linux.dev>
 References: <20261210083513.2257593-1-fuad.tabba@linux.dev>
@@ -86,158 +86,360 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Will Deacon <will@kernel.org>
+A protected-VM test has to create the VM with the protected type and
+PSCI 0.2, boot each vCPU through the trampoline, and have the guest
+share the ucall pool before its first ucall.
 
-EL2 resets a protected vCPU's registers before its first run, except
-the PC and X0 the host set, so the registers the selftest library sets
-up never reach the guest.
+Add helpers for these, along with a run loop, a reader of the
+locked-memory count, a way to move the vCPU thread to another host CPU
+and, for the guest, an SMCCC call and a bounded wait. The helper that
+sets up a secondary runs it once with immediate_exit set, since it's a
+valid CPU_ON target only after its first KVM_RUN.
 
-Boot a protected guest through a trampoline that restores them from a
-block X0 points to, enables the MMU and branches to the guest's entry
-point.
-
+Co-developed-by: Will Deacon <will@kernel.org>
 Signed-off-by: Will Deacon <will@kernel.org>
 Tested-by: Ștefania Ion <stefion@google.com>
 Tested-by: Mihai Moldovanu <mmol@google.com>
 Reviewed-by: Joey Gouly <joey.gouly@arm.com>
 Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
 ---
- tools/testing/selftests/kvm/Makefile.kvm      |  1 +
- .../selftests/kvm/include/arm64/pkvm.h        | 49 ++++++++++++++++
- .../selftests/kvm/lib/arm64/pvm-entry.S       | 56 +++++++++++++++++++
- 3 files changed, 106 insertions(+)
- create mode 100644 tools/testing/selftests/kvm/include/arm64/pkvm.h
- create mode 100644 tools/testing/selftests/kvm/lib/arm64/pvm-entry.S
+ tools/testing/selftests/kvm/Makefile.kvm      |   1 +
+ .../selftests/kvm/include/arm64/pkvm.h        |  41 +++
+ tools/testing/selftests/kvm/lib/arm64/pkvm.c  | 254 ++++++++++++++++++
+ 3 files changed, 296 insertions(+)
+ create mode 100644 tools/testing/selftests/kvm/lib/arm64/pkvm.c
 
 diff --git a/tools/testing/selftests/kvm/Makefile.kvm b/tools/testing/selftests/kvm/Makefile.kvm
-index 283c59d7649c6..fa6f4ed63b2c9 100644
+index fa6f4ed63b2c9..afc79f219d7b0 100644
 --- a/tools/testing/selftests/kvm/Makefile.kvm
 +++ b/tools/testing/selftests/kvm/Makefile.kvm
-@@ -35,6 +35,7 @@ LIBKVM_arm64 += lib/arm64/gic_v3.c
+@@ -34,6 +34,7 @@ LIBKVM_arm64 += lib/arm64/gic.c
+ LIBKVM_arm64 += lib/arm64/gic_v3.c
  LIBKVM_arm64 += lib/arm64/gic_v3_its.c
  LIBKVM_arm64 += lib/arm64/handlers.S
++LIBKVM_arm64 += lib/arm64/pkvm.c
  LIBKVM_arm64 += lib/arm64/processor.c
-+LIBKVM_arm64 += lib/arm64/pvm-entry.S
+ LIBKVM_arm64 += lib/arm64/pvm-entry.S
  LIBKVM_arm64 += lib/arm64/spinlock.c
- LIBKVM_arm64 += lib/arm64/ucall.c
- LIBKVM_arm64 += lib/arm64/vgic.c
 diff --git a/tools/testing/selftests/kvm/include/arm64/pkvm.h b/tools/testing/selftests/kvm/include/arm64/pkvm.h
-new file mode 100644
-index 0000000000000..29600342eca13
---- /dev/null
+index 29600342eca13..5fac0169a6d6c 100644
+--- a/tools/testing/selftests/kvm/include/arm64/pkvm.h
 +++ b/tools/testing/selftests/kvm/include/arm64/pkvm.h
-@@ -0,0 +1,49 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+/*
-+ * Copyright (C) 2025 Google LLC
-+ * Author: Will Deacon <will@kernel.org>
-+ */
+@@ -8,6 +8,12 @@
+ #define SELFTEST_KVM_ARM64_PKVM_H
+ 
+ #ifndef __ASSEMBLER__
++#include <sched.h>
 +
-+#ifndef SELFTEST_KVM_ARM64_PKVM_H
-+#define SELFTEST_KVM_ARM64_PKVM_H
++#include "arch_timer.h"
++#include "kvm_util.h"
++#include "ucall_common.h"
 +
-+#ifndef __ASSEMBLER__
-+/*
-+ * Register state the boot trampoline (pvm-entry.S) restores. Only PC and X0
-+ * survive to a protected guest's first run, so X0 points at this block.
-+ */
-+struct pvm_boot_args {
-+	u64	jump_tgt;
+ /*
+  * Register state the boot trampoline (pvm-entry.S) restores. Only PC and X0
+  * survive to a protected guest's first run, so X0 points at this block.
+@@ -26,6 +32,41 @@ struct pvm_boot_args {
+ 	u64	tpidr_el1;
+ 	u64	sp_el1;
+ };
 +
-+	u64	regs[8];
-+	u64	cpacr_el1;
-+	u64	sctlr_el1;
-+	u64	tcr_el1;
-+	u64	mair_el1;
-+	u64	ttbr0_el1;
-+	u64	vbar_el1;
++/* Memslot of the trampoline's page. Test memslots start above it. */
++#define PKVM_IDMAP_MEMSLOT	1
 +
-+	u64	tpidr_el1;
-+	u64	sp_el1;
-+};
-+#endif
++bool pkvm_supported(void);
++struct kvm_vm *pkvm_vm_create(unsigned int nr_vcpus, u32 features, struct kvm_vcpu *vcpus[]);
++struct kvm_vm *pkvm_vm_create_with_one_vcpu(struct kvm_vcpu **vcpu, void *guest_code);
 +
-+#define PVM_BOOT_ARGS_OFF_JUMP_TGT	0
-+#define PVM_BOOT_ARGS_OFF_X0		(PVM_BOOT_ARGS_OFF_JUMP_TGT + 8)
-+#define PVM_BOOT_ARGS_OFF_X1		(PVM_BOOT_ARGS_OFF_X0 + 8)
-+#define PVM_BOOT_ARGS_OFF_X2		(PVM_BOOT_ARGS_OFF_X1 + 8)
-+#define PVM_BOOT_ARGS_OFF_X3		(PVM_BOOT_ARGS_OFF_X2 + 8)
-+#define PVM_BOOT_ARGS_OFF_X4		(PVM_BOOT_ARGS_OFF_X3 + 8)
-+#define PVM_BOOT_ARGS_OFF_X5		(PVM_BOOT_ARGS_OFF_X4 + 8)
-+#define PVM_BOOT_ARGS_OFF_X6		(PVM_BOOT_ARGS_OFF_X5 + 8)
-+#define PVM_BOOT_ARGS_OFF_X7		(PVM_BOOT_ARGS_OFF_X6 + 8)
-+#define PVM_BOOT_ARGS_OFF_CPACR_EL1	(PVM_BOOT_ARGS_OFF_X7 + 8)
-+#define PVM_BOOT_ARGS_OFF_SCTLR_EL1	(PVM_BOOT_ARGS_OFF_CPACR_EL1 + 8)
-+#define PVM_BOOT_ARGS_OFF_TCR_EL1	(PVM_BOOT_ARGS_OFF_SCTLR_EL1 + 8)
-+#define PVM_BOOT_ARGS_OFF_MAIR_EL1	(PVM_BOOT_ARGS_OFF_TCR_EL1 + 8)
-+#define PVM_BOOT_ARGS_OFF_TTBR0_EL1	(PVM_BOOT_ARGS_OFF_MAIR_EL1 + 8)
-+#define PVM_BOOT_ARGS_OFF_VBAR_EL1	(PVM_BOOT_ARGS_OFF_TTBR0_EL1 + 8)
-+#define PVM_BOOT_ARGS_OFF_TPIDR_EL1	(PVM_BOOT_ARGS_OFF_VBAR_EL1 + 8)
-+#define PVM_BOOT_ARGS_OFF_SP_EL1	(PVM_BOOT_ARGS_OFF_TPIDR_EL1 + 8)
++/* Call after all register setup, since later register writes don't reach the guest. */
++void pkvm_vcpu_setup_boot(struct kvm_vcpu *vcpu, void *guest_code);
 +
-+#endif /* SELFTEST_KVM_ARM64_PKVM_H */
-diff --git a/tools/testing/selftests/kvm/lib/arm64/pvm-entry.S b/tools/testing/selftests/kvm/lib/arm64/pvm-entry.S
++/* Call before the primary's first run. */
++gpa_t pkvm_vcpu_setup_boot_secondary(struct kvm_vcpu *vcpu, void *guest_code);
++gpa_t pkvm_idmap_gpa(struct kvm_vm *vm);
++
++void pkvm_run_loop(struct kvm_vcpu *vcpu, void (*on_sync)(struct kvm_vcpu *vcpu, struct ucall *uc));
++size_t pkvm_host_locked_vm(void);
++void pkvm_migrate_thread(const cpu_set_t *cpus);
++
++/* Called from the guest. */
++unsigned long pkvm_hvc(u32 func, u64 arg0, u64 arg1, u64 arg2);
++
++void pkvm_guest_init(void);
++
++#define PKVM_GUEST_WAIT_MS	30000
++
++/* Fails the test if @cond stays false for PKVM_GUEST_WAIT_MS. */
++#define pkvm_guest_wait_until(cond)							\
++do {											\
++	u64 __end = timer_get_cntct(VIRTUAL) + msec_to_cycles(PKVM_GUEST_WAIT_MS);	\
++											\
++	while (!(cond))									\
++		__GUEST_ASSERT(timer_get_cntct(VIRTUAL) < __end,			\
++			       "timed out waiting for %s", #cond);			\
++} while (0)
+ #endif
+ 
+ #define PVM_BOOT_ARGS_OFF_JUMP_TGT	0
+diff --git a/tools/testing/selftests/kvm/lib/arm64/pkvm.c b/tools/testing/selftests/kvm/lib/arm64/pkvm.c
 new file mode 100644
-index 0000000000000..3785296fc0e4d
+index 0000000000000..0a6a6b0739d31
 --- /dev/null
-+++ b/tools/testing/selftests/kvm/lib/arm64/pvm-entry.S
-@@ -0,0 +1,56 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
++++ b/tools/testing/selftests/kvm/lib/arm64/pkvm.c
+@@ -0,0 +1,254 @@
++// SPDX-License-Identifier: GPL-2.0
 +/*
++ * Protected-VM support for the arm64 KVM selftest library.
++ *
 + * Copyright (C) 2025 Google LLC
++ * Author: Fuad Tabba <fuad.tabba@linux.dev>
 + * Author: Will Deacon <will@kernel.org>
 + */
 +
++#include <errno.h>
++#include <sched.h>
++
++#include <linux/arm-smccc.h>
++#include <linux/kernel.h>
++
++#include "kvm_util.h"
 +#include "pkvm.h"
++#include "processor.h"
++#include "ucall_common.h"
 +
-+	.text
-+	.balign 16
-+	.globl	pvm_entry_start
-+pvm_entry_start:
-+	mov	x30, x0
++/* Set in the guest's copy only, by pkvm_vm_create(). */
++static gpa_t pkvm_ucall_pool_gpa;
++static size_t pkvm_ucall_pool_size;
 +
-+	ldr	x0, [x30, #PVM_BOOT_ARGS_OFF_X0]
-+	ldr	x1, [x30, #PVM_BOOT_ARGS_OFF_X1]
-+	ldr	x2, [x30, #PVM_BOOT_ARGS_OFF_X2]
-+	ldr	x3, [x30, #PVM_BOOT_ARGS_OFF_X3]
-+	ldr	x4, [x30, #PVM_BOOT_ARGS_OFF_X4]
-+	ldr	x5, [x30, #PVM_BOOT_ARGS_OFF_X5]
-+	ldr	x6, [x30, #PVM_BOOT_ARGS_OFF_X6]
-+	ldr	x7, [x30, #PVM_BOOT_ARGS_OFF_X7]
++extern char pvm_entry_start[], pvm_entry_end[];
 +
-+	ldr	x8, [x30, #PVM_BOOT_ARGS_OFF_JUMP_TGT]
++#define ASSERT_BOOT_ARGS_OFF(field, off)				\
++	static_assert(offsetof(struct pvm_boot_args, field) == PVM_BOOT_ARGS_OFF_##off, #off)
 +
-+	ldr	x9, [x30, #PVM_BOOT_ARGS_OFF_CPACR_EL1]
-+	msr	cpacr_el1, x9
++ASSERT_BOOT_ARGS_OFF(jump_tgt, JUMP_TGT);
++ASSERT_BOOT_ARGS_OFF(regs[0], X0);
++ASSERT_BOOT_ARGS_OFF(regs[1], X1);
++ASSERT_BOOT_ARGS_OFF(regs[2], X2);
++ASSERT_BOOT_ARGS_OFF(regs[3], X3);
++ASSERT_BOOT_ARGS_OFF(regs[4], X4);
++ASSERT_BOOT_ARGS_OFF(regs[5], X5);
++ASSERT_BOOT_ARGS_OFF(regs[6], X6);
++ASSERT_BOOT_ARGS_OFF(regs[7], X7);
++ASSERT_BOOT_ARGS_OFF(cpacr_el1, CPACR_EL1);
++ASSERT_BOOT_ARGS_OFF(sctlr_el1, SCTLR_EL1);
++ASSERT_BOOT_ARGS_OFF(tcr_el1, TCR_EL1);
++ASSERT_BOOT_ARGS_OFF(mair_el1, MAIR_EL1);
++ASSERT_BOOT_ARGS_OFF(ttbr0_el1, TTBR0_EL1);
++ASSERT_BOOT_ARGS_OFF(vbar_el1, VBAR_EL1);
++ASSERT_BOOT_ARGS_OFF(tpidr_el1, TPIDR_EL1);
++ASSERT_BOOT_ARGS_OFF(sp_el1, SP_EL1);
 +
-+	ldr	x9, [x30, #PVM_BOOT_ARGS_OFF_TCR_EL1]
-+	msr	tcr_el1, x9
++unsigned long pkvm_hvc(u32 func, u64 arg0, u64 arg1, u64 arg2)
++{
++	struct arm_smccc_res res;
 +
-+	ldr	x9, [x30, #PVM_BOOT_ARGS_OFF_MAIR_EL1]
-+	msr	mair_el1, x9
++	smccc_hvc(func, arg0, arg1, arg2, 0, 0, 0, 0, &res);
++	return res.a0;
++}
 +
-+	ldr	x9, [x30, #PVM_BOOT_ARGS_OFF_TTBR0_EL1]
-+	msr	ttbr0_el1, x9
++/* Shares whole granules, so pages next to the pool are shared too. */
++void pkvm_guest_init(void)
++{
++	u64 granule = pkvm_hvc(ARM_SMCCC_VENDOR_HYP_KVM_HYP_MEMINFO_FUNC_ID, 0, 0, 0);
++	gpa_t end = pkvm_ucall_pool_gpa + pkvm_ucall_pool_size;
++	gpa_t gpa;
 +
-+	ldr	x9, [x30, #PVM_BOOT_ARGS_OFF_VBAR_EL1]
-+	msr	vbar_el1, x9
++	for (gpa = pkvm_ucall_pool_gpa & ~(granule - 1); gpa < end; gpa += granule)
++		GUEST_ASSERT_EQ(pkvm_hvc(ARM_SMCCC_VENDOR_HYP_KVM_MEM_SHARE_FUNC_ID, gpa, 0, 0), 0);
++}
 +
-+	ldr	x9, [x30, #PVM_BOOT_ARGS_OFF_TPIDR_EL1]
-+	msr	tpidr_el1, x9
++bool pkvm_supported(void)
++{
++	int kvm_fd, vm_fd;
 +
-+	ldr	x9, [x30, #PVM_BOOT_ARGS_OFF_SP_EL1]
-+	mov	sp, x9
++	kvm_fd = open_kvm_dev_path_or_exit();
++	vm_fd = __kvm_ioctl(kvm_fd, KVM_CREATE_VM, (void *)KVM_VM_TYPE_ARM_PROTECTED);
++	TEST_ASSERT(vm_fd >= 0 || errno == EINVAL, KVM_IOCTL_ERROR(KVM_CREATE_VM, vm_fd));
 +
-+	tlbi	vmalle1
-+	dsb	nsh
-+	isb
-+	ldr	x9, [x30, #PVM_BOOT_ARGS_OFF_SCTLR_EL1]
-+	msr	sctlr_el1, x9
-+	isb
++	if (vm_fd >= 0)
++		close(vm_fd);
++	close(kvm_fd);
 +
-+	br	x8
-+	.globl	pvm_entry_end
-+pvm_entry_end:
++	return vm_fd >= 0;
++}
++
++/*
++ * The trampoline turns the MMU on, so it runs from an identity-mapped page,
++ * at the start of the last host page of the IPA space.
++ */
++gpa_t pkvm_idmap_gpa(struct kvm_vm *vm)
++{
++	unsigned int npages = vm_adjust_num_guest_pages(vm->mode, 1);
++
++	return (vm_compute_max_gfn(vm) + 1 - npages) * vm->page_size;
++}
++
++struct kvm_vm *pkvm_vm_create(unsigned int nr_vcpus, u32 features, struct kvm_vcpu *vcpus[])
++{
++	struct vm_shape shape = VM_SHAPE_DEFAULT;
++	struct kvm_vm *vm;
++	gpa_t idmap_gpa;
++	unsigned int i;
++
++	TEST_ASSERT(pvm_entry_end - pvm_entry_start +
++		    nr_vcpus * sizeof(struct pvm_boot_args) <= MIN_PAGE_SIZE,
++		    "trampoline and %u boot-args blocks overflow the idmap page", nr_vcpus);
++
++	shape.type = KVM_VM_TYPE_ARM_PROTECTED;
++	vm = __vm_create(shape, nr_vcpus, 0);
++
++	for (i = 0; i < nr_vcpus; i++) {
++		struct kvm_vcpu_init init;
++
++		kvm_get_default_vcpu_target(vm, &init);
++		init.features[0] |= features | BIT(KVM_ARM_VCPU_PSCI_0_2);
++		if (i > 0)
++			init.features[0] |= BIT(KVM_ARM_VCPU_POWER_OFF);
++
++		vcpus[i] = aarch64_vcpu_add(vm, i, &init, NULL);
++	}
++	kvm_arch_vm_finalize_vcpus(vm);
++
++	idmap_gpa = pkvm_idmap_gpa(vm);
++	vm_userspace_mem_region_add(vm, VM_MEM_SRC_ANONYMOUS, idmap_gpa, PKVM_IDMAP_MEMSLOT,
++				    vm_adjust_num_guest_pages(vm->mode, 1), 0);
++	memcpy(addr_gpa2hva(vm, idmap_gpa), pvm_entry_start, pvm_entry_end - pvm_entry_start);
++	virt_map(vm, idmap_gpa, idmap_gpa, 1);
++
++	vm_init_descriptor_tables(vm);
++	for (i = 0; i < nr_vcpus; i++) {
++		vcpu_set_reg(vcpus[i], ARM64_CORE_REG(regs.pc), idmap_gpa);
++		vcpu_init_descriptor_tables(vcpus[i]);
++	}
++
++	write_guest_global(vm, pkvm_ucall_pool_gpa, vm->ucall_pool_gpa);
++	write_guest_global(vm, pkvm_ucall_pool_size,
++			   ucall_nr_pages_required(vm->page_size) * vm->page_size);
++
++	return vm;
++}
++
++/* The host donates the page at the primary's first run, so write every block before it. */
++static gpa_t pkvm_boot_args_gpa(struct kvm_vcpu *vcpu)
++{
++	struct kvm_vm *vm = vcpu->vm;
++
++	return pkvm_idmap_gpa(vm) + vm->page_size - (vcpu->id + 1) * sizeof(struct pvm_boot_args);
++}
++
++static void pkvm_snapshot_boot_args(struct kvm_vcpu *vcpu, void *guest_code)
++{
++	struct pvm_boot_args *args = addr_gpa2hva(vcpu->vm, pkvm_boot_args_gpa(vcpu));
++	int i;
++
++	for (i = 0; i < ARRAY_SIZE(args->regs); i++)
++		args->regs[i] = vcpu_get_reg(vcpu, ARM64_CORE_REG(regs.regs[i]));
++
++	args->jump_tgt  = (u64)guest_code;
++	args->cpacr_el1 = vcpu_get_reg(vcpu, KVM_ARM64_SYS_REG(SYS_CPACR_EL1));
++	args->sctlr_el1 = vcpu_get_reg(vcpu, KVM_ARM64_SYS_REG(SYS_SCTLR_EL1));
++	args->tcr_el1   = vcpu_get_reg(vcpu, KVM_ARM64_SYS_REG(SYS_TCR_EL1));
++	args->mair_el1  = vcpu_get_reg(vcpu, KVM_ARM64_SYS_REG(SYS_MAIR_EL1));
++	args->ttbr0_el1 = vcpu_get_reg(vcpu, KVM_ARM64_SYS_REG(SYS_TTBR0_EL1));
++	args->vbar_el1  = vcpu_get_reg(vcpu, KVM_ARM64_SYS_REG(SYS_VBAR_EL1));
++	args->tpidr_el1 = vcpu_get_reg(vcpu, KVM_ARM64_SYS_REG(SYS_TPIDR_EL1));
++	args->sp_el1    = vcpu_get_reg(vcpu, ARM64_CORE_REG(sp_el1));
++}
++
++void pkvm_vcpu_setup_boot(struct kvm_vcpu *vcpu, void *guest_code)
++{
++	pkvm_snapshot_boot_args(vcpu, guest_code);
++	vcpu_set_reg(vcpu, ARM64_CORE_REG(regs.regs[0]), pkvm_boot_args_gpa(vcpu));
++}
++
++gpa_t pkvm_vcpu_setup_boot_secondary(struct kvm_vcpu *vcpu, void *guest_code)
++{
++	pkvm_snapshot_boot_args(vcpu, guest_code);
++
++	/*
++	 * A guest's CPU_ON requires the target's hyp vCPU, which KVM_RUN creates.
++	 * With immediate_exit set, KVM_RUN returns before the vCPU runs.
++	 */
++	vcpu_run_complete_io(vcpu);
++
++	return pkvm_boot_args_gpa(vcpu);
++}
++
++struct kvm_vm *pkvm_vm_create_with_one_vcpu(struct kvm_vcpu **vcpu, void *guest_code)
++{
++	struct kvm_vm *vm = pkvm_vm_create(1, 0, vcpu);
++
++	pkvm_vcpu_setup_boot(*vcpu, guest_code);
++	return vm;
++}
++
++void pkvm_run_loop(struct kvm_vcpu *vcpu, void (*on_sync)(struct kvm_vcpu *vcpu, struct ucall *uc))
++{
++	bool done = false;
++	struct ucall uc;
++
++	while (!done) {
++		u64 cmd;
++
++		vcpu_run(vcpu);
++
++		switch (cmd = get_ucall(vcpu, &uc)) {
++		case UCALL_SYNC:
++			if (on_sync)
++				on_sync(vcpu, &uc);
++			break;
++		case UCALL_DONE:
++			done = true;
++			break;
++		case UCALL_ABORT:
++			REPORT_GUEST_ASSERT(uc);
++			break;
++		case UCALL_PRINTF:
++			REPORT_GUEST_PRINTF(uc);
++			break;
++		default:
++			TEST_FAIL("Unexpected guest exit: ucall %lu, arg %lu", cmd, uc.args[1]);
++		}
++	}
++}
++
++/* Bytes the current process has locked, per RLIMIT_MEMLOCK accounting. */
++size_t pkvm_host_locked_vm(void)
++{
++	size_t size = 0, locked_kb = 0;
++	char *line = NULL;
++	FILE *f;
++
++	f = fopen("/proc/self/status", "r");
++	TEST_ASSERT(f, "fopen /proc/self/status");
++
++	while (getline(&line, &size, f) > 0) {
++		if (sscanf(line, "VmLck:\t%zu kB", &locked_kb) == 1)
++			break;
++	}
++
++	free(line);
++	fclose(f);
++
++	return locked_kb << 10;
++}
++
++/* Move this thread, and with it its vCPU's next run, to another CPU in @cpus. */
++void pkvm_migrate_thread(const cpu_set_t *cpus)
++{
++	int cpu = sched_getcpu();
++
++	do
++		cpu = (cpu + 1) % CPU_SETSIZE;
++	while (!CPU_ISSET(cpu, cpus));
++
++	pin_self_to_cpu(cpu);
++	TEST_ASSERT_EQ(sched_getcpu(), cpu);
++}
 -- 
 2.47.3
 
