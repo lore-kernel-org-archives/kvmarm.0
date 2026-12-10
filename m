@@ -1,71 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.219
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796888464;
-	b=r/HwL7q/raDRHnepYkdAanKxj+nzOYxbJZ8fpOhnyquN/isxkPA+HKL1AlxQ2WYQ065N
-	 WgkC+KlZYmK8TuhUy7FlaiTXZW3bFwv5pAgwO4yrDa5kk3q01MGiHpf5cCwFrW7VHBhu9
-	 SB22pbnOAqM+aS5i+B8695tkjZZhD9v5SnPdo9RGIIjVPqqbzK/gjrTzjg5UKNw9/iQNv
-	 wyHULe9l09xz0HUVp+WsOXOHmhWlasjCNCemMR3bO4f1KArkTN7jfU7r+WOsWdyoGhCCr
-	 BEKSkzBMwYCJOvS6Rkap0ATc9R8Lol7Aihdiunf14H7D9ZrL2NZpc01fN2UROMbtnXw==
+	t=1796891724;
+	b=1tgoCLydqqYXDxXWsO1fw490/SOxq1MKPS//TFBQXWXnkhejs1O8kSOdqByKx87iIcib
+	 8xLFAaCkM2sIlrxoz/1fyikrBPGzTNrnNnnMcwPb/US2PXduxLJEqfLKf+zeWaq8Y9NmQ
+	 Q652zSIPJr+ItgPKs88OvNvDfX6fic5ZgW6Tfai6c+Gkqocu2ffN6jC3MYC0AOoHRodh5
+	 KRtKFchU7FCas/0D2ZnSeopOx14aQo81AQKYywKxCFPN99tKdA/NqR2haNCgnV62vWSIG
+	 YtrUMlWPksqP1wiIC5TZ6zd5Oij+8rk9eIaQnT9D1ZGMZc552tA7nR3XG/dKK1lHVNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796888464;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:Subject:To:CC:
-	 References:From:Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:
-	 Content-Type:Content-Language:Content-Transfer-Encoding:
-	 X-Originating-IP:X-ClientProxiedBy;
-	bh=7npRElHN6G6+9hNibUt6ZEBvJRr1510f1VJW8bTeEj0=;
-	b=ii27aTE2uo/+ulWrkNS3RTweFY5rUdJMBn/Y392UeBR0ZYxQPeiuruhI3rIHZaecS5wS
-	 yP/ne0anHLJgu7n8oz8CALumjRu5TukJ+sYW8Ol9VQWz7MVH5BZzpsNycBZ2OV4xJwzlB
-	 wJC9bevVlnjTpG9OrYKpZQyvO7J0lPuoYGucBVo+XPSgTuoBWJGY9mf9KobCr8bPBW4Q2
-	 1oj4tDf163DLhfKJhWbPTwE0lUgW9W1fSxXFHX/6LEho5CSJBcxiMx/xjVwg6Kdw/cB1x
-	 2HrBN2XriolLlBxPjurdGhwcr8zZpNHzYvr39G5tcudluAI2PYzOaLeHFrUN+2xUeog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796891724;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=bmeArr1QhWThBL7QN9Y8ElBcgLXKUD+LhBBZyn7fKEc=;
+	b=lvgeWgGn7K3UYvb9OQaZvvGUqOff+N7eJVEEgHIhJA8odwUKBHiTGA8rF7NbdFit+PFE
+	 ySsfio+e7uARtAH0nDdF8KfQ/TKgltThRzjnKL54JN+1Clta8Qdk/5Yk5Cs41s5170N9b
+	 RQJY5sW6UxlPgt98vOsiHaojGNdooYYfceOXsR47JTGznSqj9Yy+7NrAvhokUwLDDjaM5
+	 kKiuObbrGsZl/qQSUFSIpXT5EP79MBIM+/66Mwq0dtiD9HpHAHIC2wiSM/XB3BTA7mDKT
+	 4iOOQuuzFwN6ev8jb5WNZQbUAANNQnk3Vl3DTZuJJo8PH8eQaSNW17YO5hHUwJ7zG/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=sWRCS2Aw;
-	arc=none smtp.remote-ip=113.46.200.219
-Received: from canpmsgout04.his.huawei.com (canpmsgout04.his.huawei.com [113.46.200.219])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Itni712W;
+	arc=none smtp.remote-ip=95.215.58.118
+Received: from mta1.migadu.com (out-118.mta1.migadu.com [95.215.58.118])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A09B606A31D
-	for <kvmarm@lists.linux.dev>; Thu, 10 Dec 2026 07:41:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A09B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAADB606A329
+	for <kvmarm@lists.linux.dev>; Thu, 10 Dec 2026 08:35:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAADB606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=sWRCS2Aw
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=7npRElHN6G6+9hNibUt6ZEBvJRr1510f1VJW8bTeEj0=;
-	b=sWRCS2AwCYeaFr1vmjprulc0TDj5M2k7yoJ0+UOiNUGGTg7kO59UZvddOqDPgbKcEvmmg0uw1
-	FxRs++S6kYtZrmC2v5a8DMkbwfAus0uzOBN/JhGkEt/9XDmb64pZ+4wErEIL0T4UAkz2I2dO7Gw
-	vjUcWM4+ki2ZsS0cal9ZvUg=
-Received: from mail.maildlp.com (unknown [172.19.162.197])
-	by canpmsgout04.his.huawei.com (SkyGuard) with ESMTPS id 4jlPjZ3XqGz1prLn;
-	Thu, 10 Dec 2026 15:39:30 +0800 (CST)
-Received: from whupemo200006.china.huawei.com (unknown [7.152.185.252])
-	by mail.maildlp.com (Postfix) with ESMTPS id 3CF4240579;
-	Thu, 10 Dec 2026 15:40:59 +0800 (CST)
-Received: from [10.174.178.219] (10.174.178.219) by
- whupemo200006.china.huawei.com (7.152.185.252) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Thu, 10 Dec 2026 15:40:57 +0800
-Subject: Re: [PATCH v3 2/2] irqchip/gic-v5: Replace the dead linear IST ID cap
- with a build-time check
-To: Lorenzo Pieralisi <lpieralisi@kernel.org>
-CC: <linux-arm-kernel@lists.infradead.org>, <kvmarm@lists.linux.dev>,
-	<linux-kernel@vger.kernel.org>, <maz@kernel.org>, <tglx@kernel.org>,
-	<radu@rendec.net>, <sascha.bischoff@arm.com>, <oupton@kernel.org>,
-	<fuad.tabba@linux.dev>, <joey.gouly@arm.com>, <seiden@linux.ibm.com>,
-	<suzuki.poulose@arm.com>, <wangzhigang17@huawei.com>
-References: <20261208130904.643-1-yuzenghui@huawei.com>
- <20261208130904.643-3-yuzenghui@huawei.com> <axk42VnJmO_C7KY4@red-moon>
-From: Zenghui Yu <yuzenghui@huawei.com>
-Message-ID: <7a9e2b7a-9539-29be-7d51-41f0431b613f@huawei.com>
-Date: Thu, 10 Dec 2026 15:40:56 +0800
-User-Agent: Mozilla/5.0 (Windows NT 10.0; WOW64; rv:68.0) Gecko/20100101
- Thunderbird/68.12.1
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Itni712W
+X-Envelope-To: kvmarm@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=bwr+vCZYyb12UIsKNW17hmyWbq3RF4Jmm3E+QAsbRnc=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796891720; v=1; x=1797496520;
+ b=Itni712WJ6s36RnQZZtFtJX1Jj8GTmd7Xe+lok5/AFoIoJKMax1Ro9Qn8j2JkzRLbvqUFo6z
+ s+egGz6e+vN7F9vvs5uiKWeYwYTWrLzTqODp3tDibDgmQmeoasR6oR3EKD2xvak8cBIaHaKK6+K
+ Io/V7jVVYOVVfa24UPw1/Nus=
+X-Envelope-To: kvmarm@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id aceabb657a3f6c6d;
+	Thu, 10 Dec 2026 08:35:18 +0000
+X-Mizu-Trace-ID: aceabb657a3f6c6d
+X-Migadu-Flow: FLOW_OUT
+From: Fuad Tabba <fuad.tabba@linux.dev>
+To: Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>
+Cc: Will Deacon <will@kernel.org>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Sean Christopherson <seanjc@google.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Vincent Donnefort <vdonnefort@google.com>,
+	Quentin Perret <qperret@google.com>,
+	=?UTF-8?q?=C8=98tefania=20Ion?= <stefion@google.com>,
+	Mihai Moldovanu <mmol@google.com>,
+	Fuad Tabba <tabba@google.com>,
+	kvmarm@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	kvm@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v3 00/18] KVM: arm64: selftests: Tests for protected VMs
+Date: Thu, 10 Dec 2026 08:34:55 +0000
+Message-ID: <20261210083513.2257593-1-fuad.tabba@linux.dev>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -75,67 +80,107 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <axk42VnJmO_C7KY4@red-moon>
-Content-Type: text/plain; charset="utf-8"
-Content-Language: en-US
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: kwepems500002.china.huawei.com (7.221.188.17) To
- whupemo200006.china.huawei.com (7.152.185.252)
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Hi Lorenzo,
+Hi folks,
 
-On 2026/12/9 19:17, Lorenzo Pieralisi wrote:
-> On Tue, Dec 08, 2026 at 09:09:04PM +0800, Zenghui Yu wrote:
-> > @@ -15,11 +14,22 @@
-> >  #include <linux/irqchip/arm-gic-v5.h>
-> >  
-> >  /*
-> > - * Hardcoded ID_BITS limit for systems supporting only a 1-level IST
-> > - * table. Systems supporting only a 1-level IST table aren't expected
-> > - * to require more than 2^12 LPIs. Tweak as required.
-> > + * On hardware that only supports a 1-level IST, gicv5_irs_init_ist() asks for
-> > + * at most max(LPI_ID_BITS_LINEAR, MIN_LPI_ID_BITS) LPI ID bits.
-> > + * LPI_ID_BITS_LINEAR is the hardcoded LPI_ID_BITS limit for such systems, which
-> > + * aren't expected to require more than 2^12 LPIs. MIN_LPI_ID_BITS is at most 14
-> 
-> You should not mentioned 2^12 because you are making the check generic on the
-> macro value right ?
-> 
-> > + * as per the architecture, so currently the table is at most 256KB (with
-> 
-> Remove "currently" and I think you should also remove "at most 256KB" because
-> that depends on the static defined value.
-> 
-> The current values belong to the commit log, the comment is there to stay
-> and should be clear independently.
-> 
-> Make it generic and explain the reasoning behind it, that's it.
-> 
-> > + * 16-byte ISTEs).
-> > + *
-> > + * On hardware with 2-level IST support, it uses a linear table only when the
-> 
-> s/it uses/the driver opts into/
-> 
-> > + * whole ID space fits in one L2 table. The table is then at most 64KB.
-> 
-> "which is smaller than the size required in the linear table worst case scenario
-> outline above".
+Changes since v2 [1]:
+  - Debug cases no longer skip, and SVE cases skip only on a host
+    without SVE, now that protected VMs support both [2].
+  - Various fixes.
+  - Collected Tested-by from Ștefania and Mihai. (thanks!)
 
-Do you suggest something like:
+This series adds selftests for protected VMs. A test skips on a host
+without pKVM, and a case skips where the host doesn't have the feature
+it tests, e.g., PtrAuth, SVE or hugetlb pages.
 
-/*
- * On hardware that only supports a 1-level IST, gicv5_irs_init_ist() asks for
- * at most max(LPI_ID_BITS_LINEAR, MIN_LPI_ID_BITS) LPI ID bits.
- * LPI_ID_BITS_LINEAR is the default LPI_ID_BITS for such systems, which aren't
- * expected to require too many LPIs. MIN_LPI_ID_BITS is at most 14 as per the
- * architecture.
- *
- * On hardware with 2-level IST support, the driver opts into a linear table
- * only when the whole ID space fits in one L2 table. The table is then at most
- * 64KB, which is smaller than the size required in the linear table worst case
- * scenario outlined above.
- */
+Each group of related features gets its own test, rather than cases in
+existing tests such as psci_test, hypercalls or set_id_regs. A
+protected guest has its own boot path, has to share the ucall pool
+before its first ucall, and gets the opposite result for many of those
+tests' checks.
 
-Thanks,
-Zenghui
+The series is structured as follows:
+
+  01:     external_aborts: an abort injected before a vCPU's first run.
+  02-04:  Generic selftest changes: creating a protected VM, the pKVM
+          function IDs and the ucall pool's address.
+  05-06:  Protected-VM library: boot trampoline and helpers.
+  07-17:  The tests.
+  18:     MOPS, PIE, POE and FPMR checks in pkvm_id_regs.
+
+Tested on QEMU in protected mode, under hVHE and nVHE.
+
+Based on kvmarm/next (2d3be14a28820), which has the debug and SVE
+support [2].
+
+Cheers,
+/fuad
+
+[1] https://lore.kernel.org/all/20261109084854.840576-1-fuad.tabba@linux.dev/
+[2] https://lore.kernel.org/all/20261125153911.106793-1-fuad.tabba@linux.dev/
+
+Fuad Tabba (17):
+  KVM: arm64: selftests: Inject an abort before a vCPU's first run
+  KVM: selftests: Allow arm64 tests to create protected VMs
+  tools: arm-smccc: Add the pKVM memory sharing function IDs
+  KVM: selftests: Record the ucall pool's guest physical address
+  KVM: arm64: selftests: Add protected-VM library helpers
+  KVM: arm64: selftests: Add pkvm_host_abi host-interface test
+  KVM: arm64: selftests: Add pkvm_psci multi-vCPU PSCI test
+  KVM: arm64: selftests: Add pkvm_mem_share hypercall test
+  KVM: arm64: selftests: Add pkvm_smccc hypercall test
+  KVM: arm64: selftests: Add pkvm_id_regs register and trap test
+  KVM: arm64: selftests: Add pkvm_vcpu_regs register-state test
+  KVM: arm64: selftests: Add pkvm_irq interrupt test
+  KVM: arm64: selftests: Add pkvm_isolation host-access test
+  KVM: arm64: selftests: Add pkvm_lifecycle teardown test
+  KVM: arm64: selftests: Add pkvm_exceptions debug and SError test
+  KVM: arm64: selftests: Add pkvm_sve vector-length test
+  KVM: arm64: selftests: Check MOPS, PIE, POE and FPMR in a protected VM
+
+Will Deacon (1):
+  KVM: arm64: selftests: Add protected-VM boot trampoline
+
+ tools/include/linux/arm-smccc.h               |  22 +
+ tools/testing/selftests/kvm/Makefile.kvm      |  13 +
+ .../selftests/kvm/arm64/external_aborts.c     |  21 +
+ .../selftests/kvm/arm64/pkvm_exceptions.c     | 227 +++++++
+ .../selftests/kvm/arm64/pkvm_host_abi.c       | 435 ++++++++++++
+ .../selftests/kvm/arm64/pkvm_id_regs.c        | 351 ++++++++++
+ tools/testing/selftests/kvm/arm64/pkvm_irq.c  | 257 +++++++
+ .../selftests/kvm/arm64/pkvm_isolation.c      | 224 +++++++
+ .../selftests/kvm/arm64/pkvm_lifecycle.c      | 107 +++
+ .../selftests/kvm/arm64/pkvm_mem_share.c      | 392 +++++++++++
+ tools/testing/selftests/kvm/arm64/pkvm_psci.c | 625 ++++++++++++++++++
+ .../testing/selftests/kvm/arm64/pkvm_smccc.c  | 116 ++++
+ tools/testing/selftests/kvm/arm64/pkvm_sve.c  | 325 +++++++++
+ .../selftests/kvm/arm64/pkvm_vcpu_regs.c      | 204 ++++++
+ .../selftests/kvm/include/arm64/pkvm.h        |  90 +++
+ .../testing/selftests/kvm/include/kvm_util.h  |   1 +
+ tools/testing/selftests/kvm/lib/arm64/pkvm.c  | 254 +++++++
+ .../selftests/kvm/lib/arm64/pvm-entry.S       |  56 ++
+ tools/testing/selftests/kvm/lib/kvm_util.c    |   5 +-
+ .../testing/selftests/kvm/lib/ucall_common.c  |   1 +
+ 20 files changed, 3724 insertions(+), 2 deletions(-)
+ create mode 100644 tools/testing/selftests/kvm/arm64/pkvm_exceptions.c
+ create mode 100644 tools/testing/selftests/kvm/arm64/pkvm_host_abi.c
+ create mode 100644 tools/testing/selftests/kvm/arm64/pkvm_id_regs.c
+ create mode 100644 tools/testing/selftests/kvm/arm64/pkvm_irq.c
+ create mode 100644 tools/testing/selftests/kvm/arm64/pkvm_isolation.c
+ create mode 100644 tools/testing/selftests/kvm/arm64/pkvm_lifecycle.c
+ create mode 100644 tools/testing/selftests/kvm/arm64/pkvm_mem_share.c
+ create mode 100644 tools/testing/selftests/kvm/arm64/pkvm_psci.c
+ create mode 100644 tools/testing/selftests/kvm/arm64/pkvm_smccc.c
+ create mode 100644 tools/testing/selftests/kvm/arm64/pkvm_sve.c
+ create mode 100644 tools/testing/selftests/kvm/arm64/pkvm_vcpu_regs.c
+ create mode 100644 tools/testing/selftests/kvm/include/arm64/pkvm.h
+ create mode 100644 tools/testing/selftests/kvm/lib/arm64/pkvm.c
+ create mode 100644 tools/testing/selftests/kvm/lib/arm64/pvm-entry.S
+
+
+base-commit: 2d3be14a288207e28386fccef2d5eae2dde8e082
+-- 
+2.47.3
+
