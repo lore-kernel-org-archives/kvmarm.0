@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796892942;
-	b=Ag9jSxIATLvOFsur9AvelcdtKP9Zrhwi5ChIdDn6qgHACm8K/Je/hGlhyGPQfnM9YUka
-	 MaxaLk/Da8Sk0ftzWYoUOE3BXtPP5SiFUM3GjWmlEg0Dkfxdp1Bm19/dXesfeub7QBpnC
-	 Gp9CEWzl1rifAeJu4N/0o3Erl8c8A6k8NA8gpki354MbtasmmWj437Sp5K3wnZfmtCnj1
-	 PiKGooLmg1o2mRIHHrM9gGen0Bs5rlF4KgpRp+TCXy/5T0v0oRLC+5wU7jwoGGe3jinrE
-	 fw454llzwK8IQwh72TMPqZU+TlgClkVpTmR+s3h6AYHLoeyOfBgsHnag+YnXNM4EdYw==
+	t=1796893073;
+	b=m626+zxpFN7hEydGQmiIiKABOVfPzwWTTA8jsPlWlETzOuW5w7UWg0zfzRkue+xd8nAD
+	 f4ZCGz7sPv4roZRR2lZWlh86TBQfhxidEA+LNsS1r8cj9Vsf5h6wjvK3vT1Ouo0Jk6mqO
+	 4ItQd0d3a8GBd4MtRedka7t2ooUYnXAGBFiL5cGjQWcb7oxjXpmNeOmDlRIs1qCwJ5YtM
+	 QHBMWCK0EvAE3e0dVXkpzg6C5U6kAk6A9Fr8PVOQzqkfzpYNCERWszok5sLdh47YTH3Zm
+	 /fbRbpsgYnIgMHc/8tLHC0ScHpKdGMSTzVsrXAyaShrfJkbGdZuOwmx+JgRe/VYKsMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796892942;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796893073;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=/Hbc9yFlJAgWrPDTTyQlJAg1b+eDCXxDoodeg017C84=;
-	b=hOA5jD/NAlH9K2sEjyZoqd4SNrve3FFAHfTLQD/UetfrhIS387L5bhAzmsOk12pnbWcs
-	 Rj0iq5DA7WGudb4KYcfkveGSZPpe7E++od3JkoDoxj/OkYkVsRAYI8D39+pseMyydmaHg
-	 EGKgMTjZygp6Zfcjx003DccnO6JUdpfJ6vEvd0E9OAHQ6nlL8IKdIgdxz/JUjeWlQW10r
-	 uyhzqGnOlNiTaqhcTZr4hN0r/Sp+1zEXVTEj2tgPlOg25f8imcKhYZGSLSLTpHCQ/alPq
-	 l23HXNYfHvAqCSh/nmNkvvEaZ8kdpnGqS6FQ4XPYtdrBfixUnDOIri1Cfby+GfwCfog==
+	bh=r6zl0rxT1AFNhdONVweZr3KAPRtRfmfvVoaAFtAdo5U=;
+	b=RB9FmSNOLds/M42FnE/xEJW4gNjsXF1igHgeneAaJYAcblHCH067XNPMdcF5YJhq5Ibm
+	 9K03pw1Qyvzo4TFPkE9YE4m85/pUK0yqwuCcM0SVWYqZxNmzTNtuMJsrZ0IX5DBJhiSeH
+	 89x2pbkNOiPvlSsFOR1/LHi30kZSFjgh7e1MGMomE4aQNBKi6+Cin0dmaxlOSIAI2Sqku
+	 diA3zSXcCBiMcZ5ducEt0OmdQZwBT1D0fJy/Ofnts0PxB+pN9jUmNXwkYTW7lqG4GzA+F
+	 wAFe7MwJEURCy/RraVWkk1kUnAz+Rih3cbfpmQSG1EbF35PvRIFJk5XaS3hTrfAbFxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mue2Xqlz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cSXmKTSJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC827606A690;
-	Thu, 10 Dec 2026 08:55:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65FDA606A323;
+	Thu, 10 Dec 2026 08:57:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mue2Xqlz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 382531F00A15;
-	Thu, 10 Dec 2026 08:55:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cSXmKTSJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 11BB41F0092B;
+	Thu, 10 Dec 2026 08:57:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796892942;
-	bh=/Hbc9yFlJAgWrPDTTyQlJAg1b+eDCXxDoodeg017C84=;
+	s=k20260515; t=1796893073;
+	bh=r6zl0rxT1AFNhdONVweZr3KAPRtRfmfvVoaAFtAdo5U=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=mue2XqlzUJjTGSpx4Y8EEiSCqgro2T6WFsRnNTFaH3XRbOjDxqjDZ3oSNOfv7kjuO
-	 MkH1gcyQ+qvCd/6vg889fa4ZSgQ6nnjUIRZX0xpgHs+BC3vOCTujo71eoITmryoDMO
-	 uPOPBEQrRDwPAOJzoMGTdALQc068itaJkoj1Ap7YdpWO726wPu3w5l/nNbw8S+Xdzk
-	 mh8ULjq8G6FKiFIjdiZ5i24D4b4YW9DqsNNLGiTP154XHPUZOPgWg0I2sOIV50oXME
-	 PxNEnXDAh18muZuQra/eotNf1UUq56nnrfP1AF+W3QtQZwtYbcmQ5o1Qcup4hnDmDc
-	 +WjnAmgrDmF6w==
-Message-ID: <sashiko-outbox-260586@kernel.org>
+	b=cSXmKTSJE8ZxcUKDGt+CDI5voFNMDGHhhSGS9Z+0M256RLBZNBYtnSy9muPg4jyGl
+	 15MtZZy12umxPGmAuZx/+tEEveVp3BvNhcj0zrr7Wg6Iwta7zjNBVQCbPcuDmx0dcJ
+	 lgiwkZhnwLZ7daxyj0qzHkOL3RpSr7M9YMPT/bm6SVfnzEzfbbwAs8K/PcX7nDbtlJ
+	 L1kIueJIoMv/P1EDJVH1l6xFPAi9p2tAfksr04th1oKigXawd/ImQfFzXkfjzkNnT/
+	 FwCPx23CQ9IR0VxqAQptO68sQybGCvK2h0KYD4pM2p5By/o10u3W8fRxsTGKxgx5C+
+	 FPq+uK8AZM3iQ==
+Message-ID: <sashiko-outbox-260598@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 06/18] KVM: arm64: selftests: Add protected-VM
- library helpers
+Subject: Re: [PATCH v3 11/18] KVM: arm64: selftests: Add pkvm_id_regs
+ register and trap test
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Fuad Tabba" <fuad.tabba@linux.dev>
 Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, "Oliver Upton" <oupton@kernel.org>, "Marc
  Zyngier" <maz@kernel.org>
-In-Reply-To: <20261210083513.2257593-7-fuad.tabba@linux.dev>
+In-Reply-To: <20261210083513.2257593-12-fuad.tabba@linux.dev>
 References: <20261210083513.2257593-1-fuad.tabba@linux.dev>
- <20261210083513.2257593-7-fuad.tabba@linux.dev>
+ <20261210083513.2257593-12-fuad.tabba@linux.dev>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvmarm@lists.linux.dev
@@ -62,105 +62,140 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 08:55:41 +0000
+Date: Thu, 10 Dec 2026 08:57:52 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Medium] kvm: pkvm_idmap_gpa() exceeds guest VA space when pa_bits >
-  va_bits
-- [Low] KVM: arm64: selftests: pkvm_guest_init() asserts via unshared
-  ucall pool
+- [Medium] KVM: arm64: selftests: assert_id_regs() requires non-zero
+  ID_AA64MMFR4_EL1
+- [Low] kvm: arm64: unverified debug reg hardware readback in
+  assert_debug_regs()
+- [Low] KVM: arm64: guest_baseline() assumes SYS_ICC_SRE_EL1 always
+  traps to EL2
+- [Low] KVM: arm64: guest_sve() asserts clamped ZFR0 equals uncapped
+  host EL0 value
 --
 
-commit 9dd69b3754f7c8a3449b939c0bb1ec79a512fb66
+commit eeca46d12821619973c448b48fef203942a361d1
 Author: Fuad Tabba <fuad.tabba@linux.dev>
 
-KVM: arm64: selftests: Add protected-VM library helpers
+KVM: arm64: selftests: Add pkvm_id_regs register and trap test
 
-This commit adds library helpers for arm64 protected-VM selftests,
-including VM and vCPU boot setup through the identity-mapped trampoline,
-ucall pool sharing, a vCPU run loop, and host/guest utilities.
+This commit adds a new arm64 KVM selftest, pkvm_id_regs, that checks the ID
+register view exposed to a protected VM, the register accesses that UNDEF,
+debug registers, and the SVE and PtrAuth feature deltas.
 
-> diff --git a/tools/testing/selftests/kvm/lib/arm64/pkvm.c b/tools/testing=
-/selftests/kvm/lib/arm64/pkvm.c
+> diff --git a/tools/testing/selftests/kvm/arm64/pkvm_id_regs.c b/tools/tes=
+ting/selftests/kvm/arm64/pkvm_id_regs.c
 > new file mode 100644
-> index 0000000000000..0a6a6b0739d31
+> index 0000000000000..57e0eca14de7b
 > --- /dev/null
-> +++ b/tools/testing/selftests/kvm/lib/arm64/pkvm.c
-> @@ -0,0 +1,254 @@
+> +++ b/tools/testing/selftests/kvm/arm64/pkvm_id_regs.c
+> @@ -0,0 +1,284 @@
 
 [ ... ]
 
-> +/* Shares whole granules, so pages next to the pool are shared too. */
-> +void pkvm_guest_init(void)
+> +static void assert_id_regs(void)
 > +{
-> +	u64 granule =3D pkvm_hvc(ARM_SMCCC_VENDOR_HYP_KVM_HYP_MEMINFO_FUNC_ID, =
-0, 0, 0);
-> +	gpa_t end =3D pkvm_ucall_pool_gpa + pkvm_ucall_pool_size;
-> +	gpa_t gpa;
+
+[ ... ]
+
+> +	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_AA64MMFR4_EL1), PVM_ID_AA64MMFR4_N=
+I);
 > +
-> +	for (gpa =3D pkvm_ucall_pool_gpa & ~(granule - 1); gpa < end; gpa +=3D =
-granule)
-> +		GUEST_ASSERT_EQ(pkvm_hvc(ARM_SMCCC_VENDOR_HYP_KVM_MEM_SHARE_FUNC_ID, g=
-pa, 0, 0), 0);
+> +	assert_aarch32_id_raz();
+> +}
+
+[Severity: Medium]
+Can this assertion fail on pre-FEAT_FGT CPUs running pKVM?
+
+pKVM does not require FEAT_FGT and uses HCR_EL2.TID3 in pvm_init_traps_hcr()
+when ARM64_HAS_FGT is absent.  Without FEAT_FGT, CPUs need not trap all ID
+registers under TID3, as noted in commit 75b2fdc1a821 ("KVM: arm64:
+selftests: Cope with arch silliness in EL2 selftest").
+
+On such hardware, reading SYS_ID_AA64MMFR4_EL1 returns 0 instead of trapping
+to EL2 for PVM_ID_AA64MMFR4_NI, failing GUEST_ASSERT_EQ().  Since pKVM hides
+ID_AA64MMFR0_EL1.FGT from protected guests, should this check also accept 0?
+
+[ ... ]
+
+> +static void assert_debug_regs(void)
+> +{
+> +	u64 addr =3D (u64)&brk_insn;
+> +
+> +	GUEST_ASSERT_RW(SYS_DBGBVRn_EL1(0), addr);
+> +	GUEST_ASSERT_RW(SYS_DBGBCRn_EL1(0), DBGBCR_VAL);
+> +	GUEST_ASSERT_RW(SYS_DBGWVRn_EL1(0), addr & ~7UL);
+> +	GUEST_ASSERT_RW(SYS_DBGWCRn_EL1(0), DBGWCR_VAL);
+
+[Severity: Low]
+This rests on an ARM64 architecture detail that could not be confirmed from
+the kernel source: can DBGBCR0_EL1, DBGWCR0_EL1, DBGBVR0_EL1, or DBGWVR0_EL1
+read back any bit differently from DBGBCR_VAL, DBGWCR_VAL, addr, or
+addr & ~7UL (such as RES1, RAO, RAZ/WI, or unimplemented bits)?
+
+If so, assert_debug_regs() can fail intermittently.  Once the first trapped
+read in GUEST_ASSERT_RW() assigns guest debug ownership in
+pvm_trap_dbg_wb_reg(), each write_sysreg_s() loads hardware via
+__debug_restore_state().
+
+If a host exit occurs before the subsequent read_sysreg_s(),
+__debug_switch_to_host_common() saves the hardware readback into
+vcpu_debug_state, so GUEST_ASSERT_EQ() in GUEST_ASSERT_RW() will fail if any
+bit differs from pattern.
+
+[ ... ]
+
+> +	/* EL2 emulates ICC_SRE_EL1 with a fixed value. */
+> +	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ICC_SRE_EL1),
+> +			ICC_SRE_EL1_DIB | ICC_SRE_EL1_DFB | ICC_SRE_EL1_SRE);
+
+[Severity: Low]
+Does SYS_ICC_SRE_EL1 actually trap to EL2 on all hosts?
+
+__vgic_v3_activate_traps() only clears ICC_SRE_EL2_ENABLE when
+vgic_v3_has_v2_compat is enabled, and notes ICC_SRE_EL2.Enable may be
+RAO/WI.  On GICv3-only or GICv5-legacy hosts that branch stays disabled, so
+reads do not trap to pvm_gic_read_sre() and the comment above does not hold.
+
+This also rests on an ARM64 architecture detail that could not be confirmed
+from the kernel source: with ICC_SRE_EL2.Enable =3D=3D 1 and ICH_HCR_EL2.En=
+ =3D=3D
+1, can an untrapped EL1 read of SYS_ICC_SRE_EL1 return DIB or DFB as 0?
+
+Host gic_enable_sre() only sets ICC_SRE_EL1_SRE, and no-vgic.c only checks
+the SRE bit when reads do not trap.  If DIB or DFB can read 0, this
+GUEST_ASSERT_EQ() will fail on GICv3-only, GICv5-legacy, or RAO/WI
+ICC_SRE_EL2.Enable systems.
+
+[ ... ]
+
+> +static void guest_sve(void)
+> +{
+> +	pkvm_guest_init();
+> +	GUEST_ASSERT_EQ(SYS_FIELD_GET(ID_AA64PFR0_EL1, SVE, read_sysreg_s(SYS_I=
+D_AA64PFR0_EL1)),
+> +			ID_AA64PFR0_EL1_SVE_IMP);
+> +	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_AA64ZFR0_EL1), host_zfr0);
+> +	GUEST_DONE();
 > +}
 
 [Severity: Low]
-Can GUEST_ASSERT_EQ() report a failure here before the ucall pool is
-shared?
+Can this equality check fail on newer CPUs whose ID_AA64ZFR0_EL1 fields
+exceed pKVM's caps?
 
-If MEM_SHARE fails on the first granule covering ucall_pool,
-GUEST_ASSERT_EQ() exits via ucall_assert() using an unshared buffer.
-When get_ucall() reads it on the host, EL2 handle_host_mem_abort()
-injects a memory abort and crashes the test instead of printing the error.
+host_zfr0 is read from host EL0 via arm64_ftr_reg_user_value(), which
+exposes raw 4-bit hardware field values from init_cpu_ftr_reg() without
+upper enum clamping.  For protected guests, pvm_calc_id_reg() clamps each
+field in pvmid_aa64zfr0 with min(sys_val, pvm_max) (e.g. SVEver <=3D SVE2p3=
+).
 
-Reporting a failure before sharing completes requires a bare exit (such
-as GUEST_UCALL_FAILED) that does not dereference the unshared pool.
-
-[ ... ]
-
-> +/*
-> + * The trampoline turns the MMU on, so it runs from an identity-mapped p=
-age,
-> + * at the start of the last host page of the IPA space.
-> + */
-> +gpa_t pkvm_idmap_gpa(struct kvm_vm *vm)
-> +{
-> +	unsigned int npages =3D vm_adjust_num_guest_pages(vm->mode, 1);
-> +
-> +	return (vm_compute_max_gfn(vm) + 1 - npages) * vm->page_size;
-> +}
-> +
-> +struct kvm_vm *pkvm_vm_create(unsigned int nr_vcpus, u32 features, struc=
-t kvm_vcpu *vcpus[])
-> +{
-
-[ ... ]
-
-> +	idmap_gpa =3D pkvm_idmap_gpa(vm);
-> +	vm_userspace_mem_region_add(vm, VM_MEM_SRC_ANONYMOUS, idmap_gpa, PKVM_I=
-DMAP_MEMSLOT,
-> +				    vm_adjust_num_guest_pages(vm->mode, 1), 0);
-> +	memcpy(addr_gpa2hva(vm, idmap_gpa), pvm_entry_start, pvm_entry_end - pv=
-m_entry_start);
-> +	virt_map(vm, idmap_gpa, idmap_gpa, 1);
-
-[Severity: Medium]
-Does pkvm_idmap_gpa() exceed the guest VA space when vm->pa_bits is
-larger than vm->va_bits?
-
-On a 52-bit-IPA arm64 host without 4K stage-1 granule support,
-guest_modes_append_default() selects VM_MODE_P52V48_16K or
-VM_MODE_P52V48_64K (pa_bits =3D 52, va_bits =3D 48) as VM_MODE_DEFAULT.
-
-Because pkvm_idmap_gpa() derives the address from vm_compute_max_gfn(vm)
-(pa_bits), idmap_gpa is >=3D (1ULL << vm->va_bits).  On arm64,
-vm_populate_gva_bitmap() only marks [0, 1ULL << vm->va_bits) valid in
-vm->vpages_valid, so virt_map() aborts in _virt_pg_map().
-
-Capping the address in pkvm_idmap_gpa() to min(vm->pa_bits, vm->va_bits)
-keeps the trampoline mappable in both IPA and VA spaces.
+On a CPU advertising a field value above pvm_max, host_zfr0 will differ from
+the clamped guest register and fail GUEST_ASSERT_EQ() even though pKVM is
+behaving as intended.  Clamping host_zfr0 to pvmid_aa64zfr0's ceilings would
+avoid this.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210083513.2257=
-593-1-fuad.tabba@linux.dev?part=3D6
+593-1-fuad.tabba@linux.dev?part=3D11
