@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796902242;
-	b=g/Vbq9z3MAN5Qc6Akpwl+Yq1MJSamL5WVzzAWIvWWeHqnVzYylLrwiL/10Y0NtEcrjKl
-	 H9jCnrKTCrffeYvusStbWu2BNubnR+zvr5431xI4MwV8Ol0ubJLf3dBl0znwuJpOQHJtP
-	 RrVHor+LGyg5/QX2QKVFmxvPA2tY+xxNJ+hT0iN3V0pvvflwVzwwJgpqZTJx9dkBrMgfo
-	 9tHlXN5fXCPkU8cafVh2/Gp8BS7LtxKxF91MyaX2THkJ3Nodtdv2FwaT/SXmVstKAx6Kn
-	 6Ru/n0TVTDTVgMitQVbQyY+tH9QS8wA9psNVETXcrg5ntmh/HFHgBNNqvO8zP9tpkpg==
+	t=1796902259;
+	b=e/KRPDhwEJwzVZgbgSMNJ2HqIROvW7SPO+siAtDReQx3a8NU+Fkla/40kEzhQtzKdnbo
+	 QZt6ukv0GeQ8/EIFh7NKYPnczgFZxz8C4lNqEaxmiEczJoNmaPValbT/FgaA/i9MdfIb8
+	 zTKV3b17Ka/6AABr6F8gN2QigahdspCRrKGa6dFN1PxtmnWGFJcejkAwamYPryQYbN6Ll
+	 qEKnzbHyk1WNyaWutsVpbbPX2H+Ed1cObQ4yP8bfdMxg1E0dFvO6IcqEopZ+9GsH362Eh
+	 l/nuo3LSPGMfP3MEMF42qQ/xGS3MuhNUaJ4Sk5mPVhfsQmUc1nQuo4X4V2iEEmndAtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796902242;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796902259;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=u52wa4AojUwMwo1IlrrhRJZssLFuX7hlLrmE4qLzx5g=;
-	b=ZGXS9DzK2n4Etenzn5pdGcLQ7l9XtOvQ9YUKHVOUg6+bwqTQJVoIUQO/5SmC2NscNPY7
-	 4df7BVbIXzMoH5YFfMi5uHDs3VRrhcvMt6DTcw+xjE8PPfAKCyXrUsDvNgT2EB3pTFXsF
-	 SZETzopv7hJ/MbG5q97B5E/29LuV7UgA+qVbcn00Q9elPJk9gN/QHA9i2mBl3zj9PmRcd
-	 PNc542lyon56vN338O9j61Syo/Jlw/8/IncJbuH7eOhW0bTG0mhRhBBSIUMsqjgwTGyfu
-	 JDTZ4zbU0PRP9J7vbr7d4jMdExihuKrgbYLUAj75OGtIflXcS0XIxAYUzpmBu+MAIyQ==
+	bh=5ABti3xLHM+Dj01Jv4XClNnuMzSK21OxFRiTzgkR/AU=;
+	b=JTqOVCw2xYC6CcfHHO7sfOTR2HlM0F7m1UpK40v8iIjhrGv8sd5MZysNStGmyVPB7rfD
+	 7hmdwIg5LATRgnOwvrh5ly1voq7m556k66XkYZosqC21CqZ2rZHuT1lhb1LfC86x92HhT
+	 HlulLAbLA3pT3QkbyVUn3dVPNX8uyxSWrYH+rrcqHn//qkzKqZyrWUk3DRygBCA5J5znM
+	 OSUSbqocxrrYXfUJ8trelhVL/jGf4M+BTIIXGZGhhWXBK/5JqDuOdGdKv5tacb3Z+Isyv
+	 WmxKo23YL0PTlM/LBYPcuBafEVEAyW4aNvac7RWD9amqA7SfKKGZPxyNK90F2x2PAsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DgmBMK2B;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DLzYuZ1K;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5ECB606A31A;
-	Thu, 10 Dec 2026 11:30:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 137B3606A31D;
+	Thu, 10 Dec 2026 11:30:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DgmBMK2B
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54D601F00A04;
-	Thu, 10 Dec 2026 11:30:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DLzYuZ1K
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B10251F00936;
+	Thu, 10 Dec 2026 11:30:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796902242;
-	bh=u52wa4AojUwMwo1IlrrhRJZssLFuX7hlLrmE4qLzx5g=;
+	s=k20260515; t=1796902258;
+	bh=5ABti3xLHM+Dj01Jv4XClNnuMzSK21OxFRiTzgkR/AU=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=DgmBMK2B3Gn8d7+Yr4LhgL3CGPxskcECTeQqXWT0Mzq2mL3nYABHWmTCqoRfC+DUH
-	 NdSmAivP52cXW5wa3+resBMMMMsUfJgyzJliMICXRnSxHI168mbHSafmxJ2XqnE2vh
-	 SVzCACfzJb2o+2S1PGf/33qwu3kE4awFZTkLaEU5SsJrw8RYI1VxDejcMWfZWrUwwy
-	 9a4HxcPd4WELUdG1xubpdXg+GWxU/a3JecIx4+fWCdZgPWg73KGeiDSFh4OCnjR5km
-	 jWB1IlK9hY81MLPuulb03RKEIhhgp3h49ocnKPX7VLQV/uyURMgv/EBG2pMX3XtdSM
-	 hCG69v4SZl6IQ==
-Message-ID: <sashiko-outbox-260910@kernel.org>
+	b=DLzYuZ1KUV8kn2Egud27lxbsNd9efyqn8GhZ58bMdtUkLL6Vw1NfdPSkBSySW7CsO
+	 dVNqBSRfMqICFTyHTSJ8gokNEWdS3XD8fkQhucElrfG88rdvgnVoguutAJ0f+WElct
+	 bRx92963WulTU4HRmEBdWPRaIv/NwHTKXxnaLAlbnIJL6ABMI0WujvulhPglFXI5ie
+	 3iuHDzoyKTVas5/vBBAscirJA2CkNrpJRYh+ogeSTnxAg7K/vGmuBkHgG6BdVBfKrW
+	 EOeM1R2BoDuGZNI8c/7eTqkvGanotK5cpr8xXLlWjVaynCbrsHWpHa/BgAUld1Hjrc
+	 1e6qsiiytMtMg==
+Message-ID: <sashiko-outbox-260911@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 05/11] KVM: arm64: CCA: Add Realm RTT mapping and
- invalidation helpers
+Subject: Re: [PATCH v7 09/11] KVM: arm64: Select protected VM behaviour by
+ VM flavour
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Steven Price" <steven.price@arm.com>, kvm@vger.kernel.org, kvmarm@lists.linux.dev
 Cc: "Oliver Upton" <oupton@kernel.org>, "Marc Zyngier" <maz@kernel.org>
-In-Reply-To: <20261210110722.31693-6-steven.price@arm.com>
+In-Reply-To: <20261210110722.31693-10-steven.price@arm.com>
 References: <20261210110722.31693-1-steven.price@arm.com>
- <20261210110722.31693-6-steven.price@arm.com>
+ <20261210110722.31693-10-steven.price@arm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvmarm@lists.linux.dev
@@ -61,117 +61,60 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 11:30:41 +0000
+Date: Thu, 10 Dec 2026 11:30:57 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] KVM: arm64: undelegate_range_desc() does not pin pages or
-  retry on failure
-- [Low] KVM: arm64: question on RMI_ERROR_RTT handling in
-  realm_create_rtt_levels()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] KVM: arm64: KVM_CAP_PRE_FAULT_MEMORY still advertised for Realm
+  VMs
 --
 
-commit f92fcb86c7bc271e2ccca23700313a3b3e8e992f
+commit c403737a615a88d04b4a89959059e901a4bd85ae
 Author: Steven Price <steven.price@arm.com>
 
-KVM: arm64: CCA: Add Realm RTT mapping and invalidation helpers
+KVM: arm64: Select protected VM behaviour by VM flavour
 
-This commit adds RMI RTT creation and stage-2 unmap helpers for CCA Realms,
-and moves rmi_addr_block_size_to_bytes() to include/linux/arm-rmi-cmds.h so
-KVM can share it with the RMM driver.
-
-> diff --git a/arch/arm64/kvm/rmi.c b/arch/arm64/kvm/rmi.c
-> index e20d71f5553f3..1f83b8390b280 100644
-> --- a/arch/arm64/kvm/rmi.c
-> +++ b/arch/arm64/kvm/rmi.c
-> @@ -16,6 +16,332 @@ u32 kvm_rmm_ipa_limit(void)
+This commit switches the stage-2 fault lock, fault memcache topup, pre-fault
+policy, and stage-2 ptdump visibility checks from is_protected_kvm_enabled()
+to kvm_vm_hyp_is_distrusting() to prepare for Realm VMs.  It also moves
+kvm_vm_hyp_is_distrusting() outside the __KVM_NVHE_HYPERVISOR__ guard.
 
 [ ... ]
 
-> +static int realm_create_rtt_levels(struct realm *realm, unsigned long ip=
-a,
-> +				   int level, int max_level,
-> +				   struct kvm_mmu_memory_cache *mc)
-> +{
-> +	long result;
-> +	phys_addr_t rtt =3D PHYS_ADDR_MAX;
-> +	int ret =3D 0;
-> +
-> +	while (level++ < max_level) {
-> +		if (rtt =3D=3D PHYS_ADDR_MAX)
-> +			rtt =3D alloc_rtt(mc);
-> +		if (rtt =3D=3D PHYS_ADDR_MAX)
-> +			return -ENOMEM;
-> +
-> +		result =3D realm_rtt_create(realm, ipa, level, rtt);
-> +		if (result < 0) {
-> +			ret =3D result;
-> +			break;
-> +		}
-> +
-> +		if (RMI_RESULT_STATUS(result) =3D=3D RMI_ERROR_RTT &&
-> +		    RMI_RESULT_DATA_LEVEL(result) =3D=3D level - 1) {
-> +			/* The RTT already exists, reuse the granule at the next level. */
-> +			continue;
-> +		}
+> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
+> index 8a34579485cb1..9356683074483 100644
+> --- a/arch/arm64/kvm/mmu.c
+> +++ b/arch/arm64/kvm/mmu.c
+
+[ ... ]
+
+> @@ -3136,7 +3136,7 @@ pre_fault_bytes_consumed(gpa_t gpa, unsigned long g=
+ranule_size,
+> =20
+>  int kvm_arch_pre_fault_allowed(struct kvm_vcpu *vcpu)
+>  {
+> -	if (is_protected_kvm_enabled())
+> +	if (kvm_vm_hyp_is_distrusting(vcpu->kvm))
+>  		return -EOPNOTSUPP;
+>  	if (!kvm_vcpu_initialized(vcpu))
+>  		return -ENOEXEC;
 
 [Severity: Low]
-This question rests on an RMM architectural detail that could not be confir=
-med
-from the kernel source: can SMC_RMI_RTT_CREATE at level return RMI_ERROR_RTT
-with RMI_RESULT_DATA_LEVEL(result) =3D=3D level - 1 for any RTTE state at
-level - 1 other than a table entry?
+Should kvm_vm_ioctl_check_extension() also stop advertising
+KVM_CAP_PRE_FAULT_MEMORY for VMs where kvm_vm_hyp_is_distrusting() is true?
 
-If so, realm_create_rtt_levels() skips creation, frees the unused granule, =
-and
-returns 0.  Both realm_unmap_shared_range() and realm_unmap_private_range()
-then set next_addr =3D addr and retry the unmap without a retry bound, which
-would spin indefinitely while holding write_lock(&kvm->mmu_lock).
+Previously, kvm_pkvm_ext_allowed() hid KVM_CAP_PRE_FAULT_MEMORY whenever
+is_protected_kvm_enabled() was true, matching the old check here.  For Realm
+VMs, is_protected_kvm_enabled() is false, so a per-VM KVM_CHECK_EXTENSION
+query still returns 1 even though KVM_PRE_FAULT_MEMORY fails with -EOPNOTSU=
+PP.
 
-[ ... ]
-
-> +static void realm_unmap_private_range(struct kvm *kvm, unsigned long sta=
-rt,
-> +				      unsigned long end, bool may_block,
-> +				      struct kvm_mmu_memory_cache *mc)
-> +{
-> +	struct realm *realm =3D &kvm->arch.realm;
-> +	unsigned long next_addr, addr;
-> +	bool try_topup =3D may_block;
-> +	long ret;
-> +
-> +	for (addr =3D start; addr < end; addr =3D next_addr) {
-> +		unsigned long out_range;
-> +		unsigned long flags =3D RMI_ADDR_TYPE_SINGLE;
-> +		/* TODO: Optimise using RMI_ADDR_TYPE_LIST */
-> +
-> +		ret =3D rmi_rtt_data_unmap(realm->rd_phys, addr, end, flags, 0,
-> +					 &next_addr, &out_range, NULL);
-> +		if (WARN_ON(ret < 0))
-> +			return;
-> +
-> +		switch (RMI_RESULT_STATUS(ret)) {
-> +		case RMI_SUCCESS:
-> +			ret =3D undelegate_range_desc(out_range);
-> +			WARN_ON(ret);
-> +			break;
-
-[Severity: Medium]
-Does this leave still-delegated pages unpinned when undelegate_range_desc()
-fails?
-
-rmi_smccc_invoke() only retries RMI_BLOCKED twice before returning it, and
-rmi_undelegate_range() stops on any non-RMI_SUCCESS result expecting the
-caller to leak pages that cannot be undelegated.
-
-Because this path only logs WARN_ON(ret) and kvm_realm_unmap_range_filter()
-returns void, callers such as kvm_gmem_punch_hole() immediately free those
-still-delegated folios back to the Normal-world page allocator.  Any later
-host access to them will trigger a fatal Granule Protection Fault.
-
-Should undelegate_range_desc() retry RMI_BLOCKED or pin the affected pages
-with get_page() on failure, matching rmi_free_delegated_page()?
+Returning !kvm || !kvm_vm_hyp_is_distrusting(kvm) for KVM_CAP_PRE_FAULT_MEM=
+ORY
+in kvm_vm_ioctl_check_extension() would keep capability advertisement in sy=
+nc
+with kvm_arch_pre_fault_allowed().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210110722.3169=
-3-1-steven.price@arm.com?part=3D5
+3-1-steven.price@arm.com?part=3D9
