@@ -1,104 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.168
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796906170;
-	b=J/b9VKfHtXPSrVQtlOxZJuPo+XeRZGoQx1i18dHWzxsjRemNiuE0MH7qoT1ROQiUTweq
-	 9xYgTiD9GAdESNuu65N5ziM8wraxtQ3eqJjrzwShKg4PjdaMJTxCs7+PbyTKTeNqd+NV+
-	 N3TEOwDys+C71RSOOe8PwmktfKtaTXiqQSuhszsQLlBELLe+hmuqMcsy/CYAOyUUhFjAs
-	 m6MWB1x2H0XcFGyPSaAKF7Dfna87Mb0WBDrfvmPFDIpMoYiJwc/4IzfiKnv/YHOMfPCPq
-	 PA0iH8E05OkCN6uCKk6rsaeaXUuaWOPJDI/CEWTl5g+LXRS2zpbQORin3R+a3WhcpyQ==
+	t=1796906382;
+	b=In0hZ1dH/v/nIo+xm+vtnv7S3CVDUJFYaVrcDtGG6/O7CFVHqRbeJsqunmUuLMcADK6E
+	 jPB477FeB1qzudgQHQ8CQAgY/PfUxrK02z7H/jtvdBmzSYKpczPcwI7OW+MrP5JtQphwP
+	 aTnsX4+k9IzIS9FVpe1H4kbnwya1n8p50fAy/KTZ+ixdbl3UFJyhUxG5FanbD4DiTfNoo
+	 eS8qXKzg4HMYJqJ5l4xlrrlc94Sw+r0in4X0SMufBgjSlGp1JmtMHFQNY/vKjDVXl7MPw
+	 U/MAHzK1BN2+2xNGpPInidg+7RSVY6Y6HVZJKsRbAhyp8Hgs+F+nXdqiVtU9uf7SlhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796906170;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=DT1NhL2aaT/eFhNLFDZUCqJsGlQxIaLpB4shYEleLfg=;
-	b=pOwi2pAksMNEIlswSQwaF4GHeozQSXSk/L75FkHNvzKfYUGsLHT62jExkz1t1UK6VpBK
-	 l2RX73Y72MlWVGenbkqftUUCqX6nueyphvz2ll4ODE86Mdlnig4rQP/3xme2Myl95plPx
-	 4YLUrlrlzWEKeg2r0V8jhlrhqqFbzkxTeYNnSKmnlN6pD7e1fFXqr89sUj+prGlyPx4IA
-	 e/OE/iIAB2G+M6M5/ZmIyPZMOOn5u07Gceluxaev8XKa2wzGY/HiSrmDdjpbHtvEAF8cW
-	 zDSSgk8Tltjfh9WAOApYcauGRzqtmOiNCQ7j9QnLeaKTw+xtuvxRwF6i1AXDnuC8XUw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796906382;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=06cinAW18fsP/HGpUARvjF5GO1CNEV3t1vTS+6M4Fck=;
+	b=QnIEp7e5eCvv4+nzhcPGlzg5hOcmwCXMcXB5cpgIYEe5gEnxQ//x8Z9O+mIP80WeZbmG
+	 iTuExdKBhGKVvv4aSA0FEXiEY5gORS6qBNzClNOPnhhplIU/Hs9FgisJezFQXQH1fFkfi
+	 7IznUMGwbZZMnDtR+vR3qXx4/Zrq3blAVanPTB076NtYgn4qtcSwQa0/y35zH0dl0fDeQ
+	 6f2vjKrpmSMvzn7aE+Z8iCJSncgVxgXRsOflkUdcDNW4tfEL6sykpyC/jeTpoG43+0F4G
+	 CaBNlhHfpaWY4QyhisXw8JxPh51jHYkzb73SUEUkIoJogd0E7sV/mjvJbkn2MLrrnbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VPpJaApz;
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=NTYmz6Mg;
+	arc=none smtp.remote-ip=95.215.58.168
+Received: from mta1.migadu.com (out-168.mta1.migadu.com [95.215.58.168])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CC37606A329
-	for <kvmarm@lists.linux.dev>; Thu, 10 Dec 2026 12:36:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CC37606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE207606A327
+	for <kvmarm@lists.linux.dev>; Thu, 10 Dec 2026 12:39:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE207606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VPpJaApz
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4acb44dcd7bso607913f8f.0
-        for <kvmarm@lists.linux.dev>; Thu, 10 Dec 2026 04:36:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796906168; x=1797510968; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=DT1NhL2aaT/eFhNLFDZUCqJsGlQxIaLpB4shYEleLfg=;
-        b=VPpJaApzrp35i3Oy3VhCwKsfevrRRFgwxO7HAvFolZQg7JJFkufHXIV0Ys54fal8Oe
-         yLeaSu/L8SaK3FxuRtEUAMWWHk4wvc6xt7ytj8Sr1mlZJOtKCJkw0pIHdlmJZIuotNhB
-         FqdCeoPkHHsLAPhymb3pixFTLN1tND6JrItCIlQXZVn/N9ad5iGhqF1QIvJKwfHUlkMd
-         uN6loxzlQXLFeahCzMLhgBo3GtNcU6Z/MIJlUEf7xEg27DuS4zYX5Arwo5y16XhgaMD8
-         UoWYyp/Cy9XwRixK7y8107TUlOfSakHEILAlyW5go831Gm5DesHb0iLOInvINAVILUut
-         P/rg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796906168; x=1797510968;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=DT1NhL2aaT/eFhNLFDZUCqJsGlQxIaLpB4shYEleLfg=;
-        b=23dGdNSzXiurQmxNLxlLSw1S/VA8UhmlupoDbk2WB1+2PvK03ygp4XGigxOtgtgY+K
-         nlAoQwMYkLzmcnwbG8wVLL8KDBQo0BTwx3Wyw8T7vgbKB7j+DxZG0Ysl6Ha5dK7rMZ0/
-         1cNL3/jMlkNQcycxkSOZd9REzy95BQR5FjPXu6lse6kdD6/YYMkNcPJWnUjeEEmELPf2
-         ZZoJp7fbrwPgfL0XPKrFKT6jWfpIlURXvlX8KY+c5NM94wSH5QUabgOBgahnfyam+f8e
-         JTFZRjb4n5Tz5jX3fvdVwzKXvVliiP7Dib3HaiZCCy2UA2lD8iJeSqy6N1vLve23WXHj
-         +iOg==
-X-Forwarded-Encrypted: i=1; AL+hErE5IV+9neGeaoGEgFEaCD3l3e7pGK77PN7MxBs9/f62TBbpE8VAbxCvjsMSzy3C90kuDE+rvOw=@lists.linux.dev
-X-Gm-Message-State: AB4q+uGfGjuglpMF4xTz/SD+DLIl4lB4rMiysK+Jm82DYDe1fgEz/0lh
-	ji2wUMh/UP591PdCAIKoZCTJuQ9f9C29j8DUKEfn+r6TEeiGBJbZ1nPG2k3+UQcl+6KmcHlJWfu
-	4i3sLSA==
-X-Gm-Gg: AZFdTZcoCh6l1iMsEl8l+FFRLKoGL2BZgNwc4SFQVfbkA/tLFY7rlG2SVvbAH4lJz6Z
-	MdEaR2+QNkxNDKMDy0UJMeTpq1CuXGZTS+RNk4gQbuCg0OBlcGQLZU1FETDrWjwOiBF88JGkker
-	KV75EvPxDtv9f2wljnX0t/204VvyYC2uzk9mlGpbP6jDin1b97zYGAvkDJEyi4HgUsaQyAWox34
-	S5lwjJTfkqywRrTd3kgsY7rlpvm07+a8L/8T3Z/l6FZFrqCpsx4H8nl5GPHfb3dRQjgJPkkMd7U
-	jnpzM0gfqdvjYy6Q77D0ipa/DiE+d7nyb0u9xJaZBeoS8nrMS3vqmb8QuknBVozEpTeyJsz5xah
-	mPO3YoPRRP55BfEyyPlgCR93vLE4R8PZ5LJxqdqtwHW9Yqk3jp0I6gMzqLzltx+lH3RZn0cimHu
-	DTnaUnfM1XKqhzP0v9qXy5dQMEBJ5jqKjs6JYFtzxkUQ7dRoojPFX4uNa13VfkfCnh4GNSDQQVy
-	geZPvSB4mFXIqirEy/OleJWZSTUdQ4uB6vY1KDDiaCF52wiSCchZHOspD3mHd7oVcXShFhXX+Fp
-	kANG5DtXgcxzgXwuuS5eQE2EDjQApfNSqXsz/NdmNgRJ3j4nxDFQsBbiU6Nb0+t5G1huQ6G712U
-	QyXQVfXultvdcQuF1TkxvNg6GmBXSo8j+X90uJ6sEGrg=
-X-Received: by 2002:a05:6000:2c05:b0:4d0:6f3e:382b with SMTP id ffacd0b85a97d-4e03a35b41fmr11075736f8f.0.1796906167745;
-        Thu, 10 Dec 2026 04:36:07 -0800 (PST)
-Received: from google.com (0.182.34.34.bc.googleusercontent.com. [34.34.182.0])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e02a338ef7sm13722289f8f.57.2026.12.10.04.36.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 04:36:07 -0800 (PST)
-Date: Thu, 10 Dec 2026 12:36:04 +0000
-From: Vincent Donnefort <vdonnefort@google.com>
-To: Fuad Tabba <fuad.tabba@linux.dev>
-Cc: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>,
-	kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org, Joey Gouly <joey.gouly@arm.com>,
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=NTYmz6Mg
+X-Envelope-To: kvmarm@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=ZVeEUZH4poqjEx/cbPHIC3Zpn1Rgw+/rcyu2O0LxGWg=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796906380; v=1; x=1797511180;
+ b=NTYmz6Mg1B5z4lvmfWzXY/BM+HEHYcrN3QwSmlbIqT7Wn1q7e/DAX93b8xf8QD4b/nNe0ZWT
+ bDVi5t/ySVQsTOmf9hTGWlXRB3pW6DFm0tMM62Gbq2PJMWrgBBqGg7gPFypPZ8b/rj4AoQz8q4k
+ cD/JyRjngVs58JLsskJWty4M=
+X-Envelope-To: kvmarm@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id 9d90dd6380c0dd63;
+	Thu, 10 Dec 2026 12:39:39 +0000
+X-Mizu-Trace-ID: 9d90dd6380c0dd63
+X-Migadu-Flow: FLOW_OUT
+From: Fuad Tabba <fuad.tabba@linux.dev>
+To: Jia He <justin.he@arm.com>
+Cc: Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>,
+	nd@arm.com,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
 	Suzuki K Poulose <suzuki.poulose@arm.com>,
 	Zenghui Yu <yuzenghui@huawei.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
 	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-	Quentin Perret <qperret@google.com>
-Subject: Re: [PATCH] KVM: arm64: Retry a long-term pin of a protected guest
- page on -ENOMEM
-Message-ID: <axqctLSQhiokrMU4@google.com>
-References: <20261209082612.248647-1-fuad.tabba@linux.dev>
- <axpsPsUK67f2h7HA@google.com>
- <CA+EHjTzS2MLmwh5AM8PCzMvb6SwgVvMvhSFEqiu-JG+2y295Ag@mail.gmail.com>
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Sean Christopherson <seanjc@google.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Sascha Bischoff <Sascha.Bischoff@arm.com>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Dan Carpenter <dan@pereq.eu>,
+	Yao Yuan <yaoyuan@linux.alibaba.com>,
+	Wei-Lin Chang <weilin.chang@arm.com>,
+	linux-arm-kernel@lists.infradead.org,
+	kvmarm@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	kvm@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	Fuad Tabba <tabba@google.com>
+Subject: Re: [PATCH v4 1/3] KVM: arm64: Initialise vCPU state before vcpu_load() in KVM_SET_VCPU_EVENTS
+Date: Thu, 10 Dec 2026 12:39:34 +0000
+Message-ID: <20261210123934.3405409-1-fuad.tabba@linux.dev>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261207142851.3709151-2-justin.he@arm.com>
+References: <20261207142851.3709151-1-justin.he@arm.com> <20261207142851.3709151-2-justin.he@arm.com>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -108,33 +88,55 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CA+EHjTzS2MLmwh5AM8PCzMvb6SwgVvMvhSFEqiu-JG+2y295Ag@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 10, 2026 at 11:06:10AM +0000, Fuad Tabba wrote:
-> Hi Vincent,
-> 
-> On Thu, 10 Dec 2026 09:09:18 +0000, Vincent Donnefort
-> <vdonnefort@google.com> wrote:
-> [...]
-> > It feels like we might as well take the write lock directly? The hypervisor
-> > abort path is serialized anyway.
-> 
-> Will do in v2.
-> 
-> > Alternatively, I am not sure I understand why return -EAGAIN isn't a good
-> > solution either?
-> 
-> Returning to the guest fixes the race between vCPUs. However, GUP
-> returns the same -ENOMEM when something other than a vCPU holds the
-> reference and doesn't drop it, e.g. a page vmspliced into a pipe that
-> isn't read. KVM_RUN fails there, with or without this patch. If KVM
-> returned to the guest instead, the vCPU would keep taking the fault.
+Hi Jia,
 
-I see, and returning an error is probably better than looping the fault as this
-state is probably not just transient.
+On Mon, 07 Dec 2026 14:28:49 +0000, Jia He <justin.he@arm.com> wrote:
+[...]
+> In __kvm_arm_vcpu_set_events(), return 0 early when no exception is
+> pending, validate the input before running the one-time init, and only
+> run kvm_vcpu_first_run_init() and vcpu_load()/vcpu_put() for NV vCPUs.
+> Non-NV event injection does not switch EL1/EL2 contexts or need loaded
+> hardware state; for protected VMs, running kvm_vcpu_first_run_init()
+> early would call pkvm_create_hyp_vcpu() and make pkvm_filter_vcpu_ioctl()
+> reject subsequent KVM_SET_ONE_REG/KVM_GET_ONE_REG/KVM_ARM_VCPU_INIT
+> calls with -EPERM.
 
-> 
-> Cheers,
-> /fuad
+For a non-NV vCPU an SError is only made pending, but an SEA is
+committed immediately, so it depends on the init and on the load/put
+too. Without the init, HCR_EL2.RW hasn't been cleared yet for a 32-bit
+EL1 vCPU before its first run, and the abort is dropped. Without the
+load/put, a KVM_GUESTDBG_SINGLESTEP step exception is taken one
+instruction late, since kvm_vcpu_put_debug() is when the step's
+completion at the abort's entry is recorded (HOST_SS_ACTIVE_PENDING).
+
+Could you run both for an SEA as well, and update the api.rst text and
+the comment above the init to match? e.g.
+
+diff --git a/arch/arm64/kvm/guest.c b/arch/arm64/kvm/guest.c
+index 693e29b51bc14..f16bf17124e7a 100644
+--- a/arch/arm64/kvm/guest.c
++++ b/arch/arm64/kvm/guest.c
+@@ -790,7 +790,7 @@ int __kvm_arm_vcpu_set_events(struct kvm_vcpu *vcpu,
+ 	bool has_esr = events->exception.serror_has_esr;
+ 	bool ext_dabt_pending = events->exception.ext_dabt_pending;
+ 	u64 esr = events->exception.serror_esr;
+-	bool need_load = vcpu_has_nv(vcpu);
++	bool need_load = vcpu_has_nv(vcpu) || ext_dabt_pending;
+ 	int ret = 0;
+ 
+ 	if (!ext_dabt_pending && !serror_pending)
+
+Tested on QEMU with that change, running external_aborts and the
+selftest from this series, and booting protected and non-protected
+guests.
+
+With that:
+
+Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
+Tested-by: Fuad Tabba <fuad.tabba@linux.dev>
+
+Cheers,
+/fuad
