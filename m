@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912685;
-	b=aaZNvOOybIITVYqZsRSxMYFCcEJvrPQGd1V/8/WOgVzPnvhA2N038FSM9VRcZxg84TvN
-	 S4KVAy+V3A/cg27ZQuDN0YB5o5bERleDClaa2RUotMhRN5viKAhQowM7szjwrTMxbakvY
-	 blIJjYY4Wm5eMo8P/vxzOZ52MfdhjyeHdDVe/iH3QNLaEeL38mxISy8LDVxXwCbJGBqkj
-	 6f18WUXdclxmzWHlSmUmXYWg34pjcWIsq84BZg9JaD0jX0HsPPZB42iiyfmKPywORGmBI
-	 A/jEuuGQ2/NRf4Q7jIEuZ+Q3mSNBxm2+buSN+DXkPKIVHlVe1eITT9iRwaL6HuXS7gQ==
+	t=1796913065;
+	b=ZjT6Wu4+EZ90NKcwryzhmFbtLWYKjhLpLFZpj+NVigpg0DMqJ2tvZaSMAekPLCn6Qjhz
+	 pmscqAY20Lb5O0ooPebRKNQkUtLLG5A9TLGzANwn6JJXX72VC1UmyxEpjbHqp6C9LkG1h
+	 Hr+IOsslVjCco0VPaQZfDpvyEJFFokHSJH55QK/QlGq8vr/YWbU59aK3/OiWZHkd93Bwu
+	 /G4lYlChGKZXaREDZX0M0RfPyy/BbmglpGSjLruBa2mC/1WPIsBeVKi4U+keebU07JfdP
+	 itRadjyrL7EA32tq8UWyCo7MTbDS3ZGr7McKD6iZXANNe3q1tFkrWBguOdP+rUxnwyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912685;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913065;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=SJEVfSGDqNCAFtInOOMS36HWecdnGL/9aThBZ9PPWiQ=;
-	b=EEZ4wFxTTCZeUQV3yAwHJEbJaYYqu4XFXDi9bP0YgF7RwE37jIVh4TqHDuoSrCyi7OXW
-	 Sc8bJkmBmTH+nE2VIDW/fulTG7OT5jem6bw/NMa20f3IGCFjbIqZdTQ9U8hKupuo/omY0
-	 owym4jH24KZFuU/cwiYSN8+jFLTvET9RUoqgsLSlwxPcr0zt3kFWiJKJxv2oymHCjgasb
-	 42u3GYvht28cELsWe7vwj3q4I793JwA41UcFP2AKEtGQ38VjCxZW+VqwaWbJjnc02KvsK
-	 2tfbG6l1Ss7/inYlTw79OGNlJcBlYrmzp0AzFu3zNw0U1Ne8lNFyHgerBHOlBzwy6Xg==
+	bh=LhaJsCwUMmC6zhkkGxgU0yCaTJZa2JlsUvB396rl4Ew=;
+	b=yEqt4Ctn7TbNICvH+jMAIi8Tjg59YCf4K1W0pKU7p33ihjFL+MCOPxj+OdjKS0zaboxA
+	 O2o4kAyHajvWojtmR9wJWFYqrNxmzLF/1fNZtcQbaW6faCHkApoTp8eg+0qFyDdEjgc/y
+	 XSlinT6R7BgmtW0pIKUfqsanfN8qDAnsjHnomm295U0wiPCLRCeck4yDwiP/nw7qXyp2f
+	 eJ4aVWGSBUi1513sMk+j2ojx40i2vodqwk4GX8wIBLHeDccUHM+CouXk0c7jILVfwFAPV
+	 wHKoqFm5kxOKIBAzXID6EwyT2GXwK69Rhh5U1trjsHoWHmg0dZ4m5MRpSqB5uy2GayQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AAyHA4Zi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SOjtvvxb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACD48606A327;
-	Thu, 10 Dec 2026 14:24:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1CD1606A31D
+	for <kvmarm@lists.linux.dev>; Thu, 10 Dec 2026 14:31:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AAyHA4Zi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 22E801F00A07;
-	Thu, 10 Dec 2026 14:24:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SOjtvvxb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 767181F00936;
+	Thu, 10 Dec 2026 14:31:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796912685;
-	bh=SJEVfSGDqNCAFtInOOMS36HWecdnGL/9aThBZ9PPWiQ=;
+	s=k20260515; t=1796913065;
+	bh=LhaJsCwUMmC6zhkkGxgU0yCaTJZa2JlsUvB396rl4Ew=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=AAyHA4ZiXTcwNB939NuDEYM3JlLE56tKWyZl4ZVOyfFl94FxUU5lnLJkpwLW1gnaQ
-	 D1EFw73/RIJL7w73hZqWYlyycks8Pm7MUIjz0OSpNAoxq1aw6OQ3/q+2oP1rkqaOf0
-	 2wz3Rx/Pe9/lBG7u+/T4LMl5sWfuEHigLR+q4qbF4SBYEyxVikvFN+wLy4ex6SdVDC
-	 Xy0KQGhAc5tVx1/l/sGnVy6Dn6KMfh5yX4Zlq4dwlpZq53T9MVpZ/MA0fNP1EbuLg6
-	 LvzvcU6DntejGsVQB7OQct8H6LlZvA78456gekAhJpjPVyk5j/fUucJgj1eMfoJ0xS
-	 wpFBRd2jGO6DA==
-Message-ID: <sashiko-outbox-261273@kernel.org>
+	b=SOjtvvxbykBHPxOaXmb4TNugdvZfhd9xb18WVErcUZOs9LOl+nKZbY84sGDLNGdsO
+	 CL2atQ7k3WAsc3xFlCR5A8w4Q9Tw6DtJpGT3+F5XTmNrBnTpLhIIqHRf9gOCjs6xU3
+	 loACwSTJ+44ihb9EMcMPf4OGDbrFLcYc/0JzsEbZBRVM5n2NgskTuYu6QGQJpxclA+
+	 nJtJtogK53wlpX32ITpgjT3BZdxdv6NxLcb8sHmsgwS5fxg+yj7H8OmnWx4whXotTc
+	 Oj3l9fZ2ncnxSFzajv1pSnUbwGTMm8bzVG2wQpB/XVRZOzTaV7HFpZpYQawGSsnYJw
+	 s6+DpH4CwZKRA==
+Message-ID: <sashiko-outbox-261285@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 4/5] KVM: selftests: arm64: Test far away timer
- deadlines
+Subject: Re: [PATCH 1/5] KVM: arm64: timer: Make the cycles to ns conversion
+ overflow safe
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Haseeb Ashraf" <haseebashraf091@gmail.com>, kvmarm@lists.linux.dev
-Cc: kvm@vger.kernel.org, "Oliver Upton" <oupton@kernel.org>, "Marc Zyngier" <maz@kernel.org>
-In-Reply-To: <23ef006479664dcf8634b52b89c45530eb6ed8bd.1796901286.git.haseeb.ashraf@siemens.com>
+Cc: "Oliver Upton" <oupton@kernel.org>, "Marc Zyngier" <maz@kernel.org>
+In-Reply-To: <aca93ec2b0fcfd0370186fab93da311e45f87076.1796901286.git.haseeb.ashraf@siemens.com>
 References: <cover.1796901286.git.haseeb.ashraf@siemens.com>
- <23ef006479664dcf8634b52b89c45530eb6ed8bd.1796901286.git.haseeb.ashraf@siemens.com>
+ <aca93ec2b0fcfd0370186fab93da311e45f87076.1796901286.git.haseeb.ashraf@siemens.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvmarm@lists.linux.dev
@@ -61,85 +61,39 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 14:24:44 +0000
+Date: Thu, 10 Dec 2026 14:31:05 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] KVM: selftests: arm64: hardcoded 64-bit CVAL/counter in
-  test_far_deadlines()
+- [Low] KVM: arm64: missing Fixes trailer for timer overflow fix
 --
 
-commit c6692a59a9e82ec843f5be9ac9ee6d418b8339a5
+commit d5cecd6504d8998aaac9658ca1c619bf03ec7983
 Author: Haseeb Ashraf <haseeb.ashraf@siemens.com>
 
-KVM: selftests: arm64: Test far away timer deadlines
-
-This patch adds tests in arch_timer_edge_cases.c for far-away timer
-deadlines near and beyond 2^63 counts from the counter, including a WFI
-test with a far deadline on one timer and a near one on the other.
-
-> diff --git a/tools/testing/selftests/kvm/arm64/arch_timer_edge_cases.c b/=
-tools/testing/selftests/kvm/arm64/arch_timer_edge_cases.c
-> index d46799ff91dc1..6d216e73059c2 100644
-> --- a/tools/testing/selftests/kvm/arm64/arch_timer_edge_cases.c
-> +++ b/tools/testing/selftests/kvm/arm64/arch_timer_edge_cases.c
-> @@ -587,6 +587,102 @@ static void test_timers_sanity_checks(enum arch_tim=
-er timer)
->  	timers_sanity_checks(timer, true);
->  }
-> =20
-> +static void check_far_deadline(enum arch_timer timer, uint64_t cval)
-> +{
-> +	uint32_t ctl =3D timer_get_ctl(timer);
-> +
-> +	GUEST_ASSERT_EQ(timer_get_cval(timer), cval);
-> +	GUEST_ASSERT_EQ(ctl & (CTL_ENABLE | CTL_IMASK | CTL_ISTATUS), CTL_ENABL=
-E);
-> +}
-> +
-> +/*
-> + * A deadline 2^63 counts or more away must not be met, and must not
-> + * signal anything, whatever the counter. Some HW (AmpereOne AC04_CPU_14)
-> + * gets this wrong. Deadlines are relative to the counter, and on both
-> + * sides of the limit.
-> + */
-> +static void test_far_deadlines(enum arch_timer timer)
-> +{
-> +	uint64_t slack =3D msec_to_cycles(100);
-> +	uint64_t fine =3D msec_to_cycles(1);
-> +	uint64_t cnts[] =3D { 0, BIT_ULL(62) };
-> +	/*
-> +	 * Counts from the counter, read before CVAL is written: the counter mo=
-ves
-> +	 * on in between, so the exact limits cannot be hit and the deadlines s=
-tay
-> +	 * clear of them. UINT64_MAX stands for an absolute deadline.
-> +	 */
-> +	uint64_t deltas[] =3D {
-> +		UINT64_MAX,
-> +		BIT_ULL(63) + slack,
-> +		BIT_ULL(63) + fine,
-> +		BIT_ULL(63) - fine,
-> +		BIT_ULL(63) - slack,
-> +		BIT_ULL(62) + fine,
-> +	};
+> KVM: arm64: timer: Make the cycles to ns conversion overflow safe
+>
+> kvm_counter_compute_delta() converts the distance to a guest deadline
+> from counter cycles to nanoseconds with cyclecounter_cyc2ns(), whose
+> 64bit multiplication wraps for a far away deadline, e.g. a guest that
+> programs CVAL to UINT64_MAX. The result can then be anything,
+> including 0, which makes an unexpired timer fire early or read back as
+> expired. The nanoseconds may also not fit in a ktime_t.
+>
+> Fall back to a wide multiplication when cyc2ns() would overflow, and
+> bound the result: it is never 0 for an unexpired timer, and never too
+> large to be added to the current time. Deadlines that cyc2ns() could
+> already handle are converted as before, and a far away one is waited
+> for with a single soft timer.
+>
+> Signed-off-by: Haseeb Ashraf <haseeb.ashraf@siemens.com>
 
 [Severity: Low]
-This question rests on an ARM64 architecture detail not confirmed from
-the kernel source: on hardware with a system counter narrower than 64 bits
-(at least 56 bits), may the counter, offset, CVAL, or timer comparator
-truncate, ignore, or wrap bits above the implemented width?
+This fixes a timer conversion overflow bug.  Should this include:
 
-Commit fad4cf944839 ("KVM: arm64: selftests: Determine effective counter
-width in arch_timer_edge_cases") moved the rest of this test to CVAL_MAX
-and DEF_CNT from set_counter_defaults() rather than assuming 64-bit
-counters.
-
-If narrower hardware can truncate or wrap upper bits, the hardcoded
-BIT_ULL(62) counter, BIT_ULL(63) +/- slack/fine deltas, and UINT64_MAX
-CVAL here (and in test_far_deadline_wfi()) can fail check_far_deadline()
-or fire early during sleep_poll() and fail assert_irqs_handled(0).
+  Fixes: 53e724067a4e ("ARM: KVM: arch_timers: Add guest timer core support=
+")
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796901286.gi=
-t.haseeb.ashraf@siemens.com?part=3D4
+t.haseeb.ashraf@siemens.com?part=3D1
