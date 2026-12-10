@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796922225;
-	b=PVm7b121K/W04clIlwDBoCje6KI6t4P6GkBahT7S7OQp6pNMdbFnYR6Y09xzsae3VOgg
-	 tsDIKltBOaLnt3Ye8slCRuULwXNqy+F6EyOBU5nEI76o4IMxbXXEmZHDfiZkgoEe0uLZL
-	 AhGGyrwnLcq9li5dQ1KMs6++L0KrMKSm3ZJ8Yi/PIO5jMoDsj0fHe53TvtNIESMgsVYKJ
-	 luNUm5+oPefblw2NMicavB2DmO0QYyOP/o6XprkaxsRuhCnbt0WyVOZx4LUgCTsg/g510
-	 2MDZhFds8QzUSmZIOlMoeLzClMfMISVtmrAkO8aoXVoNMBZWIT9DTm1RPqeqFH1tg7A==
+	t=1796923099;
+	b=sg4qH64iZAzxb/4dY6ySfgXNKrOMXZdA7xkSpDELejPj4iDVV5Cisr5oGveoj+l0ZMdO
+	 PzvyW+tIXfPSHsAh0DrCJw24lSR7qx/juznPw400iXhmvGUMntEge6SAdzRPpbW1sBvoC
+	 zdtsWjoSAKWNGZJUnyp3emOT41vQfUwrtdsZTFbfp7o1GDNKSCPxIU62Cf5W32Dx85rc3
+	 rVkwDXPaZFnj2owLHuGtG+gZy8t4zW7/Po6Nrxc6eWJehTYQvGFcLbSGgVB55ZC8yiIXI
+	 LM2XP1sr1c0aygj2d8xwkLg2ymj+cgSyBgRD1xTq8cxtvLtPJM0qgTHeNmFs6G9Cb5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796922225;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796923099;
 	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
 	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
 	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
 	 X-SA-Exim-Scanned;
-	bh=XJY78+A7NYijawZtTmUDDJdQdK7Lcd1Ow5oPpvK0I4A=;
-	b=lwPwmmAzDn5TTGf296xU4iJ+MKk+crzVAwh7y4EUSGAap7qJ2SBnECRCOyUo6sP3vrVL
-	 NAhtRtKZ9OM8aelhirZ+gXBZufy0P2voOOGrrGv6T5Nxv1ViUAUmpfSAsdmM45FuZo3gX
-	 e9N/zn3AYAgyPJCH+inPOadLCXVJIYToak+wNt7UqMjZKOgFp5Dotl3drqpE0XKNqz+q2
-	 LFjG45DGH23q1ZT9hxRQODz7TD13GDABOCo8dycXz5dWnpMxTI/ipqyiyP3ZOLdWA7/aT
-	 hqSv0OPeIgZoMIX4W2tj678Nr5YdIvcodSu6AcF0QFVw3vJtSS0q2cr8qfPKgTUoZPw==
+	bh=romdlR++4xonQIsvjASzGU0n9LDe5ksc7L8PLYv4hnQ=;
+	b=bsYYEpJHVfDCPNgrf9vy+ZmWiJap6QZD0oY7Qhp27zj5L4HRSgeY8gfCmsp3qUI1UQL5
+	 wIt/kCVHNRxSaq7c85gS3LCzkRX2ny2d49+r5Ys9KjvpUZCB+ygoiJ8lSDMGOtKr6cnHL
+	 2ZhZmEBKu/unOsenkMFFJDHmiosuNbQWe9vaXMSwvI5E+M1YexG91zEBJTdBPnJX4hrcS
+	 w7RxmbeZOAD8hbDOo/2kUCn0mPINy6rqpwZBTDck3yJaFRojCyNTNd5JzvYa7TBoUoppL
+	 lefGmVfjvWn7R92Fzz9WsfgkAshPVcB27zn4OzedgOkdK0o25EH4uhQ4fVHFMuEXS3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wl8ogZw5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PZXbjWyY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85F05606A31D;
-	Thu, 10 Dec 2026 17:03:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE6BB606A334;
+	Thu, 10 Dec 2026 17:18:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wl8ogZw5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0FACD1F0092B;
-	Thu, 10 Dec 2026 17:03:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PZXbjWyY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6BD3B1F0092B;
+	Thu, 10 Dec 2026 17:18:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796922225;
-	bh=XJY78+A7NYijawZtTmUDDJdQdK7Lcd1Ow5oPpvK0I4A=;
+	s=k20260515; t=1796923099;
+	bh=romdlR++4xonQIsvjASzGU0n9LDe5ksc7L8PLYv4hnQ=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Wl8ogZw5eH6qAvkX6u5sQ/cbLhxslk+zYbLwJ994grythRy3Y2pvSLAFM7kFpdEEZ
-	 nd2RxrPxOgE3BMoDasBcXBhtpxRRkq+csbKxWb3dq2jgV+Q+wQU3CoYz1uHnMEDrub
-	 ql9n2rPUxvff0bWdPL5oVJE7mBHmaOg3EF1dsJj2UsK2BvPtAEfvOooKX26pRnIi01
-	 5ZbqBnv03RDauRxcxrqvWRZGUvPz6xb3W8fdva/5rpl9RbKvnC9r4g9TDVZyKqh9X6
-	 q+UDgU7zthtsWE7XyNNH1ajuk373hkPP/hcRjArQ+sTiCRYGmwabWG+pkfMB6+nmXv
-	 H81uSkEmNtorA==
+	b=PZXbjWyYvcCrwCHxZorMrQdisBGrQ3l2QOlK95hVnRSKEJtPimsh/2BHTuHKXxbsP
+	 dILZWEhF3r7dlSupJuVQWU3Oklc+nvABcFduCAeRZAtz8W3c5e2DmzuuqwijWNSXpA
+	 UQrRlPV0zeeSw60lK3lovJ+SkfoJk6+OKTh/mrC+KwvibWZDtMD2Zh3fsYrtZtTa5g
+	 r8ZZoc5rd+2kbXqeyDqkcvvsiYd5BsW8rPC8qKJsZJYL+qcQKYjH+Ih09aRYUnWfI/
+	 Ez5SfYccJ0qOSKX3A/cuaaTloO6MLWjwTa7vr4yLNSP0YLiCrgm93Dp6+YNJXPWipM
+	 kOYkgzw9T4cgg==
 Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
 	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.98.2)
 	(envelope-from <maz@kernel.org>)
-	id 1xbhYU-00000009k4V-2taO;
-	Thu, 10 Dec 2026 17:03:42 +0000
-Date: Thu, 10 Dec 2026 17:03:42 +0000
-Message-ID: <86tskluky9.wl-maz@kernel.org>
+	id 1xbhmb-00000009kMf-0fCe;
+	Thu, 10 Dec 2026 17:18:17 +0000
+Date: Thu, 10 Dec 2026 17:18:16 +0000
+Message-ID: <86se05uk9z.wl-maz@kernel.org>
 From: Marc Zyngier <maz@kernel.org>
 To: Fuad Tabba <fuad.tabba@linux.dev>
 Cc: Jia He <justin.he@arm.com>,
@@ -73,13 +73,12 @@ Cc: Jia He <justin.he@arm.com>,
 	kvmarm@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	kvm@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	Fuad Tabba <tabba@google.com>
-Subject: Re: [PATCH v4 1/3] KVM: arm64: Initialise vCPU state before vcpu_load() in KVM_SET_VCPU_EVENTS
-In-Reply-To: <20261210123934.3405409-1-fuad.tabba@linux.dev>
+	linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH v4 2/3] KVM: arm64: Initialise vCPU state before KVM_PRE_FAULT_MEMORY
+In-Reply-To: <CA+EHjTwpve8Akoz_r-5w+pVxQaH4hd0x9HQMqT0eyHY_FT94VA@mail.gmail.com>
 References: <20261207142851.3709151-1-justin.he@arm.com>
-	<20261207142851.3709151-2-justin.he@arm.com>
-	<20261210123934.3405409-1-fuad.tabba@linux.dev>
+	<20261207142851.3709151-3-justin.he@arm.com>
+	<CA+EHjTwpve8Akoz_r-5w+pVxQaH4hd0x9HQMqT0eyHY_FT94VA@mail.gmail.com>
 User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
  FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
  (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
@@ -94,117 +93,52 @@ Precedence: list
 MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
 Content-Type: text/plain; charset=US-ASCII
 X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: fuad.tabba@linux.dev, justin.he@arm.com, oupton@kernel.org, nd@arm.com, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, pbonzini@redhat.com, seanjc@google.com, shuah@kernel.org, Sascha.Bischoff@arm.com, ljs@kernel.org, dan@pereq.eu, yaoyuan@linux.alibaba.com, weilin.chang@arm.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, linux-kernel@vger.kernel.org, kvm@vger.kernel.org, linux-kselftest@vger.kernel.org, tabba@google.com
+X-SA-Exim-Rcpt-To: fuad.tabba@linux.dev, justin.he@arm.com, oupton@kernel.org, nd@arm.com, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, pbonzini@redhat.com, seanjc@google.com, shuah@kernel.org, Sascha.Bischoff@arm.com, ljs@kernel.org, dan@pereq.eu, yaoyuan@linux.alibaba.com, weilin.chang@arm.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, linux-kernel@vger.kernel.org, kvm@vger.kernel.org, linux-kselftest@vger.kernel.org
 X-SA-Exim-Mail-From: maz@kernel.org
 X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-On Thu, 10 Dec 2026 12:39:34 +0000,
+On Thu, 10 Dec 2026 12:54:43 +0000,
 Fuad Tabba <fuad.tabba@linux.dev> wrote:
 > 
 > Hi Jia,
 > 
-> On Mon, 07 Dec 2026 14:28:49 +0000, Jia He <justin.he@arm.com> wrote:
-> [...]
-> > In __kvm_arm_vcpu_set_events(), return 0 early when no exception is
-> > pending, validate the input before running the one-time init, and only
-> > run kvm_vcpu_first_run_init() and vcpu_load()/vcpu_put() for NV vCPUs.
-> > Non-NV event injection does not switch EL1/EL2 contexts or need loaded
-> > hardware state; for protected VMs, running kvm_vcpu_first_run_init()
-> > early would call pkvm_create_hyp_vcpu() and make pkvm_filter_vcpu_ioctl()
-> > reject subsequent KVM_SET_ONE_REG/KVM_GET_ONE_REG/KVM_ARM_VCPU_INIT
-> > calls with -EPERM.
+> On Mon, 07 Dec 2026 14:28:50 +0000, Jia He <justin.he@arm.com> wrote:
+> > KVM_PRE_FAULT_MEMORY calls vcpu_load() before the first KVM_RUN, while
+> > arm64 only initialises sysreg_masks, trap configuration, vncr_tlb,
+> > nested vGIC state, timers and PMU on the first KVM_RUN.
+> >
+> > Running vcpu_load() before then reads unsanitised guest sysregs and
+> > touches uninitialised nested state, allowing userspace with
+> > ID_AA64MMFR4_EL1.NV_frac=0 and HCR_EL2.NV=1 at EL1 to queue
+> > KVM_REQ_MAP_L1_VNCR_EL2 and trigger a NULL vncr_tlb dereference in
+> > kvm_map_l1_vncr() on the first KVM_RUN.
+> >
+> > Call kvm_vcpu_first_run_init() from kvm_arch_pre_fault_allowed() before
+> > vcpu_load(), matching KVM_RUN's init-before-load order. Keep the
+> > !kvm_vcpu_initialized() check ahead of an early signal_pending() check
+> > so that an immediate -EINTR does not finalise the VM, and document the
+> > behaviour in Documentation/virt/kvm/api.rst.
 > 
-> For a non-NV vCPU an SError is only made pending, but an SEA is
-> committed immediately, so it depends on the init and on the load/put
-> too. Without the init, HCR_EL2.RW hasn't been cleared yet for a 32-bit
-> EL1 vCPU before its first run, and the abort is dropped. Without the
-> load/put, a KVM_GUESTDBG_SINGLESTEP step exception is taken one
-> instruction late, since kvm_vcpu_put_debug() is when the step's
-> completion at the abort's entry is recorded (HOST_SS_ACTIVE_PENDING).
-> 
-> Could you run both for an SEA as well, and update the api.rst text and
-> the comment above the init to match? e.g.
-> 
-> diff --git a/arch/arm64/kvm/guest.c b/arch/arm64/kvm/guest.c
-> index 693e29b51bc14..f16bf17124e7a 100644
-> --- a/arch/arm64/kvm/guest.c
-> +++ b/arch/arm64/kvm/guest.c
-> @@ -790,7 +790,7 @@ int __kvm_arm_vcpu_set_events(struct kvm_vcpu *vcpu,
->  	bool has_esr = events->exception.serror_has_esr;
->  	bool ext_dabt_pending = events->exception.ext_dabt_pending;
->  	u64 esr = events->exception.serror_esr;
-> -	bool need_load = vcpu_has_nv(vcpu);
-> +	bool need_load = vcpu_has_nv(vcpu) || ext_dabt_pending;
->  	int ret = 0;
->  
->  	if (!ext_dabt_pending && !serror_pending)
->
+> Could you reword the last sentence? What keeps an immediate -EINTR from
+> finalising the VM is the signal_pending() check being ahead of the init,
+> not the order of the two checks. IMO not worth a respin just for this,
+> but please fix if you do.
 
-I'll massage this bit, and tone down the api.rst comment (it has way
-too much implementation specific stuff) as below.
+Most of that commit message is pointless (and probably AI generated).
+The enumeration of all the things that can go wrong means nothing to
+the reader, and it is enough to say that this ends up access state
+that is not yet initialised:
+
+    KVM_PRE_FAULT_MEMORY can call vcpu_load() before the first KVM_RUN, while
+    KVM only initialises most of the state on the first KVM_RUN.
+    
+    Call kvm_vcpu_first_run_init() from kvm_arch_pre_fault_allowed() before
+    vcpu_load(), matching KVM_RUN's init-before-load order, and check for
+    pending signals so that the init is not performed in that case.
 
 Thanks,
 
 	M.
-
-diff --git a/Documentation/virt/kvm/api.rst b/Documentation/virt/kvm/api.rst
-index 7c8f32dabc7be..108e622446d1a 100644
---- a/Documentation/virt/kvm/api.rst
-+++ b/Documentation/virt/kvm/api.rst
-@@ -1331,11 +1331,11 @@ See KVM_GET_VCPU_EVENTS for the data structure.
- Calling this ioctl on a vCPU that hasn't been initialized will return
- -ENOEXEC.
- 
--For a nested virtualisation (EL2) vCPU, injecting a pending exception
--performs the one-time VM and vCPU initialisation normally done on the first
--KVM_RUN, so VM and vCPU configuration must be completed beforehand. It can
--return the same errors as the first KVM_RUN, including marking the VM dead
--(-EIO on subsequent ioctls) if vGIC resource mapping fails.
-+Injecting an exception may require the VM and VCPU configuration to be
-+finalised, and therefore can fail if the configuration is incomplete.
-+This includes marking the VM as dead if the error is not recoverable.
-+It is therefore strongly advised to fully perform the VM init before
-+calling this ioctl.
- 
- 4.33 KVM_GET_DEBUGREGS
- ----------------------
-diff --git a/arch/arm64/kvm/guest.c b/arch/arm64/kvm/guest.c
-index 693e29b51bc14..dcdd07dd723cc 100644
---- a/arch/arm64/kvm/guest.c
-+++ b/arch/arm64/kvm/guest.c
-@@ -790,7 +790,7 @@ int __kvm_arm_vcpu_set_events(struct kvm_vcpu *vcpu,
- 	bool has_esr = events->exception.serror_has_esr;
- 	bool ext_dabt_pending = events->exception.ext_dabt_pending;
- 	u64 esr = events->exception.serror_esr;
--	bool need_load = vcpu_has_nv(vcpu);
-+	bool needs_load;
- 	int ret = 0;
- 
- 	if (!ext_dabt_pending && !serror_pending)
-@@ -814,9 +814,12 @@ int __kvm_arm_vcpu_set_events(struct kvm_vcpu *vcpu,
- 	/*
- 	 * Nested exception injection switches between EL1 and EL2 contexts
- 	 * via kvm_arch_vcpu_{put,load}() and evaluates routing against the
--	 * finalised sysreg masks.
-+	 * finalised sysreg masks. Similarly, a pending external abort must
-+	 * observe the vcpu state. In both cases, this requires early init
-+	 * of the vcpu if it has never run before.
- 	 */
--	if (need_load) {
-+	needs_load = vcpu_has_nv(vcpu) || ext_dabt_pending;
-+	if (needs_load) {
- 		ret = kvm_vcpu_first_run_init(vcpu);
- 		if (ret)
- 			return ret;
-@@ -850,7 +853,7 @@ int __kvm_arm_vcpu_set_events(struct kvm_vcpu *vcpu,
- 	commit_pending_events(vcpu);
- 
- out:
--	if (need_load)
-+	if (needs_load)
- 		vcpu_put(vcpu);
- 
- 	return (ret < 0) ? ret : 0;
 
 -- 
 Without deviation from the norm, progress is not possible.
