@@ -1,101 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796893765;
-	b=IcTCDt7L17iHm9A/GKSAGL7sCQ0OhaZRioqatGyvWVQButWi2bZIU82XQVq04BRIb53d
-	 YUh2jfRXPeGsBLQuo7RPhxnI9lGzfeRkGUALsDwoSFSpwyW/eOVmSU06FF8+L0DM0Jsye
-	 9RiQB2DvzH8dLdY51THTvMLsQZ9Y7VMX7XUdKvDrdQ/4KmOWuied+0Pqz3PB6tddh9xi8
-	 EXAamoq+5HucwU/OdhJlqMQTE80u5wQe2ZvIXPnlQtNYQ3Lu65CUsXrfUZubGa27co5OH
-	 IQEQEi9oQSwob+NUP5vnCoo6NdCJ2R6gdclAHQqnKo41V3nn+EFF6wcYY4WcNb8/1pQ==
+	t=1796894073;
+	b=oeKrMndoXfsU3q5JZVhm3N8qnFajGvY6VKNpr/+D7vJICNPMrjvG1OlIGkCjS7xtw7aE
+	 9ZbRpDKccCkQVrpRkQo6D3BoRpydpfLWUk/d8brrx9BgkX0sULiuPOqhqUQWPFL0GAbf4
+	 YPUjXS0uyIcskgrjyEfuKHvIWkdkpNQKUkQimUaAxmSqHmybNp+KTirBBo+u+VdOWSZbw
+	 i/KwODmusRm0vih0nNggFbH46KODSLkSwoIg7zpSpbFLcXDR9X5DDb0eAyKxI0ka0QrNx
+	 YxFjuFaxyonqz9NRA5TKv+idlZQk+jQ8FyvIDUHMjhEY2K5dFGQW2R57uP/g1/acdOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796893765;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=dvhPo9Rz2XRj3/E2MzkGS8cx2ojKZGGCqnR/0iyJOVk=;
-	b=sneYOWcAT0FDLx+v7seBYrjKlINzhBHHZrAqqgiZdQqIvJqADmQj8bbB9amBQb2REVdY
-	 UiBztjoZw4XuoNTnbYmcG48Q8MOvZaB+cA2mKGPD5jbupklgPwZKT16l6G0HaKfZGtlvF
-	 km3yf8SIqX2OHNPLtZH69r1h93zJqY0tv0C3eAYlJp2miHxCseY4HPKwaPO9MufOreWih
-	 zO4QMd6aKekilxtQnPOIknyiKzHlkFTrTVE3+MM1ybpjO9dpLyilICVa1h6XlR3QJxxTE
-	 pq/E5Agt+o07WS0K6k9A4HtmDGLOgd0XY5Y9pQ/dVVKNQ7LP8Qg03uxSIDANQPBkxCQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796894073;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=413JF4swzkrww0mePxOja+pAMUNKMFyXa1IS1tPC/80=;
+	b=OQQXyIAFQJVbb7+czwv6Iy7ej7tcap0Ewcxgto4FWHoxMMd8Sdaz9/ulReRZhOZa1iuz
+	 klI7FsIkX2bhPbZzrw+rqU1n5oYNs2fe2AJXW702OVT4doGyoZGmbqNnPjh7bHhCm8loW
+	 nOhl1O3k2LS7Jb6vR2udUfro1jWqe3lLuj0Ev5pzUNZptzkLB+osBZLkA2THDWBvPQEbz
+	 QyK1GYiTliBQNaah3OJTjeSikcsD7+Uj9Se7rUPyebHwM9TCI1XRXSSNEXdZb52HoZIOf
+	 WFQF9C8eo0O2wSoeskQlzZG+OYnmVD8Vdx0Oa7NNK87LI+OTDE81gjmxw+dhvjZv1LQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=g2Mdnt8m;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=joO4OeKL;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC600606A327
-	for <kvmarm@lists.linux.dev>; Thu, 10 Dec 2026 09:09:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC600606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37780606A31A;
+	Thu, 10 Dec 2026 09:14:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=g2Mdnt8m
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so12276125e9.3
-        for <kvmarm@lists.linux.dev>; Thu, 10 Dec 2026 01:09:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796893763; x=1797498563; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=dvhPo9Rz2XRj3/E2MzkGS8cx2ojKZGGCqnR/0iyJOVk=;
-        b=g2Mdnt8muKISxgYjVOScYPiUbUQFeCEMh539Zen/1SoIf12MH1Uz4McRI9FhkRZL69
-         9sup1hmm4pYHM7d3ROyr2Dotva2cdXPK95cU4bIQSbUWqIgVw2NA1IGjupn4fXzRFl6I
-         4X4Kqh29fN2qYo8zn576+HXYA/Yym5khB7X5Yn2K7h5x6STRGxN6ItLVmlqXkG+iu9su
-         /Qe+IKLfY3BjnMqfOjqwtwzGE38vZ0NbfUJjauMgzJc1INf6EUA4C1B+6ukowsClR2Ia
-         cXdTRWSoyHrSV0DxdepI2sqlfWhfoCU2SD7785JW/az8AJEScax/H7wW+0qVUJCnDZtP
-         4YPQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796893763; x=1797498563;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dvhPo9Rz2XRj3/E2MzkGS8cx2ojKZGGCqnR/0iyJOVk=;
-        b=tXerOQV1IeqKPmRmbulSfTC22ADzI1sMDUjxU+OmBHCY8dVKQ8sSxlR7Nw7dTxjS+Q
-         zyXXSFAKc77JU3AqsGiaAYrJz8RzSWytOzbJnh9bzshRg5c4hZsqzcDT1Xu6U1NWcTI2
-         87BrWeA1T+/JhVpMwLWZUSOdAYis6qORrOoKhioVd05ScW7v2R9BR+FdpD37T7agkbFy
-         jDFz7jTIaZKh8jt6iMW9vmAem6uDBbohZ+HPS/LEDtmPkIC32uW5yFFwNNkjFnbvJG6s
-         4mTyAC4ovQj+x9/ZAi8bCp0wModu7pNgQRM/VSLK/8++APQXmJ0/yuOHWXYrrrJtNIYL
-         8T/g==
-X-Forwarded-Encrypted: i=1; AL+hErGZKJt+OvpKPd4G34iSmRcyKgqNU27UY2/p2txOYs1jacnh3cTEgQkg8yNflYPbkLohhVq3ZRQ=@lists.linux.dev
-X-Gm-Message-State: APuU4Z+G/aV3X6f/lN4g+FRRz0gGnJdolIiDLMX5MLNZLg8ols7IYtoA
-	Vk88ywvczPlM/vHtIumY92LMAeqHJPAo2LVTtQgRAXPXAEpJOF+piP8s+ikWXwfXFQ==
-X-Gm-Gg: AZFdTZdLWNFwFr54LmABdYDG90hsm6qZGi/Cy9jqlcQ+0Dvxbr6Lzt55z410B6fQqc0
-	v9V14IeSmlWmPfN5ztMvNglNrAtM7ZYGWn2wUXCpEr4Zzv5cBuV+2+jyAJoDDXgtkox9GHy2Lqc
-	J/nqTeijLEnFk8MI6Fez1FguLH6OwoV4snk4CqlaUwgUxjZopcbiElDlSGD7HB+k+a2i38FOeXK
-	eRSJfMhZTo7XKoe4D63jdorgfcyF/7FlaiQIfAZFHBTJndZMk84TFwZT0x+P44pJ+0dcZcsQZ7s
-	xgh5cIpFe1Bvn/6jrQ1sNbY1FEsz2PB94uJZk1mRv0q2ILXQgGZl0ybPdTS2isVDb3fBmiVedRL
-	d6LPnCtGjMH9MZ/l3A1M8KAoj/d+7bsm57iJT5h894/h7zBXUgtOgoz8yVJzh7aK0NF8mORSZ7G
-	ptW4X35/M4jJigyk+GkHCh1h1fll45+/J6dsp8j24Be2qkr7cJFeNGfViZxV0NFzZ6glqYAjW04
-	S+ad53I/py0UOHgmMRpM/+lhWzYDdNJQHvAAMMTOnpNZsAwK62932Hd8NqkEOTsyJX76cgc6i7F
-	+BIDfkHqIaiwaBbZHnyZGJs72neog89x3ih3Dc6F7H1r3d0YTGCN7qaBNnk56JeYbcRKKhnnU29
-	hdIY2E0ffbi6W5Uz0VptelXF8DcVYeTbsBta6K+WqAO8=
-X-Received: by 2002:a05:600c:1f91:b0:4bb:52d8:73ef with SMTP id 5b1f17b1804b1-4bc0ed3e643mr99295575e9.34.1796893762857;
-        Thu, 10 Dec 2026 01:09:22 -0800 (PST)
-Received: from google.com (0.182.34.34.bc.googleusercontent.com. [34.34.182.0])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1b4d5569sm37314245e9.13.2026.12.10.01.09.21
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 01:09:21 -0800 (PST)
-Date: Thu, 10 Dec 2026 09:09:18 +0000
-From: Vincent Donnefort <vdonnefort@google.com>
-To: Fuad Tabba <fuad.tabba@linux.dev>
-Cc: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>,
-	kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org, Joey Gouly <joey.gouly@arm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-	Quentin Perret <qperret@google.com>, Fuad Tabba <tabba@google.com>
-Subject: Re: [PATCH] KVM: arm64: Retry a long-term pin of a protected guest
- page on -ENOMEM
-Message-ID: <axpsPsUK67f2h7HA@google.com>
-References: <20261209082612.248647-1-fuad.tabba@linux.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=joO4OeKL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C9641F0092B;
+	Thu, 10 Dec 2026 09:14:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796894072;
+	bh=413JF4swzkrww0mePxOja+pAMUNKMFyXa1IS1tPC/80=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=joO4OeKL1UiyGv1GZ7emYzLV+r/AqtWy5UmPFdlde/tj/qKVZeTlMuNaR2NTyrKYa
+	 cC9w7EkJLQ7GKfvt54WcVxdfP1b8UERygGLLnQ33CGiQjXi0Ajsv1F5HNTXBLPxIoU
+	 97WIj5ShBy93sc1g3f7I9rnRQxbz2V5YQcEk8rWlsUpw6BA1mcxZaK848+tUQJpNu9
+	 eLTLYfBOMBBQuCvUPb/BJ6ptCKOPfjBkzWR2686apdJWrWfLcunW3FdaPD2Wc+zghT
+	 +k9bm/AqLCU0tFblleqIG25dp0xT/5mTTLG02qpljeegYaU7XJzZzim3Ni+r/1pfVH
+	 OEY/ZXQ6sw+6w==
+Date: Thu, 10 Dec 2026 10:14:26 +0100
+From: Lorenzo Pieralisi <lpieralisi@kernel.org>
+To: Zenghui Yu <yuzenghui@huawei.com>
+Cc: linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev,
+	linux-kernel@vger.kernel.org, maz@kernel.org, tglx@kernel.org,
+	radu@rendec.net, sascha.bischoff@arm.com, oupton@kernel.org,
+	fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com,
+	suzuki.poulose@arm.com, wangzhigang17@huawei.com
+Subject: Re: [PATCH v3 2/2] irqchip/gic-v5: Replace the dead linear IST ID
+ cap with a build-time check
+Message-ID: <axptcp8LWUyysHLs@red-moon>
+References: <20261208130904.643-1-yuzenghui@huawei.com>
+ <20261208130904.643-3-yuzenghui@huawei.com>
+ <axk42VnJmO_C7KY4@red-moon>
+ <7a9e2b7a-9539-29be-7d51-41f0431b613f@huawei.com>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -107,79 +65,77 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261209082612.248647-1-fuad.tabba@linux.dev>
+In-Reply-To: <7a9e2b7a-9539-29be-7d51-41f0431b613f@huawei.com>
 
-On Wed, Dec 09, 2026 at 08:26:12AM +0000, Fuad Tabba wrote:
-> KVM resolves a protected VM's stage-2 fault by taking a long-term pin
-> on the page and donating it to the guest. For a page in CMA or
-> ZONE_MOVABLE, GUP pins it, finds that it has to migrate the folio, and
-> drops the pin to do so. However, if another vCPU's pin_user_pages()
-> holds its pin on the same folio, the migration fails and
-> pin_user_pages() returns -ENOMEM to the vCPU that was migrating it.
-> That vCPU's KVM_RUN then fails.
+On Thu, Dec 10, 2026 at 03:40:56PM +0800, Zenghui Yu wrote:
+> Hi Lorenzo,
 > 
-> Rather than return to the guest to take the fault again, which would
-> repeat for as long as something else holds a reference to the page,
-> retry the call once under the mmap write lock. Other vCPUs make the call
-> under the mmap read lock, so they are kept out of pin_user_pages()
-> during the retry. A second -ENOMEM fails KVM_RUN as before.
+> On 2026/12/9 19:17, Lorenzo Pieralisi wrote:
+> > On Tue, Dec 08, 2026 at 09:09:04PM +0800, Zenghui Yu wrote:
+> > > @@ -15,11 +14,22 @@
+> > >  #include <linux/irqchip/arm-gic-v5.h>
+> > >  
+> > >  /*
+> > > - * Hardcoded ID_BITS limit for systems supporting only a 1-level IST
+> > > - * table. Systems supporting only a 1-level IST table aren't expected
+> > > - * to require more than 2^12 LPIs. Tweak as required.
+> > > + * On hardware that only supports a 1-level IST, gicv5_irs_init_ist() asks for
+> > > + * at most max(LPI_ID_BITS_LINEAR, MIN_LPI_ID_BITS) LPI ID bits.
+> > > + * LPI_ID_BITS_LINEAR is the hardcoded LPI_ID_BITS limit for such systems, which
+> > > + * aren't expected to require more than 2^12 LPIs. MIN_LPI_ID_BITS is at most 14
+> > 
+> > You should not mentioned 2^12 because you are making the check generic on the
+> > macro value right ?
+> > 
+> > > + * as per the architecture, so currently the table is at most 256KB (with
+> > 
+> > Remove "currently" and I think you should also remove "at most 256KB" because
+> > that depends on the static defined value.
+> > 
+> > The current values belong to the commit log, the comment is there to stay
+> > and should be clear independently.
+> > 
+> > Make it generic and explain the reasoning behind it, that's it.
+> > 
+> > > + * 16-byte ISTEs).
+> > > + *
+> > > + * On hardware with 2-level IST support, it uses a linear table only when the
+> > 
+> > s/it uses/the driver opts into/
+> > 
+> > > + * whole ID space fits in one L2 table. The table is then at most 64KB.
+> > 
+> > "which is smaller than the size required in the linear table worst case scenario
+> > outline above".
+> 
+> Do you suggest something like:
+> 
+> /*
+>  * On hardware that only supports a 1-level IST, gicv5_irs_init_ist() asks for
+>  * at most max(LPI_ID_BITS_LINEAR, MIN_LPI_ID_BITS) LPI ID bits.
+>  * LPI_ID_BITS_LINEAR is the default LPI_ID_BITS for such systems, which aren't
+>  * expected to require too many LPIs. MIN_LPI_ID_BITS is at most 14 as per the
+>  * architecture.
 
-It feels like we might as well take the write lock directly? The hypervisor
-abort path is serialized anyway.
+Replace:
 
-Alternatively, I am not sure I understand why return -EAGAIN isn't a good
-solution either?
+"LPI_ID_BITS_LINEAR is the default LPI_ID_BITS for such systems, which aren't
+expected to require too many LPIs."
 
--- 
-Vincent
+With:
 
+"LPI_ID_BITS_LINEAR represents the default number of LPI bits for such systems
+and it is set as a compile time constant that can be tweaked if needed."
+
+Thanks,
+Lorenzo
+
+>  *
+>  * On hardware with 2-level IST support, the driver opts into a linear table
+>  * only when the whole ID space fits in one L2 table. The table is then at most
+>  * 64KB, which is smaller than the size required in the linear table worst case
+>  * scenario outlined above.
+>  */
 > 
-> Fixes: ea03466e806fe ("KVM: arm64: Handle aborts from protected VMs")
-> Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
-> ---
-> 
-> Notes:
->     Reproduced on v7.4-rc3 with QEMU, by having two vCPUs of a protected
->     VM touch the same CMA page. With a 10ms sleep at the start of
->     migrate_longterm_unpinnable_folios() it fails in every run, and
->     with this patch it passes. Lockdep is quiet when every pin is made
->     under the mmap write lock.
->     
->     GUP returns -ENOMEM whenever a migration fails, even when a retry
->     would succeed, which Will pointed out [1].
->     
->     The retry could instead take a new per-VM rw_semaphore for write,
->     which the first call takes for read. That wouldn't block the other
->     users of the mm.
->     
->     [1] https://lore.kernel.org/all/aMAR1A1CidQrIFEW@willie-the-truck/
-> 
->  arch/arm64/kvm/mmu.c | 10 ++++++++++
->  1 file changed, 10 insertions(+)
-> 
-> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
-> index 1db10d8d6db73..7d59cb2f42a11 100644
-> --- a/arch/arm64/kvm/mmu.c
-> +++ b/arch/arm64/kvm/mmu.c
-> @@ -1871,6 +1871,16 @@ static int protected_pkvm_mem_abort(const struct kvm_s2_fault_desc *s2fd)
->  	ret = pin_user_pages(s2fd->hva, 1, flags, &s2vi.page);
->  	mmap_read_unlock(mm);
->  
-> +	if (ret == -ENOMEM) {
-> +		/*
-> +		 * GUP can't migrate a folio for a long-term pin while another
-> +		 * vCPU is in pin_user_pages() on it, so keep the others out.
-> +		 */
-> +		mmap_write_lock(mm);
-> +		ret = pin_user_pages(s2fd->hva, 1, flags, &s2vi.page);
-> +		mmap_write_unlock(mm);
-> +	}
-> +
->  	if (ret == -EHWPOISON) {
->  		kvm_send_hwpoison_signal(s2fd->hva, PAGE_SHIFT);
->  		ret = 0;
-> 
-> base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
-> -- 
-> 2.47.3
-> 
+> Thanks,
+> Zenghui
