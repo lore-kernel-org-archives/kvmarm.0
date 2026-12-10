@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915570;
-	b=MuzLvzNd0O33dD9RACno7/Gm9KfdlhEW6Zii/5rInbkghvNw6kTeicoAsaTDpj/Tk4Vs
-	 IxUNrdj12cvM9k4FhCD69F2isrWGKlWUHiJPKsxLkjR1Kr/ALE7UMzHuQyhZ0x9drjdWY
-	 /O4HfAbz2VJh8u/5LzyTS6uHopvxSdaFGi7T1oYek3A9aRFArtdCIlyl3HL9X5REUOUnB
-	 XEZvC4vO8vgZOm0igu7ZlP4cI+o2/Wr9ud/AV1aTF+Zj5jJnfQhYL2jhgCE0hs9fRTTwO
-	 EALdt07pY7x+0zaMt+soRTqiIFd0N1ZcQNoqNyF8zoptPCrljezolVSofsUmAGK74tw==
+	t=1796915596;
+	b=09MnFE98o+zflkAcCAcYd9AVj1QiQdkz2W2NgayOxR/4GYtJyguwhigtnnRS0bQ+l5D0
+	 XlHv5vjYz9hLomiyl/mOHt1vOIgk5ielRNfO4c273gjvxal42M4Uv3YJJw1b9A7WMhRfL
+	 2RqujNnV1+4cyHPnrQTIpoPteTyD7tJ991pXPAr6wGVMND81p0UT+YdZNMZcLBUnpHJH+
+	 GyCJh3lQtjGaL8OGZiovT6m06DlfzE/ZfvEq9UGvEnv+LhpzkW0PTRuHs9g2DN8zyDBoI
+	 Jhi2VGQo7sdcSr4NAv1P7yA1ob0ulsxqG83ZREyFlIYLY2gnIeGtBfLeIvVb5ZXZUkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915570;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915596;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=CgvNETFXCt0DXJf1+MjV+no8tMoPmtUjrujVRwmbLB0=;
-	b=J6+U+q3eaO7jZQetwoWyynpWS8GCIGoyypBuRyX8hqWd18QIuJILJIl4e4lgWczweMDz
-	 zCqAPKnOUax2lPz8FBJu+GP9acFHLPGsam8ZhvRrAQSVLG1e+3CkCWlr/C8uxvbeB8MeU
-	 aPtV9BIaccXL07SEy0OrfRrKh6z13WyY12ZtUbImRTmuFf4jMbhxGJQbUu5IRRSTxTsd8
-	 aXNMV5YGQyVYW/ocqcpN6Auh2LmYUna6/PUc+z/vwdWXzSwsQaUpm37oeCqXMRCjktxht
-	 WfqcQ6HCuPuqZzRk4ksXfj3pQut7EYW2X9A0hFBqJbqNxROXD94xjEAS33l2LzDHBlg==
+	bh=bagQfwMPi1PBU+BZNql6W0vHuMZRiq6zhsxQHUdxC/s=;
+	b=I6+0uUo7PgtuSXd+1nGrr96BcaZY0+WyvavUWWgxeYe/ZU0UzcCPs7BB1xUvvaPV/mTD
+	 ubGbqbPjm7bX2Ti5i7dJGh5+e4Iqm3b+cxEa4A45kvF/dcMpKmiT2av3n77AOfQTTkYYI
+	 XBEUinhbmQAVrrpw4ddw15wlIKU18w5mJHKZ4/uMT9OOfrBniZPPRVESOvTFwSzZvpCyh
+	 iWHXtvIOKVRr/ytqIPVjUu1yR+Jx3XxGhiKy8RaLDeN1QC5pMC+QxUSdux1nrIw1Rj9KM
+	 MOin5gU0lVjEugicI9i1Ee7MkPUGVmFpL1ae+TksF5nNZa0g6PpLL/kgVXjzrN8ITWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DfGiYo5o;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k7rpakW8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F26F606A32F;
-	Thu, 10 Dec 2026 15:12:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CE38606A31A;
+	Thu, 10 Dec 2026 15:13:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DfGiYo5o
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8506B1F0092B;
-	Thu, 10 Dec 2026 15:12:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k7rpakW8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BDBAA1F0092B;
+	Thu, 10 Dec 2026 15:13:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796915569;
-	bh=CgvNETFXCt0DXJf1+MjV+no8tMoPmtUjrujVRwmbLB0=;
+	s=k20260515; t=1796915596;
+	bh=bagQfwMPi1PBU+BZNql6W0vHuMZRiq6zhsxQHUdxC/s=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=DfGiYo5oRa4D5xqCytHGWa3WehsCxBYCBv9/OIHwle7AXZFHQvNj2jhC5E57P/QI6
-	 OS9h3Sagk2BAJc1FIpFZ4soJTYgAZLdAJg0xSZiAm/jL+vk+x9eY/PI2yRYBMI72lS
-	 wTMP4u7J2OozMpNTur8JkcAWscHs4PQw7ihat79KcTQN1HhVcKoEX2gyri0BgjYdiZ
-	 5YPxMck8FI5Tiv3JdNFPjbZv5QzXjvTfdkUHdfbyV64y0a9JjuAt+TcJQxxqtRNZqn
-	 ZF0MjJMy506GYttC3yDOQM7yEcJWLuovYzpX6xcJ+/oNa+z6WyGh30Gt5U8zGcR1ak
-	 EhUcphJP6sGwQ==
-Message-ID: <sashiko-outbox-261412@kernel.org>
+	b=k7rpakW8OKFLBKdp4RkKTFB0luSWL82CN6te/iuhAChAmCMfvLMNzJepIKszea6a7
+	 tXKtUwgxGDb+9CZystPeun6o1VEvbpd0eDywOPLUw6dtI2qAuonss9XJNdLIC8e4oY
+	 Z2+QvB0XtEJF2944Rmks6BIqSjh6p6oplG851wfnJ0ZaTUUrhTLGREHaAeGuwgCe7W
+	 Xk3/XDtndgIzNMKhsbrV0SF5mV14d3hbSLJDZ+8i+7x/Gq2CoNIVEZdUfYsbPLKt7a
+	 ztKl47VGmRIUO6CF7EIJsQ4M/aKyfY00A/FlufwqsjfdVnTbWx/kZoyl3DTzXadGbs
+	 qOrCaMAZboXOw==
+Message-ID: <sashiko-outbox-261413@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 2/4] arm64: dynamically enable st64bv0 for SVA
+Subject: Re: [PATCH v4 1/4] arm64: kvm: save and restore ACCDATA_EL1 if used
+ by host
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Arnd Bergmann" <arnd@kernel.org>
 Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, "Oliver Upton" <oupton@kernel.org>, "Marc
  Zyngier" <maz@kernel.org>
-In-Reply-To: <20261210145406.2786343-3-arnd@kernel.org>
+In-Reply-To: <20261210145406.2786343-2-arnd@kernel.org>
 References: <20261210145406.2786343-1-arnd@kernel.org>
- <20261210145406.2786343-3-arnd@kernel.org>
+ <20261210145406.2786343-2-arnd@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvmarm@lists.linux.dev
@@ -61,160 +62,99 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 15:12:49 +0000
+Date: Thu, 10 Dec 2026 15:13:15 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Critical] arm64: deactivate_ls64_accdata() omits update_sctlr_el1(),
-  leaking EnAS0/PASID
-- [Low] arm64: booting.rst omits nACCDATA_EL1 FGT bits for
-  FEAT_LS64_ACCDATA
-- [Low] arm64: kvm: verify whether FEAT_LS64_ACCDATA requires FEAT_FGT
-  for ACCDATA_EL1
+- [High] KVM: arm64: ctxt_has_accdata() races with ID_AA64ISAR1_EL1
+  updates on VHE
+- [Low] KVM: arm64: skipping host ACCDATA_EL1 switch assumes FGT and HCX
+  are present
 --
 
-commit 87c6449e8ba3c3a212fb6696625093d3ad7723a1
+commit eb7aae61903d499a01e1d232f85b42118347ac54
 Author: Arnd Bergmann <arnd@arndb.de>
 
-arm64: dynamically enable st64bv0 for SVA
+arm64: kvm: save and restore ACCDATA_EL1 if used by host
 
-This commit adds support for FEAT_LS64_ACCDATA on arm64 by trapping the fir=
-st
-userspace st64bv0 instruction to load the mm's SVA PASID into ACCDATA_EL1 a=
-nd
-enable SCTLR_EL1.EnAS0, switching ACCDATA_EL1 across context switches and
-suspend, and clearing EnAS0 on fork, exec, and exit.
+This commit updates ctxt_has_accdata() so that host ACCDATA_EL1 state is
+also saved and restored when CONFIG_ARM64_LS64_ACCDATA is enabled and the
+guest exposes LS64_ACCDATA.
 
-> diff --git a/Documentation/arch/arm64/booting.rst b/Documentation/arch/ar=
-m64/booting.rst
-> index dae5ff9fae265..ce21ff4ebf623 100644
-> --- a/Documentation/arch/arm64/booting.rst
-> +++ b/Documentation/arch/arm64/booting.rst
-> @@ -569,6 +569,12 @@ Before jumping into the kernel, the following condit=
-ions must be met:
-> =20
->      - HCRX_EL2.EnASR (bit 2) must be initialised to 0b1.
-> =20
-> +  For CPUs with support for 64-byte EL0 stores with status (FEAT_LS64_AC=
-CDATA):
-> +
-> +  - If the kernel is entered at EL1 and EL2 is present:
-> +
-> +    - HCRX_EL2.EnAS0 (bit 0) must be initialised to 0b1.
-> +
->  The requirements described above for CPU mode, caches, MMUs, architected
->  timers, coherency and system registers apply to all CPUs.  All CPUs must
->  enter the kernel in the same exception level.  Where the values document=
-ed
-
-[Severity: Low]
-Should this section also document HFGRTR_EL2.nACCDATA_EL1 (bit 50) and
-HFGWTR_EL2.nACCDATA_EL1 (bit 50)?
-
-__init_el2_fgt in arch/arm64/include/asm/el2_setup.h sets bit 50 in both
-HFGRTR_EL2 and HFGWTR_EL2 to disable EL2 traps on ACCDATA_EL1.  An EL2
-bootloader or hypervisor following booting.rst on a CPU with FEAT_FGT would
-leave bit 50 clear, causing EL1 accesses to SYS_ACCDATA_EL1 to trap
-unexpectedly to EL2.
-
-> diff --git a/arch/arm64/Kconfig b/arch/arm64/Kconfig
-> index f28c54007cf9f..c4f555e04348a 100644
-> --- a/arch/arm64/Kconfig
-> +++ b/arch/arm64/Kconfig
-> @@ -2309,6 +2309,19 @@ config ARM64_EPAN
-> =20
->  	  The feature is detected at runtime, and will remain disabled
->  	  if the cpu does not implement the feature.
-> +
-> +config ARM64_LS64_ACCDATA
-> +	bool "Enable support for 64-byte EL0 stores with status (LS64_ACCDATA)"
-> +	depends on IOMMU_SVA
-> +	default y
-> +	help
-> +	  64-byte EL0 stores with status use the st64bv0 instruction to
-> +	  initiate a transaction on an I/O device with shared virtual
-> +	  addressing.
-> +
-> +	  The feature is detected at runtime, and will remain disabled
-> +	  if the cpu does not implement the feature.
-> +
->  endmenu # "ARMv8.7 architectural features"
-
-[Severity: Low]
-This question rests on an ARM architecture detail that could not be confirm=
-ed
-from the kernel source: can a CPU implement FEAT_LS64_ACCDATA without
-FEAT_FGT?
-
-With CONFIG_ARM64_LS64_ACCDATA enabled, ctxt_has_accdata() (updated in comm=
-it
-"arm64: kvm: save and restore ACCDATA_EL1 if used by host") returns false
-when a KVM guest does not advertise FEAT_LS64_ACCDATA, skipping saving and
-restoring host ACCDATA_EL1 and relying on fine-grained traps instead.
-Because __activate_traps_hfgxtr() and kvm_vcpu_load_fgt() return early when
-ARM64_HAS_FGT is absent, if such hardware is permitted then a guest with
-LS64_ACCDATA hidden could read or overwrite the host thread's ACCDATA_EL1
-PASID.
-
-[ ... ]
-
-> diff --git a/arch/arm64/include/asm/mmu_context.h b/arch/arm64/include/as=
-m/mmu_context.h
-> index 803b687581527..6607372666763 100644
-> --- a/arch/arm64/include/asm/mmu_context.h
-> +++ b/arch/arm64/include/asm/mmu_context.h
-> @@ -313,11 +313,22 @@ static inline bool arch_vma_access_permitted(struct=
- vm_area_struct *vma,
->  	return por_el0_allows_pkey(vma_pkey(vma), write, execute);
->  }
-> =20
-> +static inline void deactivate_ls64_accdata(struct task_struct *tsk)
-> +{
-> +	if (!IS_ENABLED(CONFIG_ARM64_LS64_ACCDATA))
-> +		return;
-> +
-> +	preempt_disable();
-> +	tsk->thread.sctlr_user &=3D ~SCTLR_EL1_EnAS0;
-> +	preempt_enable();
-> +}
-> +
->  #define deactivate_mm deactivate_mm
->  static inline void deactivate_mm(struct task_struct *tsk,
->  			struct mm_struct *mm)
+> diff --git a/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h b/arch/arm64/kvm/=
+hyp/include/hyp/sysreg-sr.h
+> index a8689144c8e65..337951b207564 100644
+> --- a/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
+> +++ b/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
+> @@ -157,8 +157,13 @@ static inline bool ctxt_has_accdata(struct kvm_cpu_c=
+ontext *ctxt)
 >  {
->  	gcs_free(tsk);
-> +	deactivate_ls64_accdata(tsk);
->  }
+>  	struct kvm_vcpu *vcpu;
+> =20
+> -	/* The host never uses ACCDATA_EL1 */
+> -	if (!cpus_have_final_cap(ARM64_HAS_LS64_ACCDATA) || !ctxt_is_guest(ctxt=
+))
+> +	/* The hardware does not support ACCDATA_EL1 */
+> +	if (!cpus_have_final_cap(ARM64_HAS_LS64_ACCDATA))
+> +		return false;
+> +
+> +	/* Host context is unused without CONFIG_ARM64_LS64_ACCDATA */
+> +	if (!IS_ENABLED(CONFIG_ARM64_LS64_ACCDATA) &&
+> +	    !ctxt_is_guest(ctxt))
+>  		return false;
+> =20
+>  	vcpu =3D ctxt_to_vcpu(ctxt);
 
-[Severity: Critical]
-Does deactivate_ls64_accdata() need to call update_sctlr_el1() to keep
-hardware SCTLR_EL1 in sync with tsk->thread.sctlr_user?
+[Severity: High]
+Can ctxt_has_accdata() race with concurrent ID_AA64ISAR1_EL1 updates on VHE
+and corrupt host ACCDATA_EL1?
 
-__switch_to() skips update_sctlr_el1() whenever prev->thread.sctlr_user =3D=
-=3D
-next->thread.sctlr_user.  When a task with SCTLR_EL1_EnAS0 set exits via
-exit_mm() -> mm_exit_exec_release() -> deactivate_mm() ->
-deactivate_ls64_accdata(), clearing SCTLR_EL1_EnAS0 only in software leaves
-hardware SCTLR_EL1.EnAS0 enabled and ACCDATA_EL1 holding the exiting task's
-PASID.  When that task schedules out to an unrelated task with matching
-sctlr_user, __switch_to() skips update_sctlr_el1() and
-ls64_accdata_thread_switch() returns early, leaking hardware EnAS0=3D1 and =
-the
-stale or reallocated PASID in ACCDATA_EL1 to the next task.
+On VHE, __vcpu_load_switch_sysregs() and __vcpu_put_switch_sysregs() evalua=
+te
+ctxt_has_accdata(host_ctxt) without holding kvm->arch.config_lock.  Before
+the first KVM_RUN finalizes ID registers, userspace can run vcpu_load() and
+vcpu_put() on one vCPU via KVM_PRE_FAULT_MEMORY while another thread toggles
+ID_AA64ISAR1_EL1.LS64 on a second vCPU via KVM_SET_ONE_REG:
 
-On execve(), begin_new_exec() also calls exec_mmap() (which runs
-deactivate_ls64_accdata()) before flush_thread(), so flush_ls64_accdata()
-sees SCTLR_EL1_EnAS0 already clear and returns early without calling
-update_sctlr_el1(), leaving hardware EnAS0 enabled across exec.
+CPU0                                CPU1
+KVM_PRE_FAULT_MEMORY (vcpu0)
+  vcpu_load(vcpu0)
+    __vcpu_load_switch_sysregs()
+      save host ACCDATA_EL1
+      load vcpu0 ACCDATA_EL1 =3D X
+  cond_resched()
+                                    KVM_SET_ONE_REG (vcpu1)
+                                      set_id_reg(ID_AA64ISAR1_EL1)
+                                        clear LS64 to 0
+  vcpu_put(vcpu0)
+    __vcpu_put_switch_sysregs()
+      ctxt_has_accdata() =3D=3D false
+      skip host ACCDATA_EL1 restore <-- host returns with ACCDATA_EL1 =3D X
 
-Also, deactivate_ls64_accdata() runs preempt_disable(), writes
-tsk->thread.sctlr_user, and preempt_enable() unconditionally on every exit
-and exec even on CPUs without FEAT_LS64_ACCDATA or tasks that never enabled
-EnAS0.  Guarding on !system_supports_ls64_accdata() ||
-!(tsk->thread.sctlr_user & SCTLR_EL1_EnAS0) and calling
-update_sctlr_el1(tsk->thread.sctlr_user) when tsk =3D=3D current inside the
-preempt-disabled section fixes both.
+Because userspace controls vcpu0's ACCDATA_EL1 via KVM_SET_ONE_REG, the host
+thread returns to EL0 with an attacker-chosen ACCDATA_EL1, allowing a forged
+PASID to be submitted with ST64BV0.  In the reverse transition (0 to
+LS64_ACCDATA), vcpu_load() skips saving host ACCDATA_EL1 and vcpu_put()
+restores a stale value from per-CPU host_ctxt, leaking or reusing another
+task's PASID.
+
+Gating host ACCDATA_EL1 save and restore only on
+cpus_have_final_cap(ARM64_HAS_LS64_ACCDATA) and
+IS_ENABLED(CONFIG_ARM64_LS64_ACCDATA) would keep load and put symmetric.
+
+[Severity: Low]
+Can an arm64 CPU implement FEAT_LS64_ACCDATA without implementing FEAT_FGT
+or FEAT_HCX?  This question rests on an architecture detail that could not
+be confirmed from the kernel source.
+
+In the kernel, ARM64_HAS_LS64_ACCDATA, ARM64_HAS_FGT, and ARM64_HAS_HCX are
+detected independently, and kvm_vcpu_load_fgt(), __activate_traps_hfgxtr(),
+and __activate_traps_common() skip programming HFGRTR_EL2/HFGWTR_EL2 and
+HCRX_EL2 when FGT or HCX is absent.  If a CPU can provide FEAT_LS64_ACCDATA
+without FGT or HCX, skipping host ACCDATA_EL1 switching when LS64_ACCDATA is
+hidden from the guest would leave the host's live ACCDATA_EL1 accessible to
+the guest without trapping.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210145406.2786=
-343-2-arnd@kernel.org?part=3D2
+343-2-arnd@kernel.org?part=3D1
