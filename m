@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796892875;
-	b=YvR/kUvRISvgSNxuFIYv4pdKLm1Vx3NJEQ6Wd4tFtGvW26gsQ4M3b/pA05lg8Cuab8ro
-	 zldz2zdoV/74kllNE9WGoQxRF3JC7SYzWHiTnn9Hezj/pDCddmO5CSNddaiLYkobe6uSM
-	 JuXslNmCNKFDwZBVH9wrtFqm8nejqY9YtcDxQFsCf/IdAaLAquIfGQOdp4rCRQKaB4/+A
-	 d4mtNQytb/fDfZGZDxRcQXkqorJIzBQwYBCHmkisgIGaNXMjQ7taKapUWiZYOhIOinx33
-	 ERJFEoQh46vj3rFkYf1iMY1o0pm586i+OUdTT0RrCSaZl2Inxr/HC5S5XXAH3m7z4YQ==
+	t=1796892942;
+	b=Ag9jSxIATLvOFsur9AvelcdtKP9Zrhwi5ChIdDn6qgHACm8K/Je/hGlhyGPQfnM9YUka
+	 MaxaLk/Da8Sk0ftzWYoUOE3BXtPP5SiFUM3GjWmlEg0Dkfxdp1Bm19/dXesfeub7QBpnC
+	 Gp9CEWzl1rifAeJu4N/0o3Erl8c8A6k8NA8gpki354MbtasmmWj437Sp5K3wnZfmtCnj1
+	 PiKGooLmg1o2mRIHHrM9gGen0Bs5rlF4KgpRp+TCXy/5T0v0oRLC+5wU7jwoGGe3jinrE
+	 fw454llzwK8IQwh72TMPqZU+TlgClkVpTmR+s3h6AYHLoeyOfBgsHnag+YnXNM4EdYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796892875;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796892942;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=FrT+WaSW60K5v4pvUNxHYY+MJji+oS1vnYLtBpFpnMg=;
-	b=zqWh14lSfHUwbomwwlbChRk/COgfvC+eEhSec4/4yyVb/nDpqShrm56m2es4+ZTZf5OK
-	 oPXtDGf0O5g+gNJ/1Q2Ql6s+54tk6w+8/fWgzP/ZRn187UyS7TGWg8OBGs38RRdb2OTIT
-	 qAfbEareD+8kvdKz+ER7lfzbeZmZPw192hypeME0LckEoF7GUeOf/+7ISYoPY2h3LPkrD
-	 zrBbT+BupA2S/7b3nCFl0GtnAFOLnKkjE4x0Pkciz5DtyMouMDEFIxwTJ554/8a7wmtIt
-	 wdFeSGEkzazehzI3Px2Edm1oUeSmyNdKfd2PVZFFycI8BWy9yuCipMWZQ5M6HWPbScA==
+	bh=/Hbc9yFlJAgWrPDTTyQlJAg1b+eDCXxDoodeg017C84=;
+	b=hOA5jD/NAlH9K2sEjyZoqd4SNrve3FFAHfTLQD/UetfrhIS387L5bhAzmsOk12pnbWcs
+	 Rj0iq5DA7WGudb4KYcfkveGSZPpe7E++od3JkoDoxj/OkYkVsRAYI8D39+pseMyydmaHg
+	 EGKgMTjZygp6Zfcjx003DccnO6JUdpfJ6vEvd0E9OAHQ6nlL8IKdIgdxz/JUjeWlQW10r
+	 uyhzqGnOlNiTaqhcTZr4hN0r/Sp+1zEXVTEj2tgPlOg25f8imcKhYZGSLSLTpHCQ/alPq
+	 l23HXNYfHvAqCSh/nmNkvvEaZ8kdpnGqS6FQ4XPYtdrBfixUnDOIri1Cfby+GfwCfog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nnin2ylo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mue2Xqlz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37DD460A2617;
-	Thu, 10 Dec 2026 08:54:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC827606A690;
+	Thu, 10 Dec 2026 08:55:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nnin2ylo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D5A101F00A1F;
-	Thu, 10 Dec 2026 08:54:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mue2Xqlz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 382531F00A15;
+	Thu, 10 Dec 2026 08:55:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796892875;
-	bh=FrT+WaSW60K5v4pvUNxHYY+MJji+oS1vnYLtBpFpnMg=;
+	s=k20260515; t=1796892942;
+	bh=/Hbc9yFlJAgWrPDTTyQlJAg1b+eDCXxDoodeg017C84=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=nnin2ylo/koB7XgkfZCuoyzTzFwqH2s55D3n4+1W2jbkaZKrhIx8nArQ1180+gZJr
-	 nP4ALGu9q7EDR3ENl3MTaka2jeJwW+a2DQRKU9DtDXXAUtP/Wb01OFvWB+zrRuuQh6
-	 UG0GyskKoTQY2sDRj8xq1WnmoROm6S4oSXXOxJvu5cbZdivWCeVarrHh/lFmhdbhZ4
-	 1+AbOKw2DXu6/ah5ZDtOIewZV6lqXwiY3aOueNMYaWzBjb1oZMHurxmBjjjAPwl9mD
-	 Yp/KD4wrPgejgfYUGDhdq2HzzpLZOUF+CxBf7yTAi2xtelrscsW+MJ5qggedOjr/Ij
-	 yXWxVe8pnuiEA==
-Message-ID: <sashiko-outbox-260584@kernel.org>
+	b=mue2XqlzUJjTGSpx4Y8EEiSCqgro2T6WFsRnNTFaH3XRbOjDxqjDZ3oSNOfv7kjuO
+	 MkH1gcyQ+qvCd/6vg889fa4ZSgQ6nnjUIRZX0xpgHs+BC3vOCTujo71eoITmryoDMO
+	 uPOPBEQrRDwPAOJzoMGTdALQc068itaJkoj1Ap7YdpWO726wPu3w5l/nNbw8S+Xdzk
+	 mh8ULjq8G6FKiFIjdiZ5i24D4b4YW9DqsNNLGiTP154XHPUZOPgWg0I2sOIV50oXME
+	 PxNEnXDAh18muZuQra/eotNf1UUq56nnrfP1AF+W3QtQZwtYbcmQ5o1Qcup4hnDmDc
+	 +WjnAmgrDmF6w==
+Message-ID: <sashiko-outbox-260586@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 09/18] KVM: arm64: selftests: Add pkvm_mem_share
- hypercall test
+Subject: Re: [PATCH v3 06/18] KVM: arm64: selftests: Add protected-VM
+ library helpers
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Fuad Tabba" <fuad.tabba@linux.dev>
 Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, "Oliver Upton" <oupton@kernel.org>, "Marc
  Zyngier" <maz@kernel.org>
-In-Reply-To: <20261210083513.2257593-10-fuad.tabba@linux.dev>
+In-Reply-To: <20261210083513.2257593-7-fuad.tabba@linux.dev>
 References: <20261210083513.2257593-1-fuad.tabba@linux.dev>
- <20261210083513.2257593-10-fuad.tabba@linux.dev>
+ <20261210083513.2257593-7-fuad.tabba@linux.dev>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvmarm@lists.linux.dev
@@ -62,117 +62,105 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 08:54:34 +0000
+Date: Thu, 10 Dec 2026 08:55:41 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] kvm: hardcoded 512 GiB PRESSURE_GPA in
-  test_memcache_pressure() fails on 36-bit IPA hosts
-- [Low] kvm: hugetlb_free_pages() ignores HugePages_Rsvd and aborts
-  instead of skipping
-- [Low] kvm: hardcoded 1 GiB GPA_BASE in test_hugetlb_refused() fails
-  hugepage alignment
+- [Medium] kvm: pkvm_idmap_gpa() exceeds guest VA space when pa_bits >
+  va_bits
+- [Low] KVM: arm64: selftests: pkvm_guest_init() asserts via unshared
+  ucall pool
 --
 
-commit b5a00e2349c111e0f506fcb0b55069b24b80d04e
+commit 9dd69b3754f7c8a3449b939c0bb1ec79a512fb66
 Author: Fuad Tabba <fuad.tabba@linux.dev>
 
-KVM: arm64: selftests: Add pkvm_mem_share hypercall test
+KVM: arm64: selftests: Add protected-VM library helpers
 
-This commit adds the pkvm_mem_share arm64 KVM selftest to exercise
-MEM_SHARE, MEM_UNSHARE, HYP_MEMINFO, EL2 teardown zeroing of private
-pages, hugetlb rejection, out-of-memslot shares, and stage-2 table
-allocation under pressure.
+This commit adds library helpers for arm64 protected-VM selftests,
+including VM and vCPU boot setup through the identity-mapped trampoline,
+ucall pool sharing, a vCPU run loop, and host/guest utilities.
 
-> diff --git a/tools/testing/selftests/kvm/arm64/pkvm_mem_share.c b/tools/t=
-esting/selftests/kvm/arm64/pkvm_mem_share.c
+> diff --git a/tools/testing/selftests/kvm/lib/arm64/pkvm.c b/tools/testing=
+/selftests/kvm/lib/arm64/pkvm.c
 > new file mode 100644
-> index 0000000000000..8c5738ba250df
+> index 0000000000000..0a6a6b0739d31
 > --- /dev/null
-> +++ b/tools/testing/selftests/kvm/arm64/pkvm_mem_share.c
+> +++ b/tools/testing/selftests/kvm/lib/arm64/pkvm.c
+> @@ -0,0 +1,254 @@
 
 [ ... ]
 
-> +/* The guest touches one page in each block of a memslot centered on 512=
-G. */
-> +#define PRESSURE_MEMSLOT	(GUEST_MEMSLOT + 1)
-> +#define PRESSURE_PAGES		64
-> +#define PRESSURE_SIZE		((u64)PRESSURE_PAGES * BLOCK_SIZE)
-> +#define PRESSURE_GPA		(BIT_ULL(39) - PRESSURE_SIZE / 2)
-> +#define PRESSURE_GVA		BIT_ULL(32)
-
-[Severity: Medium]
-Can PRESSURE_GPA exceed the VM's IPA space on 36-bit IPA hosts?
-
-pkvm_vm_create_with_one_vcpu() uses VM_SHAPE_DEFAULT, which falls back to a
-36-bit PA mode (64 GiB max IPA) when KVM_CAP_ARM_VM_IPA_SIZE is 36.  A
-memslot centered on 512 GiB needs 40-bit IPA, so
-kvm_arch_prepare_memory_region() rejects it with -EFAULT and aborts the tes=
-t.
-
-Centering the memslot on BIT_ULL(vm->pa_bits - 1), or skipping with a reason
-when vm->pa_bits < 40, would avoid failing on 36-bit IPA hosts.
-
-[ ... ]
-
-> +static unsigned long hugetlb_free_pages(void)
+> +/* Shares whole granules, so pages next to the pool are shared too. */
+> +void pkvm_guest_init(void)
 > +{
-> +	unsigned long nr =3D 0;
-> +	char line[64];
-> +	FILE *f;
+> +	u64 granule =3D pkvm_hvc(ARM_SMCCC_VENDOR_HYP_KVM_HYP_MEMINFO_FUNC_ID, =
+0, 0, 0);
+> +	gpa_t end =3D pkvm_ucall_pool_gpa + pkvm_ucall_pool_size;
+> +	gpa_t gpa;
 > +
-> +	f =3D fopen("/proc/meminfo", "r");
-> +	TEST_ASSERT(f, "fopen /proc/meminfo");
-> +
-> +	while (fgets(line, sizeof(line), f)) {
-> +		if (sscanf(line, "HugePages_Free: %lu", &nr) =3D=3D 1)
-> +			break;
-> +	}
-> +	fclose(f);
-> +
-> +	return nr;
+> +	for (gpa =3D pkvm_ucall_pool_gpa & ~(granule - 1); gpa < end; gpa +=3D =
+granule)
+> +		GUEST_ASSERT_EQ(pkvm_hvc(ARM_SMCCC_VENDOR_HYP_KVM_MEM_SHARE_FUNC_ID, g=
+pa, 0, 0), 0);
 > +}
 
 [Severity: Low]
-Should hugetlb_free_pages() subtract HugePages_Rsvd from HugePages_Free?
+Can GUEST_ASSERT_EQ() report a failure here before the ucall pool is
+shared?
 
-HugePages_Free includes pages already reserved for existing mappings.  When
-HugePages_Free equals HugePages_Rsvd, main() enters test_hugetlb_refused()
-and __kvm_mmap() aborts with ENOMEM instead of skipping the subtest.
+If MEM_SHARE fails on the first granule covering ucall_pool,
+GUEST_ASSERT_EQ() exits via ucall_assert() using an unshared buffer.
+When get_ucall() reads it on the host, EL2 handle_host_mem_abort()
+injects a memory abort and crashes the test instead of printing the error.
 
-Subtracting HugePages_Rsvd, or probing with a MAP_HUGETLB mmap, would let
-the subtest skip cleanly when no unreserved hugepages are available.
+Reporting a failure before sharing completes requires a bare exit (such
+as GUEST_UCALL_FAILED) that does not dereference the unshared pool.
 
-> +
-> +/* A protected guest's pages must be swap-backed, so the first fault on =
-a hugetlb page fails. */
-> +static void test_hugetlb_refused(const char *name)
+[ ... ]
+
+> +/*
+> + * The trampoline turns the MMU on, so it runs from an identity-mapped p=
+age,
+> + * at the start of the last host page of the IPA space.
+> + */
+> +gpa_t pkvm_idmap_gpa(struct kvm_vm *vm)
 > +{
-> +	struct kvm_vcpu *vcpu;
-> +	struct kvm_vm *vm;
-> +	u64 npages;
-> +	int ret;
+> +	unsigned int npages =3D vm_adjust_num_guest_pages(vm->mode, 1);
 > +
-> +	vm =3D pkvm_vm_create_with_one_vcpu(&vcpu, guest_touch_one_page);
-> +	npages =3D get_backing_src_pagesz(VM_MEM_SRC_ANONYMOUS_HUGETLB) / vm->p=
-age_size;
-> +	vm_userspace_mem_region_add(vm, VM_MEM_SRC_ANONYMOUS_HUGETLB, GPA_BASE,=
- GUEST_MEMSLOT,
-> +				    npages, 0);
+> +	return (vm_compute_max_gfn(vm) + 1 - npages) * vm->page_size;
+> +}
+> +
+> +struct kvm_vm *pkvm_vm_create(unsigned int nr_vcpus, u32 features, struc=
+t kvm_vcpu *vcpus[])
+> +{
 
-[Severity: Low]
-Will GPA_BASE fail hugepage alignment when the default hugepage size exceeds
-1 GiB?
+[ ... ]
 
-On a 64K-page host booted with default_hugepagesz=3D16G, GPA_BASE (1 GiB) is
-not aligned to backing_src_pagesz, so vm_mem_add() aborts on
-TEST_ASSERT_EQ(gpa, align_up(gpa, backing_src_pagesz)) before reaching
-KVM_RUN.
+> +	idmap_gpa =3D pkvm_idmap_gpa(vm);
+> +	vm_userspace_mem_region_add(vm, VM_MEM_SRC_ANONYMOUS, idmap_gpa, PKVM_I=
+DMAP_MEMSLOT,
+> +				    vm_adjust_num_guest_pages(vm->mode, 1), 0);
+> +	memcpy(addr_gpa2hva(vm, idmap_gpa), pvm_entry_start, pvm_entry_end - pv=
+m_entry_start);
+> +	virt_map(vm, idmap_gpa, idmap_gpa, 1);
 
-Aligning the memslot GPA up to the default hugepage size and checking that =
-it
-fits within the VM's IPA space would prevent this assertion failure.
+[Severity: Medium]
+Does pkvm_idmap_gpa() exceed the guest VA space when vm->pa_bits is
+larger than vm->va_bits?
+
+On a 52-bit-IPA arm64 host without 4K stage-1 granule support,
+guest_modes_append_default() selects VM_MODE_P52V48_16K or
+VM_MODE_P52V48_64K (pa_bits =3D 52, va_bits =3D 48) as VM_MODE_DEFAULT.
+
+Because pkvm_idmap_gpa() derives the address from vm_compute_max_gfn(vm)
+(pa_bits), idmap_gpa is >=3D (1ULL << vm->va_bits).  On arm64,
+vm_populate_gva_bitmap() only marks [0, 1ULL << vm->va_bits) valid in
+vm->vpages_valid, so virt_map() aborts in _virt_pg_map().
+
+Capping the address in pkvm_idmap_gpa() to min(vm->pa_bits, vm->va_bits)
+keeps the trampoline mappable in both IPA and VA spaces.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210083513.2257=
-593-1-fuad.tabba@linux.dev?part=3D9
+593-1-fuad.tabba@linux.dev?part=3D6
