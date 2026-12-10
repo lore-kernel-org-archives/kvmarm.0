@@ -1,83 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913523;
-	b=UN3Ehh0O79j76zrqW9ba9P1hCcReJgUG07jDHSLca20ZWMdRqJ7YV1CdWmWd9LIelbg1
-	 YJ/oegu/ORR4SkL5TzG9N5qi8mN4UEw1wzkJ85M2D1k6bCLCwI5RKXiX2d95DYQQrjxvi
-	 CR+SWnXutFik7HPD17cNkUEHuJvUWCgR5nqh9K/gQpOAL2VckrP8zHz2gESnyu9CJ5Uw4
-	 Y4OwYGTRMN/3Zvdd8C7h+7iEGJAmeeOgqDJfHMMSEo0OSdOyXFOX2Ox5uUC825KPhbR8W
-	 FqUy9CFtPSxTWcoDk4slRyGLoFjubuTwl3NtX31aNhDFW//0UEmBN84MECXQYGNANmA==
+	t=1796913719;
+	b=IUAbiv/c1eNGkaS3V4f0akZf64zCYgdsSp0btvvVLPJYyu8rzkspAZTYmcUpvUo6bhLr
+	 i6DKckAaqVq/qCSrQV3vd9vYsFX3az2LY6X3fRAxCEN7vlp2U9mAAQMoac1NY55yhqFnc
+	 839mmhj7T6HbUqFS6A/5lW/zEKy5iADbROHxayZvrHlMjz0FiSrahQ/V+2TGGLxN92/ie
+	 /EQER9vQBqa9KTdD4CupZyOcHxwCCOPLGvF2hew4RJN0yO14MUGyv6pI0dQ3xNduIvEMt
+	 qMhxoXaw2BFEDOa4s5oX+9PoVaGFzxoqI18ZiNOIbb/h/5Tc30RtI6BNWl+zadjS00A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913523;
-	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
-	 X-SA-Exim-Scanned;
-	bh=1iD0dEQHu7fJTiRJ4QDquuZDvWNbTLmrMi/AabPhKMM=;
-	b=ToJ+NcaLUIO+PY7b6T7UOeUSeXD4jNUPXvtTZllFcg4UerLVhazC6qEVTrb4Lu7SLqCp
-	 TtFVZxa+NM5c9L1ETJ2zVBnUH1y0tztda/nE6q7xwxORjlD6q/QnQR6YRgmP1STpzyaUY
-	 QTBQDXsNDWa5tMeeOeMlkVQYFOlaw/xBvASVvRFYJh4JVN4Dq1/l5UQyxo5p1nePDyO7D
-	 UxtpU8DFEphBnXMI6DsyuSrvknKOZ5AtKkhupSgYaW6rRRWrwjI6sI06l2ibrgTsEzvpm
-	 oAWD687O00RpOw7bYdg+TEHSJWHN/3CQPOUzMlxrFCRkL8wIGO2moxXA/5URAamQRGA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913719;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=C4h7pUf9LX3sfQ0LsoegjE9+pX9neZwP2J6Ux0nGQsA=;
+	b=1mJmTXFDSicpldDyjxIPFXk5fBM/q+Kr1DXvjb+RJAwPV/CmQdDnwWH25XEHK8c8zhcf
+	 8QlG8g35uNLngo7y3/+Tse4YmMc0x02I2V1rg64VLeR2jTYYgOBKK40dns84JLQY+5BfK
+	 HIzh9W6VXcTMvGvTALY7PRLuLdjlcOZsky0fmbaqENn6R29EEoWrbMzifNtBVFs4af9Ey
+	 baAk2WOnaN942Rm+Rek/prAFb0DQkBkc+p/yodn8NWSo6hgdNwpKbqzbtZg1Lgs7soLyr
+	 N0on0WZ93dBQFn9IJzAExDuhuZm0HC1vInTobAVLKUdjCWrIBgH9iirkfBRzn5esi0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I+nt07PR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="U/5RE+wV";
+	arc=none smtp.remote-ip=91.218.175.163
+Received: from mta0.migadu.com (out-163.mta0.migadu.com [91.218.175.163])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C18D3606A327;
-	Thu, 10 Dec 2026 14:38:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01D3E606A32D
+	for <kvmarm@lists.linux.dev>; Thu, 10 Dec 2026 14:41:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01D3E606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I+nt07PR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8BA631F00A07;
-	Thu, 10 Dec 2026 14:38:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796913523;
-	bh=1iD0dEQHu7fJTiRJ4QDquuZDvWNbTLmrMi/AabPhKMM=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=I+nt07PRVIbwYUgKCa5vB0dC36kv33RaDsgoVNBJmjdkosZkjdFVqEoXnIjKgXdbJ
-	 sQ+Ro6bNBUbYLJbtUgum0sGc8g2pAAF9S+9AYMTXS3n4gYYyX596yHPh/wbFvoNjt1
-	 iwLPPu9fZZ7wKUXsOdugw13HjNfHjoi4TqRYk5x5PLFvHtyQ4VxWmwaCPZ5zNin+fx
-	 mD2uZQGK1N5FJgxz95LDuF09RM27ilkty9UEcQkksmgOr1rbo6Vy/rOCjPz30tLW3V
-	 3a4O2IeMkx6QL61fE6yomOBv8r0iDDT71rblDdiYXS383AXnBILvbeWrVaA5fzgEAw
-	 ZlZsp/BysXeyA==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xbfI8-00000009fQ7-3ib7;
-	Thu, 10 Dec 2026 14:38:40 +0000
-Date: Thu, 10 Dec 2026 14:38:40 +0000
-Message-ID: <86v751urnz.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Haseeb Ashraf <haseebashraf091@gmail.com>
-Cc: Oliver Upton <oupton@kernel.org>,
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=U/5RE+wV
+X-Envelope-To: kvmarm@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=GbDWi8JKBq5RYtueLBQUFn9b6sEoXzjcnItEnQdzoUU=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796913716; v=1; x=1797518516;
+ b=U/5RE+wVJZn9JEAM+VIrCLadX1Zh7ER7wnrQEZJqMMPM0fyeIBDOeNcLlOlkk31PzdAnkTri
+ gGbZJy85pO5aQV8OAUB/4PMeor+p7EQd7t3ZV/y95ygR/TNJUjx1qmEAbsE1f+dkMsjLXYQUvqF
+ Ovp57IOYjlX1rEsHh+OtyUIw=
+X-Envelope-To: kvmarm@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id 35ee7b223c262e06;
+	Thu, 10 Dec 2026 14:41:56 +0000
+X-Mizu-Trace-ID: 35ee7b223c262e06
+X-Migadu-Flow: FLOW_OUT
+From: Fuad Tabba <fuad.tabba@linux.dev>
+To: Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>,
 	kvmarm@lists.linux.dev,
-	Haseeb Ashraf <haseeb.ashraf@siemens.com>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Cc: Joey Gouly <joey.gouly@arm.com>,
 	Suzuki K Poulose <suzuki.poulose@arm.com>,
 	Zenghui Yu <yuzenghui@huawei.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
 	Catalin Marinas <catalin.marinas@arm.com>,
 	Will Deacon <will@kernel.org>,
 	Mark Rutland <mark.rutland@arm.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Sean Christopherson <seanjc@google.com>,
-	Shuah Khan <shuah@kernel.org>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-doc@vger.kernel.org,
-	kvm@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH 0/5] KVM: arm64: Work around AmpereOne timer erratum AC04_CPU_14
-In-Reply-To: <cover.1796901286.git.haseeb.ashraf@siemens.com>
-References: <cover.1796901286.git.haseeb.ashraf@siemens.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
+	Kajetan Puchalski <kajetan.puchalski@arm.com>,
+	Fuad Tabba <tabba@google.com>
+Subject: [PATCH] KVM: arm64: nv: Return 1 for every stage-2 walk fault the guest causes
+Date: Thu, 10 Dec 2026 14:41:52 +0000
+Message-ID: <20261210144152.3588019-1-fuad.tabba@linux.dev>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -86,37 +74,78 @@ List-Subscribe: <mailto:kvmarm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: haseebashraf091@gmail.com, oupton@kernel.org, kvmarm@lists.linux.dev, haseeb.ashraf@siemens.com, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org, pbonzini@redhat.com, seanjc@google.com, shuah@kernel.org, linux-arm-kernel@lists.infradead.org, linux-doc@vger.kernel.org, kvm@vger.kernel.org, linux-kselftest@vger.kernel.org
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Thu, 10 Dec 2026 14:13:23 +0000,
-Haseeb Ashraf <haseebashraf091@gmail.com> wrote:
-> 
-> The series is posted against v7.4-rc6. None of the runtime testing
-> below was done on that base: it used 6.18.29 with commit
-> 49930b1b557c ("KVM: arm64: timers: Compute an offset-applied CVAL
-> from the current count") backported, which this series relies
-> on. That commit is already in the base.
+KVM's walk of an L1 guest's stage-2 tables returns 1 for a fault. An
+invalid VTCR_EL2.SL0, an out of range T0SZ and a descriptor that KVM
+can't read return -EFAULT instead. For those, KVM never retires an
+AT S12E{0,1}{R,W}, so the guest executes it forever, and on an L2 abort
+KVM injects a fault into L1 and then returns -EFAULT from KVM_RUN. KVM
+also WARNs each time check_base_s2_limits() fails, and the T0SZ range
+check leaves the syndrome at 0, an Address size fault.
 
-Thanks for being honest with this. Let it be clear that I will not
-review, let alone merge, something that has seen no testing on the
-upstream code base, specially when considering how invasive the
-proposed workaround is.
+Return 1 for all three and drop the WARN. Set a stage-2 level 0
+Translation fault for an invalid SL0 (AArch64_S2InvalidSL(),
+AArch64_S2InconsistentSL()) and for an out of range T0SZ, which KVM
+doesn't clamp (AArch64_S2TxSZFaults()). A failed descriptor read keeps
+its external abort syndrome, as a failed descriptor update does.
 
-This code is already extremely fragile, and what I see in patch #2 is
-a massive mess (with bits of nonsense added for a good measure, such
-as the AArch32 stuff), with no effort made to integrate with the
-existing set of workarounds.
+Fixes: 61e30b9eef7ff ("KVM: arm64: nv: Implement nested Stage-2 page table walk logic")
+Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
+---
 
-This isn't going anywhere in its current state.
+Notes:
+    Lorenzo hit the WARN from an L1 guest and asked for its fix to be
+    sent ahead of the rest of the series [1]. I've squashed it with
+    the two patches that followed it, since all three fix the same
+    bug. The remaining fixes from that series will follow as their own
+    series.
+    
+    Tested on QEMU: npVM and pVM boots. With kvm-arm.mode=nested,
+    AT S12E1R with an invalid VTCR_EL2.SL0 reports the fault in PAR_EL1,
+    and an L2 load through a stage-2 table that KVM can't read no longer
+    fails KVM_RUN.
+    
+    Based on Linux 7.4-rc3 (aebb727447640).
+    
+    [1] https://lore.kernel.org/all/axlmAlb8ILqZKDph@gremlin/
 
-Thanks,
+ arch/arm64/kvm/nested.c | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
 
-	M.
+diff --git a/arch/arm64/kvm/nested.c b/arch/arm64/kvm/nested.c
+index 4d83281a7a28b..5c3c9e9d19c66 100644
+--- a/arch/arm64/kvm/nested.c
++++ b/arch/arm64/kvm/nested.c
+@@ -286,13 +286,10 @@ static int walk_nested_s2_pgd(struct kvm_vcpu *vcpu, phys_addr_t ipa,
+ 
+ 	stride = wi->pgshift - 3;
+ 	input_size = get_ia_size(wi);
+-	if (input_size > 48 || input_size < 25)
+-		return -EFAULT;
+-
+-	ret = check_base_s2_limits(vcpu, wi, level, input_size, stride);
+-	if (WARN_ON(ret)) {
++	if (input_size > 48 || input_size < 25 ||
++	    check_base_s2_limits(vcpu, wi, level, input_size, stride)) {
+ 		out->esr = compute_fsc(0, ESR_ELx_FSC_FAULT);
+-		return ret;
++		return 1;
+ 	}
+ 
+ 	base_lower_bound = 3 + input_size - ((3 - level) * stride +
+@@ -318,7 +315,7 @@ static int walk_nested_s2_pgd(struct kvm_vcpu *vcpu, phys_addr_t ipa,
+ 		ret = read_guest_s2_desc(vcpu, paddr, &desc, wi);
+ 		if (ret < 0) {
+ 			out->esr = ESR_ELx_FSC_SEA_TTW(level);
+-			return ret;
++			return 1;
+ 		}
+ 
+ 		new_desc = desc;
 
+base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
 -- 
-Without deviation from the norm, progress is not possible.
+2.47.3
+
