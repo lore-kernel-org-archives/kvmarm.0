@@ -1,62 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.153
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796907328;
-	b=OnzIwmYJHV1dwRDk3ZbVV8Zh4+ZNCztysykpuVqrHSuJf1cF3d7NSd/VSzZwuCUYB6HJ
-	 mmPxcoi1hiABcYjELnO0YjU8S5wgmT+pny3wyYMEdVNTEnitqn95hNGiUWM7GKjhJUEop
-	 B5gY7wJzkNekro1CSeFaUa++CxOjhkz1RtT1OV69Cmfb5idGAwQgKGG5skUeWbbtwuijR
-	 CGPJ/hl2DVaFuOo6VUXyNfRw5iz5s5Mv2sa/eU5xCTCh9TQQN6dg99Ou9SIsFyQZ3pUiu
-	 kbOKSfG23iagv5liPGsprOBXl+ETWxO/Ab+yYrNwd3GIFfF+4zFmgQroIvVGsX6BtIw==
+	t=1796909150;
+	b=oF4kdtX0O9gjeg8NqZFxa17pVF79C7LhtN6uR2glqzK6qIoZzpsjky9nJ6UJbeA0EdK2
+	 4cKjV/p8ZWgP49RXpI4VXhJ8qjJVo/pkMYJdV2ByNebZYTcvu9Tj5rX/HOhlvAAtWj05s
+	 4jwVAAFSGY8mbKUWzjU6POKAg5Wv5xAg4hBnaPQmm3M61OAZj/ezqP2t670JoO6WLzYp4
+	 B6D6dqg/KaDIg01TyzUP3I9FMpFiIruOc1etr+DC9dhh8iXrp3LjbIX7PIBIfUImLavDl
+	 qcUO6+PRtmdtdbrq5SwLTfMaPeGhnzSnQ3BhHz6qNIMafwXbzCc31m/iM+jmQSGPuFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796907328;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=oixI5XJdOKPi/Vhn2iOKIGTSI4xKKRGH/GokBD3C2qI=;
-	b=JfP+59zXGWuXgppShz9qtLpUK8g8xbraMo8EBrXWxCt1uEua8jCgJEqxsvdOFjVuvue5
-	 pky2+9oH//3NPvQw+zGUu4YyG0LXgrOiGex54+5VNKOvgxZBF1Ca70bfR8ZtD+Q8y0DrL
-	 E2Oip5oESRvmoy3idJoubPJX2awto0pcss+7lWolh708SsMZTG40U/Hb60T2fqXmFkBTw
-	 qrVCNnhIn0x8EeO2xvg7vkibSNuEqruXiK3kwKqBZT3yoGEIQKkyUWVOC8DNKB3VFj5tQ
-	 H6bTciBx2WPUYPH7EwLMGG79jvnrB8darVs515Ssm4BvvFF3EAgfGg8TvDjyfss43Cw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796909150;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=KqXYQLWGO7bYTzNmOsqZK6WfaYIQoATYQ7NIz7W3b3g=;
+	b=peRez4fV6CzReyGwEWlnM2GQ03t0WZHUtqbirVoRtzmixMyEioTaSljFG6TzaN0+Rr9r
+	 Kj0a18A9jBP1L+VeXrJuSggs1fk6cS+ezYvy50SiwgDpXFLq93kxCrKWIYuDJjL2BtsN7
+	 H4H/OL7R9R4/rmnn0N2Kxp2X+TmfJydOPTsWaLYa4Ei5r/rig6inQfnOB31fqhdnGjQr+
+	 CApWL8mwaWKP1NC8Jc6S3VgP/FQhtBY/5KLaBW1X1M/P2yGA46OwDIlvpMIpLw4LTHvRE
+	 EK3h5JuWwaiNnsevea5jZzOqHLm1AH72mjMiMj/QOQ29HJgRUcIRdezMhUvgC1N3Hgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=QS1aRGAx;
-	arc=none smtp.remote-ip=95.215.58.153
-Received: from mta1.migadu.com (out-153.mta1.migadu.com [95.215.58.153])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M+4obVoT;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FDD9606A31A
-	for <kvmarm@lists.linux.dev>; Thu, 10 Dec 2026 12:55:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FDD9606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D9DB606A31D;
+	Thu, 10 Dec 2026 13:25:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=QS1aRGAx
-X-Envelope-To: kvmarm@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=oixI5XJdOKPi/Vhn2iOKIGTSI4xKKRGH/GokBD3C2qI=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796907325; v=1; x=1797512125;
- b=QS1aRGAxXIwS/W2E9Cc620NCuWf2pSggBKoGetmRKBKB0Omn9ieAvMMf7+kkzDQ7pc8uoXvO
- t3eqe573E6tYNG12XmBRn6bPADvuYj2sGLHSyGW+iteG+d/HmuamdgT/TwKbsOHVau0WRgHfpOi
- 6rMFWYkpmqbs1+45XYexnIPk=
-X-Envelope-To: kvmarm@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 237a829fe404b2c2;
-	Thu, 10 Dec 2026 12:55:25 +0000
-X-Mizu-Trace-ID: 237a829fe404b2c2
-X-Migadu-Flow: FLOW_OUT
-Received: by mail-lf1-f45.google.com with SMTP id 2adb3069b0e04-5c35549daeaso7650e87.0
-        for <kvmarm@lists.linux.dev>; Thu, 10 Dec 2026 04:55:20 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErF0kTV/X3tXV582Wtf92MEu3bOQWaRNTY3RH/91udmij31plImcPgE5yrf433CUR+11mqFtnYM=@lists.linux.dev
-X-Gm-Message-State: AB4q+uGdgMb3MA1EiwqCg+9aQZz76nRWodzjKfsl1McdU5tpgTgs71j0
-	jh1TzpDEtrA1r+5uxzSPS6pR7aiE5SFogVK5eeoV+BTe1YMUl7dIuuo1wDaZ9dQBwjvgNDucbla
-	VQa+saON1Udpv7iRD3wiCNxQZaA+9VzvzIthVm5bZ
-X-Received: by 2002:a05:6512:2c8f:b0:5c1:5972:4216 with SMTP id
- 2adb3069b0e04-5c46add80e4mr109738e87.3.1796907320094; Thu, 10 Dec 2026
- 04:55:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M+4obVoT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 70C2B1F00A04;
+	Thu, 10 Dec 2026 13:25:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796909150;
+	bh=KqXYQLWGO7bYTzNmOsqZK6WfaYIQoATYQ7NIz7W3b3g=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=M+4obVoTC4tkXiNA6tAVM1ouDOQxbequvGqyNYbKgnNeGtnMKkDmyvvj0b32xudOl
+	 5Ax907me/IYi6gHO2UV8Ic2xOFSvfZ/k6CDDPtBFvCCKj3FlNQntjT1s/Cq8RToOsD
+	 E2DDrlit7KNdnigLKSNiq0m3WaG4v/vwMgwVorsQNa9Hbi12oUWvHn8ZXMKov/xgiP
+	 H+iZbOwndRlBuRSOiGkJcsJPbUWDk18NvyHZ66aDTpjUZ+Y/DbekSA8wdbZhgdnePO
+	 Ow9Dg+rubrYoZIwVIzg2293RvWbivHc4fMUdalSOfs+vZ8vwE+pHUtDztUOnTp/848
+	 DewDFxz/40TLw==
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfauth.ams.internal (Postfix) with ESMTP id B287B1980058;
+	Thu, 10 Dec 2026 08:25:47 -0500 (EST)
+Received: from ams-imap-03 ([10.64.2.23])
+  by ams-compute-02.internal (MEProxy); Thu, 10 Dec 2026 08:25:47 -0500
+X-ME-Sender: <xms:Wqgaa5Kt0OCVX_V0SQJuzvxcqBwTsIPncsJHHb18lfiSEPsUHhnobA>
+    <xme:Wqgaa__m8a6AJM1srnnxUqav2XbQ-HrQqUfzHT4J888GmmVnijROgG2VxLc6svlrj
+    4I9kF4BlphR34zKI_iri512tuLw9Thjy8MWAAjwhYr1AS5gX2hUG6xE>
+X-ME-Proxy-Cause: dmFkZTFefvYbyWnmHq++WOssD1d6V2yD6Tz41tJF6fZfcsr5e3xwzxRMQVZKiaW7fCddyg
+    LFPI8RUwsOfbMvjvU+oao6pFOFDPkWA59pV5aKryVSOQsIKgqDtF2hEE1K643zj0ZTZOZS
+    7l/j/44cOP+FuoRmpk1f6EDJ1mN5wmpbjVJUw9ZRrPGoj017id/XE0jesbNo4hUchhYynP
+    7oLamkcDa93nKwyIQ9WUfzDnWkPxGOjvmK0zWsR3RyxdE8LNPUgQ6G92NWHMng3GpSOvWm
+    n/DgcYtOGE8JlWHsbUx8n6VIzNgn/PXCNqb0574POEBDx/QmWNTFyuHRbO3MX6Ko73k9WM
+    KIHkcsQAmdVg6LWOE+ZNrwDWWaEem5x9tlwMeHXuRAqtWex60M2YVL4OGpd4lLzuDFhdR3
+    YfVws/AFCBeByXX5zSzRXCaHM1ZA7IA8N9oS+n2QQlYAkL00DhXjqzepbGLv43USWcsVJX
+    j/TnSDYBJ/rHT8KldAn2jBCnufhqPbV7cDB9sDwdKFoXF8Q4SwnxOAsXXazPzs7VbtWXXC
+    f83gbnUVsX2xkc5hBNvK8hOVENzPbZ+ev5hEq6pZIznyKnoabg4donkqNOxPB9SrM0W6Bl
+    CVNQTAcj3mGj6eUMEMTiIaEGUHUypFtkErKWNrpSvDL9RfpzuaC9W6d1agaw
+X-ME-Proxy: <xmx:W6gaa1e48-_yNhMKhCDNttz-HW6Y0Qv5MhffOAbzo7k6CduE3ShWMw>
+    <xmx:W6gaa9PEgPk7W5H8KPCAA5WQdeOf4MDOvWWNy5EOdjiTeOn9oAaocQ>
+    <xmx:W6gaa1Lua4ERI0kFRUjqLw6r1i_1VcpiUSe5Q94gsxBTK5KCDFjt9g>
+    <xmx:W6gaa9IiYsMjzfXLyZtJ1z0AV_P9GlLNZQbmbpEC_OFokhsdHa1k8w>
+    <xmx:W6gaa_7PbBRDIZJwlyGB1FIJE_teGunhrUJhGvMcQEZexCWlwH8FpytW>
+Feedback-ID: i36794607:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 1677832A009E; Thu, 10 Dec 2026 08:25:46 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -66,59 +77,57 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207142851.3709151-1-justin.he@arm.com> <20261207142851.3709151-3-justin.he@arm.com>
-In-Reply-To: <20261207142851.3709151-3-justin.he@arm.com>
-From: Fuad Tabba <fuad.tabba@linux.dev>
-Date: Thu, 10 Dec 2026 12:54:43 +0000
-X-Gmail-Original-Message-ID: <CA+EHjTwpve8Akoz_r-5w+pVxQaH4hd0x9HQMqT0eyHY_FT94VA@mail.gmail.com>
-X-Gm-Features: Aa3M54qz-6FlByUeqaq4JUT4QAUsApKGgKHhi0P57YhSAb28So7bR76knB0ZWXo
-Message-ID: <CA+EHjTwpve8Akoz_r-5w+pVxQaH4hd0x9HQMqT0eyHY_FT94VA@mail.gmail.com>
-Subject: Re: [PATCH v4 2/3] KVM: arm64: Initialise vCPU state before KVM_PRE_FAULT_MEMORY
-To: Jia He <justin.he@arm.com>
-Cc: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, nd@arm.com, 
-	Joey Gouly <joey.gouly@arm.com>, Steffen Eiden <seiden@linux.ibm.com>, 
-	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
-	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, Paolo Bonzini <pbonzini@redhat.com>, 
-	Sean Christopherson <seanjc@google.com>, Shuah Khan <shuah@kernel.org>, 
-	Sascha Bischoff <Sascha.Bischoff@arm.com>, Lorenzo Stoakes <ljs@kernel.org>, Dan Carpenter <dan@pereq.eu>, 
-	Yao Yuan <yaoyuan@linux.alibaba.com>, Wei-Lin Chang <weilin.chang@arm.com>, 
-	linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, kvm@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+X-ThreadId: AHHpVWGqbINc
+Date: Thu, 10 Dec 2026 14:25:05 +0100
+From: "Arnd Bergmann" <arnd@kernel.org>
+To: sashiko-reviews@lists.linux.dev
+Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org,
+ "Oliver Upton" <oupton@kernel.org>, "Marc Zyngier" <maz@kernel.org>,
+ "Catalin Marinas" <catalin.marinas@arm.com>,
+ linux-arm-kernel@lists.infradead.org
+Message-Id: <c74729fb-5a15-49bc-8918-0b105b88b8d2@app.fastmail.com>
+In-Reply-To: <sashiko-outbox-247532@kernel.org>
+References: <20261203095703.655796-1-arnd@kernel.org>
+ <20261203095703.655796-5-arnd@kernel.org> <sashiko-outbox-247532@kernel.org>
+Subject: Re: [PATCH v3 4/4] kselftest/arm64: Add HWCAP test for FEAT_LS64_ACCDATA
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-Hi Jia,
-
-On Mon, 07 Dec 2026 14:28:50 +0000, Jia He <justin.he@arm.com> wrote:
-> KVM_PRE_FAULT_MEMORY calls vcpu_load() before the first KVM_RUN, while
-> arm64 only initialises sysreg_masks, trap configuration, vncr_tlb,
-> nested vGIC state, timers and PMU on the first KVM_RUN.
+On Thu, Dec 3, 2026, at 11:14, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+(64);
+>> +
+>> +	/*
+>> +	 * Like LS64, LS64_ACCDATA requires both the feature to be
+>> +	 * available in hardware, and the address to be on a device
+>> +	 * capable of the transaction.
+>> +	 * In addition, the device driver that has mapped the device
+>> +	 * must have created a PASID that can be used as ACCDATA.
+>> +	 *
+>> +	 * For testing the ABI, check only that st64bv0 on a user
+>> +	 * address gives the expected SIGBUS error when the instruction
+>> +	 * is not enabled for this thread. If it was enabled, the
+>> +	 * error status would be reported in 'st' instead of a signal,
+>> +	 * but that can only be tested if a PASID is set for this thread.
+>> +	 */
+>> +	ign.sa_sigaction = ignore_signal;
+>> +	ign.sa_flags = SA_SIGINFO | SA_RESTART;
+>> +	sigemptyset(&ign.sa_mask);
+>> +	sigaction(SIGBUS, &ign, &old);
 >
-> Running vcpu_load() before then reads unsanitised guest sysregs and
-> touches uninitialised nested state, allowing userspace with
-> ID_AA64MMFR4_EL1.NV_frac=0 and HCR_EL2.NV=1 at EL1 to queue
-> KVM_REQ_MAP_L1_VNCR_EL2 and trigger a NULL vncr_tlb dereference in
-> kvm_map_l1_vncr() on the first KVM_RUN.
->
-> Call kvm_vcpu_first_run_init() from kvm_arch_pre_fault_allowed() before
-> vcpu_load(), matching KVM_RUN's init-before-load order. Keep the
-> !kvm_vcpu_initialized() check ahead of an early signal_pending() check
-> so that an immediate -EINTR does not finalise the VM, and document the
-> behaviour in Documentation/virt/kvm/api.rst.
+> [Severity: Low]
+> Does ls64_accdata_sigill() actually verify that SIGBUS with BUS_OBJERR is
+> delivered?
 
-Could you reword the last sentence? What keeps an immediate -EINTR from
-finalising the VM is the signal_pending() check being ahead of the init,
-not the order of the two checks. IMO not worth a respin just for this,
-but please fix if you do.
+It does not.
 
-> Fixes: 34cfa9b3af17 ("KVM: arm64: Implement KVM_PRE_FAULT_MEMORY")
-> Signed-off-by: Jia He <justin.he@arm.com>
+> If a kernel bug left SCTLR_EL1.EnAS0 enabled for threads without a PASID,
+> st64bv0 would execute without raising SIGILL or SIGBUS and the test would
+> silently pass.  Either verify SIGBUS with BUS_OBJERR when
+> HWCAP3_LS64_ACCDATA is set, or update the comment to state that only the
+> absence of SIGILL is checked.
 
-Same testing as the previous patch.
+I have updated the comment to match the code.
 
-Tested-by: Fuad Tabba <fuad.tabba@linux.dev>
-Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
-
-Cheers,
-/fuad
+     Arnd
