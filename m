@@ -1,58 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796893474;
-	b=KuJ2qsWWSIPe8JO5jq7qeyA8P7Ki8Bi9/GH9fiJIXLNfWRGZMLnv8xOb347jMX3BWOtr
-	 YS+fZZlNqhBnLlXNwjQ50yEHOb13hQE5WMuQCuJBCWEhl3gmYBMLCkM8clGUQVUiMJrCj
-	 Vl1/hO+8iichxfOCd4+N3l53ryfqhi6kAojyhhWYK/oWEB6Vx6hC8GQPu+gboFxrTswJg
-	 ycFxPfEUB1ksvxhU6fNZUetjvxu7451qxfY7igJsV2HYG8CLch0X61KMG2Ayhzy+usWzo
-	 UKMdVfFU6PNnAXMfC7zcxQhldOcaep9lYhicxIHxeD+nvdaqXuYEkHynsrskDPnssrQ==
+	t=1796893765;
+	b=IcTCDt7L17iHm9A/GKSAGL7sCQ0OhaZRioqatGyvWVQButWi2bZIU82XQVq04BRIb53d
+	 YUh2jfRXPeGsBLQuo7RPhxnI9lGzfeRkGUALsDwoSFSpwyW/eOVmSU06FF8+L0DM0Jsye
+	 9RiQB2DvzH8dLdY51THTvMLsQZ9Y7VMX7XUdKvDrdQ/4KmOWuied+0Pqz3PB6tddh9xi8
+	 EXAamoq+5HucwU/OdhJlqMQTE80u5wQe2ZvIXPnlQtNYQ3Lu65CUsXrfUZubGa27co5OH
+	 IQEQEi9oQSwob+NUP5vnCoo6NdCJ2R6gdclAHQqnKo41V3nn+EFF6wcYY4WcNb8/1pQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796893474;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=6Q25aOA+Qg7OCbfmciS07cWXb700fn14mupCIbqLil8=;
-	b=PlUN1IhSlCWgdemZs86EP+eHJGl2Nt9CQ7Fe/c55MjZbLUkENbkue58xYPOuJZrKUp3w
-	 kKIuaO8grVyA4gzPT7T/i9c309qV+2OGW1Q5s7ipnPfv6DB6c8zE6NlcrgvoNPMZm28hd
-	 K6ZKxXyeGRHUUCbCSdjTEiRK9kusMWoKnOcqjvpe6tI944eMBwehecTDdgi+PZUP2r55R
-	 vpNyMdxCMOGqfq56IJYKrgaWpG6OuDMm4VNNtBTtd7WqjN7lVe89YdgGhjs94RvZtcEpi
-	 PxgQPRrS4jIIoo5T86112iSA4dM+LZuasBrYS7/wAWXraAc5lFTRhEYD690Nf0paMUA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796893765;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=dvhPo9Rz2XRj3/E2MzkGS8cx2ojKZGGCqnR/0iyJOVk=;
+	b=sneYOWcAT0FDLx+v7seBYrjKlINzhBHHZrAqqgiZdQqIvJqADmQj8bbB9amBQb2REVdY
+	 UiBztjoZw4XuoNTnbYmcG48Q8MOvZaB+cA2mKGPD5jbupklgPwZKT16l6G0HaKfZGtlvF
+	 km3yf8SIqX2OHNPLtZH69r1h93zJqY0tv0C3eAYlJp2miHxCseY4HPKwaPO9MufOreWih
+	 zO4QMd6aKekilxtQnPOIknyiKzHlkFTrTVE3+MM1ybpjO9dpLyilICVa1h6XlR3QJxxTE
+	 pq/E5Agt+o07WS0K6k9A4HtmDGLOgd0XY5Y9pQ/dVVKNQ7LP8Qg03uxSIDANQPBkxCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i0NKbeqw;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=g2Mdnt8m;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C769606A31A;
-	Thu, 10 Dec 2026 09:04:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC600606A327
+	for <kvmarm@lists.linux.dev>; Thu, 10 Dec 2026 09:09:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC600606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i0NKbeqw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB03B1F0092B;
-	Thu, 10 Dec 2026 09:04:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796893473;
-	bh=6Q25aOA+Qg7OCbfmciS07cWXb700fn14mupCIbqLil8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=i0NKbeqw0EqRa7smo9SWXs4XlqCICLIjPOtwYmMAgiKpUwCZoWEKEIQlYx1kScFYP
-	 inmrMqdHU5zJxCSkKQeqJGfsdZCWqONPnFjqNir+zbjAkBXR/0feYXB20U69pQtCbo
-	 LU1ZjovRjfLYpDg+h+cDEUl7yqtZbjqnfxLaPKzOrSnkEIkreDqNtRkzipirRDn2Yt
-	 K4PUBWF0/hevphOrTYaqMgtriek7gjC6DZaL88JcFvaWYIGtryTV1/DNyGxAh06qkl
-	 TPsUiLwD2M+t+uEyySfh/bS+nFePCf7pTp5ReW7Mc5x0sKVD7IwEQnLNqE31Fbd4ET
-	 vzAKqvux1NkOg==
-Message-ID: <sashiko-outbox-260613@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 17/18] KVM: arm64: selftests: Add pkvm_sve
- vector-length test
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Fuad Tabba" <fuad.tabba@linux.dev>
-Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, "Oliver Upton" <oupton@kernel.org>, "Marc
- Zyngier" <maz@kernel.org>
-In-Reply-To: <20261210083513.2257593-18-fuad.tabba@linux.dev>
-References: <20261210083513.2257593-1-fuad.tabba@linux.dev>
- <20261210083513.2257593-18-fuad.tabba@linux.dev>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=g2Mdnt8m
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so12276125e9.3
+        for <kvmarm@lists.linux.dev>; Thu, 10 Dec 2026 01:09:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796893763; x=1797498563; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=dvhPo9Rz2XRj3/E2MzkGS8cx2ojKZGGCqnR/0iyJOVk=;
+        b=g2Mdnt8muKISxgYjVOScYPiUbUQFeCEMh539Zen/1SoIf12MH1Uz4McRI9FhkRZL69
+         9sup1hmm4pYHM7d3ROyr2Dotva2cdXPK95cU4bIQSbUWqIgVw2NA1IGjupn4fXzRFl6I
+         4X4Kqh29fN2qYo8zn576+HXYA/Yym5khB7X5Yn2K7h5x6STRGxN6ItLVmlqXkG+iu9su
+         /Qe+IKLfY3BjnMqfOjqwtwzGE38vZ0NbfUJjauMgzJc1INf6EUA4C1B+6ukowsClR2Ia
+         cXdTRWSoyHrSV0DxdepI2sqlfWhfoCU2SD7785JW/az8AJEScax/H7wW+0qVUJCnDZtP
+         4YPQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796893763; x=1797498563;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=dvhPo9Rz2XRj3/E2MzkGS8cx2ojKZGGCqnR/0iyJOVk=;
+        b=tXerOQV1IeqKPmRmbulSfTC22ADzI1sMDUjxU+OmBHCY8dVKQ8sSxlR7Nw7dTxjS+Q
+         zyXXSFAKc77JU3AqsGiaAYrJz8RzSWytOzbJnh9bzshRg5c4hZsqzcDT1Xu6U1NWcTI2
+         87BrWeA1T+/JhVpMwLWZUSOdAYis6qORrOoKhioVd05ScW7v2R9BR+FdpD37T7agkbFy
+         jDFz7jTIaZKh8jt6iMW9vmAem6uDBbohZ+HPS/LEDtmPkIC32uW5yFFwNNkjFnbvJG6s
+         4mTyAC4ovQj+x9/ZAi8bCp0wModu7pNgQRM/VSLK/8++APQXmJ0/yuOHWXYrrrJtNIYL
+         8T/g==
+X-Forwarded-Encrypted: i=1; AL+hErGZKJt+OvpKPd4G34iSmRcyKgqNU27UY2/p2txOYs1jacnh3cTEgQkg8yNflYPbkLohhVq3ZRQ=@lists.linux.dev
+X-Gm-Message-State: APuU4Z+G/aV3X6f/lN4g+FRRz0gGnJdolIiDLMX5MLNZLg8ols7IYtoA
+	Vk88ywvczPlM/vHtIumY92LMAeqHJPAo2LVTtQgRAXPXAEpJOF+piP8s+ikWXwfXFQ==
+X-Gm-Gg: AZFdTZdLWNFwFr54LmABdYDG90hsm6qZGi/Cy9jqlcQ+0Dvxbr6Lzt55z410B6fQqc0
+	v9V14IeSmlWmPfN5ztMvNglNrAtM7ZYGWn2wUXCpEr4Zzv5cBuV+2+jyAJoDDXgtkox9GHy2Lqc
+	J/nqTeijLEnFk8MI6Fez1FguLH6OwoV4snk4CqlaUwgUxjZopcbiElDlSGD7HB+k+a2i38FOeXK
+	eRSJfMhZTo7XKoe4D63jdorgfcyF/7FlaiQIfAZFHBTJndZMk84TFwZT0x+P44pJ+0dcZcsQZ7s
+	xgh5cIpFe1Bvn/6jrQ1sNbY1FEsz2PB94uJZk1mRv0q2ILXQgGZl0ybPdTS2isVDb3fBmiVedRL
+	d6LPnCtGjMH9MZ/l3A1M8KAoj/d+7bsm57iJT5h894/h7zBXUgtOgoz8yVJzh7aK0NF8mORSZ7G
+	ptW4X35/M4jJigyk+GkHCh1h1fll45+/J6dsp8j24Be2qkr7cJFeNGfViZxV0NFzZ6glqYAjW04
+	S+ad53I/py0UOHgmMRpM/+lhWzYDdNJQHvAAMMTOnpNZsAwK62932Hd8NqkEOTsyJX76cgc6i7F
+	+BIDfkHqIaiwaBbZHnyZGJs72neog89x3ih3Dc6F7H1r3d0YTGCN7qaBNnk56JeYbcRKKhnnU29
+	hdIY2E0ffbi6W5Uz0VptelXF8DcVYeTbsBta6K+WqAO8=
+X-Received: by 2002:a05:600c:1f91:b0:4bb:52d8:73ef with SMTP id 5b1f17b1804b1-4bc0ed3e643mr99295575e9.34.1796893762857;
+        Thu, 10 Dec 2026 01:09:22 -0800 (PST)
+Received: from google.com (0.182.34.34.bc.googleusercontent.com. [34.34.182.0])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1b4d5569sm37314245e9.13.2026.12.10.01.09.21
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 01:09:21 -0800 (PST)
+Date: Thu, 10 Dec 2026 09:09:18 +0000
+From: Vincent Donnefort <vdonnefort@google.com>
+To: Fuad Tabba <fuad.tabba@linux.dev>
+Cc: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>,
+	kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org, Joey Gouly <joey.gouly@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+	Quentin Perret <qperret@google.com>, Fuad Tabba <tabba@google.com>
+Subject: Re: [PATCH] KVM: arm64: Retry a long-term pin of a protected guest
+ page on -ENOMEM
+Message-ID: <axpsPsUK67f2h7HA@google.com>
+References: <20261209082612.248647-1-fuad.tabba@linux.dev>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -62,128 +105,81 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 09:04:33 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261209082612.248647-1-fuad.tabba@linux.dev>
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] KVM: arm64: selftests: fill_sve_in() leaves upper FFR zero
-  when VL > 32 bytes
-- [Low] KVM: arm64: selftests: guest_sve_vl() relies on SVE regs across
-  GUEST_SYNC()
-- [Low] KVM: arm64: selftests: pkvm_sve uses internal __sve_vl_from_vq()
-  UAPI macro
---
+On Wed, Dec 09, 2026 at 08:26:12AM +0000, Fuad Tabba wrote:
+> KVM resolves a protected VM's stage-2 fault by taking a long-term pin
+> on the page and donating it to the guest. For a page in CMA or
+> ZONE_MOVABLE, GUP pins it, finds that it has to migrate the folio, and
+> drops the pin to do so. However, if another vCPU's pin_user_pages()
+> holds its pin on the same folio, the migration fails and
+> pin_user_pages() returns -ENOMEM to the vCPU that was migrating it.
+> That vCPU's KVM_RUN then fails.
+> 
+> Rather than return to the guest to take the fault again, which would
+> repeat for as long as something else holds a reference to the page,
+> retry the call once under the mmap write lock. Other vCPUs make the call
+> under the mmap read lock, so they are kept out of pin_user_pages()
+> during the retry. A second -ENOMEM fails KVM_RUN as before.
 
-commit 09c27281286c96b86daa3e0ba9e38f6b3f2e0665
-Author: Fuad Tabba <fuad.tabba@linux.dev>
+It feels like we might as well take the write lock directly? The hypervisor
+abort path is serialized anyway.
 
-KVM: arm64: selftests: Add pkvm_sve vector-length test
+Alternatively, I am not sure I understand why return -EAGAIN isn't a good
+solution either?
 
-This commit adds the pkvm_sve selftest to check that a protected guest sees
-each KVM-supported SVE vector length, preserves SVE register state across
-exits and host CPU migrations, and leaves the host thread's vector length
-unchanged after KVM_RUN.
+-- 
+Vincent
 
-> diff --git a/tools/testing/selftests/kvm/arm64/pkvm_sve.c b/tools/testing=
-/selftests/kvm/arm64/pkvm_sve.c
-> new file mode 100644
-> index 0000000000000..ca41033ce4d31
-> --- /dev/null
-> +++ b/tools/testing/selftests/kvm/arm64/pkvm_sve.c
-> @@ -0,0 +1,325 @@
-
-[ ... ]
-
-> +/* The architecture's largest VL (2048 bits), in bytes. */
-> +#define VL_ARCH_MAX	__sve_vl_from_vq(16)
-
-[Severity: Low]
-Should this include asm/sigcontext.h and use the public sve_vl_from_vq()
-macro instead of __sve_vl_from_vq() (here and in test_vl() and
-test_migrate())?
-
-arch/arm64/include/uapi/asm/sve_context.h marks its definitions for use
-by other UAPI headers only, whereas asm/sigcontext.h exports
-sve_vl_from_vq() for userspace callers.
-
-[ ... ]
-
-> +static void guest_sve_vl(void)
-> +{
-> +	u64 p_ok, np_ok, ffr_ok;
+> 
+> Fixes: ea03466e806fe ("KVM: arm64: Handle aborts from protected VMs")
+> Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
+> ---
+> 
+> Notes:
+>     Reproduced on v7.4-rc3 with QEMU, by having two vCPUs of a protected
+>     VM touch the same CMA page. With a 10ms sleep at the start of
+>     migrate_longterm_unpinnable_folios() it fails in every run, and
+>     with this patch it passes. Lockdep is quiet when every pin is made
+>     under the mmap write lock.
+>     
+>     GUP returns -ENOMEM whenever a migration fails, even when a retry
+>     would succeed, which Will pointed out [1].
+>     
+>     The retry could instead take a new per-VM rw_semaphore for write,
+>     which the first call takes for read. That wouldn't block the other
+>     users of the mm.
+>     
+>     [1] https://lore.kernel.org/all/aMAR1A1CidQrIFEW@willie-the-truck/
+> 
+>  arch/arm64/kvm/mmu.c | 10 ++++++++++
+>  1 file changed, 10 insertions(+)
+> 
+> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
+> index 1db10d8d6db73..7d59cb2f42a11 100644
+> --- a/arch/arm64/kvm/mmu.c
+> +++ b/arch/arm64/kvm/mmu.c
+> @@ -1871,6 +1871,16 @@ static int protected_pkvm_mem_abort(const struct kvm_s2_fault_desc *s2fd)
+>  	ret = pin_user_pages(s2fd->hva, 1, flags, &s2vi.page);
+>  	mmap_read_unlock(mm);
+>  
+> +	if (ret == -ENOMEM) {
+> +		/*
+> +		 * GUP can't migrate a folio for a long-term pin while another
+> +		 * vCPU is in pin_user_pages() on it, so keep the others out.
+> +		 */
+> +		mmap_write_lock(mm);
+> +		ret = pin_user_pages(s2fd->hva, 1, flags, &s2vi.page);
+> +		mmap_write_unlock(mm);
+> +	}
 > +
-> +	pkvm_guest_init();
-> +	GUEST_ASSERT_EQ(guest_enable_sve(), guest_expected_vl);
-> +
-> +	asm volatile(".arch_extension sve\n"
-> +		     "ptrue	p0.b\n"		/* all-true, spans the VL */
-> +		     "pfalse	p4.b\n"
-> +		     "setffr\n"
-> +		     ::: "p0", "p4", "memory");
-> +
-> +	/* EL2 saves the guest's SVE state at the exit and restores it at its n=
-ext SVE use. */
-> +	GUEST_SYNC(0);
-> +
-> +	asm volatile(".arch_extension sve\n"
-> +		     "cntp	%[p], p0, p0.b\n"	/* =3D=3D VL bytes if the all-true mask h=
-eld */
-> +		     "cntp	%[np], p0, p4.b\n"	/* =3D=3D 0 if the all-false mask held */
-> +		     "rdffr	p1.b\n"
-> +		     "cntp	%[f], p0, p1.b\n"	/* =3D=3D VL bytes if FFR held */
-> +		     : [p] "=3Dr"(p_ok), [np] "=3Dr"(np_ok), [f] "=3Dr"(ffr_ok)
-> +		     :: "p0", "p1");
-
-[Severity: Low]
-Can GUEST_SYNC(0) clobber p0, p4, or FFR between the two asm blocks when
-the selftest is built with SVE code generation enabled?
-
-Under AAPCS64, SVE predicate registers and FFR are caller-saved across C
-calls.  GUEST_SYNC(0) calls ucall() -> ucall_alloc() -> memset(), and
-Makefile.kvm builds with -O2 and EXTRA_CFLAGS without disabling SVE.
-
-With an SVE-enabled toolchain (such as armv9-a or -march=3Dnative),
-auto-vectorization of memset() can overwrite p0 before the second asm
-block runs and cause spurious assertion failures.  Using an MMIO store
-inside a single asm block, as guest_sve_migrate() does, avoids this.
-
-Also, the second asm block lists p0 as a clobber even though it only
-reads p0 and writes p1.
-
-[ ... ]
-
-> +/* A predicate is VL / 8 bytes. */
-> +static void fill_sve_in(int iter, u64 vl)
-> +{
-> +	u64 *z =3D (u64 *)z_in, *p =3D (u64 *)p_in;
-> +	int i;
-> +
-> +	/* Different in every word and on every exit. */
-> +	for (i =3D 0; i < 32 * vl / sizeof(u64); i++)
-> +		z[i] =3D 0x0101010101010101UL * (i + 1) ^ (u64)iter << 40;
-> +	for (i =3D 0; i < 16 * vl / 8 / sizeof(u64); i++)
-> +		p[i] =3D ~z[i];
-> +
-> +	/* WRFFR requires a run of active elements from the first, or FFR is UN=
-PREDICTABLE. */
-> +	memset(ffr_in, 0, sizeof(ffr_in));
-> +	for (i =3D 0; i <=3D iter % vl; i++)
-> +		ffr_in[i / 8] |=3D BIT(i % 8);
-> +}
-
-[Severity: Medium]
-Does fill_sve_in() leave the upper bytes of ffr_in permanently zero
-whenever vl exceeds 32 bytes?
-
-guest_sve_migrate() loops iter from 0 to NR_MIGRATIONS - 1 (31), so
-iter % vl never exceeds 31 and ffr_in[4 .. vl / 8 - 1] stay zero on
-every migration at 512-bit, 1024-bit, or 2048-bit SVE vector lengths.
-
-Because check_sve_out() then only compares those upper bytes against
-zero, EL2 truncating or zeroing upper FFR state across host CPU
-migrations would pass silently.  Scaling the active bit run across the
-full vl within NR_MIGRATIONS iterations would cover all of FFR.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210083513.2257=
-593-1-fuad.tabba@linux.dev?part=3D17
+>  	if (ret == -EHWPOISON) {
+>  		kvm_send_hwpoison_signal(s2fd->hva, PAGE_SHIFT);
+>  		ret = 0;
+> 
+> base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
+> -- 
+> 2.47.3
+> 
