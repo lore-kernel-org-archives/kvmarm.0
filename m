@@ -1,72 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796909150;
-	b=oF4kdtX0O9gjeg8NqZFxa17pVF79C7LhtN6uR2glqzK6qIoZzpsjky9nJ6UJbeA0EdK2
-	 4cKjV/p8ZWgP49RXpI4VXhJ8qjJVo/pkMYJdV2ByNebZYTcvu9Tj5rX/HOhlvAAtWj05s
-	 4jwVAAFSGY8mbKUWzjU6POKAg5Wv5xAg4hBnaPQmm3M61OAZj/ezqP2t670JoO6WLzYp4
-	 B6D6dqg/KaDIg01TyzUP3I9FMpFiIruOc1etr+DC9dhh8iXrp3LjbIX7PIBIfUImLavDl
-	 qcUO6+PRtmdtdbrq5SwLTfMaPeGhnzSnQ3BhHz6qNIMafwXbzCc31m/iM+jmQSGPuFg==
+	t=1796909196;
+	b=wmWEtvoUrdZv0H9STGEr1E10iXMQDYKlTIaAHQ49GF+7o6rAacVFzdGMvJoH6vu9T/Vw
+	 TqTxxrk7+WlNmi3zKJLseLEGd94dZxysipvC1pqT0MD7Wt10BrUJKACeMdYC8tsKs1GKu
+	 zwysIOimJtTUL90fg0bnPLPd7rymkniaV1cLbJBhLHapQeOkUKHfJ3aA1QYHtIT9XujiY
+	 NFZZVdMmChMoeqdf3n2R3trkNOMVVSoFxQlYlIGaLLR+RpCPLyHD3D3GMhl9KNIZ+3XMm
+	 WBSOcFtUg72AYdqVj6+oeRKG1qnmwN6faeFxpHOAHQXQ1HPp9MWe92cyipkrge7VFMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796909150;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796909196;
 	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
 	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
 	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
 	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=KqXYQLWGO7bYTzNmOsqZK6WfaYIQoATYQ7NIz7W3b3g=;
-	b=peRez4fV6CzReyGwEWlnM2GQ03t0WZHUtqbirVoRtzmixMyEioTaSljFG6TzaN0+Rr9r
-	 Kj0a18A9jBP1L+VeXrJuSggs1fk6cS+ezYvy50SiwgDpXFLq93kxCrKWIYuDJjL2BtsN7
-	 H4H/OL7R9R4/rmnn0N2Kxp2X+TmfJydOPTsWaLYa4Ei5r/rig6inQfnOB31fqhdnGjQr+
-	 CApWL8mwaWKP1NC8Jc6S3VgP/FQhtBY/5KLaBW1X1M/P2yGA46OwDIlvpMIpLw4LTHvRE
-	 EK3h5JuWwaiNnsevea5jZzOqHLm1AH72mjMiMj/QOQ29HJgRUcIRdezMhUvgC1N3Hgg==
+	bh=TkWV9ZBiL4ZzznXOfDM/KbhEEZgxF1ZFm0eQC8N5ab4=;
+	b=J+RhSWlfJ9YRIWI3j0olAwa3LV14DfpYjeFKJXdNIWGx873Wmnz3ByJgztI2OroAjgt6
+	 Jzli7iYQSv6wsPqatkMqjfFJ0k4gxjWwmen5JtsaIF9tGkLfOhoTYANGVyoSTQtLXuLIf
+	 /Z4301NPZyoPzrmY0s0iIPQmyyHRXw3nENPJKiG/YIH0ba4VhdCkjjEQTzttUb+N7XgIt
+	 +50EGWeU6NTGsfMfcr8zHSKpS9YLOxUYuRJTaeVPZULHh413JZL1nfoW6ea3efCmuMEUG
+	 6PBbVnzXIvLySU4CXTA38aeTDkwIDRoy8jSO+EZVXcl9ZevSMH42iwR73p7WcbasVbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M+4obVoT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AJPfELbZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D9DB606A31D;
-	Thu, 10 Dec 2026 13:25:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFA23606A31D;
+	Thu, 10 Dec 2026 13:26:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M+4obVoT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 70C2B1F00A04;
-	Thu, 10 Dec 2026 13:25:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AJPfELbZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E422C1F00936;
+	Thu, 10 Dec 2026 13:26:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796909150;
-	bh=KqXYQLWGO7bYTzNmOsqZK6WfaYIQoATYQ7NIz7W3b3g=;
+	s=k20260515; t=1796909196;
+	bh=TkWV9ZBiL4ZzznXOfDM/KbhEEZgxF1ZFm0eQC8N5ab4=;
 	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=M+4obVoTC4tkXiNA6tAVM1ouDOQxbequvGqyNYbKgnNeGtnMKkDmyvvj0b32xudOl
-	 5Ax907me/IYi6gHO2UV8Ic2xOFSvfZ/k6CDDPtBFvCCKj3FlNQntjT1s/Cq8RToOsD
-	 E2DDrlit7KNdnigLKSNiq0m3WaG4v/vwMgwVorsQNa9Hbi12oUWvHn8ZXMKov/xgiP
-	 H+iZbOwndRlBuRSOiGkJcsJPbUWDk18NvyHZ66aDTpjUZ+Y/DbekSA8wdbZhgdnePO
-	 Ow9Dg+rubrYoZIwVIzg2293RvWbivHc4fMUdalSOfs+vZ8vwE+pHUtDztUOnTp/848
-	 DewDFxz/40TLw==
+	b=AJPfELbZK1BVimFWbcz2qLZBS28r6lFS4qcJNRET/YFrYDzAHc/Wd4Rj5BvGPe618
+	 q2kK5yNFayDiN/t7CE7wfsnMWhZOLgUJaGEJiBlpiXtVr1giR3A9jJJ4oKGA0CPR4H
+	 YX9FOCOALUmorSFe6yU/cgA1KOAHR8HBxo+F0ZW/WpzEEdlIZ+rS1xjFPyrA3eJBxk
+	 KDKj83Kpb3+e4XmFFHsoPjofwD372rNEb08KzDFc7ldZjZM6HjJ1wuMTSCjVIpgSzx
+	 hS6XdmNa2QzNcktoIdYpK4e1EKa2j9QuewURPHQ654ZhDoJFGdCr440WoYBloJrO7g
+	 pfhaQhUlNv57w==
 Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfauth.ams.internal (Postfix) with ESMTP id B287B1980058;
-	Thu, 10 Dec 2026 08:25:47 -0500 (EST)
+	by mailfauth.ams.internal (Postfix) with ESMTP id 58C85198004A;
+	Thu, 10 Dec 2026 08:26:34 -0500 (EST)
 Received: from ams-imap-03 ([10.64.2.23])
-  by ams-compute-02.internal (MEProxy); Thu, 10 Dec 2026 08:25:47 -0500
-X-ME-Sender: <xms:Wqgaa5Kt0OCVX_V0SQJuzvxcqBwTsIPncsJHHb18lfiSEPsUHhnobA>
-    <xme:Wqgaa__m8a6AJM1srnnxUqav2XbQ-HrQqUfzHT4J888GmmVnijROgG2VxLc6svlrj
-    4I9kF4BlphR34zKI_iri512tuLw9Thjy8MWAAjwhYr1AS5gX2hUG6xE>
-X-ME-Proxy-Cause: dmFkZTFefvYbyWnmHq++WOssD1d6V2yD6Tz41tJF6fZfcsr5e3xwzxRMQVZKiaW7fCddyg
-    LFPI8RUwsOfbMvjvU+oao6pFOFDPkWA59pV5aKryVSOQsIKgqDtF2hEE1K643zj0ZTZOZS
-    7l/j/44cOP+FuoRmpk1f6EDJ1mN5wmpbjVJUw9ZRrPGoj017id/XE0jesbNo4hUchhYynP
-    7oLamkcDa93nKwyIQ9WUfzDnWkPxGOjvmK0zWsR3RyxdE8LNPUgQ6G92NWHMng3GpSOvWm
-    n/DgcYtOGE8JlWHsbUx8n6VIzNgn/PXCNqb0574POEBDx/QmWNTFyuHRbO3MX6Ko73k9WM
-    KIHkcsQAmdVg6LWOE+ZNrwDWWaEem5x9tlwMeHXuRAqtWex60M2YVL4OGpd4lLzuDFhdR3
-    YfVws/AFCBeByXX5zSzRXCaHM1ZA7IA8N9oS+n2QQlYAkL00DhXjqzepbGLv43USWcsVJX
-    j/TnSDYBJ/rHT8KldAn2jBCnufhqPbV7cDB9sDwdKFoXF8Q4SwnxOAsXXazPzs7VbtWXXC
-    f83gbnUVsX2xkc5hBNvK8hOVENzPbZ+ev5hEq6pZIznyKnoabg4donkqNOxPB9SrM0W6Bl
-    CVNQTAcj3mGj6eUMEMTiIaEGUHUypFtkErKWNrpSvDL9RfpzuaC9W6d1agaw
-X-ME-Proxy: <xmx:W6gaa1e48-_yNhMKhCDNttz-HW6Y0Qv5MhffOAbzo7k6CduE3ShWMw>
-    <xmx:W6gaa9PEgPk7W5H8KPCAA5WQdeOf4MDOvWWNy5EOdjiTeOn9oAaocQ>
-    <xmx:W6gaa1Lua4ERI0kFRUjqLw6r1i_1VcpiUSe5Q94gsxBTK5KCDFjt9g>
-    <xmx:W6gaa9IiYsMjzfXLyZtJ1z0AV_P9GlLNZQbmbpEC_OFokhsdHa1k8w>
-    <xmx:W6gaa_7PbBRDIZJwlyGB1FIJE_teGunhrUJhGvMcQEZexCWlwH8FpytW>
+  by ams-compute-02.internal (MEProxy); Thu, 10 Dec 2026 08:26:34 -0500
+X-ME-Sender: <xms:iKgaa90N_0gWKII7AgWfxyMrIZLy7UUY0IEEJcJo2qvIbyuOsEMAlA>
+    <xme:iKgaa-5IWIR0Z5LuKkvMIi-11SlQzSR--boxVGvFk0nVnclK_hhMrA-XBNDIVWtHW
+    e-2L949trxR9DXoRrmB3D9U3BIaUiBTY-oXX7XL1ZlJWErUSEePkZ4Z>
+X-ME-Proxy-Cause: dmFkZTFh7/Ew13LFIxP83f8ajyQvH4gNR9Ade/zSA3fv340VVpEMYeIqtB7crr30yL+0Zm
+    4HmHnYc2m2DoDkN5WcxtIG/K1yblqC/O+xirlC1ZWL/zL0zyUPEHRpHk6zGNfnPPfj7485
+    rqN+00oruEXYf0xNtrPbgmhOtDxuDuMER3IDiZRzuFwJZY6C0PtPGRdSFmr04j9KtQ3bXI
+    pa7TU/XPFQvpmNgYDZozNkiqy3uP2usedZIqr4eXPdS7n9g/2ufb+MLyKPuY5qMHw47eVH
+    8Qmag2yT5QkbQoHIOyFS/bhwwpRjnnp0iuQKcp+cNr3FK/zYts1hEDThSjt1H4//wQYTIm
+    vf4y8Cedr6eJAwmlToY6+ohnx1wbLZqLqH0593i9oLfgPuWdazpcnsLGqSYp5LXJHuKnCV
+    g0o04aTgec03cgyOQ7nwwBOl7Y09oQ6ywFvG2JmtbPhFWprBriBUPFhhT03o4sKlc/DE79
+    RdZe+IIAbHPixud9FU7NBkzmglRIAElDX4R2PvrrrK2LVeqr2q1i8DvrTaVH/0UlfXjdoZ
+    Oquw/y/uDfWuIC9gAq59+A7wLJP4xcS6uFvKh+fGAxB20esZhe1hoKrnzDTq4NC9GQoxEW
+    FH7gqXIsGuNd8pWeKHxCz0uTpFKExK3H9S8zKTaPB4ei8zSwd58M874mCdow
+X-ME-Proxy: <xmx:iqgaa5JgAzbFpr2Dz6HDGDnNK1Kb0AoyL9QnZERG_P98R5M4kqUaXw>
+    <xmx:iqgaa_JntB_M1qishqfDjqMD5E5rgm828fznw_muz0St0EdJtFfEVA>
+    <xmx:iqgaa4U8imwy8KTicREgmnmHKQx2bwNUhUhrUNN0jzuUbYPHv7OZjA>
+    <xmx:iqgaa4lAj2qvRL5EjQIYQeKu771f30jC7lkTLGChjZAK1lKxiN0xhw>
+    <xmx:iqgaa-ngCOI_pZkDvVPYDqH9ecnVtnI6MB4CkkqKe3gYOdqqKtUjiBAW>
 Feedback-ID: i36794607:Fastmail
 Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 1677832A009E; Thu, 10 Dec 2026 08:25:46 -0500 (EST)
+	id 7A24832A009C; Thu, 10 Dec 2026 08:26:32 -0500 (EST)
 X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
@@ -77,57 +77,112 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AHHpVWGqbINc
-Date: Thu, 10 Dec 2026 14:25:05 +0100
+X-ThreadId: AynYxqJdoONg
+Date: Thu, 10 Dec 2026 14:26:12 +0100
 From: "Arnd Bergmann" <arnd@kernel.org>
 To: sashiko-reviews@lists.linux.dev
 Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org,
  "Oliver Upton" <oupton@kernel.org>, "Marc Zyngier" <maz@kernel.org>,
  "Catalin Marinas" <catalin.marinas@arm.com>,
  linux-arm-kernel@lists.infradead.org
-Message-Id: <c74729fb-5a15-49bc-8918-0b105b88b8d2@app.fastmail.com>
-In-Reply-To: <sashiko-outbox-247532@kernel.org>
+Message-Id: <626b5fa7-0189-4bbf-acbc-c4e4dcdeac66@app.fastmail.com>
+In-Reply-To: <sashiko-outbox-247564@kernel.org>
 References: <20261203095703.655796-1-arnd@kernel.org>
- <20261203095703.655796-5-arnd@kernel.org> <sashiko-outbox-247532@kernel.org>
-Subject: Re: [PATCH v3 4/4] kselftest/arm64: Add HWCAP test for FEAT_LS64_ACCDATA
+ <20261203095703.655796-4-arnd@kernel.org> <sashiko-outbox-247564@kernel.org>
+Subject: Re: [PATCH v3 3/4] arm64: add HWCAP3_LS64_ACCDATA
 Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 3, 2026, at 11:14, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-(64);
->> +
->> +	/*
->> +	 * Like LS64, LS64_ACCDATA requires both the feature to be
->> +	 * available in hardware, and the address to be on a device
->> +	 * capable of the transaction.
->> +	 * In addition, the device driver that has mapped the device
->> +	 * must have created a PASID that can be used as ACCDATA.
->> +	 *
->> +	 * For testing the ABI, check only that st64bv0 on a user
->> +	 * address gives the expected SIGBUS error when the instruction
->> +	 * is not enabled for this thread. If it was enabled, the
->> +	 * error status would be reported in 'st' instead of a signal,
->> +	 * but that can only be tested if a PASID is set for this thread.
->> +	 */
->> +	ign.sa_sigaction = ignore_signal;
->> +	ign.sa_flags = SA_SIGINFO | SA_RESTART;
->> +	sigemptyset(&ign.sa_mask);
->> +	sigaction(SIGBUS, &ign, &old);
+On Thu, Dec 3, 2026, at 11:19, sashiko-bot@kernel.org wrote:
+
+>>  
+>> +HWCAP3_LS64_ACCDATA
+>> +    Functionality implied by ID_AA64ISAR1_EL1.LS64 >= 0b0011.
+>> +    Note that the function of instruction st64bv0 requires support
+>> +    by CPU, system and target (device) memory location and a matching
+>> +    device driver.  HWCAP3_LS64_ACCDATA implies the support of CPU only.
+>> +    The kernel uses ACCDATA_EL1 to supply the Process Address Space ID
+>> +    (PASID) of the calling process. The CPU replaces bits [31:0] of the
+>> +    64-byte store data with this value. st64bv0 can only be used after
 >
 > [Severity: Low]
-> Does ls64_accdata_sigill() actually verify that SIGBUS with BUS_OBJERR is
-> delivered?
+> This rests on an arm64 architectural detail that could not be confirmed
+> from the kernel source: does st64bv0 transmit ACCDATA_EL1[31:0] as
+> separate transaction metadata alongside the 64-byte store payload rather
+> than overwriting bits [31:0] of the 64-byte store data?
+>
+> If so, this documentation would mislead userspace about how to lay out
+> its 64-byte st64bv0 work descriptors.
+>> +    a device driver has bound the process address space to a device that
+>> +    supports this instruction.  Any other I/O access raises SIGBUS with
+>> +    si_code == BUS_OBJERR.
+>
+> [Severity: Low]
+> Does this overstate when SIGBUS with si_code == BUS_OBJERR is raised?
+>
+> Only trapped st64bv0 instructions inject SIGBUS/BUS_OBJERR in
+> do_el0_other(), not general I/O accesses.
+> Furthermore, once
+> try_enable_st64bv0() sets SCTLR_EL1_EnAS0 for a thread, it is not
+> cleared on iommu_sva_unbind_device(), so later st64bv0 accesses by that
+> thread to unbound or unsupported mappings no longer trap to
+> do_el0_other() and are not guaranteed to raise SIGBUS.
+> Also, ID_AA64ISAR1_EL1.LS64 >= 0b0011 is the only entry in this file
+> using >= instead of the idreg.field == val convention described in
+> Section 2.
 
-It does not.
+I rewrote this bit now:
 
-> If a kernel bug left SCTLR_EL1.EnAS0 enabled for threads without a PASID,
-> st64bv0 would execute without raising SIGILL or SIGBUS and the test would
-> silently pass.  Either verify SIGBUS with BUS_OBJERR when
-> HWCAP3_LS64_ACCDATA is set, or update the comment to state that only the
-> absence of SIGILL is checked.
+HWCAP3_LS64_ACCDATA
+    Functionality implied by ID_AA64ISAR1_EL1.LS64 == 0b0011.
+    Note that the function of instruction st64bv0 requires support
+    by CPU, system and target (device) memory location and a matching
+    device driver.  HWCAP3_LS64_ACCDATA implies only the support in
+    CPU and the kernel.
+    If HWCAP3_LS64_ACCDATA is available but the current task
+    has never mmapped an corresponding device, st64bv0 signals
+    SIGBUS instead of writing the status to the result register.
 
-I have updated the comment to match the code.
+>> diff --git a/arch/arm64/kernel/cpufeature.c b/arch/arm64/kernel/cpufeature.c
+>> index 866385b490eb7..8f874e344e52d 100644
+>> --- a/arch/arm64/kernel/cpufeature.c
+>> +++ b/arch/arm64/kernel/cpufeature.c
+>> @@ -3223,6 +3223,7 @@ static const struct arm64_cpu_capabilities arm64_elf_hwcaps[] = {
+>>  	HWCAP_CAP(ID_AA64ISAR1_EL1, DGH, IMP, CAP_HWCAP, KERNEL_HWCAP_DGH),
+>>  	HWCAP_CAP(ID_AA64ISAR1_EL1, I8MM, IMP, CAP_HWCAP, KERNEL_HWCAP_I8MM),
+>>  	HWCAP_CAP(ID_AA64ISAR1_EL1, LS64, LS64, CAP_HWCAP, KERNEL_HWCAP_LS64),
+>> +	HWCAP_CAP(ID_AA64ISAR1_EL1, LS64, LS64_ACCDATA, CAP_HWCAP, KERNEL_HWCAP_LS64_ACCDATA),
+>
+> [Severity: Medium]
+> As reported by Catalin Marinas on v2 [1], should this entry and
+> system_supports_ls64_accdata() be gated on CONFIG_ARM64_LS64_ACCDATA?
+>
+> With CONFIG_IOMMU_SVA=y and CONFIG_ARM64_LS64_ACCDATA=n, in-tree SVA
+> drivers such as uacce still bind via iommu_sva_bind_device() without
+> checking CONFIG_ARM64_LS64_ACCDATA, while userspace sees
+> HWCAP3_LS64_ACCDATA set with no way to tell that kernel ACCDATA_EL1
+> support is compiled out.  Issuing st64bv0 then unconditionally fails
+> with SIGBUS (BUS_OBJERR) in try_enable_st64bv0().
+>
+> Guarding both the arm64_elf_hwcaps[] entry with #ifdef
+> CONFIG_ARM64_LS64_ACCDATA and system_supports_ls64_accdata() with
+> IS_ENABLED(CONFIG_ARM64_LS64_ACCDATA) would match the other
+> Kconfig-gated EL0 features in this table.
+
+I have gone back and forth on this a few times now in order to
+get to the most consistent way. The next version will be:
+
+- enable HWCAP if both CPU and kernel support the feature
+- if HWCAP is disabled, always produce SIGILL for st64bv0
+- if HWCAP is enabled but PASID is not enabled for this task,
+  produce SIGBUS
+- if HWCAP and PASID are both functional, st64bv0 does not
+  trap but return a status code to indicate whether it worked.
+
+> [Severity: Critical]
+> Once userspace discovers HWCAP3_LS64_ACCDATA and executes st64bv0, can
+> ls64_accdata_thread_switch() dereference a NULL next->mm on task exit?
+
+Addressed in patch 2.
 
      Arnd
