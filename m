@@ -1,56 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796939144;
-	b=j86uQTKZ6w/MueVPclvBqdXs35zMelfliobzYFEyKDPiz/7W3Oq0/ko7BtkMgnV35lmL
-	 6M/DCYxeRy2rLADvwNVL+izV1OZ0fDfP1pBcPczEDBF8tfFPbk5N4A0XRiHN8QPu4enxf
-	 ffHoxG8qCA9b3XHB8nb7EkB+ckcTzCIpC/7bf/snYqaxPsubsx638/wKxysomRPaEPUgw
-	 qlFq7JSgsQl6wbGBD9fsQpG3B35l3uFdEQJ1R6t4otEjr9uK15BIW9ih/c86MQfJmGBDA
-	 pzAT8hziGUhif9Wjiz6mjcKNUINzj5HPr2ecZ2QiA2VKMN4pbqgDhoSXEG7Zb4Jr2YA==
+	t=1796942981;
+	b=YYVYjJNJv6cz7Yxzn9e88HgsVILiuqeFqPaieFuL6+5juiSbRCg0BnooL/Y4mIAMUFGx
+	 Fepz0gorQRdvma3m2NT21ce0NhW4+aGH2shDUTqDXy8QL3fjpGKowGdZvubQ0iCSBpD1Z
+	 Bd0OSz5CX+l8xEFMQUQgLQQESEikV98MONdDNTWC0tOUm5fJELXyvzw+k7PDimnODwsty
+	 TYUSeDtiCVo5kuzKeOlyRAwkvuFxH4g/fsphn9bbjcYHYa62PqcAo4wJdjNfJxDcSgDv/
+	 /K2NERa7lXX34BRHaii43NE7AGwHpZv8b5Zom6PCTHYuTPPfXb+4z/BeXaG6Wxw73dQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796939144;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:To:Cc:
-	 X-Mailer;
-	bh=SswdvTodPwRyIxhQj1u3BZK7M4RFKH7sIhC9dQL2yF0=;
-	b=W0UcMiZj3bEo5alcIZ7Q7sFroHDZF6rsGaxxAXtq0UikP4rposg9P9hrr/ONw4hp95im
-	 0EU/I9+QeK+nFZzBtKcLNf74LbzlMIgE3Gif+II5GBwhH7fszc1otEHJDYbqD5hQTBtdS
-	 HgbHvX5Yg/rLtGIUH0Pb704Wq4OwbqcIXw6c6R4vLEYtwzA+qKg0G0EagAnFlW7lZH2sR
-	 jm2Y8GjUaS4coVYB00ahgKkF5MeOZy6apZoMxMO/XQKW+uOdgqdYynCDGgEbml12QR7eA
-	 /cOGkhxbclRZBS6I9W2U+RVa8+JwLlyJj1vcvqO9AO8V3BIXXdUdfJE04PGAmrMhkZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942981;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=J5J1TobB2RLRJo8/RmdUZSIhz0Q5rV0Lwvvmq+1krA4=;
+	b=CKx0NJXUooKzNhpXEvuYtQpetfHjS7nRyudlGI0WpaoiQ/ng81t15KudNb6+mNRf7nDg
+	 tJjkynmTvkprI9MibQ6NuegUz6CPXVzj3rt5TKz7PSQmpm9j4fRdxmlG1ekT3gIykrXw9
+	 2i7jo2g3KCAs6Gzs6btOZhLoU4DeaIxVNDVVzAFH6zJ5bK5yv/E8mvngrdXshv8/BhcZo
+	 XpobjZ5T+xA3P6n6QEtL9+Ep0FSbZeIN9NqGynfCpZWvmgQ2Dco9X5a0NIOXQZMPrjVdL
+	 pUe+fDn4ArtxYdKNF6rWoQYr0RU8KMqNTlMlFxD6qtqge/0WieVWnKSsx9WZBsoJ+pg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=bNUeTCxL;
-	arc=none smtp.remote-ip=95.215.58.180
-Received: from mta1.migadu.com (out-180.mta1.migadu.com [95.215.58.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76209606A335
-	for <kvmarm@lists.linux.dev>; Thu, 10 Dec 2026 21:45:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76209606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=WoT0G4KX;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 162D6606A31A;
+	Thu, 10 Dec 2026 22:49:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 162D6606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=bNUeTCxL
-X-Envelope-To: kvmarm@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=KAROT+RjNSNi6BaZluoAfHdszz8ODeiHYf+q5ttjN70=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796939141; v=1; x=1797543941;
- b=bNUeTCxLEHn2ct2BLLGlXsiqji4p7JXKlY3n0umu2wN+eiAlSUEYLfSaLbk/EmDQ59exZyjN
- bQ1r6th6tjDRO9TMI0mYzuAR8+hd6gKh1YNT+fgurToZGePllWr4qE0mt3zUYr3UtArkMukMkln
- 0JpMMLdO0qFWqIwR7CMsaLLc=
-X-Envelope-To: kvmarm@lists.linux.dev
-Received: by mta10.migadu.com with ESMTPS id 813392ceb43dd5b7;
-	Thu, 10 Dec 2026 21:45:38 +0000
-X-Mizu-Trace-ID: 813392ceb43dd5b7
-X-Migadu-Flow: FLOW_OUT
-From: Atish Patra <atish.patra@linux.dev>
-Date: Thu, 10 Dec 2026 13:45:29 -0800
-Subject: [PATCH v2] KVM: arm64: Skip deferred TLB invalidation for empty
- unmaps
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=WoT0G4KX
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id E4EC41476;
+	Thu, 10 Dec 2026 14:49:32 -0800 (PST)
+Received: from [10.57.33.139] (unknown [10.57.33.139])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id B80F13F86F;
+	Thu, 10 Dec 2026 14:49:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796942975; bh=Ng49FiZqLNHO4ixl+OWNvPjq73SxLikytSQjjwNiSkk=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=WoT0G4KXQt9D/VsWPjlisLSlhz/60y9/RJgaY4sURcOwfkyyD2/LcIASTxdiqizlf
+	 BaH6q8IJ6Gi9XvrAyzJlHph/8RJrsnvan6CXjhP1VODP5evcjq019ojGPnE617IJfX
+	 aN5FmieQnwKNC9HIWaz3cxnpy0Qa5u81TzLcLs5c=
+Message-ID: <71304401-8597-4fbf-9617-88a693eb695c@arm.com>
+Date: Thu, 10 Dec 2026 22:49:33 +0000
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -60,146 +53,135 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7 11/11] KVM: arm64: CCA: Add Realm stage-2 MMU
+ operations
+Content-Language: en-GB
+To: sashiko-reviews@lists.linux.dev, Steven Price <steven.price@arm.com>,
+ kvm@vger.kernel.org, kvmarm@lists.linux.dev
+Cc: Oliver Upton <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>
+References: <20261210110722.31693-1-steven.price@arm.com>
+ <20261210110722.31693-12-steven.price@arm.com>
+ <sashiko-outbox-260938@kernel.org>
+From: Suzuki K Poulose <suzuki.poulose@arm.com>
+In-Reply-To: <sashiko-outbox-260938@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-kvm-arm64-s2-empty-unmap-tlbi-v2-1-ff10d6b582f3@meta.com>
-X-B4-Tracking: v=1; b=H4sIAHgdG2sC/4XNQQ6CMBCF4auQrh3TjkDAFfcwLEoZZKIF0tZGQ
- ri7lbh3+b/F9zbhyTF5cc024Siy53lKgadMmFFPdwLuUwuUWCqUNTyiBe1smYNHILuEFV6T1Qu
- EZ8dQVigHY6TESyGSsTga+H34tzb1yD7Mbj3uovquP1nJP3JUoKDoTEWmxqHPqbEU9NnMVrT7v
- n8AzUroVMkAAAA=
-To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, 
- Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
- Steffen Eiden <seiden@linux.ibm.com>, 
- Suzuki K Poulose <suzuki.poulose@arm.com>, 
- Zenghui Yu <yuzenghui@huawei.com>, 
- Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
- Mark Rutland <mark.rutland@arm.com>, 
- Raghavendra Rao Ananta <rananta@google.com>, 
- Atish Patra <atish.patra@linux.dev>
-Cc: linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, 
- Atish Patra <atishp@meta.com>, stable@vger.kernel.org
-X-Mailer: b4 0.13.0
 
-From: Atish Patra <atishp@meta.com>
+On 10/12/2026 11:45, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [High] KVM: arm64: realm_map_protected() concurrent fault race leaks
+>    page ref
+> - [Medium] KVM: arm64: realm_unmap_private_range() skips get_page() on
+>    undelegate error
+> --
+> 
+> commit 6497ff20a6340b9e03e2d4cc381d914be28d90be
+> Author: Suzuki K Poulose <suzuki.poulose@arm.com>
+> 
+> KVM: arm64: CCA: Add Realm stage-2 MMU operations
+> 
+> This commit wires up the Realm stage-2 MMU callbacks in realm_vm_s2_ops
+> and registers them for VM_REALM, routing stage-2 faults, unmaps, and
+> destruction through the Realm helpers.
+> 
+>> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
+>> index 14ffbbaecad4c..2659dfaaf1393 100644
+>> --- a/arch/arm64/kvm/mmu.c
+>> +++ b/arch/arm64/kvm/mmu.c
+> 
+> [ ... ]
+> 
+>> @@ -353,6 +366,15 @@ static void no_stage2_unmap_range(struct kvm_s2_mmu *mmu,
+>>   {
+>>   }
+>>   
+>> +static void realm_stage2_unmap_range(struct kvm_s2_mmu *mmu,
+>> +				     phys_addr_t start, u64 size, bool may_block,
+>> +				     enum kvm_gfn_range_filter filter)
+>> +{
+>> +	struct kvm *kvm = kvm_s2_mmu_to_kvm(mmu);
+>> +
+>> +	kvm_realm_unmap_range_filter(kvm, start, size, may_block, filter);
+>> +}
+> 
+> [Severity: Medium]
+> Can realm_stage2_unmap_range() return still-delegated pages to the host
+> allocator when undelegation fails?
+> 
+> arch/arm64/kvm/rmi.c:realm_unmap_private_range() {
+> 	...
+> 	switch (RMI_RESULT_STATUS(ret)) {
+> 	case RMI_SUCCESS:
+> 		ret = undelegate_range_desc(out_range);
+> 		WARN_ON(ret);
+> 		break;
+> 	...
+> }
+> 
+> Unlike realm_map_protected(), this only warns on a failed undelegation
+> instead of pinning the affected range with get_page().  Because
+> realm_stage2_unmap_range() returns void, callers such as
+> kvm_gmem_punch_hole() immediately proceed to
+> truncate_inode_pages_range() and free pages that remain owned by the
+> RMM, risking a host crash when normal-world code later accesses them.
+> 
+> [ ... ]
+> 
+>> @@ -3359,6 +3396,16 @@ static const struct kvm_vm_s2_ops kvm_default_vm_s2_ops = {
+>>   	.vm_mem_abort			= kvm_vm_mem_abort,
+>>   };
+>>   
+>> +static const struct kvm_vm_s2_ops realm_vm_s2_ops = {
+>> +	.vm_stage2_destroy		= realm_stage2_destroy,
+>> +	.vm_flush_remote_tlbs		= realm_flush_remote_tlbs,
+>> +	.vm_flush_remote_tlbs_range	= realm_flush_remote_tlbs_range,
+>> +	.vm_age_gfn			= no_age_gfn,
+>> +	.vm_test_age_gfn		= no_age_gfn,
+>> +	.vm_stage2_unmap_range		= realm_stage2_unmap_range,
+>> +	.vm_mem_abort			= realm_mem_abort,
+>> +};
+> 
+> [Severity: High]
+> Can a concurrent private stage-2 fault across two vCPUs leak a
+> guest_memfd page reference and abort KVM_RUN with -ENXIO?
+> 
+> vCPU0                             vCPU1
+> realm_gmem_abort()                realm_gmem_abort()
+>    kvm_gmem_get_pfn() -> phys        kvm_gmem_get_pfn() -> phys
+>    kvm_fault_lock(kvm)
+>    realm_map_protected()
+>      rmi_delegate_range(phys)
+>      rmi_rtt_data_map(ipa, phys)
+>    kvm_fault_unlock(kvm)
+>                                      kvm_fault_lock(kvm)
+>                                      realm_map_protected()
+>                                        rmi_delegate_range(phys) -> fails
+>                                        rmi_rtt_data_map() -> -ENXIO
+>                                        err_undelegate:
+>                                          rmi_undelegate_range(phys)
+>                                            <-- fails, WARN_ON + get_page()
+> 
+> Mapping a page does not increment mmu_invalidate_seq, so vCPU1 passes
+> mmu_invalidate_retry() and calls arch/arm64/kvm/rmi.c:realm_map_protected()
+> for the same ipa and phys.  When rmi_delegate_range() fails with
+> delegated_phys == phys, realm_map_protected() sets map_size = PAGE_SIZE
+> without recording that it delegated nothing.  rmi_rtt_data_map() then
+> fails on the already-mapped entry and jumps to err_undelegate, where
 
-Since commit 7657ea920c54 ("KVM: arm64: Use TLBI range-based instructions
-for unmap"), kvm_pgtable_stage2_unmap() on CPUs with FEAT_TLBIRANGE and
-stage-2 FWB defers the invalidation to one range TLBI after the walk.
-But it gets issued even if the walk did not find a valid PTE.
-Before that commit and CPUs without the above features doesn't issue
-a TLBI if PTE is not cleared.
+This is not true. rmi_rtt_data_map() must not fail if the "OAddr"
+matches what is already mapped.
 
-This is costly in the usecase where guest memory was never touched and
-has no stage-2 mapping. As unmapping still pays a broadcast TLBI and DSB.
-For example, a VMM that discards ballooned pages hits this for every page
-the guest has not used.
+Suzuki
 
-Only issue the range TLBI if the walk found a valid PTE.
-
-Here are some test results On NVIDIA Grace with this patch on
-top of 7.4-rc5+(kvmarm/next). The VMs are configured with a 6GB initial
-inflated virtio-balloon and init_on_alloc was set to zero.
-
-                 kvmarm/next   patched
-  wall time       494/517 ms    345 ms
-  VMM CPU time   1.26/1.28 s    0.76 s
-  range TLBIs          98304        68
-
-Proof of regression from 7657ea920c54:
-A separate run with smaller VM compared the same tree with the range TLBI
-deferral forced off. This restore the behavior of per-leafinvalidation only
-before that commit. I added a new synthetic test inside the VM where unmap
-invoked with MADV_DONTEED before stage2 mapping can be set.
-
-                                   kvmarm/next   no deferral   patched
-  MADV_DONTNEED, never-mapped page  1.57/1.76 us    0.40 us     0.41 us
-  6 GiB balloon inflate              410/453 ms     307 ms      273 ms
-  VMM CPU time for the inflate      1.03/1.05 s     0.60 s      0.59 s
-  range TLBIs for the inflate          98304            0           0
-
-Fixes: 7657ea920c54 ("KVM: arm64: Use TLBI range-based instructions for unmap")
-Cc: stable@vger.kernel.org
-Reviewed-by: Catalin Marinas <catalin.marinas@arm.com>
-Signed-off-by: Atish Patra <atishp@meta.com>
----
-Changes in v2:
-- Add Cc: stable and data showing the regression from 7657ea920c54.
-- Collect Reviewed-by from Catalin.
-- Link to v1: https://lore.kernel.org/r/20261210-kvm-arm64-s2-empty-unmap-tlbi-v1-1-5bc8ec92fd4e@meta.com
----
- arch/arm64/kvm/hyp/pgtable.c | 22 +++++++++++++++++-----
- 1 file changed, 17 insertions(+), 5 deletions(-)
-
-diff --git a/arch/arm64/kvm/hyp/pgtable.c b/arch/arm64/kvm/hyp/pgtable.c
-index 3ae165789ba85..45bb3247312c4 100644
---- a/arch/arm64/kvm/hyp/pgtable.c
-+++ b/arch/arm64/kvm/hyp/pgtable.c
-@@ -914,11 +914,17 @@ static bool stage2_unmap_defer_tlb_flush(struct kvm_pgtable *pgt)
- 	return system_supports_tlb_range() && cpus_have_final_cap(ARM64_HAS_STAGE2_FWB);
- }
- 
-+struct stage2_unmap_data {
-+	struct kvm_pgtable	*pgt;
-+	bool			flush_required;
-+};
-+
- static void stage2_unmap_put_pte(const struct kvm_pgtable_visit_ctx *ctx,
- 				struct kvm_s2_mmu *mmu,
- 				struct kvm_pgtable_mm_ops *mm_ops)
- {
--	struct kvm_pgtable *pgt = ctx->arg;
-+	struct stage2_unmap_data *data = ctx->arg;
-+	struct kvm_pgtable *pgt = data->pgt;
- 
- 	/*
- 	 * Clear the existing PTE, and perform break-before-make if it was
-@@ -931,7 +937,9 @@ static void stage2_unmap_put_pte(const struct kvm_pgtable_visit_ctx *ctx,
- 		if (kvm_pte_table(ctx->old, ctx->level)) {
- 			kvm_call_hyp(__kvm_tlb_flush_vmid_ipa, mmu, ctx->addr,
- 				     TLBI_TTL_UNKNOWN);
--		} else if (!stage2_unmap_defer_tlb_flush(pgt)) {
-+		} else if (stage2_unmap_defer_tlb_flush(pgt)) {
-+			data->flush_required = true;
-+		} else {
- 			kvm_call_hyp(__kvm_tlb_flush_vmid_ipa, mmu, ctx->addr,
- 				     ctx->level);
- 		}
-@@ -1178,7 +1186,8 @@ int kvm_pgtable_stage2_annotate(struct kvm_pgtable *pgt, u64 addr, u64 size,
- static int stage2_unmap_walker(const struct kvm_pgtable_visit_ctx *ctx,
- 			       enum kvm_pgtable_walk_flags visit)
- {
--	struct kvm_pgtable *pgt = ctx->arg;
-+	struct stage2_unmap_data *data = ctx->arg;
-+	struct kvm_pgtable *pgt = data->pgt;
- 	struct kvm_s2_mmu *mmu = pgt->mmu;
- 	struct kvm_pgtable_mm_ops *mm_ops = ctx->mm_ops;
- 	kvm_pte_t *childp = NULL;
-@@ -1221,14 +1230,17 @@ static int stage2_unmap_walker(const struct kvm_pgtable_visit_ctx *ctx,
- int kvm_pgtable_stage2_unmap(struct kvm_pgtable *pgt, u64 addr, u64 size)
- {
- 	int ret;
-+	struct stage2_unmap_data data = {
-+		.pgt = pgt,
-+	};
- 	struct kvm_pgtable_walker walker = {
- 		.cb	= stage2_unmap_walker,
--		.arg	= pgt,
-+		.arg	= &data,
- 		.flags	= KVM_PGTABLE_WALK_LEAF | KVM_PGTABLE_WALK_TABLE_POST,
- 	};
- 
- 	ret = kvm_pgtable_walk(pgt, addr, size, &walker);
--	if (stage2_unmap_defer_tlb_flush(pgt))
-+	if (data.flush_required)
- 		/* Perform the deferred TLB invalidations */
- 		kvm_tlb_flush_vmid_range(pgt->mmu, addr, size);
- 
-
----
-base-commit: 2d3be14a288207e28386fccef2d5eae2dde8e082
-change-id: 20261209-kvm-arm64-s2-empty-unmap-tlbi-6820fcc00235
-
-Best regards,
--- 
-Atish Patra <atishp@meta.com>
+> rmi_undelegate_range() fails on vCPU0's live granule, triggering a
+> guest-drivable WARN_ON(), permanently pinning the page with get_page(),
+> and returning -ENXIO.
+> 
+> Separately, discarding the return value of rmi_delegate_range() means
+> that an RMI_BLOCKED failure with delegated_phys == phys proceeds to
+> rmi_rtt_data_map() with RMI_OP_MEM_DELEGATED on an undelegated page
+> instead of returning -EAGAIN.
+> 
 
