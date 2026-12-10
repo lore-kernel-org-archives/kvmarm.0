@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796900859;
-	b=ETCLToYuS8chyFU0c/NYTdl7i+A67soj85Cjw6wR4Z9gUxKjaF1X/XNZZyJNy75ORO1U
-	 iQIJBYIgcqCy//7MjHoP4B5ieKb9JrDqj+FfH782/e+fdHK+FzzjZCpgMKYlpvhimCWw7
-	 FdhoJ6mMV2aWPXfc4WJOd+kRRnrbqpAjAUECIIKChUdpzOWcN+EyUiycMhcyf0k014CwA
-	 JYuOOwXJGzctjC6u8K5DMVonBwrwprkyISFyP5P82S/VvjBuRvOp6K/4hBPwrVwSooWI9
-	 d7HrOnhcrnfjIyf2UkyeI1J4gAJUDYiNgcYw+hNJAzku6HBo0yxnDxSgKDFRI9URYIw==
+	t=1796900862;
+	b=rvD8N72BvZCcL4nnIk0iZdAxb8UdF12itCumQnn8PsweVMMwfN/roglIxYA6TOAFLpz0
+	 Zwm9zg1H6e+dQ00vmeazTiXKBtxpev497/BJTR7wc+acgHyq70NGkic80kktI2PAmSX8y
+	 iuyz3AeSSsGMvJ4ETXydoCwlS5sHEeYYCSAyNb+I+MtTTNkEcb3Pwkx/4qPzbRE2/l0n0
+	 3jdeF6llK/yfuYzmb/nSOdhpMCRocYF11PMpeMpYMgrHH8ROyLYpijj4Mc+LLjARr7XAV
+	 PSPzSrwSjcuXE8s7jX0ZAgnCqIiyyZu6WX+zD3rXvi1qQ2yYVrY5WkuaTdoy2Y9I5Qg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796900859;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796900862;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=qHAEtYyxWSNrI0qpVJHtdJqDoxRIg39nAHPSZJyp+Ic=;
-	b=iGwJfEybvic6GmBv2L+sCU/0aIJpF5XQ542fMp0qQeCe3ZCvaHpdDi3BhuFbocI19nbQ
-	 bLzDM0rQuEOcLsGH3O1VCwRsdk7MkEmMVcU1UoDey0K69AnW1ZCjUywlk4ZAmIsesz6Oy
-	 0s8P4grUNUyHZbw7QaiGci9Z8FAtP7WVcZbK0rSMAi7WJS8ZpyfboLPUol+5IOdmgVpPZ
-	 e2Cbkyt28cNukazMLfKvyWDLERXG2b7h4Jfc1YtvrDwuvbxw7pIG/WKIqJwSGBZJJThf6
-	 NI77FMn1BLwjDyGiSadj6rXI16mpPzITmBiIJGQBy4+Xz17SW8OGyNM5CogQV4Mgj/w==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=fMq69UJGPdyD7lQa19sXdXtUenMjvXrrtjXzT8Eb7PE=;
+	b=CgbpK6Rp1FlX+80C2ivgaOpXyCaAv5RFM4GRqoQMX5cVh4zlt1NkyNRqEVDdAUScR90E
+	 lRD4R/586oNuRACZx74VCRKWKK2zfSA7cTT8KL2d7aTwr7cQhtM4jQksnBhNq5Uo9x6h/
+	 AOLAQ3hwwKffw+Qs/RofI7idHupXwcebE2Nt5LkO2nmz2xRBrcqQ7j/y8gmD8aGm4o3uP
+	 mWrtK3gVgjm45uS4TH2S+gSJ4HLSJKHeDk83574cWkfZIXHeW6bmoqHVY4fw11MBQXLW1
+	 cy7nrM5UOBAvCgakdqV8xUqYsOMvQ5MCz3QZVENrdBPGEGuphB5SRNg1fN7cTYebzrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Brus3YnF;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=SnynKYvl;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A7E4C606A323;
-	Thu, 10 Dec 2026 11:07:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7E4C606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E9263606A325;
+	Thu, 10 Dec 2026 11:07:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9263606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Brus3YnF
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=SnynKYvl
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id ED1B61476;
-	Thu, 10 Dec 2026 03:07:33 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 97AE016F8;
+	Thu, 10 Dec 2026 03:07:38 -0800 (PST)
 Received: from e122027.cambridge.arm.com (e122027.cambridge.arm.com [10.0.129.60])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 203F83F7B4;
-	Thu, 10 Dec 2026 03:07:31 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 04B3B3F7B4;
+	Thu, 10 Dec 2026 03:07:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796900856; bh=2MX36BSJQIDC7/xXMhBCitDdDbCy3phuMqkJRF26DqY=;
-	h=From:To:Cc:Subject:Date:From;
-	b=Brus3YnFAQddz0ICE5Hi0n4pN8laQKeixGM3kG353hCXeAzdApS3A1jU59dW+ouMk
-	 3D4V24XgO+FtqEKaIBKzeUg+h4X8THfMRWAQWFenQdOO/J9xrEeJbAZjsV0GznveIJ
-	 TV9I8zv80n6+c6VamREntI1Gq+mZbPemSHLfZJ3w=
+	t=1796900861; bh=RV4fB7q2kMoQ3UqeIz18RQQ+tCiyFHoTiVpLCC+oWiE=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=SnynKYvlyKf0wc+81ZgPxZz9A8lEuRSST1da4AdRy40FrK1O8/C4OVQL99YqI9+IV
+	 UdG161YAjEsZ3lNzjQveWG/daSfBqxJWb2jBpA7PWJSzV7akLaC+Y3QipPoRskvPGE
+	 2ql+3kglHXmnGS9Y/iLubrVb+cH1mZBBdRi9eqDk=
 From: Steven Price <steven.price@arm.com>
 To: kvm@vger.kernel.org,
 	kvmarm@lists.linux.dev
-Cc: Steven Price <steven.price@arm.com>,
+Cc: Suzuki K Poulose <suzuki.poulose@arm.com>,
 	Catalin Marinas <catalin.marinas@arm.com>,
 	Marc Zyngier <maz@kernel.org>,
 	Will Deacon <will@kernel.org>,
 	James Morse <james.morse@arm.com>,
 	Oliver Upton <oliver.upton@linux.dev>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
 	Zenghui Yu <yuzenghui@huawei.com>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
@@ -68,11 +68,16 @@ Cc: Steven Price <steven.price@arm.com>,
 	Vishal Annapurve <vannapurve@google.com>,
 	WeiLin.Chang@arm.com,
 	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Kohei Enju <enju.kohei@fujitsu.com>
-Subject: [PATCH v7 00/11] KVM: arm64: CCA: Prepare Realm memory management
-Date: Thu, 10 Dec 2026 11:07:10 +0000
-Message-ID: <20261210110722.31693-1-steven.price@arm.com>
+	Kohei Enju <enju.kohei@fujitsu.com>,
+	Steven Price <steven.price@arm.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Subject: [PATCH v7 01/11] KVM: arm64: CCA: Introduce Realms
+Date: Thu, 10 Dec 2026 11:07:11 +0000
+Message-ID: <20261210110722.31693-2-steven.price@arm.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261210110722.31693-1-steven.price@arm.com>
+References: <20261210110722.31693-1-steven.price@arm.com>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -84,143 +89,247 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This series adds the memory management plumbing for CCA, building on the
-basic RMM support [1]. Thanks to everyone who reviewed and tested the
-earlier versions. Although the changes are relatively minor this time, I
-haven't kept the Tested-by tags as I'd appreciate it if you could double
-check everything still works.
+From: Suzuki K Poulose <suzuki.poulose@arm.com>
 
-The patches introduce internal Realm VM state, prepare Realm stage-2
-setup and teardown, and provide RTT mapping and invalidation helpers.
-Realm memslots are restricted to the lower half of the IPA space because
-the protected and shared halves alias each other. The final patch
-connects the helpers to KVM's stage-2 MMU operations.
+Introduce the Realm VM flavor and per-VM state tracking. Realm and
+protected pKVM states are mutually exclusive, so share their storage
+in kvm_arch. Update pKVM callers of the protected VM helpers to
+check the VM flavor.
 
-This is the memory management portion of the larger Realm host series.
-Realm descriptor creation, REC entry and exit, activation, and the new
-uAPI follow in the integration stack. This series alone does not enable
-Realm creation.
+Realm VMs cannot be created yet; RMI initialization and the creation
+UABI follow in later patches.
 
-The integration branch [2] includes Realm creation, REC entry and exit,
-and the remaining host support on top of this series. The MM branch [3]
-contains just this series.
+Signed-off-by: Suzuki K Poulose <suzuki.poulose@arm.com>
+Signed-off-by: Steven Price <steven.price@arm.com>
+Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
+Reviewed-by: Kohei Enju <enju.kohei@fujitsu.com>
+Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 
+---
 Changes since v6:
-- Clarify which Realm lifecycle states are internal to KVM.
-- Account the SRO allocation to the VM. Improve private invalidation's
-  cache top-up retry and continue after an undelegation error.
-- Serialize final Realm teardown with configuration changes. Correct
-  the RTT walk at the end of a partial range, and retain references
-  to root RTT pages that may remain delegated on teardown failure.
-- Retry mapping an already delegated page instead of assuming another
-  vCPU installed its mapping. Pin remaining pages when failed
-  undelegation leaves progress unknown.
-- Warn and reject unexpected Realm access-flag faults.
-- Add Reviewed-by tags from Jonathan Cameron, Kohei Enju, Suzuki K
-  Poulose and Fuad Tabba.
-
-Changes since v5:
-- Drop the guest_memfd mmap patch altogether.
-- Move RTT teardown after the RTT mapping and invalidation helpers.
-  Private invalidation can top up its local cache after dropping
-  mmu_lock, then restart the RTT walk. Shared invalidation retains
-  atomic splits and its block-unmap fallback.
-- Move protected VM fault lock, cache, pre-fault and stage-2 debugfs
-  decisions into a separate VM flavour patch. The Realm fault and
-  stage-2 operations patches now focus on Realm-specific behaviour.
-- Add Reviewed-by tags from Suzuki K Poulose and Fuad Tabba.
-
-Changes since v4:
-- Permit private-only guest_memfd backing by dropping the arm64 memslot
-  check that previously required mmap-capable guest_memfd.
-- Restrict Realm memslots to the protected IPA half and advertise Realm
-  private-memory support in separate patches. Remove the early
-  post-creation Realm memslot change restriction; faults validate the
-  guest_memfd state when mappings are made.
-- Unmap only private mappings during Realm teardown. Drop RTT folding
-  during unmap; shared invalidation uses atomic splits and unmaps the
-  enclosing block if a split cannot be allocated.
-- Preserve completed RMI mappings on partial failure or interruption,
-  and account for partially mapped writable backing memory.
-- Skip stage-2 debugfs dumps for Realms because the host cannot read
-  their RTTs.
+- Clarify which Realm states are internal to KVM.
 
 Changes since v3:
-- Keep pKVM-specific protected VM handling in the nVHE path and move
-  stage-2 destruction dispatch before basic Realm infrastructure.
-- Derive the Realm RTT start level from VTCR, matching KVM's minimum
-  two-level stage-2 layout for narrow IPAs on 64K-page hosts.
-- Split Realm guest_memfd and userspace-backed faults into dedicated
-  paths, leaving the native fault handlers unchanged.
-- Unmap earlier shared mappings when a later RMI map call fails.
-- Clarify the early memslot validation rationale and the arm64-wide
-  effect of in-place guest_memfd conversion.
-
-Changes since v2:
-- Move RMM mode reservation and RMI availability and feature checks to
-  the integration stack.
-- Require mmap-capable guest_memfd backing for all arm64 VMs and route
-  all guest_memfd faults through gmem_abort().
-- Store the Realm Descriptor physical address from initial Realm setup,
-  and improve SRO cleanup and RTT teardown error handling.
-- Use a local MMU cache for RTT invalidation, handle failed splits, and
-  validate returned RTT levels.
-- Bound protected RMI mapping calls to the encoded range and tighten
-  RTT creation, retry, and error handling.
-- Split common stage-2 destruction dispatch into its own patch before
-  registering the Realm stage-2 MMU operations.
+- Keep protected-VM helper semantics specific to pKVM in nVHE,
+  and use VM flavor checks for pKVM power-state handling.
 
 Changes since v1:
-- Add a guest_memfd prerequisite patch that checks whether the backing
-  file supports mmap when preparing an arm64 memslot.
-- Combine the RMI availability and feature checks into one patch, and
-  move Realm vCPU feature restrictions to the integration stack.
-- Correct Realm IPA sizing and RTT teardown, including teardown before
-  activation, RTT accounting, and handling of missing or folded RTTs.
-- Rework RTT mapping to respect IPA and physical alignment, handle
-  partial RMI progress, and retry interrupted operations.
-- Preserve private mappings when a Realm guest_memfd memslot deletion is
-  rejected, and tighten Realm fault handling and stage-2 destruction.
-
-[1] https://lore.kernel.org/all/20261007073537.2454351-1-suzuki.poulose@arm.com/
-[2] https://gitlab.arm.com/linux-arm/linux-cca
-    branch: cca-host-mm/v7/integration
-[3] https://gitlab.arm.com/linux-arm/linux-cca
-    branch: cca-host-mm/v7/mm
-
-Steven Price (7):
-  KVM: arm64: Dispatch stage-2 destruction by VM flavor
-  KVM: arm64: CCA: Add basic infrastructure for creating a realm
-  KVM: arm64: CCA: Add Realm RTT mapping and invalidation helpers
-  KVM: arm64: CCA: Destroy RTTs
-  KVM: arm64: CCA: Advertise private memory support for Realms
-  KVM: arm64: Select protected VM behaviour by VM flavour
-  KVM: arm64: CCA: Support runtime faulting of memory
-
-Suzuki K Poulose (4):
-  KVM: arm64: CCA: Introduce Realms
-  KVM: arm64: Pass range filter to stage2_unmap_range
-  KVM: arm64: CCA: Restrict Realm memslots to the lower IPA half
-  KVM: arm64: CCA: Add Realm stage-2 MMU operations
-
- arch/arm64/include/asm/kvm_emulate.h |  29 +
- arch/arm64/include/asm/kvm_host.h    |  27 +-
- arch/arm64/include/asm/kvm_mmu.h     |   4 +-
- arch/arm64/include/asm/kvm_rmi.h     | 107 ++++
- arch/arm64/kvm/Kconfig               |   1 +
- arch/arm64/kvm/Makefile              |   2 +-
- arch/arm64/kvm/arm.c                 |  13 +-
- arch/arm64/kvm/mmu.c                 | 322 +++++++++--
- arch/arm64/kvm/pkvm.c                |   2 +-
- arch/arm64/kvm/psci.c                |   3 +-
- arch/arm64/kvm/ptdump.c              |   4 +-
- arch/arm64/kvm/rmi.c                 | 837 +++++++++++++++++++++++++++
- drivers/firmware/arm_rmm/rmi.c       |  10 -
- include/linux/arm-rmi-cmds.h         |   8 +
- 14 files changed, 1308 insertions(+), 61 deletions(-)
+- Move RMI initialization to the RMI checks patch and Realm vCPU
+  feature restrictions to the follow-on integration series. Keep
+  this patch focused on the Realm VM flavor and per-VM state.
+- Limit pKVM power state handling to pKVM vCPUs.
+---
+ arch/arm64/include/asm/kvm_emulate.h | 16 ++++++++
+ arch/arm64/include/asm/kvm_host.h    | 17 +++++---
+ arch/arm64/include/asm/kvm_rmi.h     | 60 ++++++++++++++++++++++++++++
+ arch/arm64/kvm/arm.c                 |  4 +-
+ arch/arm64/kvm/mmu.c                 |  1 +
+ arch/arm64/kvm/pkvm.c                |  2 +-
+ arch/arm64/kvm/psci.c                |  3 +-
+ 7 files changed, 95 insertions(+), 8 deletions(-)
  create mode 100644 arch/arm64/include/asm/kvm_rmi.h
- create mode 100644 arch/arm64/kvm/rmi.c
 
+diff --git a/arch/arm64/include/asm/kvm_emulate.h b/arch/arm64/include/asm/kvm_emulate.h
+index 334211b8b2ee..32021bdf2610 100644
+--- a/arch/arm64/include/asm/kvm_emulate.h
++++ b/arch/arm64/include/asm/kvm_emulate.h
+@@ -831,4 +831,20 @@ static inline void kvm_reset_vcpu_psci(struct kvm_vcpu *vcpu,
+ 	vcpu_set_reg(vcpu, 0, reset_state->r0);
+ }
+ 
++static inline enum realm_state kvm_realm_state(struct kvm *kvm)
++{
++	return READ_ONCE(kvm->arch.realm.state);
++}
++
++static inline void kvm_set_realm_state(struct kvm *kvm,
++				       enum realm_state new_state)
++{
++	WRITE_ONCE(kvm->arch.realm.state, new_state);
++}
++
++static inline bool kvm_realm_is_created(struct kvm *kvm)
++{
++	return kvm_vm_is_realm(kvm) && kvm_realm_state(kvm) != REALM_STATE_NONE;
++}
++
+ #endif /* __ARM64_KVM_EMULATE_H__ */
+diff --git a/arch/arm64/include/asm/kvm_host.h b/arch/arm64/include/asm/kvm_host.h
+index 97332ffcb130..8438251e1d1b 100644
+--- a/arch/arm64/include/asm/kvm_host.h
++++ b/arch/arm64/include/asm/kvm_host.h
+@@ -29,6 +29,7 @@
+ #include <asm/kvm.h>
+ #include <asm/kvm_asm.h>
+ #include <asm/kvm_hcall.h>
++#include <asm/kvm_rmi.h>
+ #include <asm/vncr_mapping.h>
+ 
+ #define __KVM_HAVE_ARCH_INTC_INITIALIZED
+@@ -408,6 +409,7 @@ enum kvm_arm_vm_flavor {
+ 	VM_PKVM,		/* Normal guests on pKVM */
+ 	MARKER(__VM_PROTECTED),
+ 	VM_PROTECTED_PKVM,	/* Protected VM */
++	VM_REALM,		/* CCA */
+ 	VM_FLAVOR_MAX
+ };
+ 
+@@ -501,11 +503,14 @@ struct kvm_arch {
+ 	/* Count the number of VNCR_EL2 TLBs */
+ 	atomic_t vncr_tlb_count;
+ 
+-	/*
+-	 * For an untrusted host VM, 'pkvm.handle' is used to lookup
+-	 * the associated pKVM instance in the hypervisor.
+-	 */
+-	struct kvm_protected_vm pkvm;
++	union {
++		/*
++		 * For an untrusted host VM, 'pkvm.handle' is used to lookup
++		 * the associated pKVM instance in the hypervisor.
++		 */
++		struct kvm_protected_vm pkvm;
++		struct realm realm;
++	};
+ 
+ #ifdef CONFIG_PTDUMP_STAGE2_DEBUGFS
+ 	/* Nested virtualization info */
+@@ -1596,6 +1601,8 @@ struct kvm *kvm_arch_alloc_vm(void);
+ 
+ #endif	/* __KVM_NVHE_HYPERVISOR__ */
+ 
++#define kvm_vm_is_realm(kvm)		((kvm)->arch.vm_flavor == VM_REALM)
++
+ #define kvm_has_mte(kvm)					\
+ 	(system_supports_mte() &&				\
+ 	 test_bit(KVM_ARCH_FLAG_MTE_ENABLED, &(kvm)->arch.flags))
+diff --git a/arch/arm64/include/asm/kvm_rmi.h b/arch/arm64/include/asm/kvm_rmi.h
+new file mode 100644
+index 000000000000..0913d9b9f6bb
+--- /dev/null
++++ b/arch/arm64/include/asm/kvm_rmi.h
+@@ -0,0 +1,60 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++/*
++ * Copyright (C) 2023-2026 ARM Ltd.
++ */
++
++#ifndef __ASM_KVM_RMI_H
++#define __ASM_KVM_RMI_H
++
++/**
++ * enum realm_state - State of a Realm
++ *
++ * REALM_STATE_NEW and REALM_STATE_ACTIVE mirror the RMM's Realm lifecycle
++ * states. REALM_STATE_NONE, REALM_STATE_DYING and REALM_STATE_DEAD are
++ * KVM-internal states. KVM does not track REALM_SYSTEM_OFF or REALM_ZOMBIE
++ * separately as they naturally lead to teardown.
++ */
++enum realm_state {
++	/**
++	 * @REALM_STATE_NONE:
++	 *      Realm has not yet been created. rmi_realm_create() has not
++	 *      yet been called.
++	 */
++	REALM_STATE_NONE,
++	/**
++	 * @REALM_STATE_NEW:
++	 *      Realm is under construction, Realm Descriptor has been created,
++	 *      but it is not yet activated. Memory may be populated.
++	 */
++	REALM_STATE_NEW,
++	/**
++	 * @REALM_STATE_ACTIVE:
++	 *      Realm has been created and is eligible for execution with
++	 *      rmi_rec_enter(). Memory may no longer be populated with known
++	 *	contents.
++	 */
++	REALM_STATE_ACTIVE,
++	/**
++	 * @REALM_STATE_DYING:
++	 *      Realm teardown is in progress or stopped after an RMI error.
++	 */
++	REALM_STATE_DYING,
++	/**
++	 * @REALM_STATE_DEAD:
++	 *      Realm is unavailable for use. Set during activation so a failure
++	 *      cannot be retried, and after root RTT undelegation during teardown.
++	 *      It does not guarantee that all delegated pages were reclaimed.
++	 */
++	REALM_STATE_DEAD,
++};
++
++/**
++ * struct realm - Additional per VM data for a Realm
++ *
++ * @state: The lifetime state machine for the realm
++ */
++struct realm {
++	enum realm_state state;
++};
++
++#endif /* __ASM_KVM_RMI_H */
+diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
+index 157bf4b81202..d79e5451923d 100644
+--- a/arch/arm64/kvm/arm.c
++++ b/arch/arm64/kvm/arm.c
+@@ -877,7 +877,8 @@ static void __kvm_arm_vcpu_power_off(struct kvm_vcpu *vcpu, u32 mp_state)
+ /* The guest's own CPU_OFF: EL2 has already powered the vCPU off. */
+ void kvm_arm_vcpu_power_off(struct kvm_vcpu *vcpu)
+ {
+-	u32 mp_state = vcpu_is_protected(vcpu) ? KVM_MP_STATE_UNINITIALIZED : KVM_MP_STATE_STOPPED;
++	u32 mp_state = vcpu->kvm->arch.vm_flavor == VM_PROTECTED_PKVM ?
++		       KVM_MP_STATE_UNINITIALIZED : KVM_MP_STATE_STOPPED;
+ 
+ 	spin_lock(&vcpu->arch.mp_state_lock);
+ 	__kvm_arm_vcpu_power_off(vcpu, mp_state);
+@@ -2312,6 +2313,7 @@ static const struct kvm_vcpu_ops *arm64_vcpu_ops[] = {
+ 	KVM_VCPU_OPS(VM_VHE, vhe_vcpu_ops),
+ 	KVM_VCPU_OPS(VM_PKVM, pkvm_vcpu_ops),
+ 	KVM_VCPU_OPS(VM_PROTECTED_PKVM, pkvm_vcpu_ops),
++	[VM_REALM] = NULL,
+ };
+ 
+ static void kvm_init_vcpu_ops(struct kvm_vcpu *vcpu)
+diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
+index 1db10d8d6db7..7ebc8959d6fd 100644
+--- a/arch/arm64/kvm/mmu.c
++++ b/arch/arm64/kvm/mmu.c
+@@ -3165,6 +3165,7 @@ static const struct kvm_vm_s2_ops *arm64_vm_s2_ops[] = {
+ 	KVM_VM_S2_OPS(VM_NVHE, kvm_default_vm_s2_ops),
+ 	KVM_VM_S2_OPS(VM_PKVM, pkvm_vm_s2_ops),
+ 	KVM_VM_S2_OPS(VM_PROTECTED_PKVM, protected_pkvm_vm_s2_ops),
++	[VM_REALM] = NULL,
+ };
+ 
+ static int kvm_vm_init_vm_s2_ops(struct kvm *kvm)
+diff --git a/arch/arm64/kvm/pkvm.c b/arch/arm64/kvm/pkvm.c
+index 016997288fd2..8241a05e25d1 100644
+--- a/arch/arm64/kvm/pkvm.c
++++ b/arch/arm64/kvm/pkvm.c
+@@ -192,7 +192,7 @@ static int __pkvm_create_hyp_vcpu(struct kvm_vcpu *vcpu)
+ 	 * Mirror EL2's seeding of power_state from mp_state. The hyp vCPU is
+ 	 * published, so take mp_state_lock against kvm_psci_vcpu_on().
+ 	 */
+-	if (vcpu_is_protected(vcpu)) {
++	if (vcpu->kvm->arch.vm_flavor == VM_PROTECTED_PKVM) {
+ 		spin_lock(&vcpu->arch.mp_state_lock);
+ 		if (kvm_arm_vcpu_stopped(vcpu))
+ 			WRITE_ONCE(vcpu->arch.mp_state.mp_state, KVM_MP_STATE_UNINITIALIZED);
+diff --git a/arch/arm64/kvm/psci.c b/arch/arm64/kvm/psci.c
+index b01f8d44033f..d14414d66dd5 100644
+--- a/arch/arm64/kvm/psci.c
++++ b/arch/arm64/kvm/psci.c
+@@ -68,7 +68,8 @@ static unsigned long kvm_psci_vcpu_on(struct kvm_vcpu *source_vcpu)
+ 	 * STOPPED before that is the VMM's pause.
+ 	 */
+ 	if (!kvm_arm_vcpu_stopped(vcpu) ||
+-	    (vcpu_is_protected(vcpu) && !kvm_pkvm_vcpu_is_powered_off(vcpu))) {
++	    (vcpu->kvm->arch.vm_flavor == VM_PROTECTED_PKVM &&
++	     !kvm_pkvm_vcpu_is_powered_off(vcpu))) {
+ 		if (kvm_psci_version(source_vcpu) != KVM_ARM_PSCI_0_1)
+ 			ret = PSCI_RET_ALREADY_ON;
+ 		else
 -- 
 2.43.0
 
