@@ -1,70 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797014610;
-	b=KH3Sdhh/K/JyCenwV5MWoobTjJRA/nD/K6rlCq7NP5hcCizP83oGczTUZhW545HoJjpG
-	 pLc29+nuPkMSCY4FkFIlFIBMRpSp6E39jUQHH2J0HNk3rZQBVl6RQRetcuZ4MEWjKK9ey
-	 tGgsv0y488Pxw0Qn+X0ljOhERk4hTCnV+QelfxPQE1MuMJHyJKirNYrwzg90pRkv/47u6
-	 fOr/Jcf4JcYeLNl1yigxfNl+IKpmK1VEprKPOVT/n6g+R9H7R2trpFfwmgnZ0xMuXAB+P
-	 P1160XU0p2PdYSk5ewSFKb/AzjkqoVFnPfnt5T0CztXgXz5WWZ9SaCllXvo7WOTCiGQ==
+	t=1797014621;
+	b=P583xpO219d2ffzbfmE9Fsj6p64ChVUy8JKeUewIxHvhEqteEQdUS2u5kZFyA1UiDurq
+	 6SGM2J9h10iGojhVs5mz4+wkq8KS3SA86FdtZh69z4J8Kk7JJ5A3NQ6c9vJscXBG6epLS
+	 M/ka32iHpdfvuqhcVm/Mik1xKqgm+QBRe8QruMk1Q0bG1O65NWHM6Y/i6V/jS2314i7qw
+	 Cs9HOvtmFrMp8Lbl4nDw5udhh+O5xf/aFObndh5A6iwqjWLSQho6gD2lmsegiLgWeAZws
+	 8ziVC/QiADMGR4FFQsfU5mkMzZHgvUGf0hVqqFG5gZKi4zsQxP9da2KB2skdOD3UF2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797014610;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=2YQ/gOwVDhRXQJ6Oldv42in1jgjXM+YeV9gPBJBJfHQ=;
-	b=mTscjVwUUqpXUKPCKtbdiikVxJtDT73guHh0v8ELCl+4PnGtTBv8fWMU95Vuv8jSFKfO
-	 8KwxIbfOoJE1UgjIEyPgcl/UJ15HXv0XtCkDGWFB/vJkM8pU6D0Fz7alN6aHxQ1fQUSU4
-	 cfEZsDqfXHdisiS/TNj3y/4Agi8LA26MipScbNKGq/spQsopjGsnEc7ErrFBs2cxI5QI0
-	 s8gZ9NtuJF7eR3nChcI06n6MPgdnaMYlabNpZvb0qTf+QpxKYfMu/HD/JA3JXJt1exOpF
-	 GrxyUCHq9QU4odJHSPTIKDvtjlc68qqiNCzq3kL4pHw+dnHK4S90jiXPb+S4fcvQ2lA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797014621;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=VHN6x7GyBdeUMMxEGwRfpFotDNMKAtAf/M9W1e/MVt4=;
+	b=Z8JcBiIuotqlrP5o0GCa0TF0c6fLiBLooDUXAT9atqoC89TnTLG9gW3Y7Hv2d2apLCzg
+	 yZATmRNMck7PIJM8U7xtpdq2gmjyPdz6tI9elYvIQmqxIMoqR15251EnXNKzokdST3YVl
+	 Z/7bP5NfcIYuNM3Xz+SxgBAQntymU0F/vf4noRMtKnwnnA6sYAq1cd/JJzs+CpbbyoTYb
+	 gm/FyWyp5dMoR2s6ulaPFOi4AQSnasIFxWFeUA4vTjHrRI89BffKnzNYEKdt+sDlK0u2r
+	 Po810NR9mqPGuu+OqaJOhV+ahQ+xUUlSpBRF/1iSYKkCu46djXYBM80gTRRb8mVkyoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=as1MPprF;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BAEE7606A331
-	for <kvmarm@lists.linux.dev>; Fri, 11 Dec 2026 18:43:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BAEE7606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=btE0t5Za;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60B08606A32E;
+	Fri, 11 Dec 2026 18:43:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=as1MPprF
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 4A2E41476;
-	Fri, 11 Dec 2026 10:43:26 -0800 (PST)
-Received: from arm.com (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id EDA223F632;
-	Fri, 11 Dec 2026 10:43:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797014609; bh=GXyLV9HFumNrgJtgVEpU+IMaE/12J6j7WmCnAo9iujw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=as1MPprF7RoPZkWxBf4dXYsuJFJ8H0p2BaWxNMz+Kq0fW/PIoJuznts/475UWOkso
-	 uTk0whUHI8EpaQFTviOMbSxFC1mDhdM4SpPVEAiKElL+cI3CNYUnYROgRzcYk/UW6E
-	 rlrJUBPFcQZ0PHfLGaGiiiAvMRzdV+ZexlSbpIYo=
-Date: Fri, 11 Dec 2026 18:43:23 +0000
-From: Catalin Marinas <catalin.marinas@arm.com>
-To: Arnd Bergmann <arnd@kernel.org>
-Cc: Mark Rutland <mark.rutland@arm.com>, Will Deacon <will@kernel.org>,
-	Arnd Bergmann <arnd@arndb.de>, apais@microsoft.com,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Fuad Tabba <fuad.tabba@linux.dev>, hargar@linux.microsoft.com,
-	Joey Gouly <joey.gouly@arm.com>, Marc Zyngier <maz@kernel.org>,
-	Navneet Singh <navneetsingh@microsoft.com>,
-	Oliver Upton <oupton@kernel.org>, rlmenge@gmail.com,
-	Siddharth Chintamaneni <sidchintamaneni@gmail.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Yicong Yang <yangyicong@hisilicon.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Zhou Wang <wangzhou1@hisilicon.com>, kvmarm@lists.linux.dev,
-	kvm@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 2/4] arm64: dynamically enable st64bv0 for SVA
-Message-ID: <axxESxfh0eDz8dJZ@arm.com>
-References: <20261210145406.2786343-1-arnd@kernel.org>
- <20261210145406.2786343-3-arnd@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=btE0t5Za
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B4F2F1F01563;
+	Fri, 11 Dec 2026 18:43:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797014621;
+	bh=VHN6x7GyBdeUMMxEGwRfpFotDNMKAtAf/M9W1e/MVt4=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=btE0t5ZasbdpXVoECU67Yl1jrM1iT5cJ0+VrPzibM+OIpZCvYBdbBd5UdrtbLJafb
+	 FHBsimSiSobxOPqKnv8r7FIrnnA+AGU9w2PxezkDth7Qh2GBL4is1G93ajm5CijMeW
+	 +e1NJik/N9EhWIBjZI3abd1POiYA4AmM7wooCscGD+6jLDn9VLAjjhXmz2RHhYl0ht
+	 7FlCJY3I6oyOy/qsAUHte+pNCPt05ERvXocN7QTcrYf5sQghot2ei57BvoJZNZyz6S
+	 ofkUd9FR3UOIivfDkwjC0YW/uBsv2Et2UVhyDi6I5OK94y2dHkwzakw3WEvZO5wvpl
+	 FqTJ2JeiwQigQ==
+Message-ID: <sashiko-outbox-264308@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v11 03/31] KVM: arm64: Reorganize PMU functions
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Colton Lewis" <coltonlewis@google.com>
+Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, linux-perf-users@vger.kernel.org, "Oliver
+ Upton" <oupton@kernel.org>, "Marc Zyngier" <maz@kernel.org>
+In-Reply-To: <20261211182238.2460233-4-coltonlewis@google.com>
+References: <20261211182238.2460233-1-coltonlewis@google.com>
+ <20261211182238.2460233-4-coltonlewis@google.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -74,48 +61,46 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261210145406.2786343-3-arnd@kernel.org>
+Date: Fri, 11 Dec 2026 18:43:40 +0000
 
-On Thu, Dec 10, 2026 at 03:54:04PM +0100, Arnd Bergmann wrote:
-> +void do_el0_other(struct pt_regs *regs, unsigned long esr)
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] KVM: arm64: duplicated event register mapping in
+  kvm_pmc_read_evtreg()
+--
+
+commit 2dd9792784a32802d13dabf2d365839d2e94090f
+Author: Colton Lewis <coltonlewis@google.com>
+
+KVM: arm64: Reorganize PMU functions
+
+This commit moves shared PMU helper functions from arch/arm64/kvm/pmu-emul.c
+to arch/arm64/kvm/pmu.c and exposes the needed declarations in
+include/kvm/arm_pmu.h.
+
+> diff --git a/arch/arm64/kvm/pmu.c b/arch/arm64/kvm/pmu.c
+> index 6b48a3d16d0d5..bcb7389733d73 100644
+> --- a/arch/arm64/kvm/pmu.c
+> +++ b/arch/arm64/kvm/pmu.c
+
+[ ... ]
+
+> +u64 kvm_pmc_read_evtreg(const struct kvm_pmc *pmc)
 > +{
-> +	switch (ESR_ELx_ISS(esr)) {
-> +	case ESR_ELx_ISS_OTHER_ST64BV0:
-> +		if (!system_supports_ls64_accdata())
-> +			break;
+> +	u32 reg =3D (pmc->idx =3D=3D ARMV8_PMU_CYCLE_IDX) ?
+> +		  PMCCFILTR_EL0 : PMEVTYPER0_EL0 + pmc->idx;
 > +
-> +		if (try_enable_st64bv0())
-> +			return;
-> +
-> +		arm64_notify_die("st64bv0 without a valid PASID",
-> +				 regs, SIGBUS, BUS_OBJERR, regs->pc, 0);
-> +		return;
-> +
-> +	case ESR_ELx_ISS_OTHER_ST64BV:
-> +	case ESR_ELx_ISS_OTHER_LDST64B:
-> +	default:
-> +		break;
-> +	}
-> +
-> +	/* Treat all other "other" trapping instructions as illegal opcode */
-> +	force_signal_inject(SIGILL, ILL_ILLOPC, regs->pc, 0);
+> +	return __vcpu_sys_reg(kvm_pmc_to_vcpu(pmc), reg);
+> +}
 
-I think we should pass the ESR as the last argument here. Before this
-series, an EL0 ST64BV trap went through bad_el0_sync(), so the SIGILL
-frame included an esr_context record. Passing zero here drops that
-record.
+[Severity: Low]
+Could counter_index_to_evtreg() be shared via include/kvm/arm_pmu.h
+instead of open-coding the same mapping here?  arch/arm64/kvm/pmu-emul.c
+still keeps counter_index_to_evtreg() as a static helper for
+kvm_pmu_counter_increment() and kvm_pmu_set_counter_event_type(), so
+moving kvm_pmc_read_evtreg() leaves the counter-to-event-register
+mapping duplicated across both files.
 
-We originally added esr_context for instruction emulators handling
-SIGSEGV and SIGBUS. Later changes exposed it on some other paths (not
-sure they were all intentional). A signal delivery doesn't always have a
-valid hardware ESR associated with it or the ESR isn't meaningful for
-that exception.
-
-The new SIGBUS above is because Linux couldn't enable the instruction
-for the thread, so passing zero on that path seems appropriate (ESR
-wouldn't be meaningful to the user).
-
--- 
-Catalin
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211182238.2460=
+233-1-coltonlewis@google.com?part=3D3
