@@ -1,58 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796986339;
-	b=W/nYAblfLt45K+qyRwPn8LmoxOZbkOWXe6SujndtLEuuVwaKnF9xbZTkxJgc/6WjPMxN
-	 ijB4gy9+kNaHX6KuiytWbj342SIqqoRMQfWvBOhcpgGQha/xsV9WUWaX12I9JOtMFJeYf
-	 pSc3dCbyKW472uogQu56vNvp2CbBiG5rryBfhmZCzOQ7xV/UH0B3THXpUTc//ZbfxkEEf
-	 f1PSw5NDVk3y9aZcjthhxrqqb8+LNuFeMIF03ebA8C5aJIn3y7Gg4nOD1DgVJCQ+CQoDS
-	 8DeaG1DRnrXvVMD0XYEK4zBu7Sm84bnYdDO4rg3P47vJs3GURH3kxHVvIbArCOl6Rbg==
+	t=1796990323;
+	b=Q5RG4v2AfGHNoJ0QkJhwfVQ+D21l48hMsxVx/iRMv0v29CCnWE9BJYOu+GZ3JBMobz1B
+	 fB+TZX3D/U41ZmqDqrOc7fx0OOQMW1PIOeO0VIbxT/FKDbAoVPXdJVBWbMeDsYKliNqAu
+	 NNvGGaAx5VF3Qz7PosDMvf8irURkQygee3aA3Iou5MCNH4gi6FT11BJnYfGGCLx82eVqK
+	 fUaOaaxeLYsCBGeb5iRxj1gwH0QvcU/pqvf/mzS7of088UkViSWo7hm/nrWiXX1AYm8sc
+	 1pMYZurb66K1WEp+TNKwd+6oMGi3bsu7jn/KYIjNIwQOgUGMtQ3EDZygwwv6SsAxz7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796986339;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=vAM8Gs3BDeA7Twp28ilsdRkTFsklIDaPt8dCHxsqkj0=;
-	b=lEzCn5ecSezICqeNTIfulw3wFPeydsPOXHq2k2fADHS5A95ZJZ/PijQ1kah4EoxEKCep
-	 YV7XxWRfMKx9/9MqMRaaSNWHHCVA8W1fS0xOfDwyUCs7/2wFTLBui+gRVSvujHQq69y26
-	 7VdJW/fm9Tc5amHMMn8iDtE6zkPu+iU0QV2afgbmSh3LSr7jlJZoF6YBPv8OcZEpGHX4h
-	 a35kbPlj3+JXY7zX1bmii0Zldk9CpUBB8VGj+ErhWw5UzUNSTulLPtV6f4EoRh4kK9Ra1
-	 Rdu8MBPCKE1c7EZAeUQ/PHyrNkALDKWjuzeQj5GpBRO/vwfqNLRbmn9wKInsx9WrZLA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796990323;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=phNN/sHbR3D789VpHzUdVKV8wzNybz1aQhIxUb+adV4=;
+	b=Y2oPq9NxeNJRsgBA1W2eywwbuOL8h80H9+ypO5vv+S+MBAFWLNoZgW8T423NBaJOvSR5
+	 AuNxuNbAERmFXeQhcr4iWCybSz2PpfJKQWJMTshCtQByD4Ht/pGB5yByDT8qZE5jWUM6U
+	 jpxW5lZIseMRO2fp9n/zOiYhBeGZJOQk5mOuGWNeir11U/DxgXYr8+OEBfePuYLAOkNnp
+	 2TQlufMMte/TmR+bNgLmKHrazyc/0slKMpd58snFUyENy7Ry2MGz9/33VODYSz5wlsZpl
+	 S+Fd3oDxqTmY61Z0bpdhgTR868vCiAlsJGTSzezdJ5Ayc4Q0uJomvUxRJq7ISmr1U1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZF8layH5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="iymyeO+/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 048FE606A31A
-	for <kvmarm@lists.linux.dev>; Fri, 11 Dec 2026 10:52:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 828C9606A327;
+	Fri, 11 Dec 2026 11:58:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZF8layH5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65D091F0092B;
-	Fri, 11 Dec 2026 10:52:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iymyeO+/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C9741F00A06;
+	Fri, 11 Dec 2026 11:58:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796986338;
-	bh=vAM8Gs3BDeA7Twp28ilsdRkTFsklIDaPt8dCHxsqkj0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ZF8layH59v0xJDAkm+F5sUbkeFPAiTjOr4lea5Gs0A7ZnZI2SG4URmVb7WE5LfkJo
-	 gze+d9EHew0lEAg3t07jffJwiX87a1b7tpCE6/OxI0y3JZiu9FQ/CcWRRSvixiN1lD
-	 WW3R6Oo9Gs39Pm/PzDUXLUZdlKAgM3JtFZqylTjguoCFvPtyTm4P7Uk2+nkGX/wDaM
-	 tdY2ETeXRNSonu8YaW/jUU/u+wnyGFzOmPPFkenYL2Da8eH9pQfpVTOA1Z26fnBetc
-	 G5Pkzy9UnJJNUg0GszvcH0qQYzGRRluY59qqVoX/mxsc3sjzfoo8he2Jm6UDoyFttD
-	 chq+m2IGLtvBQ==
-Message-ID: <sashiko-outbox-263170@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] KVM: arm64: PMU: Include the saved counter value in
- the overflow period
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yuyi Hu" <guyues111@gmail.com>
-Cc: kvmarm@lists.linux.dev, "Oliver Upton" <oupton@kernel.org>, "Marc
- Zyngier" <maz@kernel.org>
-In-Reply-To: <20261211-pmu-overflow-period-v1-2-2e2438774a54@gmail.com>
-References: <20261211-pmu-overflow-period-v1-0-2e2438774a54@gmail.com>
- <20261211-pmu-overflow-period-v1-2-2e2438774a54@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796990323;
+	bh=phNN/sHbR3D789VpHzUdVKV8wzNybz1aQhIxUb+adV4=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=iymyeO+/zI5Bm87mLpsLH137ZU8FEm21ahP+Nr8U914xNWdKg13e2rIh8HjeO5gAT
+	 TwgziAuPQa1zm+If0Jpuiw704V/jNQNwWUwMyBqu1VR/O+69UVv+4UtrB52ljQoTJj
+	 L1sZnGosFz1eRYg/GPvbNwKz/9zUtfrxXm5aLlCuNDjrCcEwXYv9p4i3KHPh2wgSF6
+	 hjS4BoFbxJALXMSSh6MA8ifn2Ch7LGlqdcTpKAd/aZMNFKPcVKp2GelNi4osFyUSkS
+	 ccDo4I673Mb28AFJsh21yjKIRApRSDvyvDX7yI5QN4dMtBh56rcthx2W7P1knSPB1M
+	 OPcoXK6QXopNQ==
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfauth.ams.internal (Postfix) with ESMTP id 9CE62198003A;
+	Fri, 11 Dec 2026 06:58:40 -0500 (EST)
+Received: from ams-imap-03 ([10.64.2.23])
+  by ams-compute-02.internal (MEProxy); Fri, 11 Dec 2026 06:58:40 -0500
+X-ME-Sender: <xms:buUbazNoXzvYV7okugK-r0-2riYbrOXlWaqgvmd64zDuAQdhIIiqgQ>
+    <xme:buUba4wD0CNBg9JSVh3fu3F1-dsl0eH-keiNFvQGURnNtBlRyWHeHnZ-aJPJDVqlj
+    UEjU6oF-WbEM_yrraNY8hWr_6Y44fEguyffzdk01etdJbfKYWwkpCCCIQ>
+X-ME-Proxy-Cause: dmFkZTGHy4+uYmC7XKLifGaSSVuFo0PBGjui5gfO1y9z/MRgUNVGOCok+QLlNbU+Wvcea7
+    r6JHBMarCibCg791ki1RQhgcnBbZnKB8f773gRJN2xqnj+HxBMcZg3F981oU6twLRu7d4n
+    4qZepvfh+m2f3OuCB5eBaOUmiRI/nn6WcVeRq5Rud8Pk2QEz0Lwh2C6+b3xyMRxsfyK+jz
+    wmy4D0sLeCpYGOF0wi7iSZo5nUTu3adOd9iP/67wi+IwCzUizaM/Z4aObrpOnnWDc2icjk
+    MbAoNgGYHbHsxsvkdvuxESCZx+sgcUHwtfOHtPpc1PaLwUaHXrK8RPWu+QUyZaLeC/22rz
+    Smu8pLl1Io1yR4EbLCpbBGHEV80+mB9pLBYWWQUmQNRH7+qflOh4UBgPOfFQJwj8ssfj61
+    9SEjyTtkfZWAFvbFMiI//Um2Rcnkzxl/a0tPAYsmRC9ORojb4dEoZvE6yRJoShuXRVl+LQ
+    Yxs5DzXyGVJeNbFrW1SmNH2yDMYRD7mHgNoq7NwegHTDAZnr8eVw/7ejlK2VsGQDL2B7dp
+    0yCUFWSIcNgpXCgAYj6gXwWYUjMg6S4bbj1C6/e3KITafQtWOqb4CPXfAPf80vH9QhFc8G
+    VKCGcRvZb0wwcqZ10928wZUXntlOLjj10+Uk0u5I9/1udRtUuHwMwIlPra5A
+X-ME-Proxy: <xmx:cOUba8j2HKFmoJcQZjU-MmYE5lKYWZd9vWewU99tA46QwhMwV80CBw>
+    <xmx:cOUba_DgVQRNS8kLrp4fASBvOI-EU-ELnkDfmtWMg1u227dFB1sXIw>
+    <xmx:cOUba6v0Jqa4axx92Rgq4a69vUi6lHD6pCtrHaG65GYY4pmr45d8QA>
+    <xmx:cOUba7fMw3YOucF2f6ocVWh4wJsf-a078sZeXWNXbZRF6f0TgvGgAw>
+    <xmx:cOUba3_kwWgKo_fJ4Zza2yS_yRZfpacnKrea8SqCOide1c306npmStyI>
+Feedback-ID: i36794607:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id BFE4832A009C; Fri, 11 Dec 2026 06:58:38 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -62,75 +77,42 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 10:52:18 +0000
+X-ThreadId: AUIkUAVUUfjN
+Date: Fri, 11 Dec 2026 12:58:18 +0100
+From: "Arnd Bergmann" <arnd@kernel.org>
+To: sashiko-reviews@lists.linux.dev
+Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org,
+ "Oliver Upton" <oupton@kernel.org>, "Marc Zyngier" <maz@kernel.org>,
+ "Catalin Marinas" <catalin.marinas@arm.com>,
+ linux-arm-kernel@lists.infradead.org
+Message-Id: <1eb650ca-8981-4dff-88b2-7f44798c5064@app.fastmail.com>
+In-Reply-To: <sashiko-outbox-261386@kernel.org>
+References: <20261210145406.2786343-1-arnd@kernel.org>
+ <20261210145406.2786343-5-arnd@kernel.org> <sashiko-outbox-261386@kernel.org>
+Subject: Re: [PATCH v4 4/4] kselftest/arm64: Add HWCAP test for FEAT_LS64_ACCDATA
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] KVM: arm64: zero period on 64-bit overflow in
-  kvm_pmu_perf_overflow()
---
+On Thu, Dec 10, 2026, at 16:06, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+>
+> [Severity: Medium]
+>
+> arm64_elf_hwcaps[] in arch/arm64/kernel/cpufeature.c exposes
+> HWCAP3_LS64_ACCDATA unconditionally when the CPU has FEAT_LS64_ACCDATA.  On
+> the st64bv0 trap, do_el0_other() checks system_supports_ls64_accdata() and
+> injects SIGILL instead of SIGBUS when CONFIG_ARM64_LS64_ACCDATA=n.
+>
+> Because CONFIG_ARM64_LS64_ACCDATA depends on CONFIG_IOMMU_SVA, it is off in
+> both arm64 defconfig and tools/testing/selftests/arm64/config, so this test
+> will fail by default on any FEAT_LS64_ACCDATA-capable CPU or emulator.
+>
+> Either gate HWCAP3_LS64_ACCDATA on CONFIG_ARM64_LS64_ACCDATA (and enable it
+> in tools/testing/selftests/arm64/config), or check
+> cpus_have_final_cap(ARM64_HAS_LS64_ACCDATA) in do_el0_other() when deciding
+> between SIGBUS and SIGILL.
 
-commit baabbf5aafc55ae99eaa305f1bf0bd0d9ae68561
-Author: Yuyi Hu <guyues111@gmail.com>
+I fixed the hwcap now as I thought I had already.
 
-KVM: arm64: PMU: Include the saved counter value in the overflow period
-
-This commit adds the saved guest counter register value to the perf event
-count when computing the next sample period in kvm_pmu_perf_overflow().
-
-> diff --git a/arch/arm64/kvm/pmu-emul.c b/arch/arm64/kvm/pmu-emul.c
-> index 1368fe42da107..4a7addb89e6fa 100644
-> --- a/arch/arm64/kvm/pmu-emul.c
-> +++ b/arch/arm64/kvm/pmu-emul.c
-> @@ -542,15 +542,20 @@ static void kvm_pmu_perf_overflow(struct perf_event=
- *perf_event,
->  	struct arm_pmu *cpu_pmu =3D to_arm_pmu(perf_event->pmu);
->  	struct kvm_vcpu *vcpu =3D kvm_pmc_to_vcpu(pmc);
->  	int idx =3D pmc->idx;
-> -	u64 period;
-> +	u64 counter, period;
-> =20
->  	cpu_pmu->pmu.stop(perf_event, PERF_EF_UPDATE);
-> =20
->  	/*
-> -	 * Reset the sample period to the architectural limit,
-> -	 * i.e. the point where the counter overflows.
-> +	 * Reset the sample period to the architectural limit, i.e. the
-> +	 * point where the counter overflows again. The counter value is
-> +	 * the saved register value plus the perf event count, as in
-> +	 * kvm_pmu_get_pmc_value(). That helper cannot be used here: it
-> +	 * may sleep, and this may run in NMI context.
->  	 */
-> -	period =3D compute_period(pmc, local64_read(&perf_event->count));
-> +	counter =3D __vcpu_sys_reg(vcpu, counter_index_to_reg(idx)) +
-> +		  local64_read(&perf_event->count);
-> +	period =3D compute_period(pmc, counter);
-> =20
->  	local64_set(&perf_event->hw.period_left, 0);
->  	perf_event->attr.sample_period =3D period;
-
-[Severity: Medium]
-Can compute_period() now return 0 on a 64-bit overflow, leaving
-hw.sample_period and attr.sample_period set to 0?
-
-When a 64-bit counter with 64-bit overflow (such as PMCCNTR_EL0 with
-PMCR_EL0.LC set) starts at a non-zero value R and overflows with no
-skid, counter wraps to 0.  Unlike the 32-bit path, compute_period()
-returns 0 for 64-bit overflow when counter is 0.
-
-Writing 0 directly to hw.sample_period bypasses __hw_perf_event_init(),
-which sets hw.sample_period to arm_pmu_event_max_period() >> 1 when
-attr.sample_period is 0.  armpmu_event_set_period() then programs both
-hwc->prev_count and the hardware counter to 0.
-
-On hosts with counters narrower than 64 bits, such as Apple M1 (47-bit)
-or M2 (63-bit), armpmu_event_update() masks (new_raw_count - 0) with
-max_period on wrap and drops 2^47 or 2^63 events from perf_event->count.
-
-Setting attr.sample_period to 0 also makes is_sampling_event() false, so
-__perf_event_overflow() returns early and suppresses future overflow
-callbacks for the event.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-pmu-overfl=
-ow-period-v1-0-2e2438774a54@gmail.com?part=3D2
+     Arnd
