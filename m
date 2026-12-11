@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797015635;
-	b=f1igWimicsMEKu5J7QgFB/66Zn7qzyehDk4ykAsKYaENbl9r+9QBv+1xhIFpbSy/j0/y
-	 8elHvF8jJ1nSswiTh0Zr7pe2gbefa6pXH9Y19oMpBLsmPb2+rCHfOCNS/xGCKB8SrU6FD
-	 yBeO3lhqApishbsaTll2gnZMA6tzgNWkHOq3xI87w8POFqPWW57J5zOjpky5qt+gxAbxZ
-	 hvVqMIuPhXWJPuSPIuUzt2M7vjHmcxmV/8n0ELShsLsb+YIF0YW208bbDZhyuYoWj1agF
-	 Eh7BdFQEgf2MnJGOKvCvh4pETcs4pBVSBo1YtAkORBs6El3/WmB0/qyc3Xvh9RcBR0Q==
+	t=1797015663;
+	b=zOadxJgKAJNhrxImgyo8WHInwE3pxTbGaG8s3NLHm74g6jMkrOiOUZArdYh/IwkjVGhr
+	 O3tAqC01uNN+2FIqHp6nyS/TOjcYizp8KCn7fPd0UTCpCBbJvBFrwEUAWJSzdtZEly+/D
+	 NytFlX+xwlaI9YbpEcmTUEwAeJ4SZvzT9y9H34dcDz+UPAl4yXjMyHEV+71sCkwkpkrq/
+	 n3KUQECV8qg40XJr8yuHpi7Xp3Sln6sa/w241HdkwjnzaD7LeRIRdechTHNBvQ7dh1NH5
+	 fzoOP7Wg7MEW1klSh/eTG4xWb/KdyAM3pmI87EX/549Y+cEipoac5cqed2dnlI/BdYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797015635;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797015663;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=WXHap6QbuR7sVs9n6lCBVK1BCNcCHvppbJjYeASyWFg=;
-	b=iX54qjrA2yDBPxym/Z7+939VoSplLkwJrAI+H61uSDQa1FLXLEhT2NeiTwuTXpyTjiO1
-	 hv8ItIz0wdEAw8g36R9DM2UHBeRa98ZHVVL/8gyDO6Wn0LIb0xh/cPyxCnIA+cUEIZlrN
-	 hlEJ1Si/7WvNMVGhSXZUwyCUpVpjB0W5N0YkGCEdOTGu/ns5LxmYNxfbPC4Xtq8RytDaB
-	 aae+aRnRUer2XZcAmsgdXK1o+GsxddYphfzYTuPwALkwQ4U35wTjpGuQ1xLuABMKOT109
-	 aoeyVa2OLP+dd+e2i4qzTAWYpXvATpZZhhK60wF9erCuxhjemN48P+1iWmcbpYdQ9OQ==
+	bh=vuVjRFMcBllhBa/mBSkOAdxm6M4GdoZuQqPCjaCnWWY=;
+	b=an1HXGM7c2lpfl6Qf64D9QuKcMyhR4Du4g1R+qZ6cTxb+iXBe6zfgSJ/ApEdwENBmW2m
+	 axr+Mbm4YwOXbtl78IiwDhFkL+U/TpVg7pAyTfhOVE/dX+OEh1NKDcg1pyYIyUvHwQdm2
+	 dcDuISc44EvKQvRJcPEwod008ZtBZVvd/ZLpAreUDfCZft9xWQ3kT02lDvHNiJLuKhKQN
+	 artJAkbWl+P47TFoPVc8whyQpZtlbbMo3ewnvNzy9/Rp0Z2augVqRloMUaGw+CcYZYCIU
+	 qUUDRJ6EWdTEcFK0J3gOb69cu0vPIHfdZ2WyFKFfgs4O5mjaTUXBYPS0KAJFTLi22uA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KN7yDTTI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jlah82tK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C0F8606A31A;
-	Fri, 11 Dec 2026 19:00:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1378606A31A;
+	Fri, 11 Dec 2026 19:01:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KN7yDTTI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1805E1F01569;
-	Fri, 11 Dec 2026 19:00:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jlah82tK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3143B1F01562;
+	Fri, 11 Dec 2026 19:01:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797015635;
-	bh=WXHap6QbuR7sVs9n6lCBVK1BCNcCHvppbJjYeASyWFg=;
+	s=k20260515; t=1797015662;
+	bh=vuVjRFMcBllhBa/mBSkOAdxm6M4GdoZuQqPCjaCnWWY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=KN7yDTTIP5AA3LMfK9MTCoDGSGUgcVKDJR0TXbfgGcxhf8zgec8VrmoPfRjCNgTQt
-	 Lek9mUuTbZd4DixhM1JW/8UAgMj6Ce6S5Ipnb3AUL1pxFP6iL+q8uzxLsAB0Rslqog
-	 8CjsEPsbgt1/wQCmRpe+15xsUn5N6Ja4MH4smOI0w6OmC0aefP28GQugBuszOieuqJ
-	 3132CXcyS9nB8fn+8FU8S3yF43SN9jqg73UYuoAyQYlAKspZKt2nJ8lSVG4dx+iygU
-	 DvIb6EP+W5o35lPEx/+4If+yZnSJViQwM1rhTXztUMxN51oFSMf5a/u61TVta+pan4
-	 NdvnR8iX4sxuQ==
-Message-ID: <sashiko-outbox-264353@kernel.org>
+	b=jlah82tKIISE2dFr/QMxj8BZnPry4CJum9MsJjT7NEQGbfPe6335T31ttwNc5vXdn
+	 OgzdLoo1nebNOPnBWv2nYR91colvoJriAfP4lDmtk8YvlpOEa1es5HjM7Cy7CDN/0P
+	 wCbchRXHbNUMoBJuSzNaqp0MwpUuMgQK1PLPFf4Vehr3nCCoYMjdEa974WjJO7aDDp
+	 ZyxTz1kTtzCFbFXMq9+T/d1QpoMiqp7ll6rBgHTXM0QyWFcPgbVTKNhROXeO745inJ
+	 UD53PxX5GCmrpepjeQQWeQvotrzZ2HPOB3Rfk5SwAx4kRtgCwxA8lsO8xHv4LQtsWV
+	 2dGrmOmOAMcmA==
+Message-ID: <sashiko-outbox-264355@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v11 23/31] KVM: arm64: Detect overflows for the
- Partitioned PMU
+Subject: Re: [PATCH v11 21/31] KVM: arm64: Implement lazy PMU context swaps
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Colton Lewis" <coltonlewis@google.com>
 Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, linux-perf-users@vger.kernel.org, "Oliver
  Upton" <oupton@kernel.org>, "Marc Zyngier" <maz@kernel.org>
-In-Reply-To: <20261211182238.2460233-24-coltonlewis@google.com>
+In-Reply-To: <20261211182238.2460233-22-coltonlewis@google.com>
 References: <20261211182238.2460233-1-coltonlewis@google.com>
- <20261211182238.2460233-24-coltonlewis@google.com>
+ <20261211182238.2460233-22-coltonlewis@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvmarm@lists.linux.dev
@@ -62,183 +61,142 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 19:00:34 +0000
+Date: Fri, 11 Dec 2026 19:01:01 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] KVM: arm64: lockless PMU overflow reads race with two-step
-  PMCR_EL0 RMW
-- [Medium] KVM: arm64: draining masked PMU overflows breaks untrapped
-  PMINTEN/PMCR writes
-- [Medium] KVM: arm64: hot-path IRQ masking and sysreg reads on every VM
-  entry/exit
-- [Low] KVM: arm64: clearing PMOVSCLR_EL0 before IRQ unmask may cause
-  PMU SPI IRQ_NONE
+- [Medium] KVM: arm64: kvm_pmu_load() loads counters unreserved on
+  nested exception
+- [Medium] KVM: arm64: excessive PMU reloads on NV PMUSERENR_EL0 and
+  MDCR_EL2 writes
+- [Low] KVM: arm64: Missing isb() before MDCR_EL2 write in
+  __kvm_pmu_put()
 --
 
-commit 834c189f033e3a9d15983d698ef5e000dcfa7d34
+commit e0b8000d8ce807ea456f126a3215d2dbc57d1728
 Author: Colton Lewis <coltonlewis@google.com>
 
-KVM: arm64: Detect overflows for the Partitioned PMU
+KVM: arm64: Implement lazy PMU context swaps
 
-This commit adds kvm_pmu_part_overflow_status() to detect overflowed
-guest counters for the Partitioned PMU, wires it into
-kvm_pmu_overflow_status(), and triggers vCPU kicks from
-kvm_pmu_handle_guest_irq().
+This commit defers reserving hardware PMU counters and swapping PMU state
+for partitioned VMs until the guest enables counting or overflow
+interrupts, and adds kvm_pmu_reload_part() to service KVM_REQ_RELOAD_PMU.
 
 > diff --git a/arch/arm64/kvm/pmu-direct.c b/arch/arm64/kvm/pmu-direct.c
-> index d7d54dccb9cb5..c3d70fb477d4b 100644
+> index 082e0e1d05c3c..80105a40e690a 100644
 > --- a/arch/arm64/kvm/pmu-direct.c
 > +++ b/arch/arm64/kvm/pmu-direct.c
-> @@ -841,6 +841,105 @@ void kvm_pmu_handle_guest_irq(u64 pmovsr)
->  	write_pmovsclr(govf);
->  	isb();
->  	atomic64_or(govf, &vcpu->arch.pmu.pmovs_pending);
 
 [ ... ]
 
-> +bool kvm_pmu_part_overflow_status(struct kvm_vcpu *vcpu)
-> +{
+> @@ -460,13 +464,18 @@ void kvm_pmu_direct_reg_write(struct kvm_vcpu *vcpu=
+, unsigned int reg,
+>  			WRITE_ONCE(ctxt_sys_reg(&vcpu->arch.ctxt, PMOVSSET_EL0),
+>  				   __vcpu_sys_reg(vcpu, PMOVSSET_EL0) & ~val);
+>  		break;
+> -	case PMUSERENR_EL0:
+> +	case PMUSERENR_EL0: {
+> +		u64 old =3D __vcpu_sys_reg(vcpu, reg);
+> +
+>  		val &=3D ARMV8_PMU_USERENR_MASK;
+>  		if (kvm_pmu_part_on_cpu(vcpu) &&
+>  		    !(vcpu->arch.mdcr_el2 & MDCR_EL2_TPM))
+>  			write_sysreg(val, pmuserenr_el0);
+>  		__vcpu_assign_sys_reg(vcpu, reg, val);
+> +		if (vcpu_has_nv(vcpu) && ((old ^ val) & ARMV8_PMU_USERENR_MASK))
+> +			kvm_make_request(KVM_REQ_RELOAD_PMU, vcpu);
+>  		break;
+> +	}
+>  	default:
+>  		WARN_ON(1);
+>  		break;
+
+[Severity: Medium]
+Can this trigger unnecessary full PMU teardown and reload cycles on nested
+virtualization and guest perf paths?
+
+PMUSERENR_EL0 only affects physical MDCR_EL2 in kvm_nested_setup_mdcr_el2()
+when !is_nested_ctxt(vcpu), PMUSERENR_EL0 & ARMV8_PMU_USERENR_MASK toggles
+between zero and non-zero, and either guest MDCR_EL2.{TPM,TPMCR} or
+kvm_pmu_hyp_counter_mask(vcpu) is non-zero.
+
+Because access_mdcr() also requests KVM_REQ_RELOAD_PMU on
+MDCR_EL2.{TPM,TPMCR,HPMD,HCCD,HPMN} writes and kvm_pmu_reload_part() runs a
+full __kvm_pmu_put()/__kvm_pmu_load() when loaded_on_cpu is true, an L1 VHE
+KVM guest incurs four full PMU reloads per L2 vCPU load/put.
+
+Each cycle pauses active guest counters and runs two DAIF-masked sections.
+Gating the PMUSERENR_EL0 request on the exact conditions that affect
+MDCR_EL2, and avoiding a full put/load when only trap/FGT bits change,
+would avoid this hot-path overhead.
 
 [ ... ]
 
-> +	if (!in_irq) {
-> +		preempt_disable();
-> +		running =3D vcpu =3D=3D kvm_get_running_vcpu();
-> +		if (kvm_pmu_part_on_cpu(vcpu)) {
-> +			local_irq_save(flags);
-> +			irqs_saved =3D true;
-> +			kvm_pmu_drain_pending_ovf(vcpu);
-> +		} else if (running) {
-> +			kvm_pmu_drain_pending_ovf(vcpu);
-> +		}
+> @@ -598,6 +634,9 @@ void kvm_pmu_load(struct kvm_vcpu *vcpu)
+>  	bool reserve =3D !vcpu_get_flag(vcpu, IN_NESTED_ERET) &&
+>  		       !vcpu_get_flag(vcpu, IN_NESTED_EXCEPTION);
+> =20
+> +	if (reserve && kvm_test_request(KVM_REQ_RELOAD_PMU, vcpu))
+> +		return;
+> +
+>  	__kvm_pmu_load(vcpu, reserve);
+>  }
+
+[Severity: Medium]
+Can kvm_pmu_load() program guest PMU counters without reserving them from
+host perf when a nested exception runs while KVM_REQ_RELOAD_PMU is pending?
+
+When KVM_REQ_RELOAD_PMU is set (for example by KVM_SET_ONE_REG) on a
+GUEST_OWNED vCPU, vcpu_load() returns early here because reserve is true,
+leaving loaded_on_cpu false and host counters unreserved.  If KVM_RUN then
+exits early with a pending signal, kvm_xfer_to_guest_mode_handle_work()
+returns -EINTR and skips check_vcpu_requests().
+
+kvm_arch_vcpu_ioctl_run() still calls kvm_nested_flush_hwstate().  If
+NESTED_SERROR_PENDING is set and now targets vEL2, it calls
+kvm_inject_nested(), which sets IN_NESTED_EXCEPTION around
+kvm_arch_vcpu_put() and kvm_arch_vcpu_load().
+
+Because IN_NESTED_EXCEPTION makes reserve false, kvm_pmu_load() bypasses
+the deferral and calls __kvm_pmu_load(vcpu, false), overwriting hardware
+counters still owned by host perf.  The subsequent vcpu_put() then zeroes
+and stops them without triggering a host perf reschedule.
+
+Deferring whenever KVM_REQ_RELOAD_PMU is pending (or tracking whether host
+counters are actually reserved) would prevent loading unreserved counters.
+
+[ ... ]
+
+> @@ -680,6 +724,12 @@ static void __kvm_pmu_put(struct kvm_vcpu *vcpu, boo=
+l release_counters)
+>  	/* Save pending guest hardware and IRQ/NMI-latched overflows. */
+>  	kvm_pmu_drain_pending_ovf(vcpu);
+> =20
+> +	vcpu->arch.pmu.loaded_on_cpu =3D false;
+> +	kvm_arm_setup_mdcr_el2(vcpu);
+> +	isb();
+> +
+> +	local_daif_restore(daif);
+> +
+>  	if (release_counters)
+>  		kvm_pmu_set_guest_counters(pmu, 0);
+>  	local_irq_restore(flags);
 
 [Severity: Low]
-This question rests on an ARM64/GIC architecture detail that could not be
-confirmed from the kernel source: when a guest counter overflow asserts a
-level-sensitive physical PMU SPI and causes ARM_EXCEPTION_IRQ, can the GIC
-still deliver it after PMOVSCLR_EL0 is cleared before local_irq_enable()?
+Does __kvm_pmu_put() need an isb() between restoring PMCR_EL0 and calling
+kvm_arm_setup_mdcr_el2()?
 
-kvm_arch_vcpu_ioctl_run() calls kvm_pmu_sync_hwstate() while local IRQs
-are still masked, before unmasking them to take the physical interrupt.
-If the SPI is still delivered after kvm_pmu_drain_pending_ovf() clears
-PMOVSCLR_EL0, armv8pmu_handle_irq() returns IRQ_NONE.
+This rests on an ARM64 architectural ordering detail that could not be
+confirmed here: without an isb(), can the MDCR_EL2 write (raising HPMN and
+clearing HPME/HLP) take effect before write_sysreg(val, pmcr_el0) restores
+host PMCR_EL0.{E,LP}?
 
-Because armpmu_request_irq() requests SPI PMU interrupts via request_irq()
-without IRQF_NO_DEBUG, repeated IRQ_NONE returns can cause
-note_interrupt() to disable that CPU's physical PMU IRQ line.
-
-> +	} else if (kvm_pmu_part_on_cpu(vcpu)) {
-> +		u64 hw_ovf =3D read_sysreg(pmovsset_el0) & mask;
-> +
-> +		if (hw_ovf) {
-> +			write_sysreg(hw_ovf, pmovsclr_el0);
-> +			isb();
-> +			atomic64_or(hw_ovf, &vcpu->arch.pmu.pmovs_pending);
-> +		}
-> +	}
-
-[Severity: Medium]
-Does unconditionally clearing all guest overflow bits in PMOVSCLR_EL0
-break virtual PMU interrupt delivery when PMINTEN and PMCR_EL0 writes are
-untrapped?
-
-On FEAT_FGT hosts, kvm_arm_setup_mdcr_el2() clears MDCR_EL2_TPM and
-MDCR_EL2_TPMCR, and __compute_hdfgwtr() does not trap PMINTEN or PMCR_EL0
-for normal partitioned guests.
-
-Draining a masked or disabled counter's overflow bit clears hardware
-pmovsset_el0, so a later untrapped guest write unmasking it or setting
-PMCR_EL0.E neither fires a physical PMU IRQ nor traps, delaying virtual
-IRQ injection until an unrelated VM exit.
-
-Conversely, if a virtual PMU IRQ is already asserted while guest PSTATE.I
-is set and the guest clears PMINTENCLR_EL1 or PMCR_EL0.E without trapping,
-KVM does not re-evaluate overflow status to deassert the vGIC line,
-delivering a spurious interrupt when the guest unmasks IRQs.
-
-[ ... ]
-
-> +	if (kvm_pmu_part_on_cpu(vcpu)) {
-> +		pmint =3D read_pmintenset();
-> +		pmcr =3D read_pmcr();
-
-[Severity: Medium]
-Is the hot-path overhead of local_irq_save()/local_irq_restore() and
-hardware PMU sysreg reads necessary on every VM exit and entry?
-
-kvm_arch_vcpu_ioctl_run() calls kvm_pmu_overflow_status() on both VM entry
-and exit.  On VM exit IRQs are already disabled, yet on GICv3 pseudo-NMI
-hosts local_irq_restore() unconditionally writes SYS_ICC_PMR_EL1 and runs
-pmr_sync() (dsb sy).
-
-Masking IRQs here looks unnecessary because kvm_pmu_drain_pending_ovf() is
-already lockless and IRQ/NMI-safe, host perf does not touch guest
-PMINTENSET_EL1 or PMCR_EL0 while loaded_on_cpu is set, and
-local_irq_save() does not mask PMU pseudo-NMIs anyway.
-
-In addition, kvm_pmu_drain_pending_ovf() reads pmovsset_el0 on both exit
-and entry even though guest counters do not count in EL2, and once any
-masked counter leaves a bit latched in shadow PMOVSSET_EL0, every exit and
-entry also executes read_pmintenset() and read_pmcr().
-
-> +	} else {
-> +		pmint =3D READ_ONCE(ctxt_sys_reg(&vcpu->arch.ctxt,
-> +					       PMINTENSET_EL1));
-> +		pmcr =3D READ_ONCE(ctxt_sys_reg(&vcpu->arch.ctxt, PMCR_EL0));
-> +	}
-
-[ ... ]
-
-> +	if (hyp_mask && !(__vcpu_sys_reg(vcpu, MDCR_EL2) & MDCR_EL2_HPME))
-> +		reg &=3D ~hyp_mask;
-> +
-> +	overflow =3D !!reg;
-> +
-> +	if (overflow && !in_irq &&
-> +	    kvm_pmu_get_access(vcpu) =3D=3D VCPU_PMU_ACCESS_FREE) {
-> +		scoped_guard(preempt)
-> +			kvm_pmu_set_guest_owned(vcpu);
-> +	}
-
-[Severity: Medium]
-Can the lockless !running path observe a torn PMCR_EL0 value with
-ARMV8_PMU_PMCR_E transiently cleared during __kvm_pmu_put()?
-
-With a userspace irqchip, another vCPU can reach
-kvm_pmu_part_overflow_status() without vcpu->mutex via kvm_vcpu_on_spin()
--> kvm_arch_dy_runnable() -> kvm_pmu_should_notify_user() while the target
-vCPU is being scheduled out after publishing vcpu->ready:
-
-CPU0                                 CPU1
-kvm_sched_out()
-  WRITE_ONCE(vcpu->ready, true)
-  kvm_arch_vcpu_put()
-    ...
-    __kvm_pmu_put()
-      PMCR_EL0 &=3D ~PMCR_MASK
-                                     kvm_vcpu_on_spin()
-                                       ...
-                                       kvm_pmu_part_overflow_status()
-                                         pmcr =3D READ_ONCE(PMCR_EL0)
-                                           <-- sees PMCR_E =3D=3D 0
-      PMCR_EL0 |=3D val & pmcr_mask
-
-Because __kvm_pmu_put() updates PMCR_EL0 with two plain RMWs, CPU1 can see
-PMCR_E =3D=3D 0 and spuriously return false for the directed-yield runnabil=
-ity
-check.
-
-On the same path, __kvm_pmu_put(), kvm_pmu_direct_reg_write(), and
-kvm_pmu_reload_part() perform plain writes to PMCR_EL0, PMINTENSET_EL1,
-and PMOVSSET_EL0, while kvm_pmu_part_overflow_status() reads MDCR_EL2 and
-vcpu->arch.pmu.access without READ_ONCE() or a running check.
-
-Combining __kvm_pmu_put()'s PMCR_EL0 update into a single WRITE_ONCE(),
-using WRITE_ONCE()/READ_ONCE() consistently for these shadow registers,
-and gating the pmu.access check on running would avoid both the torn read
-and the data races.
+kvm_pmu_drain_pending_ovf() only executes isb() when hardware guest
+overflow bits are non-zero, and kvm_arm_setup_mdcr_el2() writes MDCR_EL2
+directly on VHE without a preceding isb().  If the MDCR_EL2 write can take
+effect first, active host counters could briefly pause or wrap at 32-bit
+width when the guest had PMCR_EL0.E or PMCR_EL0.LP cleared.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211182238.2460=
-233-1-coltonlewis@google.com?part=3D23
+233-1-coltonlewis@google.com?part=3D21
