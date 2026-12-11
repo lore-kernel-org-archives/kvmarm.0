@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797013380;
-	b=jHbNN/aWZvUWMuv53WdJakutJlZpLcplWftco25h6hVz6K3cJa/vT6fKL0Sf8xVCgSeB
-	 e81S+4x8ZFm5TWH1IhjguDcEAyrzyuenKapJFP5vxTyfEIcpy0GkgSCxuXB6CWpVTAPdn
-	 UinYYN4ipvc7/jMwahmnuzRHzImKn6WxS1UY+G1AU2AC0OuUe0ThT1LfntMxaLbj0VoVa
-	 7QStmoQcmqMlc3mXD4w/sYHM89ygIDY2ugz9Fy6wq8KW3/ATH0rq8jbS+2eWS5H4JgOj6
-	 TSVwO7d40Opje5ZF/E3nmKPNcalvCziA0qKG9+XZtS8sx7AbU4Nlh0AhsosUe0eJElw==
+	t=1797013381;
+	b=u2VB1z42U1A8ev2QtZ4kB6OnvqpIHW2mKSx9t0U79H0U3HzvIA1hacq1OZWVcebuxCOv
+	 3gCKCBqdwYg0Xww4lOxFjSfqtvKQnolVn8EWbB6rI7oTsGls5N2lu/kXxIaaZFQ5tYi6P
+	 5owoAHJWy2I+ducnNbWaJEAHN8BBiYtr625zGyAqhExXlChzf38D+Xc6YziKnYfkHUrDU
+	 5k6OTCzNBlCAebJuSUUFkjqH9xpYsL7XmnBtTS+t/+PL0J3Xa2tZSQUsp/wva6JBA/f2/
+	 f+VwvhgBRp5WVy1t7KWbsgaTNnh1BEig3uNAlfC2xuOA9HGZKAmydeIZWA3aMMdfLMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797013380;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797013381;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=pw3oynXMXgmDkeqW5VerzjAztQMfLYNjaijovbpwRpA=;
-	b=GBxLNeoTmVx9LdYEICYaaMUxT64Qps0oawErdq6RP+GOMb/tYXUIG32Hp6h907NR2GwG
-	 qCEVr+003zZOTLjvJPJjq92shLOeoUegqypuT0y5vae0iMO1VcFhRqdMjeq2vc0mb0jUC
-	 Vug9vyIT6ZNx0KEtNXh/CTD/VooNjhKYLxEmVvHZNwXtacNGf2l6Qm4Aj+zd6jByVrzM7
-	 WLhYd2rZuuJjDEtXGDELvSg5YGmpsRPNEUWOOuLC8MCmfCdm/tGTA1CtLT/R+1w1CJ7nj
-	 Zgw0OxyVRPuSkrK9HmhnWIq5iVUNtuiw1Q+JgoA5W6nN6YoRbyIT/t5qE118PvNblKg==
+	bh=5NAe/hip9GiOWENbpVDSr1MwEbjF2UH5CAJPs4fOZpI=;
+	b=YSJiLY1X32opi03chqbrqxNEqE7BRW/6GQAS4AiRrXVZazL1VMqGUtC8SRmrym2uN8i7
+	 Dytdt2ZejszJ1M/C90Mbl3gJtOtNXT1/3WqL5TosQoCqexXBDsvHXfuGlUSZu8kESPlk0
+	 MgGbTsmg4pgcUrq/elmnGqemntJmW3xLC1Xuc+c/e4ygPVqOJDe8hX1DGz5XRZpjijR2o
+	 lUK3E3wL2IIhYVklLBSmPLHWP4FKzISfRfHFdBqUHI3t2VcoaVV4GhcBncM1BRDsqdEu4
+	 rXYae94Q4Q1Q7PK3l9W2PaEktJ5H6GgzbDp2Q4YNRl+dOY2hJ5HGo0Y2effCMquqaUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OcguerR5;
-	arc=none smtp.remote-ip=209.85.167.199
-Received: from mail-oi1-f199.google.com (mail-oi1-f199.google.com [209.85.167.199])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mrgCcYAH;
+	arc=none smtp.remote-ip=209.85.210.72
+Received: from mail-ot1-f72.google.com (mail-ot1-f72.google.com [209.85.210.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81A31606C784
-	for <kvmarm@lists.linux.dev>; Fri, 11 Dec 2026 18:23:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81A31606C784
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95736606D542
+	for <kvmarm@lists.linux.dev>; Fri, 11 Dec 2026 18:23:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95736606D542
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OcguerR5
-Received: by mail-oi1-f199.google.com with SMTP id 5614622812f47-4cc89e86e9eso2033401b6e.3
-        for <kvmarm@lists.linux.dev>; Fri, 11 Dec 2026 10:23:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mrgCcYAH
+Received: by mail-ot1-f72.google.com with SMTP id 46e09a7af769-862b2e1885cso1954680a34.3
+        for <kvmarm@lists.linux.dev>; Fri, 11 Dec 2026 10:23:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797013379; x=1797618179; darn=lists.linux.dev;
+        d=google.com; s=20260707; t=1797013380; x=1797618180; darn=lists.linux.dev;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=pw3oynXMXgmDkeqW5VerzjAztQMfLYNjaijovbpwRpA=;
-        b=OcguerR5yeUQ9vES+mm2hgQOrEMg78wz0hOYxd6Z7yodMfaOA2f3PqpZLJXA6QX4cA
-         IbFBF1pQ8iH7nl2hBZROguKDEzIQy3elVgBAJz5nvtzMMIx2wp9bPkp6EfOS2xH9Gvr/
-         fiIO8d/T8zK4ATo/k9rSKhYsVGwMi2QbfDA/rWxkyaeqYvT0S3lMciVwaw6lNkdHDUO0
-         glzDc1F45JDYK3mPQZGhtPYFIzxvkv5VJv3FzInZtXeki4irp5B6AfGqk3Uo1KjmwWDm
-         vt76inXiZrChJ79yLqvZCs6bAlHbjge+/+ftPpUQG3mAMlkS3nc0h0/Wn6y5Jq/JEvr1
-         1LGw==
+        bh=5NAe/hip9GiOWENbpVDSr1MwEbjF2UH5CAJPs4fOZpI=;
+        b=mrgCcYAHdEXdv2FZbI2olFBhd6N0AaG3qfihzRpsy/6O4jJiiCpTPY+zqsChj3pqey
+         3IJ1hqGZd6kIkuGiRmeJOEelX7RU/tDMRiATBlKuV1UkpYuJNblaG+pIs/fSDciPx7Fx
+         7+LXP4h1EqELl/spUnOQ4oXmwoWhndUvMdOOhvJfP5XVSg/OLjSQzBFZ65YCwfj2T80B
+         Zv8ovqpGfFHYiukQPSNBCsL+fXt6S3ks7rZrTsleh4XDclYUxtPO3hpEc5H0MOklJ6TZ
+         Zu5EtihwK06eOOU6YWs/w9D5ntzVWqzd2FJq2Nq7bcZBepHXQ4owHsnDv/4ixUAqUPJ6
+         SGjQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797013379; x=1797618179;
+        d=1e100.net; s=20260707; t=1797013380; x=1797618180;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=pw3oynXMXgmDkeqW5VerzjAztQMfLYNjaijovbpwRpA=;
-        b=iELAgsZpvB/X4W7R6/EwCzPDYa4XZygmqCgbaZz+kr216NaMLVsyz4acjj52w1cSbk
-         JLMZ4zKzxt/l1RVys2ybGfQA89ovpLbkix7O41pJqs9I+owIhdqV/LCmSWRdVY/R/e9h
-         w6RlrgZESZthxSmUULLhBLMNgVsODbbtfdeVFB8gCci3UZGA2RD9UGgcxcuruO88cyfY
-         2SQKuD92BBDZOSBw+UEgSeAVR9labCxwmcPj274Po/vNNgUCq8NudFwZQUylxB2iWmaS
-         n6G8yOfDnIzIAtsS/3zBl4nB2jMR394Ln6Bv77zv9qDax/tOVQ3Z0AK7/a/0v9QuP4bi
-         oWzA==
-X-Forwarded-Encrypted: i=1; AL+hErGX2zOgKq+9yFZmdkEtDIAMPHyNxUR+pxgWV0RVEMVvFUVs65Lh7OtUVEY9pwDaXFDh8mjiOK0=@lists.linux.dev
-X-Gm-Message-State: APuU4Z9aIpof8Ud6x/HETAJmialmcOUOH1BwfhKWSrockP6zRe2cESR6
-	YNjsn16jlwDGIOcn1i7rHCdcSbNdKLlmq/dLR7ddjvTCpmo3JfU535669Ve5N1jkZ83ElpuuDeb
-	H2DskTWyOkm2AduPQpwVtRcPOgQ==
-X-Received: from iobbk17.prod.google.com ([2002:a05:6602:4011:b0:9c4:b80b:7605])
+        bh=5NAe/hip9GiOWENbpVDSr1MwEbjF2UH5CAJPs4fOZpI=;
+        b=zJmJU5TtHOm0wY6m7KtaOjMNMkAAJIEwTX6MFQ3mZbJbzPCP/VEpYqWeiHXTkGvrrh
+         D8HlEW8nhQCnvT+O7275kqJrG0pqHTz3/ZWpalDtAUg3ChBzbstZHKgQsquShsfS4mV1
+         Bmgmaqm6f/+MG7wAjjyUU41PSRhAylRe5vidhYMnD5bokUhot5rhO3FIjZA8F4IJfEKT
+         vVX1Jr9QmxKIXRI8wQEf8/IiMmfA9ozUcBA3hfMSqwWl9T+iWIGSKEFu3SoG9EOji/PC
+         VRygrtg5b86fg5F1535p1cxJwktIIYpWSsxm2mw00pvabNvqvqpRMgyHTQxQEHEfqlb5
+         DLgA==
+X-Forwarded-Encrypted: i=1; AL+hErF7mKv7NTdqvqif5MfQJFbo8Px/huEtY9OHocyitcWpU2YtYgRFR1Wctoec97mK54giSF9k2Lg=@lists.linux.dev
+X-Gm-Message-State: APuU4Z/LlVw5JpXVWEtTURtY9ew8+AR9LNKpqIur+zRDAFUszL65JqsA
+	D1eGLevxZR6DcBmPLqIJdhrbxvQtaa1xt/JA2VdOpW2+yxyswbLp6cl6XLRD+Tq7Op96747hTbS
+	FoZn0fWPv7bxAzwS8cClzxOWacw==
+X-Received: from iobhl14.prod.google.com ([2002:a05:6602:f0e:b0:9d3:b408:7991])
  (user=coltonlewis job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6808:6509:b0:57e:6f22:6430 with SMTP id 5614622812f47-57fc5eb5dc5mr4125049b6e.3.1797013379487;
- Fri, 11 Dec 2026 10:22:59 -0800 (PST)
-Date: Fri, 11 Dec 2026 18:22:24 +0000
+ 2002:a05:6808:2381:b0:4d6:90f3:74a2 with SMTP id 5614622812f47-57fc62fedcamr4154549b6e.45.1797013380309;
+ Fri, 11 Dec 2026 10:23:00 -0800 (PST)
+Date: Fri, 11 Dec 2026 18:22:25 +0000
 In-Reply-To: <20261211182238.2460233-1-coltonlewis@google.com>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
@@ -81,8 +81,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261211182238.2460233-1-coltonlewis@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261211182238.2460233-18-coltonlewis@google.com>
-Subject: [PATCH v11 17/31] perf: Add perf_pmu_resched_update()
+Message-ID: <20261211182238.2460233-19-coltonlewis@google.com>
+Subject: [PATCH v11 18/31] perf/core: Prioritize kernel-owned pinned events
+ when scheduling groups
 From: Colton Lewis <coltonlewis@google.com>
 To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>
 Cc: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
@@ -100,110 +101,126 @@ Cc: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
 	Colton Lewis <coltonlewis@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-To modify PMU guest counter reservations dynamically, the per-CPU
-available counter mask must be updated while host perf events are
-temporarily scheduled out.
+When scheduling event groups in visit_groups_merge(), pinned and
+flexible groups are ordered by group_index (creation order). Normally,
+kernel-owned pinned events such as the hardlockup NMI watchdog are
+created at boot with group_index 0 and are scheduled ahead of userspace
+events.
 
-Introduce perf_pmu_resched_update() to update PMU state while holding
-cpuctx->ctx.lock in between scheduling perf events out and scheduling
-them back in. It accepts a callback invoked between ctx_sched_out() and
-perf_event_sched_in(), accomplishing atomic counter mask updates with
-minimal perf API expansion.
+However, if the NMI watchdog is disabled and re-enabled at runtime
+after a userspace pinned per-CPU event is already active, the
+watchdog's group_index is larger than the userspace event's
+group_index. When hardware counters are constrained (for example, when
+PMU partitioning reserves counters for a guest and leaves only one
+general-purpose counter for the host), the userspace pinned event
+claims the remaining counter first and merge_sched_in() transitions the
+kernel watchdog event into PERF_EVENT_STATE_ERROR.
 
-Refactor ctx_resched() into __ctx_resched() to invoke the callback at
-the appropriate point.
+Order per-CPU pinned kernel-owned events (is_pinned_kernel_event())
+ahead of userspace pinned events in perf_event_groups_cmp() and
+perf_less_group_idx() while leaving per-task kernel events (such as KVM
+vPMU counters) and flexible groups ordered by group_index for normal
+round-robin rotation.
 
+Suggested-by: James Clark <james.clark@linaro.org>
 Tested-by: James Clark <james.clark@linaro.org>
 Signed-off-by: Colton Lewis <coltonlewis@google.com>
 ---
- include/linux/perf_event.h |  3 +++
- kernel/events/core.c       | 45 +++++++++++++++++++++++++++++++++++---
- 2 files changed, 45 insertions(+), 3 deletions(-)
+ kernel/events/core.c | 34 +++++++++++++++++++++++++++-------
+ 1 file changed, 27 insertions(+), 7 deletions(-)
 
-diff --git a/include/linux/perf_event.h b/include/linux/perf_event.h
-index b52348eca6ef1..395c005be2ab2 100644
---- a/include/linux/perf_event.h
-+++ b/include/linux/perf_event.h
-@@ -1243,6 +1243,9 @@ extern int perf_event_task_disable(void);
- extern int perf_event_task_enable(void);
- 
- extern void perf_pmu_resched(struct pmu *pmu);
-+extern void perf_pmu_resched_update(struct pmu *pmu,
-+				    void (*update)(struct pmu *, void *),
-+				    void *data);
- 
- extern int perf_event_refresh(struct perf_event *event, int refresh);
- extern void perf_event_update_userpage(struct perf_event *event);
 diff --git a/kernel/events/core.c b/kernel/events/core.c
-index 4ab3919ac78e9..c8d78cc64e697 100644
+index c8d78cc64e697..ea4a8878221b0 100644
 --- a/kernel/events/core.c
 +++ b/kernel/events/core.c
-@@ -3016,9 +3016,10 @@ static void perf_event_sched_in(struct perf_cpu_context *cpuctx,
-  * event_type is a bit mask of the types of events involved. For CPU events,
-  * event_type is only either EVENT_PINNED or EVENT_FLEXIBLE.
-  */
--static void ctx_resched(struct perf_cpu_context *cpuctx,
--			struct perf_event_context *task_ctx,
--			struct pmu *pmu, enum event_type_t event_type)
-+static void __ctx_resched(struct perf_cpu_context *cpuctx,
-+			  struct perf_event_context *task_ctx,
-+			  struct pmu *pmu, enum event_type_t event_type,
-+			  void (*update)(struct pmu *, void *), void *data)
+@@ -237,11 +237,18 @@ class_perf_ctx_lock_constructor(struct perf_cpu_context *cpuctx,
+ 
+ #define TASK_TOMBSTONE ((void *)-1L)
+ 
+-static bool is_kernel_event(struct perf_event *event)
++static bool is_kernel_event(const struct perf_event *event)
  {
- 	bool cpu_event = !!(event_type & EVENT_CPU);
- 	struct perf_event_pmu_context *epc;
-@@ -3054,6 +3055,9 @@ static void ctx_resched(struct perf_cpu_context *cpuctx,
- 	else if (event_type & EVENT_PINNED)
- 		ctx_sched_out(&cpuctx->ctx, pmu, EVENT_FLEXIBLE);
- 
-+	if (update)
-+		update(pmu, data);
-+
- 	perf_event_sched_in(cpuctx, task_ctx, pmu, 0);
- 
- 	for_each_epc(epc, &cpuctx->ctx, pmu, 0)
-@@ -3065,6 +3069,41 @@ static void ctx_resched(struct perf_cpu_context *cpuctx,
- 	}
+ 	return READ_ONCE(event->owner) == TASK_TOMBSTONE;
  }
  
-+static void ctx_resched(struct perf_cpu_context *cpuctx,
-+			struct perf_event_context *task_ctx,
-+			struct pmu *pmu, enum event_type_t event_type)
++static bool is_pinned_kernel_event(const struct perf_event *event)
 +{
-+	__ctx_resched(cpuctx, task_ctx, pmu, event_type, NULL, NULL);
++	return event->attr.pinned &&
++	       !(event->attach_state & PERF_ATTACH_TASK) &&
++	       is_kernel_event(event);
 +}
 +
-+/**
-+ * perf_pmu_resched_update() - Reschedule a PMU on the current CPU with a callback
-+ * @pmu: PMU to reschedule on the current CPU
-+ * @update: Optional callback invoked after scheduling events out and before
-+ *          scheduling them back in
-+ * @data: Opaque pointer passed to @update
-+ *
-+ * Operates only on the current CPU. @update runs with local IRQs disabled and
-+ * the perf context raw spinlocks held, so it must not sleep, acquire non-raw
-+ * spinlocks, or re-enter perf context locking. perf_pmu_disable(@pmu) is only
-+ * invoked if @pmu has an active event context on the current CPU.
-+ */
-+void perf_pmu_resched_update(struct pmu *pmu, void (*update)(struct pmu *, void *), void *data)
-+{
-+	struct perf_cpu_context *cpuctx;
-+	struct perf_event_context *task_ctx;
-+	unsigned long flags;
-+
-+	local_irq_save(flags);
-+	cpuctx = this_cpu_ptr(&perf_cpu_context);
-+	task_ctx = cpuctx->task_ctx;
-+	perf_ctx_lock(cpuctx, task_ctx);
-+	__ctx_resched(cpuctx, task_ctx, pmu, EVENT_ALL | EVENT_CPU, update, data);
-+	perf_ctx_unlock(cpuctx, task_ctx);
-+	local_irq_restore(flags);
-+}
-+EXPORT_SYMBOL_GPL(perf_pmu_resched_update);
-+
- void perf_pmu_resched(struct pmu *pmu)
+ static DEFINE_PER_CPU(struct perf_cpu_context, perf_cpu_context);
+ 
+ struct perf_event_context *perf_cpu_task_ctx(void)
+@@ -1787,7 +1794,8 @@ static inline struct cgroup *event_cgroup(const struct perf_event *event)
+  */
+ static __always_inline int
+ perf_event_groups_cmp(const int left_cpu, const struct pmu *left_pmu,
+-		      const struct cgroup *left_cgroup, const u64 left_group_index,
++		      const struct cgroup *left_cgroup, const int left_kernel,
++		      const u64 left_group_index,
+ 		      const struct perf_event *right)
  {
- 	struct perf_cpu_context *cpuctx = this_cpu_ptr(&perf_cpu_context);
+ 	if (left_cpu < right->cpu)
+@@ -1830,6 +1838,13 @@ perf_event_groups_cmp(const int left_cpu, const struct pmu *left_pmu,
+ 	}
+ #endif
+ 
++	if (left_kernel >= 0) {
++		bool right_kernel = is_pinned_kernel_event(right);
++
++		if ((bool)left_kernel != right_kernel)
++			return left_kernel ? -1 : 1;
++	}
++
+ 	if (left_group_index < right->group_index)
+ 		return -1;
+ 	if (left_group_index > right->group_index)
+@@ -1845,7 +1860,8 @@ static inline bool __group_less(struct rb_node *a, const struct rb_node *b)
+ {
+ 	struct perf_event *e = __node_2_pe(a);
+ 	return perf_event_groups_cmp(e->cpu, e->pmu_ctx->pmu, event_cgroup(e),
+-				     e->group_index, __node_2_pe(b)) < 0;
++				     is_pinned_kernel_event(e), e->group_index,
++				     __node_2_pe(b)) < 0;
+ }
+ 
+ struct __group_key {
+@@ -1859,8 +1875,9 @@ static inline int __group_cmp(const void *key, const struct rb_node *node)
+ 	const struct __group_key *a = key;
+ 	const struct perf_event *b = __node_2_pe(node);
+ 
+-	/* partial/subtree match: @cpu, @pmu, @cgroup; ignore: @group_index */
+-	return perf_event_groups_cmp(a->cpu, a->pmu, a->cgroup, b->group_index, b);
++	/* partial/subtree match: @cpu, @pmu, @cgroup; ignore: @kernel, @group_index */
++	return perf_event_groups_cmp(a->cpu, a->pmu, a->cgroup,
++				     -1, b->group_index, b);
+ }
+ 
+ static inline int
+@@ -1869,9 +1886,9 @@ __group_cmp_ignore_cgroup(const void *key, const struct rb_node *node)
+ 	const struct __group_key *a = key;
+ 	const struct perf_event *b = __node_2_pe(node);
+ 
+-	/* partial/subtree match: @cpu, @pmu, ignore: @cgroup, @group_index */
++	/* partial/subtree match: @cpu, @pmu, ignore: @cgroup, @kernel, @group_index */
+ 	return perf_event_groups_cmp(a->cpu, a->pmu, event_cgroup(b),
+-				     b->group_index, b);
++				     -1, b->group_index, b);
+ }
+ 
+ /*
+@@ -4042,6 +4059,9 @@ static bool perf_less_group_idx(const void *l, const void *r, void __always_unus
+ 	const struct perf_event *le = *(const struct perf_event **)l;
+ 	const struct perf_event *re = *(const struct perf_event **)r;
+ 
++	if (is_pinned_kernel_event(le) != is_pinned_kernel_event(re))
++		return is_pinned_kernel_event(le);
++
+ 	return le->group_index < re->group_index;
+ }
+ 
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
