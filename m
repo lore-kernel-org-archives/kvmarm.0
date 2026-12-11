@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796970753;
-	b=GxoU03IR0cTSIHgt02YTCftelTOJDH1XH+O0K4EMh4ZIQVLOlkZsH68KXTFLozOWEkfp
-	 /3Ueb67+ZrDf3bjfpBGEv211yAyH/FS1B6m3oaT3dzq+HEvH12YFXfmY8cIxJNvboV9iE
-	 i1jnCfHOGSN1isQjiS/VGRL823hX1IiGTYoWFqkACqLXk2YEYY+rBybN4aIxc4B1fI0uM
-	 uu6u4aum0lOfzMg7Z6FcaAmomIH5VwNolAAflxpzSWRaehwHIzNc+XnGzc3c8NYxs+7YR
-	 p08SczhFgFw5XDsUI9zqdldzIMffJpOd2+iSIBdSc85sJgL4tD8Ok0XxqEsS5KOO6xA==
+	t=1796970752;
+	b=I+Hj93wztJp+hH/zOd543ybGNtFDKGlfrNROtRmE2OVDCmmWnndMtoonLhZ2bsTj3sMK
+	 Zf3yTLbf1vS+mMQ+6AZh4r3LUesjnJXRonXfYADHqTE5qrCkVYFV2+op1Sd16a8cm2sVr
+	 jFr7H+B3V5DohW30nFwsieMpZ09F8Bt0zbLJU2ENxybn9xcvS72scwewREbG6sfYN9Ee3
+	 gRVzqZxKZVsIsqyS/reTB0x2bKq4WOF8o+6r42igmpOpCU8pt7+UKh8wg9EKROFbMtYV8
+	 ieUkqhjwFiYKErJz6volyeXisE7Q+Y0Ho0JNxw3WRcG7AS36EflR6mHe/YZS1/3QNMQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796970753;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796970752;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=RSvksaTyMjLChRrisFLm2sE07uEoMlwEo4VRW4+rpYI=;
-	b=YQ0r3U9eGNnyFUYKcp6bomuRi4cHHVfRFN6VVV5LtavIPh+y/7ytN0jdknSO8yKbhJpw
-	 akNM9237pwm8l4QmhS4HcgnrIXnn1rd42438NxQusFZdECYChvypuRT3gaARNnEKVBird
-	 z5do78gTVs3UfChbuFP31+RUZzTFbodNw9sUzUDS3hkZI6i2YkSsiZ7Aepny2J69/n1tJ
-	 0kBkatu4YF7U2uyjMcPeUAAp1zhoNcjKgmpFeOVZAATVeJiOP2/L9UFqjWaKmA/jc7HDw
-	 eB4lbjCu0SroxK+uBKcf2uXbgleArWKxRGOhDOhGQyUWGtTIobwSavMLuVXCP7Qk8hg==
+	bh=LeaNYr8r6juqI88NfVP8V8riTICuvfCDHPiEPOgbEA4=;
+	b=NVEOQ25sQkW9bPDSt1U3OMGqed15Y5NsozGiHJkpV8+zeSi9V1UP3Ctpme+3/KC+SUrl
+	 t9rHZK55WvPsY0WOkaSBG/AI7DBxSzh2xKOZzeReO0qSECd1c0kZM+96aTUjAlZEW6yIb
+	 ZGjzUzNPpBmr7QWpGMzIprAFgFlDw+qlbnKJ9JWInEzfCYA0dDK+st73hZh817Q8hDg6s
+	 p2WSOQGeel/nUUIkJWZUHcoYCVYwXfKg7CD3AqWX+fNktM1ZILb0eMYXfnV2DJZKjtlA1
+	 YxcKs1l4x0TdNnFQbPRQC2ia4mXz6vdx4QVpn5QyYO9W9vP6aAwlwptpLbnovgovFoA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KcWHyNGp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ULYfEP2k;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70A22606A325;
-	Fri, 11 Dec 2026 06:32:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCD15606A681;
+	Fri, 11 Dec 2026 06:32:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KcWHyNGp
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ULYfEP2k
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796970753;
-	b=BBTokgXWqay8hosgzjUF+WTJc+Q+QolI9W5Ze0r6boh8fSPdmqS6v9Tro8xO5Fq8fQxK
-	 FEFkHuOY9k9gNzVrP2ybM7OsbzKGeteinr1f4CmlR6VcQj1OT4PiP4tHQgOR/HVWjuIH6
-	 MnhKhPZmXc4UoUp7Pnb63VH5tJKVNY3IEOmtg0sZlsb/m2VpdVTIHvaXmEeHg0e3lnmSr
-	 /YqebUhBP62YMzSdJZVsvkCSrsb3hccC8o8twEj9uoRkng8RMGbzzqFLqb0da+nYj9ZDd
-	 s97N1lIfV8RrN4dADxGjT3RSyQW7w+IRZhqiKObTTjBWnCPKw5pzitDz9VpLfcljmGA==
+	t=1796970752;
+	b=uKQLcQFjvxNQzQwb6cqqaSzl1hPhJMkeKju/XHvRsO0vSmI0S3nHbZ1A6cGsDOdwDSPZ
+	 0u0Yv/W7oZujcMoQ80fdkLfPw84idrKAF/XbBj8FeK/2xexWp+Nlg0x/OgJDCfGs9IJjB
+	 moEjEwJmLK+zxDP8imS+hnPbTMtWCzsDZztcbVmjk9ClqR0dzVgtiXa61oclFzRCAg4Y8
+	 TQ8qfA6g3qJ8QqIO6e8cb5hqg3neKTOOpq8zICwTenN7ra+odUQetl7Jhv2NfCNCu7NaZ
+	 PgGsmVuCGX9VHIXo+N3WTAnbImfgNlV32DTSCMJdJfc9pFs771uyY7gPx/fc2VoYZ8A==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796970753;
+	c=relaxed/relaxed; t=1796970752;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To;
-	bh=RSvksaTyMjLChRrisFLm2sE07uEoMlwEo4VRW4+rpYI=;
-	b=q/82cD3AX3v3zpfu4/1agBAXhKYLsNdRQeMFv9Gj4JdO+JEGFIG2xOEkoUjuGkRLk7P3
-	 f2018Ti9tIfocTBZvfB3V37YCCtaSDeHHOP4lOqTevZHYvjw5z5QBMTwQ8obCOrVRB5Wm
-	 IIcEzAcR2SH/i8kxMimX4IzpIWG+llZ79NXLEnvr8mDq94I6PSjtJc59LNk6/99uakTVP
-	 fLn24nIPOKdT3ViwlU42AXOdUY/Q+/KtZRfhuEdyOBBLORe4kLCMWAu8HcjJ8fBK3dlxA
-	 gzYlBfQFplLjLqoUCGqgKZ7tPsOWk5DpHIDMMv1V6G+PC9GI/ftblnSRIcfLAqKuINQ==
+	bh=LeaNYr8r6juqI88NfVP8V8riTICuvfCDHPiEPOgbEA4=;
+	b=onuqCpA0cJgVcFtuiq2kE1q5v0pjp+V+nsKrPJNuS/CCp2bxMfyqUyZCEqxy1iS1hVSN
+	 Q/td7HLeLCA64BCoWUaYtMrC1XsH7plvIje6LTLhA1NxXwjGhV1h0Yz110IuAov0Xe1z/
+	 qxjtZAY7q5dnrktC2kZmm0/LHA8dVqoaAeYG84kpX3eqCx6ZFQ805Y3V7PNswyO/DyVog
+	 c3U7rCcr+ywqZeAcJMTF/YQZDMZ3HxLWJjWDyPIX54BBOJiThvtIOrNCfWGq/ruQXV5r9
+	 GmHmdIQpew1WfRAGX5n7MoYCIoiTZNGNJsIl/0NFX+8IJa9ffmrWyYU3tnTiE60iROw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0304A1F00A07;
-	Fri, 11 Dec 2026 06:32:32 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id C739C1F0092B;
+	Fri, 11 Dec 2026 06:32:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796970753;
-	bh=RSvksaTyMjLChRrisFLm2sE07uEoMlwEo4VRW4+rpYI=;
+	s=k20260515; t=1796970752;
+	bh=LeaNYr8r6juqI88NfVP8V8riTICuvfCDHPiEPOgbEA4=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=KcWHyNGpG4pnXN62gsO1m85rtE4n2GagRkkKeCW8lMVR9NPwLRK42Xm5sssQ6sQO3
-	 4EQmuZjvU4SnMvxMPW47Z5rWRSm6NcdnCk6Ph16m9VFL/EdZlOIZD122Jf30YlPZHd
-	 Vbp86WCcLsSU1rLIcRCd8wJgz61oTgJjR8lhUrPOsEhk7uryrptVQMOHuQtKa5pW+D
-	 fnZ1YjpBwG93O6hR79Zi6G/KYJD8oeFLw8YiK5d7o6J+S7O7rUSHc+bgBRC3RkA02Q
-	 WR5tnTfR/ZOS3BWac6jCgCQMJK1iNm10KUVC3D9gpajTUQM3ncYL45DO4EyJoEfIDS
-	 16fKgNo6BGklw==
+	b=ULYfEP2kSW6NpCSrsAtPFZ8xtua0zhMPLKxlelG1udEd69NZr7ctN7fD9WJYMRihU
+	 UD881bMNjA8OvQdZuT9SQBoh9Da7/umKrY+LDdlsyl7rdlbUc2IvBjzZLAqeliyR3C
+	 0QCWwpG3ZKJvzwNUF9/MM+fhc1AuJYgdFYBjmmZvj/SG8x4C4HmoM5yXtaKWa2zApB
+	 Uz4fQ1X2xCRu3V/Tlwao1atsWleYdIBmhZCwtBlHTlQoTuXvYzporpsplnnXp2TpG8
+	 NsE1CH+o/kOPFlUBLfz+ivsCEgt2Wny1EwhS7tzutZgc8dYBKECi/O3uSGFr/xY8lw
+	 MSTbYLbcL9hRg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 80B765257C;
+	by lkml.kernel.org (Postfix) with ESMTP id 50DBB52578;
 	Fri, 11 Dec 2026 06:32:31 +0000 (UTC)
 From: Minhang Zhang via B4 Relay <devnull+sesame_h.qq.com@kernel.org>
-Date: Fri, 11 Dec 2026 14:32:29 +0800
-Subject: [PATCH v4 3/3] KVM: arm64: Only clamp MTE_frac when the VM has MTE
+Date: Fri, 11 Dec 2026 14:32:28 +0800
+Subject: [PATCH v4 2/3] KVM: arm64: Discard guest deferred errors when RAS
+ is hidden
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -84,7 +85,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-kvmarm-resend-v2-20261208-v4-3-a0e7d79a6ac0@qq.com>
+Message-Id: <20261211-kvmarm-resend-v2-20261208-v4-2-a0e7d79a6ac0@qq.com>
 References: <20261211-kvmarm-resend-v2-20261208-v4-0-a0e7d79a6ac0@qq.com>
 In-Reply-To: <20261211-kvmarm-resend-v2-20261208-v4-0-a0e7d79a6ac0@qq.com>
 To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, 
@@ -99,11 +100,11 @@ Cc: Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>,
  kvmarm@lists.linux.dev, stable@vger.kernel.org, 
  Minhang Zhang <zhangminhang@kylinos.cn>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796970749; l=2327;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796970749; l=2162;
  i=sesame_h@qq.com; s=20261208-kvmarm-qq; h=from:subject:message-id;
- bh=qWYuHN4Jl3010whSOngPZ5UxQRN7qq1lIwHq6bwdSTk=;
- b=zwvL42BPXShRmdKyR3zZpIdMa6ngjoGmAYosUYXuSTNM0q9qGJ5wvRS9TUVAPxkRyBhB91vYf
- 7/N5lbHBSpJBR5F7n6+Fgz7ZUD+mxyRO6yj7DMO8zUSWFfp68fhbHLR
+ bh=XAF3h+JvaCtqP71e4Wnr96NXzUXweVzIW6VRwoPYicQ=;
+ b=MaD1OsoAoIQZwpTJg0aQuf2qz2dMiJkzw7aqM9LPL0VUKF8OrNfcnWwkvZZWtOQLIQyrgkWRM
+ DpLGm8SureiAdxrr5Jd41LhDFM30JH7ziJUFD1Mf0wt2wqVnkG08E+6
 X-Developer-Key: i=sesame_h@qq.com; a=ed25519;
  pk=3LJtvnpnyAoAfSPUlwnVpl5KvsgRTVX/LO+lD7i9MMU=
 X-Endpoint-Received: by B4 Relay for sesame_h@qq.com/20261208-kvmarm-qq
@@ -113,54 +114,53 @@ Reply-To: sesame_h@qq.com
 
 From: Minhang Zhang <zhangminhang@kylinos.cn>
 
-On a host with ID_AA64PFR1_EL1.MTE == 2 and MTE_frac == 0xf,
-set_id_aa64pfr1_el1() rewrites a userspace MTE_frac value of 0 to 0xf.
-This preserves compatibility with older KVM versions that hid MTE_frac,
-without advertising asynchronous tag check faults that the host does
-not support.
+On a RAS-capable host, userspace can hide FEAT_RAS from the VM. KVM
+still switches VDISR_EL2 in that case. Outside the nested vSError path,
+the hardware value is saved in the DISR_EL1 slot and restored on the
+next entry.
 
-The rewrite also applies to VMs without MTE. For these VMs,
-sanitise_id_aa64pfr1_el1() clears both MTE and MTE_frac, so userspace
-reads MTE_frac == 0. Writing that value back changes it to 0xf, which
-does not match the sanitised value of this non-writable field.
+Do not preserve this deferred error state for a guest that is not
+exposed to FEAT_RAS. Skip sampling VDISR_EL2 on exit and explicitly
+clear the hardware register on entry, rather than restoring a saved
+value. Keep the host capability check before accessing the register.
 
-When restoring the register to a VM whose ID registers have not yet
-been finalised, this causes arm64_check_features() to return -E2BIG,
-which set_id_reg() translates to -EINVAL for KVM_SET_ONE_REG. This can
-prevent userspace from restoring a VM even though MTE is disabled.
+Apply this rule only to guest contexts. nVHE uses the same return-state
+helpers for the host, whose state must remain independent of the
+running VM's advertised features. Leave the userspace register
+interface and vSError injection unchanged.
 
-Checking the VM's MTE capability alone is insufficient: nested
-virtualisation also hides MTE and MTE_frac, even when that capability
-is enabled.
-
-Use the MTE field from KVM's sanitised ID register, which includes both
-the VM's MTE capability and the nested virtualisation restrictions.
-Only apply the compatibility rewrite when that field reports MTE2,
-leaving MTE_frac at zero for VMs where KVM hides MTE.
-
-Fixes: fe21ff5d4b46 ("KVM: arm64: Make MTE_frac masking conditional on MTE capability")
-Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
+Fixes: 1fab657cb2a0 ("KVM: arm64: Make ID_AA64PFR0_EL1.RAS writable")
 Signed-off-by: Minhang Zhang <zhangminhang@kylinos.cn>
-Cc: stable@vger.kernel.org
 ---
- arch/arm64/kvm/sys_regs.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/arch/arm64/kvm/sys_regs.c b/arch/arm64/kvm/sys_regs.c
-index 5555e17a7710..72340b64efab 100644
---- a/arch/arm64/kvm/sys_regs.c
-+++ b/arch/arm64/kvm/sys_regs.c
-@@ -2364,8 +2364,9 @@ static int set_id_aa64pfr1_el1(struct kvm_vcpu *vcpu,
- 			       const struct sys_reg_desc *rd, u64 user_val)
- {
- 	u64 hw_val = read_sanitised_ftr_reg(SYS_ID_AA64PFR1_EL1);
-+	u64 vm_val = kvm_read_sanitised_id_reg(vcpu, rd);
- 	u64 mpam_mask = ID_AA64PFR1_EL1_MPAM_frac_MASK;
--	u8 mte = SYS_FIELD_GET(ID_AA64PFR1_EL1, MTE, hw_val);
-+	u8 mte = SYS_FIELD_GET(ID_AA64PFR1_EL1, MTE, vm_val);
- 	u8 user_mte_frac = SYS_FIELD_GET(ID_AA64PFR1_EL1, MTE_frac, user_val);
- 	u8 hw_mte_frac = SYS_FIELD_GET(ID_AA64PFR1_EL1, MTE_frac, hw_val);
+diff --git a/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h b/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
+index 4a008c8a696b..6cf4c503bcad 100644
+--- a/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
++++ b/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
+@@ -211,6 +211,10 @@ static inline void __sysreg_save_el2_return_state(struct kvm_cpu_context *ctxt)
+ 	if (!cpus_have_final_cap(ARM64_HAS_RAS_EXTN))
+ 		return;
  
++	/* Discard the guest's deferred error state if RAS is hidden. */
++	if (ctxt_is_guest(ctxt) && !ctxt_has_ras(ctxt))
++		return;
++
+ 	if (!vserror_state_is_nested(ctxt_to_vcpu(ctxt)))
+ 		ctxt_sys_reg(ctxt, DISR_EL1) = read_sysreg_s(SYS_VDISR_EL2);
+ 	else if (ctxt_has_ras(ctxt))
+@@ -364,7 +368,9 @@ static inline void __sysreg_restore_el2_return_state(struct kvm_cpu_context *ctx
+ 	if (!cpus_have_final_cap(ARM64_HAS_RAS_EXTN))
+ 		return;
+ 
+-	if (!vserror_state_is_nested(ctxt_to_vcpu(ctxt)))
++	if (ctxt_is_guest(ctxt) && !ctxt_has_ras(ctxt))
++		vdisr = 0;
++	else if (!vserror_state_is_nested(ctxt_to_vcpu(ctxt)))
+ 		vdisr = ctxt_sys_reg(ctxt, DISR_EL1);
+ 	else if (ctxt_has_ras(ctxt))
+ 		vdisr = ctxt_sys_reg(ctxt, VDISR_EL2);
 
 -- 
 2.25.1
