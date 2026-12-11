@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797015231;
-	b=ar91GQf7gGB61yQjD0jYRRoYWfKHsAwj6m2IZVHyDKpnys8BDXVyalpS3nmpGg4pCDB5
-	 SzQ3ljG1MRZ1YGY1b13/58sQGF8YdWPvE81WNR/tXpLs1XV8jewV03kcvCUc35LD5mnEy
-	 FT1E3Gpiyowc1E876Ae10aEmwzspTkM8tZf8VfFiTR1hVbqv+alYC9I4gA88yjh4/j4/5
-	 rhaW+ogEzZ3MJspOj/qf4NNJQZjYy2Tif6hy7qNmcjJCGR5AxMY0gTGWq3rac8UWSe7Po
-	 H1JBJ7L39U2YM5ssSCr4LOQCvKRz0b4GXdyDZS6mGtNPyXOmYoBgvP6hALFgPEnH6wA==
+	t=1797015567;
+	b=43fnlMbccjaACe+HE/eJHZJJMzmI/CdHVA/FltS1ysJdD7RoORtQBCD0AFim1cb8I4L+
+	 2jfHr0GAEdwbgLYeBZAC+0ASknAAFcM0F14b9oeihSA/eyWAG16JtG88IjofQqSKjm0FH
+	 PKN+Dyv0UmJlM/k/0yAGcJMITwE4hUkPvoYXblW1JNCpr9Z3k4QBVrQM0ys3H5UombqyG
+	 gTTS2zpMlrMccIBRhJs6qZVJq9meLtHikNbX8kXQwpU6EMd+Obu6cIpvpOH/xLd0TWeMN
+	 7CeHWK81KnKmQn8W/UxPpRcu8fbBjxuCtMWxbgOWt94O+gi1xn3jiaH8JjKFSgyaOmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797015231;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797015567;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=zjiDOatGIt9vNe58wtreqZKI9Heb8nSjhc+6wqVSwvg=;
-	b=qAhzp+bgo7LC9ttRY4toxRdY23VBUZ6Iqq3QWWb/5rVtkMnMhnjQfEfrR3NbmZCPIxuG
-	 0RnAH9iqvyNI3nfXeHeabz4OskaFWb1vDN6I3rzhEv3G1m7FbmWOhNmINvn0aW3Ck2YXi
-	 cViRxMAIsTp7decn7GgNGYykFUPYpc0snP8A2y5nZkOwsBbXSBThb25/IhDrKFgpputGs
-	 L7BeS4DGw+6KzQq642ER0rZ9TYtJyOWetfwKGDxdXlkniq60bqkdVf2mftGvzJuswF4l6
-	 VLnLJFYOjIEKpzOGakrChCH7ErYiMineT8RcATOi9PR+RzV+An0n/HTZ5O9bIIh/TYQ==
+	bh=CmkhwEIfyUP0TOqFhCzcOMvuOPFxH+Zkqtnx5vEHY3A=;
+	b=RlrIK9tU4Wn+QCLYLCFThKnMCSRR9mBWUy+B/PswSZHfa0L5Gb19w8okBGDEPAGkUfSQ
+	 sLetFib1m+Xq9JyeONyO5nFi6xhXP/V4andd7rxQlJFadg9IX0lI61FltTlTLgt5f01G3
+	 /XFb8eUIDGiaXd0W19TOTE5tSj40Z8qMWfDa1YYk1oNmbhYg+g+EAvqbLSslbXepmyNLe
+	 XETET2/i6YqzAJNl9iuUHTrDcxwy9QyfYjhrJjCvwfQLxIq9PqTrSN0Cy4FxiZfIqjEaF
+	 GKa+MNvcFanqVDvAz41P5R1Ja3IiKwMu8J6IAwc8yv1kdhIKlyeFwbfUlmTDZcOdLiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gTMQZZtM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mlEe6NZ2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A03AF606A31A;
-	Fri, 11 Dec 2026 18:53:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B427A606A31D;
+	Fri, 11 Dec 2026 18:59:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gTMQZZtM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 019E71F01562;
-	Fri, 11 Dec 2026 18:53:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mlEe6NZ2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 06D8C1F01562;
+	Fri, 11 Dec 2026 18:59:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797015231;
-	bh=zjiDOatGIt9vNe58wtreqZKI9Heb8nSjhc+6wqVSwvg=;
+	s=k20260515; t=1797015567;
+	bh=CmkhwEIfyUP0TOqFhCzcOMvuOPFxH+Zkqtnx5vEHY3A=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=gTMQZZtMIAi4ldxl+BOxkT9fb0NJpWyIPV+MAambto4z7EcukCSYsC8JdFBTwXSE3
-	 FW+dFzy4nfcmUBz9S5sf3Br2Wye/H074VPhKlpYaRda+pJX8tWFVtTVFDMX02eKY+9
-	 zLixkKWkgfO9nzxsrLtVzHu4FrD6Ug36uYkx9cHa8EysyjrLt9FR6T25BYMZh25aBl
-	 sSHu9V4oFPYPFYx9qffcvlqTjYriylSuQ8aa+Mq+jeovFl0iEUwZSZ5Jv8NU5UdKJP
-	 V7xesxn2OtKrgCbTbw2lr63N7xnS/q2tkH0X/8adTKQ+41CG6AvDiPlxHA5mMwRkQu
-	 WyV9GwLamMVoQ==
-Message-ID: <sashiko-outbox-264339@kernel.org>
+	b=mlEe6NZ2Z7LC3WqffSTFrzOB0P+regcAjHeXz24mPQib3rfXl+GoeSTVVlna+yG4N
+	 ZP+/piI+0NYXive0wOe9bIDjTn4n94T7vBR2G1lxw/A6lcsI02O/iiSzaC1KToeUzH
+	 GDK2yR7BPJ9slOUbupmeIhMGTCwgLcLjaJXLYhOIsQgkOkk0Irs1p/Pic3HN4aKykh
+	 2NWKiFPUj0cxNi4ixrfPw92QArVHlXHZ/NAaUE6pAGco+rxhgUqSgk2PLE0+rTfN+v
+	 daUr9gExddkbeV3ZFI1EgzyKM6n3hS/rTrBG7oMHc407ho51gWDzoEJ7C1/H9lYU1m
+	 I73zUUvpOBcWA==
+Message-ID: <sashiko-outbox-264349@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v11 16/31] KVM: arm64: Enforce PMU event filter at
- vcpu_load()
+Subject: Re: [PATCH v11 20/31] KVM: arm64: Apply dynamic guest counter
+ reservations
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Colton Lewis" <coltonlewis@google.com>
 Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, linux-perf-users@vger.kernel.org, "Oliver
  Upton" <oupton@kernel.org>, "Marc Zyngier" <maz@kernel.org>
-In-Reply-To: <20261211182238.2460233-17-coltonlewis@google.com>
+In-Reply-To: <20261211182238.2460233-21-coltonlewis@google.com>
 References: <20261211182238.2460233-1-coltonlewis@google.com>
- <20261211182238.2460233-17-coltonlewis@google.com>
+ <20261211182238.2460233-21-coltonlewis@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvmarm@lists.linux.dev
@@ -62,119 +62,55 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 18:53:50 +0000
+Date: Fri, 11 Dec 2026 18:59:26 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] KVM: arm64: access_mdcr() leaves emulated PMU perf_event
-  filters stale
-- [Low] KVM: arm64: MDCR_EL2.HPMD and PMCCNTR_EL0 in
-  kvm_pmc_counts_at_el2()
-- [Low] KVM: arm64: verify HDFGWTR_EL2 traps indirect PMXEVTYPER_EL0
-  writes
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] KVM: arm64: perf_cgroup_switch() fails pinned events before
+  kvm_pmu_put()
 --
 
-commit c0d8f160f36a357d4b46ea8dc153a966be130e04
+commit 86fb3af466337a6944e26e05ac000e27477ad2ca
 Author: Colton Lewis <coltonlewis@google.com>
 
-KVM: arm64: Enforce PMU event filter at vcpu_load()
+KVM: arm64: Apply dynamic guest counter reservations
 
-This commit enforces the KVM PMU event filter in hardware for Partitioned
-PMU on vCPU load and trapped event-type register writes, and updates
-kvm_pmc_counts_at_el2() to check MDCR_EL2.HCCD for PMCCNTR_EL0.
+This commit reserves and releases guest PMU counters dynamically in
+kvm_pmu_load() and kvm_pmu_put(), updating the per-CPU counter mask and
+rescheduling host perf events on collision or after squeezing a host event.
 
 > diff --git a/arch/arm64/kvm/pmu-direct.c b/arch/arm64/kvm/pmu-direct.c
-> index 30aa8c628b811..f941f1d377d6f 100644
+> index f941f1d377d6f..082e0e1d05c3c 100644
 > --- a/arch/arm64/kvm/pmu-direct.c
 > +++ b/arch/arm64/kvm/pmu-direct.c
 
 [ ... ]
 
-> @@ -304,6 +363,7 @@ void kvm_pmu_direct_reg_write(struct kvm_vcpu *vcpu, =
-unsigned int reg,
->  		if (reg =3D=3D PMCCFILTR_EL0)
->  			mask &=3D ~kvm_pmu_event_mask(vcpu->kvm);
->  		__vcpu_assign_sys_reg(vcpu, reg, val & mask);
-> +		kvm_pmu_apply_single_event_filter(vcpu, reg - PMEVTYPER0_EL0);
->  		break;
-
-[Severity: Low]
-This rests on an ARM64 architectural detail that could not be confirmed
-from the kernel source: when MDCR_EL2.TPM is cleared on a FEAT_FGT host
-with HDFGWTR_EL2 setting PMEVTYPERn_EL0 and PMCCFILTR_EL0 but not
-PMSELR_EL0, can an indirect PMXEVTYPER_EL0 write bypass trapping?
-
-On FEAT_FGT hosts with a Partitioned PMU, kvm_arm_setup_mdcr_el2() clears
-MDCR_EL2_TPM and __compute_hdfgwtr() relies on HDFGWTR_EL2_PMEVTYPERn_EL0
-and HDFGWTR_EL2_PMCCFILTR_EL0 to trap event-type writes into
-kvm_pmu_direct_reg_write().
-
-If indirect PMXEVTYPER_EL0 (or AArch32 PMXEVTYPER) writes do not trap
-under those bits, a guest could write PMSELR_EL0 and PMXEVTYPER_EL0
-directly in hardware, bypassing vcpu->kvm->arch.pmu_filter and the
-clearing of ARMV8_PMU_INCLUDE_EL2 until the next kvm_pmu_load().
-
-[ ... ]
-
-> diff --git a/arch/arm64/kvm/pmu.c b/arch/arm64/kvm/pmu.c
-> index 29e65a314a8a5..8d8cfc71408db 100644
-> --- a/arch/arm64/kvm/pmu.c
-> +++ b/arch/arm64/kvm/pmu.c
-> @@ -970,8 +970,13 @@ bool kvm_pmc_counts_at_el2(struct kvm_pmc *pmc)
->  	struct kvm_vcpu *vcpu =3D kvm_pmc_to_vcpu(pmc);
->  	u64 mdcr =3D __vcpu_sys_reg(vcpu, MDCR_EL2);
+> @@ -611,7 +680,26 @@ void kvm_pmu_put(struct kvm_vcpu *vcpu)
+>  	/* Save pending guest hardware and IRQ/NMI-latched overflows. */
+>  	kvm_pmu_drain_pending_ovf(vcpu);
 > =20
-> -	if (!kvm_pmu_counter_is_hyp(vcpu, pmc->idx) && (mdcr & MDCR_EL2_HPMD))
-> +	if (pmc->idx =3D=3D ARMV8_PMU_CYCLE_IDX) {
-> +		if (mdcr & MDCR_EL2_HCCD)
-> +			return false;
-> +	} else if (!kvm_pmu_counter_is_hyp(vcpu, pmc->idx) &&
-> +		   (mdcr & MDCR_EL2_HPMD)) {
->  		return false;
-> +	}
-> =20
->  	return kvm_pmc_read_evtreg(pmc) & ARMV8_PMU_INCLUDE_EL2;
->  }
+> +	if (release_counters)
+> +		kvm_pmu_set_guest_counters(pmu, 0);
+>  	local_irq_restore(flags);
+> +	preempt_enable();
+> +}
 
 [Severity: Medium]
-Does honoring MDCR_EL2.HCCD here leave emulated PMU perf_event filters
-stale when a nested hypervisor toggles MDCR_EL2.HCCD?
+Can releasing guest counters here permanently put an incoming task's pinned
+cgroup perf events into PERF_EVENT_STATE_ERROR?
 
-kvm_pmc_counts_at_el2() is shared with arch/arm64/kvm/pmu-emul.c, but
-access_mdcr() in arch/arm64/kvm/sys_regs.c only requests
-KVM_REQ_RELOAD_PMU on MDCR_EL2_HPME changes for emulated PMU, and
-kvm_pmc_enable_perf_event() only re-enables an existing perf_event.
+In prepare_task_switch(), perf_event_task_sched_out() runs before
+fire_sched_out_preempt_notifiers().  When a partitioned-PMU vCPU is
+preempted, perf_cgroup_switch() calls ctx_sched_in() for the incoming task's
+cgroup while cpuc->cntr_mask still excludes the guest's counters.
 
-If an L1 guest at vEL2 with PMUv3p5 sets PMCCFILTR_EL0 to count EL1 and
-EL2 (P=3D0, NSH=3D1) while MDCR_EL2.HCCD=3D1, pmc->perf_event is created wi=
-th
-attr.exclude_kernel set.  Clearing MDCR_EL2.HCCD does not recreate it, so
-PMCCNTR_EL0 still does not count in vEL2.
-
-On a subsequent ERET to L2, kvm_pmu_nested_transition() then sees
-kvm_pmc_counts_at_el1(pmc) =3D=3D kvm_pmc_counts_at_el2(pmc) and skips
-recreating pmc->perf_event, leaving L2 EL1 cycle counting disabled as
-well.
-
-Commit "KVM: arm64: Implement lazy PMU context swaps" updates
-access_mdcr() to reload on MDCR_EL2.HCCD changes for Partitioned PMU, but
-leaves the emulated PMU path unchanged.
-
-[Severity: Low]
-This rests on an ARM64 architectural detail that could not be confirmed
-from the kernel source: does MDCR_EL2.HPMD also prohibit PMCCNTR_EL0 from
-counting at EL2, either unconditionally or when FEAT_PMUv3p5 and
-MDCR_EL2.HCCD are not implemented?
-
-mdcr_el2_feat_map in arch/arm64/kvm/config.c exposes MDCR_EL2_HPMD from
-PMUv3p1 while MDCR_EL2_HCCD is only exposed from PMUv3p5, leaving HCCD
-RES0 on PMUv3p1-PMUv3p4 guests.
-
-If MDCR_EL2.HPMD also applies to PMCCNTR_EL0, skipping the MDCR_EL2_HPMD
-check for ARMV8_PMU_CYCLE_IDX causes kvm_pmc_counts_at_el2() to return
-true when HPMD is 1 and HCCD is 0, allowing PMCCNTR_EL0 to count at vEL2
-in both partitioned and emulated PMU modes.
+If armpmu_add() fails, merge_sched_in() disables the pinned event and sets
+PERF_EVENT_STATE_ERROR.  The subsequent perf_pmu_resched_update() from
+kvm_sched_out() -> kvm_pmu_put() cannot recover it because merge_sched_in()
+skips events in error state, so counting stops until userspace re-enables i=
+t.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211182238.2460=
-233-1-coltonlewis@google.com?part=3D16
+233-1-coltonlewis@google.com?part=3D20
