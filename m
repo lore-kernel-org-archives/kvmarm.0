@@ -1,68 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796982614;
-	b=3XHLLEOT5SM8uFnH4xYQHb7MxXWykkCenwrcnIZ5putEhXyZzzfbhJqBc9f+Sg3+QUaK
-	 Bwdbt1fCyH+07DILHJ/uA8Q3bAUhPcGyESj1nddjZ+yS+iNU19bBGQc8qkbMu9r5IdEi9
-	 Wcq/IMW4K5/qkuHd3sK7FeZvW7J1B/1LL7jj2iRzY9XFJK6Ihwv1dIkYhGK2Jbn/XlgYI
-	 l2S6LZt0DuHbkaZbf27OeLRehExLUFPLoyNAnUHYZ7og0BF2OBQ4afgHQZcO25EkP1jC9
-	 HNgBSLwIX1NkqBGC4txzu11BaHV2s+A5QdNCfC4JdTWHcPHn6QQsvj6HOjMpTQkcGbg==
+	t=1796983738;
+	b=b5B0O4OwV6Ym7kVpxcSdkfBLxrt2FEavB0P7sfBgfh/AwIAlbjQEwGhfUenPZdoqFfn5
+	 aDjmFMmYs+MYH+mYweKhUc/YaSgIoFxVZ35VOOx1RE+blJhVhoaBufkJ3v4f2zfaqapGn
+	 k4m7N5crrBGbjp03Ac5cy1hZBRWsvzUs+EbvNA1b2+orWxD5QWhaKIVheDuwilxaSu+CP
+	 2z55gzf5M/EZXK8bwVzDnQFBhIUn5dOliDgHaBpsO5OTANZAe1s+gRnd7IHHKbrbvkfxB
+	 qBNsgSor53pTewhKhsiki4bUfk2yUguuJoU6lOdy67vUm9h3faOG0pDZMBFLcA8YizA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796982614;
-	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-SA-Exim-Connect-IP:
-	 X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:X-SA-Exim-Scanned;
-	bh=+ru1dUY/97LP9lWYwjpZIqwKJoxXplcy4RkKaqU3XoM=;
-	b=ESMTWujz55s1nXFmZepgQ57zZ1BmvPXozB7ft18AKSw53qubJbLaxG+FGno4gdwzBBOW
-	 lU5TTsDGdKJRO4F/5zihUyNCtsz3Vb8ezQRaD0O5KCdR4WrIlXKX6b/rtHFG/+ood2e2f
-	 G4a9SaR6qicU1j5seGCK83hnLDf5BcglbvjS0XraofdgNno2uHVaW1RBn3/mx8r9JDryr
-	 2HWiikwTEV25Iahz7J96YuUmNwsCqW00ddMm9MJ6XdLHKDeq9NPCHv+rcYJrzljQM4MFb
-	 dT2CFNDpERbJmCQ7U3NTQ8DbXe4A4XASxFrRORGcj2rVMcGy+phD2tmYH6AlJ92bCRA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796983738;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
+	 X-SA-Exim-Scanned;
+	bh=Cudpc0EG7BzvQXyDMmzX+6LXP16s5ETcXmgQrrvEtT0=;
+	b=szGEyvRAplYHTduDeovwriHP4F/mkG+s5cUywRr8M6TSdbyBpw+EYXR0xFFTsTWTBu+e
+	 b0YbGqJPWZKb1NKjXqn8U/702v3nN9e8CurT3sZT9i5EjayONTp6Ud3a3fSITBVh6ZqTQ
+	 cwjftHM+svvLfdVL/ZK3oqDmJJ+Tjrlgf4LvY9W3eGGFBf60rSSOWeIAeDXCzwp64nTdA
+	 V2q0rpFjkmCZw5AHnBcxwgX3xpTSLjDdoAqRssylvZBEPI1q3oEf8oBlFu4APgId167ju
+	 0fM4Em1Y1K/5uNSnR+LYptn/M2kYO9VOJsdmfliUyf+1fTX8EA/2JvCzK5OVDrkpQlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TuWUgQ9e;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h7MVOuUZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BF28606A696;
-	Fri, 11 Dec 2026 09:50:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 477D4606A325
+	for <kvmarm@lists.linux.dev>; Fri, 11 Dec 2026 10:08:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TuWUgQ9e
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D1FB1F0092B;
-	Fri, 11 Dec 2026 09:50:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h7MVOuUZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DCC311F0093B;
+	Fri, 11 Dec 2026 10:08:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796982613;
-	bh=+ru1dUY/97LP9lWYwjpZIqwKJoxXplcy4RkKaqU3XoM=;
-	h=From:To:Cc:Subject:Date;
-	b=TuWUgQ9eWr4w6WO4fWZMUYNyjQ1A/aqaMjAVt9Xt5QPsz1J9kEGs6b4Pnd9ZKGRqM
-	 JiK/poDcrgkhyMmLFHaKdWPTlr9KxpzKnN13CEePFMTCId80mhp5pOGoxZ5uzpHwQK
-	 FQ0xiXcbpZyWgdI5txLAudWDJFHbeB37pxb0uzVxNjSTCTBy+NwBwZ8yG1QQ2ehXN3
-	 PAmO7/AeTAsQWn0IVFG1nmyJ7+Bj5hfjzzsEm7FSPuqkk1iFOdtswt86G01+sUQyBT
-	 7Un/kYj7qPxV7sH7K24Tc8mn+j9TkbeJmXvzB5hvI5Xwnd4qcmiQDlsjtmwSXoE24C
-	 3sZZMDxf74lPg==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=valley-girl.lan)
+	s=k20260515; t=1796983737;
+	bh=Cudpc0EG7BzvQXyDMmzX+6LXP16s5ETcXmgQrrvEtT0=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=h7MVOuUZH+/WN97qCpE8UowfYXl56LeLvuKq+nrX/TNr8HLxslPcaAncm1XmNO4W0
+	 gAU+IogiPAbevNOYTO8PO121nhh+8SL5J3mPlUf7+gXliLQCU9n2/zaOHtrz0xpY3l
+	 IGFuBn31ULE6Q44FoQZH/JncVybfLTaESpehYtpAZGgQJEL4vde2IU+8kck/2pXujp
+	 /5eIMMxtkmbfDayyjMQCdQPaKx12f8GX/R3Jk5sS9wis+EsG4WZ78adFwXW7iEz5MU
+	 rggSIzml2ncyX8WdnKSNbwB6QRbbMjKLqsr0b4Epq8JWM85sdvdnrdEfT6ZOYVvZow
+	 O9VuJXJcw8l6w==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
 	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.98.2)
 	(envelope-from <maz@kernel.org>)
-	id 1xbxGV-0000000A2r9-0vmR;
-	Fri, 11 Dec 2026 09:50:11 +0000
+	id 1xbxYd-0000000A3Mj-317P;
+	Fri, 11 Dec 2026 10:08:55 +0000
+Date: Fri, 11 Dec 2026 10:08:55 +0000
+Message-ID: <86qzfouo20.wl-maz@kernel.org>
 From: Marc Zyngier <maz@kernel.org>
-To: kvmarm@lists.linux.dev,
-	kvm@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org
-Cc: Steffen Eiden <seiden@linux.ibm.com>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Oliver Upton <oupton@kernel.org>,
-	Zenghui Yu <yuzenghui@huawei.com>,
+To: guyues111@gmail.com
+Cc: Oliver Upton <oupton@kernel.org>,
 	Fuad Tabba <fuad.tabba@linux.dev>,
-	justin.he@arm.com,
-	Dan Carpenter <dan@pereq.eu>,
-	stable@vger.kernel.org
-Subject: [PATCH] KVM: arm64: Revert "KVM: arm64: Load the vcpu in KVM_SET_VCPU_EVENTS"
-Date: Fri, 11 Dec 2026 09:50:07 +0000
-Message-ID: <20261211095007.2284301-1-maz@kernel.org>
-X-Mailer: git-send-email 2.47.3
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Andrew Jones <andrew.jones@linux.dev>,
+	linux-arm-kernel@lists.infradead.org,
+	kvmarm@lists.linux.dev
+Subject: Re: [PATCH 0/2] KVM: arm64: PMU: Fix the sample period for guest counter overflows
+In-Reply-To: <20261211-pmu-overflow-period-v1-0-2e2438774a54@gmail.com>
+References: <20261211-pmu-overflow-period-v1-0-2e2438774a54@gmail.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -71,59 +77,39 @@ List-Subscribe: <mailto:kvmarm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
 X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: kvmarm@lists.linux.dev, kvm@vger.kernel.org, linux-arm-kernel@lists.infradead.org, seiden@linux.ibm.com, joey.gouly@arm.com, suzuki.poulose@arm.com, oupton@kernel.org, yuzenghui@huawei.com, fuad.tabba@linux.dev, justin.he@arm.com, dan@pereq.eu, stable@vger.kernel.org
+X-SA-Exim-Rcpt-To: guyues111@gmail.com, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, andrew.jones@linux.dev, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev
 X-SA-Exim-Mail-From: maz@kernel.org
 X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-This reverts commit 5651590be08a6dc7e36cbef415c8f23af1cda4d9.
+On Fri, 11 Dec 2026 09:41:28 +0000,
+Yuyi Hu via B4 Relay <devnull+guyues111.gmail.com@kernel.org> wrote:
 
-Directly loading the vcpu on event injection opens a can of worm:
-Nothing says that the vcpu is in a state where an exception can be
-reliably injected, as it may not have been initialised yet, and
-the state is essentially unknown.
+[...]
 
-The correct way to handle that is to ensure that the VM has gone
-through an init phase beforehand, which is being handled by
-separate changes (as per the link below).
+> The guest test is not part of this series: it needs about 2^32 guest
+> cycles per case and relies on polling. Fuad's pending overflow test in
+> vpmu_counter_access [1] rewrites the counter before each overflow, so
+> it does not cover this case. I can extend that test once it lands, or
+> post the standalone one if preferred.
 
-Fixes: 5651590be08a6 ("KVM: arm64: Load the vcpu in KVM_SET_VCPU_EVENTS")
-Link: https://lore.kernel.org/r/20261207142851.3709151-2-justin.he@arm.com
-Signed-off-by: Marc Zyngier <maz@kernel.org>
-Cc: Dan Carpenter <dan@pereq.eu>
-Cc: stable@vger.kernel.org
----
- arch/arm64/kvm/arm.c | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+There is no need to wait. Please send the test in whatever form is
+convenient, as part of the series that is supposed to fix a bug.
 
-diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
-index 997a920ba85fa..5ef62490f66cf 100644
---- a/arch/arm64/kvm/arm.c
-+++ b/arch/arm64/kvm/arm.c
-@@ -2013,7 +2013,7 @@ static int kvm_arm_vcpu_get_events(struct kvm_vcpu *vcpu,
- static int kvm_arm_vcpu_set_events(struct kvm_vcpu *vcpu,
- 				   struct kvm_vcpu_events *events)
- {
--	int i, ret;
-+	int i;
- 
- 	/* check whether the reserved field is zero */
- 	for (i = 0; i < ARRAY_SIZE(events->reserved); i++)
-@@ -2025,11 +2025,7 @@ static int kvm_arm_vcpu_set_events(struct kvm_vcpu *vcpu,
- 		if (events->exception.pad[i])
- 			return -EINVAL;
- 
--	vcpu_load(vcpu);
--	ret = __kvm_arm_vcpu_set_events(vcpu, events);
--	vcpu_put(vcpu);
--
--	return ret;
-+	return __kvm_arm_vcpu_set_events(vcpu, events);
- }
- 
- /*
+> An LLM coding assistant was used during the investigation and to help
+> draft the patches, reproducer and commit messages. I reviewed
+> and revised all of it, and ran the tests above on real hardware.
+
+I can definitely tell this is fully AI generated, as the commit
+messages are make no sense. Please rewrite them in terms of the
+architecture (what is not matching the spec?) rather than being a
+translation of the patch.
+
+Thanks,
+
+	M.
+
 -- 
-2.47.3
-
+Without deviation from the norm, progress is not possible.
