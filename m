@@ -1,79 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796970752;
-	b=v+Z/Uy59lIXe5zipZU+GWc/Q4FCH+bPvOjyNol9k1YVlOF6KNBfsPx0G0Cb6FF4JveEc
-	 bmEnkhVBnJZyJvlfrHKrRQ14J7/CHWene9glUWINPPqK4Jz2mVBGp+0GDGSouHgpV3uz+
-	 wRieXvHkeRpD4QI660tKC7yB7nHgXt6qg17yIxIjsanEhgh+Rb/JbaJAOw36HTXxJUrx4
-	 aaTga6KnrFXoPIqmrr1XshqKWtA3tjR5/1UvmDJ+uLJIhzG4ltFxiJ6kKrPNmqC3WpVsP
-	 4DWYgJyzybgNwYMYTloq9ZbvW2THlkIKZSvlMJo/tyCah+v+7Io8QMzJJHt3TfpyDMg==
+	b=fJbAKw2Vdm5yq8oWV3RNWZFO2Yc8NJtyV9ZK4LaA1RyCmW6+d5grDik+EJE9/FVGCZ86
+	 0UMBgaBsXAOPTjJzSaQafevDOb5BHaEUCV9ONsF/1r6oeHBRaIX0lvmu3NrPqbm/NSR/Y
+	 pNpgvj3wXItfNJeMibE4EXGr1VRb53Xo27j56sqX1HSbVJToIu26Dk3GN5ta9Vi0Lyt69
+	 SbPgdCk6Mgz9hFoC4E18A8H1YuzFtzdQU55x78+2CepyXHhR6Pl3wMYsn536P73hHcB9P
+	 tUuf2K8yDjC3dqExdR8JIm0Qr/Sykd/gCz7vDDBkmErOOTAWwPZaW/30KueqDOOTpeQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796970752;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=DZNo1veWLiZUVmD3HUusCV5Y1yHk73Pz56QvujZveNc=;
-	b=rCgsUP3v48OB8Y7IijlWuN/KiULeATPP/BsRpg4N596z3nJYRzKDHsJ7shYEGBwyMzC2
-	 bFVUU5RSBF6moX30mj1CzVx0TI0EQGQD6YuiYDHdE9r1oW3RBEa6Hq9FbEaK/IQkg/RpC
-	 YQUKqlyWPFk36SV2Ns7VtOEf0BGg+rYckQ3tCT7DOA2iMP762Tpu5V+FB3GqOrYcgv/Qb
-	 riZIfRLM7t4z5MikOQ+RUSFiUNi39BPA7FicsFxk1K5UOAwtEIOGcTx1DLuOcIBwcuA0i
-	 J86XH/5zIIpuRNclDYHq7c2VKNv88XIsUH753/p+mU2VUuuI/MOtR+R7uf488jdp+QA==
+	bh=9JKFEeuQrd0a8R4ksfup6qJ/SlmjhP5W9FefQUOu9qc=;
+	b=fIpA4zWEBrj7TErKp0U33kjyPT6Dz1mX1WH1P435Pq32c/iI2V3no6MznnN27oM6SLtA
+	 SXDPDeHaSgjQQzJEMRyRXRfz3zjCaJWMKx/JX5ptc+th2wNkU0S1Ib4eQYRdpP5I3oqu6
+	 SZHdXsa25UP47ew5ov6bmMGvc93h2FYEalj4V5mGldYWgFBwsBt1GtXC/pXcI3CNoeVuz
+	 N4ZcplUnD2lDtkYfA9uagaPBoYW7LCFGCJG8hZE5OaZxudL9SVx7YfDcvpWGsdwWtC+Sj
+	 nbqqEXEpHt2V8zIDhrdqHbwBfvam/qgFXGkeFsVL04dJiS0JoYd7+Mq/LvqCCLY4J8A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ep8XSpHX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Z/ms+NgN";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78463606A33C;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9698D606A685;
 	Fri, 11 Dec 2026 06:32:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ep8XSpHX
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z/ms+NgN
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796970752;
-	b=z9qoio6T7HWwus5b0Ar4V1BDJ4mub7qJJLlcFExZvQxCutScMCTUDZxYDpicmoMioCcI
-	 VWjg+2AZHxurmcBTXQ7N0qhO3pQA/fVHkQI/JgYGYaHCKqruGMo0+dacmWMy8RAnK9Szb
-	 38nEQhldFRsxyJHGAaq5R8YGawobovKT0STxUi6sqEI7a/YWLBMhqj53KhhcIHE4s3rGq
-	 2LIdSiiC31ZDqOs3b6DikxgHfQ+VMfG/pEqzVRgY2ghQHibz1J3Z5e6dWpfufHWCJpq5k
-	 o1DuX/tPwi6gPWtto51D+v5aKIpf9YOM5YqWGHHsMtSgFaYnWv/xZ4AKiMhAZ5C0WLw==
+	b=k4z87dJqSZF8jqNUeig2gmymuZeXFEAPcFpldggQ9XbOFilu1FD4tNuqQ7qyMjGW6eP+
+	 W1Ql6EW4gmWw9vLYkSBcRUadSlxLsOP/q5BFsuHQXfyydyRqQQ/rr6N7aYwMjEXKydjJT
+	 dKKb0e+W/2isrM4/sIbE+XmPotgLWgSSuCbIu9pzznkqy7qKkeiOXb6YSbfkShTgs9M+i
+	 LaUrFDP4h8hZiL4Qg0kvE0Wm2iNddsmBlpVcUt0Kt9yT+gHJ1VoyM6aE1jr6bZLTNCbgv
+	 MVlFdfr8DKsCIfOKDkkl7CM18LfTQxqFssM38h6XkQXGU8mnptUKPbfdVB5CmmPDSgg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796970752;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To;
-	bh=DZNo1veWLiZUVmD3HUusCV5Y1yHk73Pz56QvujZveNc=;
-	b=lHMDjnaFWsCvYH+cuDbLQbKkETDXZQg49uluFwpU4/zeGT0kEGSybBszoistcJSMPCmJ
-	 FVMlaMJi5stWf3Pioq08vvkdsICj915heODZmVPIW+sh51u8t31M3hyQwfGMe7hBAhPg5
-	 YuRI5PFDyyhmOAV41WQakp1d7jmxBDvHzREjNNs7xfJ0saMpEOv9PkzNgmRrBSq5v3GW7
-	 eofijJQbnQ0bqmeEF26L8QurxJByWjqzvomUYntGPbPCTrNo++Dk1xJcFj2mcT7c0WREl
-	 u+J3HtCKV1qD8BT7rYxhlAGe9/OTHwnPZmwYuLwiV24yMJsBVfM93J46QVKg46W8bpA==
+	bh=9JKFEeuQrd0a8R4ksfup6qJ/SlmjhP5W9FefQUOu9qc=;
+	b=HjyKD3xuWC7dZX/ul6kSGMkzmZ52SsI0DEs8ZW6dCYoT/Z1Rl5teWRenCkg6ogf+Skd4
+	 pCQvN6SeZ3Y4VWnh8V6zlKhZfwGq7s8dGqSPA+Vjso7+w6pKgy6pK2OtJP7bnOr4bLnem
+	 Q+3gMKstD+wFIpGe0x6edXxHjPGK+AxxJj1FjcpsbKjDSPkUg+kunLKZs1LXnR9i5Yjcn
+	 hN7F+i7GBCWean6MSTVpX8YcP2q+YrAKIHwwjEvj3k5lZQ+4hKHttnaeibiBM9kQ41YUE
+	 RiH/r+QhmSnU18QMJ7sdrtru6rJDW+XbqI0rzle0nouLov5Iba0m2vlx8rBtGitQD6A==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 965C81F00A06;
+	by smtp.kernel.org (Postfix) with ESMTPS id 855A31F00A04;
 	Fri, 11 Dec 2026 06:32:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796970752;
-	bh=DZNo1veWLiZUVmD3HUusCV5Y1yHk73Pz56QvujZveNc=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Ep8XSpHXxenEgq6I1Q7BFfSskdn+dPFSCyr/4gpXl2wIWiTA1NnBKe3LcG9NUWCtT
-	 zqSnfe8Kp5YcgA2/24eykg/TX4E3Qs/hlvyoz/+5mJ+GP3tubPyEANGYqXBLmcpO2W
-	 oVakgDyXG8XHzZxPm+cITPgHXYLuPoz28Rj6rVfW5A8lnfCOTwdFtLcOU8oa+al1M3
-	 yrjW+8s+dip6TblOs5/Oeesv6fWHZHNbUmmC2nTVCMc0yoyqsZLlgl8xXvlDxsaaZG
-	 qQRv9zdOskiHeu+XD8VvdslJ1YfGkOym5g4QJAVrAeXsCT7NycGhMbyxzyox4g1lY9
-	 FgyhhwHpTccBA==
+	bh=9JKFEeuQrd0a8R4ksfup6qJ/SlmjhP5W9FefQUOu9qc=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=Z/ms+NgN8HE1zSyjNwI9AYyxQA0uVFr3N6X53HwACBNntkd10LuyRX7Dag/G0vOyA
+	 CmCHejfbz1JjWPkRXtczHPfRfi79twDsNhUZ0AYMX1UegwtbtZfBqRxyvJh4W5gfdh
+	 tfZb0vaWqImQXpRMMFTBohIL9oC3ApxNLmF3pEAkQLPAsNyT9SFX6sJkNzx8BID+RN
+	 sHg2TQDKSpSXJiZjoQ/6k0AOUoUbo3xPsTeIEEsKoR5o5BheWdY5MxRKcrEPn8ggS9
+	 eA/2yVDT+UUlVg6RWxsduvtOXcfTmI4/5YiiOlM67n+/xdwgJ8GnjpMa+4g18kxb0p
+	 8pe5goUkDLDpQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 20DCA52576;
-	Fri, 11 Dec 2026 06:32:31 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id D4D165256A;
+	Fri, 11 Dec 2026 06:32:30 +0000 (UTC)
 From: Minhang Zhang via B4 Relay <devnull+sesame_h.qq.com@kernel.org>
-Date: Fri, 11 Dec 2026 14:32:27 +0800
-Subject: [PATCH v4 1/3] KVM: arm64: Mandate CONFIG_ARM64_RAS_EXTN for KVM
- support
+Subject: [PATCH v4 0/3] KVM: arm64: Require RAS support and fix guest
+ RAS/MTE state
+Date: Fri, 11 Dec 2026 14:32:26 +0800
+Message-Id: <20261211-kvmarm-resend-v2-20261208-v4-0-a0e7d79a6ac0@qq.com>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -85,9 +86,11 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-kvmarm-resend-v2-20261208-v4-1-a0e7d79a6ac0@qq.com>
-References: <20261211-kvmarm-resend-v2-20261208-v4-0-a0e7d79a6ac0@qq.com>
-In-Reply-To: <20261211-kvmarm-resend-v2-20261208-v4-0-a0e7d79a6ac0@qq.com>
+X-B4-Tracking: v=1; b=H4sIAPqYG2sC/42OzQ7CIBCEX6XhLIbSQosn38N44GexxJRaMETT9
+ N2FJvZovO3szn4zC4oQHER0qhYUILnoJp9Fe6iQHqS/AXYma0QJ5TUlPb6nUYYRB4jgDU4U7xc
+ NghlliLSUofz/CGDda2NfrlkrGQGrIL0eCjG1uGyKc3DxOYX3ViLR4v/miR95eSbYMM57ZUTHR
+ X2e56OeRlTCUvM3pskYaxmzndV1R8SOWdf1A+fRqMsgAQAA
+X-Change-ID: 20261208-kvmarm-resend-v2-20261208-ce95dbd0af25
 To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, 
  Cornelia Huck <cohuck@redhat.com>
 Cc: Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
@@ -100,11 +103,11 @@ Cc: Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>,
  kvmarm@lists.linux.dev, stable@vger.kernel.org, 
  Minhang Zhang <zhangminhang@kylinos.cn>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796970749; l=1276;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796970749; l=2599;
  i=sesame_h@qq.com; s=20261208-kvmarm-qq; h=from:subject:message-id;
- bh=r0vH21d9kL3/hX1isUlmCknwo2eDn35wSem7eJzs818=;
- b=UPN28zH6pcRgycLTX+KPgUn36KCT2LcEOcaDAHZsaxmHwBI0kNdM939LJM39+kqkun+huj1mF
- uHTHf+93ug+DVxl7jKgxBJywDFnzh8PXvcdGX/uZQ42DcAx8v1UbJSl
+ bh=2YHaT4Mi5YZRW//aDi+/Qy7glJp/o4ZvImCE1gaqZag=;
+ b=EzDilHA7vzhnhLGvOxbLUUMWU9qR3BAMVLdeKkBe2QDbgAMT/W9KyDFGnfDTPe+9kBi+zoOwm
+ S5HWc8rZc6OANtk8LkU4MANo35gdZjp+ECaZQZwIy0AsYXNnwRGn+I3
 X-Developer-Key: i=sesame_h@qq.com; a=ed25519;
  pk=3LJtvnpnyAoAfSPUlwnVpl5KvsgRTVX/LO+lD7i9MMU=
 X-Endpoint-Received: by B4 Relay for sesame_h@qq.com/20261208-kvmarm-qq
@@ -112,41 +115,62 @@ X-Endpoint-Received: by B4 Relay for sesame_h@qq.com/20261208-kvmarm-qq
 X-Original-From: Minhang Zhang <sesame_h@qq.com>
 Reply-To: sesame_h@qq.com
 
-From: Marc Zyngier <maz@kernel.org>
+This revision retains Marc Zyngier's Kconfig replacement for the two
+RAS patches from v3, and adds a separate guest-only VDISR_EL2 discard
+fix. Marc's authorship and original commit message are preserved in
+patch 1.
 
-When running on HW that supports FEAT_RAS without in-kernel support for
-it, we end-up in the weird situation where some registers need to be
-trapped because the guest cannot be shown any of the FEAT_RAS registers,
-but the kernel doesn't know how to do that since CONFIG_ARM64_RAS_EXTN
-is not selected. Bad emulation and side channels follow.
+Patch 2 discards deferred error state when FEAT_RAS is hidden from the
+VM: it skips saving VDISR_EL2 on exit and explicitly writes zero on the
+next entry. The condition is limited to guest contexts because nVHE
+uses the same helpers for the host. The userspace register interface
+and vSError injection are unchanged.
 
-Rather than going after each and every register and complicate the code
-to deal with this nonsense, mandate CONFIG_ARM64_RAS_EXTN when KVM is
-enabled. Snowflakes that can't stomach the added kernel code can disable
-KVM altogether, and I get some peace of mind.
+Patch 3 is the existing MTE_frac fix, unchanged, with Fuad Tabba's
+Reviewed-by retained. The three patches address separate changes.
 
-Reported-by: Minhang Zhang <zhangminhang@kylinos.cn>
-Signed-off-by: Marc Zyngier <maz@kernel.org>
-Signed-off-by: Minhang Zhang <zhangminhang@kylinos.cn>
-Cc: stable@vger.kernel.org
+Changes in v4:
+- Drop the v3 RAS trapping and host_has_ras() snapshot implementation.
+- Carry Marc's Kconfig fix requiring ARM64_RAS_EXTN for KVM.
+- Add a separate guest-only VDISR_EL2 discard fix; retain host handling.
+- Keep the MTE_frac fix unchanged, as patch 3.
+- v3: https://lore.kernel.org/r/20261209-kvmarm-resend-v2-20261208-v3-0-ff55f7fc1709@qq.com
+
+Validation on Linux 7.4-rc5 (fe6ff8d5d675):
+- CONFIG_KVM=y forces CONFIG_ARM64_RAS_EXTN=y; with CONFIG_KVM=n,
+  CONFIG_ARM64_RAS_EXTN can remain disabled.
+- Built arch/arm64/kvm/ with CONFIG_ARM64_MTE=y and =n, including
+  the VHE system-register object and nVHE aggregate.
+- Native tests using the source-extracted VDISR functions passed 2048
+  configuration combinations and 12288 original/candidate comparisons,
+  including a simulated two-VM alternation. This is a fake-register
+  branch test, not a real KVM or hardware test.
+- No full-kernel link, guest runtime, pKVM runtime, hardware SError,
+  ONE_REG ioctl or migration testing was performed.
+
+The VDISR work followed the review request to discard state for
+guests that do not expose RAS while preserving host state; its branch
+tests used source extraction and simulated register accesses.
+AI assistance was used for analysis, implementation.
+
 ---
- arch/arm64/kvm/Kconfig | 1 +
- 1 file changed, 1 insertion(+)
+Marc Zyngier (1):
+      KVM: arm64: Mandate CONFIG_ARM64_RAS_EXTN for KVM support
 
-diff --git a/arch/arm64/kvm/Kconfig b/arch/arm64/kvm/Kconfig
-index cecea0820e52..ed574d42700d 100644
---- a/arch/arm64/kvm/Kconfig
-+++ b/arch/arm64/kvm/Kconfig
-@@ -34,6 +34,7 @@ menuconfig KVM
- 	select GUEST_PERF_EVENTS if PERF_EVENTS
- 	select KVM_GUEST_MEMFD
- 	select KVM_GENERIC_PRE_FAULT_MEMORY
-+	select ARM64_RAS_EXTN
- 	help
- 	  Support hosting virtualized guest machines.
- 
+Minhang Zhang (2):
+      KVM: arm64: Discard guest deferred errors when RAS is hidden
+      KVM: arm64: Only clamp MTE_frac when the VM has MTE
 
+ arch/arm64/kvm/Kconfig                     | 1 +
+ arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h | 8 +++++++-
+ arch/arm64/kvm/sys_regs.c                  | 3 ++-
+ 3 files changed, 10 insertions(+), 2 deletions(-)
+---
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+change-id: 20261208-kvmarm-resend-v2-20261208-ce95dbd0af25
+
+Best regards,
 -- 
-2.25.1
+Minhang Zhang <sesame_h@qq.com>
 
 
