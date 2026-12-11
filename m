@@ -1,73 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796984649;
-	b=FC/rgJ+oAMbLmrc6tp/7N28ZVuH2B5Xbk/zfj+TL4z0guzdySCxykcGXwHK22vnOHIrl
-	 HvYEQVDJUk+5pBedSu1M7bJ1mTucVIRF7nJd8jWTG59CLbTXuQfei6mvOLtlvONLJl3Ke
-	 KDKPpm1MstQzRL+jq/PMBlTATVI04tjAP/vFNpPShTeklV0IRwf1fqKDSJPvJjLkqYLsz
-	 34e9XusYUkvFyO1S//NmyY4de05ZnOIb7ESHTIMoRjPHMDFj3wbAzrTn5oONwbRZDr5sv
-	 R5oFcUnMlLUR+rg9LaSg70HQ6CZv7WlH/An60WULQB/FAriX9mVtJMSEFM5pNxxHVyQ==
+	t=1796984650;
+	b=RpI2sWboA2kqsk1VgeLdKGLKcvF1UqY3aSeHEYODuBpLaDK9xSnqtyv8Kjoi7lBc1Olh
+	 f2Vw2tj4rFnHOl5UE6cuA/0W//UXn35UNk12v85Xw0eM74pIU/X5uggDlEx05szv5AzPw
+	 go3MFCIauTrPxk/fAST/m9RQAw+vofi6uiG83X72JNTm5Rg6tB2yY36eHEwnYP7zS/xZ0
+	 A9fxT2rY9HTu0oMYbnbVeACKyyciIJIJhiI/VjWaiXzsUucyxftE9SLYPIzrixwS1imG5
+	 RfYZm7e4XG4JhPxuxLTji3TAVwttDzqszZMBEHeIu/9rWBhr2MAQkXSstgFUS5xcU7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796984649;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796984650;
 	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:
 	 X-SA-Exim-Mail-From:X-SA-Exim-Scanned;
-	bh=l1GllIrY9Cc2/mnAILh8h4VTEZFuQxlkUN6uRWMlTHM=;
-	b=VcK5gF67Gk3ln7jdc/3jNRZMojeb73Rr/Gt+1HW/JIYforH3gmV5WDZjPZvzPi6uN4aP
-	 45ct7GFN2383K8tcNoSjaKTiRD9sQ06TDx7ygrKghwiaMZVxzI0NaVbYffZEqNGyLraVS
-	 /YQuJ4jWkma1TaZig3ds5QtdB4q1lkAQ1ws71jx4uSlweoNWP5oedGxBT6VdKiwd+gE7U
-	 6YYRwHcw1IiWPQ6wKz/xwMYShTsmSPQ3ph20Eak3wFOrJDQTLrNLRncUZGYlgkjVM/FmL
-	 gpo6D95Qh2E59eXI07uKLyFSF44Ax2yGsuaCehaNFRwRw/ygazBp7ezHonZJwFxFC+Q==
+	bh=gEEU/Ui8ZXjQ8VHoGITozyXnYb7hmz2WYmfTTGN29L4=;
+	b=J2F4hZ4C3UqLcQ8NrufwuliC1GwY0ZqosVWr99XrAxTcFJQPZrL0Ip7ZMVWO8DIWR4gb
+	 Af8Xlz27OpFxe6UG5YThPBzuWufJYUWIP2rY/KlFFt5io8Zan3hC2wAV1H7A8CTExC3cm
+	 egqWYnn/Pl8lno74VAFec7Ool5F+VErY4wr8fEHaf1xxLPJiAzt5nNkd+0QMyAWi3cWrs
+	 SHKP2ehioYlXtoY/sIiyI5MnREOZzjbMETQKjDxhstUuJPSsp1+v2YKGwkOoyY/UTOtyw
+	 MMDocv2dR2B7iXQkByHn/CLlxZFKLDvfDDEbZXXn9y/YqvEXtKZfOKfTaF1YPXqtCLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=idCNNVtC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LmpGxWZI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D367C606A31A;
-	Fri, 11 Dec 2026 10:24:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5316D606A32D;
+	Fri, 11 Dec 2026 10:24:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=idCNNVtC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8CAA1F0093B;
-	Fri, 11 Dec 2026 10:24:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LmpGxWZI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 291FD1F0093B;
+	Fri, 11 Dec 2026 10:24:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796984649;
-	bh=l1GllIrY9Cc2/mnAILh8h4VTEZFuQxlkUN6uRWMlTHM=;
+	s=k20260515; t=1796984650;
+	bh=gEEU/Ui8ZXjQ8VHoGITozyXnYb7hmz2WYmfTTGN29L4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=idCNNVtCpcKpZePI3TO0Ptj1r7GKhnKPIR0t81DV1klb73a42ms5WII77TZzx9FYy
-	 MgZ5EjFliuPmLtrmYa1H+tJ+KnuEMiDJtItnZia+2cvPs6mD0gCIgyR4sS8lAH3jhm
-	 wQJT8fTjMVCKUJiNM243MWL64Cg77sqPHh/Bp07hOO1FtvifwG/V4GonWPcwzyGWM6
-	 xg68Yz5RYxwuacZTyriau+OSYETE3Af4IUdjHOx/5d5ZuMVOgDKWnhDJdue87B/PWn
-	 AL23nSAliBxw4bUsmsHmxFo6Fs7PLTHe+8caJuKeCCJPikDkut8MP3T7Re4+JuelD4
-	 ZJeVE68O7L0LA==
+	b=LmpGxWZImtRgsuMIvoJTfEz5pfgo4WVsc9vThox1wNNFI3FYFFwqOvKyC+E1K+9Cf
+	 DNfCfbMguvytAphqaIkMjohgDDJN/RwxndCD+VHxCMVmh4xyA2NxfTiZ/cyMsAWQGX
+	 s2fBXb4/7vrz3HyW2RRE7jplMr5hF3Y+M2mIxS01JMPobyWIU7y9PgdH4Yl1iORlS3
+	 rCv24/UyIOORtqT1X9lVysdabAg/iD2wJVWY9Ih5wN76bE9M9OiVPVAIeGNf8mPcxv
+	 LJJU9b0D8vUazzXM6hDS/JFSKDKbZrEqrwo6AG5WD9zJuAmOTv4r+yVK+S3rHAQ1eV
+	 yPLynM5V/Em9w==
 Received: from sofa.misterjones.org ([185.219.108.64] helo=valley-girl.lan)
 	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.98.2)
 	(envelope-from <maz@kernel.org>)
-	id 1xbxnL-0000000A3gj-3J4t;
-	Fri, 11 Dec 2026 10:24:07 +0000
+	id 1xbxnM-0000000A3gj-1kGj;
+	Fri, 11 Dec 2026 10:24:08 +0000
 From: Marc Zyngier <maz@kernel.org>
-To: Oliver Upton <oupton@kernel.org>,
-	kvmarm@lists.linux.dev,
+To: kvmarm@lists.linux.dev,
+	kvm@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Fuad Tabba <fuad.tabba@linux.dev>
-Cc: Joey Gouly <joey.gouly@arm.com>,
+	Marc Zyngier <maz@kernel.org>
+Cc: Steffen Eiden <seiden@linux.ibm.com>,
+	Joey Gouly <joey.gouly@arm.com>,
 	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Oliver Upton <oupton@kernel.org>,
 	Zenghui Yu <yuzenghui@huawei.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
-	Kajetan Puchalski <kajetan.puchalski@arm.com>
-Subject: Re: [PATCH] KVM: arm64: nv: Return 1 for every stage-2 walk fault the guest causes
-Date: Fri, 11 Dec 2026 10:23:57 +0000
-Message-ID: <179698462856.2285069.5549234774707230597.b4-ty@b4>
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	justin.he@arm.com,
+	Dan Carpenter <dan@pereq.eu>,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] KVM: arm64: Revert "KVM: arm64: Load the vcpu in KVM_SET_VCPU_EVENTS"
+Date: Fri, 11 Dec 2026 10:23:59 +0000
+Message-ID: <179698462867.2285069.213381761548193077.b4-ty@b4>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261210144152.3588019-1-fuad.tabba@linux.dev>
-References: <20261210144152.3588019-1-fuad.tabba@linux.dev>
+In-Reply-To: <20261211095007.2284301-1-maz@kernel.org>
+References: <20261211095007.2284301-1-maz@kernel.org>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -80,25 +79,24 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: oupton@kernel.org, kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, seiden@linux.ibm.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, ljs@kernel.org, kajetan.puchalski@arm.com
+X-SA-Exim-Rcpt-To: kvmarm@lists.linux.dev, kvm@vger.kernel.org, linux-arm-kernel@lists.infradead.org, maz@kernel.org, seiden@linux.ibm.com, joey.gouly@arm.com, suzuki.poulose@arm.com, oupton@kernel.org, yuzenghui@huawei.com, fuad.tabba@linux.dev, justin.he@arm.com, dan@pereq.eu, stable@vger.kernel.org
 X-SA-Exim-Mail-From: maz@kernel.org
 X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-On Thu, 10 Dec 2026 14:41:52 +0000, Fuad Tabba wrote:
-> KVM's walk of an L1 guest's stage-2 tables returns 1 for a fault. An
-> invalid VTCR_EL2.SL0, an out of range T0SZ and a descriptor that KVM
-> can't read return -EFAULT instead. For those, KVM never retires an
-> AT S12E{0,1}{R,W}, so the guest executes it forever, and on an L2 abort
-> KVM injects a fault into L1 and then returns -EFAULT from KVM_RUN. KVM
-> also WARNs each time check_base_s2_limits() fails, and the T0SZ range
-> check leaves the syndrome at 0, an Address size fault.
+On Fri, 11 Dec 2026 09:50:07 +0000, Marc Zyngier wrote:
+> This reverts commit 5651590be08a6dc7e36cbef415c8f23af1cda4d9.
+> 
+> Directly loading the vcpu on event injection opens a can of worm:
+> Nothing says that the vcpu is in a state where an exception can be
+> reliably injected, as it may not have been initialised yet, and
+> the state is essentially unknown.
 > 
 > [...]
 
 Applied to fixes, thanks!
 
-[1/1] KVM: arm64: nv: Return 1 for every stage-2 walk fault the guest causes
-      commit: 8f63cf574140f465da4888f7c89e38e1d03c2389
+[1/1] KVM: arm64: Revert "KVM: arm64: Load the vcpu in KVM_SET_VCPU_EVENTS"
+      commit: 751b8a1fd1bb19d7523f29b8ae1b666d1dc92b1c
 
 Cheers,
 
