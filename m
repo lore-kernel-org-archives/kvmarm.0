@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797015754;
-	b=nqGWLpHseffD6284eaC9WfDi2/wCA5hmgaEcH5m3FhF40RHy7aMknfu7NfvCeXnYJYM9
-	 ygPHQ0IvFbeCuBY8nMeOsb33z3q6PwcPyQIqGPMjas7ATQ5UzRqFTq985CHhVrRhsID+7
-	 5OQbjagq/3FoR/XDwiqNo3ekM97x48KwWy+vH92jPWmZDh2N0FFHP3lLj6pD8o++z1hkq
-	 gs0TJtjp2iKvWcybcbxR6unk8rCaTATi7hchyGjUqJIbABCpTOcdpSjXM9B1BoDkQfzBx
-	 VsTifQ1iYQ/kFXhaea9cpC5a3jxJAqF6TDFELFqS5qyTiAxNI7S/mMgV8JzgwuTfjXw==
+	t=1797015760;
+	b=QFWIY+fq198io8k8kmV6x0F41tb9ySTnnj+kbtboUnc71R6phfcbDBmaxOBTgsJNCMPf
+	 unoC8h+MZpl30jHaZV0Q00AhZyhC+FDmO3YXPm9tESa7V9wEtPEuKJ+cj/tvTldXUd78k
+	 uuCVZIWWErZQWgHk4fYkSYuGWSnywbKeoRkwhq5qFM3ksbyEPloNE5rMa7WflN3QmMqQz
+	 sN8Ae/t6aOBV22WKVQY1Y/86UFavXq8q7cewl8FhYrY1dOw9rBu5j7klkAbUCpXGM7UGY
+	 QOVRovoPImGRHAADh8T6bFdTn0iFU7t8nefQzs1KalFA4Q+O9BQH6DOkOeNuNwN9pZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797015754;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797015760;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=FoB1UgtJ2HQ+e5QEJlBkmJGyFFuealKJyWsn1cKdlXc=;
-	b=CruE8eVFSYNEp4T4qCmCs2t+e09w3yL48F7pf0IimpfgnwGBDmwWLkK2hCJQ4m1XxB9b
-	 YnuzO/Ro26RzH6NvlmACKWmT8hzpjp0W6fxBgRz5YsX/IIzsPc4Hk7mItBa1Z2of8RhFn
-	 Tir/hVW5gyBrsRHoet6S/Ex0VJYALFLqZ26FD9aPVKmS34ncqnHmpiebZN7GHtOh5DAGJ
-	 smp9ITZ+98oFluMjHuFrIvet8SYyH7Crs1d5h7yKAevYexJMkevRkOQ5ETmE7ac3nhvWg
-	 O2WYA/QEApPhm+tlixsO547swo1bgAFb4pMApai9EdUu3S7aQnmPs7sTK35BzMSpaww==
+	bh=nTZ2N/Rpf+klyhWACJPh4436zz4esDBuiaYEuBRjDmQ=;
+	b=fmBzKnTcFKgRRwApy9VGwZrrZCdVGIHcTU1+2CJIx5vonbaV3bHAX386iQkQAtfKlu3p
+	 wtER7+MRAIY/e09rLkD562kMGmcgHJ0TKOZ/mfiyLzMLE3u4eiKONyn9/W2RWPeO4AR1U
+	 ZbDo702ONRF+i3jcnC5wLxGwOWLr/eNPVeVK4r01u27S2KexNxRxzxI5+44WhSvV65R8F
+	 enCuevVHLVPHBNR8vrVoZPAhYBeowTgQuokKBOZtGf313shBmbSfAU3r7tgx1m2qyhCwL
+	 TOBfGLrH8S/1TFeF/faGmWafXjMXF7QT500FRQXKMvUXo+fllmJgBDUNeFxo3Y2OK8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LbGToavA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LR9QfF6Y;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B844606A31A;
-	Fri, 11 Dec 2026 19:02:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 664E0606A32D;
+	Fri, 11 Dec 2026 19:02:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LbGToavA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8BA7F1F01562;
-	Fri, 11 Dec 2026 19:02:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LR9QfF6Y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F38E1F01565;
+	Fri, 11 Dec 2026 19:02:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797015753;
-	bh=FoB1UgtJ2HQ+e5QEJlBkmJGyFFuealKJyWsn1cKdlXc=;
+	s=k20260515; t=1797015760;
+	bh=nTZ2N/Rpf+klyhWACJPh4436zz4esDBuiaYEuBRjDmQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=LbGToavAecrUpLJqAJExYVxCp/YJuE2bxHV4Pk+ynw7nhyOfyGwSZXda56P1R9YkA
-	 NEhzDYDY/x4jyCX5PvyKyuzpCk99OQLfmAa7NWoweGfbXLV803Xj4b5Z3IHqD4Y0d5
-	 qhmRU/BoFQCd6kPrrXE/68cIz6pI3y+mo1qtY7GsP8xS9H0f7e0kVvUj9pIam9ztUI
-	 rF4HWmzJyZ0rx6/19JwoIm8DzoKyqjk3hVqVXDNaU77PB6E8ov7Bz6yF3PsiHqMDdV
-	 jlRBL6htJkYrhqw2Qu9G4IET+Mz8ylwiUN5u98uxIqPNPStLWj+GGcjnsg4LyFwu9E
-	 mCJPfKR/kUtlA==
-Message-ID: <sashiko-outbox-264360@kernel.org>
+	b=LR9QfF6YEeKLLopZgqQgQ1Rx8cCJHVUaPU6+tsDn2ZCfo3bOxZdrR7lkOSMFYPJwm
+	 kiresPGXNDE7HdRGW64aDdXODf/7bVU1obhJHZEdnEXEoYjCgAhdpM20tydwMZ6ycV
+	 NQSj9jRFs9jj6MC4ZVup4rag439mDRRVwElBciw8sNI9yf2w80h6rrVc9p0MFhOk/1
+	 DaxKCkgS9cHZE5OPaeCDh8m3rnGU0orT51Mx9acxex0KLjQL+eM9Uq1KhS3AmoT8Zr
+	 t+hNgCn5lGD0j9QhrvGuwX3H/91S15XB/Kfdeyl/ZU99IOjMfkjzwg+R/kJP8C6myl
+	 cw+PjMp7B5WBA==
+Message-ID: <sashiko-outbox-264361@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v11 24/31] KVM: arm64: Multiplex PMCR_EL0.E and
- MDCR_EL2.HPME for sub-partitioned L1
+Subject: Re: [PATCH v11 26/31] KVM: arm64: Emulate trapped PMSWINC_EL0
+ writes for Partitioned PMU
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Colton Lewis" <coltonlewis@google.com>
 Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, linux-perf-users@vger.kernel.org, "Oliver
  Upton" <oupton@kernel.org>, "Marc Zyngier" <maz@kernel.org>
-In-Reply-To: <20261211182238.2460233-25-coltonlewis@google.com>
+In-Reply-To: <20261211182238.2460233-27-coltonlewis@google.com>
 References: <20261211182238.2460233-1-coltonlewis@google.com>
- <20261211182238.2460233-25-coltonlewis@google.com>
+ <20261211182238.2460233-27-coltonlewis@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvmarm@lists.linux.dev
@@ -62,81 +62,154 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 19:02:33 +0000
+Date: Fri, 11 Dec 2026 19:02:38 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] KVM: arm64: torn two-step PMCR_EL0 update in __kvm_pmu_put()
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] KVM: arm64: Unconfirmed CHAIN EL filtering in
+  kvm_pmu_counter_increment()
+- [Low] KVM: arm64: unmarked PMOVSSET_EL0 write in
+  kvm_pmu_counter_increment()
 --
 
-commit 939b24f059772565ecbbf92fc80cff096f4bdf1f
+commit 59704a3a7ff5a64bb4b6ca2d26f0538585d35c1e
 Author: Colton Lewis <coltonlewis@google.com>
 
-KVM: arm64: Multiplex PMCR_EL0.E and MDCR_EL2.HPME for sub-partitioned L1
+KVM: arm64: Emulate trapped PMSWINC_EL0 writes for Partitioned PMU
 
-This commit traps PMCR_EL0 and PMCNTENSET_EL0/PMCNTENCLR_EL0 when a nested
-L1 hypervisor sub-partitions its PMU counters, and multiplexes the vPMCR_EL=
-0.E
-and vMDCR_EL2.HPME enables onto the hardware registers while keeping the
-architectural values in sys_regs[].
+This commit adds trapped PMSWINC_EL0 emulation for Partitioned PMU vCPUs by
+flushing live PMU state, reusing kvm_pmu_software_increment(), and reloading
+hardware, while also trapping PMSWINC_EL0 via HDFGWTR_EL2 when L1
+sub-partitions counters.  It updates kvm_pmu_counter_increment() and
+kvm_pmu_counter_can_chain() to check per-counter enablement, current EL
+filtering for SW_INCR, and sub-partition chaining boundaries.
 
 > diff --git a/arch/arm64/kvm/pmu-direct.c b/arch/arm64/kvm/pmu-direct.c
-> index c3d70fb477d4b..a78add78e6afe 100644
+> index 60c3701e38a85..a02b8be8f4e51 100644
 > --- a/arch/arm64/kvm/pmu-direct.c
 > +++ b/arch/arm64/kvm/pmu-direct.c
+> @@ -947,6 +947,40 @@ void kvm_pmu_put(struct kvm_vcpu *vcpu)
+>  	__kvm_pmu_put(vcpu, release);
+>  }
+> =20
+> +/**
+> + * kvm_pmu_direct_swinc() - Emulate trapped PMSWINC_EL0 writes
+> + * @vcpu: Pointer to vcpu struct
+> + * @val: Accessible counter bitmask written to PMSWINC_EL0
+> + *
+> + * Executing MSR PMSWINC_EL0 at physical EL2 is ignored by hardware beca=
+use
+> + * physical MDCR_EL2.HPMD is set and guest PMEVTYPER<n>_EL0.NSH is clear=
+ed.
+> + * Flush live hardware state if loaded, apply kvm_pmu_software_increment=
+(),
+> + * and reload hardware.
+> + */
+> +void kvm_pmu_direct_swinc(struct kvm_vcpu *vcpu, u64 val)
+> +{
+> +	bool was_loaded;
+> +
+> +	guard(preempt)();
+> +
+> +	val &=3D kvm_vcpu_pmu_guest_counter_mask(vcpu) &
+> +	       ~BIT_ULL(ARMV8_PMU_CYCLE_IDX);
+> +	if (!val)
+> +		return;
+> +
+> +	was_loaded =3D kvm_pmu_part_on_cpu(vcpu);
+> +	if (was_loaded)
+> +		__kvm_pmu_put(vcpu, false);
+> +
+> +	kvm_pmu_software_increment(vcpu, val);
+
+[Severity: Low]
+Can kvm_pmu_software_increment() race with a cross-CPU reader of shadow
+PMOVSSET_EL0 in kvm_pmu_part_overflow_status()?
+
+On overflow, kvm_pmu_counter_increment() updates shadow PMOVSSET_EL0 using
+__vcpu_rmw_sys_reg(vcpu, PMOVSSET_EL0, |=3D, BIT(i)), which expands to a pl=
+ain
+unmarked store.  Other Partitioned PMU writers (kvm_pmu_part_rebias_single(=
+),
+kvm_pmu_drain_pending_ovf(), and kvm_pmu_direct_reg_write()) use WRITE_ONCE=
+()
+because kvm_pmu_part_overflow_status() reads shadow PMOVSSET_EL0 with
+READ_ONCE() without holding vcpu->mutex when called from another CPU.
+
+In a multi-vCPU guest without an in-kernel irqchip, another vCPU in
+kvm_vcpu_on_spin() can reach kvm_pmu_part_overflow_status() in the window
+after vcpu0 wakes from kvm_vcpu_block() and re-enters the guest:
+
+CPU0 (vCPU 0)                      CPU1 (vCPU 1)
+kvm_vcpu_block() (waking)          kvm_vcpu_on_spin()
+                                     kvm_vcpu_is_blocking(vcpu0) =3D=3D true
+  finish_rcuwait()
+  ...
+  kvm_pmu_direct_swinc()
+    kvm_pmu_counter_increment()
+      __vcpu_rmw_sys_reg(...,
+        PMOVSSET_EL0, |=3D, BIT(i))
+                                     vcpu_dy_runnable(vcpu0)
+                                       ...
+                                       kvm_pmu_part_overflow_status()
+                                         READ_ONCE(... PMOVSSET_EL0)
+                                           <-- data race
+
+This triggers a KCSAN data race and leaves the store open to compiler teari=
+ng
+or reordering, though the cross-CPU reader only feeds the directed-yield
+heuristic.  Updating PMOVSSET_EL0 with WRITE_ONCE() in
+kvm_pmu_counter_increment() would match the other Partitioned PMU writers.
 
 [ ... ]
 
-> @@ -707,12 +786,14 @@ static void __kvm_pmu_put(struct kvm_vcpu *vcpu, bo=
-ol release_counters)
->  		write_sysreg(ARMV8_PMU_USERENR_MASK, pmuserenr_el0);
->  	}
+> diff --git a/arch/arm64/kvm/pmu-emul.c b/arch/arm64/kvm/pmu-emul.c
+> index aa30b1c597c54..6b08a51ca503b 100644
+> --- a/arch/arm64/kvm/pmu-emul.c
+> +++ b/arch/arm64/kvm/pmu-emul.c
+
+[ ... ]
+
+> @@ -317,12 +346,19 @@ static void kvm_pmu_counter_increment(struct kvm_vc=
+pu *vcpu,
+>  		struct kvm_pmc *pmc =3D kvm_vcpu_idx_to_pmc(vcpu, i);
+>  		u64 type, reg;
 > =20
-> -	val =3D read_sysreg(pmcr_el0);
-> -	pmcr_mask =3D ARMV8_PMU_PMCR_MASK;
-> -	if (!kvm_has_feat(vcpu->kvm, ID_AA64DFR0_EL1, PMUVer, V3P5))
-> -		pmcr_mask &=3D ~ARMV8_PMU_PMCR_LP;
-> -	__vcpu_rmw_sys_reg(vcpu, PMCR_EL0, &=3D, ~ARMV8_PMU_PMCR_MASK);
-> -	__vcpu_rmw_sys_reg(vcpu, PMCR_EL0, |=3D, val & pmcr_mask);
-> +	if (!vcpu->arch.pmu.multiplex_enables) {
-> +		pmcr_mask =3D ARMV8_PMU_PMCR_MASK;
-> +		if (!kvm_has_feat(vcpu->kvm, ID_AA64DFR0_EL1, PMUVer, V3P5))
-> +			pmcr_mask &=3D ~ARMV8_PMU_PMCR_LP;
-> +		val =3D read_sysreg(pmcr_el0);
-> +		__vcpu_rmw_sys_reg(vcpu, PMCR_EL0, &=3D, ~ARMV8_PMU_PMCR_MASK);
-> +		__vcpu_rmw_sys_reg(vcpu, PMCR_EL0, |=3D, val & pmcr_mask);
-> +	}
+> +		if (!kvm_pmu_counter_is_enabled(pmc))
+> +			continue;
+> +
+>  		/* Filter on event type */
+>  		type =3D __vcpu_sys_reg(vcpu, counter_index_to_evtreg(i));
+>  		type &=3D kvm_pmu_event_mask(vcpu->kvm);
+>  		if (type !=3D event)
+>  			continue;
+> =20
+> +		if (event =3D=3D ARMV8_PMUV3_PERFCTR_SW_INCR &&
+> +		    !kvm_pmc_counts_at_current_el(pmc))
+> +			continue;
 
 [Severity: Low]
-Can this two-step update to PMCR_EL0 expose a transiently cleared
-ARMV8_PMU_PMCR_E to a lockless cross-CPU reader?
+This question rests on an ARM64 architecture detail that could not be
+confirmed from the kernel source alone: when an even counter overflows on a
+software increment and generates an ARMV8_PMUV3_PERFCTR_CHAIN event for the
+adjacent odd counter, does PMUv3 hardware evaluate the odd counter's
+PMEVTYPER<n>_EL0 EL filter bits (P, U, NSH, NSK, NSU) and MDCR_EL2.HPMD?
 
-When multiplex_enables is false, the first __vcpu_rmw_sys_reg() clears
-ARMV8_PMU_PMCR_E with a plain store before the second restores it.  If vCPU=
- 0
-is preempted after prepare_to_rcuwait() in kvm_vcpu_block(), another vCPU in
-kvm_vcpu_on_spin() can sample shadow PMCR_EL0 concurrently:
+In drivers/perf/arm_pmuv3.c, armv8pmu_write_event_type() explicitly programs
+the odd CHAIN counter with ARMV8_PMU_INCLUDE_EL2 and cleared EL0/EL1
+exclusion bits to count at all ELs, and kvm_pmu_apply_single_event_filter()
+similarly translates guest EL filter bits into hardware PMEVTYPER<n>_EL0 for
+CHAIN counters when PMSWINC_EL0 runs untrapped.
 
-CPU0 (vCPU 0)                     CPU1
-kvm_vcpu_block()
-  prepare_to_rcuwait()
-  kvm_sched_out()
-    ... -> __kvm_pmu_put()
-      PMCR_EL0 &=3D ~PMCR_MASK
-                                  kvm_vcpu_on_spin()
-                                    ... -> kvm_pmu_part_overflow_status()
-                                      READ_ONCE(PMCR_EL0)  <-- sees E =3D=
-=3D 0
-      PMCR_EL0 |=3D val & pmcr_mask
-
-In a VM with a userspace irqchip, this can cause a spurious false negative =
-in
-directed yield and trigger a KCSAN data race report.  Computing the new val=
-ue
-locally and publishing it with a single WRITE_ONCE(), as
-kvm_pmu_direct_pmcr_write() already does, avoids both the torn state and the
-data race.
+If hardware does apply EL filtering to CHAIN events, gating the
+kvm_pmc_counts_at_current_el() check on ARMV8_PMUV3_PERFCTR_SW_INCR causes a
+trapped PMSWINC_EL0 write to increment a chained odd counter even when its
+PMEVTYPER<n>_EL0 filter or MDCR_EL2.HPMD excludes the current guest EL,
+diverging from untrapped hardware execution.  If EL filtering is added for
+synchronous SW_INCR chaining, the asynchronous kvm_pmu_perf_overflow() path
+would need to remain distinct because vcpu_cpsr may have moved past the EL
+where the overflow occurred.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211182238.2460=
-233-1-coltonlewis@google.com?part=3D24
+233-1-coltonlewis@google.com?part=3D26
