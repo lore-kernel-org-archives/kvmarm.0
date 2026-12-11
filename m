@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797015663;
-	b=zOadxJgKAJNhrxImgyo8WHInwE3pxTbGaG8s3NLHm74g6jMkrOiOUZArdYh/IwkjVGhr
-	 O3tAqC01uNN+2FIqHp6nyS/TOjcYizp8KCn7fPd0UTCpCBbJvBFrwEUAWJSzdtZEly+/D
-	 NytFlX+xwlaI9YbpEcmTUEwAeJ4SZvzT9y9H34dcDz+UPAl4yXjMyHEV+71sCkwkpkrq/
-	 n3KUQECV8qg40XJr8yuHpi7Xp3Sln6sa/w241HdkwjnzaD7LeRIRdechTHNBvQ7dh1NH5
-	 fzoOP7Wg7MEW1klSh/eTG4xWb/KdyAM3pmI87EX/549Y+cEipoac5cqed2dnlI/BdYg==
+	t=1797015743;
+	b=mHKknTsjm0nSrdS9L2QItQSGjBmHVE/qzXbfpS2m/ZD+sSl2wN2FsWOwC1+Xos9dOfOE
+	 vT3hFGdSL9vYVmQbxn6UL654T/I2wGqsDKX2cq6KoUU3Ulp6XqY+qHV42ZU/JGaphtSMt
+	 4NA6JwT13je3P8AGtXWmLRbxd0Qlp7caHs/nRmJ+qpwqGU3u8kK6/KtqegsqzlaTw+Nyn
+	 tlKf4P9EZR5rN+uTjskSLFPyOBsOGAzA5SOcafCK/cKZzGteN8aphRlNPxh48f1SKAD0X
+	 RZBdbzWicfNat8MybKIVen1KEBWOK38Krlqjyknk4JqPnqZafc2m7vwymie8UBljJZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797015663;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797015743;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=vuVjRFMcBllhBa/mBSkOAdxm6M4GdoZuQqPCjaCnWWY=;
-	b=an1HXGM7c2lpfl6Qf64D9QuKcMyhR4Du4g1R+qZ6cTxb+iXBe6zfgSJ/ApEdwENBmW2m
-	 axr+Mbm4YwOXbtl78IiwDhFkL+U/TpVg7pAyTfhOVE/dX+OEh1NKDcg1pyYIyUvHwQdm2
-	 dcDuISc44EvKQvRJcPEwod008ZtBZVvd/ZLpAreUDfCZft9xWQ3kT02lDvHNiJLuKhKQN
-	 artJAkbWl+P47TFoPVc8whyQpZtlbbMo3ewnvNzy9/Rp0Z2augVqRloMUaGw+CcYZYCIU
-	 qUUDRJ6EWdTEcFK0J3gOb69cu0vPIHfdZ2WyFKFfgs4O5mjaTUXBYPS0KAJFTLi22uA==
+	bh=mGI4i0VSrPqtQJVm+TWMwQzBFEBtTC71YQhEh2G40pk=;
+	b=VMIOdGnZkx7TyVSNwcg2c/itQ1PM8Pq/6Lo4THTaccCigh1FoU0ANobXB9XMaGfdDxux
+	 uzQrZxn5a8/pGkLdyUjXX3Abtnz8X44xmTimpTYX1kYkCVuVgb+nZGcnlOQSTpmN79/3f
+	 Gi6zCAV8lQliN7nsLYX8teGj34c08oMdP7JxHQ55ctA+isTK3z0Yp2reAWmWYleaQ7mX5
+	 bjNOh/nUOenQdkaxQzFBVvO7GSVJaU71+3Z9PXoPTK+tuS+adUxZuH12urq3SuCZnRwg8
+	 kINrnQsfgfnEq75sjTK5FVt2RWCfT9hsHSvLBJPoAD36SmLjNDPRHzz2ruq6Y1nIm4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jlah82tK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EZrphUv5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1378606A31A;
-	Fri, 11 Dec 2026 19:01:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C5B3606A327;
+	Fri, 11 Dec 2026 19:02:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jlah82tK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3143B1F01562;
-	Fri, 11 Dec 2026 19:01:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EZrphUv5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CDC5A1F01562;
+	Fri, 11 Dec 2026 19:02:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797015662;
-	bh=vuVjRFMcBllhBa/mBSkOAdxm6M4GdoZuQqPCjaCnWWY=;
+	s=k20260515; t=1797015743;
+	bh=mGI4i0VSrPqtQJVm+TWMwQzBFEBtTC71YQhEh2G40pk=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=jlah82tKIISE2dFr/QMxj8BZnPry4CJum9MsJjT7NEQGbfPe6335T31ttwNc5vXdn
-	 OgzdLoo1nebNOPnBWv2nYR91colvoJriAfP4lDmtk8YvlpOEa1es5HjM7Cy7CDN/0P
-	 wCbchRXHbNUMoBJuSzNaqp0MwpUuMgQK1PLPFf4Vehr3nCCoYMjdEa974WjJO7aDDp
-	 ZyxTz1kTtzCFbFXMq9+T/d1QpoMiqp7ll6rBgHTXM0QyWFcPgbVTKNhROXeO745inJ
-	 UD53PxX5GCmrpepjeQQWeQvotrzZ2HPOB3Rfk5SwAx4kRtgCwxA8lsO8xHv4LQtsWV
-	 2dGrmOmOAMcmA==
-Message-ID: <sashiko-outbox-264355@kernel.org>
+	b=EZrphUv5Sr5H5qf/LmmhPLns0o5PHJIiItOrHmJGl/3hvKocEfSLYDizk8UglR+Sn
+	 GNeQTtxjrO9ySuAI2sH7D1E0F647VjhOqaeOE1yI308/9YDq56LagpG7s/yi5ZKs0F
+	 fJlZMvNp36Uhwgi7VLgw/8Ty+Bsl9qJOzrX8uAGaMFsZbKQnqjNvfgC24VKAelVqa8
+	 2p6vvfgexs/CfcRcmZgV5LGmBnMVb+sqZ4ZnrnujSpxvZRQHb7bqMZ14TPvUUtl14S
+	 Lh2l2qPEoW7jZUnYfs/GEBy2MqiZWtSkUydFA1XNSCdnCCulj5zWRbHf8iH/Q52g9/
+	 VbJ5ZmQsl8exw==
+Message-ID: <sashiko-outbox-264359@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v11 21/31] KVM: arm64: Implement lazy PMU context swaps
+Subject: Re: [PATCH v11 31/31] KVM: arm64: selftests: Add test case for
+ Partitioned PMU
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Colton Lewis" <coltonlewis@google.com>
 Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, linux-perf-users@vger.kernel.org, "Oliver
  Upton" <oupton@kernel.org>, "Marc Zyngier" <maz@kernel.org>
-In-Reply-To: <20261211182238.2460233-22-coltonlewis@google.com>
+In-Reply-To: <20261211182238.2460233-32-coltonlewis@google.com>
 References: <20261211182238.2460233-1-coltonlewis@google.com>
- <20261211182238.2460233-22-coltonlewis@google.com>
+ <20261211182238.2460233-32-coltonlewis@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvmarm@lists.linux.dev
@@ -61,142 +62,158 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 19:01:01 +0000
+Date: Fri, 11 Dec 2026 19:02:22 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [Medium] KVM: arm64: kvm_pmu_load() loads counters unreserved on
-  nested exception
-- [Medium] KVM: arm64: excessive PMU reloads on NV PMUSERENR_EL0 and
-  MDCR_EL2 writes
-- [Low] KVM: arm64: Missing isb() before MDCR_EL2 write in
-  __kvm_pmu_put()
+- [Medium] selftests/kvm: unpinned thread breaks PMU tests on
+  heterogeneous arm64
+- [Low] KVM: arm64: selftests: commit message falsely claims overflow
+  interrupt tests
+- [Low] selftests/kvm: main() silently skips Partitioned PMU tests
+  without reason
+- [Low] selftests/kvm: missing static qualifier on pmu_impl_str and
+  test_pmu()
+- [Low] selftests/kvm: create_vpmu_vm() duplicates
+  vcpu_device_attr_set() helper
 --
 
-commit e0b8000d8ce807ea456f126a3215d2dbc57d1728
+commit a10b3a36a65e7c92c502f77d31b6e86662c24be3
 Author: Colton Lewis <coltonlewis@google.com>
 
-KVM: arm64: Implement lazy PMU context swaps
+KVM: arm64: selftests: Add test case for Partitioned PMU
 
-This commit defers reserving hardware PMU counters and swapping PMU state
-for partitioned VMs until the guest enables counting or overflow
-interrupts, and adds kvm_pmu_reload_part() to service KVM_REQ_RELOAD_PMU.
+This commit extends the arm64 vpmu_counter_access KVM selftest to run again=
+st
+both the emulated vPMU and the Partitioned PMU, adding cycle counter checks
+and HPMN0-aware validation of counter 0.
 
-> diff --git a/arch/arm64/kvm/pmu-direct.c b/arch/arm64/kvm/pmu-direct.c
-> index 082e0e1d05c3c..80105a40e690a 100644
-> --- a/arch/arm64/kvm/pmu-direct.c
-> +++ b/arch/arm64/kvm/pmu-direct.c
-
-[ ... ]
-
-> @@ -460,13 +464,18 @@ void kvm_pmu_direct_reg_write(struct kvm_vcpu *vcpu=
-, unsigned int reg,
->  			WRITE_ONCE(ctxt_sys_reg(&vcpu->arch.ctxt, PMOVSSET_EL0),
->  				   __vcpu_sys_reg(vcpu, PMOVSSET_EL0) & ~val);
->  		break;
-> -	case PMUSERENR_EL0:
-> +	case PMUSERENR_EL0: {
-> +		u64 old =3D __vcpu_sys_reg(vcpu, reg);
-> +
->  		val &=3D ARMV8_PMU_USERENR_MASK;
->  		if (kvm_pmu_part_on_cpu(vcpu) &&
->  		    !(vcpu->arch.mdcr_el2 & MDCR_EL2_TPM))
->  			write_sysreg(val, pmuserenr_el0);
->  		__vcpu_assign_sys_reg(vcpu, reg, val);
-> +		if (vcpu_has_nv(vcpu) && ((old ^ val) & ARMV8_PMU_USERENR_MASK))
-> +			kvm_make_request(KVM_REQ_RELOAD_PMU, vcpu);
->  		break;
-> +	}
->  	default:
->  		WARN_ON(1);
->  		break;
-
-[Severity: Medium]
-Can this trigger unnecessary full PMU teardown and reload cycles on nested
-virtualization and guest perf paths?
-
-PMUSERENR_EL0 only affects physical MDCR_EL2 in kvm_nested_setup_mdcr_el2()
-when !is_nested_ctxt(vcpu), PMUSERENR_EL0 & ARMV8_PMU_USERENR_MASK toggles
-between zero and non-zero, and either guest MDCR_EL2.{TPM,TPMCR} or
-kvm_pmu_hyp_counter_mask(vcpu) is non-zero.
-
-Because access_mdcr() also requests KVM_REQ_RELOAD_PMU on
-MDCR_EL2.{TPM,TPMCR,HPMD,HCCD,HPMN} writes and kvm_pmu_reload_part() runs a
-full __kvm_pmu_put()/__kvm_pmu_load() when loaded_on_cpu is true, an L1 VHE
-KVM guest incurs four full PMU reloads per L2 vCPU load/put.
-
-Each cycle pauses active guest counters and runs two DAIF-masked sections.
-Gating the PMUSERENR_EL0 request on the exact conditions that affect
-MDCR_EL2, and avoiding a full put/load when only trap/FGT bits change,
-would avoid this hot-path overhead.
-
-[ ... ]
-
-> @@ -598,6 +634,9 @@ void kvm_pmu_load(struct kvm_vcpu *vcpu)
->  	bool reserve =3D !vcpu_get_flag(vcpu, IN_NESTED_ERET) &&
->  		       !vcpu_get_flag(vcpu, IN_NESTED_EXCEPTION);
-> =20
-> +	if (reserve && kvm_test_request(KVM_REQ_RELOAD_PMU, vcpu))
-> +		return;
-> +
->  	__kvm_pmu_load(vcpu, reserve);
->  }
-
-[Severity: Medium]
-Can kvm_pmu_load() program guest PMU counters without reserving them from
-host perf when a nested exception runs while KVM_REQ_RELOAD_PMU is pending?
-
-When KVM_REQ_RELOAD_PMU is set (for example by KVM_SET_ONE_REG) on a
-GUEST_OWNED vCPU, vcpu_load() returns early here because reserve is true,
-leaving loaded_on_cpu false and host counters unreserved.  If KVM_RUN then
-exits early with a pending signal, kvm_xfer_to_guest_mode_handle_work()
-returns -EINTR and skips check_vcpu_requests().
-
-kvm_arch_vcpu_ioctl_run() still calls kvm_nested_flush_hwstate().  If
-NESTED_SERROR_PENDING is set and now targets vEL2, it calls
-kvm_inject_nested(), which sets IN_NESTED_EXCEPTION around
-kvm_arch_vcpu_put() and kvm_arch_vcpu_load().
-
-Because IN_NESTED_EXCEPTION makes reserve false, kvm_pmu_load() bypasses
-the deferral and calls __kvm_pmu_load(vcpu, false), overwriting hardware
-counters still owned by host perf.  The subsequent vcpu_put() then zeroes
-and stops them without triggering a host perf reschedule.
-
-Deferring whenever KVM_REQ_RELOAD_PMU is pending (or tracking whether host
-counters are actually reserved) would prevent loading unreserved counters.
-
-[ ... ]
-
-> @@ -680,6 +724,12 @@ static void __kvm_pmu_put(struct kvm_vcpu *vcpu, boo=
-l release_counters)
->  	/* Save pending guest hardware and IRQ/NMI-latched overflows. */
->  	kvm_pmu_drain_pending_ovf(vcpu);
-> =20
-> +	vcpu->arch.pmu.loaded_on_cpu =3D false;
-> +	kvm_arm_setup_mdcr_el2(vcpu);
-> +	isb();
-> +
-> +	local_daif_restore(daif);
-> +
->  	if (release_counters)
->  		kvm_pmu_set_guest_counters(pmu, 0);
->  	local_irq_restore(flags);
+> Extend arm64/vpmu_counter_access to run all PMU counter access,
+> PMCR.N validation, and overflow interrupt tests against both the
+> emulated vPMU and the Partitioned PMU.
 
 [Severity: Low]
-Does __kvm_pmu_put() need an isb() between restoring PMCR_EL0 and calling
-kvm_arm_setup_mdcr_el2()?
+Does vpmu_counter_access actually run any overflow interrupt tests?
 
-This rests on an ARM64 architectural ordering detail that could not be
-confirmed here: without an isb(), can the MDCR_EL2 write (raising HPMN and
-clearing HPME/HLP) take effect before write_sysreg(val, pmcr_el0) restores
-host PMCR_EL0.{E,LP}?
+The test only installs synchronous exception handlers and sets
+KVM_ARM_VCPU_PMU_V3_IRQ for PMU initialization, without an IRQ handler,
+guest vGIC setup, or any counter overflow checks.
 
-kvm_pmu_drain_pending_ovf() only executes isb() when hardware guest
-overflow bits are non-zero, and kvm_arm_setup_mdcr_el2() writes MDCR_EL2
-directly on VHE without a preceding isb().  If the MDCR_EL2 write can take
-effect first, active host counters could briefly pause or wrap at 32-bit
-width when the guest had PMCR_EL0.E or PMCR_EL0.LP cleared.
+> diff --git a/tools/testing/selftests/kvm/arm64/vpmu_counter_access.c b/to=
+ols/testing/selftests/kvm/arm64/vpmu_counter_access.c
+> index 22223395969e0..9028d08806540 100644
+> --- a/tools/testing/selftests/kvm/arm64/vpmu_counter_access.c
+> +++ b/tools/testing/selftests/kvm/arm64/vpmu_counter_access.c
+> @@ -25,12 +25,28 @@
+>  /* The cycle counter bit position that's common among the PMU registers =
+*/
+>  #define ARMV8_PMU_CYCLE_IDX		31
+> =20
+> +enum pmu_impl {
+> +	EMULATED,
+> +	PARTITIONED
+> +};
+> +
+> +const char *pmu_impl_str[] =3D {
+> +	"Emulated",
+> +	"Partitioned"
+> +};
+
+[Severity: Low]
+Should pmu_impl_str (and test_pmu() below) be marked static?  Neither is
+used outside this file, and leaving them with external linkage without
+declarations can trigger -Wmissing-declarations or sparse warnings.
+
+[ ... ]
+
+> @@ -409,6 +486,13 @@ static void create_vpmu_vm(void *guest_code)
+>  		.attr =3D KVM_ARM_VCPU_PMU_V3_IRQ,
+>  		.addr =3D (u64)&irq,
+>  	};
+> +	u32 partition =3D (impl =3D=3D PARTITIONED);
+> +	struct kvm_device_attr part_attr =3D {
+> +		.group =3D KVM_ARM_VCPU_PMU_V3_CTRL,
+> +		.attr =3D KVM_ARM_VCPU_PMU_V3_ENABLE_PARTITION,
+> +		.addr =3D (uint64_t)&partition
+> +	};
+> +	int ret;
+
+[Severity: Low]
+Can this use vcpu_device_attr_set() instead of building part_attr by hand
+and calling vcpu_ioctl() directly?  test_create_vpmu_vm_with_nr_counters()
+already uses that helper, and dropping part_attr also avoids reintroducing
+uint64_t where the rest of the file uses u64.
+
+[ ... ]
+
+> @@ -434,8 +518,19 @@ static void create_vpmu_vm(void *guest_code)
+>  	TEST_ASSERT(pmuver !=3D ID_AA64DFR0_EL1_PMUVer_IMP_DEF &&
+>  		    pmuver >=3D ID_AA64DFR0_EL1_PMUVer_IMP,
+>  		    "Unexpected PMUVER (0x%x) on the vCPU with PMUv3", pmuver);
+> +	guest_context.has_hpmn0 =3D FIELD_GET(ID_AA64DFR0_EL1_HPMN0, dfr0) >=3D
+> +				  ID_AA64DFR0_EL1_HPMN0_IMP;
+> =20
+>  	vcpu_ioctl(vpmu_vm.vcpu, KVM_SET_DEVICE_ATTR, &irq_attr);
+> +
+> +	ret =3D __vcpu_has_device_attr(vpmu_vm.vcpu, KVM_ARM_VCPU_PMU_V3_CTRL,
+> +				     KVM_ARM_VCPU_PMU_V3_ENABLE_PARTITION);
+> +	if (!ret) {
+> +		vcpu_ioctl(vpmu_vm.vcpu, KVM_SET_DEVICE_ATTR, &part_attr);
+> +		guest_context.pmu_partitioned =3D partition;
+> +		pr_debug("Set PMU partitioning: %d\n", partition);
+> +	}
+
+[Severity: Medium]
+Can this test fail spuriously on heterogeneous (big.LITTLE) arm64 hosts
+because the test thread is never pinned to a CPU?
+
+Without pinning affinity or calling KVM_ARM_VCPU_PMU_V3_SET_PMU, KVM binds
+each VM to the arm_pmu of whichever CPU creates it.  When partitioning is
+enabled, kvm_arm_pmu_v3_init() restricts kvm->arch.supported_cpus to that
+PMU's CPUs.
+
+If the scheduler migrates the thread to another PMU cluster before or
+during run_vcpu(), KVM_RUN returns KVM_EXIT_FAIL_ENTRY
+(KVM_EXIT_FAIL_ENTRY_CPU_UNSUPPORTED), and run_vcpu() aborts with
+TEST_FAIL("Unknown ucall 0").
+
+Even in EMULATED mode, migrating across clusters prevents the bound perf
+event from counting and trips the new PMCCNTR_EL0 > 0 assertion in
+test_cycle_counter().  Probing get_pmcr_n_limit() and running each test in
+separate unpinned VMs can also mix counter limits across clusters.
+
+Pinning the test thread to a single CPU (or the selected PMU's CPU mask)
+would avoid these migrations.
+
+[ ... ]
+
+> +int main(void)
+> +{
+>  	TEST_REQUIRE(kvm_has_cap(KVM_CAP_ARM_PMU_V3));
+>  	TEST_REQUIRE(kvm_supports_vgic_v3());
+>  	TEST_REQUIRE(kvm_supports_nr_counters_attr());
+> =20
+> -	pmcr_n =3D get_pmcr_n_limit();
+> -	for (i =3D 0; i <=3D pmcr_n; i++) {
+> -		run_access_test(i);
+> -		run_pmregs_validity_test(i);
+> -	}
+> +	test_pmu(EMULATED);
+> =20
+> -	for (i =3D pmcr_n + 1; i < ARMV8_PMU_MAX_COUNTERS; i++)
+> -		run_error_test(i);
+> +	if (kvm_supports_partition_attr() && get_pmcr_n_limit(EMULATED) > 0)
+> +		test_pmu(PARTITIONED);
+> =20
+>  	return 0;
+>  }
+
+[Severity: Low]
+Should this report a skip reason when Partitioned PMU testing is omitted?
+When partitioning is unsupported or get_pmcr_n_limit(EMULATED) is 0,
+main() silently returns 0 without telling test runners or CI logs which
+prerequisite was missing.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211182238.2460=
-233-1-coltonlewis@google.com?part=3D21
+233-1-coltonlewis@google.com?part=3D31
