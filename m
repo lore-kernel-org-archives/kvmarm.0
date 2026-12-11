@@ -1,58 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.149
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797016141;
-	b=tjUF+zuDNqaah8EPLnQX0sQ6aCANdfrtE0BP2m0xLb0yk9DQ9E4/JMKWgsFFVv088Fdc
-	 +TC70jP4cVpbfx7lMLGZBirGWeHdY//JFIsJuWbKNI6VFoO6EAIBIe4gRAVVqiSNOwH/H
-	 gYetgkkteRLVOtUQSXFEU9i9w9b1A8X41vONmVjBPXBl4n5OuIrYCQMZaBd6rhbQMKWGR
-	 SRN5R0BAs7yPZ6SUDTdgs/gDJXXpvXGPk2bE3Ww7vmM7ltmHPP3klai4SsAVaMrZ5lGC2
-	 BsS/sfBR0hn5bb4AzNLElQe/9pfeMfOAUPbbXlBReczUYRHjgG9LjuO1q/LUpJS+qUQ==
+	t=1797024227;
+	b=fAO42Vr0IDb+LzPtrADDzVQcfUUbVtWc3DEoxglny4IWiIOgf67gPUGotYJOZ4kjJcRp
+	 Rvvgu/XHEwQbL3FuvmEPsvEMbW9t69zAtxaMsb/TS6Kww0jal8nQuWR6MZDuHwPDARHEP
+	 d4+uNQ/9uTNIQEsxv9OmzawPWUL3QjiN1jlNKPiCwDPbxDFiDVEhz8H+1MkasjinvvQ+5
+	 SIB0DL5VTTBoEX65pvgyki8+QGt5+r6wKAele+vTCUrarc0Fp6BbSZdCep7jU+OdY0zWO
+	 E5C4BXqCsWCcJ4fxqmJQHCPr2KVIOI3GLa/0FBmAbFuyOaShGNlSOK3z4kT+5x3AC1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797016141;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=z06fLAQdr1UL3rjSW6xRjGDKt/A8K4J3l2YRc6dA7ww=;
-	b=vmyrO+RuhvR1orY1tbW1o8KWOp3iOruW+SV8gBZ6XjX6+4P7MaH64uJTk8gsAZ0gsYIG
-	 w8CgnFoxy2uy9i9QxP276K5tSdsr2+VUknMN6uNEbuc8P+dvlfAbeW6hNTbeHQ03oVH+w
-	 lGk1e+s48b1dPTcZSlzudBjVfWSFTaZslUbX++5pUaJ6lli9uWlNTMdZDVyJ2JqxT/R1a
-	 YZOEfTldSyY2iw9Y/4qV5SbCAhY9fgoBBHm4UhH3QkycGDLLojshW8ZDafOUfR23yxLyK
-	 KoIUJecotgFXrNpL8nlRBm/DT2KRDnoCRxa/Rr3zV/3ThCQFPJe8SOXnRdEtJ5C4m6g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797024227;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=Kbj2zIP07XxjW0LrVXv0YuiZ/IuBcU6mxBJPoUDZ9Bk=;
+	b=0Dow8xhiH8M2Qdtuc9RJk3X4xYMsd+SiUdon8KDRGSJXy2iZ24MDXAgs0lj4cy+sjLKa
+	 mMwfMjkuI6vXGPf7btCMIRP9ryNc99Dmg2vFYo0Z9N6UsIAXeco0z1svU17vvawzKduXC
+	 CvR5nFg3u1C5/gmMAMIjwQoKXvqbJwEjqjBXqZtAkpoCBxrghwI/hooGapoTeGL9hIuiN
+	 g2kBOSc3f/rhB5eiRBoNeVqeffBf+9eCaVlT2uIUqmaeBQu+LYU5hGnO9RkjKXU3euXhG
+	 7WHC3RhQ6lP9EJRZ9LYLx5x1X8o1tzKospbU8FUZe1TqROpGUmIRoh3cps95cUHBiuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bZ8POCfn;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=arndb.de;
+	spf=pass smtp.mailfrom=arndb.de;
+	dkim=pass header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b="UEKBGN3/";
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=ttOhu10Z;
+	arc=none smtp.remote-ip=103.168.172.149
+Received: from fout-a6-smtp.messagingengine.com (fout-a6-smtp.messagingengine.com [103.168.172.149])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05E00606A31D;
-	Fri, 11 Dec 2026 19:09:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BB9F606A31A
+	for <kvmarm@lists.linux.dev>; Fri, 11 Dec 2026 21:23:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BB9F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arndb.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arndb.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bZ8POCfn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F6F01F01562;
-	Fri, 11 Dec 2026 19:09:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797016140;
-	bh=z06fLAQdr1UL3rjSW6xRjGDKt/A8K4J3l2YRc6dA7ww=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=bZ8POCfnvdodGIAQDU+uJJL3rIHhTbYjxJ6959f3pYXmK7xfPZaKReMV4dvIu2t9w
-	 H28kNbkORLAkbO42hkFbr/fhQ+AWl1NjDifefn/f2l1YjiGwXg6VMb/nKH67rJqHcX
-	 5PEyDd+jxuKsp7Jx8dIZc0VeIdX5yvUVPd7Qz/l3XQM9kNxbVaHBLLacusD7RrpsMK
-	 JBGa8IHsz/7czmhDzrgDX7WH6sEFj/Fvl08Tyi1P6L7aWMNuhrNRJgSmNrXv2kqSDa
-	 uFgBHdMuIjvZoeDUWuKwpLyuujz1m4c67nJqXF698AIHS4SEEy84adoCl32HbYac6M
-	 KsfGUhyH51CVw==
-Message-ID: <sashiko-outbox-264372@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v11 22/31] perf: arm_pmuv3: Handle IRQs for Partitioned
- PMU guest counters
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Colton Lewis" <coltonlewis@google.com>
-Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, linux-perf-users@vger.kernel.org, "Oliver
- Upton" <oupton@kernel.org>, "Marc Zyngier" <maz@kernel.org>
-In-Reply-To: <20261211182238.2460233-23-coltonlewis@google.com>
-References: <20261211182238.2460233-1-coltonlewis@google.com>
- <20261211182238.2460233-23-coltonlewis@google.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=UEKBGN3/;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=ttOhu10Z
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfout.phl.internal (Postfix) with ESMTP id B6108EC03D9
+	for <kvmarm@lists.linux.dev>; Fri, 11 Dec 2026 16:23:45 -0500 (EST)
+Received: from ams-imap-03 ([10.64.2.23])
+  by ams-compute-02.internal (MEProxy); Fri, 11 Dec 2026 16:23:45 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1797024216;
+	 x=1797110616; bh=Kbj2zIP07XxjW0LrVXv0YuiZ/IuBcU6mxBJPoUDZ9Bk=; b=
+	UEKBGN3/EGQJMKN+ioVwEpTtm7eptqT7y5j1MYBk8A2T7ewXxaeFIId5a+Mp3O3W
+	w9DVsewkVq4v3CtiTC1j/kQILXXNBlVoBY7V6eCF5a7ovgPq8JsLS2JbndIAtvNE
+	Th2lfWxNQsBAO3SUddCS/9MUsY3XSMgR5G66Kn24nT77TQQETqf6pXHIAaN6mILA
+	HX3NhFJDVh626V3jMdGR+BZhmfFEpxCdrPAvSMzGiC/f5Vn7veu9TdBVIJ9cSm8S
+	LqKofiFBlKdppYHDHBrD/lycUgX8xgTFRBlvgVRccFNE6dj5b8l5ki4XnmfXOhOY
+	tzBur8KLCD4+o8rPNIoqOw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797024216; x=
+	1797110616; bh=Kbj2zIP07XxjW0LrVXv0YuiZ/IuBcU6mxBJPoUDZ9Bk=; b=t
+	tOhu10Z6qTrFJ/viG4j/arJjR3IVONaXF3Ts0uRSLBegoTGepI8XksEiY+w2qXhY
+	xltetykRDyrLZszi1DbNSr72QeetZAJXx3l8HBhdP4DIc2NnZg6Zfh1W3XfmYOwc
+	vurzHmAxM2sOO4PrY3wJ1po37qX1fu2dINMBXg8gxxy/DvozxDF/9pFjsr+D4S6b
+	o4uQEQJfM5lqDfAFbbjUDk2NQpQC9ifc49iIT7AuLud061tbpa1e+FRv+3tiPmed
+	PKjb9dwHBbLYkgvhfwgzVgmFO9zVvQ7fB0GuTPNNfRCGz58XprlDwEHy7tf9gEIZ
+	6tML1cihQUH65FIPVEEWA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=arndb.de a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797024216; d=arndb.de;
+	mf=PGFybmRAYXJuZGIuZGU+; rt=PGt2bWFybUBsaXN0cy5saW51eC5kZXY+;
+	s=fm3:rsa-sha256:GwmzoTnPkNw/3u49ir6Ad1ZE1GBnTmC1XiIYCB4FVaa6b+3
+	iXkMCB0uxm7W56tpMh+w+X9DGtXMyDrGa5oQ2Q50JDQA1fPsmYanVnxCHF/vFjW0
+	9wmPwVvsJCEu4kMLOIiLuPNSUu2FMVHygTyIIuMXfanwHyzeBFxemphLZOD+gHwl
+	iu1KW3goPhoTPHJvfSAUE5TCRo7tV7cTi41o6dNl923iMFmIcKjSjb57yv3oGpzc
+	HhX7wcYNyFBbKm9s/MBHcqA1X9pbX56Gt+XD4dtpc7A8lPSNgwsG/M/aOaFk7/jg
+	VimfnP5DSfvSZkJ1BZ0QGNCkeFyto9w9TcMbagA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:fwtbhqBKr9oCYZdoPHBsITDkajBmmrSJ08mJujg2ekk=:3q2TQL2DmhElU6uveOVlxkhX5GMX+Jmd0LE06N/FXCM=;
+X-ME-Sender: <xms:0Gkca2ONBmMsW60oRMyf7HPRhwKvgzktz5a5uKhXH9I1fV5qg2augg>
+    <xme:0Gkca_z4oxnKgZKQdMxrd1KyE5Obw-aeESOg3vAkM1CO8wOq6EjVC0FgkfvuX4k2U
+    vmXuE_6oVXzYA7rdgivFBhuxTVGbeiEX8K5fB-vOHVuk7pDeYvo-bvY>
+X-ME-Proxy-Cause: dmFkZTFpKC4JpV6FLy+Hbsv8/AWluMMTVemb5X1jWrmzHzEuJJZgjbLDpGvgzgU+AUh2cx
+    QrHuYqKKzJ3Fo9gc5+jjYd/56PkBTIZTBtnFjov9ppbvEKFclsUrEbsBQkXSt7Bx9/MJwl
+    PjMYENIGJNZyxCwkxPYFp8jlL4pQUfiiIutlZ9p4GpbkxL3zR+uS5bLCjTVE2PpT9EeQth
+    +BzRjaCZpZOYGXxrwCnT/ojTSHrWLxd0qdbH/Ma81ytqsQLbJj8YXo99McXkzsZeCfHuyV
+    porjB7GepAdK3zcz04Ozh8EsvUl66S/cjSmNKV3xKPGf6vQwtiKr+xft0Fc6wblmbVzoXc
+    rBpwalbfCObptrjlKlZzOazIKBJI6Mf7nwEQuaHiBC+bd7mubdgJLcKk2zZopjNZyHer3n
+    o4a90R/Y3y2npWFJOZd5M65cpzn6wDc3p0YuArh049QsFalzItF7LDHnkPLKysALaoaOtK
+    rPU0P6HHqspSDDIAzheSq8tVIb8yaI+Y9CqKpoeTFyferKbMBDt51xEdv2+Y/Kpp+GPiL2
+    xSGOTgv1d6XOz83FZ1GgkVZwn30OvERorgaRkbcA5bBGOTUH9ZIaTA7+p0fvyXNghyV5Q3
+    f/U5OtICoYlcvrP+AFq8AMQBeKKEzz3tFAvdP+4afJUWLwrEnVDfZINojM+Q
+X-ME-Proxy: <xmx:1Gkca5fH_eRxUlY-vrwLe7wDtDS1MY2reb_JNG23N-Bx5h6D-tc1mw>
+    <xmx:1GkcawSbAszjjwWZHfKuoIXU2eZ9lJrAN1jXCPO61WCfkMPyrNGG4A>
+    <xmx:1Gkca7n1fZju9zoGTcxg3_g1ukBf1zKp2KHUSdkkDjOym39P5afCmg>
+    <xmx:1Gkca-tU1C1VhrBSmeSnuSC2L5ybicPs6QEyinKPOEYnCWjeQwSWpA>
+    <xmx:2Gkca7hsycw0tBeKG7BsXc1LMuGqKZOIRM9ilpGkNOApI7X1aRvUOfYn>
+Feedback-ID: i56a14606:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id B9DAC32A009C; Fri, 11 Dec 2026 16:23:28 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -62,141 +114,70 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 19:08:59 +0000
+X-ThreadId: Ad96sRbd30VJ
+Date: Fri, 11 Dec 2026 22:22:28 +0100
+From: "Arnd Bergmann" <arnd@arndb.de>
+To: "Catalin Marinas" <catalin.marinas@arm.com>,
+ "Arnd Bergmann" <arnd@kernel.org>
+Cc: "Mark Rutland" <mark.rutland@arm.com>, "Will Deacon" <will@kernel.org>,
+ apais@microsoft.com, "Christian Borntraeger" <borntraeger@linux.ibm.com>,
+ "Fuad Tabba" <fuad.tabba@linux.dev>, hargar@linux.microsoft.com,
+ "Joey Gouly" <joey.gouly@arm.com>, "Marc Zyngier" <maz@kernel.org>,
+ "Navneet Singh" <navneetsingh@microsoft.com>,
+ "Oliver Upton" <oupton@kernel.org>, rlmenge@gmail.com,
+ "Siddharth Chintamaneni" <sidchintamaneni@gmail.com>,
+ "Steffen Eiden" <seiden@linux.ibm.com>,
+ "Suzuki K Poulose" <suzuki.poulose@arm.com>,
+ "Sven Schnelle" <svens@linux.ibm.com>,
+ "Yicong Yang" <yangyicong@hisilicon.com>,
+ "Zenghui Yu" <yuzenghui@huawei.com>, "Zhou Wang" <wangzhou1@hisilicon.com>,
+ kvmarm@lists.linux.dev, kvm@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Message-Id: <f2aab82f-c328-4488-98d5-0407e7aa0501@app.fastmail.com>
+In-Reply-To: <axxESxfh0eDz8dJZ@arm.com>
+References: <20261210145406.2786343-1-arnd@kernel.org>
+ <20261210145406.2786343-3-arnd@kernel.org> <axxESxfh0eDz8dJZ@arm.com>
+Subject: Re: [PATCH v4 2/4] arm64: dynamically enable st64bv0 for SVA
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] KVM: arm64: kvm_pmu_handle_guest_irq() clears masked guest
-  PMOVS bits
-- [Low] perf: arm_pmuv3: armv8pmu_handle_irq() ignores PMINTENSET for
-  host pmovsr
-- [Low] perf: arm_pmuv3: redundant KVM vCPU lookup in
-  armv8pmu_handle_irq()
---
 
-commit 9528a0cf6203050e72fe2cf5302c2207a7471f47
-Author: Colton Lewis <coltonlewis@google.com>
 
-perf: arm_pmuv3: Handle IRQs for Partitioned PMU guest counters
+On Fri, Dec 11, 2026, at 19:43, Catalin Marinas wrote:
+> On Thu, Dec 10, 2026 at 03:54:04PM +0100, Arnd Bergmann wrote:
+>> +void do_el0_other(struct pt_regs *regs, unsigned long esr)
+>> +{
+>> +	switch (ESR_ELx_ISS(esr)) {
+>> +	case ESR_ELx_ISS_OTHER_ST64BV0:
+>> +		if (!system_supports_ls64_accdata())
+>> +			break;
+>> +
+>> +		if (try_enable_st64bv0())
+>> +			return;
+>> +
+>> +		arm64_notify_die("st64bv0 without a valid PASID",
+>> +				 regs, SIGBUS, BUS_OBJERR, regs->pc, 0);
+>> +		return;
+>> +
+>> +	case ESR_ELx_ISS_OTHER_ST64BV:
+>> +	case ESR_ELx_ISS_OTHER_LDST64B:
+>> +	default:
+>> +		break;
+>> +	}
+>> +
+>> +	/* Treat all other "other" trapping instructions as illegal opcode */
+>> +	force_signal_inject(SIGILL, ILL_ILLOPC, regs->pc, 0);
+>
+> I think we should pass the ESR as the last argument here. Before this
+> series, an EL0 ST64BV trap went through bad_el0_sync(), so the SIGILL
+> frame included an esr_context record. Passing zero here drops that
+> record.
 
-This commit updates armv8pmu_handle_irq() to pass guest-reserved counter
-overflow flags to KVM via kvm_pmu_handle_guest_irq() and mask them out
-before clearing and processing host perf overflows.
+Ok, got it now. I was mainly worried about being consistent between
+CPUs with and without FEAT_LS64_ACCDATA that would present a different
+EC and ISS/ISS2 value here, but you are right that we already report the
+EC=0x0A format on CPUs with FEAT_LS64_ACCDATA, and passing down
+the entire ESR means that the result is the same regardless of
+CONFIG_ARM64_LS64_ACCDATA on a given CPU.
 
-> diff --git a/arch/arm64/kvm/pmu-direct.c b/arch/arm64/kvm/pmu-direct.c
-> index 80105a40e690a..d7d54dccb9cb5 100644
-> --- a/arch/arm64/kvm/pmu-direct.c
-> +++ b/arch/arm64/kvm/pmu-direct.c
-> @@ -818,6 +818,31 @@ static void kvm_pmu_set_guest_owned(struct kvm_vcpu =
-*vcpu)
-
-[ ... ]
-
-> +void kvm_pmu_handle_guest_irq(u64 pmovsr)
-> +{
-> +	struct kvm_vcpu *vcpu =3D kvm_get_running_vcpu();
-> +	u64 govf;
-> +
-> +	if (!vcpu || !vcpu->arch.pmu.loaded_on_cpu)
-> +		return;
-> +
-> +	govf =3D pmovsr & kvm_vcpu_pmu_guest_counter_mask(vcpu);
-> +	if (!govf)
-> +		return;
-> +
-> +	write_pmovsclr(govf);
-> +	isb();
-> +	atomic64_or(govf, &vcpu->arch.pmu.pmovs_pending);
-> +}
-
-[Severity: Medium]
-Can clearing masked guest counter bits in PMOVSCLR_EL0 here cause a
-Partitioned PMU guest to miss or delay its virtual PMU interrupt?
-
-Under FEAT_FGT, __compute_hdfgwtr() leaves PMINTENSET_EL1 writes
-untrapped for partitioned guests.  If guest counter n overflows while
-PMINTENSET_EL1[n] is 0, a subsequent host perf IRQ clears hardware
-PMOVSCLR_EL0[n] here and records the bit only in pmovs_pending.
-
-When the guest later unmasks counter n via PMINTENSET_EL1, no trap
-occurs and hardware sees PMOVSSET_EL0[n] as 0.  Virtual PMU IRQ delivery
-is then delayed until an unrelated VM exit, or lost if the guest clears
-PMINTENCLR_EL1[n] before exiting.
-
-[ ... ]
-
-> diff --git a/drivers/perf/arm_pmuv3.c b/drivers/perf/arm_pmuv3.c
-> index ff86dcf48c1cc..0550ccdd5081d 100644
-> --- a/drivers/perf/arm_pmuv3.c
-> +++ b/drivers/perf/arm_pmuv3.c
-
-[ ... ]
-
-> @@ -923,6 +914,18 @@ static irqreturn_t armv8pmu_handle_irq(struct arm_pm=
-u *cpu_pmu)
->  	if (!armv8pmu_has_overflowed(pmovsr))
->  		return IRQ_NONE;
-> =20
-> +	kvm_pmu_handle_guest_irq(pmovsr);
-> +
-> +	pmovsr &=3D ~kvm_pmu_guest_counter_mask();
-
-[Severity: Low]
-Could kvm_pmu_handle_guest_irq() return the handled guest overflow mask
-so armv8pmu_handle_irq() does not repeat the vCPU lookup?
-
-kvm_pmu_handle_guest_irq() and kvm_pmu_guest_counter_mask() both call
-out-of-line kvm_get_running_vcpu() (with preempt_disable()/enable()),
-check loaded_on_cpu, and compute kvm_vcpu_pmu_guest_counter_mask(vcpu).
-
-This runs twice on every PMU overflow IRQ inside the sched_clock()-timed
-armpmu_dispatch_irq() window when CONFIG_KVM=3Dy, even with no guests
-running.  Returning the mask from kvm_pmu_handle_guest_irq() avoids the
-duplicate lookup and lets kvm_pmu_guest_counter_mask() be dropped.
-
-> +	if (!pmovsr)
-> +		return IRQ_HANDLED;
-> +
-> +	write_pmovsclr(pmovsr);
-> +	isb();
-> +
-> +	if (bitmap_empty(cpuc->used_mask, ARMPMU_MAX_HWEVENTS))
-> +		return IRQ_HANDLED;
-
-[Severity: Low]
-This question rests on an ARM64 architecture detail that could not be
-confirmed from the kernel source: does ARMv8 PMUv3 hardware latch
-PMOVSCLR_EL0[idx - 1] when the lower 32-bit counter of a chained counter
-pair overflows while PMINTENSET_EL1[idx - 1] is clear?
-
-If so, on VHE hosts without FEAT_PMUv3p5, 64-bit host events use chained
-pairs (idx - 1, idx) where cpuc->used_mask has both bits set,
-cpuc->events[idx - 1] is NULL, and armv8pmu_enable_event_irq() and
-armv8pmu_disable_event_irq() only touch BIT(idx).
-
-Because pmovsr is not masked against read_pmintenset(), a latched
-BIT(idx - 1) bypasses both early returns on a guest-only IRQ and runs
-armv8pmu_stop() and armv8pmu_start() with no host events to service.
-
-Under GICv3 pseudo-NMI delivery, a guest PMU overflow can preempt
-perf_pmu_disable() -> armpmu_del() before clear_event_idx() runs:
-
-perf_pmu_disable()
-  armpmu_disable() -> armv8pmu_stop() -> kvm_pmu_host_stop()
-  armpmu_del()
-    armpmu_stop()  /* leaves PMOVSCLR_EL0[idx - 1] & used_mask set */
-    <pseudo-NMI: guest PMU overflow>
-      armv8pmu_handle_irq()
-        armv8pmu_start() -> kvm_pmu_host_start()  <-- re-enables host
-    armpmu->clear_event_idx()
-perf_pmu_enable()
-  armpmu_enable()  /* used_mask empty, host PMU stays enabled */
-
-If that was the last host event, HOST_PMU_ENABLED and MDCR_EL2.HPME are
-left stuck enabled.  Masking host pmovsr bits with read_pmintenset()
-would keep non-interrupting chained lower-counter overflows out of the
-host path.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211182238.2460=
-233-1-coltonlewis@google.com?part=3D22
+     Arnd
