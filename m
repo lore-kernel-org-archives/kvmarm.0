@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797013365;
-	b=czZ3QXJpAI497YAaLpOW/jp5/b2IQoUQFTt3sjNl8mFzozO9228KEAgfKcjS54eN7E7o
-	 K8URxS8o31pIklL6Mbf+c0U2htz6Kj87GqD1sBiDdBXe6g14bpYOMkBhYRqixqOizg/f3
-	 fjuFjYiaCHZMVOLfyhf9HQ9kPc0nCqPuk9BmEd9kNT1Oj7GVeeE26u94uEEY/vuDC7Fl9
-	 Bc+wWthYW/4t1WS+r5fpgf/MoqsstxYaC51UNx7+REWxWu28aVKfDhxHxvaF4mdRC34O8
-	 MJ2sLpnN1Z26RGNGzypZeivxeTNZombm0u3s6Mc6MwhDVEb0CK4ElIk0xs2svUXdk1Q==
+	t=1797013367;
+	b=0tU3Io+8UKuLd/yruXYj0/pZpGpoi1uzs0SUgI8VfGnXa3hhPTtSP1SK0BnoPfzc9gU5
+	 4inwagj2AyqehVwQX6cjEQAW2haEidYAldDGMYnloB7O393It9zqR+KAe7mvf+kX9SlJk
+	 5Xl7w2YrpkNboii3PPXmsElqWQ+YQrVcXISboKSRZSC6CVSYfJjryAPtqTDuG5ibmXTEt
+	 UPh+b7V22uBBbXQLFI0HaNJ5TPUif6i5/7qQxEVPGJ+y+vUKk0Zw6pFHZ9RuXNGluGzgI
+	 2vHx1vbJJlRhB72tpk5tuo/4HuMtH5S1YDcjDslWkFoyb1cWCyBASgoRRqJ3L8hwdSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797013365;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797013367;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=GAK3I4Z7FeqNDsBaVoSeOzMjngrH/xZOVT20jAWXyp8=;
-	b=UgoMNmokp1j+95a4gNOM0lDfRHDouFuKFUiBMtApIzejhUslKX/zJqpAW0OSI/fNoS3z
-	 pHd/3Hq+WCBazV0456TWYZrMX+A90nsIpsobYCAbX8OkieVxlQfIDu3PhI6IXMxgNvjxV
-	 n/9lyRM/MokQjm+7Ga/xxANJAg6u/AWicvgP7Cge//cIRgDQKoGMeFGo56vZRiARlUKSx
-	 UVyv85j1wUZAgMAhAEzYEi56JJP4zlJkMlCHCA8Ik7BUI3HiWijNtit2TGyQ7d8oNxKA5
-	 5JR9xf8PBuSF3iXnVqFhSSoS9wQ5h4S5keg7+xrMhqWTsmanY36qUT9BvBtAb69lAhw==
+	bh=ygY/oXU6OcGQESii4IKYIUaPmAWnJbL9VmMQz8BPumI=;
+	b=WU8BHjQIH5fsI+HNQQFrpNf7kuSTXwqEnwKv4yTfIAKAzJBjLELdnaIF0SphvoD8LUPD
+	 31hgJL3PEnZND9OLErWFW65dKtG9FHoZNb1o844KeOS20CyNi7vGj5XPHKKTw4SV+u3ix
+	 grCnHnsVx0TIrBtZlhDcaupvvc24yhZzyPBII48wJXbgLQnsFrRJ9f6evmzNuGnqFIBEm
+	 gMX34reOfowE436m69Td/lbvtfZ1gD+o+iM6tBxgGDLoyxBwsu6vGfQ0sgN0awSSB7/zD
+	 a0NULvLg/L4FBWYGqHMLQ5QnGqYvg+JH75LoV6x/Hq2RUNzkV8J2IPeLbx1ACB0GwtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CC6QSDKC;
-	arc=none smtp.remote-ip=209.85.167.197
-Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MpgXI2Ud;
+	arc=none smtp.remote-ip=209.85.167.198
+Received: from mail-oi1-f198.google.com (mail-oi1-f198.google.com [209.85.167.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BAE160A2608
-	for <kvmarm@lists.linux.dev>; Fri, 11 Dec 2026 18:22:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BAE160A2608
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47AC760A380A
+	for <kvmarm@lists.linux.dev>; Fri, 11 Dec 2026 18:22:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47AC760A380A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CC6QSDKC
-Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-57eb946e261so1310637b6e.0
-        for <kvmarm@lists.linux.dev>; Fri, 11 Dec 2026 10:22:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MpgXI2Ud
+Received: by mail-oi1-f198.google.com with SMTP id 5614622812f47-4b597558c4cso1218781b6e.1
+        for <kvmarm@lists.linux.dev>; Fri, 11 Dec 2026 10:22:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797013363; x=1797618163; darn=lists.linux.dev;
+        d=google.com; s=20260707; t=1797013366; x=1797618166; darn=lists.linux.dev;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=GAK3I4Z7FeqNDsBaVoSeOzMjngrH/xZOVT20jAWXyp8=;
-        b=CC6QSDKC+gGGa4WDAAX9bpG/39FRUFcpf9WE+xt09F6KzkPnrci7OT41/mc4Q9w1Tx
-         4HKlUHxo7Rt2dF8iJ2cDoFMNXNlWxIBad3gXvUYyz1MPtF32JX5FVZ1u+Di33VEsnPSP
-         FBEnorssFbGr6wcIPe/cLB2PnI/a7qhPxRe1H8RMxggVZoVXT+MVdqP+H3PJ6xoGFUfY
-         F34ZWTxYMjcq5BS8yiNCCOhc9wJ7UrOiPhvxC30iKaZpji7qJy8Z/Nk8N7MqWHxvF3e2
-         IIBlGjmR2OWGl08uxQIg9dxYoF0WiNmSqADUeQ5E+r/tyDc417TF8El7Pm73miSiGzvP
-         fB+w==
+        bh=ygY/oXU6OcGQESii4IKYIUaPmAWnJbL9VmMQz8BPumI=;
+        b=MpgXI2Ud7PwuFimHpPh5S9/GuoQhPwn6pfzWajzj6QLz2NAQxbWR0+LaKngfcS5r01
+         g493lJqNLLMYtRdKvhdh3c/aWZRTUE4YtU2CeLSfIgqsJzMAjowtgRZPDZtCpLfTTQB5
+         7TISnjs+tZ1RvpETKQ77fDINZskfUCoT6WJXfLms8aKuyPnCw7wW1zcyHjDoqqva7Ghn
+         0tnBb//QvCMs5u03fAMgt9f8bMzkcYFCfhZVayd5nMpXWZEJVn4eCWpDhxRnSEEgZTiz
+         InilSNLmrZ/mTs5LXTAvuH5fZG9ng6fSyi2kFWJ21Qu3za23Bueyp5m8VS03THOJVLuj
+         9zlg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797013363; x=1797618163;
+        d=1e100.net; s=20260707; t=1797013366; x=1797618166;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=GAK3I4Z7FeqNDsBaVoSeOzMjngrH/xZOVT20jAWXyp8=;
-        b=a6TzGDcIuzPK2kkg+IEizSXHGAuKRULoz33QTYOqAwXhbvn2XWUmGLLSKSRTf2dC87
-         T+yNYVpAESmzYqwnXmEts0bfbnT7IN7C3JdawERbWyqMi2Nhgli5VMuaLzZaPRbCYyk1
-         W2A3xVizKeSbp0t/LMrBVHSy1lyu/MUSG0jhUim+/7j//Y6hkuGqBhMkSuT9Sk5P5XuZ
-         2CDBJdSM6X1MKp7rTIpit/6e6XBsY8Q75ya1spxIDvZbxz9L7RMWqb18jJnH2/qrdhXr
-         /QOU5BemZ/v6R727NHkv0yMBRwmCizYej8LEl/xDPvm46H3QCgEKGG2O4+hbrKAhXdqY
-         hkwQ==
-X-Forwarded-Encrypted: i=1; AL+hErEE/Mq6P1m6Y3QUfWdAn9D4SSb7FIToM7QnDNWIDdjH90TYyG+GH5/0BTGdl8zNvNBl02+1IaM=@lists.linux.dev
-X-Gm-Message-State: APuU4Z+YR7yAt69NMq3aFPqtpsx+3iWQVU//8W7vAgoe5jkPUe+kknN/
-	WMJOZ6VLMTFpJmoBZ7LgtFKTIgb4UGJZSTtjB1wNDpKtrYjNfXLbxcV+zJGk8xI4uJNQQmS+U+W
-	j8/x1iMYsM1ysAPYCtrrXa/U/PQ==
-X-Received: from jabfl29.prod.google.com ([2002:a05:6638:63dd:b0:622:e8c5:cc68])
+        bh=ygY/oXU6OcGQESii4IKYIUaPmAWnJbL9VmMQz8BPumI=;
+        b=222rzJKknVwWkMTWe+IIRSa3rndBzJcD1615+Sw8uU7x21inicCgLgRCuAJriEqoRt
+         uso2Ve2jC+/4q1cQZDFrCtoVbkdVuFLD2UBrdGdP2VDZlnm/lNTxreDFBjXZmse1Mktu
+         sSf/rAchcDJeWXbPSnGnSPz92YsXHR/FZc57JaV6Z4gM37heG3f37y4XVXWVLl6lFBrj
+         lR7b7bo2iGze5zjIPSjBqO88W/OtVjpLTabKlG4LV1M4igyF4lU5S9bEVqRRDbqr4QC6
+         V5Mz4cLFYWx+7YGAoUuMiog4Se3NJ0Op1ugmwEKo/+Sm7GV+mdN+c/Aiq4fBcLv0Koi/
+         k1kw==
+X-Forwarded-Encrypted: i=1; AL+hErE11s1RYo0iC7hXTUABoGfmDrJOYr3ZGJU6sghIixO1CODhiOF0lagbzGL1GocCZEO7SHmvAzw=@lists.linux.dev
+X-Gm-Message-State: APuU4Z8GOtuOfxn8T3ABul/NOCVQFx7FkaYdYFSj3qgrdHGzSTHAlQQf
+	dv8k2OzHwfuc0qrhnYnzbYIJlmDC77ZjaJj6GdFww899liESNaZ+nFhXzmW87yEalgs7mqYMHBP
+	E2jkK0v8/94LotuC/v3qg6VEyNQ==
+X-Received: from iofz11-n1.prod.google.com ([2002:a05:6602:850b:10b0:9ca:bcca:dd8b])
  (user=coltonlewis job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6808:2381:b0:4d6:9283:1df2 with SMTP id 5614622812f47-57fc63ab9b7mr3813668b6e.61.1797013363220;
- Fri, 11 Dec 2026 10:22:43 -0800 (PST)
-Date: Fri, 11 Dec 2026 18:22:11 +0000
+ 2002:a05:6808:4f0d:b0:4d6:93c3:1af4 with SMTP id 5614622812f47-57fc62f65c9mr3538309b6e.63.1797013366026;
+ Fri, 11 Dec 2026 10:22:46 -0800 (PST)
+Date: Fri, 11 Dec 2026 18:22:13 +0000
 In-Reply-To: <20261211182238.2460233-1-coltonlewis@google.com>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
@@ -81,8 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261211182238.2460233-1-coltonlewis@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261211182238.2460233-5-coltonlewis@google.com>
-Subject: [PATCH v11 04/31] KVM: arm64: Use nr_pmu_counters in kvm_pmu_implemented_counter_mask()
+Message-ID: <20261211182238.2460233-7-coltonlewis@google.com>
+Subject: [PATCH v11 06/31] perf: arm_pmuv3: Generalize counter bitmasks
 From: Colton Lewis <coltonlewis@google.com>
 To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>
 Cc: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
@@ -100,103 +100,90 @@ Cc: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
 	Colton Lewis <coltonlewis@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-kvm_pmu_implemented_counter_mask() returns the bitmask of all counters
-implemented by the VM (0..N-1 and PMCCNTR_EL0). Previously it extracted
-N from kvm_vcpu_read_pmcr(vcpu), which commit 600f6fa5c90c ("KVM: arm64:
-Let kvm_vcpu_read_pmcr() return an EL-dependent value for PMCR_EL0.N")
-changed to substitute MDCR_EL2.HPMN for PMCR_EL0.N whenever
-vcpu_has_nv(vcpu) && !vcpu_is_el2(vcpu).
+The OVSR bitmasks are valid for enable and interrupt registers as well as
+overflow registers. Generalize the names.
 
-As a result, when kvm_vcpu_reload_pmu() services KVM_REQ_RELOAD_PMU
-while the vCPU is at EL1 or EL0 (for example, when entering a nested
-guest after an L1 MDCR_EL2 update), kvm_pmu_implemented_counter_mask()
-omits HPMN..N-1 and kvm_vcpu_reload_pmu() wipes L1's hypervisor counter
-bits in PMOVSSET_EL0, PMINTENSET_EL1, and PMCNTENSET_EL0.
-
-Fix this in three parts:
-- Read vcpu->kvm->arch.nr_pmu_counters directly in
-  kvm_pmu_implemented_counter_mask() so the VM-wide implemented mask is
-  independent of the vCPU's current exception level.
-- Use kvm_pmu_accessible_counter_mask(vcpu) & ~BIT(ARMV8_PMU_CYCLE_IDX)
-  for PMCR_EL0.P event counter resets instead of open-coding the
-  subtraction of kvm_pmu_hyp_counter_mask(vcpu) below EL2.
-- Mask trapped reads in access_pmcnten(), access_pminten(), and
-  access_pmovs() with kvm_pmu_accessible_counter_mask(vcpu) (matching
-  existing write masking) so retained hypervisor counter bits in
-  HPMN..N-1 read as zero at EL1 and EL0.
-
-Fixes: 600f6fa5c90c ("KVM: arm64: Let kvm_vcpu_read_pmcr() return an EL-dependent value for PMCR_EL0.N")
-Fixes: 9a1c58cfefb0 ("KVM: arm64: nv: Adjust range of accessible PMCs according to HPMN")
+Acked-by: Mark Rutland <mark.rutland@arm.com>
 Tested-by: James Clark <james.clark@linaro.org>
 Signed-off-by: Colton Lewis <coltonlewis@google.com>
 ---
- arch/arm64/kvm/pmu-emul.c | 5 +----
- arch/arm64/kvm/pmu.c      | 2 +-
- arch/arm64/kvm/sys_regs.c | 6 +++---
- 3 files changed, 5 insertions(+), 8 deletions(-)
+ drivers/perf/arm_pmuv3.c       |  4 ++--
+ include/linux/perf/arm_pmuv3.h | 14 +++++++-------
+ tools/include/perf/arm_pmuv3.h | 12 +++++++-----
+ 3 files changed, 16 insertions(+), 14 deletions(-)
 
-diff --git a/arch/arm64/kvm/pmu-emul.c b/arch/arm64/kvm/pmu-emul.c
-index 22cc2e5cd2335..2dad35ec2917c 100644
---- a/arch/arm64/kvm/pmu-emul.c
-+++ b/arch/arm64/kvm/pmu-emul.c
-@@ -431,12 +431,9 @@ void kvm_pmu_handle_pmcr(struct kvm_vcpu *vcpu, u64 val)
- 		kvm_pmu_set_counter_value(vcpu, ARMV8_PMU_CYCLE_IDX, 0);
+diff --git a/drivers/perf/arm_pmuv3.c b/drivers/perf/arm_pmuv3.c
+index fbd631ec71a65..4a6c1f3bcea1f 100644
+--- a/drivers/perf/arm_pmuv3.c
++++ b/drivers/perf/arm_pmuv3.c
+@@ -535,7 +535,7 @@ static void armv8pmu_pmcr_write(u64 val)
  
- 	if (val & ARMV8_PMU_PMCR_P) {
--		unsigned long mask = kvm_pmu_implemented_counter_mask(vcpu) &
-+		unsigned long mask = kvm_pmu_accessible_counter_mask(vcpu) &
- 				     ~BIT(ARMV8_PMU_CYCLE_IDX);
- 
--		if (!vcpu_is_el2(vcpu))
--			mask &= ~kvm_pmu_hyp_counter_mask(vcpu);
--
- 		for_each_set_bit(i, &mask, 32)
- 			kvm_pmu_set_pmc_value(kvm_vcpu_idx_to_pmc(vcpu, i), 0, true);
- 	}
-diff --git a/arch/arm64/kvm/pmu.c b/arch/arm64/kvm/pmu.c
-index bcb7389733d73..29e65a314a8a5 100644
---- a/arch/arm64/kvm/pmu.c
-+++ b/arch/arm64/kvm/pmu.c
-@@ -852,7 +852,7 @@ u8 kvm_arm_pmu_get_pmuver_limit(void)
- 
- u64 kvm_pmu_implemented_counter_mask(struct kvm_vcpu *vcpu)
+ static int armv8pmu_has_overflowed(u64 pmovsr)
  {
--	u64 val = FIELD_GET(ARMV8_PMU_PMCR_N, kvm_vcpu_read_pmcr(vcpu));
-+	u64 val = vcpu->kvm->arch.nr_pmu_counters;
+-	return !!(pmovsr & ARMV8_PMU_OVERFLOWED_MASK);
++	return !!(pmovsr & ARMV8_PMU_CNT_MASK_ALL);
+ }
  
- 	if (val == 0)
- 		return BIT(ARMV8_PMU_CYCLE_IDX);
-diff --git a/arch/arm64/kvm/sys_regs.c b/arch/arm64/kvm/sys_regs.c
-index 1c67f0e2bc7a7..aeef98d97570a 100644
---- a/arch/arm64/kvm/sys_regs.c
-+++ b/arch/arm64/kvm/sys_regs.c
-@@ -1359,7 +1359,7 @@ static bool access_pmcnten(struct kvm_vcpu *vcpu, struct sys_reg_params *p,
+ static int armv8pmu_counter_has_overflowed(u64 pmnc, int idx)
+@@ -771,7 +771,7 @@ static u64 armv8pmu_getreset_flags(void)
+ 	value = read_pmovsclr();
  
- 		kvm_pmu_reprogram_counter_mask(vcpu, val);
- 	} else {
--		p->regval = __vcpu_sys_reg(vcpu, PMCNTENSET_EL0);
-+		p->regval = __vcpu_sys_reg(vcpu, PMCNTENSET_EL0) & mask;
- 	}
+ 	/* Write to clear flags */
+-	value &= ARMV8_PMU_OVERFLOWED_MASK;
++	value &= ARMV8_PMU_CNT_MASK_ALL;
+ 	write_pmovsclr(value);
  
- 	return true;
-@@ -1383,7 +1383,7 @@ static bool access_pminten(struct kvm_vcpu *vcpu, struct sys_reg_params *p,
- 			/* accessing PMINTENCLR_EL1 */
- 			__vcpu_rmw_sys_reg(vcpu, PMINTENSET_EL1, &=, ~val);
- 	} else {
--		p->regval = __vcpu_sys_reg(vcpu, PMINTENSET_EL1);
-+		p->regval = __vcpu_sys_reg(vcpu, PMINTENSET_EL1) & mask;
- 	}
+ 	return value;
+diff --git a/include/linux/perf/arm_pmuv3.h b/include/linux/perf/arm_pmuv3.h
+index d698efba28a27..fd2a34b4a64d1 100644
+--- a/include/linux/perf/arm_pmuv3.h
++++ b/include/linux/perf/arm_pmuv3.h
+@@ -224,14 +224,14 @@
+ 				 ARMV8_PMU_PMCR_LC | ARMV8_PMU_PMCR_LP)
  
- 	return true;
-@@ -1463,7 +1463,7 @@ static bool access_pmovs(struct kvm_vcpu *vcpu, struct sys_reg_params *p,
- 			/* accessing PMOVSCLR_EL0 */
- 			__vcpu_rmw_sys_reg(vcpu, PMOVSSET_EL0, &=, ~(p->regval & mask));
- 	} else {
--		p->regval = __vcpu_sys_reg(vcpu, PMOVSSET_EL0);
-+		p->regval = __vcpu_sys_reg(vcpu, PMOVSSET_EL0) & mask;
- 	}
+ /*
+- * PMOVSR: counters overflow flag status reg
++ * Counter bitmask layouts for overflow, enable, and interrupts
+  */
+-#define ARMV8_PMU_OVSR_P		GENMASK(30, 0)
+-#define ARMV8_PMU_OVSR_C		BIT(31)
+-#define ARMV8_PMU_OVSR_F		BIT_ULL(32) /* arm64 only */
+-/* Mask for writable bits is both P and C fields */
+-#define ARMV8_PMU_OVERFLOWED_MASK	(ARMV8_PMU_OVSR_P | ARMV8_PMU_OVSR_C | \
+-					ARMV8_PMU_OVSR_F)
++#define ARMV8_PMU_CNT_MASK_P		GENMASK(30, 0)
++#define ARMV8_PMU_CNT_MASK_C		BIT(31)
++#define ARMV8_PMU_CNT_MASK_F		BIT_ULL(32) /* arm64 only */
++#define ARMV8_PMU_CNT_MASK_ALL		(ARMV8_PMU_CNT_MASK_P | \
++					 ARMV8_PMU_CNT_MASK_C | \
++					 ARMV8_PMU_CNT_MASK_F)
  
- 	return true;
+ /*
+  * PMXEVTYPER: Event selection reg
+diff --git a/tools/include/perf/arm_pmuv3.h b/tools/include/perf/arm_pmuv3.h
+index 1e397d55384ed..d045b0f3b93fe 100644
+--- a/tools/include/perf/arm_pmuv3.h
++++ b/tools/include/perf/arm_pmuv3.h
+@@ -226,12 +226,14 @@
+ 				 ARMV8_PMU_PMCR_LC | ARMV8_PMU_PMCR_LP)
+ 
+ /*
+- * PMOVSR: counters overflow flag status reg
++ * Counter bitmask layouts for overflow, enable, and interrupts
+  */
+-#define ARMV8_PMU_OVSR_P		GENMASK(30, 0)
+-#define ARMV8_PMU_OVSR_C		BIT(31)
+-/* Mask for writable bits is both P and C fields */
+-#define ARMV8_PMU_OVERFLOWED_MASK	(ARMV8_PMU_OVSR_P | ARMV8_PMU_OVSR_C)
++#define ARMV8_PMU_CNT_MASK_P		GENMASK(30, 0)
++#define ARMV8_PMU_CNT_MASK_C		BIT(31)
++#define ARMV8_PMU_CNT_MASK_F		BIT_ULL(32) /* arm64 only */
++#define ARMV8_PMU_CNT_MASK_ALL		(ARMV8_PMU_CNT_MASK_P | \
++					 ARMV8_PMU_CNT_MASK_C | \
++					 ARMV8_PMU_CNT_MASK_F)
+ 
+ /*
+  * PMXEVTYPER: Event selection reg
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
