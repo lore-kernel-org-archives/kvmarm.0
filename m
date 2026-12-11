@@ -1,62 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.214
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797001863;
-	b=sm+Or9kbeVvA22rlD1U6QYr5KvTz1WI2g+mOYbPnLyFcWvb8SpLeVRoAvVT9BVEnqEE+
-	 DeelUZSbQLfYb0FvCrRhizKa7QRIzbPSak7cGysTrBjDy06WIEdhKRWTLkZTUXk29opAT
-	 QxG+7WcZFXFOmui5fdud5SYXxKKUyHp5g8g74ALqUbw6iUD+HkFf/OxmTNdz8+0vd1AzG
-	 uFNqJcLGsljziHoM2/O7vua8RuWSX2OmpPLEkCQCHZ8IyeslsiXDrqD1copsQRcptI/n6
-	 wl7usIX31AYoZg8LawL450/HHv6NMy91+LOieacadJj1VaN4he/+eKDEtRXeER3uBIQ==
+	t=1797003800;
+	b=LC+JLafSdPBF5WsgJg358AnUtts86aFRZlA4OXUg2tNvh4cToYiUGyyFHwsA2KedyEDV
+	 c9MwxLE16+3IANifRBbrxPM80PQ23lP/x8mQWvXf38eL5FiHJb7Pez2OD4rRBj/6NBtWn
+	 4wQ/Q1RSP+IrHIgWNfMH5ZS3PsM8JuN0wisKS2r9oF6F3Ss/33+aDMk+v9pAEZTlShQLd
+	 aOI3/d/MCqNEJd6uI01ppefButlzZD4+m31ATaunQ2yQO5l2CrOWXdrrabto+bM8v+c6x
+	 nuk3DfnOzKjuuBUfIqpaELocT0lQ+fmEvifHddJMDg2uv3e/tp1USKelvBkv1i6iz1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797001863;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=8F2+gLe9zy+QebINUwuQy//TQFPJqYp3vnd5V6eJFGY=;
-	b=KS2KOqMOKWV0L8olx+AVeeM4fSCtI9qLeeuPRzISWtS7fetHPTX0KWJGZmGMcLmCUsdd
-	 +AEb5QmKRmin+8mAml2PHiXuPzHIiFmpG20bV/1alT3vlW6mHKLxmmiKGiXoPERLMDvzs
-	 c2p43cntqV7Ub0ry0jDR2nu8mWVVXX2/q3GZ4HJHYkeb6VeGE5Q9EBIk5W9mQTI+AUq84
-	 WL/zjRaYMkTQEnwg9dxhSroNOHNYQHiFe4qHUqRpWshtcMDEsGWk4Xi46/DQCGs4Gcve8
-	 Mi7Q5OrRc0sXEO237MCpf01pFStnrGggREFwNO7YcuBbs995VUF4j/camxfZhLFWGfA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797003800;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Wqq0zk3AeW6p9h6TkNSMEfCMCeFrmbh7U90HsA/YzCM=;
+	b=T+Z0pQ+h3+fr5X66PYkvq1EnuqK2qgZOKs86MpZybJyV1uPxsJwExucRy8xE2llWyHvz
+	 PV4y7s6e+MsPbF0515RohNUrNvH3FOGBgSSDrknqpot1jMzLxoVzTW3KS/0NUjKOpmodM
+	 1vXBrhkX9Z7NlOgu6jxNNMLUfGK5ZvNdgppje/PnnxEsWuvH3OGcp/Gs5gRJ6VEo8yjfp
+	 4pgiO8ak7gZg8DLqU/w+YvGc8n560mfwAGRqPbu+Jw5f9i/qjgzEojj8qeK4PsSxTnMtQ
+	 wcaj3MKw6570xAGgsPxFfHJDjhpMVJPPi9Z5CX55biZsv9Ki/IiXdC53jdc0kgBoxxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Gp518G33;
-	arc=none smtp.remote-ip=91.218.175.214
-Received: from mta0.migadu.com (out-214.mta0.migadu.com [91.218.175.214])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hsXftnsH;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7D29606A32E
-	for <kvmarm@lists.linux.dev>; Fri, 11 Dec 2026 15:11:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7D29606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AC79606A31A;
+	Fri, 11 Dec 2026 15:43:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Gp518G33
-X-Envelope-To: kvmarm@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=8F2+gLe9zy+QebINUwuQy//TQFPJqYp3vnd5V6eJFGY=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797001860; v=1; x=1797606660;
- b=Gp518G33qwycUXrEO+RCox/BlGPzG2vzQlwQhdF5ZM9G5OVt9CLdxvnVOsj27J4wHCNm8NJA
- hZsNjUc7M4Arv+UIe7qqM+2YDbIADiyJLOIf0eKJcq9+tgkeo3lNuQsxV9Q9lf2iP8c5M3FPLFE
- GTvMEfvOZE1S1X/TvkgIWO7Y=
-X-Envelope-To: kvmarm@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 2467407ed95f3306;
-	Fri, 11 Dec 2026 15:11:00 +0000
-X-Mizu-Trace-ID: 2467407ed95f3306
-X-Migadu-Flow: FLOW_OUT
-Received: by mail-lf1-f48.google.com with SMTP id 2adb3069b0e04-5c344fc3e3aso10778e87.0
-        for <kvmarm@lists.linux.dev>; Fri, 11 Dec 2026 07:11:00 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHRTmfYpXATSZnYHG7r+6ZUoz++W+LvvUr1Wh8pyu9zOZOSglL20oGGI6uxH402Yr3IIbd4RjM=@lists.linux.dev
-X-Gm-Message-State: AB4q+uHdn2n9cgpst10c7lGI9dWNlx/c245dxXs1Iwf13+WqvKuZPzdc
-	tboal2qs8QOdIf+65oDAC8GG3ZQbtoNNLJ5HdMrE6RKwdwruHUAHEAou3Pe3ku1lza77w2S00l9
-	Mr4TZS6n46CWwhEtC76kbt8DGLSMsAXxdp7tz9axc
-X-Received: by 2002:a05:6512:2313:b0:5c0:7c6e:4559 with SMTP id
- 2adb3069b0e04-5c50dbc1e74mr48601e87.9.1797001859440; Fri, 11 Dec 2026
- 07:10:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hsXftnsH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AAFEA1F01562;
+	Fri, 11 Dec 2026 15:43:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797003799;
+	bh=Wqq0zk3AeW6p9h6TkNSMEfCMCeFrmbh7U90HsA/YzCM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=hsXftnsH3xgVkgdapK+WAia8x7zzTfa5rWzoIsMrXr/soz+O6fA3p2DtnwrJGm1J1
+	 cOSYuivy69UCoC6CLwiySdwHJjaaf4O1yeLcTyc28I2/0rWoOhb0mdGg9cOwJQ3nr5
+	 knQ3nHgjeYW+r1Kgvd5RvJ+bHg6Y8CHrYqlVPpyCpbrumPD/aPVZK3kZqVipi3ZbSq
+	 mh52jeRZ0gLMU697pSagOvE5aw1Bp85IWT84NF6AcOUysvovTQvw4wIbkb/sNw4sgk
+	 6cOG8op4hzNM4+som51D6QUaXqDfWTTeD5BF8ugfywG/ZWi6A81KjG4ugqjF8VAIPg
+	 FBF3Xyr5z+o+w==
+Date: Fri, 11 Dec 2026 15:43:12 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Fuad Tabba <fuad.tabba@linux.dev>
+Cc: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, 
+	kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, Joey Gouly <joey.gouly@arm.com>, 
+	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
+	Steffen Eiden <seiden@linux.ibm.com>, Catalin Marinas <catalin.marinas@arm.com>, 
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+	Kajetan Puchalski <kajetan.puchalski@arm.com>, Fuad Tabba <tabba@google.com>
+Subject: Re: [PATCH] KVM: arm64: nv: Return 1 for every stage-2 walk fault
+ the guest causes
+Message-ID: <axwaBnMxbjSTIo-7@gremlin>
+References: <20261210144152.3588019-1-fuad.tabba@linux.dev>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -66,53 +62,88 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261211-kvmarm-resend-v2-20261208-v4-0-a0e7d79a6ac0@qq.com>
-In-Reply-To: <20261211-kvmarm-resend-v2-20261208-v4-0-a0e7d79a6ac0@qq.com>
-From: Fuad Tabba <fuad.tabba@linux.dev>
-Date: Fri, 11 Dec 2026 15:10:23 +0000
-X-Gmail-Original-Message-ID: <CA+EHjTycw=0y6vkOCpDVJe94DgH866MBBp13TmHcFn=VzDoKfA@mail.gmail.com>
-X-Gm-Features: Aa3M54rysfK5cTNT3aUslPSMGGWtO9F5ds5IxqJ7c17kq1NUFfFLgCey4p2-YnQ
-Message-ID: <CA+EHjTycw=0y6vkOCpDVJe94DgH866MBBp13TmHcFn=VzDoKfA@mail.gmail.com>
-Subject: Re: [PATCH v4 0/3] KVM: arm64: Require RAS support and fix guest
- RAS/MTE state
-To: sesame_h@qq.com
-Cc: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, Cornelia Huck <cohuck@redhat.com>, 
-	Joey Gouly <joey.gouly@arm.com>, Steffen Eiden <seiden@linux.ibm.com>, 
-	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
-	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, James Morse <james.morse@arm.com>, 
-	Ben Horgan <ben.horgan@arm.com>, linux-arm-kernel@lists.infradead.org, 
-	kvmarm@lists.linux.dev, stable@vger.kernel.org, 
-	Minhang Zhang <zhangminhang@kylinos.cn>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261210144152.3588019-1-fuad.tabba@linux.dev>
 
-Hi Minhang,
-
-On Fri, 11 Dec 2026 at 06:32, Minhang Zhang via B4 Relay
-<devnull+sesame_h.qq.com@kernel.org> wrote:
+On Thu, Dec 10, 2026 at 02:41:52PM +0000, Fuad Tabba wrote:
+> KVM's walk of an L1 guest's stage-2 tables returns 1 for a fault. An
+> invalid VTCR_EL2.SL0, an out of range T0SZ and a descriptor that KVM
+> can't read return -EFAULT instead. For those, KVM never retires an
+> AT S12E{0,1}{R,W}, so the guest executes it forever, and on an L2 abort
+> KVM injects a fault into L1 and then returns -EFAULT from KVM_RUN. KVM
+> also WARNs each time check_base_s2_limits() fails, and the T0SZ range
+> check leaves the syndrome at 0, an Address size fault.
 >
-> This revision retains Marc Zyngier's Kconfig replacement for the two
-> RAS patches from v3, and adds a separate guest-only VDISR_EL2 discard
-> fix. Marc's authorship and original commit message are preserved in
-> patch 1.
+> Return 1 for all three and drop the WARN. Set a stage-2 level 0
+> Translation fault for an invalid SL0 (AArch64_S2InvalidSL(),
+> AArch64_S2InconsistentSL()) and for an out of range T0SZ, which KVM
+> doesn't clamp (AArch64_S2TxSZFaults()). A failed descriptor read keeps
+> its external abort syndrome, as a failed descriptor update does.
 >
-> Patch 2 discards deferred error state when FEAT_RAS is hidden from the
-> VM: it skips saving VDISR_EL2 on exit and explicitly writes zero on the
-> next entry. The condition is limited to guest contexts because nVHE
-> uses the same helpers for the host. The userspace register interface
-> and vSError injection are unchanged.
+> Fixes: 61e30b9eef7ff ("KVM: arm64: nv: Implement nested Stage-2 page table walk logic")
+> Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
+
+LGTM thanks!
+
+Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+
+> ---
 >
-> Patch 3 is the existing MTE_frac fix, unchanged, with Fuad Tabba's
-> Reviewed-by retained. The three patches address separate changes.
+> Notes:
+>     Lorenzo hit the WARN from an L1 guest and asked for its fix to be
+>     sent ahead of the rest of the series [1]. I've squashed it with
+>     the two patches that followed it, since all three fix the same
+>     bug. The remaining fixes from that series will follow as their own
+>     series.
+>
+>     Tested on QEMU: npVM and pVM boots. With kvm-arm.mode=nested,
+>     AT S12E1R with an invalid VTCR_EL2.SL0 reports the fault in PAR_EL1,
+>     and an L2 load through a stage-2 table that KVM can't read no longer
+>     fails KVM_RUN.
+>
+>     Based on Linux 7.4-rc3 (aebb727447640).
+>
+>     [1] https://lore.kernel.org/all/axlmAlb8ILqZKDph@gremlin/
+>
+>  arch/arm64/kvm/nested.c | 11 ++++-------
+>  1 file changed, 4 insertions(+), 7 deletions(-)
+>
+> diff --git a/arch/arm64/kvm/nested.c b/arch/arm64/kvm/nested.c
+> index 4d83281a7a28b..5c3c9e9d19c66 100644
+> --- a/arch/arm64/kvm/nested.c
+> +++ b/arch/arm64/kvm/nested.c
+> @@ -286,13 +286,10 @@ static int walk_nested_s2_pgd(struct kvm_vcpu *vcpu, phys_addr_t ipa,
+>
+>  	stride = wi->pgshift - 3;
+>  	input_size = get_ia_size(wi);
+> -	if (input_size > 48 || input_size < 25)
+> -		return -EFAULT;
+> -
+> -	ret = check_base_s2_limits(vcpu, wi, level, input_size, stride);
+> -	if (WARN_ON(ret)) {
+> +	if (input_size > 48 || input_size < 25 ||
+> +	    check_base_s2_limits(vcpu, wi, level, input_size, stride)) {
+>  		out->esr = compute_fsc(0, ESR_ELx_FSC_FAULT);
+> -		return ret;
+> +		return 1;
+>  	}
+>
+>  	base_lower_bound = 3 + input_size - ((3 - level) * stride +
+> @@ -318,7 +315,7 @@ static int walk_nested_s2_pgd(struct kvm_vcpu *vcpu, phys_addr_t ipa,
+>  		ret = read_guest_s2_desc(vcpu, paddr, &desc, wi);
+>  		if (ret < 0) {
+>  			out->esr = ESR_ELx_FSC_SEA_TTW(level);
+> -			return ret;
+> +			return 1;
+>  		}
+>
+>  		new_desc = desc;
+>
+> base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
+> --
+> 2.47.3
+>
 
-Tested on QEMU VHE, nVHE and pKVM, with a test that reads DISR_EL1
-back after an exit, on FVP with MTE but without asynchronous tag
-faults, by restoring ID_AA64PFR1_EL1 on a VM without MTE , and by
-disabling ARM64_RAS_EXTN in a config with KVM enabled.
-
-For the series:
-Tested-by: Fuad Tabba <fuad.tabba@linux.dev>
-Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
-
-Cheers,
-/fuad
+--
+Cheers, Lorenzo
