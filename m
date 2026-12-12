@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797036195;
-	b=hy1aThgs2dtc13V0pc5ecGksyeisLeNHXfcnEaqgTmzon2z7ksWqNMNjt+u4onY+pZbO
-	 ntGaaGtYEK+blc46XAgFsbYw6DxUVjH5R8BQqm8Z6GIDn4/0RYTuyXGRtiXQHk//QOhTb
-	 14taW3wydGl+gQNDtr8oZqqazlbYOrcv50e39iKAanD0fGyv5B6bcYGCtyT1COGamyHPR
-	 7qtCMBVd0WIz4PB6Ognh5MKff0bUzA08A7yjcuduDz7vJmfijEjqTRKoOlrSjezypxxTa
-	 9aVxu+YBaejNAa1tV/u476drkbbZ4K8KxHdpGSlivgqse2xYpIDrw88CjuKSo9TzJIw==
+	t=1797036199;
+	b=ogGoWkS/IPwpeEYmg859OyUeNNMfVx63TyGnK0HNQsSsmhOBiu0kiuz6hBdC547T9Lpn
+	 kM6h/EBdZOjzS3Rn6/PPI8RInpltRGGFAUV/idyTFDCnMIV5AxqdtBL8UfFhDkmeqISzD
+	 CfbnmCt0uJjf7QEfR/a5CS7lXpHJmfg2yU99XJlNt+1nLSwfuWdLS9EBvUtVlOWvisJSN
+	 B5mfkPBikW7V/Y1m+cEgtHavlYxXXB9+Bcsr4IWT0/zWbsdyQnbrNv/ptKGVEdZD47EfX
+	 4o6dSrzL6Ixa4mZ52dws2hslfDLQl16sva4xpQHBFh+l+FHopqC4PxJgvo9YW8OcF5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797036195;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797036199;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
 	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=fEHu3EFj+2vleo5GHy9pTj1R9ogVw6A9hEBZvSenS6Q=;
-	b=oNW6Xi5UJepoPavnnOmqCt/RkWanQl/D7CgGndJPLe7hdr2MmdndLsGYHlWlGAYZgqj8
-	 38urcnL2425YU2nBF8nn/p75vFc6qVNvCQ44NbUs+LktdPwooRqjx43DQA+jHXvnHmJaY
-	 P2MoZyhuaEt7fb6pmkHEUQ0czsYnuR6hnkMMl/P0ncl9PxsbaCjEc0R2koBEnm2xEkZkE
-	 epZWYM/aGd3CJHX7n6BvZUaSssts/ptmxNdS5ciPzN3lOhT1cov0ScMy96hi//Xkjasdm
-	 Ti84DxHJGN9h3h7u0E6+j82TX74ahHDkS2Soc+Txvb21JVUXpxqiQ9ktmUeoUj/1zyA==
+	bh=kwtG78uJ1IL3+tAPQx7BZAyVNMPrDXbxV/nn5kTvfbI=;
+	b=Oy5YTYfVBgymQfMACMwo7V9ZzUkM0Zc5evEAG2MDwDK6inxQuXG7bt46zaXCaFQcTzb4
+	 3Ge3WJ6GWFZT8v/2DiFpmdCG/nDhKuo3G+V5rY+AwxTficNHWIXBWvEfPJeQaFVRJOwhf
+	 rx1H4CcXj1auu3g/UA8rqj7xNLm+HKWt+DLXVsUt8p/TRTz9+hlskNs553iUwAhY2OL7/
+	 yP5KTWsjNOtjMq0kkTa330U9ZSipp+BOV8j7lbc+iRVE0HhRdaE9AeyWWY0PJ2U783Mvh
+	 k8L/M4QiettW2uSnFlxcnWGHge02Hv22aFbMZ/EOR8KIM5EQ1GKHmF0OV7GcjFxxuGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=eTCKkt6+;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=rDa6LaNn;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4A91E606A31D;
-	Sat, 12 Dec 2026 00:43:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A91E606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6AB55606A31D;
+	Sat, 12 Dec 2026 00:43:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AB55606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=eTCKkt6+
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=rDa6LaNn
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id F379315A1;
-	Fri, 11 Dec 2026 16:43:10 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 4C2B51476;
+	Fri, 11 Dec 2026 16:43:16 -0800 (PST)
 Received: from entos-yitian-01.Arm.com (unknown [10.168.196.233])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id F14AB3F86F;
-	Fri, 11 Dec 2026 16:43:08 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 493093F86F;
+	Fri, 11 Dec 2026 16:43:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797036193; bh=7Y5lTbgOsdGINdTEHwjNROdpg9HD7x62DJfA2bNpku0=;
+	t=1797036199; bh=1wmc0g4CXr3dY1bRxbvbK49erZMlonArV+Xvb+/4ImE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=eTCKkt6++BdsV8rpZaGoqhyKOutCJMde0DJ2si92lT849iROAW+robpLYDqk0J6Fb
-	 6wRMM0y1mDw2lMM8uKv0QoeXD0hZlUGb+dWDEFfTbkd3TJiegS3/GO1fOtk9d1QGsG
-	 AkpKz6WET8m0uRQYbdp+nrBOuYoY6CPuxnNpco88=
+	b=rDa6LaNndNLAdB76PuOvXhwBRXZ8Q8DxdnQoUQCBoMe7MaimW7AlVSTyEH/kDHP9E
+	 m50m+QQrH2LO0CC+TL8A2awmNBWd5evfKiybu63OSctggs79GODbu6jJwdLiYVTAhV
+	 kLaeICb2nAwa9NGjG2GLDpzOhGq1fVvTBbZzTVBQ=
 From: Jia He <justin.he@arm.com>
 To: Marc Zyngier <maz@kernel.org>,
 	Oliver Upton <oupton@kernel.org>
@@ -59,9 +59,9 @@ Cc: nd@arm.com,
 	kvmarm@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	linux-rt-devel@lists.linux.dev
-Subject: [PATCH v2 1/2] KVM: arm64: Give the host timer interrupts a separate lockdep class
-Date: Sat, 12 Dec 2026 00:42:49 +0000
-Message-Id: <20261212004250.1405546-2-justin.he@arm.com>
+Subject: [PATCH v2 2/2] KVM: arm64: gic-v5: Don't make the vPE resident while in WFI
+Date: Sat, 12 Dec 2026 00:42:50 +0000
+Message-Id: <20261212004250.1405546-3-justin.he@arm.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261212004250.1405546-1-justin.he@arm.com>
 References: <20261212004250.1405546-1-justin.he@arm.com>
@@ -76,53 +76,43 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-For a GICv5 guest, kvm_timer_vcpu_put() takes the host timer IRQ's
-descriptor lock under the runqueue lock. The descriptor shares a lockdep
-class with device IRQs. An affinity change on a bnxt IRQ can queue
-notifier work under its descriptor lock, closing this cycle in lockdep:
+If a vCPU is scheduled back in during kvm_vcpu_halt(), vgic_v5_load()
+makes its vPE resident and cancels any doorbell request. If the vCPU
+has migrated, the next schedule-out can change the doorbell affinity
+under the runqueue lock. With forced IRQ threading this can deadlock:
 
-  rq->__lock -> desc->lock -> pool->lock -> p->pi_lock -> rq->__lock
+  rq->__lock -> desc->lock -> p->pi_lock -> rq->__lock
 
-The timer PPIs have fixed affinity and no IRQ thread to wake. Give them
-their own lockdep class in kvm_irq_init().
+Keep the vPE non-resident until kvm_vcpu_wfi() clears IN_WFI, as
+vgic_v4_load() does. This preserves the doorbell request across
+preemption.
 
-Fixes: 9491c63b6cd7 ("KVM: arm64: gic-v5: Enlighten arch timer for GICv5")
+Fixes: 2111261ac1c8 ("KVM: arm64: gic-v5: Request doorbells when VPEs enter WFI")
 Signed-off-by: Jia He <justin.he@arm.com>
 ---
- arch/arm64/kvm/arch_timer.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ arch/arm64/kvm/vgic/vgic-v5.c | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
 
-diff --git a/arch/arm64/kvm/arch_timer.c b/arch/arm64/kvm/arch_timer.c
-index b2c5ba499aa5..6cd1f23f7017 100644
---- a/arch/arm64/kvm/arch_timer.c
-+++ b/arch/arm64/kvm/arch_timer.c
-@@ -1364,6 +1364,8 @@ static void kvm_irq_fixup_flags(unsigned int virq, u32 *flags)
+diff --git a/arch/arm64/kvm/vgic/vgic-v5.c b/arch/arm64/kvm/vgic/vgic-v5.c
+index 91810fbd99af..e27467b41c47 100644
+--- a/arch/arm64/kvm/vgic/vgic-v5.c
++++ b/arch/arm64/kvm/vgic/vgic-v5.c
+@@ -1171,13 +1171,8 @@ void vgic_v5_load(struct kvm_vcpu *vcpu)
+ 	u16 vm = vgic_v5_vm_id(vcpu->kvm);
+ 	u16 vpe = vgic_v5_vpe_id(vcpu);
  
- static int kvm_irq_init(struct arch_timer_kvm_info *info)
- {
-+	static struct lock_class_key kvm_timer_irq_lock_class;
-+	static struct lock_class_key kvm_timer_irq_request_class;
- 	struct irq_domain *domain = NULL;
+-	/*
+-	 * On the WFI path, vgic_load is called a second time. The first is when
+-	 * scheduling in the vcpu thread again, and the second is when leaving
+-	 * WFI. Skip the second instance as it serves no purpose and just
+-	 * restores the same state again.
+-	 */
+-	if (cpu_if->gicv5_vpe.resident)
++	/* Preserve any doorbell request across schedule-ins during WFI. */
++	if (cpu_if->gicv5_vpe.resident || vcpu_get_flag(vcpu, IN_WFI))
+ 		return;
  
- 	if (info->virtual_irq <= 0) {
-@@ -1374,6 +1376,8 @@ static int kvm_irq_init(struct arch_timer_kvm_info *info)
- 
- 	host_vtimer_irq = info->virtual_irq;
- 	kvm_irq_fixup_flags(host_vtimer_irq, &host_vtimer_irq_flags);
-+	irq_set_lockdep_class(host_vtimer_irq, &kvm_timer_irq_lock_class,
-+			      &kvm_timer_irq_request_class);
- 
- 	if (kvm_vgic_global_state.no_hw_deactivation ||
- 	    kvm_vgic_global_state.type == VGIC_V5) {
-@@ -1401,6 +1405,8 @@ static int kvm_irq_init(struct arch_timer_kvm_info *info)
- 	if (info->physical_irq > 0) {
- 		host_ptimer_irq = info->physical_irq;
- 		kvm_irq_fixup_flags(host_ptimer_irq, &host_ptimer_irq_flags);
-+		irq_set_lockdep_class(host_ptimer_irq, &kvm_timer_irq_lock_class,
-+				      &kvm_timer_irq_request_class);
- 
- 		if (domain)
- 			WARN_ON(irq_domain_push_irq(domain, host_ptimer_irq,
+ 	kvm_call_hyp(__vgic_v5_restore_vmcr_apr, cpu_if);
 -- 
 2.34.1
 
