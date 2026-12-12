@@ -1,62 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797027869;
-	b=ahLjggd4cJ5kMLoRfusR9TAT+T7/jQRS4hzjliu1tdD0Xc0wXvrwC19hfENd1OSc0J4Z
-	 OYvFMeT0eVXPxbz+xhhSpLdaOkybERHmQ0YnbLX/UR5WN/xzHP015KSML/aYAScrfD75U
-	 XpsgYZO7H6CD8Ke0qCpgCv1YaP45mv38nzL6UMNFay1Cb96TVcNHABuqRM++0Oj/aKZ98
-	 WNcGSVn7QhKCEhcZB5gt2wsPDACLC07BxgndplpE0GkqqDRc90ooxOwuKtjLe9NHpTPiW
-	 LWgBbdSWleldJQ/O0H5CGrdwkFuVES1/L0sbGSF9OTEBkcnrh6P6jKIOniH3BU8lU6Q==
+	t=1797036190;
+	b=ZQM22o4ETx4fO/2UffaIOiTuewI6fD5idoL8qkHObVQvc/4tSmvxqsiREG3M70gTyBm/
+	 5xkHt9VqQU+nwv902i/Q49BhnDdiVXo2oMCusKNB8451IhtHzOFbe8sHFc1fNYdK/rrA8
+	 mSX0j915YZ1IWhmX1lRTZB7oBmlrNLf4VwoTNc4N/sDMvnS7kI4K8gPzSmi9P5p4Bcio2
+	 OIpeRaGVlPD7BHrfh9K+yqWAhLRTlVKM7AlOXTZNdmhuHbBJ/K+UKMaXrDFuBmmXW84MO
+	 13M2OO7mKBvPNDe0RgcweZSNNasY4E2nSPDNdBy6a/zxV8ZJfFvGDoZkKKLETCoktrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797027869;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=jEYIdOMvAFTloE3ts3EQ7J6dicFeRKFOM7AqN32FokM=;
-	b=KgzRaMA697Rp/JfyC/Yl39bKNIWOKjP9JVrQmpS5x8cyMf4D42AwzgYf36JOLaR4nbV/
-	 HiZysuFspxWf7AQBpD/j0hx2pZqmMHdmveNFIgbJTW5ZiVqth6pfp75YrTy9hh/JLz7He
-	 sOQbdamTndX02HKAqSDlmdvV/TedRN9//dn19XbqYe/mqvS19BGJWqz4uFwIngxB5rYFA
-	 AIrWtYf7+KVwi8EuoaN3vSIaX+W3I8yxo93OoJVfe8GIDuMSvt9wUxxbztJ/BgofKg3Zo
-	 54Wpn1EQYj9J8Zmet8NHlbeI349UInF/FPD35HxjB9oTgbh4/41jkkVeQPgQJGEYWCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797036190;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=yayUl7dLGynyzDwLr7C++oUu3s/+PwvRtTk+Qk6dtbI=;
+	b=du2nke6HdOI36yOT9CnZiv4XROQ6vaMNu4E5Av1yIaBhVhmCBX18ncrdSdO7YIXE3/t2
+	 FdhHMdVKYhlGnA/pIDfWT9euKybqJsDjSEnoCUoG/xMfwEgt+W1UDxg5mFnuKIaOowljz
+	 xh6JRFfROMH73tgxD8/mxbRFzAMBTbO/JUHKgO67VDte2v4lSGCdLiwyAOyuqha/TBGyD
+	 XnofehdgVfCqdvaXOdLkfHx7l9rsIs9LMFlnFnNc4KMfvjAvlKalWxhyRIBU+EqgucKfT
+	 5rOUETcZpd8lw4JPnvk3PLUgjtm7sMJGF9n1U4hmunPl1lRh6HWO0D8CF32q+RceZbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KDImeCO6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E694606A31A;
-	Fri, 11 Dec 2026 22:24:29 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=tDfa+8OR;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 549B7606A31D;
+	Sat, 12 Dec 2026 00:43:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 549B7606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KDImeCO6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5FC991F01562;
-	Fri, 11 Dec 2026 22:24:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797027869;
-	bh=jEYIdOMvAFTloE3ts3EQ7J6dicFeRKFOM7AqN32FokM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=KDImeCO6Qyq4BEUNf3/iWMlvfaeTe4vYd5ZgGToaV/lghyEkD31LTk+X3Be0nhq05
-	 pyxx3aQxbfAvJTw1MqV18aWUqVDFZYfjTzs11HKMJ6Z2PBMrjyVllfNw6tMi5aOa0T
-	 MXXRIGb+X8OHCWUT8yMyTfBB9tCWZ206+HOkAc23sPl5sJEVnwac7WL9MocEkWBiSJ
-	 AggOIiXVK+ntfst0l2EUELcgrrUboGE9KmA8ZK85Rd221HlGNNz1cCXUFo7Dh8p0/V
-	 oMJd5oJS71QuCK8grAvGGfCIWyUDFPsBSo4RuDtlFrqJxUzCqNbPAWsPfUfFofDwWj
-	 mmFx7rNCfvMpg==
-Date: Fri, 11 Dec 2026 22:24:21 +0000
-From: Will Deacon <will@kernel.org>
-To: Vincent Donnefort <vdonnefort@google.com>
-Cc: Fuad Tabba <fuad.tabba@linux.dev>, Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>, kvmarm@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=tDfa+8OR
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id A9B8A1476;
+	Fri, 11 Dec 2026 16:43:05 -0800 (PST)
+Received: from entos-yitian-01.Arm.com (unknown [10.168.196.233])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 9AB203F86F;
+	Fri, 11 Dec 2026 16:43:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797036188; bh=rgnBmKIewv0ObbQ0gd+1NhA9b6VEcf+YK7WeZp8MRvQ=;
+	h=From:To:Cc:Subject:Date:From;
+	b=tDfa+8ORlFvCMB842hbVlbtXI6FZluL7MIvIje6wBfl1TFHjukh3uWUUj2haxh6Ov
+	 sYF6TQdzhYd1QdR95ggktGOavMklLPgODfTcqCLQRYNrBbpOv0P2/gNRzdLCJ5uiTT
+	 wdEY+Bpwufegv9z8WfaGR1wWVWRwyo6sF2eszW94=
+From: Jia He <justin.he@arm.com>
+To: Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>
+Cc: nd@arm.com,
+	Jia He <justin.he@arm.com>,
+	Sascha Bischoff <sascha.bischoff@arm.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
 	Joey Gouly <joey.gouly@arm.com>,
 	Suzuki K Poulose <suzuki.poulose@arm.com>,
 	Zenghui Yu <yuzenghui@huawei.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
 	Steffen Eiden <seiden@linux.ibm.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Quentin Perret <qperret@google.com>, Fuad Tabba <tabba@google.com>
-Subject: Re: [PATCH] KVM: arm64: Retry a long-term pin of a protected guest
- page on -ENOMEM
-Message-ID: <axx4FRMNEwMseO3Q@willie-the-truck>
-References: <20261209082612.248647-1-fuad.tabba@linux.dev>
- <axpsPsUK67f2h7HA@google.com>
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	linux-arm-kernel@lists.infradead.org,
+	kvmarm@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev
+Subject: [PATCH v2 0/2] KVM: arm64: gic-v5: Fix irq_desc locks taken under the runqueue lock
+Date: Sat, 12 Dec 2026 00:42:48 +0000
+Message-Id: <20261212004250.1405546-1-justin.he@arm.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -66,38 +71,37 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axpsPsUK67f2h7HA@google.com>
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 10, 2026 at 09:09:18AM +0000, Vincent Donnefort wrote:
-> On Wed, Dec 09, 2026 at 08:26:12AM +0000, Fuad Tabba wrote:
-> > KVM resolves a protected VM's stage-2 fault by taking a long-term pin
-> > on the page and donating it to the guest. For a page in CMA or
-> > ZONE_MOVABLE, GUP pins it, finds that it has to migrate the folio, and
-> > drops the pin to do so. However, if another vCPU's pin_user_pages()
-> > holds its pin on the same folio, the migration fails and
-> > pin_user_pages() returns -ENOMEM to the vCPU that was migrating it.
-> > That vCPU's KVM_RUN then fails.
-> > 
-> > Rather than return to the guest to take the fault again, which would
-> > repeat for as long as something else holds a reference to the page,
-> > retry the call once under the mmap write lock. Other vCPUs make the call
-> > under the mmap read lock, so they are kept out of pin_user_pages()
-> > during the retry. A second -ENOMEM fails KVM_RUN as before.
-> 
-> It feels like we might as well take the write lock directly? The hypervisor
-> abort path is serialized anyway.
+On GICv5, lockdep reports a false dependency between the host timer
+IRQs and the runqueue lock. A separate issue can deadlock the host
+when a vCPU migrates during WFI and its doorbell IRQ is threaded.
+The timer fix applies from v7.1 and the doorbell fix from v7.4.
 
-Is it? It really shouldn't be, so I'd rather fix that than make it worse.
-Which serialisation are you referring to?
+Tested on v7.4-rc5 with PROVE_LOCKING on the Arm GICv5 FVP (Base RevC
+AEMvA 11.31.28, 8 CPUs, VHE). The vgic_v5 selftest and WFI migration
+test passed on non-RT and PREEMPT_RT. The non-RT run used an affinity
+notifier on the UART IRQ. The RT run also needed IRQF_NO_THREAD on
+GICv5 IPIs.
 
-> Alternatively, I am not sure I understand why return -EAGAIN isn't a good
-> solution either?
+Changes since v1:
+- Move the timer lock class keys into kvm_irq_init().
+- Skip the vPE load during WFI so sched-out leaves the doorbell alone
+  (Sashiko).
+- Rebase onto v7.4-rc6.
 
-Yes, I think that's a better fix. If the VMM tries to map pinned memory
-into a protected guest (e.g. Fuad's pipe example), then the vCPU is going
-to stop making progress when it tries to fault it in, but that's on the
-VMM and the system itself is fine.
+v1: https://lore.kernel.org/all/20261116071304.2037895-1-justin.he@arm.com/
 
-Will
+Jia He (2):
+  KVM: arm64: Give the host timer interrupts a separate lockdep class
+  KVM: arm64: gic-v5: Don't make the vPE resident while in WFI
+
+ arch/arm64/kvm/arch_timer.c   | 6 ++++++
+ arch/arm64/kvm/vgic/vgic-v5.c | 9 ++-------
+ 2 files changed, 8 insertions(+), 7 deletions(-)
+
+
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+-- 
+2.34.1
+
