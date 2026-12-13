@@ -1,77 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797176263;
-	b=J//78cvnA1ad1P56W25zqt2YBru0LZ4y6QqF2I1OsZmToLJEy2450Q0gUKL9wIxOEqgY
-	 65VLrRzTiQh71YsD+tRW3RT1IsMbartdv95RTlOe/jh5oCbrj1Ymz5yLzHzBXwMvKO895
-	 tndTCSaEdbXEspuJYLt7WkOhJKMcsmbNyL5LSLOMObYytJJXSi5Qxujz+gVbcrcRPvIEP
-	 f8Q4lpUijCn1vpORPb/Q9+R12YWBl3EYwBqu2FFhY2RoDCUPq4CQ+la6gS6WBXk3a+kPk
-	 TB00HjloYLFS3r2zD0mH3suxhp9PKd6Mf0uIvpzLCDBZsFGV1BoeLCivSitwhxC4awQ==
+	t=1797186664;
+	b=C/E57zaoM+MIi9xyV4o5Gp0hqK9eXja7GZnzsNneXlyQ5gJJgYVMnVuA/ao9QqjyGhai
+	 AVDsnDyx4+Xnm0bLXCKNXwIjR+8QeGxrQcA+eDOkKUhi3KMk4F/IWeWRt8lHRG1bEZfo8
+	 Zd6iUk0tTtRSbUNnEUXHjjGbCWVdAtWRcpgI+bR4ic1AiVk84NNPi6c5iZamHvkFO+Byg
+	 f3rBvM6s5k7hwtcpXL1f3g8+CH5Ke7l5qOwIGEUQ4szEP/GZ2ozq+ouNXJdx9yQMr2oUu
+	 DlTSG3l34+g9EDCyaDKm5iyz/ZCZU6GDX+kOAUPsJbbzAhA27LfHrunrFn9URx4g/Bw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797176263;
-	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
-	 X-SA-Exim-Scanned;
-	bh=oG6N4eERZgNFJOH6RJkCV/s+44VDEsy/R9UuysPsJ9A=;
-	b=t0/4wYgZzoqabP6HvWcenlAFiD/NY/9T5jklrcFEDNvxwDsJnVTgnd6yBkmsSJtXxrHb
-	 blvbTBeO/qhTlAz/kD/CcXxHOXtILRKvmzrHKzSf0cmGVgedTrk4vJxDoT57UvHaZj9wV
-	 nFBn2Uvl5SiS9pL7lnXZO08IRbHrqrx0FoUUQ1WXo72Xwvuf5qKl4ggxevhMEnSDPxELH
-	 dEtj77kDtN18FkEmTCI7vBag7ucw0YTrjcfhR4RxiYPREI2fNhNDfoFBnq6LIimqbHP51
-	 KXqYN/a+hCelnmcsg9iDwLHEbCTK+dobp9bPeQuvdNokOolDJk4Fr0x6kO7GOSd4OYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797186664;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=8HycYvpLtrLW3Om0pWghaIBpGwhihmBpG2j4aoNIuiI=;
+	b=OiyQbODY4LVs5lQOLcioPtV8wPpvXko5H+WSrcgFpdmqFMRls3EPt1kdp9zO+7k6tf+c
+	 F4Z+JkTweK/7usKOG4KaWznQSGFZlPwt6NyHUJn+e7ekb9TqSwNIJDJeh3jyxRUx3ZFKC
+	 lHTZYbt+XiueeKCI35zwVwhPNmp7KYyOkgXayG0+OuN8DVTqTHDtW6uf4PzFF07tzkPAP
+	 L8HGaVYxQQyIprB8sbrKrSmHOvoHRrcDNHgQE424XT5txSD8s6heR6aFy30YD+uS/vuOP
+	 jSvuoAFps0+y2NGSbaL59Lr3IeiTaEry4agFXxALNjAK2auhEygW1SHNPBVZxkX/LEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TkFEUpuS;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8B16606A31D;
-	Sun, 13 Dec 2026 15:37:43 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=XBqT4J41;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 92868606A31D;
+	Sun, 13 Dec 2026 18:31:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92868606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TkFEUpuS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 707871F00936;
-	Sun, 13 Dec 2026 15:37:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797176263;
-	bh=oG6N4eERZgNFJOH6RJkCV/s+44VDEsy/R9UuysPsJ9A=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=TkFEUpuSQVnPOkG3UNDtfTPnXnVYF2lVlVM/bvubFxkGT/c09zDfq+sbX/AmBLfKr
-	 V5GMkp1Fsg/82O3eKv+9rYJTJPwSl+lOVQmQ9CebkJLJAfUP1DZYWEXZAhGz1Yy5aK
-	 o+8gcqoQX7MXhL94n8E4L/MOsBAPJY1slpvlVAEZSAMTjFFHJErDEP6LL4HVuORNEN
-	 7dSbmEqc/+UT7h3pFkl/aSDcV9S8y4RobYr9Yyt1KVbPdvGqavspnTxp95CBnpT3lP
-	 Zu6KP7zai1SraT0+Tni2P0U26uXSxlXTUkBJgWlZm3BeTx23Qz+R6pOWvWeKfX6QEw
-	 FmMerEHBp1TKA==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=lobster-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xcldt-0000000ApOm-2BIM;
-	Sun, 13 Dec 2026 15:37:41 +0000
-Date: Sun, 13 Dec 2026 15:41:36 +0000
-Message-ID: <877bhdnq6n.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Jia He <justin.he@arm.com>
-Cc: Oliver Upton <oupton@kernel.org>,
-	nd@arm.com,
-	Sascha Bischoff <sascha.bischoff@arm.com>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	linux-rt-devel@lists.linux.dev
-Subject: Re: [PATCH v3 2/3] KVM: arm64: gic-v5: Leave WFI on an IRS reload request
-In-Reply-To: <20261213100043.741587-3-justin.he@arm.com>
-References: <20261213100043.741587-1-justin.he@arm.com>
-	<20261213100043.741587-3-justin.he@arm.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=XBqT4J41
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id CAEFB143D;
+	Sun, 13 Dec 2026 10:30:59 -0800 (PST)
+Received: from [192.168.1.148] (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 2C9FE3F628;
+	Sun, 13 Dec 2026 10:30:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797186662; bh=FgvK1MARFJHuwAhrAwGIbEh4kUui7t48Su+xQYFfX+4=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=XBqT4J41o3A9N9s9w+eUk5T1UEWr68MrFHv7e7AvcZQwn3y8hojX1sJm8xyGJA551
+	 Y+ANcJnbGgSwQ2iDGckVrBuIeJv2uwaaalDIcNupQeN53B10Drfpyduf1Kq6L7b/cz
+	 3Xu2epSJ/xYHm8u22WVr9A5xbwBjD3UIKSHElEm0=
+Message-ID: <80a46aba-0883-4115-8feb-d31280416653@arm.com>
+Date: Sun, 13 Dec 2026 18:30:53 +0000
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -80,49 +52,88 @@ List-Subscribe: <mailto:kvmarm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: justin.he@arm.com, oupton@kernel.org, nd@arm.com, sascha.bischoff@arm.com, lpieralisi@kernel.org, joey.gouly@arm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, fuad.tabba@linux.dev, seiden@linux.ibm.com, bigeasy@linutronix.de, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v11 07/23] x86/mm: Clear memory after successful
+ decryption transitions
+Content-Language: en-GB
+To: Borislav Petkov <bp@alien8.de>, "Aneesh Kumar K.V"
+ <aneesh.kumar@kernel.org>
+Cc: linux-coco@lists.linux.dev, Andrew Morton <akpm@linux-foundation.org>,
+ Catalin Marinas <catalin.marinas@arm.com>,
+ =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
+ Marc Zyngier <maz@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>,
+ Robin Murphy <robin.murphy@arm.com>, Steven Price <steven.price@arm.com>,
+ Sumit Semwal <sumit.semwal@linaro.org>, Will Deacon <will@kernel.org>,
+ "T.J. Mercier" <tjmercier@google.com>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>, Heiko Carstens
+ <hca@linux.ibm.com>, Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>, Kiryl Shutsemau <kas@kernel.org>,
+ Rick Edgecombe <rick.p.edgecombe@intel.com>,
+ Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
+ Ingo Molnar <mingo@redhat.com>, Haiyang Zhang <haiyangz@microsoft.com>,
+ Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
+ Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+ Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+ dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+ linaro-mm-sig@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
+ linux-media@vger.kernel.org, linux-mm@kvack.org, kvmarm@lists.linux.dev,
+ patches@lists.linux.dev
+References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
+ <20261202095446.2029567-8-aneesh.kumar@kernel.org>
+ <20261209064954.GHaxj6ErRX06c_GdtI@fat_crate.local>
+ <yq5a1p7qud3z.fsf@kernel.org>
+ <20261209160359.GAaxl774VMtTFOAMH-@fat_crate.local>
+ <yq5acxr5ra33.fsf@kernel.org>
+ <20261213064059.GDax49-y9e7DeVAymZ@fat_crate.local>
+From: Suzuki K Poulose <suzuki.poulose@arm.com>
+In-Reply-To: <20261213064059.GDax49-y9e7DeVAymZ@fat_crate.local>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Sun, 13 Dec 2026 10:00:42 +0000,
-Jia He <justin.he@arm.com> wrote:
-> 
-> A vCPU entering WFI with the IRS disabled does not request a doorbell.
-> Enabling the IRS on another vCPU wakes the thread, but the block loop
-> can put it back to sleep with the reload request still pending.
-> 
-> Let a vCPU in WFI leave the block loop on KVM_REQ_RELOAD_GICv5. Test
-> the request here and leave it for check_vcpu_requests() to consume.
-> 
-> Fixes: 0829416d816e ("KVM: arm64: gic-v5: Set IRICHPPIDIS based on IRS enable state")
-> Signed-off-by: Jia He <justin.he@arm.com>
-> ---
->  arch/arm64/kvm/arm.c | 4 ++++
->  1 file changed, 4 insertions(+)
-> 
-> diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
-> index a148e80d0aef..6b5587330ae7 100644
-> --- a/arch/arm64/kvm/arm.c
-> +++ b/arch/arm64/kvm/arm.c
-> @@ -966,6 +966,10 @@ int kvm_arch_vcpu_runnable(struct kvm_vcpu *v)
->  {
->  	bool irq_lines = *vcpu_hcr(v) & (HCR_EL2_VI | HCR_EL2_VF | HCR_EL2_VSE);
->  
-> +	/* Leave WFI to reload the vPE after an IRS enable change. */
-> +	if (vcpu_get_flag(v, IN_WFI) && kvm_test_request(KVM_REQ_RELOAD_GICv5, v))
-> +		return vcpu_can_run(v);
-> +
->  	irq_lines |= (!irqchip_in_kernel(v->kvm) &&
->  		      (kvm_timer_should_notify_user(v) ||
->  		       kvm_pmu_should_notify_user(v)));
+Hi Borislav,
 
-Why is that specific to GICv5? GICv4 has a similar behaviour, and yet
-doesn't seem to require this stuff. Or does it?
+On 13/12/2026 06:40, Borislav Petkov wrote:
+> On Sun, Dec 13, 2026 at 11:33:28AM +0530, Aneesh Kumar K.V wrote:
+>> The followup discussion suggsted always zeroing in the backend as the
+>> simpler approach, with a separate API for content-preserving sharing if
+>> needed.
+> 
+> What about those who do not have to or do not need to or want to pay the perf
+> cost of zeroing memory?
+> 
+> We don't shove mandatory and unnecessary perf overhead down the throat of
+> callers no matter how much you talk procedurals here.
 
-	M.
+Agreed, unnecessarily penalising valid users is not good.
 
--- 
-Jazz isn't dead. It just smells funny.
+> 
+> Yes, it should be a very simple explanation why you absolutely must clear
+> decrypted memory unconditionally. However, all I have received are some
+> handwavy pointers to some threads...
+
+But doesn't he summarise the discussions in those threads as
+
+"The followup discussion suggsted always zeroing in the backend as the
+simpler approach, with a separate API for content-preserving sharing if
+needed. No in-tree caller requiring preservation was identified in that
+discussion [2][3]. We can add a separate API to cover that requirement
+when a caller needs it [4].
+"
+
+And the threads are for your reference, right ? Do you have a user of
+the API that requires it to be preserved ? If so, please could you point 
+? For reference, pKVM may have a similar requirement, but was decided 
+that it may be added later. So, it is not that it will not be added,
+but it will be added as the user comes along.
+
+Suzuki
+
+> So NAK.
+
+> 
+
