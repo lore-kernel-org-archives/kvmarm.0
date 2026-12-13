@@ -1,109 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797144117;
-	b=disfcb1zN4j5mbBW8B34Tvf8lt3N2XWmmZOFXWamZ7lYw3NtDyBu5BtsHdoR2wdsgZeH
-	 2Vkc7Z3IEW35lKw8TdLutKZCoe5jii+Zhe15+bkpYFK8gDhfCkohZo43yK9izWj/bqIFu
-	 tRc6K3M12FQ4sGOqyvRlxfcMUxbUwyYCWOZeBT5GGb3YwAdTKc8Ouz5qWoYNCi3i6FSaX
-	 KVU9SBYjPfY1uJS127bH596x6V7LjrtN+lw3IeYS71LNlq3/eVwENncTHHYUgr3CfWLD2
-	 lnJqITTV7++zdjLVz2SaK7jXx0U51f3ebDMVRvXRRU+V1uBcZiN84DSt3lpocYstAqA==
+	t=1797156274;
+	b=lyinzRYC3ELE+a7b8oRhwfJmEzxJ17AlUgCKU9FQ3sBGZAQ4xUKPK7byTLsUHWCjOpS8
+	 Vda45cKNh6lBK9kH1koJo+c3Sa/B4BsngN8nNVP0pM+ssnTI8J7KU58Z8zvVt6vK6Hfob
+	 cAnQ3Nd4UeveAAOhmBBohdXZJvZtRc9jYSBH42iXmGQcQP0vLXWPdrl66VmqjXPoMlR+2
+	 JHngpMh/KSYGH2nslbnaFBGuPpQwXt7PjrIciYR9ncRUXX9sEA5rM2oyiw4FIYdj5DhVy
+	 J6UvKiPX7ryxEFS1oV8WfgAfKGuZWvxvgC2fg3rAx7+c0hY+hA4edkIXHrGnkXYXBtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797144117;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=wQe0p+ZZnbFstJcxRz+A45n6/J29+3Zj8tmhIlPY7js=;
-	b=l2q//a1z07sgif93plux4IbWliscfv0aS1E5i4HODuS8GqOKKUGoFURoW2LSFlNLOZE6
-	 Fr77QbDPonL4eN1WQ2RDp6lR4BJVok/dU/t7p5KBEHruFD9dkJg+qI0mQTjoth0YqWN5l
-	 a6AiwJ1Y9uOKvv5UzaXA0CFvwjDwnzR2WavjONmVRDeovmSPFzShfQ1tswO3+MiEtFmx8
-	 wnB52YDtQGCl67nb3u8jw9QcrcuEqJo05hNTdb6Y9lnrrwveSq3DM8DkN0eeu0wiVkZ71
-	 iVonA43PzSf+IFWAM/+OQtq5AwrTstom+R5QeaHPRyzWa1+i9DoyKUopZem2K9h1oow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797156274;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=fEHu3EFj+2vleo5GHy9pTj1R9ogVw6A9hEBZvSenS6Q=;
+	b=Qrzefv8VMChgpmZPRMCfwCKobzmx8IbvIGjO+Y0W5zsfhLZ5IU5Myz4ptSHO/wxLswPi
+	 uKqBwm74lN66Nh8j0yvxDsUyc1akn4mgdpJBjnPMbxxVUwdh9Fd6BJ9hFOVeEmfrpEqjG
+	 +6VfRtTT068wokOHqs4ng2gbj34rTETePWhM0Kh6s653dt3PX+Qnu2EWhKC4ZqnAo4GC5
+	 1jBWKAf6mK0fNc3rwSUCxAi2HPZOM6PBN02c4Yxta6tg/29OVotptFX4g3o/BaeydR5fK
+	 tKWb2ZCR30/QTd7MU/cvAmhcQPmOv2+32Tj6tUfgykN7IOaVtEwp/n7miE0RaQumqMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=alien8.de;
-	spf=pass smtp.mailfrom=alien8.de;
-	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b="R/7oKF8c";
-	arc=none smtp.remote-ip=65.109.113.108
-Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A839C606A329;
-	Sun, 13 Dec 2026 06:41:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A839C606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=e5MDBRMr;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1A7B860A263D;
+	Sun, 13 Dec 2026 10:04:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A7B860A263D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=R/7oKF8c
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 8801640E00DC;
-	Sun, 13 Dec 2026 06:41:48 +0000 (UTC)
-X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
-Received: from mail.alien8.de ([127.0.0.1])
-	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
-	with ESMTP id EXJFmNiEDy-u; Sun, 13 Dec 2026 06:41:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
-	t=1797144105; bh=wQe0p+ZZnbFstJcxRz+A45n6/J29+3Zj8tmhIlPY7js=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=R/7oKF8cS1RtfsSucgLu4JvzuxPEkP1OrVly/N+d0UteagGWsaoe8mW6zSLJFZO0F
-	 pIV6R152QxAoDod3Ao6Zf3knZJOZW2oeGRBjJ8KQP6u6gkTwWJk5risIM7OlgLaq+8
-	 nsla4Vi35aIRMgAMZYiquyvp3Z5N13qh6NR/QKtVw45tEgPBEqsPIA32NIKLOMSoc8
-	 92KIMX/IMszYOYD9nAyJcqZUDWSxn+Dxg+h0cHhquUmLO50Lq7gE3hEobOkxFFnJVV
-	 lDtagrV1OfHF9w6pz1VulJAdF43MFxc3b1nKqVokqdkIM/j4ZvQKdZczkxuwTAD1m0
-	 qqfENw+50dvZ/bPTR2nnqebnv5mWz5sN78kFx9eheVSGKx/I8KpvKxmwu0RGRa/qUC
-	 /bFeIaglP4n/RpB/ASV4am0SJo3rHEHQD8z1qI/MxBoDgEOKWhL06LKMTphXxXjX1h
-	 VXljA/uw3PZ44kF1AZBMmFZyqIfx9dMxeS5l1lciWtD4rFuxRJCMV8bFuvj30d4au2
-	 B1gXGQwoxR1CcqBRBwbsz03wsQFImLAVJKhajE6vNeXH73srYaZs74hlUI71iFcSc2
-	 OJzqmGvEGw6Dv5IcweQ7SFLHOLuqXHYJrx7Pqkl6lAlNjHNqqUCv3Aix5J6b+zLIDS
-	 abdQehNnL2VtfX8qrXXpjpIc=
-Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::1b])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
-	(No client certificate requested)
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 618AB40E00B8;
-	Sun, 13 Dec 2026 06:41:02 +0000 (UTC)
-Date: Sat, 12 Dec 2026 22:40:59 -0800
-From: Borislav Petkov <bp@alien8.de>
-To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: linux-coco@lists.linux.dev, Andrew Morton <akpm@linux-foundation.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
-	Marc Zyngier <maz@kernel.org>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Steven Price <steven.price@arm.com>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=e5MDBRMr
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id BFD441650;
+	Sun, 13 Dec 2026 02:04:30 -0800 (PST)
+Received: from entos-yitian-01.Arm.com (unknown [10.168.196.233])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 977B43F7B4;
+	Sun, 13 Dec 2026 02:04:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797156273; bh=7Y5lTbgOsdGINdTEHwjNROdpg9HD7x62DJfA2bNpku0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=e5MDBRMrw6k6knsGAvmiIgQQaHcggzZ0GLZc4MnaF9xXgAKXMqyxEOr2TnjL6fcrL
+	 alqZyImPZapb2Vlt9DJ9dGEu8SyX3aCPNaGSIFi7w9nnxBbp/fROfmDLKJMbI1g8/T
+	 dIdNrg3th8XdgBZVXdebHkMpGRXe1d5zplqMF/yo=
+From: Jia He <justin.he@arm.com>
+To: Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>
+Cc: nd@arm.com,
+	Jia He <justin.he@arm.com>,
+	Sascha Bischoff <sascha.bischoff@arm.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Joey Gouly <joey.gouly@arm.com>,
 	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Will Deacon <will@kernel.org>,
-	"T.J. Mercier" <tjmercier@google.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
-	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
-	linaro-mm-sig@lists.linaro.org,
-	linux-arm-kernel@lists.infradead.org, linux-media@vger.kernel.org,
-	linux-mm@kvack.org, kvmarm@lists.linux.dev, patches@lists.linux.dev
-Subject: Re: [PATCH v11 07/23] x86/mm: Clear memory after successful
- decryption transitions
-Message-ID: <20261213064059.GDax49-y9e7DeVAymZ@fat_crate.local>
-References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
- <20261202095446.2029567-8-aneesh.kumar@kernel.org>
- <20261209064954.GHaxj6ErRX06c_GdtI@fat_crate.local>
- <yq5a1p7qud3z.fsf@kernel.org>
- <20261209160359.GAaxl774VMtTFOAMH-@fat_crate.local>
- <yq5acxr5ra33.fsf@kernel.org>
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	linux-arm-kernel@lists.infradead.org,
+	kvmarm@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev
+Subject: [PATCH v3 1/3] KVM: arm64: Give the host timer interrupts a separate lockdep class
+Date: Sun, 13 Dec 2026 10:00:41 +0000
+Message-Id: <20261213100043.741587-2-justin.he@arm.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261213100043.741587-1-justin.he@arm.com>
+References: <20261213100043.741587-1-justin.he@arm.com>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -113,29 +74,55 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <yq5acxr5ra33.fsf@kernel.org>
+Content-Transfer-Encoding: 8bit
 
-On Sun, Dec 13, 2026 at 11:33:28AM +0530, Aneesh Kumar K.V wrote:
-> The followup discussion suggsted always zeroing in the backend as the
-> simpler approach, with a separate API for content-preserving sharing if
-> needed.
+For a GICv5 guest, kvm_timer_vcpu_put() takes the host timer IRQ's
+descriptor lock under the runqueue lock. The descriptor shares a lockdep
+class with device IRQs. An affinity change on a bnxt IRQ can queue
+notifier work under its descriptor lock, closing this cycle in lockdep:
 
-What about those who do not have to or do not need to or want to pay the perf
-cost of zeroing memory?
+  rq->__lock -> desc->lock -> pool->lock -> p->pi_lock -> rq->__lock
 
-We don't shove mandatory and unnecessary perf overhead down the throat of
-callers no matter how much you talk procedurals here.
+The timer PPIs have fixed affinity and no IRQ thread to wake. Give them
+their own lockdep class in kvm_irq_init().
 
-Yes, it should be a very simple explanation why you absolutely must clear
-decrypted memory unconditionally. However, all I have received are some
-handwavy pointers to some threads...
+Fixes: 9491c63b6cd7 ("KVM: arm64: gic-v5: Enlighten arch timer for GICv5")
+Signed-off-by: Jia He <justin.he@arm.com>
+---
+ arch/arm64/kvm/arch_timer.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-So NAK.
-
+diff --git a/arch/arm64/kvm/arch_timer.c b/arch/arm64/kvm/arch_timer.c
+index b2c5ba499aa5..6cd1f23f7017 100644
+--- a/arch/arm64/kvm/arch_timer.c
++++ b/arch/arm64/kvm/arch_timer.c
+@@ -1364,6 +1364,8 @@ static void kvm_irq_fixup_flags(unsigned int virq, u32 *flags)
+ 
+ static int kvm_irq_init(struct arch_timer_kvm_info *info)
+ {
++	static struct lock_class_key kvm_timer_irq_lock_class;
++	static struct lock_class_key kvm_timer_irq_request_class;
+ 	struct irq_domain *domain = NULL;
+ 
+ 	if (info->virtual_irq <= 0) {
+@@ -1374,6 +1376,8 @@ static int kvm_irq_init(struct arch_timer_kvm_info *info)
+ 
+ 	host_vtimer_irq = info->virtual_irq;
+ 	kvm_irq_fixup_flags(host_vtimer_irq, &host_vtimer_irq_flags);
++	irq_set_lockdep_class(host_vtimer_irq, &kvm_timer_irq_lock_class,
++			      &kvm_timer_irq_request_class);
+ 
+ 	if (kvm_vgic_global_state.no_hw_deactivation ||
+ 	    kvm_vgic_global_state.type == VGIC_V5) {
+@@ -1401,6 +1405,8 @@ static int kvm_irq_init(struct arch_timer_kvm_info *info)
+ 	if (info->physical_irq > 0) {
+ 		host_ptimer_irq = info->physical_irq;
+ 		kvm_irq_fixup_flags(host_ptimer_irq, &host_ptimer_irq_flags);
++		irq_set_lockdep_class(host_ptimer_irq, &kvm_timer_irq_lock_class,
++				      &kvm_timer_irq_request_class);
+ 
+ 		if (domain)
+ 			WARN_ON(irq_domain_push_irq(domain, host_ptimer_irq,
 -- 
-Regards/Gruss,
-    Boris.
+2.34.1
 
-https://people.kernel.org/tglx/notes-about-netiquette
