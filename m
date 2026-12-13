@@ -1,46 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797156274;
-	b=ZFj8k5xco/YXqrgDJytvKe7qy3lZAdtNnbfPV/zIB3MOKliOCZ8V1FckIAD/C24e9oKz
-	 zj7nYdo8V/9kk3r6T1UtKaLep2FqEJdZb0QjuhYQeIbEsx4jEHQxaobaUoccZkANkaMwR
-	 h8/G7bC64JYGRU3CfJSvjm6ye18KiAcH+flOFmRRVZ5/MehEYrq8cL8AdHjP6zZXFGyE3
-	 Vb3RZH3mEBoxV2cBHtv3QdLt7UtstlEwKnGtPSVc8Pzm0g8x968Lk7PsrYjp+azjcotlc
-	 aR918GTTjpul4Sed421+fwfWkVq2d57rcdX/F0L/WMQBUZfoEhPEF9KfiiXA9Il4wSg==
+	t=1797156280;
+	b=A5NortiDOHiGFONcPScT4Vcuo6kDMdF+gk4eionMXUlPeYR/56EMsGUNJfFX+qShHjTB
+	 e4WzcMN8gDlEa9bT4eucMhYORNpfoRJcwCZcu0VFieJO8syEsmHK6CZsTz/AsPN/KN19W
+	 4RVZvmWp1Sg12hWlb4fyvz3VxUSmGJk6qBfdLV7GjJD6xfUlSY16ESJRMoa1nXLz9hLRN
+	 RIZXUsLS+8UXzNRC8QlCL+fcjVC+k8hUZjfbdinHeVtMpG6nEdOrsSiyo5Hf4J59+EFnH
+	 6yfvfiW/1A1Lfg9N3KIzkFWTMAzKeECU4vYDriQ3M8wMF7F7g6TyV6fsG3baFyR5cvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797156274;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797156280;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=E6REo5YsUT63dv+5pxI99eI4gWyM1P7V9nI5/EDYWfE=;
-	b=1Cki1l5Fq01Dp7JK/avGPczHt4DwU8rFQD2LunTTrDRBHJdr5J9BJpkGOInCcrDyy7Ns
-	 zO97QRVO0fK4CKNOwnUiRsMMjU17N0tXkLCvPvzKI02sdoHZBpR8D/J1MIkw8hlOk9dIq
-	 M0SQ2rQCraZS1FM5GAxk/jMM5B/HRgQ1MKs9m6d2q3DTiAeOhBuvUF4o0rQKzRv8beEuW
-	 2eTgM66neNgaMGZiGlyvfo8fD4ywPsURYnM6lRmwXQs3vlMaOvZzqAFJ6ZNZNXAY5rwCA
-	 vvD/8YgvTMJWuyhSsi4PQHmC4XBhTwqbYAU5UeGS4UvlUdrignyUVwItTSKJI0kfU4g==
+	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=RntB3NryAVXd8qbKp+kFC4HBtdVe7BL0T5pryn0VUvw=;
+	b=3U78eeFDzapB+AmVltkQ0OFyVrKa6J3uChftA8ALhnMcFcB/MNfTQi2L6z9bTKNJ4Lr/
+	 mL/904mg5f4CDaM8siB8nZmbRERkmB383J45JhDgMLoGMedfWiOZV8fugwuzbpQ2PlZxN
+	 yfHgBmF90Pw5SKADhjvdT1JPyLpKXzJQ/8W4TqniEimu9Q5vNN6WOOvGAhcyiC/Ky5tBq
+	 gApBlRFAsg0GBEAdyUHX0HQY6/Dv3Z4PcDBQY8P2kyH3I18gKmaF3uYjdTEsMKcNmPe9A
+	 HfgwYeMHHfxXymWSBgsyfH9XMCsQdH9Ghuq8GjcHVqmU6seJaIf6QxXV6bvxvfvF2lQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="iOuM/uyS";
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=mTdH8AMV;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8153360A2629;
-	Sun, 13 Dec 2026 10:04:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8153360A2629
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6698D60A5BE2;
+	Sun, 13 Dec 2026 10:04:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6698D60A5BE2
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=iOuM/uyS
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=mTdH8AMV
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 3D16814BF;
-	Sun, 13 Dec 2026 02:04:24 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id C465B1476;
+	Sun, 13 Dec 2026 02:04:36 -0800 (PST)
 Received: from entos-yitian-01.Arm.com (unknown [10.168.196.233])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 4A8DC3F7B4;
-	Sun, 13 Dec 2026 02:04:20 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id DAC893F959;
+	Sun, 13 Dec 2026 02:04:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797156266; bh=XGcrmFtFiOTv09MoFgz3XWuRSaBW/Q0xwH1R3jIh9AE=;
-	h=From:To:Cc:Subject:Date:From;
-	b=iOuM/uyS7w7dpqKtQm2fbIYzE9o6hQ/T2sb1pI4p4XiiUC9nrpTuXWSRk94MQdr1m
-	 cNSZ85L80xvbC+G7rHjkIwI+66CA8DsWWskNherbCuyBav3UQZuwKLzDN5OefUzrCb
-	 RWPP3fwfmJSSanYMSE5dHPQk2sFWqBlGnwCSWcGE=
+	t=1797156279; bh=9mdVNpseBXdZAv1wPOUYmpdj0usU8CjczN33G+0IO2U=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=mTdH8AMVXMgQxk1jiQVoD95wmsxpxWwKz+8M5bK++ONHuSYFBNmIp4z5KFJtiaAx1
+	 XOWV/9MjjkM77hftyIwRQOfNydkHkaobxKzW+/25tEuHg4TczrpwnwYKwYAOJQIFQz
+	 NNXtRLDyHSmXMP35MGtoyrRfSlQ7rqHnSqQ3w9bA=
 From: Jia He <justin.he@arm.com>
 To: Marc Zyngier <maz@kernel.org>,
 	Oliver Upton <oupton@kernel.org>
@@ -58,10 +59,12 @@ Cc: nd@arm.com,
 	kvmarm@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	linux-rt-devel@lists.linux.dev
-Subject: [PATCH v3 0/3] KVM: arm64: Fix GICv5 timer lockdep and WFI doorbell handling
-Date: Sun, 13 Dec 2026 10:00:40 +0000
-Message-Id: <20261213100043.741587-1-justin.he@arm.com>
+Subject: [PATCH v3 2/3] KVM: arm64: gic-v5: Leave WFI on an IRS reload request
+Date: Sun, 13 Dec 2026 10:00:42 +0000
+Message-Id: <20261213100043.741587-3-justin.he@arm.com>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261213100043.741587-1-justin.he@arm.com>
+References: <20261213100043.741587-1-justin.he@arm.com>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -73,32 +76,34 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The host timer PPIs share a lockdep class with device IRQs. Give them
-a separate class. GICv5 also needs to preserve doorbell requests while
-a vCPU is in WFI and pick up IRS enable changes while it sleeps.
+A vCPU entering WFI with the IRS disabled does not request a doorbell.
+Enabling the IRS on another vCPU wakes the thread, but the block loop
+can put it back to sleep with the reload request still pending.
 
-With WFI trapping forced on the Arm GICv5 FVP, v2 missed the SPI
-wakeup in all five runs. With this series all five passed. The WFI
-migration test recorded no doorbell affinity changes from sched-out.
+Let a vCPU in WFI leave the block loop on KVM_REQ_RELOAD_GICv5. Test
+the request here and leave it for check_vcpu_requests() to consume.
 
-Changes since v2:
-- Handle IRS reloads during WFI before changing vgic_v5_load().
-  The timer and vPE residency patches are unchanged.
+Fixes: 0829416d816e ("KVM: arm64: gic-v5: Set IRICHPPIDIS based on IRS enable state")
+Signed-off-by: Jia He <justin.he@arm.com>
+---
+ arch/arm64/kvm/arm.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-v2: https://lore.kernel.org/all/20261212004250.1405546-1-justin.he@arm.com/
-
-Jia He (3):
-  KVM: arm64: Give the host timer interrupts a separate lockdep class
-  KVM: arm64: gic-v5: Leave WFI on an IRS reload request
-  KVM: arm64: gic-v5: Don't make the vPE resident while in WFI
-
- arch/arm64/kvm/arch_timer.c   | 6 ++++++
- arch/arm64/kvm/arm.c          | 4 ++++
- arch/arm64/kvm/vgic/vgic-v5.c | 9 ++-------
- 3 files changed, 12 insertions(+), 7 deletions(-)
-
-
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
+index a148e80d0aef..6b5587330ae7 100644
+--- a/arch/arm64/kvm/arm.c
++++ b/arch/arm64/kvm/arm.c
+@@ -966,6 +966,10 @@ int kvm_arch_vcpu_runnable(struct kvm_vcpu *v)
+ {
+ 	bool irq_lines = *vcpu_hcr(v) & (HCR_EL2_VI | HCR_EL2_VF | HCR_EL2_VSE);
+ 
++	/* Leave WFI to reload the vPE after an IRS enable change. */
++	if (vcpu_get_flag(v, IN_WFI) && kvm_test_request(KVM_REQ_RELOAD_GICv5, v))
++		return vcpu_can_run(v);
++
+ 	irq_lines |= (!irqchip_in_kernel(v->kvm) &&
+ 		      (kvm_timer_should_notify_user(v) ||
+ 		       kvm_pmu_should_notify_user(v)));
 -- 
 2.34.1
 
