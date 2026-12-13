@@ -1,72 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797113802;
-	b=sFzFPRYR5/UAc/lXE2uZE7l0yz5kQ0tQ9msv9LvXOv1jO02snoMZy6IfF0JDYoZLRSfy
-	 5UBX/+FflVyCDOromr/yd4m7DTgqf6PQlcWlwbv9B50VAW8aApLKHaWH6yeNsvoliukwK
-	 0t7vqEn47OCu+/qKjpv0FiIX2B53y3kN12U2p6ph/06P5FQuIUp+57QAFbyogziWbFQGM
-	 jT1CMH83nzTODNKSktjmqJfFA3Sywb8vyiJa8M5/3o0vf3eo28mRM6hlSe9O8VnqsvMuA
-	 kSys2wDE31x+aOKwrKKPxWhvoe6tbFDd2Gb67OAhcQAU0XzZBwHJmfk4k0ZFqe9FCLQ==
+	t=1797141825;
+	b=PVkOXWLknbzQJ3JeZK87hEVeIczljfuCYTGJI1mg+BMI96DYeRe5i1+KRZdaJKwQd1yb
+	 ZkQcgCu+9oWgEc53gYt6d9f5Akv+QvL+h2WKBQw/GKN1/IbafIuPM5RkzgKkYzMGdtH/9
+	 ELcZP/pA0qz+bRZU60MBcr3pMWBBR0t1n0vWf1pDeaR8BkyGfdwdYDNccP1nSP+wtu+Qk
+	 Bj16U3JG6NV/1kVCCPFL+3HjDRVR+a9H9aN5qtPOMGBFL1zdFRdT4SAzlgdZ2mTzIOvYI
+	 aXW5xwxi5vfCdzr/lmuLguSE32wCygEJ+PCE7B49XAZCr/8zyRl7hbInRLHM8QrmkHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797113802;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=yRoiVttAdAnZLXPwWqo0tM4KI8SELCPhEirZpn6RMjg=;
-	b=g2jMjUS2zhePC5ej9iEDbe45KIJmyaC3JnfiT0aXGfjkrEZ34KGUILObpkammUMjoUIu
-	 7oRNQl6/5cR+zyxBSm4jMrm5wqE5EHoKCnDLsrvuHTAplkmp6XrMg2qayDBAZFj5K3lxX
-	 E57EKEruLnWXOcWC3pUrgkrt/EXgX1r/XAW3cBylSqPSIuhN0d7QV398p1Ln28xLSw3oJ
-	 Ny/CDtDUay9vh72tmlx6F52+6888pX1aFS9xk8xaypjybqV3LPK7O/H8DIksgBBogZEYV
-	 xjVj/7CZ6PGz24kAds/Jr8ImiC6oxxSunq5L7IS+IhOikIydfnWo+SaxyA+oQZknvbQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797141825;
+	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=rAvwSMfU59v0UskX4PSwUfvMdZIGlYHIYT+9Gfhogsk=;
+	b=x8//kjQQt/yi6riFaxeJLSd6JFT51y00HaVGUdc8nzDpzfLqNfk3eYiKpifp1kCAjuxq
+	 cOC6XT8uq3LPdVVU+EuE94jWQ8K1NW/KSeQYmuJUncKsgkQHMW9BoRHfGtbNXPjnxc3aV
+	 t1ox1x2KezzDlgG3vpn7YqwpTPxNf13UUf/FzYemudT3Ab37ve4D88kmuPFqcq8/+U4kL
+	 Bc7mKQgts1FY6fsPhRRxyqvdmXnTgybUko1ZdBYvde3AcXIVGlr+hPX4OwBVXYMB8IfeL
+	 zVR+Dpwhtvm71dmobIZKyBC5Qdo1+R05F3HPfdsRAGa2HmW36cgixNe45ufRNhG3GHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--nilayvaish.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="lH/tbPGi";
-	arc=none smtp.remote-ip=74.125.82.198
-Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JYKxaAGB;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69B54606A31D
-	for <kvmarm@lists.linux.dev>; Sat, 12 Dec 2026 22:16:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69B54606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--nilayvaish.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D450606A31D;
+	Sun, 13 Dec 2026 06:03:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lH/tbPGi
-Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-33c35f5ca6cso3254184eec.1
-        for <kvmarm@lists.linux.dev>; Sat, 12 Dec 2026 14:16:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797113800; x=1797718600; darn=lists.linux.dev;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=yRoiVttAdAnZLXPwWqo0tM4KI8SELCPhEirZpn6RMjg=;
-        b=lH/tbPGiiczAKy1kEU+9c8sHOzNXLp6aSDkkxL4ub5EXesXgc/CCKmYK+1aEUeiRVf
-         AqWwJdqGTJlMQ9scqAnB5HFCq85+W27C238DMFlDynW6PJjCoJHpDr6uEVny6hTrnFui
-         ENsKHdE1dxWJB92P+D796u2DK5e72V5ELpgBXqKHBE2RtU+IB5qva00MmZF39vcFhBEI
-         U2HsftsAOQk+POch1MW3jx0si7XwFQEijOavIpO3Oql68ThgeqA+ngkcsgw5bJp41CVG
-         cFD30lsW2+MHQQiwJvaUAhVvYXKHMUHkbOcBf/JPoHs6l33j0DzvjbYwdaIJq5JtPqTr
-         uSKw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797113800; x=1797718600;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=yRoiVttAdAnZLXPwWqo0tM4KI8SELCPhEirZpn6RMjg=;
-        b=bNeUs7xEzfsfKXarSIRaM3wxT+1936sn6TOsov4O8B/3fWV7XC2jGbGqpr3exxOYiR
-         a4Xcd8SiHINg6G81nATRvjYmsuvGoShEt/TIf4sOkr5EkzB9QcP8JHAdC2JBL8sBRmhW
-         MbJ55ZLtORa8v657ER2JtMn41LzubOCA6lW/RSpOqaRguSOl03fDLSXUs4b+v7O+TDIR
-         TJgCoVwMZ20kHZ9JCZs7DyWP1Kqw9L0UagoRpi15ZHJrxlCBXJFF/huAFWcOiwqwuSzG
-         fpi8BS6xYHrqKfYXBDy/DC0B0exiLRYz4xDUYCsr5ACM35Rd63O9snhpeZe0g98eXX16
-         zYPg==
-X-Forwarded-Encrypted: i=1; AL+hErGzlAFvyeNGwYg+53WhdmDEzDBnnHNwIQwH9SPD7ZV/2fFyR5ryJF4zMuul7CoFKb1obBJogBI=@lists.linux.dev
-X-Gm-Message-State: AB4q+uHyDwsmSxYa9ERC5jHc+eHQPkokiDbUT6kLoICzOAdvf2XQb4OK
-	kMozSIe81WNjQQYomadNvEMgxoV0bIJ8INT1jQkXKYcOInH12tHToJTdf0k4u61XifQIh1nJTEH
-	wYEq6IN+ocz5vzisAfpMH4w==
-X-Received: from dybun13.prod.google.com ([2002:a05:7300:f3cd:b0:383:9b3f:7909])
- (user=nilayvaish job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:7301:4902:b0:383:71a:2b14 with SMTP id 5a478bee46e88-389f63943b6mr3109680eec.10.1797113800182;
- Sat, 12 Dec 2026 14:16:40 -0800 (PST)
-Date: Sat, 12 Dec 2026 14:16:36 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JYKxaAGB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4EB341F00936;
+	Sun, 13 Dec 2026 06:03:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797141824;
+	bh=rAvwSMfU59v0UskX4PSwUfvMdZIGlYHIYT+9Gfhogsk=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=JYKxaAGBWn9q5hVesmAtG+P9mydKdfpkE1HU0XPmp6tWwi1m+HQHhSlB5FGShMdXj
+	 mMEimcnmsURFHnYKYkmSWPRaEnHA8e1AHxR8IOvKYxszvuVNsNPq6GaYdIkS4pT1+F
+	 ybw9NuyE1YBvSi0hWMG8nozZpb2aBrSRuOinCREFv5MiBHF09W+4QcUBpFMPkTS1nG
+	 9rV5jd9uEiCbKfEvaVFtR9mJyhCnxAtTVOA+AML5La3HiWqR1clqKmhF/AViW6+TY7
+	 wuqFYXLA9/43T7qkT+QiTdpqneuX830qym4tKzFG8D6NxvcQKFJVKWYMfGoFg7KjEn
+	 VbPhI8BkYdATQ==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: Borislav Petkov <bp@alien8.de>
+Cc: linux-coco@lists.linux.dev,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Joerg Roedel <joro@8bytes.org>,
+	Marc Zyngier <maz@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Will Deacon <will@kernel.org>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+	linaro-mm-sig@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-media@vger.kernel.org, linux-mm@kvack.org,
+	kvmarm@lists.linux.dev, patches@lists.linux.dev
+Subject: Re: [PATCH v11 07/23] x86/mm: Clear memory after successful
+ decryption transitions
+In-Reply-To: <20261209160359.GAaxl774VMtTFOAMH-@fat_crate.local>
+References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
+ <20261202095446.2029567-8-aneesh.kumar@kernel.org>
+ <20261209064954.GHaxj6ErRX06c_GdtI@fat_crate.local>
+ <yq5a1p7qud3z.fsf@kernel.org>
+ <20261209160359.GAaxl774VMtTFOAMH-@fat_crate.local>
+Date: Sun, 13 Dec 2026 11:33:28 +0530
+Message-ID: <yq5acxr5ra33.fsf@kernel.org>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -75,71 +97,57 @@ List-Subscribe: <mailto:kvmarm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261212221636.2988785-1-nilayvaish@google.com>
-Subject: [PATCH] KVM: arm64: Avoid page_mte_tagged() on hugetlb pages in MTE_COPY_TAGS
-From: Nilay Vaish <nilayvaish@google.com>
-To: maz@kernel.org, oupton@kernel.org, catalin.marinas@arm.com
-Cc: fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, 
-	suzuki.poulose@arm.com, yuzenghui@huawei.com, will@kernel.org, 
-	mark.rutland@arm.com, yang@os.amperecomputing.com, david@kernel.org, 
-	linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, Nilay Vaish <nilayvaish@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain
 
-When KVM_ARM_MTE_COPY_TAGS reads tags from the guest,
-kvm_vm_ioctl_mte_copy_tags() first tests a hugetlb folio with
-folio_test_hugetlb_mte_tagged() and, if the folio is not tagged, falls
-through to page_mte_tagged(). That helper is not meant for hugetlb
-pages and warns on them when CONFIG_DEBUG_VM is enabled. The tags
-returned are still correct: the per-page flag is not set either, so
-zeros are copied out.
+Borislav Petkov <bp@alien8.de> writes:
 
-Decide on folio_test_hugetlb_mte_tagged() alone for hugetlb folios, and
-use page_mte_tagged() only for other pages.
+> On Wed, Dec 09, 2026 at 12:58:32PM +0530, Aneesh Kumar K.V wrote:
+>> For x86, clearing after __set_memory_enc_dec() succeeds ensures that the
+>> final shared mapping contains zeros.
+>
+> Sounds to me like something you decided. And you're changing the behavior of
+> an interface which might not need to zero the memory. Instead of adding the
+> *choice* for callers of that interface to make and not touch existing users.
+>
+> Or better yet do explicit clearing calls where it is absolutely needed.
+>
+> So no, not what you're doing now.
+>
 
-Tested with QEMU (virt,mte=on,virtualization=on) by reading the tags of
-a memslot backed by an untagged 2 MiB hugetlb page: before the change
-the warning fires; after it there is none. The tags read from tagged
-and untagged hugetlb and base pages are the same before and after.
+We discussed this previously. The zeroing is an intentional API contract
+change based on that discussion.
 
-Fixes: 25c17c4b55de ("hugetlb: arm64: add mte support")
-Reported-by: Catalin Marinas <catalin.marinas@arm.com>
-Closes: https://lore.kernel.org/r/axw2cp8WM4Pohou_@arm.com
-Signed-off-by: Nilay Vaish <nilayvaish@google.com>
----
+I initially tried making zeroing caller-selectable with CC_SHARED_ZERO,
+passing the flag through cc_make_shared() to set_memory_decrypted() [1]:
 
-Notes:
-    This patch was written with the help of an AI coding assistant (Gemini).
+set_memory_decrypted((unsigned long)addr, size >> PAGE_SHIFT, flags);
 
- arch/arm64/kvm/guest.c | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+The followup discussion suggsted always zeroing in the backend as the
+simpler approach, with a separate API for content-preserving sharing if
+needed. No in-tree caller requiring preservation was identified in that
+discussion [2][3]. We can add a separate API to cover that requirement
+when a caller needs it [4].
 
-diff --git a/arch/arm64/kvm/guest.c b/arch/arm64/kvm/guest.c
-index ba4570c52a91..941d40bc20f6 100644
---- a/arch/arm64/kvm/guest.c
-+++ b/arch/arm64/kvm/guest.c
-@@ -1045,9 +1045,14 @@ int kvm_vm_ioctl_mte_copy_tags(struct kvm *kvm,
- 		maddr = page_address(page);
- 
- 		if (!write) {
--			if ((folio_test_hugetlb(folio) &&
--			     folio_test_hugetlb_mte_tagged(folio)) ||
--			     page_mte_tagged(page))
-+			bool tagged;
-+
-+			if (folio_test_hugetlb(folio))
-+				tagged = folio_test_hugetlb_mte_tagged(folio);
-+			else
-+				tagged = page_mte_tagged(page);
-+
-+			if (tagged)
- 				num_tags = mte_copy_tags_to_user(tags, maddr,
- 							MTE_GRANULES_PER_PAGE);
- 			else
+You would also notice that, by the end of the series, we have very few
+code paths calling set_memory_decrypted() directly, as we move
+allocation callers to the higher-level alloc_cc_shared() API, which
+zeroes memory by default.
 
-base-commit: 36727e33dc6a7655d52370afb22696a0b418d70c
--- 
-2.56.1.987.g2ec0ab4260-goog
+Having an agreed contract at the API level lets us remove redundant
+clears. Otherwise, callers needing zeroed shared memory can end up
+doing:
+
+alloc_pages(... | __GFP_ZERO, ...);
+set_memory_decrypted(...);
+memset(...);
+
+[1] https://lore.kernel.org/all/yq5aa4p82sqt.fsf@kernel.org/
+[2] https://lore.kernel.org/all/arOspFxWZ1DjgcAr@arm.com/
+[3] https://lore.kernel.org/all/20261116140259.GL2532299@ziepe.ca/
+[4] https://lore.kernel.org/all/CA+EHjTywWTaKLtM6OPF_0ETv29-m8JsHdvF3BeW9Xa=h713eEg@mail.gmail.com/
+
+
+-aneesh
+
 
