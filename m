@@ -1,71 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797269473;
-	b=SwtM+5ZqyCX3GRozCURbimjKxFWBAlkJ5h33U4ggFdhGVYUgh06BfzXLgWvxJUKZVTLH
-	 j6PmIs77LyKPGrY5D0LhtiwMX9rNNxzzCIiC/QSPvMxDUz1Mi15yYIk/L3aAzqzYIKMvO
-	 VLmua9BZVS1wnDDKq9pEvEpMJllmv46V2/TipPUfB2sMb1e6FWSH7RxRuTZWXW1fex6x7
-	 9kxBHekH6+reFUHDIm5HM0jYjvaK00iiWGIyvzrux8i0wEnUDQIqN1wXGoMuM2TWxM5Tg
-	 GtBfjM+Mkvrpc9vF0lPHGSRYf/0elwAfcrVZ+FPL7Vf4k+BAQ7jtaYyUf8EeydxNxLw==
+	t=1797275690;
+	b=MfrDJKxBuix7JlD6FMP3hwkZNL5XnUB67ZLQuxTngQgytxPSE7Gs8JYt8LMurg1JLBr5
+	 9lbVgTkCzz9VsCgKnE6qspoZ2m3+sPBaPwzzbHLf8BxeceEya4DdCO23Sk0jxh4tE36jN
+	 X3H+YRNR6eSKFSl0n+2UkdxKrIy+i9F3oGlKZuaVmEq7D/HurKUoT2O3Tuk7HwWvlZg7f
+	 qSV+Npn4s0gc+yJkdZ2K5YMPoyKpA/pdzPtRQ37zB0anMMEgl8eknUW1dpL3r/BShEouI
+	 ZsdWy9We5TkNe2xzTmeEq98hq63y6RFbn2Vip2/MsP7lbMbXvUpteAzPeb5HvbS183g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797269473;
-	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
-	 X-SA-Exim-Scanned;
-	bh=ynxYJhRsuZVuMaGN61/43/IDWlYVOq6KCjMG9nMMreM=;
-	b=AaVdNLrI7Th7XQmDOSOU6knWnydRVMa2mmXrUkDjYY5pnxSSuwV9HrInnBUoF/RGNRcT
-	 aurpBWUlUqcrZTA/rDkEplG0ZTd/0Fa4lxuT728uZqvIWrmoXntmBmmkZI7mZmFDhN7h/
-	 JUmYQfUlPO7eLytI37FqNKat2g8LxADNvlbcl6D4/x+KdaDWnzug5wPDnM/W/AFm5HBHU
-	 rAnHVcz/3Klt2Fb42WHcQbyycEH08q2nuhRBiQ7Uvf1b0Y4K5BX8Bya/6TZqttYQUQq+8
-	 2eW3o2izxKz9mrLTYPtOWKIt0UXTbtDvWGlPGmL1hV3TmLMptizUnPjaJ1L7bJwyEEA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797275690;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=I2Qg8nbhFBe7/I72/Up/4CY+8exoZTUSK8lL40lrNBQ=;
+	b=BcczhQDBBE7xrU4xxKgw5SOnBfY8AXnHLQypdGZA/aru41iAoJreaylxoM1JHaneMfTh
+	 M+wD4nEn+jYJGu0gSgb2r3KVFZ8iFf58lB07jsAP3xCiaBBDiCDVN9WS3QurEAiT8oYww
+	 EQbUYcw2pPeUe4O78LyzbqqQiAi/mRSPXBcMNCcXwKdk43a6w9CQ1WU3e6a1j/84MorLv
+	 pnqh1f4/zDOiq75Gcb0lBmqD177jatcfu9OEdcaXFhyTM/4tjVD//uEs2B6qVVjSTH0V4
+	 huRVwT8u2Nbska8HAQAMaI0fbcYfEBtP2HmNRDeHXKLX80P+TJLDitd8drlUO/bbNvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GvCxZw0x;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B781606A31D;
-	Mon, 14 Dec 2026 17:31:12 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=seO5veTs;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A60DD606A31F;
+	Mon, 14 Dec 2026 19:14:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A60DD606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GvCxZw0x
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99AAD1F00936;
-	Mon, 14 Dec 2026 17:31:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797269472;
-	bh=ynxYJhRsuZVuMaGN61/43/IDWlYVOq6KCjMG9nMMreM=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=GvCxZw0xk3aCdgPpidrbGmEpOnnQQDxEJv31UF2f9Q7lxoYYVR6WRN2f636W9aAYA
-	 pLVNz4K8ld7jSAkG23bZ1Ui/mcdEZL/LU9F2zVZGrRly8Qey+9dDJRmBl6aMWMPfXo
-	 otFSi9q67sfrsn9KfGFqQGh0RJuqT/ZMwWQycKoZ0kYF0q77EVPfNGfNTjrHBA3Mc7
-	 1GxVZ0rgZBtkXpnF++O9y8r3fM7CgD9i1xyICLVku7fhelH8IhxzmWWd4Hf+Mafusy
-	 xh82oGjRij5lWSDJAfqRWxWpHm5r7OyG6J1cE7Oz2Jii/HnKXE8iCLLKENeK651U/h
-	 yrrgERb6rmtYg==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xd9tG-0000000BJuc-16OF;
-	Mon, 14 Dec 2026 17:31:10 +0000
-Date: Mon, 14 Dec 2026 17:31:09 +0000
-Message-ID: <86h5gfvkf6.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Dan Carpenter <dan@pereq.eu>
-Cc: Oliver Upton <oupton@kernel.org>,	Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,	Zenghui Yu
- <yuzenghui@huawei.com>,	Catalin Marinas <catalin.marinas@arm.com>,	Will
- Deacon <will@kernel.org>,	Mark Rutland <mark.rutland@arm.com>,	Christoffer
- Dall <christoffer.dall@linaro.org>,	Karthik Bhargavan <karthik@pereq.eu>,
-	=?UTF-8?B?Q2zDqW1lbnQ=?= Blaudeau <clement@cryspen.com>,
-	linux-arm-kernel@lists.infradead.org,	kvmarm@lists.linux.dev,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] KVM: arm64: vgic-v2: Don't emulate GICV accesses for a VM without a vgic
-In-Reply-To: <20261214-vgic-v2-proxy-v1-1-8d79c1ff3305@pereq.eu>
-References: <20261214-vgic-v2-proxy-v1-1-8d79c1ff3305@pereq.eu>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=seO5veTs
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id CCFEC1476;
+	Mon, 14 Dec 2026 11:14:45 -0800 (PST)
+Received: from [10.57.35.112] (unknown [10.57.35.112])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id D7F863F632;
+	Mon, 14 Dec 2026 11:14:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797275688; bh=hpzHrLE3TJtfTVu1nX3BpXtGmkYXhbPAwDWo2AA+o+w=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=seO5veTs3Aa3A9l9+r+4as4nB8qU/MGgDPVKaT3qpo7S7H6KWUP1zL4NU5+fwbUX4
+	 FRXiwqyAMXycLIIr/4/53CwejpvIBqrlayA609/PhsZSuMzECflD7giBiowse7HIX2
+	 Dgrenll2mPOBXH1kYoZqtXA7kGNxIbyJb/GK8Blc=
+Message-ID: <0d775e01-43fc-412b-ad35-43a6a8267301@arm.com>
+Date: Mon, 14 Dec 2026 19:14:43 +0000
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -74,52 +52,72 @@ List-Subscribe: <mailto:kvmarm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: dan@pereq.eu, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, christoffer.dall@linaro.org, karthik@pereq.eu, clement@cryspen.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, stable@vger.kernel.org
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7 11/11] KVM: arm64: CCA: Add Realm stage-2 MMU
+ operations
+Content-Language: en-GB
+To: Steven Price <steven.price@arm.com>, Fuad Tabba <fuad.tabba@linux.dev>
+Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ linux-coco@lists.linux.dev, Catalin Marinas <catalin.marinas@arm.com>,
+ Marc Zyngier <maz@kernel.org>, Will Deacon <will@kernel.org>,
+ Oliver Upton <oliver.upton@linux.dev>, James Morse <james.morse@arm.com>,
+ Zenghui Yu <yuzenghui@huawei.com>, Joey Gouly <joey.gouly@arm.com>,
+ Alexandru Elisei <alexandru.elisei@arm.com>,
+ Christoffer Dall <christoffer.dall@arm.com>, Fuad Tabba <tabba@google.com>,
+ Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
+ Gavin Shan <gshan@redhat.com>, Shanker Donthineni <sdonthineni@nvidia.com>,
+ Alper Gun <alpergun@google.com>, "Aneesh Kumar K . V"
+ <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>,
+ Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com,
+ Lorenzo Pieralisi <lpieralisi@kernel.org>,
+ Kohei Enju <enju.kohei@fujitsu.com>,
+ Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+References: <20261210110722.31693-1-steven.price@arm.com>
+ <20261210110722.31693-12-steven.price@arm.com>
+ <20261214085807.3421539-1-fuad.tabba@linux.dev>
+ <021eb1ea-12cd-4f55-8706-dad231bd58a0@arm.com>
+From: Suzuki K Poulose <suzuki.poulose@arm.com>
+In-Reply-To: <021eb1ea-12cd-4f55-8706-dad231bd58a0@arm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Mon, 14 Dec 2026 15:05:01 +0000,
-Dan Carpenter <dan@pereq.eu> wrote:
+On 14/12/2026 13:52, Steven Price wrote:
+> On 14/12/2026 08:58, Fuad Tabba wrote:
+>> Hi Steven, Suzuki,
+>>
+>> On Thu, 10 Dec 2026 11:07:21 +0000, Steven Price <steven.price@arm.com> wrote:
+>> [...]
+>>> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
+>> [...]
+>>> @@ -2753,6 +2786,10 @@ int kvm_handle_guest_abort(struct kvm_vcpu *vcpu)
+>>>   	VM_BUG_ON(ipa >= kvm_phys_size(mmu));
+>>>
+>>>   	if (esr_fsc_is_access_flag_fault(esr)) {
+>>> +		if (WARN_ON_ONCE(kvm_vm_is_realm(kvm))) {
+>>> +			ret = -EINVAL;
+>>> +			goto out_unlock;
+>>> +		}
+>>>   		handle_access_fault(vcpu, fault_ipa);
+>>>   		ret = 1;
+>>>   		goto out_unlock;
+>>
+>> Could you check kvm_vm_is_protected(kvm) here instead? Protected guests
+>> in pKVM don't take stage-2 access-flag faults either, and
+>> pkvm_pgtable_stage2_mkyoung() only warns while kvm_handle_guest_abort()
+>> still returns 1.
 > 
-> The __vgic_v2_perform_cpuif_access() function needs to test for if
-> guests have a GICv2, just like how __vgic_v3_perform_cpuif_access()
-> tests for if you have a GICv3.
+> Ack. I wasn't entirely sure whether pKVM could in theory handle
+> access-flag faults. But I'm happy to change it.
 > 
-> It's pretty hard to call this function without a GICv2.  You need a
-> GICv2 host whose GICV region isn't page aligned.  For example, a
-> 64K-page host booted with ACPI.  Then you would have to run QEMU with
-> kernel-irqchip=off.  A configuration configured this way prints a
-> warning in dmesg:
+
+Please could we keep this as a preparatory patch on its own ?
+
+Cheers
+Suzuki
+
+> Thanks,
+> Steve
 > 
-> GICV region size/alignment is unsafe, using trapping (reduced performance)
 
-This would appear at boot time, without even using any VMM, right?
-
->
-> In that configuration u32 reads and writes to the first 4k page of
-> flash go to GICV registers.  Instruction fetches work so the firmware
-
-What flash? What firmware? It really feels like you are assuming
-something here, but I can't tell what. Are you expecting something at
-0, which is conveniently messing with a comparison with
-VGIC_UNDEF_ADDR?
-
-> can still execute from that page, only reads and writes are affected.
-> 
-> Our formal verification flags this as a bug because the vcpu can read
-> a few things left by the previous VM: the GICV_CTLR, GICV_PMR and
-> GICV_BPR settings and the active priorities.  It's not a huge deal but
-> it's easy enough to fix.
-
-Yeah. But I'd really like to understand the above and be sure we
-correctly capture the failure mode.
-
-Thanks,
-
-	M.
-
--- 
-Without deviation from the norm, progress is not possible.
