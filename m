@@ -1,49 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797275690;
-	b=MfrDJKxBuix7JlD6FMP3hwkZNL5XnUB67ZLQuxTngQgytxPSE7Gs8JYt8LMurg1JLBr5
-	 9lbVgTkCzz9VsCgKnE6qspoZ2m3+sPBaPwzzbHLf8BxeceEya4DdCO23Sk0jxh4tE36jN
-	 X3H+YRNR6eSKFSl0n+2UkdxKrIy+i9F3oGlKZuaVmEq7D/HurKUoT2O3Tuk7HwWvlZg7f
-	 qSV+Npn4s0gc+yJkdZ2K5YMPoyKpA/pdzPtRQ37zB0anMMEgl8eknUW1dpL3r/BShEouI
-	 ZsdWy9We5TkNe2xzTmeEq98hq63y6RFbn2Vip2/MsP7lbMbXvUpteAzPeb5HvbS183g==
+	t=1797275832;
+	b=wFGaoaBrpxUVHtYS+W3d8zLks5IRg/qw7MNB26ti9lDEnCGGTE6wRUBga+avJY39Y+U8
+	 nEh4k/yXbh8y8oiC+CD3rdl0mcef5hxOzvsQQeRkLoop/xK0cncItIKP1pvsKfjt1mhiH
+	 bM2EBsP+w24xDca7njeCIfe0DGNaXBbI4RadW5DblPGdsSZInt6ReEiH0/LgzjdnfAk7c
+	 3b2d424HRfuRog+Iyyxj5fDR3IUz+DsxMTnYxWnffd0T32u3ks0Z8WbdOCkdv/o6Gf5l/
+	 dzmleiAvdTMgCX342MjYGX1zEsM9+orJBkNHS9TvptpCBuE12YYM7kYbPea9DMYocYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797275690;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=I2Qg8nbhFBe7/I72/Up/4CY+8exoZTUSK8lL40lrNBQ=;
-	b=BcczhQDBBE7xrU4xxKgw5SOnBfY8AXnHLQypdGZA/aru41iAoJreaylxoM1JHaneMfTh
-	 M+wD4nEn+jYJGu0gSgb2r3KVFZ8iFf58lB07jsAP3xCiaBBDiCDVN9WS3QurEAiT8oYww
-	 EQbUYcw2pPeUe4O78LyzbqqQiAi/mRSPXBcMNCcXwKdk43a6w9CQ1WU3e6a1j/84MorLv
-	 pnqh1f4/zDOiq75Gcb0lBmqD177jatcfu9OEdcaXFhyTM/4tjVD//uEs2B6qVVjSTH0V4
-	 huRVwT8u2Nbska8HAQAMaI0fbcYfEBtP2HmNRDeHXKLX80P+TJLDitd8drlUO/bbNvQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797275832;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
+	 X-SA-Exim-Scanned;
+	bh=W4ePoOjDK9k8s8APUTmOO7+Y96hYfJFXaZL7ncnyzKg=;
+	b=HRS5Zh6xvX4O9N9IQ+9g5bmXZ4gIKCgDj44dvxht0vDbJX9LlzoN3bB+OTzzUWiwdFF/
+	 OW5+jlOLIISSr2ZFMgm6Zf0RekRZThnFDvmDMUo3sj86Gku9u/q95PLpT0k+FOkeISVrP
+	 PrRJ/wbLaIdEFFLuDhdChri+6zomZ6nfjjIYcw9BrQTEnNIE/Ps8kZkzgFU3jh4lorvrz
+	 KONdF346gwB5Zbm7/HN2eR2IYowJEEo3oLTIBDOLoJaEt94cDmlD1uDCVCJABR5xhgAt/
+	 R3PBxd38jseyDcjuO8Bc6FSDYj3Js58VPgmjV1WWpmg/ZXvOPmL2nydk9QKMTN6iC9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=seO5veTs;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A60DD606A31F;
-	Mon, 14 Dec 2026 19:14:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A60DD606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PB9Z9bhV;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4798B606A31D;
+	Mon, 14 Dec 2026 19:17:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=seO5veTs
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id CCFEC1476;
-	Mon, 14 Dec 2026 11:14:45 -0800 (PST)
-Received: from [10.57.35.112] (unknown [10.57.35.112])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id D7F863F632;
-	Mon, 14 Dec 2026 11:14:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797275688; bh=hpzHrLE3TJtfTVu1nX3BpXtGmkYXhbPAwDWo2AA+o+w=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=seO5veTs3Aa3A9l9+r+4as4nB8qU/MGgDPVKaT3qpo7S7H6KWUP1zL4NU5+fwbUX4
-	 FRXiwqyAMXycLIIr/4/53CwejpvIBqrlayA609/PhsZSuMzECflD7giBiowse7HIX2
-	 Dgrenll2mPOBXH1kYoZqtXA7kGNxIbyJb/GK8Blc=
-Message-ID: <0d775e01-43fc-412b-ad35-43a6a8267301@arm.com>
-Date: Mon, 14 Dec 2026 19:14:43 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PB9Z9bhV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC99E1F01566;
+	Mon, 14 Dec 2026 19:17:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797275831;
+	bh=W4ePoOjDK9k8s8APUTmOO7+Y96hYfJFXaZL7ncnyzKg=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=PB9Z9bhVD0K+GMFLeloeS+KZsV+58Wft+NfZGuti05DyO+sLubsWzft/uqbyXO6Hv
+	 PG+esOsdgO+35DrYr8iroJjm4ReGXPVoro3FZ9zqrYZILCIaETzcD1TwBfae5uXmT2
+	 Us9SzUWGuuhqROx1CJZw7uEtTsy91H2MYEL2YIfFOkb3RX8+OOrIZ6cedAjBPKJNa4
+	 hzQasI9XljQl/QJVRSkRMdNQPVMoMslPe6RSWdDUbdIY34sZIun3ABjC4L+cT12pjV
+	 vdoJYMqw5a1vvAF8uSrBIqMK62wta4rivK182Vb9/hrpTDxW63jpD4J4/Lo7sdqO31
+	 3qZwtObVhvyVQ==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xdBXp-0000000BMMA-33sX;
+	Mon, 14 Dec 2026 19:17:09 +0000
+Date: Mon, 14 Dec 2026 19:17:09 +0000
+Message-ID: <86fqvzvfii.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Justin He <Justin.He@arm.com>
+Cc: Oliver Upton <oupton@kernel.org>,
+	nd <nd@arm.com>,
+	Sascha Bischoff
+	<Sascha.Bischoff@arm.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Joey
+ Gouly <Joey.Gouly@arm.com>,
+	Suzuki Poulose <Suzuki.Poulose@arm.com>,
+	Zenghui
+ Yu <yuzenghui@huawei.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Steffen Eiden
+	<seiden@linux.ibm.com>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	"linux-arm-kernel@lists.infradead.org"
+	<linux-arm-kernel@lists.infradead.org>,
+	"kvmarm@lists.linux.dev"
+	<kvmarm@lists.linux.dev>,
+	"linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>,
+	"linux-rt-devel@lists.linux.dev"
+	<linux-rt-devel@lists.linux.dev>
+Subject: Re: [PATCH v3 1/3] KVM: arm64: Give the host timer interrupts a separate lockdep class
+In-Reply-To: <AS2PR08MB9786959E3B6B9B8D24187B4FF7502@AS2PR08MB9786.eurprd08.prod.outlook.com>
+References: <20261213100043.741587-1-justin.he@arm.com>
+	<20261213100043.741587-2-justin.he@arm.com>
+	<878q1tnqd1.wl-maz@kernel.org>
+	<AS2PR08MB9786959E3B6B9B8D24187B4FF7502@AS2PR08MB9786.eurprd08.prod.outlook.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -52,72 +90,84 @@ List-Subscribe: <mailto:kvmarm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 11/11] KVM: arm64: CCA: Add Realm stage-2 MMU
- operations
-Content-Language: en-GB
-To: Steven Price <steven.price@arm.com>, Fuad Tabba <fuad.tabba@linux.dev>
-Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- linux-coco@lists.linux.dev, Catalin Marinas <catalin.marinas@arm.com>,
- Marc Zyngier <maz@kernel.org>, Will Deacon <will@kernel.org>,
- Oliver Upton <oliver.upton@linux.dev>, James Morse <james.morse@arm.com>,
- Zenghui Yu <yuzenghui@huawei.com>, Joey Gouly <joey.gouly@arm.com>,
- Alexandru Elisei <alexandru.elisei@arm.com>,
- Christoffer Dall <christoffer.dall@arm.com>, Fuad Tabba <tabba@google.com>,
- Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
- Gavin Shan <gshan@redhat.com>, Shanker Donthineni <sdonthineni@nvidia.com>,
- Alper Gun <alpergun@google.com>, "Aneesh Kumar K . V"
- <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>,
- Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com,
- Lorenzo Pieralisi <lpieralisi@kernel.org>,
- Kohei Enju <enju.kohei@fujitsu.com>,
- Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-References: <20261210110722.31693-1-steven.price@arm.com>
- <20261210110722.31693-12-steven.price@arm.com>
- <20261214085807.3421539-1-fuad.tabba@linux.dev>
- <021eb1ea-12cd-4f55-8706-dad231bd58a0@arm.com>
-From: Suzuki K Poulose <suzuki.poulose@arm.com>
-In-Reply-To: <021eb1ea-12cd-4f55-8706-dad231bd58a0@arm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: Justin.He@arm.com, oupton@kernel.org, nd@arm.com, Sascha.Bischoff@arm.com, lpieralisi@kernel.org, Joey.Gouly@arm.com, Suzuki.Poulose@arm.com, yuzenghui@huawei.com, fuad.tabba@linux.dev, seiden@linux.ibm.com, bigeasy@linutronix.de, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-On 14/12/2026 13:52, Steven Price wrote:
-> On 14/12/2026 08:58, Fuad Tabba wrote:
->> Hi Steven, Suzuki,
->>
->> On Thu, 10 Dec 2026 11:07:21 +0000, Steven Price <steven.price@arm.com> wrote:
->> [...]
->>> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
->> [...]
->>> @@ -2753,6 +2786,10 @@ int kvm_handle_guest_abort(struct kvm_vcpu *vcpu)
->>>   	VM_BUG_ON(ipa >= kvm_phys_size(mmu));
->>>
->>>   	if (esr_fsc_is_access_flag_fault(esr)) {
->>> +		if (WARN_ON_ONCE(kvm_vm_is_realm(kvm))) {
->>> +			ret = -EINVAL;
->>> +			goto out_unlock;
->>> +		}
->>>   		handle_access_fault(vcpu, fault_ipa);
->>>   		ret = 1;
->>>   		goto out_unlock;
->>
->> Could you check kvm_vm_is_protected(kvm) here instead? Protected guests
->> in pKVM don't take stage-2 access-flag faults either, and
->> pkvm_pgtable_stage2_mkyoung() only warns while kvm_handle_guest_abort()
->> still returns 1.
+On Mon, 14 Dec 2026 03:20:21 +0000,
+Justin He <Justin.He@arm.com> wrote:
 > 
-> Ack. I wasn't entirely sure whether pKVM could in theory handle
-> access-flag faults. But I'm happy to change it.
+> Hi Marc,
 > 
-
-Please could we keep this as a preparatory patch on its own ?
-
-Cheers
-Suzuki
-
-> Thanks,
-> Steve
+> > -----Original Message-----
+> > From: Marc Zyngier <maz@kernel.org>
+> [...]
+> > > For a GICv5 guest, kvm_timer_vcpu_put() takes the host timer IRQ's
+> > > descriptor lock under the runqueue lock. The descriptor shares a lockdep
+> > > class with device IRQs. An affinity change on a bnxt IRQ can queue
+> > 
+> > What is a "bnxt IRQ"?
+> > 
 > 
+> I used the Broadcom bnxt driver as an example because it registers
+> an IRQ affinity notifier. In my reproducer, I registered a notifier
+> on a UART IRQ.
 
+Which reproducer? I can't see any. If this is something that can be
+triggered easily, please share such reproducer.
+
+> 
+> > > notifier work under its descriptor lock, closing this cycle in lockdep:
+> > >
+> > >   rq->__lock -> desc->lock -> pool->lock -> p->pi_lock -> rq->__lock
+> > >
+> > > The timer PPIs have fixed affinity and no IRQ thread to wake. Give them
+> > > their own lockdep class in kvm_irq_init().
+> > 
+> > Honestly, this commit message makes no sense. What is the relationship
+> > between taking the PPI desc_lock to clear the active state and some
+> > random device IRQ changing affinity? 
+> 
+> On sched-out, KVM takes the timer PPI's desc->lock while holding
+> rq->__lock. When the UART IRQ changes affinity, the IRQ core queues
+> notifier work while holding the UART IRQ's desc->lock. Queuing the
+> work can wake a worker and take p->pi_lock.
+
+Again: how are the two related? Why is the pi_lock problematic here?
+
+> 
+> The two descriptor locks share the same class (irq_desc_lock_class).
+> So lockdep combines the two paths and sees a cycle through
+> p->pi_lock back to rq->__lock. The timer PPI has fixed affinity,
+> so it can't trigger that notifier.
+> 
+> > Why is it something that needs to
+> > change in the KVM subsystem? Why aren't other GIC implementations
+> > affected?
+> > 
+> 
+> Only the GICv5 path clears the host timer PPIs' active state in
+> kvm_timer_vcpu_put(). At that point the scheduler still holds
+> rq->__lock. On earlier GICs, KVM updates the active state on
+> sched-in, after finish_lock_switch() drops rq->__lock.
+
+Why can't GICv5 be moved to the exact same model?
+
+> 
+> KVM already knows which PPIs it uses for the timers. Giving them
+> a separate lock class in kvm_irq_init() leaves all other per-CPU
+> IRQs alone.
+
+To me, this looks like papering over a more fundamental problem. What
+if we have interrupts that are not PPIs that need affinity update,
+such as (oh wait!) the doorbells?
+
+Thanks,
+
+	M.
+
+-- 
+Without deviation from the norm, progress is not possible.
