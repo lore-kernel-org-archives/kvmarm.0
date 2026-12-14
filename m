@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797256283;
-	b=qwTuv7Df9Q1gCkbBkkFhee2pIu3GSvdpPSHVspw6WWE1ZaX0JIeWrvA6NoPhp8NyKS2K
-	 NjnqACYoRC0NDstiSLRqs69pbLPnwQ3Rh9niEp/+4EjOT/QlBVoS2DDRNKj0wErrNhwDT
-	 wPhTO+D3GvbEK8zRG0ES4JAOz5XYIqLot+2eY4PO/ZBlE5OYlwkBn2YtFVwAXioumoxBa
-	 /d0Ef+6SzeTkQkc33ZaZgUol/w1ZnjvJCkuEP7gC7RcZlyvmLnNlHrULVp92B/uEjdckE
-	 8S5gOm704/4lNSUvXwMt+nzBPAt1lrzAyuh544Y984pHdf4lKDadc5zvEHOsfNSCdcw==
+	t=1797256312;
+	b=CJEQHbGbLseCpzsM39ejmdr6oEabl39BTanK8n/p73LgxCAIcxzc93IS8YzAIdgnWhJl
+	 PaKkmcTPcvdR61TOUl488O0+nXdi9UTjeLaeLZU6Aa8DvEReThxQNBGBRKETb2gDvaaXK
+	 a9aVfeTCAtk/jVWBgToqWfU3UOBn/J4e1zoxcwonm4vTb0G/C4GBHihi9D+iBzQbVYbKG
+	 Yex8egB2C2T8ZGQF76zjcE3Lk8cnQw+o1lld0K7Q0sktkwtLzkcrCvBSf5g6LJQQeorwQ
+	 3Qf5rHAWzrikDlQ5BAgw9vcCWkVYk9/9UgxEAOXMsXgy/cYv82DA2AbeCb5Miv++dQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797256283;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797256312;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
 	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
 	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=gVXVjIoZTsikjzYbtgGubn9EVYrFZ8rrGBvFpYwL9fA=;
-	b=KcIO8yKZciDSJjW8vdoK+IbqqQxmuSQAyhnq2mAlN+vEjiJ0D54Wpbfr5GQAeGRI2BjD
-	 yINv2Ed92Ib5EKI+PGjwJQEEFbCb+7bxzwItWpG7u1Phta63uIV+Yjss2UNC+7uLDs+xz
-	 z94dMBBFoIDH1BrqH+EXp532WZJIA1CnoqPJ8+dwENcRqxTYatfyYXCTyolOJ4NuSN/Yx
-	 f2S2DAzrI9COsUJxpG7DW5rvRZejC1+h0A85zSAhKb/y4pj99MrQ5hzh+xli+DyFwou9w
-	 tCzfWgRG1hlSESTaTEXqhbkL6HeBj4xvDjC0xwyw5fCAVsQ6V6nent1DNAYtUhN1+ug==
+	bh=4UH2wRbjimL5Tgl2X/eU0IBCoquKknfYuUB1/3YcHN4=;
+	b=vFYLSNNScIGjwsEf8UksPFE+Hkb6UPRmVubEEoL5FC01Z82ZDgaQum/RfkZsHCkgCIjZ
+	 KlWSqMw06evlcZU3VzzvMqQ9cns0wWclBiOzDZbiADMnKUKoCfYhDBYbDBgZp5SoWoOKW
+	 XZurGd4xqnpXjnimUCkHuQRKl5IcVoniHPbXXzRwTbXbZVDQSjyxCcS11lMBf9hA7jsE+
+	 oq7xmw75tN4AW3hSdOYOoVAmAclqTymGjswuPGX5LQL3c1hh2Ovs8fJmG2/XVUJFdwTIT
+	 tN/iHe6Oo76CrCFUEVVC5UzxlVz8+YghmXiMfZXZXBqK0AwNwPpRG3Eb7Yzcj+QwbVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Fw9x0LCq;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="oJ2VU/TC";
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id F25FE606A31D;
-	Mon, 14 Dec 2026 13:51:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F25FE606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 60A80606A327;
+	Mon, 14 Dec 2026 13:51:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60A80606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Fw9x0LCq
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=oJ2VU/TC
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 332AB143D;
-	Mon, 14 Dec 2026 05:51:18 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 1BF48143D;
+	Mon, 14 Dec 2026 05:51:48 -0800 (PST)
 Received: from [10.57.34.193] (unknown [10.57.34.193])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 608563F632;
-	Mon, 14 Dec 2026 05:51:16 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 702663F632;
+	Mon, 14 Dec 2026 05:51:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797256280; bh=kXu6UuvrpTCnO5jR5gkjxe+5ghvj4HBn2Wtkknqvzpw=;
+	t=1797256310; bh=v0O21ridpYHfcp0tqWPZUjl9SaVWZlMt0HnSzW7pVII=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=Fw9x0LCqLRe6/J7jGvWZO1/uH9PI8waXpnIdTItS/jieml1ZrlG2zFJvgC0GNDkRi
-	 ENy1MsZfcM2nizg7uh0R1QxiofsIzdoWUnv+rg7zOQGmX1gsi/7tKqKnD5eMidJn8z
-	 C7chBue1wmwAj3HMEJAIs9PuZacBHR7dWjSWoRgc=
-Message-ID: <381ee90f-1589-46aa-acc2-a7f09a719240@arm.com>
-Date: Mon, 14 Dec 2026 13:51:14 +0000
+	b=oJ2VU/TCHmTso0CjM9HImWHqdaf+2V0uZKbQYo/KJXLBzM+aFHb0GeXIxL77LMyhb
+	 7b02lIIIIBX4Muk3qqcIzsdrplmuD470e6e0keP4In5iBXPz/4wesI8TNP5YIDmSWO
+	 jzCFR5q7gVb6Cjd0IF3Lbq1PyE2Wh1lIF4Y9GX4Y=
+Message-ID: <5f14f18a-c4bc-4409-8c13-594c7bb156a3@arm.com>
+Date: Mon, 14 Dec 2026 13:51:47 +0000
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -54,155 +54,149 @@ List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 06/11] KVM: arm64: CCA: Destroy RTTs
+Subject: Re: [PATCH v7 08/11] KVM: arm64: CCA: Advertise private memory
+ support for Realms
 To: Suzuki K Poulose <suzuki.poulose@arm.com>,
- Kohei Enju <enju.kohei@fujitsu.com>
-Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev,
- Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>,
- Will Deacon <will@kernel.org>, James Morse <james.morse@arm.com>,
- Oliver Upton <oliver.upton@linux.dev>, Zenghui Yu <yuzenghui@huawei.com>,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- Joey Gouly <joey.gouly@arm.com>, Alexandru Elisei
- <alexandru.elisei@arm.com>, Christoffer Dall <christoffer.dall@arm.com>,
- Fuad Tabba <tabba@google.com>, linux-coco@lists.linux.dev,
- Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
- Gavin Shan <gshan@redhat.com>, Shanker Donthineni <sdonthineni@nvidia.com>,
- Alper Gun <alpergun@google.com>, "Aneesh Kumar K . V"
- <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>,
- Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com,
- Lorenzo Pieralisi <lpieralisi@kernel.org>
+ sashiko-reviews@lists.linux.dev, kvm@vger.kernel.org, kvmarm@lists.linux.dev
+Cc: Oliver Upton <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>
 References: <20261210110722.31693-1-steven.price@arm.com>
- <20261210110722.31693-7-steven.price@arm.com>
- <ax9J7bMhlX_y8Mn8@FCCLS0092175.localdomain>
- <cb07883e-3c8e-440c-b27d-3223b730bb01@arm.com>
+ <20261210110722.31693-9-steven.price@arm.com>
+ <sashiko-outbox-260906@kernel.org>
+ <594f56be-f565-49b6-adc1-c73e0b53afde@arm.com>
 From: Steven Price <steven.price@arm.com>
 Content-Language: en-GB
-In-Reply-To: <cb07883e-3c8e-440c-b27d-3223b730bb01@arm.com>
+In-Reply-To: <594f56be-f565-49b6-adc1-c73e0b53afde@arm.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On 14/12/2026 09:26, Suzuki K Poulose wrote:
-> On 14/12/2026 03:19, Kohei Enju wrote:
->> Hi Steve,
+On 10/12/2026 16:23, Suzuki K Poulose wrote:
+> On 10/12/2026 11:26, sashiko-bot@kernel.org wrote:
+>> Thank you for your contribution! Sashiko AI review found 1 potential
+>> issue to consider:
+>> - [Medium] KVM: arm64: gmem_in_place_conversion bypasses non-Realm gmem
+>>    guards
+>> -- 
 >>
->> I have some questions on realm_destroy_rtt_level(). I'm still getting
->> familiar with this series, so apologies if I've misunderstood anything.
+>> commit f07cf83458fcfcf458b5d19733e6cbdd6946cbb8
+>> Author: Steven Price <steven.price@arm.com>
 >>
->> On 12/10 11:07, Steven Price wrote:
->>> [...]
->>> +static int realm_destroy_rtt_level(struct realm *realm, int level,
->>> +                   unsigned long start, unsigned long end)
->>> +{
->>> +    ssize_t map_size;
->>> +    unsigned long next_addr;
->>> +
->>> +    if (WARN_ON(level > KVM_PGTABLE_LAST_LEVEL))
->>> +        return -EINVAL;
->>> +
->>> +    map_size = kvm_granule_size(level - 1);
->>> +    if (WARN_ON(!IS_ALIGNED(start, map_size)))
->>> +        return -EINVAL;
->>> +
->>> +    for (unsigned long addr = start; addr < end; addr = next_addr) {
->>> +        phys_addr_t rtt_granule;
->>> +        long ret;
->>> +        unsigned long align_addr = ALIGN(addr, map_size);
->>> +
->>> +        next_addr = ALIGN(addr + 1, map_size);
->>> +
->>> +        if (next_addr > end || align_addr != addr) {
+>> KVM: arm64: CCA: Advertise private memory support for Realms
 >>
->> Can either of these conditions ever be true?
+>> This commit defines kvm_arch_has_private_mem() for arm64 to return true
+>> for Realm VMs, which also enables gmem_in_place_conversion in generic
+>> KVM.
 >>
->> The initial call covers the entire IPA space, and both start and end are
->> aligned to kvm_granule_size(realm->start_level). Recursive calls also
->> cover an entire parent entry, and the top address returned by
->> RMI_RTT_DESTROY should preserve the required alignment.
+>>> diff --git a/arch/arm64/include/asm/kvm_host.h b/arch/arm64/include/
+>>> asm/kvm_host.h
+>>> index 3ddeddfacd062..55673d08e3ebc 100644
+>>> --- a/arch/arm64/include/asm/kvm_host.h
+>>> +++ b/arch/arm64/include/asm/kvm_host.h
+>>> @@ -1607,6 +1607,8 @@ struct kvm *kvm_arch_alloc_vm(void);
+>>>     #define kvm_vm_is_realm(kvm)        ((kvm)->arch.vm_flavor ==
+>>> VM_REALM)
+>>>   +#define kvm_arch_has_private_mem(kvm) kvm_vm_is_realm(kvm)
+>>> +
+>>>   #define kvm_has_mte(kvm)                    \
+>>>       (system_supports_mte() &&                \
+>>>        test_bit(KVM_ARCH_FLAG_MTE_ENABLED, &(kvm)->arch.flags))
 >>
->> Could we check that end is aligned as well as start on entry and drop
->> this partial-range handling?
+>> [Severity: Medium]
+>> Does enabling gmem_in_place_conversion bypass the non-Realm guest_memfd
+>> guard and let non-Realm VMs map private guest_memfd pages?
+>>
+>> Defining kvm_arch_has_private_mem() sets gmem_in_place_conversion to
+>> true,
+>> so kvm_gmem_prepare_memory_region() marks every guest_memfd slot
+>> KVM_MEMSLOT_GMEM_ONLY.  The !kvm_memslot_is_gmem_only(new) guard in
+>> kvm_arch_prepare_memory_region() then becomes dead code.
+>>
+>> Binding a non-mappable, private-by-default guest_memfd (flags == 0) now
+>> succeeds on non-Realm VMs instead of returning -EINVAL.
 > 
-> That is a good suggestion. I believe this was originally written
-> for "unmapping" the shared mappings by destroying the RTTs ;-) and
-> thus the checks.
+> OK, but we established that (which you seconded here [0]), that this is
+> a userspace issue with in-place conversion support.
+> 
+> [0] https://lore.kernel.org/all/sashiko-outbox-229096@kernel.org
+> 
+> 
+>>
+>> Because gmem_abort() and kvm_translate_vncr() call kvm_gmem_get_pfn()
+>> without checking kvm_is_private_gfn(), non-Realm VMs silently map
+>> KVM_MEMORY_ATTRIBUTE_PRIVATE pages instead of exiting with
+>> KVM_EXIT_MEMORY_FAULT, contrary to the commit message.
+> 
+> Given none of the other VMs has private memory support, the GMEM
+> attribute doesn't really matter. i.e., the attribute is simply a
+> property of the Guest memfd and it only affects the VMM-Gmemfd
+> interface.
+> 
+> 
+>>
+>> For VM_PROTECTED_PKVM, binding a flags == 0 guest_memfd also succeeds
+>> even though protected_pkvm_mem_abort() ignores guest_memfd and pins
+>> userspace_addr instead.
+>>
+>> Rejecting non-mappable guest_memfd slots for non-Realm VMs in
+>> kvm_arch_prepare_memory_region() and checking kvm_is_private_gfn() in the
+> 
+> Like we have established already, there is no non-mappable gmem with
+> inplace conversion.
+> 
+>> non-Realm gmem fault paths would preserve the non-Realm restrictions.
+> 
+> May be this is a reasonable thing to do. Exit to the VMM if the
+> kvm_gmem_is_private_gfn() and !kvm_arch_has_private_mem().
 
-As Suzuki says this was originally a much more generic function. Given
-it's now exclusively for tearing down the whole address space we don't
-need these checks and can simplify things. Thanks for the suggestion.
+There's two paths which we'd have to change gmem_abort() and 
+kvm_translate_vncr() (for nested). Both are paths which aren't taken for 
+realm VMs so the !kvm_arch_has_private_mem() test is trivially true.
 
->>
->>> +            /*
->>> +             * The target range is smaller than what this level
->>> +             * covers, recurse deeper.
->>> +             */
->>> +            ret = realm_destroy_rtt_level(realm, level + 1, addr,
->>> +                              min(next_addr, end));
->>> +            if (ret)
->>> +                return ret;
->>> +            if (next_addr >= end)
->>> +                break;
->>> +            continue;
->>> +        }
->>> +
->>> +        ret = realm_rtt_destroy(realm, addr, level,
->>> +                    &rtt_granule, &next_addr);
->>> +        if (ret < 0)
->>> +            return ret;
->>> +
->>> +        switch (RMI_RESULT_STATUS(ret)) {
->>> +        case RMI_SUCCESS:
->>> +            free_rtt(rtt_granule);
->>> +            break;
->>> +        case RMI_ERROR_RTT:
->>> +            if (next_addr > addr) {
->>> +                /* Missing RTT, skip */
->>> +                break;
->>> +            }
->>> +            /*
->>> +             * We destroy the RTT range for the full IPA space,
->>> +             * after everything is unmapped. Also we descend down
->>> +             * only if we cannot destroy a top level RTT. Thus RMM
->>> +             * must be able to walk to the requested level. e.g., a
->>> +             * block mapping exists at L1 or L2.
->>> +             */
->>> +            if (WARN_ON(RMI_RESULT_DATA_LEVEL(ret) != level))
->>> +                return -EBUSY;
->>
->> Can a shared block mapping still be present here?
->> kvm_realm_unmap_stage2_all() only unmaps private mappings.
->>
->> Consider an L2 RTT with an RTTE_MAPPED_NS block entry followed by an
->> RTTE_TABLE pointing to an L3 RTT. The table entry keeps the L2 RTT live,
->> so we recurse to level 3. When we call RMI_RTT_DESTROY at the IPA of the
->> block, the walk finds a block rather than a table at L2.
->>
->> As I read A5.6.8, RTTE_MAPPED_NS is a live RTTE even though it does
->> not keep the containing RTT live. I would therefore expect RMI_ERROR_RTT
->> with level 2 and top == addr, causing the WARN_ON() above.
->>
->> Does it make sense to skip such shared block mappings here and continue
->> looking for child RTTs?
-> 
-> Good point. That is a valid scenario. But I think, ideally we should
-> relax this in the RMM spec for RMI_RTT_DESTROY for "unprotected IPA"
-> space, as there is no RTT to be destroyed *and* a MAPPED_NS RTTE doesn't
-> contribute to the parent RTT liveness.
-> 
-> YPSLW in RMM-v2.0-beta4:
-> 
-> "An RTT is live if, for any of its entries, the RTTE state is any of the
-> following:
-> • RTTE_DATA
-> • RTTE_NARCH_DEV
-> • RTTE_TABLE
-> • VSMMU
-> "
-> 
-> That said, we should skip such entries, only for the "unprotected IPA"
-> for now and retain the WARN_ON() for protected entries.
+With that we end up with the below diff.
 
-I'll update the code to skip shared blocks.
+But I'm still unsure if we actually want this behaviour. It's not as if
+a VMM is going to be able to do anything useful with these faults.
 
 Thanks,
 Steve
+
+----8<---
+diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
+index 5eab3195d73c..294955bca311 100644
+--- a/arch/arm64/kvm/mmu.c
++++ b/arch/arm64/kvm/mmu.c
+@@ -1860,6 +1860,17 @@ static int gmem_abort(const struct kvm_s2_fault_desc *s2fd,
+ 	/* Pairs with the smp_wmb() in kvm_mmu_invalidate_end(). */
+ 	smp_rmb();
+ 
++	if (kvm_gmem_is_private_gfn(kvm, canonical_gfn)) {
++		if (!result) {
++			kvm_prepare_memory_fault_exit(s2fd->vcpu,
++						      gfn_to_gpa(canonical_gfn),
++						      s2vi.vma_pagesize, write_fault,
++						      exec_fault, true);
++		}
++		kfree(mapping);
++		return -EFAULT;
++	}
++
+ 	ret = kvm_gmem_get_pfn(kvm, s2fd->memslot, canonical_gfn, &s2vi.pfn, NULL);
+ 	if (ret) {
+ 		/* If result is non-NULL this is a synthetic fault. */
+diff --git a/arch/arm64/kvm/nested.c b/arch/arm64/kvm/nested.c
+index 4d83281a7a28..50c26db8e36e 100644
+--- a/arch/arm64/kvm/nested.c
++++ b/arch/arm64/kvm/nested.c
+@@ -1615,6 +1615,12 @@ static int kvm_translate_vncr(struct kvm_vcpu *vcpu, bool *is_gmem)
+ 			return -EFAULT;
+ 		}
+ 	} else {
++		if (kvm_gmem_is_private_gfn(vcpu->kvm, gfn)) {
++			kvm_prepare_memory_fault_exit(vcpu, vt->wr.pa, PAGE_SIZE,
++						      write_fault, false, true);
++			return -EFAULT;
++		}
++
+ 		ret = kvm_gmem_get_pfn(vcpu->kvm, memslot, gfn, &pfn, NULL);
+ 		if (ret) {
+ 			kvm_prepare_memory_fault_exit(vcpu, vt->wr.pa, PAGE_SIZE,
 
