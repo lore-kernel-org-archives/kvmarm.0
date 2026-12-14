@@ -1,65 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797264375;
-	b=Iz/r4pcjMXY/RtupAt3/ZgEM6IpE9dCQ3WD6zx2mFiCSfOruBlSJ72X+5si7GEGnSGiE
-	 8Dz3X2jAM+Hu4sAy5MjNfNfgs9g5/uMBXLzPEmtfmncv5jT6k0bZ7ubtHC1xBZPpfqfrd
-	 XWW5BZp6CKQExKMJ2F44OaKruqAdNyWcL7hpqyLQUd3mUxYyQrwQS21zYp1jDlzhuzhdr
-	 TpF+QeHgvAAj4N0zYAnr2uetJUWeTPaQksWaHnwB6IkM1u4oCmDHD7sppIQ8N3W963ERh
-	 HRLEs2iqxk2J44IZy3Y1znDTKV/BSHC13u82tZGidIQUoUqZZ8Z81q64wT4geMDrZWQ==
+	t=1797266498;
+	b=1CnCOupjiG8N4OeML+yJXftOLdKUMyZQBMmXasz5BniAMQnvhiKDkwKJCrdis3ksyo1C
+	 p+HCRpGD1twRCQFP6ebJsMAvwQttwTo0gnnKqyyx1ppPJwLkQmWQor/iG+X0eIX09jMUR
+	 K8iTf6y9zNEw4B3ht43nTPEa/wD+Hf56C8rFwfRo63e3uKmIBGSS97XxgLtjuuJNmge+z
+	 o0MWFR3dYgAidAXORA2xDnmM94fRkH7MbN35JmzTDuK8ClsOQhl4yIjlIMeQZdppFj7ZM
+	 q1meUg443hKSJZQh5MC1mF8e1kSndh9jOetD5YZO4GPZ3f3N4y4BfwSVNEFocscr6vQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797264375;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797266498;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=aq4r53o/bwBjaHTy/0e3DMT7KpEJPc5v7I4M4O+Yzdo=;
-	b=Wr6YbwpqIQH8ygH8/52oIVZIKm78/BCk0MT1WdNVA28M+GXWrRZeR1lpdodQQ79YBERV
-	 ecxTRoXfMTI+KRmZZD9olwydFP1+bIPtRiQiRxIMb7JC/f2RWW0YSZSQjCjXlaUIJKAcV
-	 lGjmGERerTPpfw88VuV4raM3zvA0gZlwcsTH0dNjhVVFjAHzIUWA7Un9j0m8ykZMxyYsg
-	 TTGSV2REvwGrg10yPXB7fRq4E+Sb7kcp5bEL1v1uzfkaa+FW5hFdScfjxK4eO2UiQB6gT
-	 dS3zIAIT3K2+YtDm2iLfnXhkO3HvrdYKJmDKuQOwSz3cIxPWCZaU03v/8Lnp+y4M7+A==
+	bh=JsGw0DTIRbXASDOPlFRzcxooE3qUeAtYedirewLrsVI=;
+	b=QXrYK/0Iq5rpvzpS195g+jtt75hS8+4lu/zhC4ZYr4QKJkieFZBlXOCap/wZp25E68Iz
+	 7nqdQbaoqM7E0wJQcyDTi7XthpT9e+wCQGuOcXIZcDGhd+C+KHAS4mGjiGcXsMxX96bjq
+	 qXaFKZa52Ls9qoLzAu9XTRl87lmE4bbMftriebJE09WvNbHJmTbl6vCpqGd0RdJhYjIJ6
+	 jX07JYhO66kjqaZcbRjW+JACqtUAaDyTUj8OBlojmjAxGzilFtM9q0PK2HLvhupntBo9z
+	 9tKKS+VpaZJAd/CorK31miuIs4XyLVyvs+S0R07qiav4XuIeRtidWSuo273Z4TDaRqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=crUf31kF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dn0Am1dv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B075C606A327;
-	Mon, 14 Dec 2026 16:06:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04005606A327;
+	Mon, 14 Dec 2026 16:41:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=crUf31kF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC7F61F01564;
-	Mon, 14 Dec 2026 16:06:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dn0Am1dv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DDD8D1F01564;
+	Mon, 14 Dec 2026 16:41:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797264375;
-	bh=aq4r53o/bwBjaHTy/0e3DMT7KpEJPc5v7I4M4O+Yzdo=;
+	s=k20260515; t=1797266497;
+	bh=JsGw0DTIRbXASDOPlFRzcxooE3qUeAtYedirewLrsVI=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=crUf31kFty+p4tLZqX2lhxQ3bGU8H5TDD96xjDFSKlhbLqycGBWHbCNBPhfnaOmZ0
-	 LpHMyWfEhRfInM3ZmirEmNwfNFlGseNwuqlHMxtMzvZEz5xI9mE9TBLr8TfwPISaxM
-	 7A3FwNCA/SYkwlBdc0+Ao+PbnJbQd3EDrc2TUeg4kpjOPhsr7kQotPc5/joioskQVM
-	 AtkQ0SN4/gsazm7EOVcJRF06R/JMeJDtyNebDVl3Cua5ukH370S02MLM1yYLBMgePu
-	 g4PRg8mBarLxtZER6O67tqf/JEwrdksilhLTtvxdeSPX9qS9ay0+sJCVhxO+WGKnww
-	 9hWDjqk/O5+rQ==
-Date: Mon, 14 Dec 2026 16:06:09 +0000
-From: Will Deacon <will@kernel.org>
-To: Vincent Donnefort <vdonnefort@google.com>
-Cc: Fuad Tabba <fuad.tabba@linux.dev>, Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>, kvmarm@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	Joey Gouly <joey.gouly@arm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Quentin Perret <qperret@google.com>
-Subject: Re: [PATCH] KVM: arm64: Retry a long-term pin of a protected guest
- page on -ENOMEM
-Message-ID: <ayAT8ZBHSnGbqChZ@willie-the-truck>
-References: <20261209082612.248647-1-fuad.tabba@linux.dev>
- <axpsPsUK67f2h7HA@google.com>
- <axx4FRMNEwMseO3Q@willie-the-truck>
- <CA+EHjTzgWUNkoB3vcqabjLxWmTHqfo2VV7P3mgbvoWkAw0MBfA@mail.gmail.com>
- <ax-3T4S_yZ1cfld9@google.com>
+	b=dn0Am1dvIJUy07J9QT65BN5YNgNR9McddOEG72Oq9/Xcxiq1lc9mDosvSuqonY5xH
+	 7aQGUwTxvUnt0R45FHhcjbxFXk7xaLs/+ATLCYOOClLwC/jDJGP6nGAw8+Cohlte93
+	 C+fGO/Gys8OsUQY5rxg3weWajmoDdr7TA+sp4cEAOzfNURK0FwTtuQuD4znx3C6Ipd
+	 IykXjox+s+KUSMNMGK5dWsTspQhHoigIOABJe8cYHde5f5o8XmZfUjnOQVOaOGdR2/
+	 ycfzVmo370nH/x+Ftz0dFxE42xqwnwRxPpYwTRwmKnjC5S6L9k7k10Vz66TJRNUFid
+	 skd07YiSDKWcA==
+Date: Mon, 14 Dec 2026 16:41:30 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Justin He <Justin.He@arm.com>
+Cc: Marc Zyngier <maz@kernel.org>, Wei Lin Chang <WeiLin.Chang@arm.com>, 
+	Oliver Upton <oupton@kernel.org>, Fuad Tabba <fuad.tabba@linux.dev>, nd <nd@arm.com>, 
+	Joey Gouly <Joey.Gouly@arm.com>, Steffen Eiden <seiden@linux.ibm.com>, 
+	Suzuki Poulose <Suzuki.Poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
+	Catalin Marinas <Catalin.Marinas@arm.com>, Will Deacon <will@kernel.org>, 
+	Mark Rutland <Mark.Rutland@arm.com>, Paolo Bonzini <pbonzini@redhat.com>, 
+	Sean Christopherson <seanjc@google.com>, Shuah Khan <shuah@kernel.org>, 
+	Sascha Bischoff <Sascha.Bischoff@arm.com>, Dan Carpenter <dan@pereq.eu>, 
+	Yao Yuan <yaoyuan@linux.alibaba.com>, 
+	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>, "kvmarm@lists.linux.dev" <kvmarm@lists.linux.dev>, 
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, "kvm@vger.kernel.org" <kvm@vger.kernel.org>, 
+	"linux-kselftest@vger.kernel.org" <linux-kselftest@vger.kernel.org>
+Subject: Re: [PATCH v3 1/2] KVM: arm64: Don't load hardware vCPU state before
+ first run
+Message-ID: <ayAYgHuVsXnyriMG@gremlin>
+References: <20261206031105.497206-1-justin.he@arm.com>
+ <20261206031105.497206-2-justin.he@arm.com>
+ <oqqh3xwyszpkern4hrpvrl6ydcl2c7sncito4p3c27smv5wvis@547m3aowjrbi>
+ <AS2PR08MB97865C5B146B6474A85C7CD4F7572@AS2PR08MB9786.eurprd08.prod.outlook.com>
+ <86jyllwlgf.wl-maz@kernel.org>
+ <AS2PR08MB97864AE538CB541EA839D458F7572@AS2PR08MB9786.eurprd08.prod.outlook.com>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -71,45 +74,80 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <ax-3T4S_yZ1cfld9@google.com>
+In-Reply-To: <AS2PR08MB97864AE538CB541EA839D458F7572@AS2PR08MB9786.eurprd08.prod.outlook.com>
 
-On Mon, Dec 14, 2026 at 09:30:55AM +0000, Vincent Donnefort wrote:
-> On Mon, Dec 14, 2026 at 07:54:13AM +0000, Fuad Tabba wrote:
-> > On Fri, 11 Dec 2026 at 22:24, Will Deacon <will@kernel.org> wrote:
-> > >
-> > > On Thu, Dec 10, 2026 at 09:09:18AM +0000, Vincent Donnefort wrote:
-> > > > On Wed, Dec 09, 2026 at 08:26:12AM +0000, Fuad Tabba wrote:
-> > > > > KVM resolves a protected VM's stage-2 fault by taking a long-term pin
-> > > > > on the page and donating it to the guest. For a page in CMA or
-> > > > > ZONE_MOVABLE, GUP pins it, finds that it has to migrate the folio, and
-> > > > > drops the pin to do so. However, if another vCPU's pin_user_pages()
-> > > > > holds its pin on the same folio, the migration fails and
-> > > > > pin_user_pages() returns -ENOMEM to the vCPU that was migrating it.
-> > > > > That vCPU's KVM_RUN then fails.
-> > > > >
-> > > > > Rather than return to the guest to take the fault again, which would
-> > > > > repeat for as long as something else holds a reference to the page,
-> > > > > retry the call once under the mmap write lock. Other vCPUs make the call
-> > > > > under the mmap read lock, so they are kept out of pin_user_pages()
-> > > > > during the retry. A second -ENOMEM fails KVM_RUN as before.
-> > > >
-> > > > It feels like we might as well take the write lock directly? The hypervisor
-> > > > abort path is serialized anyway.
-> > >
-> > > Is it? It really shouldn't be, so I'd rather fix that than make it worse.
-> > > Which serialisation are you referring to?
-> 
->   mmu_lock
->     host_lock_component
->        guest_lock_component
-> 
-> That's why I am not sure the read_lock before really changes anything.
+On Mon, Dec 07, 2026 at 09:57:35AM +0000, Justin He wrote:
+>
+>
+> > -----Original Message-----
+> [...]
+> > > I agree, the split between kvm_running_vcpu and __hyp_running_vcpu on
+> > > VHE isn't graceful. I couldn't find a cleaner option either without
+> > > changing the generic KVM_PRE_FAULT_MEMORY path or breaking userspace
+> > > setup ordering - as you noted, finalizing early can fail and would
+> > > also block configuring ID regs, vGIC, PMU, or SVE after pre-faulting
+> > > and before the first KVM_RUN.
+> >
+> > On the other hand, we have a unique opportunity to avoid the papering
+> > over the issue:
+> >
+> > - pre-faulting is brand new, and we can still break in as much as we
+> >   want (we can even take as long as we want to fix it if I disable it
+> >   upstream right now)
+> >
+> > - injecting an event is not something that makes sense much sense
+> >   without having the state configured. Even if an SError can be
+> >   injected in the non-NV case, an SEA absolutely depends on having
+> >   VBAR and such configured.
+> >
+> > Given that, pre-faulting and event injection before having defined the
+> > state is pretty stupid. So I'd really like to explore what it takes to
+> > get these two suckers to do an early init rather than making
+> > everything else even more fragile.
+> >
+> Agreed. Performing the one-time initialization before vcpu_load() in both
+> ioctls avoids partial loading altogether. It also ensures that
+> KVM_SET_VCPU_EVENTS evaluates exception routing against properly
+> initialized state.
 
-Sorry, I thought you were saying that the whole vcpu-exit-to-host path
-was serialised. The host/guest lock above are only taken when we actually
-call back into EL2 to install the new mapping, right? For the concurrent
-faulting case we're talking about here, I think the mappings tree should
-avoid that, so it's really just the mmu_lock that is the pain and I'd
-rather not make it worse.
+OK so I see that this is something of a mess then, right now, ugh. Thanks
+for looking into this.
 
-Will
+So kvm_arch_pre_fault_allowed() already checks kvm_vcpu_initialized() and
+kvm_arch_vcpu_run_pid_change() (which establishes state that we need) runs
+afterwards at first KVM_RUN.
+
+I remember (I think, maybe :P) looking at this when working on the series -
+the concern was that if we do perform the initialisation there on
+pre-fault, that could be out of order for the user who maybe wants to setup
+other stuff (register settings, etc.) _after_ a pre-fault.
+
+OTOH - Marc, am I understanding you correctly that you think that'd be a
+silly thing for the user to do anyway, so it makes sense to do this
+regardless?
+
+I think you'd definitely need to update the documentation to explain that's
+what's happening (in the KVM_PRE_FAULT_MEMORY section of
+Documentation/virt/kvm/api.rst).
+
+I agree that injecting a fault _then_ wanting to change how the VM is
+configured is a pretty braindead thing to try... :)
+
+But for KVM_SET_VCPU_EVENTS, isn't doing something similar there quite
+dangerous? VMMs are presumably running that whenever, and locking the
+configuration at that point could therefore be problematic?
+
+>
+> I'll rework the series along these lines, separating the one-time
+> initialization tracking from vcpu->pid, and send v4 after testing.
+
+Thanks!
+
+>
+> ___
+> Best Regards,
+> Jia He (Justin)
+>
+
+--
+Cheers, Lorenzo
