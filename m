@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797275832;
-	b=wFGaoaBrpxUVHtYS+W3d8zLks5IRg/qw7MNB26ti9lDEnCGGTE6wRUBga+avJY39Y+U8
-	 nEh4k/yXbh8y8oiC+CD3rdl0mcef5hxOzvsQQeRkLoop/xK0cncItIKP1pvsKfjt1mhiH
-	 bM2EBsP+w24xDca7njeCIfe0DGNaXBbI4RadW5DblPGdsSZInt6ReEiH0/LgzjdnfAk7c
-	 3b2d424HRfuRog+Iyyxj5fDR3IUz+DsxMTnYxWnffd0T32u3ks0Z8WbdOCkdv/o6Gf5l/
-	 dzmleiAvdTMgCX342MjYGX1zEsM9+orJBkNHS9TvptpCBuE12YYM7kYbPea9DMYocYw==
+	t=1797276242;
+	b=GOzAlQkdgbMUjL1wBdQPGytfi/HFFbReNzG6huCLE9ioJ+FttOqDlJ9UBKpxiBYEfr6j
+	 xBk8LRdCe0fLZwZcVjNKygmnWov/E/t0Bw9X6ADBQNhMvLDfQ2uOo74u59D1NMHFxsCik
+	 KpAW/MyRjKFvxCN/+dk0iJLSRZ/9HAZUr01xtLj/JaODsJ7EdEtsDVkhNO2G8HM3CSleG
+	 BHby0Kh8E9Vd1mmrmrcid4CDfziPJGx/Nylxjjk9AvSFt+KB4lZFiQydd01/trHCwSW9+
+	 xnB0gmlZFmRyj+2TxYwK0dWGaKurs9VoMQcNJwzIG0HROMIfmGHH79k07sZf/kbLLDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797275832;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797276242;
 	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
 	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
 	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
 	 X-SA-Exim-Scanned;
-	bh=W4ePoOjDK9k8s8APUTmOO7+Y96hYfJFXaZL7ncnyzKg=;
-	b=HRS5Zh6xvX4O9N9IQ+9g5bmXZ4gIKCgDj44dvxht0vDbJX9LlzoN3bB+OTzzUWiwdFF/
-	 OW5+jlOLIISSr2ZFMgm6Zf0RekRZThnFDvmDMUo3sj86Gku9u/q95PLpT0k+FOkeISVrP
-	 PrRJ/wbLaIdEFFLuDhdChri+6zomZ6nfjjIYcw9BrQTEnNIE/Ps8kZkzgFU3jh4lorvrz
-	 KONdF346gwB5Zbm7/HN2eR2IYowJEEo3oLTIBDOLoJaEt94cDmlD1uDCVCJABR5xhgAt/
-	 R3PBxd38jseyDcjuO8Bc6FSDYj3Js58VPgmjV1WWpmg/ZXvOPmL2nydk9QKMTN6iC9Q==
+	bh=cGYSfVVcJcCSOaCEvonGxmiJfyIAfWc0noSg1bIJgxQ=;
+	b=cQJ/LGiYfv3glQ6Tndulzodkxtw8Qf/2eIpPctAJC/VnlBbow6nqo3tSk5q/ONwM/RAg
+	 oMWQHW3y/gkjcxi4u15ICHxXENX9T21oiNPUKWMScfWlsEGBxT7BjM9WirHAJoM4QChTE
+	 Hgrscwf3ag28edK/9rszZL0vjswdKn2djx9yVjYpFLsyjcnz8KBGB+nmeygPDvLRtmdFo
+	 1K3p3IyUXieMpB25zdeU/sXXeqrQOXwez2pHzvrVp2ar7kJtphrk/Fh4JZCDmc61SYUvC
+	 bpqAAeyp3rcyRKifeiwCA18Ei3K4Y3Tsk+5u0zOcBc1q5wkrGd01x8qDpah7fbxT9/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PB9Z9bhV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ba1gv77h;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4798B606A31D;
-	Mon, 14 Dec 2026 19:17:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5B53606A31D;
+	Mon, 14 Dec 2026 19:24:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PB9Z9bhV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC99E1F01566;
-	Mon, 14 Dec 2026 19:17:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ba1gv77h
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 77ED31F00936;
+	Mon, 14 Dec 2026 19:24:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797275831;
-	bh=W4ePoOjDK9k8s8APUTmOO7+Y96hYfJFXaZL7ncnyzKg=;
+	s=k20260515; t=1797276242;
+	bh=cGYSfVVcJcCSOaCEvonGxmiJfyIAfWc0noSg1bIJgxQ=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=PB9Z9bhVD0K+GMFLeloeS+KZsV+58Wft+NfZGuti05DyO+sLubsWzft/uqbyXO6Hv
-	 PG+esOsdgO+35DrYr8iroJjm4ReGXPVoro3FZ9zqrYZILCIaETzcD1TwBfae5uXmT2
-	 Us9SzUWGuuhqROx1CJZw7uEtTsy91H2MYEL2YIfFOkb3RX8+OOrIZ6cedAjBPKJNa4
-	 hzQasI9XljQl/QJVRSkRMdNQPVMoMslPe6RSWdDUbdIY34sZIun3ABjC4L+cT12pjV
-	 vdoJYMqw5a1vvAF8uSrBIqMK62wta4rivK182Vb9/hrpTDxW63jpD4J4/Lo7sdqO31
-	 3qZwtObVhvyVQ==
+	b=Ba1gv77hCgvgwc9uCi3Z7VOBhaXI/mjg8jdLB0tvEEkeAWdlynsfghaZFXn1ARGAV
+	 Y+R74OOCqKQKQ0+HCUe5M0Zk+4iSWqXv/+N894vEgrEA9JMX/iHMZjFXW6cv558EH3
+	 NbO9TOYzen4mxJdGLQ7cL1VPp3Ao/tkMElwYo2yqq1Hk5/feezD8xd0BQKQb0JY3Pg
+	 i4Fe9OZMDpkIY/KEap9nQibbeJhlgcpD3Bp11WUNSm/6BlrlgCN/kdU0K5CNVq1xfR
+	 gP67SuJzPrXpoEIqvBUkkWtbjpp6tEw3n3dr5fEZgFJZBbStDMDvmEZGfQd8Omme/p
+	 hze1s38AyaX2A==
 Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
 	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.98.2)
 	(envelope-from <maz@kernel.org>)
-	id 1xdBXp-0000000BMMA-33sX;
-	Mon, 14 Dec 2026 19:17:09 +0000
-Date: Mon, 14 Dec 2026 19:17:09 +0000
-Message-ID: <86fqvzvfii.wl-maz@kernel.org>
+	id 1xdBeS-0000000BMR7-2QKd;
+	Mon, 14 Dec 2026 19:24:00 +0000
+Date: Mon, 14 Dec 2026 19:24:00 +0000
+Message-ID: <86ecbjvf73.wl-maz@kernel.org>
 From: Marc Zyngier <maz@kernel.org>
 To: Justin He <Justin.He@arm.com>
 Cc: Oliver Upton <oupton@kernel.org>,
@@ -73,12 +73,12 @@ Cc: Oliver Upton <oupton@kernel.org>,
 	<linux-kernel@vger.kernel.org>,
 	"linux-rt-devel@lists.linux.dev"
 	<linux-rt-devel@lists.linux.dev>
-Subject: Re: [PATCH v3 1/3] KVM: arm64: Give the host timer interrupts a separate lockdep class
-In-Reply-To: <AS2PR08MB9786959E3B6B9B8D24187B4FF7502@AS2PR08MB9786.eurprd08.prod.outlook.com>
+Subject: Re: [PATCH v3 2/3] KVM: arm64: gic-v5: Leave WFI on an IRS reload request
+In-Reply-To: <AS2PR08MB9786F4DD05C54129615C33EDF7502@AS2PR08MB9786.eurprd08.prod.outlook.com>
 References: <20261213100043.741587-1-justin.he@arm.com>
-	<20261213100043.741587-2-justin.he@arm.com>
-	<878q1tnqd1.wl-maz@kernel.org>
-	<AS2PR08MB9786959E3B6B9B8D24187B4FF7502@AS2PR08MB9786.eurprd08.prod.outlook.com>
+	<20261213100043.741587-3-justin.he@arm.com>
+	<877bhdnq6n.wl-maz@kernel.org>
+	<AS2PR08MB9786F4DD05C54129615C33EDF7502@AS2PR08MB9786.eurprd08.prod.outlook.com>
 User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
  FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
  (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
@@ -97,7 +97,7 @@ X-SA-Exim-Rcpt-To: Justin.He@arm.com, oupton@kernel.org, nd@arm.com, Sascha.Bisc
 X-SA-Exim-Mail-From: maz@kernel.org
 X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-On Mon, 14 Dec 2026 03:20:21 +0000,
+On Mon, 14 Dec 2026 04:15:23 +0000,
 Justin He <Justin.He@arm.com> wrote:
 > 
 > Hi Marc,
@@ -105,67 +105,65 @@ Justin He <Justin.He@arm.com> wrote:
 > > -----Original Message-----
 > > From: Marc Zyngier <maz@kernel.org>
 > [...]
-> > > For a GICv5 guest, kvm_timer_vcpu_put() takes the host timer IRQ's
-> > > descriptor lock under the runqueue lock. The descriptor shares a lockdep
-> > > class with device IRQs. An affinity change on a bnxt IRQ can queue
-> > 
-> > What is a "bnxt IRQ"?
-> > 
-> 
-> I used the Broadcom bnxt driver as an example because it registers
-> an IRQ affinity notifier. In my reproducer, I registered a notifier
-> on a UART IRQ.
-
-Which reproducer? I can't see any. If this is something that can be
-triggered easily, please share such reproducer.
-
-> 
-> > > notifier work under its descriptor lock, closing this cycle in lockdep:
+> > > diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
+> > > index a148e80d0aef..6b5587330ae7 100644
+> > > --- a/arch/arm64/kvm/arm.c
+> > > +++ b/arch/arm64/kvm/arm.c
+> > > @@ -966,6 +966,10 @@ int kvm_arch_vcpu_runnable(struct kvm_vcpu *v)
+> > >  {
+> > >  	bool irq_lines = *vcpu_hcr(v) & (HCR_EL2_VI | HCR_EL2_VF |
+> > HCR_EL2_VSE);
 > > >
-> > >   rq->__lock -> desc->lock -> pool->lock -> p->pi_lock -> rq->__lock
-> > >
-> > > The timer PPIs have fixed affinity and no IRQ thread to wake. Give them
-> > > their own lockdep class in kvm_irq_init().
+> > > +	/* Leave WFI to reload the vPE after an IRS enable change. */
+> > > +	if (vcpu_get_flag(v, IN_WFI) &&
+> > kvm_test_request(KVM_REQ_RELOAD_GICv5, v))
+> > > +		return vcpu_can_run(v);
+> > > +
+> > >  	irq_lines |= (!irqchip_in_kernel(v->kvm) &&
+> > >  		      (kvm_timer_should_notify_user(v) ||
+> > >  		       kvm_pmu_should_notify_user(v)));
 > > 
-> > Honestly, this commit message makes no sense. What is the relationship
-> > between taking the PPI desc_lock to clear the active state and some
-> > random device IRQ changing affinity? 
-> 
-> On sched-out, KVM takes the timer PPI's desc->lock while holding
-> rq->__lock. When the UART IRQ changes affinity, the IRQ core queues
-> notifier work while holding the UART IRQ's desc->lock. Queuing the
-> work can wake a worker and take p->pi_lock.
-
-Again: how are the two related? Why is the pi_lock problematic here?
-
-> 
-> The two descriptor locks share the same class (irq_desc_lock_class).
-> So lockdep combines the two paths and sees a cycle through
-> p->pi_lock back to rq->__lock. The timer PPI has fixed affinity,
-> so it can't trigger that notifier.
-> 
-> > Why is it something that needs to
-> > change in the KVM subsystem? Why aren't other GIC implementations
-> > affected?
+> > Why is that specific to GICv5? GICv4 has a similar behaviour, and yet
+> > doesn't seem to require this stuff. Or does it?
 > > 
 > 
-> Only the GICv5 path clears the host timer PPIs' active state in
-> kvm_timer_vcpu_put(). At that point the scheduler still holds
-> rq->__lock. On earlier GICs, KVM updates the active state on
-> sched-in, after finish_lock_switch() drops rq->__lock.
+> > Why is that specific to GICv5? GICv4 has a similar behaviour, and yet
+> > doesn't seem to require this stuff. Or does it?
+> 
+> GICv4.1 needs this too. I reproduced it on a GICv4.1 host with
+> WFI trapping forced and halt_poll_ns=0. A Group 1 vSGI failed to
+> wake the target vCPU in all 10 runs.
+> 
+> The target enters WFI with VGrp1En clear. Another vCPU enables
+> Group 1 and wakes the target thread. But vgic_v4_load() returns
+> early while IN_WFI is set. The thread can go back to sleep with
+> KVM_REQ_RELOAD_GICv4 still pending.
 
-Why can't GICv5 be moved to the exact same model?
+This write-up makes no sense. VGrp1En is a host concept, which means
+that the guest doesn't know about that. Please describe the guest
+behaviour, map that onto the host expected and actual behaviours, and
+let's work out how we move from one to the other.
+
+But so far, you are just dumping AI gunk in your emails, and that's
+not acceptable.
 
 > 
-> KVM already knows which PPIs it uses for the timers. Giving them
-> a separate lock class in kvm_irq_init() leaves all other per-CPU
-> IRQs alone.
+> We do request a doorbell on GICv4.1. But the GIC may use the group
+> enables from the last time the vPE was scheduled (IHI 0069H.b,
+> section 8.5.2). If it does, it still sees VGrp1En clear and may
+> skip the default doorbell for the vSGI.
+> 
+> On GICv5, vgic_v5_put() doesn't request a doorbell at all if the
+> IRS is disabled.
+> 
+> I'll handle both reload requests in v4. I'll also fix the race on
+> v->arch.sflags that Sashiko pointed out.
 
-To me, this looks like papering over a more fundamental problem. What
-if we have interrupts that are not PPIs that need affinity update,
-such as (oh wait!) the doorbells?
+No.
 
-Thanks,
+Please stop responding to sashiko, and fix the issue at hand. Please
+stop posting patches until we have come to an agreed solution. This
+trend of just sending a new series every day has to stop *now*.
 
 	M.
 
