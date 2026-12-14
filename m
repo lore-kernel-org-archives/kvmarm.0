@@ -1,82 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797279264;
-	b=lF6npB/XPBQlusCyAOJrQI+SeivCXYLTL6YGEC8BZDsPBZPw5hHmmvUpQZDH8qfri4aI
-	 k3Y9pAlBJffx7YyZ86+kLjlYs8ujqY++AWzZdygP0yMtoyYF24gacbnPdo+oCnQZVVcA4
-	 iszGN4QR07NXyjsQ6IknuzHGReb3G40ttBE/G01UMngn81x5049NRcCHqMt7LWDjhSNIZ
-	 oWkc6/r809bsFaJpJD7TBR5MFQpso4wIwVjodAFnwbSz4nrNx32aEknBrCAOnbfxqL2JT
-	 Uq4U+cRoJgd/ihkZtHJwNYvjCoJGqtuHmlHKAZj/VIYQwlrLViKl0OaxQKc/lV8uzFw==
+	t=1797290239;
+	b=g0c5+OUKZk9B5TimdFTAfP/9W52VxkpSPogaCCUVShWWSrK3txeDcuRNjzri8Je7vI1A
+	 liUBC9vy28X3LgAw6bu8bvP0lrrzB/1pY0BjUbQm9cF4BwU4qB3A1ZHFnv5qgN4Tw935H
+	 3FSJ2KRcW1HaiPLVvWrMToXo+w5um5HSV7LGmIuNs0L0I7gpygKOBEdJXoDXDBVv5HyKv
+	 Szr0iRmj69x1Tkj8p95WK2+KyxG2eI+Njo0win6OECHoTWpVPYQgKFxgp4+XBtZBDVQzP
+	 gq6275cFEy2zm5KcGAWITTwmxMn38sYXe86Nf6QzpcFHdZY1TUfgvcQYqBY661c4Kqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797279264;
-	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
-	 X-SA-Exim-Scanned;
-	bh=4JNv/fc1ZDrAmufg5wzgleXcODEt0el1He0fuaYnrJ8=;
-	b=cenUoNdCRqXc6g08ch7Ul+ITNUmY48kw6rc5mTOCA8UV0ITaIgPtropSt0lyJ3pM5c04
-	 RJhEn8iZU/+drayHs2SCifJ2padjBs/lYW8qnrS6iZxnRIdohOQHcQWUDlPV1WPCbBw7G
-	 rNDKdFH4l+JW1nV0axWOUyC0pILC2BkLBLOzojACtN4qCAfDRHNsoDWZgrOkkE89gZ/Tk
-	 9D6s1rtXExuq4ep7m9uulSaHzpOiuVe2s15Xo3XJvneICN9a/GHwfmQqiChHATV8cV/Uc
-	 ToEn3wX/yqGA/KXTTEdrZC5thkkgCtGkVG9CnIn9T0tbHLXRHyeiK/Ybfz5brZlk3Lg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797290239;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=XCW5yfjHjkqqh/PZ6Od6oWXiSWWb5Wg/Q/vafxowDuQ=;
+	b=cEfP8k9xZzQp7tl6C9uts8sx7TjF6lcuGttF2ui699SCmEpwjhvERdzImq6+9TxoxW24
+	 Q2zB+sQ38X7KY4lWglknHfx/TtFo4daEgrpZa69Te9FHNP6o3f1jOxn3YshRLi0zXKwh6
+	 wDpfLBZlTuPZ6B7Dha4HtXQgiCJxNm97G/JAF5Zqwg/q3Hbgq0qrlUKkoHwT28GSDgsK9
+	 hAR0UoenS/wIjfdbyo8l7zMKUiFKrK0M3ewGvq6nooaAIzNXhaz/4dkgPRyBMAyTO//pn
+	 3zHoXnwEN0laO5Lppy4nJt840IR2nZf83FuVT9uix5dIpiEKaTb5KNGvNz5u/zT41mA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DgBvn7vo;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=qH8D3qRq;
+	arc=none smtp.remote-ip=209.85.161.70
+Received: from mail-oo1-f70.google.com (mail-oo1-f70.google.com [209.85.161.70])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3FA6606A31D;
-	Mon, 14 Dec 2026 20:14:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C54B4606A321
+	for <kvmarm@lists.linux.dev>; Mon, 14 Dec 2026 23:17:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C54B4606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DgBvn7vo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A9421F00936;
-	Mon, 14 Dec 2026 20:14:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797279264;
-	bh=4JNv/fc1ZDrAmufg5wzgleXcODEt0el1He0fuaYnrJ8=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=DgBvn7vo2T/tGEPrm4bEr3pJUGeVa7H5eq71QjqzHDWecj4xQhNLZrGhzlOZInRi2
-	 F4prs5lC/Y2UyauJytKtrkyW18hc+Gi3CBEEK0Qf405piBTPfgTHZzFfjzlQcjPPV9
-	 51j2q6vJXwcecCb+UG98WVPoZywO4lr+xfBdu7bdVcAsV0pMqdw2iQURS72LVBMzDa
-	 w/YzHqTrkQQ7o+AL71LocLzKIcrqij1bOqbWsC/EYgcOyqz232XVb80a74YAnxTDKm
-	 IEfhmNJ2Gb3NjYpDywqEmmSWsPYkgPcRw7mJ69qSQdi63IStNSfvGxPbwAfbkO7GCA
-	 nKALR8iFkJLCQ==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=lobster-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xdCRC-0000000BNTb-2go2;
-	Mon, 14 Dec 2026 20:14:22 +0000
-Date: Mon, 14 Dec 2026 20:18:18 +0000
-Message-ID: <875wwvobud.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: Oliver Upton <oupton@kernel.org>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Christoffer Dall <christoffer.dall@linaro.org>,
-	Jintack Lim <jintack.lim@linaro.org>,
-	Leonardo Bras <leo.bras@arm.com>,
-	Wei-Lin Chang <weilin.chang@arm.com>,
-	Yanan Wang <wangyanan55@huawei.com>,
-	linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Usama Arif <usama.arif@linux.dev>,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2] KVM: arm64: Unconditionally top up the mmu memcache on user fault
-In-Reply-To: <ax_5V6wh9zQuTesm@gremlin>
-References: <20261203-fix-nv-cache-topup-v2-1-afc8fc1f87a2@kernel.org>
-	<ax_5V6wh9zQuTesm@gremlin>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=qH8D3qRq
+Received: by mail-oo1-f70.google.com with SMTP id 006d021491bc7-71b16de75bbso170244eaf.2
+        for <kvmarm@lists.linux.dev>; Mon, 14 Dec 2026 15:17:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797290238; x=1797895038; darn=lists.linux.dev;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=XCW5yfjHjkqqh/PZ6Od6oWXiSWWb5Wg/Q/vafxowDuQ=;
+        b=qH8D3qRqf0TF3mqKkSUENbox7BCjNAfFKxavcsfDmhWwDellqkbgWokISTRHfjD/0l
+         cpBVNTQcd+PdPTOM658xpStxSp9woXnaigsjCBvdT6wGzZf9/s+P14kPkgEnfSZtCpOD
+         FXTSmnTmXPv9fmaUkOSG/18xQYVgDK6/xtr+WpCLwq4nYvLHgQHwYTw6Mvhn2DxJmnOJ
+         fUE5aU+RQue1QDAvSC0VHi0NDSIA+D/VR0DQ6wxCYmLW0XXY4LlVNgK5uO0XhbyDH8YC
+         8QW2WzhriUhGCDhTIa2NoJE4hd2KdYZLOQgFhDRQJrUIcXmKpVposaYv99azQXetOreg
+         jwAA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797290238; x=1797895038;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=XCW5yfjHjkqqh/PZ6Od6oWXiSWWb5Wg/Q/vafxowDuQ=;
+        b=YLbWmcgLuJDszOK9FE+fL0IhssjuvH0wtI5S0iQV9hW7Q6OZbUK0rbPMY5vIwfqYP6
+         OF87EQSL2jpaFq3PvR93lwHsz1zPX8MvLSajpFMx27jk32IEY+xCh7LlFcxFYn8uZs9J
+         Squr7iWyoH/Pv0S0Giv3aBMmQ0fbmtXa6wOTId8Vc6RlB+Dftr4sKsIYnrY9kJFnW6XL
+         fTKexHmLViQfx6IxKx2okY4nT5cjJxWrBtbZYtozywwgpVmZrz6kXuF/UMMKWduSq4lf
+         RvrSnLUAaGrx+AnRJvuTs1I4ClbSUZ5Ln0iWQHmXIolq8q2eSotgg9IF+dF7fZo5kvBR
+         LNTw==
+X-Forwarded-Encrypted: i=1; AL+hErH2lE0qGMabfAnf2MedhRnT+bYvPsjcnDdXwbtSFwN4hPp7nJrkohj8Qfs6NvrZNENa7heJnfU=@lists.linux.dev
+X-Gm-Message-State: APuU4Z/F/MFuQP9qJnK7geScub/0gKRgC0uHRS2Vd/nHFm31Bl6VW42g
+	cDPIuczIqyXdI8d7uCV6IPcaDeF6AOt/6D2ApHbE9yeEt+2DhHg7hZxyh9VYLMkbVBFJ3fkvHzC
+	jEOBjdCb9XD45iWaGDGXu/pJX/A==
+X-Received: from jabha51.prod.google.com ([2002:a05:6638:6bb3:b0:624:483d:4bf1])
+ (user=coltonlewis job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6820:e00f:b0:71a:f0b8:5dc7 with SMTP id 006d021491bc7-71df9e9ac26mr208358eaf.8.1797290237426;
+ Mon, 14 Dec 2026 15:17:17 -0800 (PST)
+Date: Mon, 14 Dec 2026 23:17:16 +0000
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -85,28 +75,91 @@ List-Subscribe: <mailto:kvmarm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: ljs@kernel.org, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, christoffer.dall@linaro.org, jintack.lim@linaro.org, leo.bras@arm.com, weilin.chang@arm.com, wangyanan55@huawei.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, linux-kernel@vger.kernel.org, usama.arif@linux.dev, stable@vger.kernel.org
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261214231716.2552730-1-coltonlewis@google.com>
+Subject: [PATCH] KVM: arm64: nv: Use FEAT_PAuth2 XOR semantics in kvm_auth_eretax()
+From: Colton Lewis <coltonlewis@google.com>
+To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>
+Cc: Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
+	Steffen Eiden <seiden@linux.ibm.com>, Suzuki K Poulose <suzuki.poulose@arm.com>, 
+	Zenghui Yu <yuzenghui@huawei.com>, Catalin Marinas <catalin.marinas@arm.com>, 
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, kvmarm@lists.linux.dev, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	Colton Lewis <coltonlewis@google.com>, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Mon, 14 Dec 2026 14:39:11 +0000,
-"Lorenzo Stoakes (ARM)" <ljs@kernel.org> wrote:
-> 
-> A gentle ping on this one! :)
-> 
-> There's an existing bug fixed here (and no measurable cost), and Usama's
-> patch [0] relies on this (it happens to make the bug that this fixes far
-> easier to hit).
+With FEAT_PAuth2, pointer authentication signs and authenticates
+pointers by XORing the PAC into the upper bits rather than replacing
+them. For kernel addresses (bit 55 == 1), a valid signed pointer has
+the bitwise inverse of the PAC in the masked bits, while a canonical
+address has all ones.
 
-Please see [1], and specially the last paragraph. I mean every single
-word of it.
+kvm_auth_eretax() checks (pac & mask) == (ptr & mask) unconditionally
+before checking for FEAT_PAuth2. On FEAT_PAuth2 hosts, this rejects
+legitimate kernel ERETAA/ERETAB returns with an authentication failure
+and accepts a forged bitwise-inverted PAC.
 
-	M.
+When kvm_has_pauth(vcpu->kvm, PAuth2) is true, compute
+*elr = ptr ^ (pac & mask) and succeed only if the result matches the
+canonical address cptr.
 
-[1] https://lore.kernel.org/r/20261211135514.2777344-1-maz@kernel.org
+Fixes: 6ccc971ee2c6 ("KVM: arm64: nv: Add emulation for ERETAx instructions")
+Cc: stable@vger.kernel.org
+Signed-off-by: Colton Lewis <coltonlewis@google.com>
+---
+Tool-generated content:
+- Initial bug discovery: automated LLM-assisted audit of arm64 nested
+  virtualization code.
+- Patch, commit message, and QEMU verification test drafted with Gemini.
 
+Testing:
+- Verified under QEMU 11.1.3 TCG (arm64 VHE+NV2, FEAT_PAuth2/FPACCOMBINE,
+  CONFIG_PROVE_LOCKING=y, kvm-arm.mode=nested) with KVM selftests
+  (hello_el2, nv_vncr_abort, at) and a targeted ERETAA/ERETAB test
+  covering valid and forged inverted PACs on bit55=1, bit55=0, TBI1=1
+  tagged VAs, and VHE vEL2->vEL2 fast path. Fix not yet tested on
+  bare-metal arm64 hardware.
+
+ arch/arm64/kvm/pauth.c | 17 +++++++----------
+ 1 file changed, 7 insertions(+), 10 deletions(-)
+
+diff --git a/arch/arm64/kvm/pauth.c b/arch/arm64/kvm/pauth.c
+index bb6c42e780583..299f44deaab12 100644
+--- a/arch/arm64/kvm/pauth.c
++++ b/arch/arm64/kvm/pauth.c
+@@ -182,6 +182,11 @@ bool kvm_auth_eretax(struct kvm_vcpu *vcpu, u64 *elr)
+ 
+ 	pac = compute_pac(vcpu, cptr, ikey);
+ 
++	if (kvm_has_pauth(vcpu->kvm, PAuth2)) {
++		*elr = ptr ^ (pac & mask);
++		return *elr == cptr;
++	}
++
+ 	/*
+ 	 * Slightly deviate from the pseudocode: if we have a PAC
+ 	 * match with the signed pointer, then it must be good.
+@@ -192,15 +197,7 @@ bool kvm_auth_eretax(struct kvm_vcpu *vcpu, u64 *elr)
+ 		return true;
+ 	}
+ 
+-	/*
+-	 * Authentication failed, corrupt the canonical address if
+-	 * PAuth2 isn't implemented, or some XORing if it is.
+-	 */
+-	if (!kvm_has_pauth(vcpu->kvm, PAuth2))
+-		cptr = corrupt_addr(vcpu, cptr);
+-	else
+-		cptr = ptr ^ (pac & mask);
+-
+-	*elr = cptr;
++	/* Authentication failed, corrupt the canonical address. */
++	*elr = corrupt_addr(vcpu, cptr);
+ 	return false;
+ }
+
+base-commit: 7cf596e390fba9539a7473e2e2caaf35a1c1cfcc
 -- 
-Jazz isn't dead. It just smells funny.
+2.56.1.987.g2ec0ab4260-goog
+
