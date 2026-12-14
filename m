@@ -1,84 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797276242;
-	b=GOzAlQkdgbMUjL1wBdQPGytfi/HFFbReNzG6huCLE9ioJ+FttOqDlJ9UBKpxiBYEfr6j
-	 xBk8LRdCe0fLZwZcVjNKygmnWov/E/t0Bw9X6ADBQNhMvLDfQ2uOo74u59D1NMHFxsCik
-	 KpAW/MyRjKFvxCN/+dk0iJLSRZ/9HAZUr01xtLj/JaODsJ7EdEtsDVkhNO2G8HM3CSleG
-	 BHby0Kh8E9Vd1mmrmrcid4CDfziPJGx/Nylxjjk9AvSFt+KB4lZFiQydd01/trHCwSW9+
-	 xnB0gmlZFmRyj+2TxYwK0dWGaKurs9VoMQcNJwzIG0HROMIfmGHH79k07sZf/kbLLDg==
+	t=1797279264;
+	b=lF6npB/XPBQlusCyAOJrQI+SeivCXYLTL6YGEC8BZDsPBZPw5hHmmvUpQZDH8qfri4aI
+	 k3Y9pAlBJffx7YyZ86+kLjlYs8ujqY++AWzZdygP0yMtoyYF24gacbnPdo+oCnQZVVcA4
+	 iszGN4QR07NXyjsQ6IknuzHGReb3G40ttBE/G01UMngn81x5049NRcCHqMt7LWDjhSNIZ
+	 oWkc6/r809bsFaJpJD7TBR5MFQpso4wIwVjodAFnwbSz4nrNx32aEknBrCAOnbfxqL2JT
+	 Uq4U+cRoJgd/ihkZtHJwNYvjCoJGqtuHmlHKAZj/VIYQwlrLViKl0OaxQKc/lV8uzFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797276242;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797279264;
 	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
 	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
 	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
 	 X-SA-Exim-Scanned;
-	bh=cGYSfVVcJcCSOaCEvonGxmiJfyIAfWc0noSg1bIJgxQ=;
-	b=cQJ/LGiYfv3glQ6Tndulzodkxtw8Qf/2eIpPctAJC/VnlBbow6nqo3tSk5q/ONwM/RAg
-	 oMWQHW3y/gkjcxi4u15ICHxXENX9T21oiNPUKWMScfWlsEGBxT7BjM9WirHAJoM4QChTE
-	 Hgrscwf3ag28edK/9rszZL0vjswdKn2djx9yVjYpFLsyjcnz8KBGB+nmeygPDvLRtmdFo
-	 1K3p3IyUXieMpB25zdeU/sXXeqrQOXwez2pHzvrVp2ar7kJtphrk/Fh4JZCDmc61SYUvC
-	 bpqAAeyp3rcyRKifeiwCA18Ei3K4Y3Tsk+5u0zOcBc1q5wkrGd01x8qDpah7fbxT9/Q==
+	bh=4JNv/fc1ZDrAmufg5wzgleXcODEt0el1He0fuaYnrJ8=;
+	b=cenUoNdCRqXc6g08ch7Ul+ITNUmY48kw6rc5mTOCA8UV0ITaIgPtropSt0lyJ3pM5c04
+	 RJhEn8iZU/+drayHs2SCifJ2padjBs/lYW8qnrS6iZxnRIdohOQHcQWUDlPV1WPCbBw7G
+	 rNDKdFH4l+JW1nV0axWOUyC0pILC2BkLBLOzojACtN4qCAfDRHNsoDWZgrOkkE89gZ/Tk
+	 9D6s1rtXExuq4ep7m9uulSaHzpOiuVe2s15Xo3XJvneICN9a/GHwfmQqiChHATV8cV/Uc
+	 ToEn3wX/yqGA/KXTTEdrZC5thkkgCtGkVG9CnIn9T0tbHLXRHyeiK/Ybfz5brZlk3Lg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ba1gv77h;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DgBvn7vo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5B53606A31D;
-	Mon, 14 Dec 2026 19:24:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3FA6606A31D;
+	Mon, 14 Dec 2026 20:14:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ba1gv77h
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 77ED31F00936;
-	Mon, 14 Dec 2026 19:24:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DgBvn7vo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A9421F00936;
+	Mon, 14 Dec 2026 20:14:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797276242;
-	bh=cGYSfVVcJcCSOaCEvonGxmiJfyIAfWc0noSg1bIJgxQ=;
+	s=k20260515; t=1797279264;
+	bh=4JNv/fc1ZDrAmufg5wzgleXcODEt0el1He0fuaYnrJ8=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Ba1gv77hCgvgwc9uCi3Z7VOBhaXI/mjg8jdLB0tvEEkeAWdlynsfghaZFXn1ARGAV
-	 Y+R74OOCqKQKQ0+HCUe5M0Zk+4iSWqXv/+N894vEgrEA9JMX/iHMZjFXW6cv558EH3
-	 NbO9TOYzen4mxJdGLQ7cL1VPp3Ao/tkMElwYo2yqq1Hk5/feezD8xd0BQKQb0JY3Pg
-	 i4Fe9OZMDpkIY/KEap9nQibbeJhlgcpD3Bp11WUNSm/6BlrlgCN/kdU0K5CNVq1xfR
-	 gP67SuJzPrXpoEIqvBUkkWtbjpp6tEw3n3dr5fEZgFJZBbStDMDvmEZGfQd8Omme/p
-	 hze1s38AyaX2A==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
+	b=DgBvn7vo2T/tGEPrm4bEr3pJUGeVa7H5eq71QjqzHDWecj4xQhNLZrGhzlOZInRi2
+	 F4prs5lC/Y2UyauJytKtrkyW18hc+Gi3CBEEK0Qf405piBTPfgTHZzFfjzlQcjPPV9
+	 51j2q6vJXwcecCb+UG98WVPoZywO4lr+xfBdu7bdVcAsV0pMqdw2iQURS72LVBMzDa
+	 w/YzHqTrkQQ7o+AL71LocLzKIcrqij1bOqbWsC/EYgcOyqz232XVb80a74YAnxTDKm
+	 IEfhmNJ2Gb3NjYpDywqEmmSWsPYkgPcRw7mJ69qSQdi63IStNSfvGxPbwAfbkO7GCA
+	 nKALR8iFkJLCQ==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=lobster-girl.misterjones.org)
 	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.98.2)
 	(envelope-from <maz@kernel.org>)
-	id 1xdBeS-0000000BMR7-2QKd;
-	Mon, 14 Dec 2026 19:24:00 +0000
-Date: Mon, 14 Dec 2026 19:24:00 +0000
-Message-ID: <86ecbjvf73.wl-maz@kernel.org>
+	id 1xdCRC-0000000BNTb-2go2;
+	Mon, 14 Dec 2026 20:14:22 +0000
+Date: Mon, 14 Dec 2026 20:18:18 +0000
+Message-ID: <875wwvobud.wl-maz@kernel.org>
 From: Marc Zyngier <maz@kernel.org>
-To: Justin He <Justin.He@arm.com>
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
 Cc: Oliver Upton <oupton@kernel.org>,
-	nd <nd@arm.com>,
-	Sascha Bischoff
-	<Sascha.Bischoff@arm.com>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Joey
- Gouly <Joey.Gouly@arm.com>,
-	Suzuki Poulose <Suzuki.Poulose@arm.com>,
-	Zenghui
- Yu <yuzenghui@huawei.com>,
 	Fuad Tabba <fuad.tabba@linux.dev>,
-	Steffen Eiden
-	<seiden@linux.ibm.com>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	"linux-arm-kernel@lists.infradead.org"
-	<linux-arm-kernel@lists.infradead.org>,
-	"kvmarm@lists.linux.dev"
-	<kvmarm@lists.linux.dev>,
-	"linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>,
-	"linux-rt-devel@lists.linux.dev"
-	<linux-rt-devel@lists.linux.dev>
-Subject: Re: [PATCH v3 2/3] KVM: arm64: gic-v5: Leave WFI on an IRS reload request
-In-Reply-To: <AS2PR08MB9786F4DD05C54129615C33EDF7502@AS2PR08MB9786.eurprd08.prod.outlook.com>
-References: <20261213100043.741587-1-justin.he@arm.com>
-	<20261213100043.741587-3-justin.he@arm.com>
-	<877bhdnq6n.wl-maz@kernel.org>
-	<AS2PR08MB9786F4DD05C54129615C33EDF7502@AS2PR08MB9786.eurprd08.prod.outlook.com>
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Christoffer Dall <christoffer.dall@linaro.org>,
+	Jintack Lim <jintack.lim@linaro.org>,
+	Leonardo Bras <leo.bras@arm.com>,
+	Wei-Lin Chang <weilin.chang@arm.com>,
+	Yanan Wang <wangyanan55@huawei.com>,
+	linux-arm-kernel@lists.infradead.org,
+	kvmarm@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Usama Arif <usama.arif@linux.dev>,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2] KVM: arm64: Unconditionally top up the mmu memcache on user fault
+In-Reply-To: <ax_5V6wh9zQuTesm@gremlin>
+References: <20261203-fix-nv-cache-topup-v2-1-afc8fc1f87a2@kernel.org>
+	<ax_5V6wh9zQuTesm@gremlin>
 User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
  FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
  (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
@@ -93,79 +88,25 @@ Precedence: list
 MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
 Content-Type: text/plain; charset=US-ASCII
 X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: Justin.He@arm.com, oupton@kernel.org, nd@arm.com, Sascha.Bischoff@arm.com, lpieralisi@kernel.org, Joey.Gouly@arm.com, Suzuki.Poulose@arm.com, yuzenghui@huawei.com, fuad.tabba@linux.dev, seiden@linux.ibm.com, bigeasy@linutronix.de, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev
+X-SA-Exim-Rcpt-To: ljs@kernel.org, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, christoffer.dall@linaro.org, jintack.lim@linaro.org, leo.bras@arm.com, weilin.chang@arm.com, wangyanan55@huawei.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, linux-kernel@vger.kernel.org, usama.arif@linux.dev, stable@vger.kernel.org
 X-SA-Exim-Mail-From: maz@kernel.org
 X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-On Mon, 14 Dec 2026 04:15:23 +0000,
-Justin He <Justin.He@arm.com> wrote:
+On Mon, 14 Dec 2026 14:39:11 +0000,
+"Lorenzo Stoakes (ARM)" <ljs@kernel.org> wrote:
 > 
-> Hi Marc,
+> A gentle ping on this one! :)
 > 
-> > -----Original Message-----
-> > From: Marc Zyngier <maz@kernel.org>
-> [...]
-> > > diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
-> > > index a148e80d0aef..6b5587330ae7 100644
-> > > --- a/arch/arm64/kvm/arm.c
-> > > +++ b/arch/arm64/kvm/arm.c
-> > > @@ -966,6 +966,10 @@ int kvm_arch_vcpu_runnable(struct kvm_vcpu *v)
-> > >  {
-> > >  	bool irq_lines = *vcpu_hcr(v) & (HCR_EL2_VI | HCR_EL2_VF |
-> > HCR_EL2_VSE);
-> > >
-> > > +	/* Leave WFI to reload the vPE after an IRS enable change. */
-> > > +	if (vcpu_get_flag(v, IN_WFI) &&
-> > kvm_test_request(KVM_REQ_RELOAD_GICv5, v))
-> > > +		return vcpu_can_run(v);
-> > > +
-> > >  	irq_lines |= (!irqchip_in_kernel(v->kvm) &&
-> > >  		      (kvm_timer_should_notify_user(v) ||
-> > >  		       kvm_pmu_should_notify_user(v)));
-> > 
-> > Why is that specific to GICv5? GICv4 has a similar behaviour, and yet
-> > doesn't seem to require this stuff. Or does it?
-> > 
-> 
-> > Why is that specific to GICv5? GICv4 has a similar behaviour, and yet
-> > doesn't seem to require this stuff. Or does it?
-> 
-> GICv4.1 needs this too. I reproduced it on a GICv4.1 host with
-> WFI trapping forced and halt_poll_ns=0. A Group 1 vSGI failed to
-> wake the target vCPU in all 10 runs.
-> 
-> The target enters WFI with VGrp1En clear. Another vCPU enables
-> Group 1 and wakes the target thread. But vgic_v4_load() returns
-> early while IN_WFI is set. The thread can go back to sleep with
-> KVM_REQ_RELOAD_GICv4 still pending.
+> There's an existing bug fixed here (and no measurable cost), and Usama's
+> patch [0] relies on this (it happens to make the bug that this fixes far
+> easier to hit).
 
-This write-up makes no sense. VGrp1En is a host concept, which means
-that the guest doesn't know about that. Please describe the guest
-behaviour, map that onto the host expected and actual behaviours, and
-let's work out how we move from one to the other.
-
-But so far, you are just dumping AI gunk in your emails, and that's
-not acceptable.
-
-> 
-> We do request a doorbell on GICv4.1. But the GIC may use the group
-> enables from the last time the vPE was scheduled (IHI 0069H.b,
-> section 8.5.2). If it does, it still sees VGrp1En clear and may
-> skip the default doorbell for the vSGI.
-> 
-> On GICv5, vgic_v5_put() doesn't request a doorbell at all if the
-> IRS is disabled.
-> 
-> I'll handle both reload requests in v4. I'll also fix the race on
-> v->arch.sflags that Sashiko pointed out.
-
-No.
-
-Please stop responding to sashiko, and fix the issue at hand. Please
-stop posting patches until we have come to an agreed solution. This
-trend of just sending a new series every day has to stop *now*.
+Please see [1], and specially the last paragraph. I mean every single
+word of it.
 
 	M.
 
+[1] https://lore.kernel.org/r/20261211135514.2777344-1-maz@kernel.org
+
 -- 
-Without deviation from the norm, progress is not possible.
+Jazz isn't dead. It just smells funny.
