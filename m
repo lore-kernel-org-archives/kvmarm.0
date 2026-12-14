@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.87
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797241042;
-	b=GI4lcdijMoRWIUQ/xzXD0YCltt4tiUki26fsnGdzJv4HEJTytsCHLz8CrEjP0yYXRR8O
-	 q51AA0J5Gij0ou7QlFV6p4pbsgmfehGcqwr/vEu5KsCTsRMagAGNYufWpCSz/x1QXVLYT
-	 jMUXygr48BSzzoHoOPh0/5EN5v1WBW4OppNZYpDrYlbeb0RzGc2bcr3JU2/pt+1qjmzka
-	 +QZokrBrI+Do2lcJsYYInPQyZCm/SrdONJd73amA/qnj5zbddtULegJ04XGk3hCiNgu+V
-	 3I8jo21abaVgTNGG/Owy0KM3ZvJXdOE5YuVTNfR4jRPhoyfKpRQLRZTnDBRFSwFq+Kg==
+	t=1797241043;
+	b=1/pxak2KsqvoM94huo0XPDUlNQiQYwgiUtF5c4FUrCAjGl92k9Afq6gMxJM+GsfqpT7q
+	 fUTiW0+PGSjH8k2Tswjm4kZQ44I2R+U64m/T9cfJvF3lEvE0C0oCjam/ucb3b9FYyOEIl
+	 pCJUhyDFLXZCqMxisjF6nlOdoLt2JrKKPpaI053HVl1fEoa99+G7uPFBTqscjhWbtnxtO
+	 STkrVuZWEi6Tceu4SVHMPHZ8ktbcPT+TBOLfor28Y5ljYVvFlSqTQq2APZz7dIkkidBzO
+	 qSNFvAHRM/f1v0V09MuROG+UyHTJPcspbiolni8uB4Rfq+vhYGq4XftRrZDz5sZ+peg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797241042;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797241043;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=PzKAigd74WHqWsgYgA5OcyjSdVILavwcb39L9iB75Qc=;
-	b=ZD8cc8jhO4otaukqty7uhkJFwVeCx5CclzN21/VBndgxWARpWC4ng2y72sbMqRTYsCyU
-	 w3/ACAsUZ56bv9K1xmYQA8j1y5Hd7T/gyd2pHTylQoUwSKdUSuz/PrNEyQ/zHtcqBU/l2
-	 DJcuJw2+PPzNUMgayj9n+TUa+0xpyRE+jAzdFpg9c39wl5+i1Psi62peff4s0TPx1SwNN
-	 iEVqx1XVnw5TMC8hYw09w2mwmTE9IymRIB5e28J+qPryBN1wTtBJvZRSaE3utGncrqa3F
-	 iM/+Stvtn2dJ1xheT9nVVxEYjQIX49AS4m8FOkgLxvM6pOmLKkKSzS5Sna7giL9VUyA==
+	bh=vp8jwaODIK+8qhIKLGB61ggyvYwYk6mjKIARqzpRwCc=;
+	b=OjB6XJrkv0Ifu3rCqqOTew1ueuYjwdBm4RbzLFy6i3SHAAeuTKDQS5DQwBrNKTBartC5
+	 CZ17jTTJGrgCkyz79mNN7ZUwUtrbENVWWDB3fAxEZuAORvzBmR/I8tK0dO1euuGFtUURC
+	 fUXW5nod7OxN4WjPQAi+EDoHAs55zXwhYNjKru7EcVwc3g2JtRB+55LB6LqJBBS9QUAvK
+	 wG0tfNYs8xtrBxiL9nQLTm5air2D1TSqArhEDkGdnuz/bRNABwJWkc02pTcMfdIFgYurc
+	 CRPQdDK4N+s/z/DkV/5v1MQ7QeW3fKmLtGt5ddy/MZ/w/J4TDJ2G0zzfg6SuqnhzScQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=gg6DtR36;
-	arc=none smtp.remote-ip=91.218.175.200
-Received: from mta0.migadu.com (out-200.mta0.migadu.com [91.218.175.200])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="cLl99j4/";
+	arc=none smtp.remote-ip=95.215.58.87
+Received: from mta1.migadu.com (out-87.mta1.migadu.com [95.215.58.87])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B1D0606A32D
-	for <kvmarm@lists.linux.dev>; Mon, 14 Dec 2026 09:37:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B1D0606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99261606A684
+	for <kvmarm@lists.linux.dev>; Mon, 14 Dec 2026 09:37:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99261606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=gg6DtR36
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=cLl99j4/
 X-Envelope-To: kvmarm@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=QGjRo4TNSbo09QnRQISZxxYcA8u5b58Cqxc140JTFPY=;
+DKIM-Signature: a=rsa-sha256; bh=BuCdPr3KVJHf7hdjdBEbGdTyjAdpU40/WSFy8q/e4/I=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797241039; v=1; x=1797845839;
- b=gg6DtR36/h0+Oj7NjmiGlUOttNFFBx/SItQDkwP3bH6XhVZgMQtH6V4B5iAisPpyo8V8PEED
- GhsQR1vNZ4FmcI9cEGU0x333nMXS+k7ALfnS0OI8LeEOj0BWCVsDESfEGxPagtoWu9OVSOjFuK8
- WuadQ8cQwix/52+lt0t3Fmis=
+ t=1797241040; v=1; x=1797845840;
+ b=cLl99j4/lZfqQD3d17Uo5e0b0KQypPpkvSUuENScPqPqIQstlkIoD//ls6wCx44XHOfixEYa
+ mdG4zWDg4q+bdEVHUpxcb2Hv3cqGuIOMCdcgp753+iSJys7kNjXMwfxOTyZAfKpITubm3yZOon5
+ GIgBq618rDxsDfQNXLif9zFA=
 X-Envelope-To: kvmarm@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id f2b908e7ceb8dc34;
-	Mon, 14 Dec 2026 09:37:19 +0000
-X-Mizu-Trace-ID: f2b908e7ceb8dc34
+Received: by smtp.migadu.com with ESMTPS id c31a939ced2d9d82;
+	Mon, 14 Dec 2026 09:37:20 +0000
+X-Mizu-Trace-ID: c31a939ced2d9d82
 X-Migadu-Flow: FLOW_OUT
 From: Fuad Tabba <fuad.tabba@linux.dev>
 To: Marc Zyngier <maz@kernel.org>,
@@ -68,9 +68,9 @@ Cc: Will Deacon <will@kernel.org>,
 	kvm@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v4 10/18] KVM: arm64: selftests: Add pkvm_smccc hypercall test
-Date: Mon, 14 Dec 2026 09:36:16 +0000
-Message-ID: <20261214093625.3652669-11-fuad.tabba@linux.dev>
+Subject: [PATCH v4 11/18] KVM: arm64: selftests: Add pkvm_id_regs register and trap test
+Date: Mon, 14 Dec 2026 09:36:17 +0000
+Message-ID: <20261214093625.3652669-12-fuad.tabba@linux.dev>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261214093625.3652669-1-fuad.tabba@linux.dev>
 References: <20261214093625.3652669-1-fuad.tabba@linux.dev>
@@ -86,138 +86,310 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-EL2 handles a protected guest's SMCCC calls other than PSCI rather than
-forward them to the host. The vendor-hyp feature bitmap advertises only
-FEATURES and the three memory calls.
+pKVM gives a protected guest its own view of the ID registers, hiding
+the features it doesn't support. The registers of a hidden feature
+UNDEF.
 
-Check SMCCC_VERSION, the vendor-hyp UID and feature bitmap, that the
-calls EL2 doesn't implement (FF-A, TRNG, an unknown function) return
-NOT_SUPPORTED, and that an SMC makes the guest take an UNDEF.
+Test that view and the UNDEFs from the guest, the registers EL2
+emulates with fixed values, and the breakpoint and watchpoint
+registers. The PtrAuth and SVE cases skip on a system without the
+feature.
 
 Tested-by: Ștefania Ion <stefion@google.com>
 Tested-by: Mihai Moldovanu <mmol@google.com>
 Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
 ---
  tools/testing/selftests/kvm/Makefile.kvm      |   1 +
- .../testing/selftests/kvm/arm64/pkvm_smccc.c  | 116 ++++++++++++++++++
- 2 files changed, 117 insertions(+)
- create mode 100644 tools/testing/selftests/kvm/arm64/pkvm_smccc.c
+ .../selftests/kvm/arm64/pkvm_id_regs.c        | 299 ++++++++++++++++++
+ 2 files changed, 300 insertions(+)
+ create mode 100644 tools/testing/selftests/kvm/arm64/pkvm_id_regs.c
 
 diff --git a/tools/testing/selftests/kvm/Makefile.kvm b/tools/testing/selftests/kvm/Makefile.kvm
-index b70bb4a8740df..c41be01a2f27d 100644
+index c41be01a2f27d..48df45b670ad6 100644
 --- a/tools/testing/selftests/kvm/Makefile.kvm
 +++ b/tools/testing/selftests/kvm/Makefile.kvm
-@@ -193,6 +193,7 @@ TEST_GEN_PROGS_arm64 += arm64/page_fault_test
+@@ -191,6 +191,7 @@ TEST_GEN_PROGS_arm64 += arm64/external_aborts
+ TEST_GEN_PROGS_arm64 += arm64/mmio_sign_ext
+ TEST_GEN_PROGS_arm64 += arm64/page_fault_test
  TEST_GEN_PROGS_arm64 += arm64/pkvm_host_abi
++TEST_GEN_PROGS_arm64 += arm64/pkvm_id_regs
  TEST_GEN_PROGS_arm64 += arm64/pkvm_mem_share
  TEST_GEN_PROGS_arm64 += arm64/pkvm_psci
-+TEST_GEN_PROGS_arm64 += arm64/pkvm_smccc
- TEST_GEN_PROGS_arm64 += arm64/psci_test
- TEST_GEN_PROGS_arm64 += arm64/sea_to_user
- TEST_GEN_PROGS_arm64 += arm64/set_id_regs
-diff --git a/tools/testing/selftests/kvm/arm64/pkvm_smccc.c b/tools/testing/selftests/kvm/arm64/pkvm_smccc.c
+ TEST_GEN_PROGS_arm64 += arm64/pkvm_smccc
+diff --git a/tools/testing/selftests/kvm/arm64/pkvm_id_regs.c b/tools/testing/selftests/kvm/arm64/pkvm_id_regs.c
 new file mode 100644
-index 0000000000000..0bc8d7d2f8773
+index 0000000000000..2272ae24d7027
 --- /dev/null
-+++ b/tools/testing/selftests/kvm/arm64/pkvm_smccc.c
-@@ -0,0 +1,116 @@
++++ b/tools/testing/selftests/kvm/arm64/pkvm_id_regs.c
+@@ -0,0 +1,299 @@
 +// SPDX-License-Identifier: GPL-2.0
 +/*
-+ * pkvm_smccc - the SMCCC calls EL2 handles for a protected VM, and an SMC from the guest.
++ * pkvm_id_regs - the ID registers a protected VM sees, and which of its
++ * register accesses UNDEF.
 + *
 + * Copyright (C) 2025 Google LLC
 + * Author: Fuad Tabba <fuad.tabba@linux.dev>
 + */
 +
-+#include <linux/arm-smccc.h>
++#include <linux/bitfield.h>
 +#include <linux/bits.h>
 +
++#include "gic_v3.h"
 +#include "kvm_util.h"
 +#include "pkvm.h"
 +#include "processor.h"
 +#include "test_util.h"
 +
-+/* The vendor-hyp feature bitmap EL2 advertises to protected guests. */
-+#define KVM_FEATURES (					\
-+	BIT(ARM_SMCCC_KVM_FUNC_FEATURES) |		\
-+	BIT(ARM_SMCCC_KVM_FUNC_HYP_MEMINFO) |		\
-+	BIT(ARM_SMCCC_KVM_FUNC_MEM_SHARE) |		\
-+	BIT(ARM_SMCCC_KVM_FUNC_MEM_UNSHARE))
++/* vCPU 0's MPIDR: Aff0=0, bit31=1, MT=0. */
++#define MPIDR_VCPU0	0x80000000UL
 +
-+#define FFA_VERSION_FUNC_ID						\
-+	ARM_SMCCC_CALL_VAL(ARM_SMCCC_FAST_CALL, ARM_SMCCC_SMC_32,	\
-+			   ARM_SMCCC_OWNER_STANDARD, 0x63)
-+#define FFA_VERSION_1_0		BIT(16)
++/* Hidden fields with a non-zero Not-Implemented encoding. */
++#define PVM_ID_AA64DFR0_NI	(					\
++	SYS_FIELD_PREP_ENUM(ID_AA64DFR0_EL1, DoubleLock, NI) |		\
++	SYS_FIELD_PREP_ENUM(ID_AA64DFR0_EL1, MTPMU, NI))
++#define PVM_ID_AA64MMFR4_NI	SYS_FIELD_PREP_ENUM(ID_AA64MMFR4_EL1, E2H0, NI)
 +
-+/* An unallocated vendor-hyp function id. */
-+#define UNKNOWN_FUNC_ID							\
-+	ARM_SMCCC_CALL_VAL(ARM_SMCCC_FAST_CALL, ARM_SMCCC_SMC_64,	\
-+			   ARM_SMCCC_OWNER_VENDOR_HYP, 30)
++/* What self-hosted debug exposes: DebugVer and the breakpoint, watchpoint and CTX counts. */
++#define PVM_ID_AA64DFR0_DEBUG	(ID_AA64DFR0_EL1_DebugVer_MASK | ID_AA64DFR0_EL1_BRPs_MASK | \
++				 ID_AA64DFR0_EL1_WRPs_MASK | ID_AA64DFR0_EL1_CTX_CMPs_MASK)
 +
-+extern unsigned char smc_insn;
++/* Breakpoint and watchpoint 0 controls with E clear: every byte, EL1, loads and stores. */
++#define DBGBCR_VAL	((0xfUL << 5) | (1UL << 1))
++#define DBGWCR_VAL	((0xffUL << 5) | (3UL << 3) | (1UL << 1))
 +
-+static volatile u64 undef_pc;
++extern unsigned char brk_insn;
 +
-+static void guest_code(void)
-+{
-+	struct arm_smccc_res res;
-+	unsigned long ret;
++static volatile bool undef_expected, undef_seen;
++static volatile u64 brk_pc;
 +
-+	pkvm_guest_init();
-+
-+	/* The vendor-hyp calls require SMCCC 1.1. */
-+	ret = pkvm_hvc(ARM_SMCCC_VERSION_FUNC_ID, 0, 0, 0);
-+	__GUEST_ASSERT((s32)ret >= ARM_SMCCC_VERSION_1_1, "SMCCC_VERSION 0x%lx", ret);
-+
-+	smccc_hvc(ARM_SMCCC_VENDOR_HYP_CALL_UID_FUNC_ID, 0, 0, 0, 0, 0, 0, 0, &res);
-+	GUEST_ASSERT_EQ(res.a0, ARM_SMCCC_VENDOR_HYP_UID_KVM_REG_0);
-+	GUEST_ASSERT_EQ(res.a1, ARM_SMCCC_VENDOR_HYP_UID_KVM_REG_1);
-+	GUEST_ASSERT_EQ(res.a2, ARM_SMCCC_VENDOR_HYP_UID_KVM_REG_2);
-+	GUEST_ASSERT_EQ(res.a3, ARM_SMCCC_VENDOR_HYP_UID_KVM_REG_3);
-+
-+	smccc_hvc(ARM_SMCCC_VENDOR_HYP_KVM_FEATURES_FUNC_ID, 0, 0, 0, 0, 0, 0, 0, &res);
-+	GUEST_ASSERT_EQ(res.a0, KVM_FEATURES);
-+	GUEST_ASSERT_EQ(res.a1, 0);
-+	GUEST_ASSERT_EQ(res.a2, 0);
-+	GUEST_ASSERT_EQ(res.a3, 0);
-+
-+	/* EL2 returns NOT_SUPPORTED for a call it doesn't implement, rather than forward it. */
-+	ret = pkvm_hvc(FFA_VERSION_FUNC_ID, FFA_VERSION_1_0, 0, 0);
-+	GUEST_ASSERT_EQ(ret, SMCCC_RET_NOT_SUPPORTED);
-+	GUEST_ASSERT_EQ(pkvm_hvc(ARM_SMCCC_TRNG_VERSION, 0, 0, 0), SMCCC_RET_NOT_SUPPORTED);
-+	GUEST_ASSERT_EQ(pkvm_hvc(UNKNOWN_FUNC_ID, 0, 0, 0), SMCCC_RET_NOT_SUPPORTED);
-+
-+	GUEST_DONE();
-+}
-+
++/* An UNDEF outside GUEST_ASSERT_UNDEF() fails the test. */
 +static void undef_handler(struct ex_regs *regs)
 +{
-+	undef_pc = regs->pc;
++	GUEST_ASSERT(undef_expected);
++	undef_seen = true;
 +	regs->pc += 4;
 +}
 +
-+/* EL2 injects an UNDEF for a protected guest's SMC. */
-+static void guest_smc(void)
++static void brk_handler(struct ex_regs *regs)
++{
++	brk_pc = regs->pc;
++	regs->pc += 4;
++}
++
++/* @expr must make the guest take an UNDEF (EC_UNKNOWN). */
++#define GUEST_ASSERT_UNDEF(expr) do {	\
++	undef_seen = false;		\
++	undef_expected = true;		\
++	expr;				\
++	undef_expected = false;		\
++	GUEST_ASSERT(undef_seen);	\
++} while (0)
++
++#define GUEST_ASSERT_RW_MASK(reg, pattern, mask) do {		\
++	u64 __saved = read_sysreg_s(reg);			\
++								\
++	write_sysreg_s(pattern, reg);				\
++	GUEST_ASSERT_EQ(read_sysreg_s(reg) & (mask), pattern);	\
++	write_sysreg_s(__saved, reg);				\
++} while (0)
++
++#define GUEST_ASSERT_RW(reg, pattern)	GUEST_ASSERT_RW_MASK(reg, pattern, ~0UL)
++
++static void assert_aarch32_id_raz(void)
++{
++	/* AArch32 is unsupported for protected guests, so its ID registers read 0. */
++	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_PFR0_EL1), 0);
++	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_PFR1_EL1), 0);
++	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_DFR0_EL1), 0);
++	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_AFR0_EL1), 0);
++	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_MMFR0_EL1), 0);
++	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_MMFR1_EL1), 0);
++	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_MMFR2_EL1), 0);
++	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_MMFR3_EL1), 0);
++	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_ISAR0_EL1), 0);
++	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_ISAR1_EL1), 0);
++	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_ISAR2_EL1), 0);
++	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_ISAR3_EL1), 0);
++	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_ISAR4_EL1), 0);
++	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_ISAR5_EL1), 0);
++	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_MMFR4_EL1), 0);
++	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_ISAR6_EL1), 0);
++	GUEST_ASSERT_EQ(read_sysreg_s(SYS_MVFR0_EL1), 0);
++	GUEST_ASSERT_EQ(read_sysreg_s(SYS_MVFR1_EL1), 0);
++	GUEST_ASSERT_EQ(read_sysreg_s(SYS_MVFR2_EL1), 0);
++	GUEST_ASSERT_EQ(read_sysreg_s(sys_reg(3, 0, 0, 3, 3)), 0);	/* unallocated */
++	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_PFR2_EL1), 0);
++	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_DFR1_EL1), 0);
++	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_MMFR5_EL1), 0);
++	GUEST_ASSERT_EQ(read_sysreg_s(sys_reg(3, 0, 0, 3, 7)), 0);	/* unallocated */
++}
++
++static void assert_id_regs(void)
++{
++	u64 pfr0 = read_sysreg_s(SYS_ID_AA64PFR0_EL1);
++	u64 pfr1 = read_sysreg_s(SYS_ID_AA64PFR1_EL1);
++	u64 dfr0 = read_sysreg_s(SYS_ID_AA64DFR0_EL1);
++	u64 debugver = SYS_FIELD_GET(ID_AA64DFR0_EL1, DebugVer, dfr0);
++	u64 brps = SYS_FIELD_GET(ID_AA64DFR0_EL1, BRPs, dfr0);
++	u64 mmfr4;
++
++	/* Self-hosted debug: at most v8.8, and at least two breakpoints and two watchpoints. */
++	GUEST_ASSERT_EQ(dfr0 & ~PVM_ID_AA64DFR0_DEBUG, PVM_ID_AA64DFR0_NI);
++	GUEST_ASSERT(debugver >= ID_AA64DFR0_EL1_DebugVer_IMP);
++	GUEST_ASSERT(debugver <= ID_AA64DFR0_EL1_DebugVer_V8P8);
++	GUEST_ASSERT(brps >= 1);
++	GUEST_ASSERT(SYS_FIELD_GET(ID_AA64DFR0_EL1, WRPs, dfr0) >= 1);
++	GUEST_ASSERT(SYS_FIELD_GET(ID_AA64DFR0_EL1, CTX_CMPs, dfr0) <= brps);
++
++	/* SVE, ZFR0 and PtrAuth read 0 without their vCPU features. */
++	GUEST_ASSERT_EQ(SYS_FIELD_GET(ID_AA64PFR0_EL1, SVE, pfr0), 0);
++	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_AA64ZFR0_EL1), 0);
++	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_AA64ISAR1_EL1) &
++			(ID_AA64ISAR1_EL1_APA_MASK | ID_AA64ISAR1_EL1_API_MASK |
++			 ID_AA64ISAR1_EL1_GPA_MASK | ID_AA64ISAR1_EL1_GPI_MASK), 0);
++	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_AA64ISAR2_EL1) &
++			(ID_AA64ISAR2_EL1_APA3_MASK | ID_AA64ISAR2_EL1_GPA3_MASK), 0);
++
++	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_AA64DFR1_EL1), 0);
++	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_AA64AFR0_EL1), 0);
++	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_AA64AFR1_EL1), 0);
++	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_AA64SMFR0_EL1), 0);
++	GUEST_ASSERT_EQ(SYS_FIELD_GET(ID_AA64PFR1_EL1, MTE, pfr1), 0);
++	GUEST_ASSERT_EQ(SYS_FIELD_GET(ID_AA64PFR1_EL1, MTE_frac, pfr1), 0);
++	/* Without FEAT_FGT, HCR_EL2.TID3 isn't required to trap an unimplemented ID register. */
++	mmfr4 = read_sysreg_s(SYS_ID_AA64MMFR4_EL1);
++	__GUEST_ASSERT(mmfr4 == PVM_ID_AA64MMFR4_NI || !mmfr4, "ID_AA64MMFR4_EL1 0x%lx", mmfr4);
++
++	assert_aarch32_id_raz();
++}
++
++/* LBN and LBNX read back UNKNOWN when a breakpoint or watchpoint isn't linked. */
++#define DBG_UNLINKED_UNKNOWN	(GENMASK_ULL(31, 30) | GENMASK_ULL(19, 16))
++
++static void assert_debug_regs(void)
++{
++	u64 addr = (u64)&brk_insn;
++
++	GUEST_ASSERT_RW(SYS_DBGBVRn_EL1(0), addr);
++	GUEST_ASSERT_RW_MASK(SYS_DBGBCRn_EL1(0), DBGBCR_VAL, ~DBG_UNLINKED_UNKNOWN);
++	GUEST_ASSERT_RW(SYS_DBGWVRn_EL1(0), addr & ~7UL);
++	GUEST_ASSERT_RW_MASK(SYS_DBGWCRn_EL1(0), DBGWCR_VAL, ~DBG_UNLINKED_UNKNOWN);
++
++	/*
++	 * MDSCR doesn't UNDEF. The OS lock is implemented. The OS double lock isn't,
++	 * so OSDLR is RAZ/WI.
++	 */
++	write_sysreg_s(read_sysreg_s(SYS_MDSCR_EL1), SYS_MDSCR_EL1);
++	GUEST_ASSERT_EQ(read_sysreg_s(SYS_OSLSR_EL1) & OSLSR_EL1_OSLM_MASK, OSLSR_EL1_OSLM_IMP);
++	write_sysreg_s(~0UL, SYS_OSDLR_EL1);
++	GUEST_ASSERT_EQ(read_sysreg_s(SYS_OSDLR_EL1), 0);
++}
++
++static void assert_undef_regs(void)
++{
++	/* The PMU is hidden, and its registers UNDEF. */
++	GUEST_ASSERT_UNDEF((void)read_sysreg_s(SYS_PMCR_EL0));
++	GUEST_ASSERT_UNDEF((void)read_sysreg_s(SYS_PMCNTENSET_EL0));
++	GUEST_ASSERT_UNDEF((void)read_sysreg_s(SYS_PMUSERENR_EL0));
++
++	/* Limited-ordering region registers UNDEF. */
++	GUEST_ASSERT_UNDEF((void)read_sysreg_s(SYS_LORID_EL1));
++
++	/* AMU and MTE are hidden, and so are the PtrAuth keys without the PtrAuth vCPU features. */
++	GUEST_ASSERT_UNDEF((void)read_sysreg_s(SYS_AMCNTENSET0_EL0));
++	GUEST_ASSERT_UNDEF((void)read_sysreg_s(SYS_GCR_EL1));
++	GUEST_ASSERT_UNDEF((void)read_sysreg_s(SYS_APIAKEYLO_EL1));
++
++	/*
++	 * SVE is hidden too, so an SVE instruction UNDEFs even with CPACR_EL1.ZEN set. On
++	 * a CPU with SME but without SVE, SMEN gates it instead, so set that too.
++	 */
++	write_sysreg(read_sysreg(cpacr_el1) | CPACR_EL1_ZEN_EL1EN | CPACR_EL1_SMEN_EL1EN,
++		     cpacr_el1);
++	isb();
++	GUEST_ASSERT_UNDEF(asm volatile(".arch_extension sve\n rdvl x0, #1" : : : "x0"));
++}
++
++static void guest_baseline(void)
 +{
 +	pkvm_guest_init();
 +
-+	{
-+		register u64 x0 asm("x0") = ARM_SMCCC_VENDOR_HYP_KVM_FEATURES_FUNC_ID;
++	assert_id_regs();
++	assert_debug_regs();
++	assert_undef_regs();
 +
-+		asm volatile("smc_insn: smc #0" : "+r"(x0) : : "x1", "x2", "x3", "memory");
-+	}
-+	GUEST_ASSERT_EQ(undef_pc, (u64)&smc_insn);
++	/* Cache ID registers don't UNDEF (forwarded to the host when trapped). */
++	(void)read_sysreg_s(SYS_CTR_EL0);
++	(void)read_sysreg_s(SYS_CLIDR_EL1);
++
++	asm volatile("brk_insn: brk #0");
++	GUEST_ASSERT_EQ(brk_pc, (u64)&brk_insn);
++
++	GUEST_ASSERT(read_sysreg_s(SYS_ICC_SRE_EL1) & ICC_SRE_EL1_SRE);
++
++	GUEST_ASSERT_EQ(read_sysreg(mpidr_el1), MPIDR_VCPU0);
++
 +	GUEST_DONE();
 +}
 +
-+static void run_guest(void *guest_code, bool smc)
++/* The host implements one of QARMA5, an IMP DEF algorithm or QARMA3, and any may appear. */
++static void guest_ptrauth(void)
++{
++	u64 isar1, isar2;
++
++	pkvm_guest_init();
++	isar1 = read_sysreg_s(SYS_ID_AA64ISAR1_EL1);
++	isar2 = read_sysreg_s(SYS_ID_AA64ISAR2_EL1);
++
++	GUEST_ASSERT((isar1 & (ID_AA64ISAR1_EL1_APA_MASK | ID_AA64ISAR1_EL1_API_MASK)) |
++		     (isar2 & ID_AA64ISAR2_EL1_APA3_MASK));
++	GUEST_ASSERT((isar1 & (ID_AA64ISAR1_EL1_GPA_MASK | ID_AA64ISAR1_EL1_GPI_MASK)) |
++		     (isar2 & ID_AA64ISAR2_EL1_GPA3_MASK));
++	GUEST_DONE();
++}
++
++/* ID_AA64ZFR0_EL1 as host userspace reads it. */
++static u64 host_zfr0;
++
++static void guest_sve(void)
++{
++	u64 zfr0;
++	int s;
++
++	pkvm_guest_init();
++	GUEST_ASSERT_EQ(SYS_FIELD_GET(ID_AA64PFR0_EL1, SVE, read_sysreg_s(SYS_ID_AA64PFR0_EL1)),
++			ID_AA64PFR0_EL1_SVE_IMP);
++
++	/* Every ID_AA64ZFR0_EL1 field is an unsigned 4-bit enum that EL2 caps. */
++	zfr0 = read_sysreg_s(SYS_ID_AA64ZFR0_EL1);
++	for (s = 0; s < 64; s += 4)
++		__GUEST_ASSERT(((zfr0 >> s) & 0xf) <= ((host_zfr0 >> s) & 0xf),
++			       "ZFR0[%d:%d]: guest 0x%lx > host 0x%lx",
++			       s + 3, s, (zfr0 >> s) & 0xf, (host_zfr0 >> s) & 0xf);
++	if (host_zfr0)
++		GUEST_ASSERT(zfr0);
++	if (SYS_FIELD_GET(ID_AA64ZFR0_EL1, SVEver, host_zfr0))
++		GUEST_ASSERT(SYS_FIELD_GET(ID_AA64ZFR0_EL1, SVEver, zfr0));
++	GUEST_DONE();
++}
++
++static void run_guest(u32 features, void *guest_code)
 +{
 +	struct kvm_vcpu *vcpu;
 +	struct kvm_vm *vm;
 +
-+	vm = pkvm_vm_create_with_one_vcpu(&vcpu, guest_code);
-+	if (smc)
-+		vm_install_sync_handler(vm, VECTOR_SYNC_CURRENT, ESR_ELx_EC_UNKNOWN, undef_handler);
++	vm = pkvm_vm_create(1, features, &vcpu);
++	if (features & BIT(KVM_ARM_VCPU_SVE)) {
++		int feature = KVM_ARM_VCPU_SVE;
++
++		vcpu_ioctl(vcpu, KVM_ARM_VCPU_FINALIZE, &feature);
++		host_zfr0 = read_sysreg_s(SYS_ID_AA64ZFR0_EL1);
++		sync_global_to_guest(vm, host_zfr0);
++	}
++	vm_install_sync_handler(vm, VECTOR_SYNC_CURRENT, ESR_ELx_EC_UNKNOWN, undef_handler);
++	vm_install_sync_handler(vm, VECTOR_SYNC_CURRENT, ESR_ELx_EC_BRK64, brk_handler);
++
++	pkvm_vcpu_setup_boot(vcpu, guest_code);
 +	pkvm_run_loop(vcpu, NULL);
 +	kvm_vm_free(vm);
 +}
@@ -227,13 +399,25 @@ index 0000000000000..0bc8d7d2f8773
 +	TEST_REQUIRE(pkvm_supported());
 +
 +	ksft_print_header();
-+	ksft_set_plan(2);
++	ksft_set_plan(3);
 +
-+	run_guest(guest_code, false);
-+	ksft_test_result_pass("SMCCC surface\n");
++	run_guest(0, guest_baseline);
++	ksft_test_result_pass("baseline ID view and UNDEF matrix\n");
 +
-+	run_guest(guest_smc, true);
-+	ksft_test_result_pass("SMC takes an UNDEF\n");
++	if (kvm_has_cap(KVM_CAP_ARM_SVE)) {
++		run_guest(BIT(KVM_ARM_VCPU_SVE), guest_sve);
++		ksft_test_result_pass("SVE ID delta\n");
++	} else {
++		ksft_test_result_skip("SVE ID delta: SVE unavailable\n");
++	}
++
++	if (kvm_has_cap(KVM_CAP_ARM_PTRAUTH_ADDRESS) && kvm_has_cap(KVM_CAP_ARM_PTRAUTH_GENERIC)) {
++		run_guest(BIT(KVM_ARM_VCPU_PTRAUTH_ADDRESS) |
++			  BIT(KVM_ARM_VCPU_PTRAUTH_GENERIC), guest_ptrauth);
++		ksft_test_result_pass("PtrAuth ID delta\n");
++	} else {
++		ksft_test_result_skip("PtrAuth ID delta: PtrAuth unavailable\n");
++	}
 +
 +	ksft_finished();
 +}
