@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.185
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797241019;
-	b=RXQIYyG4/l0I54r7Sqw1sovGI1txUBa+9adEmPT+UHtiYuAf7DpkqwfnzXwkTrbQCIKX
-	 woV+fLz52aZ+aLu1aV3gWvjtpE9ElvJIua8Me0Qa8SIMZlW9A3K4JNUc2/jhx4MZ+Uzd2
-	 rebZDQsrDFQgjMEEQUuH5L22Sl7ldCDfH+ZtI6KneemnIANli6TL4J0acLInymNz1SVJ4
-	 8dq8clHuLxepzIhCBDmbWMjJT0wLsJL7Vm8ShLjXOcHxupk0rKlxpOtlnG3AvkWcJEELp
-	 F8HVYfaB20ZScm088eybpZuQ/hkXGYerFfvX+bEysyz4p1RRP/ZTd4QIg2tCRCswAHg==
+	t=1797241022;
+	b=Wk2SptaVXePLdBW7pbFoPxSXEXIlE+5gVXYp5U/rMP3ZXncm0brgIdRTqa2Hv6PjILvw
+	 AYjRpWydDdLHPUWqmm51ymM7AvXUbcwAb33wyx8A+FSJ/Kk73lcpC+D7r+yzxH/W50fN7
+	 dWo9mIEItfgQV0jNzNUXQ+RqpEJRTTe4M7Z/TeGB34MBx8C3ncG0/iZ5k8LMRcdl8XNUF
+	 wwAJdgHpuYl1EPmRJ2jAf88+CJyAtpZap5ReL8vfrm/5WkaX5uE6MKkNWedZth4YAfEQl
+	 EsKO5WMXe94uRc0hpXHu9w5/aYiqHQzkWuGT4SM8I6hp8aE2gUNkrZiw4l4qz2N2GTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797241019;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797241022;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=1GJniP8FtTjeZZU8YmBGSB8bezs0uiJfcrXpQ9WIoc4=;
-	b=D0WthUmAvrYcqHshzkwZQD6mnx7pgr4gutsgnhcCrqLg1Vfp/h7SyNhBtJAckvjvbkWl
-	 9J3vg17HwIseB/pM8funNay91fCgwje8Y08T1zdPr1R0L3GhOsiWr4gRL1oRbr2u6rtTz
-	 WJvygQENXL7KTHAYsIz1M+dxunjZCoiV+QK/UzLATvEV2xAEr1D17ZsZjm4qeYu9HI4H4
-	 Sa0hE+bCj8wI/MWe2hQsBp7zWArul9QfGu8U0IjQAd8xZxiGbossfRfXl/FXZgXWKMdDA
-	 fDDgFE93NtSnSON1KevVAFfXlxHrnmllCo1jJOeVdQ+LSGzgiorbbBIf+BQ1YQff+8g==
+	bh=ayQWBpaHoj23W1rqFI52UZY+CDcP5rnN/0AVi5HYA34=;
+	b=Zgd/fcYMEkZZnpZPrHf/+W//obeYLTYY/zHQ+DN5i9+7nJtOXxFE42uhIi13xdwYZV1n
+	 X1dbpqDj27Ast6ojdsKqYfDE4TiOTPH3nZL/1IAc1qcMFekIfMNxJkk1pjk+R3MP1TDb1
+	 /5BTx5jgxOg9gdrmrGPubLpkBNHs/5KJ5uSOqJP9NZKYhDPwV6GBM9wlO3TujgBN/y0NI
+	 YfDw3kOralCRd51lYIfuKfzHAtrOW0BSvCHqpYVdyjsIjR7ANp1gr0yoUG+/HRDjt6Pfw
+	 w0TLLfDoteEp/J1aACwX+NdEpJedqMHAuH7N/JU0zv0mOTuTu4mPj8JTvuA/VYETF3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="CqaRRi/V";
-	arc=none smtp.remote-ip=91.218.175.179
-Received: from mta0.migadu.com (out-179.mta0.migadu.com [91.218.175.179])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=GCnZ9b6Y;
+	arc=none smtp.remote-ip=91.218.175.185
+Received: from mta0.migadu.com (out-185.mta0.migadu.com [91.218.175.185])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D22D606A692
-	for <kvmarm@lists.linux.dev>; Mon, 14 Dec 2026 09:36:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D22D606A692
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7E5B606A327
+	for <kvmarm@lists.linux.dev>; Mon, 14 Dec 2026 09:37:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7E5B606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=CqaRRi/V
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=GCnZ9b6Y
 X-Envelope-To: kvmarm@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=MUt42kA/bdBUAPyR4cLu8EtG4mIh5T9l/9/RTwaFs38=;
+DKIM-Signature: a=rsa-sha256; bh=LU3cgkiV2t1h7Q7vsT79mu+I9ufx3T9gvrzmxybeQ6s=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797241016; v=1; x=1797845816;
- b=CqaRRi/VF5itWR0dcwVkFRpvZbD8PN20UQ/euX0QTwokHhqO1hs3CjMiDK8zpQ2WZrXo+GvV
- mbvgc1c/+FmSw7tfKYB19M8if0vWAslV39Y6OpXAzyC1rRLacoOMcN9f5HEHlZ2h60HdltkGlHC
- 1yTi37+llId1oj82Mc+eVlIw=
+ t=1797241019; v=1; x=1797845819;
+ b=GCnZ9b6Yg9+TyaSacv1YtQjJf+vm3CQhPZs1y3b54CzlYj5oe5epKUmQ5okjfEybw8dLaX/Q
+ dE/7suNRFyoXY5oILbonnbfdIxPDPFnXP8H7OQpgpdE5LBt6WfrY7AmQ0BJh7Fx4KwQr3g94VNb
+ iqap3QoBIM7RTuinxq20us+c=
 X-Envelope-To: kvmarm@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id f433e7abb4d94af1;
-	Mon, 14 Dec 2026 09:36:56 +0000
-X-Mizu-Trace-ID: f433e7abb4d94af1
+Received: by smtp.migadu.com with ESMTPS id 58943db34509bb06;
+	Mon, 14 Dec 2026 09:36:59 +0000
+X-Mizu-Trace-ID: 58943db34509bb06
 X-Migadu-Flow: FLOW_OUT
 From: Fuad Tabba <fuad.tabba@linux.dev>
 To: Marc Zyngier <maz@kernel.org>,
@@ -68,9 +68,9 @@ Cc: Will Deacon <will@kernel.org>,
 	kvm@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v4 08/18] KVM: arm64: selftests: Add pkvm_psci multi-vCPU PSCI test
-Date: Mon, 14 Dec 2026 09:36:14 +0000
-Message-ID: <20261214093625.3652669-9-fuad.tabba@linux.dev>
+Subject: [PATCH v4 09/18] KVM: arm64: selftests: Add pkvm_mem_share hypercall test
+Date: Mon, 14 Dec 2026 09:36:15 +0000
+Message-ID: <20261214093625.3652669-10-fuad.tabba@linux.dev>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261214093625.3652669-1-fuad.tabba@linux.dev>
 References: <20261214093625.3652669-1-fuad.tabba@linux.dev>
@@ -86,663 +86,434 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-EL2 handles a protected guest's CPU_ON, CPU_OFF, PSCI_VERSION and
-PSCI_FEATURES, and forwards AFFINITY_INFO, CPU_SUSPEND, SYSTEM_OFF and
-the system resets to the host. Only the guest can power on its vCPUs.
+A protected guest shares a page with the host with MEM_SHARE and
+unshares it with MEM_UNSHARE, in pages of the size HYP_MEMINFO returns.
+At teardown, EL2 zeroes the pages that the guest isn't sharing.
 
-Test both kinds of call, and that the host can't make a secondary
-runnable without a CPU_ON from the guest. Run the secondaries on their
-own threads to race CPU_ON against CPU_OFF and against another CPU_ON.
+Test the three calls, the host's access to shared and private pages,
+and the zeroing. Also check that hugetlb-backed memory fails KVM_RUN
+with EIO, that sharing an IPA outside every memslot makes the guest
+take an external abort, and that the guest can fault in pages that each
+require new stage-2 tables.
 
 Tested-by: Ștefania Ion <stefion@google.com>
 Tested-by: Mihai Moldovanu <mmol@google.com>
 Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
 ---
  tools/testing/selftests/kvm/Makefile.kvm      |   1 +
- tools/testing/selftests/kvm/arm64/pkvm_psci.c | 625 ++++++++++++++++++
- 2 files changed, 626 insertions(+)
- create mode 100644 tools/testing/selftests/kvm/arm64/pkvm_psci.c
+ .../selftests/kvm/arm64/pkvm_mem_share.c      | 394 ++++++++++++++++++
+ 2 files changed, 395 insertions(+)
+ create mode 100644 tools/testing/selftests/kvm/arm64/pkvm_mem_share.c
 
 diff --git a/tools/testing/selftests/kvm/Makefile.kvm b/tools/testing/selftests/kvm/Makefile.kvm
-index 597fd2a2c5be9..2ca6ca9f5de53 100644
+index 2ca6ca9f5de53..b70bb4a8740df 100644
 --- a/tools/testing/selftests/kvm/Makefile.kvm
 +++ b/tools/testing/selftests/kvm/Makefile.kvm
 @@ -191,6 +191,7 @@ TEST_GEN_PROGS_arm64 += arm64/external_aborts
  TEST_GEN_PROGS_arm64 += arm64/mmio_sign_ext
  TEST_GEN_PROGS_arm64 += arm64/page_fault_test
  TEST_GEN_PROGS_arm64 += arm64/pkvm_host_abi
-+TEST_GEN_PROGS_arm64 += arm64/pkvm_psci
++TEST_GEN_PROGS_arm64 += arm64/pkvm_mem_share
+ TEST_GEN_PROGS_arm64 += arm64/pkvm_psci
  TEST_GEN_PROGS_arm64 += arm64/psci_test
  TEST_GEN_PROGS_arm64 += arm64/sea_to_user
- TEST_GEN_PROGS_arm64 += arm64/set_id_regs
-diff --git a/tools/testing/selftests/kvm/arm64/pkvm_psci.c b/tools/testing/selftests/kvm/arm64/pkvm_psci.c
+diff --git a/tools/testing/selftests/kvm/arm64/pkvm_mem_share.c b/tools/testing/selftests/kvm/arm64/pkvm_mem_share.c
 new file mode 100644
-index 0000000000000..49bf23a16e52a
+index 0000000000000..ffd7e4dde1642
 --- /dev/null
-+++ b/tools/testing/selftests/kvm/arm64/pkvm_psci.c
-@@ -0,0 +1,625 @@
++++ b/tools/testing/selftests/kvm/arm64/pkvm_mem_share.c
+@@ -0,0 +1,394 @@
 +// SPDX-License-Identifier: GPL-2.0
 +/*
-+ * pkvm_psci - PSCI in a protected VM, including CPU_ON racing CPU_OFF and another CPU_ON.
++ * pkvm_mem_share - MEM_SHARE, MEM_UNSHARE and HYP_MEMINFO, and EL2 zeroing a
++ * protected VM's private pages at teardown.
 + *
 + * Copyright (C) 2025 Google LLC
 + * Author: Fuad Tabba <fuad.tabba@linux.dev>
 + */
 +
-+#include <pthread.h>
++#include <errno.h>
++#include <setjmp.h>
++#include <signal.h>
++#include <stdio.h>
 +
-+#include <linux/bitfield.h>
-+#include <linux/psci.h>
-+#include <asm/barrier.h>
-+#include <asm/cputype.h>
++#include <linux/arm-smccc.h>
 +
 +#include "kvm_util.h"
 +#include "pkvm.h"
 +#include "processor.h"
 +#include "test_util.h"
 +
-+#define MAX_VCPUS	3
++/* A page here is a host page, which is the granule of MEM_SHARE. */
++static u64 granule;
 +
-+/* A well-formed MPIDR that doesn't match a vCPU. */
-+#define BOGUS_MPIDR	0xf
++#define GUEST_MEMSLOT	(PKVM_IDMAP_MEMSLOT + 1)
++#define GPA_BASE	BIT_ULL(30)
++#define GVA_BASE	GPA_BASE
++#define GPA_PAGES	16
++#define GPA_SIZE	((size_t)GPA_PAGES * granule)
 +
-+/* On this GUEST_SYNC from the primary, the host runs the secondary, then resumes the primary. */
-+#define SYNC_RUN_SECONDARY	1
++/* Each case uses its own pages of the guest memslot. */
++#define P_SHARE			0
++#define P_SHARED_AT_TEARDOWN	1
 +
-+#define STRESS_BOOTS	50
-+#define ALT_BOOTS	50
-+#define HANDSHAKE_CYCLES	50
-+#define RACE_ROUNDS	10
++/* Recognizable value the host must still see in a page that isn't zeroed. */
++#define DIRTY_VAL		0x0badf00ddeadbeefUL
 +
-+/* An identity-mapped page for the boot context the primary writes. */
-+#define ALT_MEMSLOT	(PKVM_IDMAP_MEMSLOT + 1)
-+#define ALT_CTX		BIT_ULL(30)
++/* An aligned IPA outside every memslot. */
++#define OUTSIDE_IPA		BIT_ULL(31)
 +
-+static u64 boot_entry;
-+static u64 vcpu_mpidr[MAX_VCPUS];
-+static u64 vcpu_ctx[MAX_VCPUS];
++/* What one last-level stage-2 table maps, e.g., 2M on a 4K host. */
++#define BLOCK_SIZE		(granule / 8 * granule)
 +
-+static u32 boots;
-+static u64 expected_ctx;
-+static u64 booted_ctx;
-+static u32 go_off;
++#define PRESSURE_MEMSLOT	(GUEST_MEMSLOT + 1)
++#define PRESSURE_PAGES		64
++#define PRESSURE_SIZE		((u64)PRESSURE_PAGES * BLOCK_SIZE)
++#define PRESSURE_GPA		BIT_ULL(32)
++#define PRESSURE_GVA		BIT_ULL(32)
 +
-+static u32 race_ready;
-+static u32 race_go;
-+static u32 race_done;
-+static unsigned long race_ret[2];
++enum guest_cmd {
++	CMD_HOST_INC_SHARED = 1,
++	CMD_HOST_ACCESS_PRIVATE,
++};
 +
-+static unsigned long __psci_cpu_on(u64 mpidr, u64 ctx)
++#define HOST_CMD(cmd, idx)	GUEST_SYNC_ARGS(cmd, idx, 0, 0, 0)
++
++static u64 page_ipa(int idx)
 +{
-+	return pkvm_hvc(PSCI_0_2_FN64_CPU_ON, mpidr, boot_entry, ctx);
++	return GPA_BASE + (u64)idx * granule;
 +}
 +
-+static unsigned long psci_cpu_on(int id)
++static volatile u64 *page_va(int idx)
 +{
-+	return __psci_cpu_on(vcpu_mpidr[id], vcpu_ctx[id]);
++	return (volatile u64 *)(GVA_BASE + (u64)idx * granule);
 +}
 +
-+static unsigned long psci_affinity_info(int id)
++static unsigned long hvc_share(u64 ipa, u64 arg2, u64 arg3)
 +{
-+	return pkvm_hvc(PSCI_0_2_FN64_AFFINITY_INFO, vcpu_mpidr[id], 0, 0);
++	return pkvm_hvc(ARM_SMCCC_VENDOR_HYP_KVM_MEM_SHARE_FUNC_ID, ipa, arg2, arg3);
 +}
 +
-+static void psci_cpu_off(void)
++static unsigned long hvc_unshare(u64 ipa, u64 arg2, u64 arg3)
 +{
-+	pkvm_hvc(PSCI_0_2_FN_CPU_OFF, 0, 0, 0);
-+	GUEST_ASSERT(0);
++	return pkvm_hvc(ARM_SMCCC_VENDOR_HYP_KVM_MEM_UNSHARE_FUNC_ID, ipa, arg2, arg3);
 +}
 +
-+static void guest_primary(void)
++static void test_meminfo(void)
 +{
++	u32 meminfo = ARM_SMCCC_VENDOR_HYP_KVM_HYP_MEMINFO_FUNC_ID;
++
++	GUEST_ASSERT_EQ(pkvm_hvc(meminfo, 0, 0, 0), granule);
++
++	GUEST_ASSERT_EQ(pkvm_hvc(meminfo, 1, 0, 0), SMCCC_RET_INVALID_PARAMETER);
++	GUEST_ASSERT_EQ(pkvm_hvc(meminfo, 0, 1, 0), SMCCC_RET_INVALID_PARAMETER);
++	GUEST_ASSERT_EQ(pkvm_hvc(meminfo, 0, 0, 1), SMCCC_RET_INVALID_PARAMETER);
++}
++
++static void test_arg_validation(void)
++{
++	u64 ipa = page_ipa(P_SHARE);
++
++	/* Non-zero arg2 or arg3, and an unaligned IPA, are rejected before any page walk. */
++	GUEST_ASSERT_EQ(hvc_share(ipa, 1, 0), SMCCC_RET_INVALID_PARAMETER);
++	GUEST_ASSERT_EQ(hvc_share(ipa, 0, 1), SMCCC_RET_INVALID_PARAMETER);
++	GUEST_ASSERT_EQ(hvc_share(ipa + 0x80, 0, 0), SMCCC_RET_INVALID_PARAMETER);
++	GUEST_ASSERT_EQ(hvc_unshare(ipa, 1, 0), SMCCC_RET_INVALID_PARAMETER);
++	GUEST_ASSERT_EQ(hvc_unshare(ipa, 0, 1), SMCCC_RET_INVALID_PARAMETER);
++	GUEST_ASSERT_EQ(hvc_unshare(ipa + 0x80, 0, 0), SMCCC_RET_INVALID_PARAMETER);
++}
++
++static void test_share_unshare(void)
++{
++	volatile u64 *val = page_va(P_SHARE);
++	u64 ipa = page_ipa(P_SHARE);
++
++	*val = 42;
++
++	HOST_CMD(CMD_HOST_ACCESS_PRIVATE, P_SHARE);
++	GUEST_ASSERT_EQ(*val, 42);
++
++	GUEST_ASSERT_EQ(hvc_share(ipa, 0, 0), SMCCC_RET_SUCCESS);
++	GUEST_ASSERT_EQ(hvc_share(ipa, 0, 0), SMCCC_RET_INVALID_PARAMETER);
++
++	HOST_CMD(CMD_HOST_INC_SHARED, P_SHARE);
++	GUEST_ASSERT_EQ(*val, 43);
++
++	GUEST_ASSERT_EQ(hvc_unshare(ipa, 0, 0), SMCCC_RET_SUCCESS);
++	GUEST_ASSERT_EQ(hvc_unshare(ipa, 0, 0), SMCCC_RET_INVALID_PARAMETER);
++
++	HOST_CMD(CMD_HOST_ACCESS_PRIVATE, P_SHARE);
++	GUEST_ASSERT_EQ(*val, 43);
++}
++
++static void guest_code(void)
++{
++	volatile u64 *p = (volatile u64 *)GVA_BASE;
++	size_t i;
++
 +	pkvm_guest_init();
 +
-+	GUEST_ASSERT_EQ(pkvm_hvc(PSCI_0_2_FN_PSCI_VERSION, 0, 0, 0), PSCI_VERSION(1, 1));
-+	GUEST_ASSERT_EQ(pkvm_hvc(PSCI_1_0_FN_PSCI_FEATURES, PSCI_0_2_FN64_CPU_ON, 0, 0),
-+			PSCI_RET_SUCCESS);
-+	GUEST_ASSERT_EQ(pkvm_hvc(PSCI_1_0_FN_PSCI_FEATURES, PSCI_0_2_FN_MIGRATE, 0, 0),
-+			PSCI_RET_NOT_SUPPORTED);
++	test_meminfo();
++	test_arg_validation();
++	test_share_unshare();
 +
-+	GUEST_ASSERT_EQ(psci_affinity_info(1), PSCI_0_2_AFFINITY_LEVEL_OFF);
-+	GUEST_ASSERT_EQ(psci_cpu_on(1), PSCI_RET_SUCCESS);
++	/* Dirty every page, so that a page that reads 0 after teardown is one EL2 zeroed. */
++	for (i = 0; i < GPA_SIZE / sizeof(*p); i++)
++		p[i] = DIRTY_VAL;
 +
-+	/* The host handles AFFINITY_INFO, and returns ON for a CPU_ON target. */
-+	GUEST_ASSERT_EQ(psci_affinity_info(1), PSCI_0_2_AFFINITY_LEVEL_ON);
-+	GUEST_ASSERT_EQ(psci_cpu_on(1), PSCI_RET_ON_PENDING);
-+
-+	GUEST_SYNC(SYNC_RUN_SECONDARY);
-+
-+	GUEST_ASSERT_EQ(psci_affinity_info(1), PSCI_0_2_AFFINITY_LEVEL_ON);
-+	GUEST_ASSERT_EQ(psci_cpu_on(1), PSCI_RET_ALREADY_ON);
-+
-+	GUEST_ASSERT_EQ(__psci_cpu_on(BOGUS_MPIDR, 0), PSCI_RET_INVALID_PARAMS);
++	/* Teardown doesn't zero a page the guest left shared. */
++	GUEST_ASSERT_EQ(hvc_share(page_ipa(P_SHARED_AT_TEARDOWN), 0, 0), SMCCC_RET_SUCCESS);
 +
 +	GUEST_DONE();
 +}
 +
-+/* The primary's pkvm_guest_init() set up ucall for the whole VM. */
-+static void guest_secondary(void)
++static void expect_sea_handler(struct ex_regs *regs)
 +{
++	u64 esr = read_sysreg(esr_el1);
++
++	GUEST_ASSERT_EQ(ESR_ELx_EC(esr), ESR_ELx_EC_DABT_CUR);
++	GUEST_ASSERT_EQ(esr & ESR_ELx_FSC, ESR_ELx_FSC_EXTABT);
++
 +	GUEST_DONE();
 +}
 +
-+static void guest_cpu_on_unregistered(void)
++static void guest_share_outside(void)
 +{
 +	pkvm_guest_init();
-+	GUEST_ASSERT_EQ(psci_cpu_on(1), PSCI_RET_INVALID_PARAMS);
++
++	hvc_share(OUTSIDE_IPA, 0, 0);
++	GUEST_FAIL("MEM_SHARE of an IPA outside every memslot returned to the guest");
++}
++
++/* Each fault requires a new stage-2 last-level table. */
++static void guest_memcache_pressure(void)
++{
++	volatile u64 *p = (volatile u64 *)PRESSURE_GVA;
++	int i;
++
++	pkvm_guest_init();
++
++	for (i = 0; i < PRESSURE_PAGES; i++)
++		p[i * granule / sizeof(*p)] = i + 1;
++	for (i = 0; i < PRESSURE_PAGES; i++)
++		GUEST_ASSERT_EQ(p[i * granule / sizeof(*p)], i + 1);
++
 +	GUEST_DONE();
 +}
 +
-+static void guest_boot_and_done(void)
++static void guest_touch_one_page(void)
 +{
 +	pkvm_guest_init();
++
++	*page_va(0) = 1;
++
 +	GUEST_DONE();
 +}
 +
-+static void guest_system_off(void)
++static sigjmp_buf sigsegv_jmpbuf;
++static volatile void *sigsegv_expected;
++
++/* The test maps the guest memslot itself, so it can read the memory after the VM is freed. */
++static u64 *guest_mem;
++
++static u64 *host_page(int idx)
 +{
-+	pkvm_guest_init();
-+	pkvm_hvc(PSCI_0_2_FN_SYSTEM_OFF, 0, 0, 0);
-+	GUEST_ASSERT(0);
++	return guest_mem + (size_t)idx * granule / sizeof(*guest_mem);
 +}
 +
-+static void guest_system_reset(void)
++static void sigsegv_handler(int sig, siginfo_t *si, void *ctx)
 +{
-+	pkvm_guest_init();
-+	pkvm_hvc(PSCI_0_2_FN_SYSTEM_RESET, 0, 0, 0);
-+	GUEST_ASSERT(0);
++	TEST_ASSERT(si->si_addr == sigsegv_expected,
++		    "SIGSEGV at %p, expected %p", si->si_addr, sigsegv_expected);
++	siglongjmp(sigsegv_jmpbuf, 1);
 +}
 +
-+static void guest_system_reset2_smc32(void)
++static void host_access_private(int idx)
 +{
-+	pkvm_guest_init();
-+	pkvm_hvc(PSCI_1_1_FN_SYSTEM_RESET2, PSCI_1_1_RESET_TYPE_SYSTEM_WARM_RESET, 0, 0);
-+	GUEST_ASSERT(0);
++	struct sigaction old, sa = {
++		.sa_sigaction	= sigsegv_handler,
++		.sa_flags	= SA_SIGINFO,
++	};
++	volatile bool read_faulted = false, write_faulted = false;
++	volatile u64 *p = host_page(idx);
++
++	sigsegv_expected = (void *)p;
++	sigaction(SIGSEGV, &sa, &old);
++	if (sigsetjmp(sigsegv_jmpbuf, 1) == 0)
++		(void)*p;
++	else
++		read_faulted = true;
++	if (sigsetjmp(sigsegv_jmpbuf, 1) == 0)
++		*p = DIRTY_VAL;
++	else
++		write_faulted = true;
++	sigaction(SIGSEGV, &old, NULL);
++
++	TEST_ASSERT(read_faulted, "Host read private guest memory without faulting");
++	TEST_ASSERT(write_faulted, "Host wrote private guest memory without faulting");
 +}
 +
-+static void guest_system_reset2_smc64(void)
++static void on_sync(struct kvm_vcpu *vcpu, struct ucall *uc)
 +{
-+	pkvm_guest_init();
-+	pkvm_hvc(PSCI_1_1_FN64_SYSTEM_RESET2, PSCI_1_1_RESET_TYPE_SYSTEM_WARM_RESET, 0, 0);
-+	GUEST_ASSERT(0);
-+}
++	u64 *p = host_page(uc->args[2]);
 +
-+static void guest_stress_primary(void)
-+{
-+	unsigned long successes = 0;
-+
-+	pkvm_guest_init();
-+	while (READ_ONCE(boots) < STRESS_BOOTS) {
-+		unsigned long ret = psci_cpu_on(1);
-+
-+		__GUEST_ASSERT(ret == PSCI_RET_SUCCESS || ret == PSCI_RET_ALREADY_ON ||
-+			       ret == PSCI_RET_ON_PENDING, "CPU_ON 0x%lx", ret);
-+		successes += ret == PSCI_RET_SUCCESS;
++	switch (uc->args[1]) {
++	case CMD_HOST_INC_SHARED:
++		(*p)++;
++		break;
++	case CMD_HOST_ACCESS_PRIVATE:
++		host_access_private(uc->args[2]);
++		break;
++	default:
++		TEST_FAIL("Unexpected guest command %lu", uc->args[1]);
 +	}
-+
-+	/*
-+	 * Each SUCCESS is one boot of the secondary. The last boot has completed and
-+	 * the secondary stays on after it, so there isn't a CPU_ON or a boot in flight.
-+	 */
-+	GUEST_ASSERT_EQ(successes, STRESS_BOOTS);
-+	GUEST_DONE();
 +}
 +
-+static void guest_stress_secondary(void)
++static void test_run(void)
 +{
-+	u32 k = READ_ONCE(boots) + 1;
-+
-+	WRITE_ONCE(boots, k);
-+	if (k == STRESS_BOOTS)
-+		GUEST_DONE();
-+	psci_cpu_off();
-+}
-+
-+static void alt_boot(u64 ctx)
-+{
-+	u32 k = READ_ONCE(boots) + 1;
-+
-+	GUEST_ASSERT_EQ(ctx, READ_ONCE(expected_ctx));
-+	WRITE_ONCE(booted_ctx, ctx);
-+	/* Publishes booted_ctx, and the primary changes expected_ctx only once it sees this. */
-+	smp_store_release(&boots, k);
-+	if (k == ALT_BOOTS)
-+		GUEST_DONE();
-+	psci_cpu_off();
-+}
-+
-+static void guest_alt_secondary_host_ctx(void)
-+{
-+	alt_boot(vcpu_ctx[1]);
-+}
-+
-+static void guest_alt_secondary_guest_ctx(void)
-+{
-+	alt_boot(ALT_CTX);
-+}
-+
-+static void clean_to_poc(void *p, size_t size)
-+{
-+	u64 line = 4UL << SYS_FIELD_GET(CTR_EL0, DminLine, read_sysreg(ctr_el0));
-+	u64 addr;
-+
-+	for (addr = (u64)p & ~(line - 1); addr < (u64)p + size; addr += line)
-+		asm volatile("dc cvac, %0" : : "r"(addr) : "memory");
-+	dsb(sy);
-+}
-+
-+static void guest_alt_primary(void)
-+{
-+	struct pvm_boot_args *alt = (struct pvm_boot_args *)ALT_CTX;
-+	bool guest_ctx = true;
-+	unsigned long ret;
-+	u64 ctx;
-+	u32 k;
-+
-+	pkvm_guest_init();
-+
-+	/* The trampoline reads the context with the MMU off. */
-+	*alt = *(struct pvm_boot_args *)vcpu_ctx[1];
-+	alt->jump_tgt = (u64)guest_alt_secondary_guest_ctx;
-+	clean_to_poc(alt, sizeof(*alt));
-+
-+	for (k = 1; k <= ALT_BOOTS; k++) {
-+		/*
-+		 * CPU_ON returns ALREADY_ON until the host has handled the secondary's CPU_OFF.
-+		 * Each attempt flips the context, so a boot from the previous attempt's context
-+		 * fails alt_boot()'s check.
-+		 */
-+		do {
-+			guest_ctx = !guest_ctx;
-+			ctx = guest_ctx ? ALT_CTX : vcpu_ctx[1];
-+			WRITE_ONCE(expected_ctx, ctx);
-+			ret = __psci_cpu_on(vcpu_mpidr[1], ctx);
-+			__GUEST_ASSERT(ret == PSCI_RET_SUCCESS || ret == PSCI_RET_ALREADY_ON,
-+				       "CPU_ON 0x%lx", ret);
-+		} while (ret != PSCI_RET_SUCCESS);
-+
-+		/* Pairs with the smp_store_release() in alt_boot(). */
-+		pkvm_guest_wait_until(smp_load_acquire(&boots) >= k);
-+		/* Only the primary powers the secondary on, so another boot can't be in flight. */
-+		GUEST_ASSERT_EQ(READ_ONCE(boots), k);
-+		GUEST_ASSERT_EQ(READ_ONCE(booted_ctx), ctx);
-+	}
-+
-+	GUEST_DONE();
-+}
-+
-+static void guest_handshake_secondary(void)
-+{
-+	u32 k = READ_ONCE(boots) + 1;
-+
-+	WRITE_ONCE(boots, k);
-+	if (k > HANDSHAKE_CYCLES)
-+		GUEST_DONE();
-+	pkvm_guest_wait_until(READ_ONCE(go_off) == k);
-+	psci_cpu_off();
-+}
-+
-+/* The secondary is ON until it has called CPU_OFF. */
-+static bool is_off(int id)
-+{
-+	unsigned long ret = psci_affinity_info(id);
-+
-+	__GUEST_ASSERT(ret == PSCI_0_2_AFFINITY_LEVEL_ON || ret == PSCI_0_2_AFFINITY_LEVEL_OFF,
-+		       "AFFINITY_INFO 0x%lx", ret);
-+	return ret == PSCI_0_2_AFFINITY_LEVEL_OFF;
-+}
-+
-+static void guest_handshake_primary(void)
-+{
-+	u32 k;
-+
-+	pkvm_guest_init();
-+
-+	for (k = 1; k <= HANDSHAKE_CYCLES; k++) {
-+		GUEST_ASSERT_EQ(psci_cpu_on(1), PSCI_RET_SUCCESS);
-+
-+		pkvm_guest_wait_until(READ_ONCE(boots) >= k);
-+		/* The secondary has booted and waits for go_off, so it is still ON. */
-+		GUEST_ASSERT_EQ(psci_affinity_info(1), PSCI_0_2_AFFINITY_LEVEL_ON);
-+
-+		WRITE_ONCE(go_off, k);
-+
-+		pkvm_guest_wait_until(is_off(1));
-+		/* It is OFF and only the primary powers it on, so a boot can't be in flight. */
-+		GUEST_ASSERT_EQ(READ_ONCE(boots), k);
-+	}
-+
-+	/* One more boot lets the secondary finish instead of powering off. */
-+	GUEST_ASSERT_EQ(psci_cpu_on(1), PSCI_RET_SUCCESS);
-+	GUEST_DONE();
-+}
-+
-+static void guest_race_caller(void)
-+{
-+	WRITE_ONCE(race_ready, 1);
-+	pkvm_guest_wait_until(READ_ONCE(race_go));
-+	race_ret[1] = psci_cpu_on(2);
-+	/* Publishes race_ret[1] to the primary. */
-+	smp_store_release(&race_done, 1);
-+	GUEST_DONE();
-+}
-+
-+/* The target stays on, since one that powered off would let both racing CPU_ONs succeed. */
-+static void guest_race_target(void)
-+{
-+	WRITE_ONCE(boots, READ_ONCE(boots) + 1);
-+	GUEST_DONE();
-+}
-+
-+static void guest_race_primary(void)
-+{
-+	unsigned long loser;
-+	int winner;
-+
-+	pkvm_guest_init();
-+
-+	/* vCPU 1 has never been on, and only the primary calls CPU_ON on it. */
-+	GUEST_ASSERT_EQ(psci_cpu_on(1), PSCI_RET_SUCCESS);
-+	pkvm_guest_wait_until(READ_ONCE(race_ready));
-+
-+	WRITE_ONCE(race_go, 1);
-+	race_ret[0] = psci_cpu_on(2);
-+
-+	/* Pairs with the smp_store_release() in guest_race_caller(). */
-+	pkvm_guest_wait_until(smp_load_acquire(&race_done));
-+	pkvm_guest_wait_until(READ_ONCE(boots));
-+	/* Both callers have returned, and vCPU 2 has booted and stays on. */
-+	GUEST_ASSERT_EQ(READ_ONCE(boots), 1);
-+
-+	winner = race_ret[0] == PSCI_RET_SUCCESS ? 0 : 1;
-+	loser = race_ret[!winner];
-+	GUEST_ASSERT_EQ(race_ret[winner], PSCI_RET_SUCCESS);
-+	__GUEST_ASSERT(loser == PSCI_RET_ON_PENDING || loser == PSCI_RET_ALREADY_ON,
-+		       "losing CPU_ON 0x%lx", loser);
-+
-+	GUEST_SYNC(loser);
-+	GUEST_DONE();
-+}
-+
-+static struct kvm_vcpu *secondary_vcpu;
-+static u64 sync_arg;
-+
-+static void run_secondary_on_sync(struct kvm_vcpu *vcpu, struct ucall *uc)
-+{
-+	if (uc->args[1] == SYNC_RUN_SECONDARY)
-+		pkvm_run_loop(secondary_vcpu, NULL);
-+}
-+
-+static void wire_target(struct kvm_vm *vm, struct kvm_vcpu *vcpu)
-+{
-+	u64 mpidr = vcpu_get_reg(vcpu, KVM_ARM64_SYS_REG(SYS_MPIDR_EL1));
-+
-+	write_guest_global(vm, vcpu_mpidr[vcpu->id], mpidr & MPIDR_HWID_BITMASK);
-+	write_guest_global(vm, boot_entry, pkvm_idmap_gpa(vm));
-+}
-+
-+static void wire_secondary(struct kvm_vm *vm, struct kvm_vcpu *vcpu, void *guest_code)
-+{
-+	gpa_t ctx;
-+
-+	wire_target(vm, vcpu);
-+	ctx = pkvm_vcpu_setup_boot_secondary(vcpu, guest_code);
-+	write_guest_global(vm, vcpu_ctx[vcpu->id], ctx);
-+}
-+
-+static void test_protocol(void)
-+{
-+	struct kvm_vcpu *vcpus[2];
-+	struct kvm_vm *vm;
-+
-+	vm = pkvm_vm_create(2, 0, vcpus);
-+	secondary_vcpu = vcpus[1];
-+
-+	pkvm_vcpu_setup_boot(vcpus[0], guest_primary);
-+	wire_secondary(vm, vcpus[1], guest_secondary);
-+
-+	pkvm_run_loop(vcpus[0], run_secondary_on_sync);
-+
-+	kvm_vm_free(vm);
-+}
-+
-+/* vCPU 1 exists but never runs, so EL2 never creates its hyp vCPU. */
-+static void test_cpu_on_unregistered(void)
-+{
-+	struct kvm_vcpu *vcpus[2];
-+	struct kvm_vm *vm;
-+
-+	vm = pkvm_vm_create(2, 0, vcpus);
-+
-+	pkvm_vcpu_setup_boot(vcpus[0], guest_cpu_on_unregistered);
-+	wire_target(vm, vcpus[1]);
-+
-+	pkvm_run_loop(vcpus[0], NULL);
-+
-+	kvm_vm_free(vm);
-+}
-+
-+static void assert_system_event(void *guest_code, u32 type, u64 flags)
-+{
++	const char *name = "share/unshare, and teardown zeroing";
 +	struct kvm_vcpu *vcpu;
-+	struct kvm_run *run;
 +	struct kvm_vm *vm;
++	size_t j;
++	int i;
 +
 +	vm = pkvm_vm_create_with_one_vcpu(&vcpu, guest_code);
++	guest_mem = kvm_mmap(GPA_SIZE, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS, -1);
++	vm_set_user_memory_region2(vm, GUEST_MEMSLOT, 0, GPA_BASE, GPA_SIZE, guest_mem, -1, 0);
++	virt_map(vm, GVA_BASE, GPA_BASE, GPA_SIZE / vm->page_size);
++	write_guest_global(vm, granule, granule);
 +
-+	run = vcpu->run;
-+	vcpu_run(vcpu);
-+
-+	TEST_ASSERT_KVM_EXIT_REASON(vcpu, KVM_EXIT_SYSTEM_EVENT);
-+	TEST_ASSERT_EQ(run->system_event.type, type);
-+	TEST_ASSERT(run->system_event.ndata >= 1, "ndata: %u", run->system_event.ndata);
-+	TEST_ASSERT_EQ(run->system_event.data[0], flags);
-+
++	pkvm_run_loop(vcpu, on_sync);
 +	kvm_vm_free(vm);
++
++	for (i = 0; i < GPA_PAGES; i++) {
++		u64 want = i == P_SHARED_AT_TEARDOWN ? DIRTY_VAL : 0;
++		u64 *p = host_page(i);
++
++		for (j = 0; j < granule / sizeof(*p); j++)
++			TEST_ASSERT(p[j] == want,
++				    "Guest page %d holds 0x%lx, not 0x%lx, after teardown",
++				    i, p[j], want);
++	}
++	kvm_munmap(guest_mem, GPA_SIZE);
++
++	ksft_test_result_pass("%s\n", name);
 +}
 +
-+/* When EL2 creates a hyp vCPU, the vCPU may be RUNNABLE only if it is the primary. */
-+static void assert_second_runnable_rejected(struct kvm_vcpu *vcpu)
++/*
++ * EL2 reports the share to the host as a stage-2 translation fault on the IPA with ISV clear.
++ * The host doesn't find a memslot for the IPA, and injects an external abort.
++ */
++static void test_share_outside_memslot(void)
 +{
-+	int ret = _vcpu_run(vcpu);
-+
-+	TEST_ASSERT(ret == -1 && errno == EINVAL,
-+		    "second RUNNABLE vCPU: expected -1/EINVAL, got %d/%d", ret, errno);
-+}
-+
-+static void test_forged_runnable(void)
-+{
-+	struct kvm_mp_state mps = { .mp_state = KVM_MP_STATE_RUNNABLE };
-+	struct kvm_vcpu *vcpus[2];
++	struct kvm_vcpu *vcpu;
 +	struct kvm_vm *vm;
 +
-+	vm = pkvm_vm_create(2, 0, vcpus);
-+	pkvm_vcpu_setup_boot(vcpus[0], guest_boot_and_done);
-+	pkvm_run_loop(vcpus[0], NULL);
++	vm = pkvm_vm_create_with_one_vcpu(&vcpu, guest_share_outside);
++	vm_install_sync_handler(vm, VECTOR_SYNC_CURRENT, ESR_ELx_EC_DABT_CUR, expect_sea_handler);
 +
-+	vcpu_mp_state_set(vcpus[1], &mps);
-+	assert_second_runnable_rejected(vcpus[1]);
-+
++	pkvm_run_loop(vcpu, NULL);
 +	kvm_vm_free(vm);
++
++	ksft_test_result_pass("share of an IPA outside every memslot takes an external abort\n");
 +}
 +
-+static void test_second_primary(void)
++static void test_memcache_pressure(void)
 +{
-+	struct kvm_vcpu *vcpus[2];
-+	struct kvm_vcpu_init init;
++	const char *name = "faults that each require new stage-2 tables";
++	struct kvm_vcpu *vcpu;
 +	struct kvm_vm *vm;
++	void *mem;
++	int i;
 +
-+	vm = pkvm_vm_create(2, 0, vcpus);
-+	pkvm_vcpu_setup_boot(vcpus[0], guest_boot_and_done);
-+	pkvm_run_loop(vcpus[0], NULL);
++	vm = pkvm_vm_create_with_one_vcpu(&vcpu, guest_memcache_pressure);
 +
-+	/* Re-INIT without POWER_OFF leaves the vCPU RUNNABLE. */
-+	kvm_get_default_vcpu_target(vm, &init);
-+	init.features[0] |= BIT(KVM_ARM_VCPU_PSCI_0_2);
-+	vcpu_ioctl(vcpus[1], KVM_ARM_VCPU_INIT, &init);
-+	assert_second_runnable_rejected(vcpus[1]);
++	/* 32G on a 64K host, of which the guest touches one page per block. */
++	mem = kvm_mmap(PRESSURE_SIZE, PROT_READ | PROT_WRITE,
++		       MAP_PRIVATE | MAP_ANONYMOUS | MAP_NORESERVE, -1);
++	if (thp_configured())
++		kvm_madvise(mem, PRESSURE_SIZE, MADV_NOHUGEPAGE);
++	vm_set_user_memory_region2(vm, PRESSURE_MEMSLOT, 0, PRESSURE_GPA, PRESSURE_SIZE,
++				   mem, -1, 0);
++	for (i = 0; i < PRESSURE_PAGES; i++)
++		virt_pg_map(vm, PRESSURE_GVA + i * granule, PRESSURE_GPA + i * BLOCK_SIZE);
++	write_guest_global(vm, granule, granule);
 +
++	pkvm_run_loop(vcpu, NULL);
 +	kvm_vm_free(vm);
++	kvm_munmap(mem, PRESSURE_SIZE);
++
++	ksft_test_result_pass("%s\n", name);
 +}
 +
-+/* Once a secondary has a hyp vCPU that is off, the host can't set it RUNNABLE or SUSPENDED. */
-+static void test_run_gate_off(void)
++static unsigned long hugetlb_free_pages(void)
 +{
-+	struct kvm_mp_state mps = { .mp_state = KVM_MP_STATE_RUNNABLE };
-+	struct kvm_vcpu *vcpus[2];
++	unsigned long free = 0, rsvd = 0;
++	char line[64];
++	FILE *f;
++
++	f = fopen("/proc/meminfo", "r");
++	TEST_ASSERT(f, "fopen /proc/meminfo");
++
++	while (fgets(line, sizeof(line), f)) {
++		if (sscanf(line, "HugePages_Free: %lu", &free) == 1)
++			continue;
++		if (sscanf(line, "HugePages_Rsvd: %lu", &rsvd) == 1)
++			break;
++	}
++	fclose(f);
++
++	return free > rsvd ? free - rsvd : 0;
++}
++
++/* A protected guest's pages must be swap-backed, so the first fault on a hugetlb page fails. */
++static void test_hugetlb_refused(const char *name)
++{
++	size_t hpage_size = get_backing_src_pagesz(VM_MEM_SRC_ANONYMOUS_HUGETLB);
++	gpa_t gpa = align_up(GPA_BASE, hpage_size);
++	struct kvm_vcpu *vcpu;
 +	struct kvm_vm *vm;
 +	int ret;
 +
-+	vm = pkvm_vm_create(2, 0, vcpus);
-+
-+	pkvm_vcpu_setup_boot_secondary(vcpus[1], guest_boot_and_done);
-+
-+	ret = __vcpu_ioctl(vcpus[1], KVM_SET_MP_STATE, &mps);
-+	TEST_ASSERT(ret == -1 && errno == EPERM,
-+		    "forged RUNNABLE: expected -1/EPERM, got %d/%d", ret, errno);
-+	mps.mp_state = KVM_MP_STATE_SUSPENDED;
-+	ret = __vcpu_ioctl(vcpus[1], KVM_SET_MP_STATE, &mps);
-+	TEST_ASSERT(ret == -1 && errno == EPERM,
-+		    "forged SUSPENDED: expected -1/EPERM, got %d/%d", ret, errno);
-+
-+	kvm_vm_free(vm);
-+}
-+
-+static void *vcpu_thread(void *vcpu)
-+{
-+	pkvm_run_loop(vcpu, NULL);
-+	return NULL;
-+}
-+
-+static void record_sync(struct kvm_vcpu *vcpu, struct ucall *uc)
-+{
-+	sync_arg = uc->args[1];
-+}
-+
-+/* The secondary runs on its own thread, so a CPU_ON can race its CPU_OFF. */
-+static void run_threaded(struct kvm_vcpu *vcpus[])
-+{
-+	pthread_t thread;
-+
-+	kvm_pthread_create(&thread, NULL, vcpu_thread, vcpus[1]);
-+	pkvm_run_loop(vcpus[0], record_sync);
-+	kvm_pthread_join(thread, NULL);
-+}
-+
-+static void test_stress(void)
-+{
-+	struct kvm_vcpu *vcpus[2];
-+	struct kvm_vm *vm;
-+
-+	vm = pkvm_vm_create(2, 0, vcpus);
-+
-+	pkvm_vcpu_setup_boot(vcpus[0], guest_stress_primary);
-+	wire_secondary(vm, vcpus[1], guest_stress_secondary);
-+
-+	run_threaded(vcpus);
-+
-+	kvm_vm_free(vm);
-+}
-+
-+static void test_alternating_ctx(void)
-+{
-+	struct kvm_vcpu *vcpus[2];
-+	struct kvm_vm *vm;
-+
-+	vm = pkvm_vm_create(2, 0, vcpus);
-+	vm_userspace_mem_region_add(vm, VM_MEM_SRC_ANONYMOUS, ALT_CTX, ALT_MEMSLOT,
-+				    vm_adjust_num_guest_pages(vm->mode, 1), 0);
-+	virt_map(vm, ALT_CTX, ALT_CTX, 1);
-+
-+	pkvm_vcpu_setup_boot(vcpus[0], guest_alt_primary);
-+	wire_secondary(vm, vcpus[1], guest_alt_secondary_host_ctx);
-+
-+	run_threaded(vcpus);
-+
-+	kvm_vm_free(vm);
-+}
-+
-+static void test_handshake(void)
-+{
-+	struct kvm_vcpu *vcpus[2];
-+	struct kvm_vm *vm;
-+
-+	vm = pkvm_vm_create(2, 0, vcpus);
-+
-+	pkvm_vcpu_setup_boot(vcpus[0], guest_handshake_primary);
-+	wire_secondary(vm, vcpus[1], guest_handshake_secondary);
-+
-+	run_threaded(vcpus);
-+
-+	kvm_vm_free(vm);
-+}
-+
-+/* Returns the number of rounds in which the losing CPU_ON returned ON_PENDING. */
-+static int test_concurrent_cpu_on(void)
-+{
-+	int i, on_pending = 0;
-+
-+	for (i = 0; i < RACE_ROUNDS; i++) {
-+		struct kvm_vcpu *vcpus[3];
-+		pthread_t target;
-+		struct kvm_vm *vm;
-+
-+		vm = pkvm_vm_create(3, 0, vcpus);
-+
-+		pkvm_vcpu_setup_boot(vcpus[0], guest_race_primary);
-+		wire_secondary(vm, vcpus[1], guest_race_caller);
-+		wire_secondary(vm, vcpus[2], guest_race_target);
-+
-+		kvm_pthread_create(&target, NULL, vcpu_thread, vcpus[2]);
-+		run_threaded(vcpus);
-+		kvm_pthread_join(target, NULL);
-+
++	vm = pkvm_vm_create_with_one_vcpu(&vcpu, guest_touch_one_page);
++	if (gpa + hpage_size > pkvm_idmap_gpa(vm)) {
 +		kvm_vm_free(vm);
-+
-+		on_pending += sync_arg == PSCI_RET_ON_PENDING;
++		ksft_test_result_skip("%s: default hugepage doesn't fit in IPA space\n", name);
++		return;
 +	}
 +
-+	return on_pending;
++	vm_userspace_mem_region_add(vm, VM_MEM_SRC_ANONYMOUS_HUGETLB, gpa, GUEST_MEMSLOT,
++				    hpage_size / vm->page_size, 0);
++	virt_map(vm, GVA_BASE, gpa, 1);
++
++	ret = _vcpu_run(vcpu);
++	TEST_ASSERT(ret == -1 && errno == EIO,
++		    "hugetlb-backed memslot: KVM_RUN rc %d errno %d", ret, errno);
++
++	kvm_vm_free(vm);
++
++	ksft_test_result_pass("%s\n", name);
 +}
 +
 +int main(void)
 +{
-+	int on_pending;
++	const char *hugetlb = "hugetlb memory rejected for a protected VM";
 +
 +	TEST_REQUIRE(pkvm_supported());
++	granule = getpagesize();
 +
 +	ksft_print_header();
-+	ksft_set_plan(13);
++	ksft_set_plan(4);
 +
-+	test_protocol();
-+	ksft_test_result_pass("PSCI protocol and CPU_ON boot\n");
-+	test_cpu_on_unregistered();
-+	ksft_test_result_pass("CPU_ON of a vCPU with no hyp vCPU\n");
-+	assert_system_event(guest_system_off, KVM_SYSTEM_EVENT_SHUTDOWN, 0);
-+	ksft_test_result_pass("SYSTEM_OFF\n");
-+	assert_system_event(guest_system_reset, KVM_SYSTEM_EVENT_RESET, 0);
-+	ksft_test_result_pass("SYSTEM_RESET\n");
-+	assert_system_event(guest_system_reset2_smc32, KVM_SYSTEM_EVENT_RESET,
-+			    KVM_SYSTEM_EVENT_RESET_FLAG_PSCI_RESET2);
-+	ksft_test_result_pass("SYSTEM_RESET2 (SMC32)\n");
-+	assert_system_event(guest_system_reset2_smc64, KVM_SYSTEM_EVENT_RESET,
-+			    KVM_SYSTEM_EVENT_RESET_FLAG_PSCI_RESET2);
-+	ksft_test_result_pass("SYSTEM_RESET2 (SMC64)\n");
-+	test_forged_runnable();
-+	ksft_test_result_pass("forged RUNNABLE rejected at hyp vCPU creation\n");
-+	test_second_primary();
-+	ksft_test_result_pass("second RUNNABLE vCPU rejected\n");
-+	test_run_gate_off();
-+	ksft_test_result_pass("forged RUNNABLE and SUSPENDED of an OFF vCPU rejected\n");
-+	test_stress();
-+	ksft_test_result_pass("CPU_ON/CPU_OFF race: %d boots\n", STRESS_BOOTS);
-+	test_alternating_ctx();
-+	ksft_test_result_pass("CPU_ON alternating context: %d boots\n", ALT_BOOTS);
-+	test_handshake();
-+	ksft_test_result_pass("CPU_OFF/CPU_ON handshake: %d cycles\n", HANDSHAKE_CYCLES);
-+	on_pending = test_concurrent_cpu_on();
-+	ksft_test_result_pass("concurrent CPU_ON: one winner in %d rounds, %d ON_PENDING losers\n",
-+			      RACE_ROUNDS, on_pending);
++	test_run();
++
++	if (hugetlb_free_pages())
++		test_hugetlb_refused(hugetlb);
++	else
++		ksft_test_result_skip("%s: no hugetlb pages free\n", hugetlb);
++
++	test_share_outside_memslot();
++	test_memcache_pressure();
 +
 +	ksft_finished();
 +}
