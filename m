@@ -1,105 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797240670;
-	b=ZrFFAwvc8nsflLdA00c0PjcuFONvFj6CwDVl5tZLpVWLokmqoqZk5wPGnZ05cguBfMtz
-	 k8JKTrQ6fy4j3RCat32+DbOEqpnpso71j8X1qsdXwdlshSd6MhLz2MUjw/TNVjtsRiISY
-	 Z330aeOJFnhQYhkySt8jj2f7qtOLMHpJh6L4NowV/9ysVFl59AyHZG7OsY7hSTkKZfXZc
-	 TrEDJtopDHoG1GkxUGc/8gvYclex2el54i8kHF1hZ+FJ6Bm8wwEdrwoNgWKokwwKjrHHB
-	 dEzoOf6KCVr4WABBxuAMJs3snawKXX3bv7RBIApxgtyZ/gx2SPqU3Ix48O19ds6sEdQ==
+	t=1797240989;
+	b=zdF/U3GdwDbVaVdx1ED3kRS3u6J8lIQRMzme6ULOJGYWf5uwBlLOI3ZVxHfgjX5+vYtD
+	 PNothq35QYDhPFlkEx+hP78YHuMGZHDNAwM2aGZgioER6Z0dzI5+8k0l+p/+IjHnEhLo/
+	 r4sTNeVuHCUXdjNDxrVsQjsWlAQe9sARz15ulmtmSSo/CDrQYGXXnBSvXrV+0WS6jN83/
+	 gJzw8oQM6qOWt24N2qi4xuZX+drk67yRwId8+5HCv0ZvdMh0PfQ5S3Q6FJn2rpgREdWgP
+	 k19p5zrNJdKcW42BWPSre2Aw8MsIH1jhaPxcVjlHdlQkD8rFyhE5Tc24p/Z8tJm4PtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797240670;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=dYh+bXgZSQTrRYlgwz6pdrBrPY4yTplaAqk8gdMZvwo=;
-	b=spia4jTN0jCG0fnlcIvvVVK7l9fruDKx/1MpRiNyyuJHJSke98/9I/+Oz9saBC7NetPw
-	 oh/CnyYfbWY5dxQJps0QcoOoNFnin4GLRi1xL/xz4LHVEHAj8iAQaV9hL+qJpIeVqtSbx
-	 9pekSvAE1d5oSshByyTGyaKm+tq7iTb4aS2/icha2vpZFdw2E64pLohgS+CD+Utu2tKXm
-	 lu8yBM93NJfeFSYBrOuwSdjy6qy+JojutJgyXrjXn+8lcyO3q0hnt16WY3UT0UWmmz+Tl
-	 2zHxCi5D1/bXS/XEbf/5Ym5vhnsfN4fnoE786Xf9QM6Tp6bCoQowY9aFU0uZv21FLdw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797240989;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=CyMeq8vO9aTIHFV+xSlk6v5hH6nF0q1SG7Kcwf8F7yY=;
+	b=yDCEilo4KiCaNUf8qxeaknCtk7fPozmKwdiIDuf/fv4mFeeE0KBfeNYZucDUzfA1hxun
+	 mCWm7NiVXxs9C9193NKkEStqdSBdnvf/C4wrc620WZXjgGvaW71G3nMYd09XM8QQtK9t/
+	 Y8t+a58vw1OlO6bcd+4tkBD5U8oEdCLTT97/OKGeHOwjk0VWufzd6p2ZuAfzf5lT5kUcW
+	 jwQJATBfiFDq6tEelZoOR5dQ1a+TOvZOKQoCZHwct7SklG66wzEjIO44mXIsWF5w9sgws
+	 2V5dtvUpS2als/NCa14PNZcJ3VIp4SfWN33BZNhqKZsVb2OHnjUghTJRGRV8ryD9bzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IJ1N1FN+;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=SZbOvumM;
+	arc=none smtp.remote-ip=95.215.58.7
+Received: from mta1.migadu.com (out-7.mta1.migadu.com [95.215.58.7])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26597606A68C
-	for <kvmarm@lists.linux.dev>; Mon, 14 Dec 2026 09:31:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26597606A68C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53334606A327
+	for <kvmarm@lists.linux.dev>; Mon, 14 Dec 2026 09:36:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53334606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IJ1N1FN+
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4cf418d85bbso1719381f8f.2
-        for <kvmarm@lists.linux.dev>; Mon, 14 Dec 2026 01:31:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797240668; x=1797845468; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=dYh+bXgZSQTrRYlgwz6pdrBrPY4yTplaAqk8gdMZvwo=;
-        b=IJ1N1FN+JqZJT1BcLujVaiy+7yDe6VXcsiKxJ7dBiXmdhBagRAiUzCeyhohK9eSP+Q
-         csBOLIAFMlQorpQ3UhrTCpGU8clTMhA+DuTPkr9mRjjlih5IqE+z+xkqhX164J78GqUa
-         OwwVNITKTgIZd27exBefaXw01SW3gBAzOuJQaOdbAQpo/AUB1FmRNuqaDfA/bSm7+3L4
-         07+vNz1AMes9lkcOdCam0YqCYdph4K1h1NSFkL+UQtag3j1x+zlcR/DuhcGf9QX34CTX
-         sAju5F0pQtJUZmTcXjPlJJIkxQkHzmnmNlkVqc4AeZBYsm7ewl3RH9aetIOvxWIbeqwY
-         pCOg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797240668; x=1797845468;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dYh+bXgZSQTrRYlgwz6pdrBrPY4yTplaAqk8gdMZvwo=;
-        b=WoLPEKMWn3zK02Wfs19l/iEVP8PI/rDVfYAeE2m0F5BEsBQEwmMKy6HdSq/xg66puu
-         RpTrfzRW8OVhAnCUwTPjKG/CJQjPijvsP3ijiFQe2e17Q9uIeT2cVLwqzPPoZaD5zoLx
-         IPuVRjRCkHkk0gbZKaTx6bmSoyN0eusW6B4/wCGb/ZrNlPKoic9DoD07lwKcTP5enFPc
-         KVOIyZtJTvUKKlKFmrmZWGkC9MEx4kkoHfFQVvuNtJZEnDNCT68AQXsuw8HIqwYvR+Ob
-         91ZL/obwKguUZwd1G5xNfT7/PqlOb9W6r8UbxDuJvDQMzBFNdaeC40R4jodLZ3D6oM58
-         +AAA==
-X-Forwarded-Encrypted: i=1; AL+hErHGV96N0xLxxzkXuVabAxpjkGVFVOKxf3LA7RZNmBGPggUlcUyiC0GKQJh66B0JbCp7AuI6Js8=@lists.linux.dev
-X-Gm-Message-State: AB4q+uElY1YE9Put1YwbShA99GFvL79kRg2SIf9HSUFj4Rx/7n4I8A2B
-	+1xTdm17ojbBF44I7OOFvVnvGoh7JjkrtHhEJcWfRjdWkOm5+4BN1FtJgdzLBn4leA==
-X-Gm-Gg: AZFdTZef+u9h9QAnrpNh+wrb3eLGLMTB3hQVJvqSb882eQHWYCpK/5iz/Xb8bTsJQvS
-	qiYVr65JwZ0gRQhX4qQ/GC5yfNX2DlL9EhACQCjcMTqBK7yOyls89/oDOFicOI4+fCTTEM3JbI4
-	JAw94R7aNUwOkyt96ay5h9yUbcvZTL3Xirn0uFeA7vIqpOdi846sKJAvppx0e7mzy5G+wPybJ2O
-	APiqhOfBG43IP280FqzLClyOtCw7Ih/AXZlDzRnjEx1wbDZMAts2vN3wkJCwRC4vMB01iFvUu2O
-	HKOsefQISoNCmNTNjlIicBr4JADgMU7Znc/Ubb/kOZPdlCEVjzBNlfVu5uoBHVNuXAwKiFZtfTF
-	jduX9vzGkCDvedVHCwqcv7Uo0tTnHNv4qgHU82giSMILc6xyM1n1TmGz6ij6+dT6QgxK6xcT+BU
-	GximH2/RFxRRJUHXZh03VWKDoyz5YBM6PN1ODEQYIDxbo3JI8JdENi8CuidAP7JaZpKl0wvyspK
-	cMW8KlBRN1fKR1fWsPw5n4ycTpWCq4/3Qo2guDmD24CUYj9OZKTICbmK+hwRGq5ycHPKLIsRN2K
-	2p8afGr6abCKXlRIPPR5BJRU3hmmO8C7w9x7L7Ohxd9qjNe5uY66OSbCralGnaO7v9dLjShywZO
-	o9nYVVGXETVZyGI9acpPg53wHgIFZbixGAPv1r3KnSwE=
-X-Received: by 2002:a05:6000:2506:b0:4e5:5137:a620 with SMTP id ffacd0b85a97d-4e55137a795mr10179223f8f.19.1797240661387;
-        Mon, 14 Dec 2026 01:31:01 -0800 (PST)
-Received: from google.com (0.182.34.34.bc.googleusercontent.com. [34.34.182.0])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64c209221sm8203724f8f.13.2026.12.14.01.30.59
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 01:30:59 -0800 (PST)
-Date: Mon, 14 Dec 2026 09:30:55 +0000
-From: Vincent Donnefort <vdonnefort@google.com>
-To: Fuad Tabba <fuad.tabba@linux.dev>
-Cc: Will Deacon <will@kernel.org>, Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>, kvmarm@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=SZbOvumM
+X-Envelope-To: kvmarm@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=Us6Xalm7rtpbZ6kTowXwXJcOATjJvELneqIPrJ1Z+Js=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797240986; v=1; x=1797845786;
+ b=SZbOvumMGdVz6jgmE7jE4BusBe3MF5ljTtx0G2VpTtBkYvM8RPJeHiBh3NLCEtP1LbFgwlXb
+ 78q0mrG0mXEcbZDoH+yhI6R9kS6ZJpVzbEaueGaxRN/MdZPcYGzEXjragkIcqQd0Xo16211R009
+ IYXYq/ukh5nNF3iRmsvs3bqQ=
+X-Envelope-To: kvmarm@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id 3513483ae311ae8a;
+	Mon, 14 Dec 2026 09:36:25 +0000
+X-Mizu-Trace-ID: 3513483ae311ae8a
+X-Migadu-Flow: FLOW_OUT
+From: Fuad Tabba <fuad.tabba@linux.dev>
+To: Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>
+Cc: Will Deacon <will@kernel.org>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Sean Christopherson <seanjc@google.com>,
+	Shuah Khan <shuah@kernel.org>,
 	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
 	Suzuki K Poulose <suzuki.poulose@arm.com>,
 	Zenghui Yu <yuzenghui@huawei.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Quentin Perret <qperret@google.com>
-Subject: Re: [PATCH] KVM: arm64: Retry a long-term pin of a protected guest
- page on -ENOMEM
-Message-ID: <ax-3T4S_yZ1cfld9@google.com>
-References: <20261209082612.248647-1-fuad.tabba@linux.dev>
- <axpsPsUK67f2h7HA@google.com>
- <axx4FRMNEwMseO3Q@willie-the-truck>
- <CA+EHjTzgWUNkoB3vcqabjLxWmTHqfo2VV7P3mgbvoWkAw0MBfA@mail.gmail.com>
+	Vincent Donnefort <vdonnefort@google.com>,
+	Quentin Perret <qperret@google.com>,
+	=?UTF-8?q?=C8=98tefania=20Ion?= <stefion@google.com>,
+	Mihai Moldovanu <mmol@google.com>,
+	Fuad Tabba <tabba@google.com>,
+	kvmarm@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	kvm@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v4 00/18] KVM: arm64: selftests: Tests for protected VMs
+Date: Mon, 14 Dec 2026 09:36:06 +0000
+Message-ID: <20261214093625.3652669-1-fuad.tabba@linux.dev>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -109,56 +80,104 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CA+EHjTzgWUNkoB3vcqabjLxWmTHqfo2VV7P3mgbvoWkAw0MBfA@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 14, 2026 at 07:54:13AM +0000, Fuad Tabba wrote:
-> On Fri, 11 Dec 2026 at 22:24, Will Deacon <will@kernel.org> wrote:
-> >
-> > On Thu, Dec 10, 2026 at 09:09:18AM +0000, Vincent Donnefort wrote:
-> > > On Wed, Dec 09, 2026 at 08:26:12AM +0000, Fuad Tabba wrote:
-> > > > KVM resolves a protected VM's stage-2 fault by taking a long-term pin
-> > > > on the page and donating it to the guest. For a page in CMA or
-> > > > ZONE_MOVABLE, GUP pins it, finds that it has to migrate the folio, and
-> > > > drops the pin to do so. However, if another vCPU's pin_user_pages()
-> > > > holds its pin on the same folio, the migration fails and
-> > > > pin_user_pages() returns -ENOMEM to the vCPU that was migrating it.
-> > > > That vCPU's KVM_RUN then fails.
-> > > >
-> > > > Rather than return to the guest to take the fault again, which would
-> > > > repeat for as long as something else holds a reference to the page,
-> > > > retry the call once under the mmap write lock. Other vCPUs make the call
-> > > > under the mmap read lock, so they are kept out of pin_user_pages()
-> > > > during the retry. A second -ENOMEM fails KVM_RUN as before.
-> > >
-> > > It feels like we might as well take the write lock directly? The hypervisor
-> > > abort path is serialized anyway.
-> >
-> > Is it? It really shouldn't be, so I'd rather fix that than make it worse.
-> > Which serialisation are you referring to?
+Hi folks,
 
-  mmu_lock
-    host_lock_component
-       guest_lock_component
+Since v3 [1], various fixes thanks to Sashiko's sharp eyes.
 
-That's why I am not sure the read_lock before really changes anything.
+This series adds selftests for protected VMs. A test skips on a host
+without pKVM, and a case skips where the host doesn't have the feature
+it tests, e.g., PtrAuth, SVE or hugetlb pages.
 
-> >
-> > > Alternatively, I am not sure I understand why return -EAGAIN isn't a good
-> > > solution either?
-> >
-> > Yes, I think that's a better fix. If the VMM tries to map pinned memory
-> > into a protected guest (e.g. Fuad's pipe example), then the vCPU is going
-> > to stop making progress when it tries to fault it in, but that's on the
-> > VMM and the system itself is fine.
+Each group of related features gets its own test, rather than cases in
+existing tests such as psci_test, hypercalls or set_id_regs. A
+protected guest has its own boot path, has to share the ucall pool
+before its first ucall, and gets the opposite result for many of those
+tests' checks.
 
-I understood from a previous email that this problem could occur with thigs
-outside of the VMM control. But now I realised that wouldn't make sense really
-since the lock is current->mm.
+The series is structured as follows:
 
+  01:     external_aborts: an abort injected before a vCPU's first run.
+  02-04:  Generic selftest changes: creating a protected VM, the pKVM
+          function IDs and the ucall pool's address.
+  05-06:  Protected-VM library: boot trampoline and helpers.
+  07-17:  The tests.
+  18:     MOPS, PIE, POE and FPMR checks in pkvm_id_regs.
+
+Tested on QEMU in protected mode, under hVHE and nVHE.
+
+Based on kvmarm/next (2d3be14a28820), which has the debug and SVE
+support [2]. By the way, Sean, patches 2 and 4 are the only changes to
+the common selftest library.
+
+Cheers,
+/fuad
+
+[1] https://lore.kernel.org/all/20261210083513.2257593-1-fuad.tabba@linux.dev/
+[2] https://lore.kernel.org/all/20261125153911.106793-1-fuad.tabba@linux.dev/
+
+Fuad Tabba (17):
+  KVM: arm64: selftests: Inject an abort before a vCPU's first run
+  KVM: selftests: Allow arm64 tests to create protected VMs
+  tools: arm-smccc: Add the pKVM memory sharing function IDs
+  KVM: selftests: Record the ucall pool's guest physical address
+  KVM: arm64: selftests: Add protected-VM library helpers
+  KVM: arm64: selftests: Add pkvm_host_abi host-interface test
+  KVM: arm64: selftests: Add pkvm_psci multi-vCPU PSCI test
+  KVM: arm64: selftests: Add pkvm_mem_share hypercall test
+  KVM: arm64: selftests: Add pkvm_smccc hypercall test
+  KVM: arm64: selftests: Add pkvm_id_regs register and trap test
+  KVM: arm64: selftests: Add pkvm_vcpu_regs register-state test
+  KVM: arm64: selftests: Add pkvm_irq interrupt test
+  KVM: arm64: selftests: Add pkvm_isolation host-access test
+  KVM: arm64: selftests: Add pkvm_lifecycle teardown test
+  KVM: arm64: selftests: Add pkvm_exceptions debug and SError test
+  KVM: arm64: selftests: Add pkvm_sve vector-length test
+  KVM: arm64: selftests: Check MOPS, PIE, POE and FPMR in a protected VM
+
+Will Deacon (1):
+  KVM: arm64: selftests: Add protected-VM boot trampoline
+
+ tools/include/linux/arm-smccc.h               |  22 +
+ tools/testing/selftests/kvm/Makefile.kvm      |  13 +
+ .../selftests/kvm/arm64/external_aborts.c     |  22 +
+ .../selftests/kvm/arm64/pkvm_exceptions.c     | 227 +++++++
+ .../selftests/kvm/arm64/pkvm_host_abi.c       | 435 ++++++++++++
+ .../selftests/kvm/arm64/pkvm_id_regs.c        | 366 ++++++++++
+ tools/testing/selftests/kvm/arm64/pkvm_irq.c  | 257 +++++++
+ .../selftests/kvm/arm64/pkvm_isolation.c      | 231 +++++++
+ .../selftests/kvm/arm64/pkvm_lifecycle.c      | 107 +++
+ .../selftests/kvm/arm64/pkvm_mem_share.c      | 394 +++++++++++
+ tools/testing/selftests/kvm/arm64/pkvm_psci.c | 625 ++++++++++++++++++
+ .../testing/selftests/kvm/arm64/pkvm_smccc.c  | 116 ++++
+ tools/testing/selftests/kvm/arm64/pkvm_sve.c  | 331 ++++++++++
+ .../selftests/kvm/arm64/pkvm_vcpu_regs.c      | 207 ++++++
+ .../selftests/kvm/include/arm64/pkvm.h        |  90 +++
+ .../testing/selftests/kvm/include/kvm_util.h  |   1 +
+ tools/testing/selftests/kvm/lib/arm64/pkvm.c  | 255 +++++++
+ .../selftests/kvm/lib/arm64/pvm-entry.S       |  56 ++
+ tools/testing/selftests/kvm/lib/kvm_util.c    |   5 +-
+ .../testing/selftests/kvm/lib/ucall_common.c  |   1 +
+ 20 files changed, 3759 insertions(+), 2 deletions(-)
+ create mode 100644 tools/testing/selftests/kvm/arm64/pkvm_exceptions.c
+ create mode 100644 tools/testing/selftests/kvm/arm64/pkvm_host_abi.c
+ create mode 100644 tools/testing/selftests/kvm/arm64/pkvm_id_regs.c
+ create mode 100644 tools/testing/selftests/kvm/arm64/pkvm_irq.c
+ create mode 100644 tools/testing/selftests/kvm/arm64/pkvm_isolation.c
+ create mode 100644 tools/testing/selftests/kvm/arm64/pkvm_lifecycle.c
+ create mode 100644 tools/testing/selftests/kvm/arm64/pkvm_mem_share.c
+ create mode 100644 tools/testing/selftests/kvm/arm64/pkvm_psci.c
+ create mode 100644 tools/testing/selftests/kvm/arm64/pkvm_smccc.c
+ create mode 100644 tools/testing/selftests/kvm/arm64/pkvm_sve.c
+ create mode 100644 tools/testing/selftests/kvm/arm64/pkvm_vcpu_regs.c
+ create mode 100644 tools/testing/selftests/kvm/include/arm64/pkvm.h
+ create mode 100644 tools/testing/selftests/kvm/lib/arm64/pkvm.c
+ create mode 100644 tools/testing/selftests/kvm/lib/arm64/pvm-entry.S
+
+
+base-commit: 2d3be14a288207e28386fccef2d5eae2dde8e082
 -- 
-Vincent
-> 
-> Ack.
-> /fuad
+2.47.3
+
