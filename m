@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797242081;
-	b=OYh/vhkOQvjVLK2Mi2eD5wP8lTisv0eHCVdLUvF3I/k60lnpLqfX7nb69ns6Af7gkSIr
-	 qcNyqyesQR8n6LW1hAdG7hVYXlruK+8lr/vo8GkF64KeDWpLTwm8bjIj2CAhJ3JX2Q+R5
-	 jz0N4bRVeJcYlEFgFWldz/baWS2Y3UP6Q8q5dfFQU7EJB1lz3LXsJBSzIsoHSEQtAAi7T
-	 Q0Fg3an5spPVm626Go/pPtkl4rz3+1Z+Xxj262WuiEzyRycTQHAc2pabRlLwaRqlzNAP7
-	 NJjQnA/u03gB5BReNVh5pZffVf0I/ao3CK1WNhDfd8dAvrrVOmZoBNtCq0DpQieJh9g==
+	t=1797242094;
+	b=gsNkUSCKL2kyjSqdOh7/nl6vlPg/Qsudndsos/D1qlRq1qB9nMTwsf13irImVUQSsJJM
+	 zOOw9kdBuILzsCIAyWRdYV51Q/kwDj/OUULNAUH7rmr8ZJtzS0/6D6QQqX8lR90wBjzK5
+	 isd6wcXcKtS90fjmEqCI/zMqUMFn376Jb2UJLnax/3Iaxuz1yruaTyF7lDhgF8yjqbY+9
+	 pJ0exuEPbUUmJBrndrXSrguyvWikPu2G87jCsVqSao5rs3Xp9bMwXfDhXm5R90Eu4poxt
+	 ey0H6oTFFWHSibBv3zp14bYfd6pbhewlwkhrV6velJivb5SvEGoxLQqmV8NCN4aT8wg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797242081;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797242094;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=H9Zg7A9NkxT8oQVm1BGt2mZu8/0rMVJlfNoibIneu60=;
-	b=hdTPUZLmsKA3CuKX95WCIkyvtcbGInErXTwWxM1Puxk/yNnfRiHAgdFIM0kO71GwvArN
-	 3Z6FovR4EgxbrH6dO9r0hU4mLhxaSuRZS5lX1jDCVi5xlg3bUEsP8tJzuU2Q8aMD28nCe
-	 aCXGMsQyyykn9vCrQNP/igHffZ2Rs28kxWqE65EynukHI65LeSTb+KrPswpTA0DiDr5Hc
-	 uzcOI/RQxRNxmpM0IMEHNogR4bC4DZ4LdMVdjBOcH9ilSIe3tXTjY/Qu4tt/m+Mlg5O2q
-	 yARz0xLhqPsZF6hon0rnI0RgO49txM6KN+P7zbuUerr0E7F1OnJrPyV/WlwzB/Ug0kw==
+	bh=wP6LLVKXAh4z8fO5ItkrBBDC/utt2T4zfN95/kgMSxY=;
+	b=LCT/DF1hpJ6MYMCEx89tyOjaRH11yvgZLXkHEsWqo/mCi9GB+WVAT6vatID14xk0Ub2E
+	 6A9vPcNFpHe0t7dGtiXCYUesUv9r+upfWYXjbGrqPpvKRe1NUm9tOaAgAp7KiaP6YqJRE
+	 LA+EcLal2BLkXQYKzsLOmJvd/I9yj5mi03LPfeoETzclxG1/ByDrH6z4M801VUFUDNdCe
+	 AoAtCqB30OAlsRyvN1qmbIyyzCtEwJnQgjE0tnndt5FqRE2zftc7vtU0n1HWLvnQtA7YS
+	 PfvA6XfsvXtx6CLnJ+ksOvpMUgyz5kloaHekag0fdGbyjUf7X95lj09K55DnryRWRMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gDDrfwDV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jie9QX8t;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7687C606A31D;
-	Mon, 14 Dec 2026 09:54:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 127B1606A32D;
+	Mon, 14 Dec 2026 09:54:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gDDrfwDV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B95011F01563;
-	Mon, 14 Dec 2026 09:54:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jie9QX8t
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B24821F00936;
+	Mon, 14 Dec 2026 09:54:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797242081;
-	bh=H9Zg7A9NkxT8oQVm1BGt2mZu8/0rMVJlfNoibIneu60=;
+	s=k20260515; t=1797242093;
+	bh=wP6LLVKXAh4z8fO5ItkrBBDC/utt2T4zfN95/kgMSxY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=gDDrfwDVZNNaDDU7EEwnAObqtnbLgMPaBk3irs8+LHctOY2KJfrTyxYsoQaLwWbKO
-	 CC0fKObrCMYvSY/j3L6Hp6Ts6gxGKqp0G15yGejrPEIyiQCC00azcnzsUgvTNJb7Ay
-	 ZdyDeYDU27bWoJaYCZI2h2kjeJgFPpQ97bxYwmPcw67hfGB8QSlLvN6A2TyALGwysm
-	 68bIDk+U9O660C6JEzJJHQK2Op+r/ZQRjEdxplLvUia7jhiFfwnozUK4hZOaQ0AZpm
-	 h++mcnwAjkk7Z0Jz/JjdZrUU93+Aq6vI9hXywORbRECZVDpAPNME/GfKXFbk6Ta9my
-	 hp+T7BjHc0Nbw==
-Message-ID: <sashiko-outbox-268235@kernel.org>
+	b=jie9QX8takoB+ZiBPOx6WOmFlqbuG/hkDx2xm07JawVtl+YZj76MFLfeQvrZMXzrc
+	 ghEGY+6fGULnZw/0Ye7CdthRpJGy3QtvV4/zTxnKIP1HKbftEkbW401MTmiHChAiKG
+	 RCC9N075G0Vq3EK+3IItr0f12deNGVq8Xe/h7SJtJTmQGZvd2IY56EjSRpdrCCEfpo
+	 rqfx8k3++MeIf5hVOTeubyONZdkWw1lYTBa21ZtYnsQQXb0Bd6DLdqOTC7gQEIkRSo
+	 dz+f42yK4H8/tqGI7sd7YbmLV42epk1Fjq6giQNRkllo7IgypPl33plvwHXzfjVUbW
+	 cem/rPE8qAAAw==
+Message-ID: <sashiko-outbox-268238@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 15/18] KVM: arm64: selftests: Add pkvm_lifecycle
- teardown test
+Subject: Re: [PATCH v4 14/18] KVM: arm64: selftests: Add pkvm_isolation
+ host-access test
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Fuad Tabba" <fuad.tabba@linux.dev>
 Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, "Oliver Upton" <oupton@kernel.org>, "Marc
  Zyngier" <maz@kernel.org>
-In-Reply-To: <20261214093625.3652669-16-fuad.tabba@linux.dev>
+In-Reply-To: <20261214093625.3652669-15-fuad.tabba@linux.dev>
 References: <20261214093625.3652669-1-fuad.tabba@linux.dev>
- <20261214093625.3652669-16-fuad.tabba@linux.dev>
+ <20261214093625.3652669-15-fuad.tabba@linux.dev>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvmarm@lists.linux.dev
@@ -62,74 +62,60 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 09:54:40 +0000
+Date: Mon, 14 Dec 2026 09:54:53 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] KVM: arm64: selftests: unsigned underflow in run_vm() masks
-  VmLck drop
+- [Low] KVM: arm64: selftests: double munmap of DATA_MEMSLOT in
+  host_munmap()
 --
 
-commit be599f71b38f50d1621073d21eaf72cd789081a7
+commit f37aef3f9a5f9e92da190e47abda4264382a50ed
 Author: Fuad Tabba <fuad.tabba@linux.dev>
 
-KVM: arm64: selftests: Add pkvm_lifecycle teardown test
+KVM: arm64: selftests: Add pkvm_isolation host-access test
 
-This commit adds a pKVM selftest that creates, runs, and frees more
-protected VMs than EL2's VM table holds in random order, verifying that
-each VM's memory survives other VMs' teardown and that freeing a VM drops
-VmLck by what its runs added.
+This commit adds the pkvm_isolation arm64 KVM selftest to check that host
+accesses to a protected guest's private memory fail or reclaim the page
+without exposing guest data, and that MADV_DONTNEED, munmap(), and
+non-protected VM faults leave the guest's memory intact.
 
-> diff --git a/tools/testing/selftests/kvm/arm64/pkvm_lifecycle.c b/tools/t=
-esting/selftests/kvm/arm64/pkvm_lifecycle.c
+> diff --git a/tools/testing/selftests/kvm/arm64/pkvm_isolation.c b/tools/t=
+esting/selftests/kvm/arm64/pkvm_isolation.c
 > new file mode 100644
-> index 0000000000000..87b7e69ce8885
+> index 0000000000000..8ee92ea5c22ae
 > --- /dev/null
-> +++ b/tools/testing/selftests/kvm/arm64/pkvm_lifecycle.c
-> @@ -0,0 +1,107 @@
+> +++ b/tools/testing/selftests/kvm/arm64/pkvm_isolation.c
 
 [ ... ]
 
-> +static void run_vm(struct pvm *p)
-> +{
-> +	size_t locked =3D pkvm_host_locked_vm();
-
-[ ... ]
-
-> +	p->locked +=3D pkvm_host_locked_vm() - locked;
-> +}
-> +
-> +static void create_vm(struct pvm *p, u64 tag_val)
-> +{
-> +	p->vm =3D pkvm_vm_create_with_one_vcpu(&p->vcpu, guest_code);
-> +	p->tag =3D tag_val;
-> +	p->locked =3D 0;
-> +	write_guest_global(p->vm, tag, tag_val);
-> +
-> +	run_vm(p);
-> +	TEST_ASSERT(p->locked, "VM %lu pinned no memory", tag_val);
-> +}
-> +
-> +static void free_vm(struct pvm *p)
+> +static void host_munmap(void *hva)
 > +{
 > +	size_t locked =3D pkvm_host_locked_vm();
 > +
-> +	kvm_vm_free(p->vm);
-> +	TEST_ASSERT_EQ(locked - pkvm_host_locked_vm(), p->locked);
+> +	kvm_munmap(hva, DATA_SIZE);
+> +	TEST_ASSERT_EQ(pkvm_host_locked_vm(), locked);
 > +}
 
 [Severity: Low]
-Can unsigned underflow in run_vm() mask a drop in VmLck during vcpu_run()?
+Does this cause a double munmap() of DATA_MEMSLOT during teardown?
 
-Both locked and pkvm_host_locked_vm() are size_t.  If a kernel bug unpins
-pages during vcpu_run() and VmLck drops, adding the wrapped difference
-shrinks p->locked so free_vm() still matches at teardown.  On the first run
-in create_vm(), wrapping from 0 also passes the non-zero p->locked check.
+vm_create_with_data() registers DATA_MEMSLOT with
+vm_userspace_mem_region_add(), so kvm_vm_free() -> __vm_mem_region_delete()
+calls kvm_munmap(region->mmap_start, region->mmap_size) after host_munmap()
+has already unmapped it.
 
-Similarly, locked - pkvm_host_locked_vm() in free_vm() wraps if VmLck
-increases across kvm_vm_free().  Asserting after >=3D locked in run_vm() and
-locked >=3D after in free_vm() would catch both directly.
+If an intervening allocation (such as in pkvm_host_locked_vm()) reuses that
+address range before kvm_vm_free(), the second munmap() silently unmaps
+that live mapping.
+
+Also, when vm->page_size exceeds MIN_PAGE_SIZE, DATA_SIZE is smaller than
+region->mmap_size (DATA_PAGES * vm->page_size), so host_munmap() only
+partially unmaps the backing region.
+
+Managing the mapping manually with kvm_mmap() and
+vm_set_user_memory_region2() avoids the second munmap() on teardown.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214093625.3652=
-669-1-fuad.tabba@linux.dev?part=3D15
+669-1-fuad.tabba@linux.dev?part=3D14
