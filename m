@@ -1,49 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797241290;
-	b=1HrIzf+rHHzH1qzN7S4An8eJHkw4y5e5MBGyzBEgReOJzhuvpcBiwkK6RSif2zshu2UE
-	 Cb71XXk+Fs1HOW1SNDl7sGJkQS10p25DVVePbCsr+yNRoAX02PR4nmDrmtQWNXQ+9wJD4
-	 GO5THVFKsfd1ILis060jpr8mH26UO0KeY7+Q887AwCikFFg5T36g8y6Y3q0wnqL34rrXw
-	 jq+Kdp7aREQBP7hql0VJP8nWwOwJljssf/RXpK2l+L6lypmNdr4DMAk1D7BmYnaqiFe8p
-	 JlWKrT5+vqfBqzP09zcpYI4DYOtV0eWi4A0JboMsFuWbMTEf9q0appoA31f+BvOfMnQ==
+	t=1797241702;
+	b=2l2HRxa6/EkVRLrkFYRFYkSHodo/T8XNQj65/vpx1/rclkH8C0nwu3VDHIoNbya5djEi
+	 qXf234Wn8vLtt2HntDcL0zaY/wmfXJrFWGDrMPif908YdlZCZGF8QTEYq3j4l/dK/KzTJ
+	 5fJtFTQfGeOmyDVG0M7UMv3qxbz4yA9Y97I1t40VkibJcsyC11xmeBYOqKy13tlfQ09n4
+	 bTqUdb47Wukd1E9lzgER2DIrGMwQKsPtssxQyHNlK76K6PqTDxfMyMIstnLKv73Yw57MO
+	 DPOQXPJG/Tm9vvv3b7F1+vOThVzDZgzyhUvLWtUiPd3RTm3KBpmlPmEqlIchJxX/NLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797241290;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=z8hnaG9oguuacFaZmnGE0h3bOBUIg6HaIRVtIgx7lGg=;
-	b=rC/iSWL2Ym7h0+NUGLZjgitouX+q9PvYuk+nzIadgufKt1rL7gC+DpJn5IRYTcTHnSqJ
-	 zs9d7u6Ees/Sl2HcxN+4MpMFxbaxAgVonZvgs62kVWqAsN5dwWpHFYLmWRO8F9QoR/uYE
-	 MfF59fy0HN5BupUn7XPFQbPbyLB/ZzCxal++gUQsyUBVZ/a920341rODeKEsVzbehBir+
-	 c58CkSDmZXu90RrcV7MU6/2OYwPXI6UO8vIo4Ng+3mmjYZ8QECJBF47PAYpPEFmojN77H
-	 GAF5ChmK8YJYIm8A/dBP5ijEZ16A+s0hUuY+OVbReW95YhfyU0gga2EjrBANo9cttLw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797241702;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=R8HBqX5h2k9sHP5kdimtDyLUqcFX6rXJ4bhnPIl2bNo=;
+	b=uyxozMf2U3Gx1djahAox/7hArX/upwrMcxJHhsx5hWxSzxwKTLuWhZlpwNUm90GLnHxu
+	 O6dwXgF00r2OP4uOfZymIXwgOExtlwD6ekKlbX1LIv632/Ld+RljG9CXcBpbFl9ic+stI
+	 FUKgA7FpFLRsbpaDFNlZ80WdXKLZyN6xfP0t3P8+otFOU2lc+ntoAPKaK4isWd0dnsnM5
+	 UJElui/+Wcgq1tDI+k4RwSI565WRuFhJWQMeu9mkvvK2+FV6QDnvM3jIkFyZXvpFvhw9s
+	 T3uwZNIwBnYKhTIyGlNc3v4Q8riJj6M65bxCEJjBbLNmlN3wiHx5ZmX6W+bHVd14jew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=GsE8DJw3;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A5FB7606A329;
-	Mon, 14 Dec 2026 09:41:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5FB7606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TRwqewH9;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14DAD606A31D;
+	Mon, 14 Dec 2026 09:48:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=GsE8DJw3
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 40EB1143D;
-	Mon, 14 Dec 2026 01:41:26 -0800 (PST)
-Received: from [10.57.35.112] (unknown [10.57.35.112])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 3A9433F632;
-	Mon, 14 Dec 2026 01:41:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797241288; bh=JHW/qelRhMLQV0UI2HKl9lYFexmhqg7bulaxH2XsN/0=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=GsE8DJw39tjbEZolPjJUBzlTpZZzw+Q28Cg/uB7ucer0eMYq/Bh3te36DPuEkwB/m
-	 DaodedM/k5I0Yd/K1PQUsloKskNXqSFi0FIlfHS0Yl6EOeMsMmNH4poSl9C7eVTByo
-	 YIcWmj+DE2lD5wQEdbZhfQ3CmLch3Lkl7G47LWbk=
-Message-ID: <e3d3b053-9136-43e6-b89b-eb6b4a27af2d@arm.com>
-Date: Mon, 14 Dec 2026 09:41:23 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TRwqewH9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 604341F01563;
+	Mon, 14 Dec 2026 09:48:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797241701;
+	bh=R8HBqX5h2k9sHP5kdimtDyLUqcFX6rXJ4bhnPIl2bNo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=TRwqewH97LtDfsHGwPg9+NBWn54mngnXsrkuXmuboYQK23W0UiY3e+yXqk6SslD7T
+	 tNXFL2/0zhmQhW/3lO5OOftFZJD1LQfRcJ0hyFfJcYR6ejGATuf15BlpHKFn/jWbNY
+	 OHtzHdnDVBE7omS7jBGbOpcK/U2top+qRMTaqd/EKGAEIiPDiX5v4V5bFlLfnBcMvX
+	 hQevfdkHDNIaWu4LanMLEouE6ptU7h6N9bFZn9ICcusqzU1mcX7lmtmzuB6XNyWIs5
+	 7LIOUO+lb+tHuZv1zJpV3QCzbkZTgPpJ6+o5HZU85BRfox5sFUoAA8scgBlbjfqaBi
+	 158Ho4JlPK8qg==
+Message-ID: <sashiko-outbox-268211@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 02/18] KVM: selftests: Allow arm64 tests to create
+ protected VMs
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Fuad Tabba" <fuad.tabba@linux.dev>
+Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, "Oliver Upton" <oupton@kernel.org>, "Marc
+ Zyngier" <maz@kernel.org>
+In-Reply-To: <20261214093625.3652669-3-fuad.tabba@linux.dev>
+References: <20261214093625.3652669-1-fuad.tabba@linux.dev>
+ <20261214093625.3652669-3-fuad.tabba@linux.dev>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -53,89 +62,57 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 10/11] KVM: arm64: CCA: Support runtime faulting of
- memory
-Content-Language: en-GB
-To: Fuad Tabba <fuad.tabba@linux.dev>, Steven Price <steven.price@arm.com>
-Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- linux-coco@lists.linux.dev, Catalin Marinas <catalin.marinas@arm.com>,
- Marc Zyngier <maz@kernel.org>, Will Deacon <will@kernel.org>,
- Oliver Upton <oliver.upton@linux.dev>, James Morse <james.morse@arm.com>,
- Zenghui Yu <yuzenghui@huawei.com>, Joey Gouly <joey.gouly@arm.com>,
- Alexandru Elisei <alexandru.elisei@arm.com>,
- Christoffer Dall <christoffer.dall@arm.com>, Fuad Tabba <tabba@google.com>,
- Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
- Gavin Shan <gshan@redhat.com>, Shanker Donthineni <sdonthineni@nvidia.com>,
- Alper Gun <alpergun@google.com>, "Aneesh Kumar K . V"
- <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>,
- Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com,
- Lorenzo Pieralisi <lpieralisi@kernel.org>,
- Kohei Enju <enju.kohei@fujitsu.com>,
- Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-References: <20261210110722.31693-1-steven.price@arm.com>
- <20261210110722.31693-11-steven.price@arm.com>
- <20261214083757.3352502-1-fuad.tabba@linux.dev>
-From: Suzuki K Poulose <suzuki.poulose@arm.com>
-In-Reply-To: <20261214083757.3352502-1-fuad.tabba@linux.dev>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Date: Mon, 14 Dec 2026 09:48:20 +0000
 
-Hi Fuad
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] KVM: selftests: signed %d format for u32 shape.type in
+  __vm_create()
+--
 
-On 14/12/2026 08:37, Fuad Tabba wrote:
-> Hi Steven,
-> 
-> On Thu, 10 Dec 2026 11:07:20 +0000, Steven Price <steven.price@arm.com> wrote:
-> [...]
->> diff --git a/arch/arm64/kvm/rmi.c b/arch/arm64/kvm/rmi.c
-> [...]
->> +static int realm_map_unprotected(struct kvm *kvm,
->> +				 unsigned long ipa,
->> +				 kvm_pfn_t pfn,
->> +				 unsigned long size,
->> +				 enum kvm_pgtable_prot prot,
->> +				 struct kvm_mmu_memory_cache *memcache,
->> +				 phys_addr_t *mapped_top)
-> [...]
->> +	if (prot & KVM_PGTABLE_PROT_R)
->> +		flags |= FIELD_PREP(RMI_RTT_UNPROT_MAP_FLAGS_S2AP_MASK, RMI_S2AP_DIRECT_READ);
->> +	if (prot & KVM_PGTABLE_PROT_W)
->> +		flags |= FIELD_PREP(RMI_RTT_UNPROT_MAP_FLAGS_S2AP_MASK, RMI_S2AP_DIRECT_WRITE);
-> 
-> RMI_S2AP_DIRECT_READ is BIT(1) and RMI_S2AP_DIRECT_WRITE is BIT(0) in
-> include/linux/arm-smccc-rmi.h, while in S2AP direct encoding 0b01 is
-> read-only and 0b10 is write-only. When prot has KVM_PGTABLE_PROT_R
-> without KVM_PGTABLE_PROT_W (for example on empty_zero_page or a
-> PROT_READ VMA in a writable memslot), realm_map_unprotected() would map
-> that memory write-only. Swap those definitions in arm-smccc-rmi.h.
+commit 1667586e41df9c2b4d496afd907f2a3fc6789ff4
+Author: Fuad Tabba <fuad.tabba@linux.dev>
 
-The flags is an input parameter for the RMM. The RMM builds the 
-attributes for the S2 PTE from the flags KVM passes. i.e., flags
-is not directly embedded in the PTE.
+KVM: selftests: Allow arm64 tests to create protected VMs
 
-FWIW: This is how tf-RMM deals with it in build_unprot_map_attrs() in
-runtime/rmi/rtt_map.c:
+This commit updates ____vm_create() on arm64 to accept
+KVM_VM_TYPE_ARM_PROTECTED in vm_shape.type and bitwise-OR the IPA size into
+vm->type rather than overwriting it.
 
+> diff --git a/tools/testing/selftests/kvm/lib/kvm_util.c b/tools/testing/s=
+elftests/kvm/lib/kvm_util.c
+> index d42e201eba763..96c1e70dba3d3 100644
+> --- a/tools/testing/selftests/kvm/lib/kvm_util.c
+> +++ b/tools/testing/selftests/kvm/lib/kvm_util.c
+> @@ -400,9 +400,10 @@ struct kvm_vm *____vm_create(struct vm_shape shape)
+>  	}
+> =20
+>  #ifdef __aarch64__
+> -	TEST_ASSERT(!vm->type, "ARM doesn't support test-provided types");
+> +	TEST_ASSERT(!(vm->type & ~KVM_VM_TYPE_ARM_PROTECTED),
+> +		    "ARM supports only KVM_VM_TYPE_ARM_PROTECTED as a test-provided ty=
+pe");
+>  	if (vm->pa_bits !=3D 40)
+> -		vm->type =3D KVM_VM_TYPE_ARM_IPA_SIZE(vm->pa_bits);
+> +		vm->type |=3D KVM_VM_TYPE_ARM_IPA_SIZE(vm->pa_bits);
+>  #endif
 
-                 /* Upper s2ap bits in the flags field are SBZ. */
-                 if ((s2ap & ~defined) != 0UL) {
-                         return RMI_ERROR_INPUT;
-                 }
-                 if ((s2ap & MASK(RMI_S2AP_DIRECT_READ)) != 0UL) {
-                         attrs |= INPLACE(S2TTE_PERM_R, 1UL);
-                 }
-                 if ((s2ap & MASK(RMI_S2AP_DIRECT_WRITE)) != 0UL) {
-                         attrs |= INPLACE(S2TTE_PERM_W, 1UL);
-                 }
+[Severity: Low]
+Should __vm_create() also update its pr_debug() format specifier for
+shape.type?  Now that arm64 tests can pass KVM_VM_TYPE_ARM_PROTECTED
+(1UL << 31) in the u32 shape.type field, it reaches:
 
-Cheers
-Suzuki
+tools/testing/selftests/kvm/lib/kvm_util.c:__vm_create() {
+	...
+	pr_debug("%s: mode=3D'%s' type=3D'%d', pages=3D'%ld'\n", __func__,
+		 vm_guest_mode_string(shape.mode), shape.type, nr_pages);
+	...
+}
 
+In DEBUG builds, formatting 0x80000000 with %d overflows signed 32-bit int
+and logs type=3D'-2147483648'.  Using %#x or %u would format the bitmask
+accurately.
 
-> 
-> Cheers,
-> /fuad
-> 
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214093625.3652=
+669-1-fuad.tabba@linux.dev?part=3D2
