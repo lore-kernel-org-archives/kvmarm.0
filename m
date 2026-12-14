@@ -1,49 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797240385;
-	b=bxED0wv1B4oxcUaxz0iDIZ+EvZdfDP3QS+bxeLAwAHP7UqvjLw4GXT5PnHWlyVD6bnN1
-	 9c3Ypliojj9KE413pLJ+6kW0D5JM8hzgOIALAGCn7NRXuzzXqajFlEccQP05ZuiRWsAdd
-	 KoGhGNBcpXhIO9qYa8sZtLbf190KeU+bm/A/pec22UqIZsYWr8nAWP0rbtd0vPzOkgFw7
-	 Wi51JCFoicScWDAjTYOII4ReAYg/5x3oz0vmep4Cqlmp/KyOZdtIFwjup5Z9O34RPGWq8
-	 mFDCzpHrD1nGoKtD0Y+XapqT2aSaXh8ElDNFKuPBuKlx4pBAVuetc5vwPMR5PG7j1TA==
+	t=1797240670;
+	b=ZrFFAwvc8nsflLdA00c0PjcuFONvFj6CwDVl5tZLpVWLokmqoqZk5wPGnZ05cguBfMtz
+	 k8JKTrQ6fy4j3RCat32+DbOEqpnpso71j8X1qsdXwdlshSd6MhLz2MUjw/TNVjtsRiISY
+	 Z330aeOJFnhQYhkySt8jj2f7qtOLMHpJh6L4NowV/9ysVFl59AyHZG7OsY7hSTkKZfXZc
+	 TrEDJtopDHoG1GkxUGc/8gvYclex2el54i8kHF1hZ+FJ6Bm8wwEdrwoNgWKokwwKjrHHB
+	 dEzoOf6KCVr4WABBxuAMJs3snawKXX3bv7RBIApxgtyZ/gx2SPqU3Ix48O19ds6sEdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797240385;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=OjCZxh45g5YI5XV+R86+nQ7lNkSKUw0KSStAs0maVxA=;
-	b=z3ekMgZe+eKT5drYtZM4gBXVaUirlPh90kYeuMOlgiLDXWSiu0ki6M4FAwDciFglCSJK
-	 0drzhSS2W/f2MV8mZ9bjjNRlu68L6sOVF6UD8q05+R4gP9nK+/najEuPiHdMfb/4a/aJ3
-	 vq6v422ofvRXGWHLxegUTLf7oQtENPX+S4DEscPW78uRwjvKJ/Yp7Qud9LPDUigxx4ohV
-	 XI9Yk33EqNDxjsJbe8mzlDxkk3Lov8T0f2BbXvN4jGirRLrraIYNb3PxOhbUk+XckuzZY
-	 gOry0qTHkuEIgmf8ZcmRMfN/GYyItl72bzbdM9t6PMWPnbPhQOxLx5DyWMME7xAXH0w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797240670;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=dYh+bXgZSQTrRYlgwz6pdrBrPY4yTplaAqk8gdMZvwo=;
+	b=spia4jTN0jCG0fnlcIvvVVK7l9fruDKx/1MpRiNyyuJHJSke98/9I/+Oz9saBC7NetPw
+	 oh/CnyYfbWY5dxQJps0QcoOoNFnin4GLRi1xL/xz4LHVEHAj8iAQaV9hL+qJpIeVqtSbx
+	 9pekSvAE1d5oSshByyTGyaKm+tq7iTb4aS2/icha2vpZFdw2E64pLohgS+CD+Utu2tKXm
+	 lu8yBM93NJfeFSYBrOuwSdjy6qy+JojutJgyXrjXn+8lcyO3q0hnt16WY3UT0UWmmz+Tl
+	 2zHxCi5D1/bXS/XEbf/5Ym5vhnsfN4fnoE786Xf9QM6Tp6bCoQowY9aFU0uZv21FLdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=YkwspOFy;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C9F12606A327;
-	Mon, 14 Dec 2026 09:26:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9F12606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IJ1N1FN+;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26597606A68C
+	for <kvmarm@lists.linux.dev>; Mon, 14 Dec 2026 09:31:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26597606A68C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=YkwspOFy
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id F2003143D;
-	Mon, 14 Dec 2026 01:26:19 -0800 (PST)
-Received: from [10.57.35.112] (unknown [10.57.35.112])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 0857C3F632;
-	Mon, 14 Dec 2026 01:26:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797240382; bh=zEfc9RlrcOSTNhJT97ltZWa8/4q7gUx5+Th9VH4xYSE=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=YkwspOFyXHokKhWtKhU2J8qauNWXpOk6FfV34RO8e4U02mWVTrSZdPebq1jAaqlJF
-	 03NV+Ud2G9PuSpfg3aQborB8rFOsxGVBLtfz+eqrDGjqB2ML5F35EHH7SM09TDW5Cn
-	 kRTS9RnrXwLVMSWGt9wrNrJQxf9vrmkA6D/4rJ9Y=
-Message-ID: <cb07883e-3c8e-440c-b27d-3223b730bb01@arm.com>
-Date: Mon, 14 Dec 2026 09:26:17 +0000
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IJ1N1FN+
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4cf418d85bbso1719381f8f.2
+        for <kvmarm@lists.linux.dev>; Mon, 14 Dec 2026 01:31:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797240668; x=1797845468; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=dYh+bXgZSQTrRYlgwz6pdrBrPY4yTplaAqk8gdMZvwo=;
+        b=IJ1N1FN+JqZJT1BcLujVaiy+7yDe6VXcsiKxJ7dBiXmdhBagRAiUzCeyhohK9eSP+Q
+         csBOLIAFMlQorpQ3UhrTCpGU8clTMhA+DuTPkr9mRjjlih5IqE+z+xkqhX164J78GqUa
+         OwwVNITKTgIZd27exBefaXw01SW3gBAzOuJQaOdbAQpo/AUB1FmRNuqaDfA/bSm7+3L4
+         07+vNz1AMes9lkcOdCam0YqCYdph4K1h1NSFkL+UQtag3j1x+zlcR/DuhcGf9QX34CTX
+         sAju5F0pQtJUZmTcXjPlJJIkxQkHzmnmNlkVqc4AeZBYsm7ewl3RH9aetIOvxWIbeqwY
+         pCOg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797240668; x=1797845468;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=dYh+bXgZSQTrRYlgwz6pdrBrPY4yTplaAqk8gdMZvwo=;
+        b=WoLPEKMWn3zK02Wfs19l/iEVP8PI/rDVfYAeE2m0F5BEsBQEwmMKy6HdSq/xg66puu
+         RpTrfzRW8OVhAnCUwTPjKG/CJQjPijvsP3ijiFQe2e17Q9uIeT2cVLwqzPPoZaD5zoLx
+         IPuVRjRCkHkk0gbZKaTx6bmSoyN0eusW6B4/wCGb/ZrNlPKoic9DoD07lwKcTP5enFPc
+         KVOIyZtJTvUKKlKFmrmZWGkC9MEx4kkoHfFQVvuNtJZEnDNCT68AQXsuw8HIqwYvR+Ob
+         91ZL/obwKguUZwd1G5xNfT7/PqlOb9W6r8UbxDuJvDQMzBFNdaeC40R4jodLZ3D6oM58
+         +AAA==
+X-Forwarded-Encrypted: i=1; AL+hErHGV96N0xLxxzkXuVabAxpjkGVFVOKxf3LA7RZNmBGPggUlcUyiC0GKQJh66B0JbCp7AuI6Js8=@lists.linux.dev
+X-Gm-Message-State: AB4q+uElY1YE9Put1YwbShA99GFvL79kRg2SIf9HSUFj4Rx/7n4I8A2B
+	+1xTdm17ojbBF44I7OOFvVnvGoh7JjkrtHhEJcWfRjdWkOm5+4BN1FtJgdzLBn4leA==
+X-Gm-Gg: AZFdTZef+u9h9QAnrpNh+wrb3eLGLMTB3hQVJvqSb882eQHWYCpK/5iz/Xb8bTsJQvS
+	qiYVr65JwZ0gRQhX4qQ/GC5yfNX2DlL9EhACQCjcMTqBK7yOyls89/oDOFicOI4+fCTTEM3JbI4
+	JAw94R7aNUwOkyt96ay5h9yUbcvZTL3Xirn0uFeA7vIqpOdi846sKJAvppx0e7mzy5G+wPybJ2O
+	APiqhOfBG43IP280FqzLClyOtCw7Ih/AXZlDzRnjEx1wbDZMAts2vN3wkJCwRC4vMB01iFvUu2O
+	HKOsefQISoNCmNTNjlIicBr4JADgMU7Znc/Ubb/kOZPdlCEVjzBNlfVu5uoBHVNuXAwKiFZtfTF
+	jduX9vzGkCDvedVHCwqcv7Uo0tTnHNv4qgHU82giSMILc6xyM1n1TmGz6ij6+dT6QgxK6xcT+BU
+	GximH2/RFxRRJUHXZh03VWKDoyz5YBM6PN1ODEQYIDxbo3JI8JdENi8CuidAP7JaZpKl0wvyspK
+	cMW8KlBRN1fKR1fWsPw5n4ycTpWCq4/3Qo2guDmD24CUYj9OZKTICbmK+hwRGq5ycHPKLIsRN2K
+	2p8afGr6abCKXlRIPPR5BJRU3hmmO8C7w9x7L7Ohxd9qjNe5uY66OSbCralGnaO7v9dLjShywZO
+	o9nYVVGXETVZyGI9acpPg53wHgIFZbixGAPv1r3KnSwE=
+X-Received: by 2002:a05:6000:2506:b0:4e5:5137:a620 with SMTP id ffacd0b85a97d-4e55137a795mr10179223f8f.19.1797240661387;
+        Mon, 14 Dec 2026 01:31:01 -0800 (PST)
+Received: from google.com (0.182.34.34.bc.googleusercontent.com. [34.34.182.0])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64c209221sm8203724f8f.13.2026.12.14.01.30.59
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 01:30:59 -0800 (PST)
+Date: Mon, 14 Dec 2026 09:30:55 +0000
+From: Vincent Donnefort <vdonnefort@google.com>
+To: Fuad Tabba <fuad.tabba@linux.dev>
+Cc: Will Deacon <will@kernel.org>, Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>, kvmarm@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	Joey Gouly <joey.gouly@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Quentin Perret <qperret@google.com>
+Subject: Re: [PATCH] KVM: arm64: Retry a long-term pin of a protected guest
+ page on -ENOMEM
+Message-ID: <ax-3T4S_yZ1cfld9@google.com>
+References: <20261209082612.248647-1-fuad.tabba@linux.dev>
+ <axpsPsUK67f2h7HA@google.com>
+ <axx4FRMNEwMseO3Q@willie-the-truck>
+ <CA+EHjTzgWUNkoB3vcqabjLxWmTHqfo2VV7P3mgbvoWkAw0MBfA@mail.gmail.com>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -53,178 +109,56 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 06/11] KVM: arm64: CCA: Destroy RTTs
-Content-Language: en-GB
-To: Kohei Enju <enju.kohei@fujitsu.com>, Steven Price <steven.price@arm.com>
-Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev,
- Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>,
- Will Deacon <will@kernel.org>, James Morse <james.morse@arm.com>,
- Oliver Upton <oliver.upton@linux.dev>, Zenghui Yu <yuzenghui@huawei.com>,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- Joey Gouly <joey.gouly@arm.com>, Alexandru Elisei
- <alexandru.elisei@arm.com>, Christoffer Dall <christoffer.dall@arm.com>,
- Fuad Tabba <tabba@google.com>, linux-coco@lists.linux.dev,
- Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
- Gavin Shan <gshan@redhat.com>, Shanker Donthineni <sdonthineni@nvidia.com>,
- Alper Gun <alpergun@google.com>, "Aneesh Kumar K . V"
- <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>,
- Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com,
- Lorenzo Pieralisi <lpieralisi@kernel.org>
-References: <20261210110722.31693-1-steven.price@arm.com>
- <20261210110722.31693-7-steven.price@arm.com>
- <ax9J7bMhlX_y8Mn8@FCCLS0092175.localdomain>
-From: Suzuki K Poulose <suzuki.poulose@arm.com>
-In-Reply-To: <ax9J7bMhlX_y8Mn8@FCCLS0092175.localdomain>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CA+EHjTzgWUNkoB3vcqabjLxWmTHqfo2VV7P3mgbvoWkAw0MBfA@mail.gmail.com>
 
-On 14/12/2026 03:19, Kohei Enju wrote:
-> Hi Steve,
-> 
-> I have some questions on realm_destroy_rtt_level(). I'm still getting
-> familiar with this series, so apologies if I've misunderstood anything.
-> 
-> On 12/10 11:07, Steven Price wrote:
->> [...]
->> +static int realm_destroy_rtt_level(struct realm *realm, int level,
->> +				   unsigned long start, unsigned long end)
->> +{
->> +	ssize_t map_size;
->> +	unsigned long next_addr;
->> +
->> +	if (WARN_ON(level > KVM_PGTABLE_LAST_LEVEL))
->> +		return -EINVAL;
->> +
->> +	map_size = kvm_granule_size(level - 1);
->> +	if (WARN_ON(!IS_ALIGNED(start, map_size)))
->> +		return -EINVAL;
->> +
->> +	for (unsigned long addr = start; addr < end; addr = next_addr) {
->> +		phys_addr_t rtt_granule;
->> +		long ret;
->> +		unsigned long align_addr = ALIGN(addr, map_size);
->> +
->> +		next_addr = ALIGN(addr + 1, map_size);
->> +
->> +		if (next_addr > end || align_addr != addr) {
-> 
-> Can either of these conditions ever be true?
-> 
-> The initial call covers the entire IPA space, and both start and end are
-> aligned to kvm_granule_size(realm->start_level). Recursive calls also
-> cover an entire parent entry, and the top address returned by
-> RMI_RTT_DESTROY should preserve the required alignment.
-> 
-> Could we check that end is aligned as well as start on entry and drop
-> this partial-range handling?
+On Mon, Dec 14, 2026 at 07:54:13AM +0000, Fuad Tabba wrote:
+> On Fri, 11 Dec 2026 at 22:24, Will Deacon <will@kernel.org> wrote:
+> >
+> > On Thu, Dec 10, 2026 at 09:09:18AM +0000, Vincent Donnefort wrote:
+> > > On Wed, Dec 09, 2026 at 08:26:12AM +0000, Fuad Tabba wrote:
+> > > > KVM resolves a protected VM's stage-2 fault by taking a long-term pin
+> > > > on the page and donating it to the guest. For a page in CMA or
+> > > > ZONE_MOVABLE, GUP pins it, finds that it has to migrate the folio, and
+> > > > drops the pin to do so. However, if another vCPU's pin_user_pages()
+> > > > holds its pin on the same folio, the migration fails and
+> > > > pin_user_pages() returns -ENOMEM to the vCPU that was migrating it.
+> > > > That vCPU's KVM_RUN then fails.
+> > > >
+> > > > Rather than return to the guest to take the fault again, which would
+> > > > repeat for as long as something else holds a reference to the page,
+> > > > retry the call once under the mmap write lock. Other vCPUs make the call
+> > > > under the mmap read lock, so they are kept out of pin_user_pages()
+> > > > during the retry. A second -ENOMEM fails KVM_RUN as before.
+> > >
+> > > It feels like we might as well take the write lock directly? The hypervisor
+> > > abort path is serialized anyway.
+> >
+> > Is it? It really shouldn't be, so I'd rather fix that than make it worse.
+> > Which serialisation are you referring to?
 
-That is a good suggestion. I believe this was originally written
-for "unmapping" the shared mappings by destroying the RTTs ;-) and
-thus the checks.
+  mmu_lock
+    host_lock_component
+       guest_lock_component
 
+That's why I am not sure the read_lock before really changes anything.
+
+> >
+> > > Alternatively, I am not sure I understand why return -EAGAIN isn't a good
+> > > solution either?
+> >
+> > Yes, I think that's a better fix. If the VMM tries to map pinned memory
+> > into a protected guest (e.g. Fuad's pipe example), then the vCPU is going
+> > to stop making progress when it tries to fault it in, but that's on the
+> > VMM and the system itself is fine.
+
+I understood from a previous email that this problem could occur with thigs
+outside of the VMM control. But now I realised that wouldn't make sense really
+since the lock is current->mm.
+
+-- 
+Vincent
 > 
->> +			/*
->> +			 * The target range is smaller than what this level
->> +			 * covers, recurse deeper.
->> +			 */
->> +			ret = realm_destroy_rtt_level(realm, level + 1, addr,
->> +						      min(next_addr, end));
->> +			if (ret)
->> +				return ret;
->> +			if (next_addr >= end)
->> +				break;
->> +			continue;
->> +		}
->> +
->> +		ret = realm_rtt_destroy(realm, addr, level,
->> +					&rtt_granule, &next_addr);
->> +		if (ret < 0)
->> +			return ret;
->> +
->> +		switch (RMI_RESULT_STATUS(ret)) {
->> +		case RMI_SUCCESS:
->> +			free_rtt(rtt_granule);
->> +			break;
->> +		case RMI_ERROR_RTT:
->> +			if (next_addr > addr) {
->> +				/* Missing RTT, skip */
->> +				break;
->> +			}
->> +			/*
->> +			 * We destroy the RTT range for the full IPA space,
->> +			 * after everything is unmapped. Also we descend down
->> +			 * only if we cannot destroy a top level RTT. Thus RMM
->> +			 * must be able to walk to the requested level. e.g., a
->> +			 * block mapping exists at L1 or L2.
->> +			 */
->> +			if (WARN_ON(RMI_RESULT_DATA_LEVEL(ret) != level))
->> +				return -EBUSY;
-> 
-> Can a shared block mapping still be present here?
-> kvm_realm_unmap_stage2_all() only unmaps private mappings.
-> 
-> Consider an L2 RTT with an RTTE_MAPPED_NS block entry followed by an
-> RTTE_TABLE pointing to an L3 RTT. The table entry keeps the L2 RTT live,
-> so we recurse to level 3. When we call RMI_RTT_DESTROY at the IPA of the
-> block, the walk finds a block rather than a table at L2.
-> 
-> As I read A5.6.8, RTTE_MAPPED_NS is a live RTTE even though it does
-> not keep the containing RTT live. I would therefore expect RMI_ERROR_RTT
-> with level 2 and top == addr, causing the WARN_ON() above.
-> 
-> Does it make sense to skip such shared block mappings here and continue
-> looking for child RTTs?
-
-Good point. That is a valid scenario. But I think, ideally we should
-relax this in the RMM spec for RMI_RTT_DESTROY for "unprotected IPA"
-space, as there is no RTT to be destroyed *and* a MAPPED_NS RTTE doesn't
-contribute to the parent RTT liveness.
-
-YPSLW in RMM-v2.0-beta4:
-
-"An RTT is live if, for any of its entries, the RTTE state is any of the 
-following:
-• RTTE_DATA
-• RTTE_NARCH_DEV
-• RTTE_TABLE
-• VSMMU
-"
-
-That said, we should skip such entries, only for the "unprotected IPA" 
-for now and retain the WARN_ON() for protected entries.
-
-Suzuki
-
-
-> 
-> Thanks,
-> Kohei
-> 
->> +			if (WARN_ON(level == KVM_PGTABLE_LAST_LEVEL))
->> +				return -EBUSY;
->> +
->> +			/*
->> +			 * The table has active entries in it, recurse deeper
->> +			 * and destroy the RTTs.
->> +			 */
->> +			next_addr = ALIGN(addr + 1, map_size);
->> +			ret = realm_destroy_rtt_level(realm, level + 1, addr,
->> +						      next_addr);
->> +			if (ret)
->> +				return ret;
->> +			/*
->> +			 * Now that the child RTTs are destroyed, retry at this
->> +			 * level.
->> +			 */
->> +			next_addr = addr;
->> +			break;
->> +		default:
->> +			WARN_ON(1);
->> +			return -ENXIO;
->> +		}
->> +	}
->> +
->> +	return 0;
->> +}
-
+> Ack.
+> /fuad
