@@ -1,67 +1,70 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797338854;
-	b=lq7LagC4NlasKHh7RE/e2+AxFcOZloQZKuajnugsY2FCTdPxVT/lVZ6KkEgt9/82YJqU
-	 EhBEaCJrk/tUueKXkYmToLG37UVDREaD+mOj0Bo/anPqjAUQ/99SCwKWNzCh0T5UVnSuG
-	 pRibVXgZA7azyQ0mBxhZ95jkX+OCMXbT9IpgiwHWwyiqSijTwkKflAktim0YjzJZKIdIE
-	 yzIVp4sFCMIWF88TrM4eTENtXSc9QCganp7tVNd/xex8q090CDT95KjrG0DXFr24AOExm
-	 0waLcxveR8tRrnWn4MXbghFWIZq3KRaY6rpRu12LMIm1GA2jHpC5kyOm1fNzOsCFS5w==
+	t=1797338929;
+	b=Acxa13Xz3zBUkXFwV0fUlGUhu2JsDv74KHCmZdSqfay8jF/9cwuVECU8+3dr/lLW7gdR
+	 v4JdSOVRgAnNuI7vzu6/oeWGgSoEhbRtu9CUiV4Wzpr1QzxbUqEhdMs3hAI7XejznRQQR
+	 +GpSuLbjXiTbRXzyS7fZRn2N2k2bX5xQRjbwOyeB7cDkTLH54zfdvBYCYyZsthdyj9wjS
+	 OmTCT1gzLlziq/J7cNToEB++3tA0XQ2KdI34w0lFNzQ1Xty1OQPbG0C6XW7FnXR60RWKK
+	 /sDkAQ233f1HGn1TCIqNAxgJ/NyRWuYrZXacqMedDXxzsCeKXR0rmuigId0xr8xtFjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797338854;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797338929;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=dtlodQ8YvEALRO5ddPPSx6Ylqc2id5gizQVxpH/S7eo=;
-	b=kLZ/70pdkK3BzjIoU6g62NUzi0ICseQJr8umxsjF3ptQT999E2rNDPVlXuTzGDqwKJy3
-	 JomiIG2/tXQ737U6/Esr+T9DPkLEZPmz9S/PVjm1lIhAVQZ7hVHvoUiA3ok7OE1f2ZE5S
-	 wV4EaHSIJg8oaqaI+PTwD/8PvRSVyiH7xubDfEJg3nnugKIsLBu/guWhgstfdoelggePe
-	 CPfdQIZ3HuqlUOViHuzsmVYT2uqlPKJp3dABc5fhOCtUfl3Ts+gUVm/edtY9AUDWbBQii
-	 zSZ8OjMim3F7UXpoM43jQpE0bMNrPjWzj+UhjdH3K45v+CEMOY7fUATkeYS5R/QmkYw==
+	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=5h624RKMFe6ejhghkDUCNc5HGMkoCiX3erChdVLebZ4=;
+	b=sv6wOCjKPfT+wjuqaW/Ud3K03iu96RSfrQ/jCSdqm90bU7RTVAlD8oCaMzjQ/95/NfEh
+	 CglI2o7RIKlc3KZutmAmPdrr+uw0EBNry/X/nlZq4gb2gy7vfhMw82NsmiNfQEOl+uKpK
+	 +elfPdbAlxd3cU6nNzUkaz48XK1BAfO6vTppJyOaLYk6qwjEDC9AIrq2cg+P6Wol7Bb+3
+	 Ukf6CYIxPGTaoKeYKw+g6u8sjBIBydQjtbAy/3FQfGvyCk1ou394CwIyx9ymXOWssN79f
+	 SrgJADWJ8JY8yRS5mPm+zvmoCORdrqt/gtjW6ZSilf8P5ctE5qPI39Zclb5tv4C98vg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=mUDlk01w;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="Wcya/5ka";
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8D71F606A31F
-	for <kvmarm@lists.linux.dev>; Tue, 15 Dec 2026 12:47:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D71F606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B430D606A31F;
+	Tue, 15 Dec 2026 12:48:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B430D606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=mUDlk01w
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Wcya/5ka
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 37F2A143D;
-	Tue, 15 Dec 2026 04:47:30 -0800 (PST)
-Received: from entos-yitian-01.Arm.com (unknown [10.168.196.233])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 147B93F86F;
-	Tue, 15 Dec 2026 04:47:27 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 6CEFF143D;
+	Tue, 15 Dec 2026 04:48:45 -0800 (PST)
+Received: from e133894.cambridge.arm.com (e133894.arm.com [10.2.80.62])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 101F03F86F;
+	Tue, 15 Dec 2026 04:48:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797338852; bh=FmheRshzs1s2neUjuDqxkn/b7QnQCdnfFyEu3UxdiEo=;
-	h=From:To:Cc:Subject:Date:From;
-	b=mUDlk01wE0qOH+sQaflGJv0BT1Zfpm4EuyN2//rIhAb+ITHzD+SMp6ug42cEZUVZo
-	 Ro1Vbk70idT2S1mVe48aKzg95EJgwJIOlMqqK1M/h+lVee84eHA6CKOlz4MhaTbp0x
-	 btiRsSxYRPMgOsQ8vMMaDOoEvlTGjfDjsfHOXuSA=
-From: Jia He <justin.he@arm.com>
-To: Marc Zyngier <maz@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>
-Cc: nd@arm.com,
-	Jia He <justin.he@arm.com>,
-	Radu Rendec <radu@rendec.net>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Nianyao Tang <tangnianyao@huawei.com>,
+	t=1797338928; bh=aGHsThqBF9YAC66pYyMSra+Ytw9Jx+2Q5fTQ2ez3d8M=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=Wcya/5kabUyjh3oziVrtzpvvNbAZUMlBbZR4Xa5mjsSUy2G7q6wM6SxM6QVkxhLg5
+	 8xucAWccJVQN1ddr90kqCkrRZYhl976YYk5WpUYH46T8IrBS1lH4rk78nlYMiFoCLZ
+	 yPsf7tjhHIZ02BGyRZCOE/mKQdg3k8NPsCMAYDLw=
+From: Sascha Bischoff <sascha.bischoff@arm.com>
+To: Jia He <justin.he@arm.com>
+Cc: Sascha Bischoff <sascha.bischoff@arm.com>,
+	Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>,
+	nd <nd@arm.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Suzuki Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
 	linux-arm-kernel@lists.infradead.org,
 	kvmarm@lists.linux.dev,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] irqchip/gic-v3-its: Work around GIC-700/700T/720AE VMAPP errata
-Date: Tue, 15 Dec 2026 12:47:01 +0000
-Message-Id: <20261215124701.3374208-1-justin.he@arm.com>
+	linux-kernel@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev
+Subject: Re: [PATCH v3 1/3] KVM: arm64: Give the host timer interrupts a separate lockdep class
+Date: Tue, 15 Dec 2026 12:48:33 +0000
+Message-Id: <00913b13cb5a2f610df799b247c70d7dbe787204.1797334282.git.sascha.bischoff@arm.com>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <AS2PR08MB97869EA200D80B59F3939235F75F2@AS2PR08MB9786.eurprd08.prod.outlook.com>
+References: <AS2PR08MB97869EA200D80B59F3939235F75F2@AS2PR08MB9786.eurprd08.prod.outlook.com>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -73,129 +76,107 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-GICv4.1 defines VMAPP {V=0} as self-synchronising, so the driver does
-not follow it with a VSYNC. On GIC-700 (erratum 4850137), GIC-700T
-(erratum 4860755) and GIC-720AE (erratum 4860751), the ITS advances
-GITS_CREADR without waiting for the Distributor to complete the unmap.
-As a result:
+Hi Justin,
 
-- the virtual pending table can still be read or written for some time
-  after a VMAPP {V=0, Alloc=1};
+I've taken a look at moving the timer PPI unmask to vGICv3 load. I
+tried it on the GICv5 FVP with mixed, concurrent GICv3 and GICv5
+timer unit tests. All 40 guests received both timer interrupts.
 
-- a VMAPP {V=0, Alloc=0} and a VMAPP {V=0, Alloc=1} issued on different
-  ITSs can be reordered, leading to spurious VMAPP_NO_MAP errors.
+I also booted 16-vCPU Linux guests with GICv5 first, then GICv3.
+Both guests brought all 16 CPUs online and worked reliably.
 
-The erratum requires a SYNC or VSYNC on the same ITS after the VMAPP.
-Use a VSYNC: on affected parts, keep the vPE as the sync object for
-the unmap, so that the driver follows it with a VSYNC as on GICv4.0.
-The driver waits for the VSYNC before unmapping the vPE from the next
-ITS, which also takes care of the reordering.
+I'm happy for you to carry this patch in your series. I hope this
+helps!
 
-This VSYNC was removed by commit 80e9963fb3b5 ("irqchip/gic-v3-its:
-Fix VSYNC referencing an unmapped VPE on GIC v4.1"), since the
-architecture allows a VSYNC to a vPE that is not mapped to generate
-an SError. The affected parts do not report an error in this case.
+See the patch below.
 
-No fixed revision is currently documented. Match by product ID and
-implementer, leaving the workaround enabled for all revisions of
-these products.
+Sascha
 
-The additional VSYNC is only issued when unmapping a vPE; it does
-not add overhead to the normal interrupt delivery or vCPU load/put
-paths.
+------------------------ >8 ------------------------
 
-Suggested-by: Marc Zyngier <maz@kernel.org>
-Signed-off-by: Jia He <justin.he@arm.com>
+Subject: [PATCH] KVM: arm64: Move timer PPI unmasking to GICv3 load on GICv5 hosts
+
+KVM masks host delivery of the timer PPIs when it loads a vCPU on a
+vGICv5 platform so that the timers can signal the guest directly using
+DVI. It unmasks the PPIs when putting the vCPU, which can take the IRQ
+descriptor lock while the scheduler holds the runqueue lock. Lockdep
+can combine this with the opposite dependency from a device IRQ's
+affinity notifier because the two descriptors share a lock class.
+
+The guest's hardware timers are already disabled in timer_save_state()
+and the host uses a separate PPI for its timer. Therefore, we can
+leave the guest timer PPIs masked on vGICv5 put.
+
+A GICv3 guest on the same host needs its timer PPIs enabled for host
+delivery, and thus we unmask them again when entering a vGICv3-based
+guest. The existing Active update leaves the Enable bit alone, so
+unmask each PPI after restoring its Active state on GICv3 vCPU load.
+This removes the timer descriptor lock acquisition from schedule-out.
+
+Fixes: 9491c63b6cd7 ("KVM: arm64: gic-v5: Enlighten arch timer for GICv5")
+Reported-by: Jia He <justin.he@arm.com>
+Link: https://lore.kernel.org/all/AS2PR08MB97869EA200D80B59F3939235F75F2@AS2PR08MB9786.eurprd08.prod.outlook.com/
+Signed-off-by: Sascha Bischoff <sascha.bischoff@arm.com>
 ---
- Documentation/arch/arm64/silicon-errata.rst |  6 ++++
- drivers/irqchip/irq-gic-v3-its.c            | 33 +++++++++++++++++++--
- 2 files changed, 37 insertions(+), 2 deletions(-)
+ arch/arm64/kvm/arch_timer.c | 36 ++++++++++++++++++++++++------------
+ 1 file changed, 24 insertions(+), 12 deletions(-)
 
-diff --git a/Documentation/arch/arm64/silicon-errata.rst b/Documentation/arch/arm64/silicon-errata.rst
-index bffaa46c664b..e7a9cea22519 100644
---- a/Documentation/arch/arm64/silicon-errata.rst
-+++ b/Documentation/arch/arm64/silicon-errata.rst
-@@ -299,6 +299,12 @@ stable kernels.
- +----------------+-----------------+-----------------+-----------------------------+
- | ARM            | GIC-700         | #2941627        | ARM64_ERRATUM_2941627       |
- +----------------+-----------------+-----------------+-----------------------------+
-+| ARM            | GIC-700         | #4850137        | N/A                         |
-++----------------+-----------------+-----------------+-----------------------------+
-+| ARM            | GIC-700T        | #4860755        | N/A                         |
-++----------------+-----------------+-----------------+-----------------------------+
-+| ARM            | GIC-720AE       | #4860751        | N/A                         |
-++----------------+-----------------+-----------------+-----------------------------+
- | ARM            | SI L1           | #4311569        | ARM64_ERRATUM_4311569       |
- +----------------+-----------------+-----------------+-----------------------------+
- | ARM            | CMN-650         | #3642720        | N/A                         |
-diff --git a/drivers/irqchip/irq-gic-v3-its.c b/drivers/irqchip/irq-gic-v3-its.c
-index 86222ce8b901..e12c7df533b8 100644
---- a/drivers/irqchip/irq-gic-v3-its.c
-+++ b/drivers/irqchip/irq-gic-v3-its.c
-@@ -49,6 +49,7 @@
- #define ITS_FLAGS_WORKAROUND_CAVIUM_23144	(1ULL << 2)
- #define ITS_FLAGS_FORCE_NON_SHAREABLE		(1ULL << 3)
- #define ITS_FLAGS_WORKAROUND_HISILICON_162100801	(1ULL << 4)
-+#define ITS_FLAGS_VMAPP_NEEDS_VSYNC		(1ULL << 5)
+diff --git a/arch/arm64/kvm/arch_timer.c b/arch/arm64/kvm/arch_timer.c
+index b2c5ba499aa5a..93111161b7d39 100644
+--- a/arch/arm64/kvm/arch_timer.c
++++ b/arch/arm64/kvm/arch_timer.c
+@@ -948,12 +948,6 @@ void kvm_timer_vcpu_put(struct kvm_vcpu *vcpu)
  
- #define RD_LOCAL_LPI_ENABLED                    BIT(0)
- #define RD_LOCAL_PENDTABLE_PREALLOCATED         BIT(1)
-@@ -895,9 +896,11 @@ static struct its_vpe *its_build_vmapp_cmd(struct its_node *its,
- 			its_encode_alloc(cmd, alloc);
- 			/*
- 			 * Unmapping a VPE is self-synchronizing on GICv4.1,
--			 * no need to issue a VSYNC.
-+			 * no need to issue a VSYNC, except on parts that can
-+			 * still write to the VPT after the unmap.
- 			 */
--			vpe = NULL;
-+			if (!(its->flags & ITS_FLAGS_VMAPP_NEEDS_VSYNC))
-+				vpe = NULL;
- 		}
- 
- 		goto out;
-@@ -4892,6 +4895,14 @@ static bool its_set_non_coherent(void *data)
- 	return true;
+ 	if (kvm_vcpu_is_blocking(vcpu))
+ 		kvm_timer_blocking(vcpu);
+-
+-	if (vgic_is_v5(vcpu->kvm)) {
+-		set_timer_irq_phys_active(map.direct_vtimer, false);
+-		if (map.direct_ptimer)
+-			set_timer_irq_phys_active(map.direct_ptimer, false);
+-	}
  }
  
-+static bool its_enable_vmapp_vsync(void *data)
-+{
-+	struct its_node *its = data;
-+
-+	its->flags |= ITS_FLAGS_VMAPP_NEEDS_VSYNC;
-+	return true;
-+}
-+
- static bool __maybe_unused its_enable_quirk_hip09_162100801(void *data)
+ void kvm_timer_sync_nested(struct kvm_vcpu *vcpu)
+@@ -1293,14 +1287,32 @@ static int timer_irq_set_vcpu_affinity(struct irq_data *d, void *vcpu)
+ static int timer_irq_set_irqchip_state(struct irq_data *d,
+ 				       enum irqchip_irq_state which, bool val)
  {
- 	struct its_node *its = data;
-@@ -4988,6 +4999,24 @@ static const struct gic_quirk its_quirks[] = {
- 		.init   = its_enable_rk3588001,
- 	},
- #endif
-+	{
-+		.desc	= "ITS: GIC-700 erratum 4850137",
-+		.iidr	= 0x0400043b,
-+		.mask	= 0xff000fff,
-+		.init	= its_enable_vmapp_vsync,
-+	},
-+	{
-+		.desc	= "ITS: GIC-700T erratum 4860755",
-+		.iidr	= 0x0800043b,
-+		.mask	= 0xff000fff,
-+		.init	= its_enable_vmapp_vsync,
-+	},
-+	{
-+		.desc	= "ITS: GIC-720AE erratum 4860751",
-+		.iidr	= 0x0700043b,
-+		.mask	= 0xff000fff,
-+		.init	= its_enable_vmapp_vsync,
-+	},
- 	{
- 		.desc   = "ITS: non-coherent attribute",
- 		.property = "dma-noncoherent",
-
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+-	bool passthrough = which != IRQCHIP_STATE_ACTIVE ||
+-		!irqd_is_forwarded_to_vcpu(d) ||
+-		(kvm_vgic_global_state.type == VGIC_V5 &&
+-		 vgic_is_v3(kvm_get_running_vcpu()->kvm));
+-
+-	if (passthrough)
++	if (which != IRQCHIP_STATE_ACTIVE || !irqd_is_forwarded_to_vcpu(d))
+ 		return irq_chip_set_parent_state(d, which, val);
+ 
++	if (kvm_vgic_global_state.type == VGIC_V5 &&
++	    vgic_is_v3(kvm_get_running_vcpu()->kvm)) {
++		int ret;
++
++		/*
++		 * A GICv5 guest may have left the PPI disabled on
++		 * this CPU. Set its Active bit to val before setting
++		 * the enable bit (unmask) so the host can receive
++		 * timer interrupts for the GICv3 guest.
++		 */
++		ret = irq_chip_set_parent_state(d, which, val);
++		if (ret)
++			return ret;
++
++		irq_chip_unmask_parent(d);
++		return 0;
++	}
++
++	/*
++	 * Use the IRQ mask to emulate Active for the remaining
++	 * forwarded timers. This also suppresses host delivery for
++	 * timers using DVI on GICv5.
++	 */
+ 	if (val)
+ 		irq_chip_mask_parent(d);
+ 	else
 -- 
 2.34.1
 
