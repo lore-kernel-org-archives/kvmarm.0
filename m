@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797336936;
-	b=YvQgNrlklKs7FALTa1vcItUxHfa0U1nBHzSuowpuqXoWvj4/U0LdSeY55p0YbV0wsFNM
-	 93lRNWUZkhEdTLp6uHoNzt8f2UR69epd5a5cHo6eYVTAKMI+mNHD/tnU/IRqM7Lq71Bym
-	 t0FQXb3q6GoZsi5qaPjyNyQlPgotlhbqwwTQpr0w+hpKf95v1jcMXbYaxhMGU96An1Zoh
-	 cQMf/OA2DIKRHAq9OsNBp7hd643Q+Hv5qMOmChyavEeflX9BGRUQTxPj/n7kxiCVvVHnG
-	 KIAMS8b5td53LK0jsMcVUDW5ODdoK0ZDN9DQcRJUUruS/lNIm9caX8mHFtdTBujPZpg==
+	t=1797336977;
+	b=y664f2PXUp2x/CXN3VgsZVE2TzCol2FKNX2Ft2nQR4OiA999HgLj47747MEeY/CN/+lr
+	 f80mYcv0FwlRDi2gmosyNQHYmD52lg0yAtdTCXo3w4xkNIKkWmIHjYJbNfb5uknkeVGMH
+	 QOzcdGNaHncMJCSQeav9e6HKwXLxvZCi13ucrxlz+0WEzWY0taJFG+FgI4zQxMk+y6+DC
+	 XAYY8rmMpWrJnE7Nfune0j7kNCVMweIj5YrLnVAS7mPy2eT9JsnF/+MHbXrp0NIRisPRV
+	 gExlBoUjqeVVltuBReC7vBqLaOcxe7qyd7hJaDa0MRm0SlgVW9rJvh1hxRKRJTLCPtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797336936;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797336977;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=gufq/rCVp/frGR4cVB0gN/xDim3+FCz9uC/ji2Asujs=;
-	b=zbIlKqu1O4GsYpQSbQo8y0Wz6JK5WEGysgoCOwBKdy3EcROdLgpp59/WOKkYNN7ZY5ib
-	 r5KV1MGXxhub6p3C/2EBTwJG1sYLg7EBZeKe+oq4lWmLd5XYelE5iqGbUkJVd1kuMM6fE
-	 AxhKobpyHmHxXr+5d8Vyz+BGo8zNHJ/hLnIbD+jvi5na3cAzsumc1tLTxMKJx7JquQb/R
-	 J6BZF2KjZpZ+rCwnjn/nl+aJB6SZs+hfKmIuJjlQShUkho2nA7ekc/DiDPb6AVJfxM3fy
-	 IDD2CQiskebbnr6Q2WpJPP2cdfN7ZYRfT4D3hjsKJ2vorj+SSSeIhA0rdshnRkKGRkQ==
+	bh=HjO+E3zVGmwC64Ytu6oVoECSIQOynGTqNfUWamY+pXw=;
+	b=hm3XPQBZjE4reQH6ElGM+fXjDHPO0JAQx8yPpDTZHds7F5r8moIbqIANJript6OPcAZA
+	 QoxFTAnKzeUohHwlR+SQzxlt9VD3uJHTOibuHAwwlyKYxLTPLcJTDOWkjq4YMlDSp5Rdb
+	 fpfAJb2W3QXSs+P02i5CiTtSpr2C74wouwcBPQn/YlrCCGMStCWVFJA648BSpTJJusMSh
+	 fdZ+new1Kbn0bdHYvR9/vYHzB74X+LpjdZ4x7jMK7ldX0Q8cNdFVeIrkiZfaSqJAc7usM
+	 ocQEeZrQTPPObj148Bf3nm36/R8fMuTITfBMWg/UtA4VL3tvzT1APmEOxiVEX+kVDJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g+hISny4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CxYx6KEW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5465606A31F;
-	Tue, 15 Dec 2026 12:15:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09863606A31D;
+	Tue, 15 Dec 2026 12:16:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g+hISny4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C33E1F00936;
-	Tue, 15 Dec 2026 12:15:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CxYx6KEW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 617541F00936;
+	Tue, 15 Dec 2026 12:16:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797336935;
-	bh=gufq/rCVp/frGR4cVB0gN/xDim3+FCz9uC/ji2Asujs=;
+	s=k20260515; t=1797336976;
+	bh=HjO+E3zVGmwC64Ytu6oVoECSIQOynGTqNfUWamY+pXw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=g+hISny4UwmCTp+80WhGgUdwJNd5AAiIHw93qonz/jC99XCdTUrZXz9ivHZRL3P78
-	 9xXqiZWctw3ysxKkY2s+b8kTbNzu+lCnqGNSPW6R7RW3MoxX0VKxWze8e/i2sMKUjg
-	 3OlXY2s566ITXNXlOj3Sh8cFh02P9Njqbp4GBiV0/V7/HH+WuIVk1TIm0PfAI1UnU8
-	 W7vzMlC3glO2N+aT8zKigfL0VxgmFVyt9HxjqCsLrdz52eZoV3WQYAT4bWTv8Xw8ik
-	 E2JfOSmVDaekcdJyHI7gtABh4cQQiJy+6vtzzGtB01nHGQjh8CLT6eUg2WYwKOhhbm
-	 YQBqm1/O4mGmA==
-Message-ID: <sashiko-outbox-270566@kernel.org>
+	b=CxYx6KEW7hKRZDdttxhbjuW8NRHJfeGzjIddzZxDEdtxB+qK8GjPBYVPUeL78+zM5
+	 QZgtd+yz6hcw5QJn1rZEKcmGyKseD5GuRI1baI3D8jk+2BzgsXt9h/lvq01TLAkn9v
+	 f42/LoHJlZvF7DvOknztFQrF2UaKzgYLDNiiX78GeYqflmoxcNIjxDpZt8zV07Rvvt
+	 TjH1cAJ1YhMwCom/v7TvOz4MLaRHThfhj6WbwKM6QP8DcM6WarZtk2PR/yb+I8mHaA
+	 yZuOtvr91yoGjHxuyTX7neBarOlP1PvFNnD6HLTJSRey7Mj33KKAch5OIxh4Xh18eV
+	 4lcV5s7YpPQHQ==
+Message-ID: <sashiko-outbox-270569@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] KVM: arm64: selftests: Race a stage-2 TLBI with a
- shadow stage-2 fault
+Subject: Re: [PATCH 1/2] KVM: arm64: nv: Make a shadow stage-2 fault retry
+ after a stage-2 TLBI
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Dan Carpenter" <dan@pereq.eu>
 Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, "Oliver Upton" <oupton@kernel.org>, "Marc
  Zyngier" <maz@kernel.org>
-In-Reply-To: <20261215-s2-fill-race_send_v2-v1-2-0f8d4bef3e4d@pereq.eu>
+In-Reply-To: <20261215-s2-fill-race_send_v2-v1-1-0f8d4bef3e4d@pereq.eu>
 References: <20261215-s2-fill-race_send_v2-v1-0-0f8d4bef3e4d@pereq.eu>
- <20261215-s2-fill-race_send_v2-v1-2-0f8d4bef3e4d@pereq.eu>
+ <20261215-s2-fill-race_send_v2-v1-1-0f8d4bef3e4d@pereq.eu>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvmarm@lists.linux.dev
@@ -62,181 +62,163 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 12:15:34 +0000
+Date: Tue, 15 Dec 2026 12:16:15 +0000
 
-Thank you for your contribution! Sashiko AI review found 6 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] selftests/kvm: l1_unmap_page() runs tlbi vmalle1is with
-  HCR_EL2.TGE set
-- [Low] selftests/kvm: uffd_thread() can desynchronize round semaphore
-  handshake
-- [Low] selftests/kvm: tlbi_beats_shadow_fault() snapshots reused_before
-  too early
-- [Low] selftests/kvm: unchecked aligned_alloc() return in
-  FIXTURE_SETUP()
-- [Low] selftests/kvm: unchecked pthread_create() returns in
-  nv_s2_fill_race_test
-- [Low] selftests/kvm: missing release-acquire ordering for runner.value
-  logging
+- [Medium] KVM: arm64: early mmu_invalidate_seq snapshot widens retry
+  window
+- [Medium] KVM: arm64: nv: VM-global mmu_invalidate_seq bump causes
+  cross-MMU retries
+- [Low] KVM: arm64: redundant mmu_seq field retained in
+  kvm_s2_fault_vma_info
 --
 
-commit ef64a8cfe58a1075f0002c61e9339b2f4deaa5f6
+commit 56d4a53aa47fec65f014d9d5e3b3d94d7588cddb
 Author: Dan Carpenter <dan@pereq.eu>
 
-KVM: arm64: selftests: Race a stage-2 TLBI with a shadow stage-2 fault
+KVM: arm64: nv: Make a shadow stage-2 fault retry after a stage-2 TLBI
 
-This commit adds an arm64 KVM selftest that races an L1 stage-2 TLBI on
-one vcpu against a userfaultfd-blocked L2 shadow stage-2 fault on another
-vcpu, checking that the L2 never reads reused page data after the TLBI.
+This commit increments kvm->mmu_invalidate_seq in kvm_stage2_unmap_range()
+when unmapping a nested shadow stage-2 MMU, and moves the mmu_invalidate_seq
+snapshot earlier to kvm_handle_guest_abort() and __pre_fault_s2() so shadow
+stage-2 faults retry if the guest hypervisor's stage-2 changed during the
+walk.
 
-> diff --git a/tools/testing/selftests/kvm/arm64/nv_s2_fill_race_test.c b/t=
-ools/testing/selftests/kvm/arm64/nv_s2_fill_race_test.c
-> new file mode 100644
-> index 0000000000000..571a1daf10728
-> --- /dev/null
-> +++ b/tools/testing/selftests/kvm/arm64/nv_s2_fill_race_test.c
-> @@ -0,0 +1,567 @@
-
-[ ... ]
-
-> +static void l1_unmap_page(void)
-> +{
-> +	GUEST_ASSERT_EQ(get_current_el(), 2);
+> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
+> index 099b9d04a2177..9b593788c26e2 100644
+> --- a/arch/arm64/kvm/mmu.c
+> +++ b/arch/arm64/kvm/mmu.c
+> @@ -406,6 +406,13 @@ void kvm_stage2_unmap_range(struct kvm_s2_mmu *mmu, =
+phys_addr_t start,
+>  	lockdep_assert_held_write(&kvm->mmu_lock);
+>  	WARN_ON(size & ~PAGE_MASK);
+> =20
+> +	/*
+> +	 * A parallel shadow stage-2 fault may have walked the guest
+> +	 * hypervisor's stage-2 before it was changed: make it retry.
+> +	 */
+> +	if (kvm_is_nested_s2_mmu(kvm, mmu))
+> +		kvm->mmu_invalidate_seq++;
 > +
-> +	/* The TLBIs by VMID use the current VTTBR_EL2. */
-> +	write_sysreg(test_vttbr, vttbr_el2);
-> +	isb();
-> +
-> +	for (;;) {
-> +		GUEST_SYNC(0);
-> +
-> +		WRITE_ONCE(*leaf, 0);
-> +		dsb(ishst);
-> +		issue_tlbi();
-> +		dsb(ish);
-> +		asm volatile("tlbi vmalle1is" : : : "memory");
-> +		dsb(ish);
-> +		isb();
-> +	}
-> +}
+>  	kvm->arch.vm_s2_ops->vm_stage2_unmap_range(mmu, start, size, may_block);
+>  }
 
 [Severity: Medium]
-Does tlbi vmalle1is here invalidate L1's EL2&0 regime instead of L2's
-EL1&0 regime because HCR_EL2.TGE is still set?
+Can bumping the VM-global kvm->mmu_invalidate_seq here cause spurious
+retries across unrelated MMUs?
 
-aarch64_vcpu_setup() initializes EL2 vcpus with both HCR_EL2_E2H and
-HCR_EL2_TGE set, and unlike l1_run_l2(), l1_unmap_page() never clears
-HCR_EL2_TGE.  With E2H and TGE both set, KVM's handle_tlbi_el1() routes
-tlbi vmalle1is to kvm_handle_s1e2_tlbi() instead of invalidating EL1&0
-for TEST_VMID, leaving the IPAS2E1IS and RIPAS2E1IS variants without the
-stage-1 invalidation step.  Clearing HCR_EL2_TGE with an isb() around the
-TLBI sequence (and restoring it afterward) would target L2's EL1&0 regime.
+A single-page guest TLBI IPAS2E1IS calls kvm_stage2_unmap_range() via
+s2_mmu_unmap_ipa().  Because mmu_invalidate_retry() checks the single
+VM-wide counter, that TLBI aborts concurrent canonical L1 faults, other L2
+shadow MMU faults, and VNCR faults in kvm_translate_vncr_el2().
 
-[ ... ]
-
-> +		if (READ_ONCE(u->armed)) {
-> +			WRITE_ONCE(u->armed, false);
-> +			sem_post(&u->faulted);
-> +			sem_wait(&u->release);
-> +		}
-> +
-> +		copy =3D (struct uffdio_copy) {
-> +			.dst =3D addr,
-> +			.src =3D (u64)u->src,
-> +			.len =3D u->page_size,
-> +		};
-> +		if (ioctl(u->uffd, UFFDIO_COPY, &copy) && errno =3D=3D EEXIST) {
-> +			struct uffdio_range range =3D { addr, u->page_size };
-> +
-> +			ioctl(u->uffd, UFFDIO_WAKE, &range);
-> +		}
-> +		sem_post(&u->supplied);
-
-[Severity: Low]
-Can uffd_thread() desynchronize the per-round semaphore handshake with
-the main thread?
-
-sem_wait(&u->release) is not retried on EINTR, so a signal lets
-uffd_thread() issue UFFDIO_COPY and post u->supplied before vcpu 1 runs
-the TLBI, leaving the main thread's sem_post(&self->u.release) pending
-for the next round.
-
-In addition, non-EEXIST errors from UFFDIO_COPY (such as EAGAIN) are
-ignored while still posting u->supplied, which causes the main thread to
-self-fault on WRITE_ONCE(*self->page_hva, REUSED_TAG).  Posting
-u->supplied outside the u->armed branch also leaves an extra token on any
-unarmed fault, skewing later rounds.
+Those faults discard completed VMA lookup and GUP work, and bounce the
+struct kvm cacheline across vCPUs.  A per-kvm_s2_mmu sequence counter
+checked by shadow stage-2 faults would isolate retries to the affected MMU.
 
 [ ... ]
 
-> +		switch (get_ucall(r->vcpu, &uc)) {
-> +		case UCALL_SYNC:
-> +			WRITE_ONCE(r->value, uc.args[2]);
-> +			WRITE_ONCE(r->reused_reads, r->reused_reads + 1);
-> +			break;
-
-[Severity: Low]
-Can the main thread log a stale 0x0 for self->runner.value here on arm64?
-
-Both r->value and r->reused_reads are updated with relaxed WRITE_ONCE()
-stores, and tlbi_beats_shadow_fault() reads them with relaxed READ_ONCE()
-loads.  Without release-acquire ordering (such as smp_store_release()
-paired with smp_load_acquire()), the main thread can see the incremented
-reused_reads before r->value is visible.
-
-[ ... ]
-
-> +	self->u.src =3D aligned_alloc(page_size, page_size);
-> +	for (i =3D 0; i < page_size / 8; i++)
-> +		((u64 *)self->u.src)[i] =3D OLD_TAG;
-
-[Severity: Low]
-Does this dereference a NULL pointer if aligned_alloc() fails under
-memory pressure?  Checking self->u.src with TEST_ASSERT() or ASSERT_NE()
-would report a setup failure instead of crashing with SIGSEGV.
-
-> +	sem_init(&self->u.faulted, 0, 0);
-> +	sem_init(&self->u.release, 0, 0);
-> +	sem_init(&self->u.supplied, 0, 0);
-> +	pthread_create(&self->uffd_tid, NULL, uffd_thread, &self->u);
-> +
-> +	sigaction(SIGUSR1, &sa, NULL);
-
-[Severity: Low]
-Should the return value of pthread_create() be checked here (and for
-self->l2_tid in tlbi_beats_shadow_fault())?  If thread creation fails,
-the test stalls for ROUND_TIMEOUT_MS and fails with a misleading fault
-timeout instead of reporting the error immediately.
+> @@ -1776,9 +1784,7 @@ static int gmem_abort(const struct kvm_s2_fault_des=
+c *s2fd,
+> =20
+>  	VM_WARN_ON_ONCE(write_fault && exec_fault);
+> =20
+> -	s2vi.mmu_seq =3D kvm->mmu_invalidate_seq;
+> -	/* Pairs with the smp_wmb() in kvm_mmu_invalidate_end(). */
+> -	smp_rmb();
+> +	s2vi.mmu_seq =3D s2fd->mmu_seq;
+> =20
+>  	ret =3D kvm_gmem_get_pfn(kvm, s2fd->memslot, canonical_gfn, &s2vi.pfn, =
+NULL);
+>  	if (ret) {
 
 [ ... ]
 
-> +	for (round =3D 0; round < variant->rounds; round++) {
-> +		u64 reused_before =3D READ_ONCE(self->runner.reused_reads);
-> +		u64 aborts, end;
-> +
-> +		/* Make the page missing again and let the L1's stage-2 map it. */
-> +		WRITE_ONCE(self->u.armed, true);
-> +		ASSERT_EQ(madvise(self->page_hva, self->u.page_size, MADV_DONTNEED), 0=
-);
-> +		WRITE_ONCE(*self->leaf_hva, self->leaf_desc);
-> +
-> +		/* The L2's shadow fault has walked the L1's stage-2 and is blocked. */
-> +		if (!sem_wait_ms(&self->u.faulted, ROUND_TIMEOUT_MS)) {
-> +			TH_LOG("round %d: the L2 never faulted on the page", round);
-> +			ASSERT_TRUE(false);
-> +		}
+> @@ -2018,15 +2023,7 @@ static int kvm_s2_fault_get_vma_info(const struct =
+kvm_s2_fault_desc *s2fd,
+> =20
+>  	s2vi->is_vma_cacheable =3D kvm_vma_is_cacheable(vma);
+> =20
+> -	/*
+> -	 * Read mmu_invalidate_seq so that KVM can detect if the results of
+> -	 * vma_lookup() or __kvm_faultin_pfn() become stale prior to
+> -	 * acquiring kvm->mmu_lock.
+> -	 *
+> -	 * Rely on mmap_read_unlock() for an implicit smp_rmb(), which pairs
+> -	 * with the smp_wmb() in kvm_mmu_invalidate_end().
+> -	 */
+> -	s2vi->mmu_seq =3D kvm->mmu_invalidate_seq;
+> +	s2vi->mmu_seq =3D s2fd->mmu_seq;
+>  	mmap_read_unlock(current->mm);
+> =20
+>  	return 0;
 
 [Severity: Low]
-Can snapshotting reused_before before madvise(MADV_DONTNEED) let a
-leftover HVC_REUSED exit from the previous round bleed into this round?
+Can mmu_seq be removed from struct kvm_s2_fault_vma_info now that it is
+carried in struct kvm_s2_fault_desc?
 
-Once a round observes a stale mapping, l2_thread() may still increment
-self->runner.reused_reads before MADV_DONTNEED unmaps the stale entry.
-The next round then exits its wait loop immediately, falsely bumps stale,
-and can arm the following round while vcpu 0 is still retrying the fault.
-Sampling reused_before after sem_wait_ms(&self->u.faulted, ...) ensures
-l2_thread() is blocked in the current round's fault.
+Both gmem_abort() and kvm_s2_fault_map() already receive s2fd directly and
+can pass s2fd->mmu_seq to mmu_invalidate_retry().  Copying s2fd->mmu_seq
+into s2vi->mmu_seq inside mmap_read_lock() in kvm_s2_fault_get_vma_info()
+is also misleading since mmu_seq is no longer sampled under mmap_lock.
+
+[ ... ]
+
+> @@ -2474,6 +2472,15 @@ int kvm_handle_guest_abort(struct kvm_vcpu *vcpu)
+> =20
+>  	idx =3D srcu_read_lock(&kvm->srcu);
+> =20
+> +	/*
+> +	 * Snapshot mmu_invalidate_seq so that KVM can detect if anything it
+> +	 * looks up from here on becomes stale before it takes kvm->mmu_lock:
+> +	 * the guest hypervisor's stage-2, vma_lookup() and the pfn.
+> +	 */
+> +	mmu_seq =3D kvm->mmu_invalidate_seq;
+> +	/* Pairs with the smp_wmb() in kvm_mmu_invalidate_end(). */
+> +	smp_rmb();
+> +
+>  	/*
+>  	 * We may have faulted on a shadow stage 2 page table if we are
+>  	 * running a nested guest.  In this case, we have to resolve the L2
+
+[ ... ]
+
+> @@ -3038,10 +3046,14 @@ static long __pre_fault_s2(struct kvm_s2_mmu *mmu=
+, struct kvm_vcpu *vcpu,
+>  		.hva		=3D hva,
+>  		.esr		=3D PRE_FAULT_ESR(level),
+>  		.mmu		=3D mmu,
+> +		.mmu_seq	=3D vcpu->kvm->mmu_invalidate_seq,
+>  	};
+>  	struct kvm_s2_fault_result result =3D {};
+>  	long ret;
+> =20
+> +	/* Pairs with the smp_wmb() in kvm_mmu_invalidate_end(). */
+> +	smp_rmb();
+> +
+>  	if (kvm_is_error_hva(hva))
+>  		return -EFAULT;
+
+[Severity: Medium]
+Does snapshotting mmu_invalidate_seq unconditionally here regress
+non-nested faults and KVM_PRE_FAULT_MEMORY?
+
+Commit 13ec9308a857 ("KVM: arm64: Retry fault if vma_lookup() results
+become invalid") moved topup_mmu_memcache() before the snapshot to avoid
+spurious retries.  Now direct reclaim while allocating up to 40 pages in
+topup_mmu_memcache() can trigger MMU notifiers and self-invalidate it.
+
+Blocking on mmap_read_lock() behind a writer also leaves a stale mmu_seq
+and wastes GUP work.  In __pre_fault_s2(), which always targets canonical
+stage-2, extra retries can hit MAX_PRE_FAULT_RETRIES (3) in
+kvm_arch_vcpu_pre_fault_memory() and fail the ioctl with -EAGAIN.
+
+kvm_handle_guest_abort() also executes the load and smp_rmb() on MMIO and
+access-flag exits.  Snapshotting early only when
+kvm_is_nested_s2_mmu(kvm, mmu) && mmu->nested_stage2_enabled would avoid
+regressing non-nested faults and __pre_fault_s2().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-s2-fill-ra=
-ce_send_v2-v1-0-0f8d4bef3e4d@pereq.eu?part=3D2
+ce_send_v2-v1-0-0f8d4bef3e4d@pereq.eu?part=3D1
