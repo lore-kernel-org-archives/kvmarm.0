@@ -1,76 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.113
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797340580;
-	b=EklL7a2QnsM41bwBsm4PTfE1Xmc7aoTl89Mr0hcNolPF7VDa7l9h2C3EZ0z7oDxZtd4/
-	 ypqCaArKmEhnoWBzSnk1wyMDLtTeGBTHde/HOZDnc4HHW0+U8BhSWDrtugUOlPXHB+IeM
-	 6+jVsy8emgsXoekgExzdv/bzbdZx94YPQ7xI7ej6mF8qBrwIkRj88XVWB5bqsui7gAnfv
-	 8iCM6kp2ruXv/LQ2bpTPt5D6f6RiW1S+8Q5/rOihYHG+87p3skKMbDkJbU2CcfceM/1F3
-	 6Am0Td38tXTo5TeKPtAuzEGxwm40qxZT/snkjvfjWUYr0aUrpjKo4/U1Re85S8w8ZcQ==
+	t=1797342578;
+	b=A1OD4fmkgvTjYt+RetP4TfQChui2cfpX0Gm9y4h7HaauJOT26V+7P8+EeBKMOLVBMUjk
+	 SKfrzm+A380Gi6Qn+X6u9Szai9DVmSOIJhn9sVDT4PIrFwYfFaMlsBzp1amE0r+fLHbgm
+	 f/t7sjkj5SIi2oNY3PtqPYe+SZ9fzipomXpb8MC2l4vhzM+96p1ykuVBTR6A5V8DTtOFq
+	 ZnCW7MfsWgYRBpQZXSqm7Xiu126fThT168X8roaXLTFauYGbRHwFZk3LcUn6IKpqZD/jP
+	 vwRtdosi3rdZkHDYOEmu0adZ/kELvoHyW2tKtBPoz62VMeCQeeWTOoHeq4aeneNA8oQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797340580;
-	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
-	 X-SA-Exim-Scanned;
-	bh=M8oJxkPkArmg8aMbmIuOSFb0keIJIzlEvJejT7BGhOA=;
-	b=WH9JGW5oBPyNlGbRKkzT1eyVUknFtMXeVqjXvp+vlKht7O1orwm6t4buFmv4HN20UY97
-	 R5+kMkANNAHB4zxbDDI+9u7/QMQC9Qg1dDoeMlo1FIsFduND132jKNxTFmXBfkKTO6I4n
-	 0src9bmLJ05kxdWyi6r8K6zjF3XtbHbSO7pBuLBknaHZW9Oc3cXsdAovDhl8wenLDbQgS
-	 YXw3AmdqEQgspV5Y8/GiwPd2G+/DwUdiFwYBegdNjcd9RKJekRTbrWVJr4Fp2zJUveahQ
-	 LJ9j+vIkl82QQOaPtBTd4WevoCz5suVpxmnEXMEdeaEg8VDgMA75upvgTPCmqvV+zDQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797342578;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=lexwGFY100x9sSOH+fngIoPjOJzKXk4I4eYMRycIua0=;
+	b=4/Qxq9O+UMgGquI8YnlYGDsT261j+u68eRDKwB6mp53eanJSBD6kamInxX1eLSgsvLeF
+	 giG1vMGLNnSOqXk+bArYREGuOZwzU57SLY7weUyiWckM0ijIeF5S6FUsDV7ktVOeMmERU
+	 6+pfXexI6odTdvdoEIDDv/aR5K6cjcgNJc6YQqzX5ISditJkxJrDeCNnIb2bAulkU6dP/
+	 RN5UTJ2IulRi6+UXBVoz3IyFBPRQ2mBq6DGNZPRXqNrUJgFYpVX+PxXuU6jQEefJF1noI
+	 AU+BznG1VuwKuP/U0tQM3MODRStaPDft+uWc8d4KHuDEKiBrDzIpawoOMSaiedDG5dA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eidRfO32;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=nxuKYi5u;
+	arc=none smtp.remote-ip=91.218.175.113
+Received: from mta0.migadu.com (out-113.mta0.migadu.com [91.218.175.113])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53981606A31D;
-	Tue, 15 Dec 2026 13:16:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A610606A31F
+	for <kvmarm@lists.linux.dev>; Tue, 15 Dec 2026 13:49:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A610606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eidRfO32
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1BC211F00936;
-	Tue, 15 Dec 2026 13:16:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797340580;
-	bh=M8oJxkPkArmg8aMbmIuOSFb0keIJIzlEvJejT7BGhOA=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=eidRfO32Bu8Zw/mZj+YIilL427jQ75U5ba13u9nHyVOUmTE6ALEHT+MfHlBQPr51A
-	 li7UeLCFdYRAMjafP/7sMce42im0F98blaL/xNXVmGQ44CxuNO/kUZJ38KQq7yVXvx
-	 TsKTTd+mkMgx8m/F2n5t0sbiCpqh4NEcdCuP7OUn6SPp6pc7PUuEPGA+/ZlMD5hTAR
-	 QueHzCsfSVWZAiODefRl1AI/kMtpC2sTY8LTQ5J4TlDwEDcIGboPqg10lwCYO7Lg6w
-	 sTeXtaRXJxTLNYEcNp/56gc+aH23jULF6fEHn/QAQJ6houLBUR9bDVyDk1bWpuRe0C
-	 jwp7iPmRij7ig==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xdSO9-0000000BfNp-2vJ2;
-	Tue, 15 Dec 2026 13:16:17 +0000
-Date: Tue, 15 Dec 2026 13:16:17 +0000
-Message-ID: <868q1qvg4e.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Jia He <justin.he@arm.com>
-Cc: Thomas Gleixner <tglx@kernel.org>,
-	nd@arm.com,
-	Radu Rendec <radu@rendec.net>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Nianyao Tang <tangnianyao@huawei.com>,
-	linux-arm-kernel@lists.infradead.org,
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=nxuKYi5u
+X-Envelope-To: kvmarm@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=9PI8Km1XSAcAeoW/+qp3/qT3yCA5QblyxofHWOOassA=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797342574; v=1; x=1797947374;
+ b=nxuKYi5uqt7uQWrsM0Spje7XJWUqkL7RYyWt7KjFm1r6BkvphWVtwVBo8Xy6yZrx0L8pI+Ht
+ Cd/VLk0YiuDwa2l0xFHWofifbGzNig8AOiCtBVDxW/OHiTFg2Z40N+18cFPRbpM8BA4EXusKInL
+ PjjjCzNz+UrNrepH3diBEyyo=
+X-Envelope-To: kvmarm@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id ad0b44913483068b;
+	Tue, 15 Dec 2026 13:49:32 +0000
+X-Mizu-Trace-ID: ad0b44913483068b
+X-Migadu-Flow: FLOW_OUT
+From: Fuad Tabba <fuad.tabba@linux.dev>
+To: Quentin Perret <qperret@google.com>
+Cc: sashiko-reviews@lists.linux.dev,
 	kvmarm@lists.linux.dev,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] irqchip/gic-v3-its: Work around GIC-700/700T/720AE VMAPP errata
-In-Reply-To: <20261215124701.3374208-1-justin.he@arm.com>
-References: <20261215124701.3374208-1-justin.he@arm.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	Oliver Upton <oupton@kernel.org>,
+	Marc Zyngier <maz@kernel.org>,
+	Fuad Tabba <tabba@google.com>
+Subject: Re: [PATCH v2] KVM: arm64: Retry a protected guest's fault when a pin returns -ENOMEM
+Date: Tue, 15 Dec 2026 13:49:26 +0000
+Message-ID: <20261215134926.3646380-1-fuad.tabba@linux.dev>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <CAPwzONnJ6PiChq-mSSEhJaF6XuEovSsZbeTcXjgaSkSAQ8+nAw@mail.gmail.com>
+References: <20261215091156.2373660-1-fuad.tabba@linux.dev> <sashiko-outbox-270294@kernel.org> <CA+EHjTxXu1ft5J-Nb8-LeTTk95aooJ6EadYqt=6HHkwVc=_U9A@mail.gmail.com> <CAPwzONnJ6PiChq-mSSEhJaF6XuEovSsZbeTcXjgaSkSAQ8+nAw@mail.gmail.com>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -79,59 +68,69 @@ List-Subscribe: <mailto:kvmarm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: justin.he@arm.com, tglx@kernel.org, nd@arm.com, radu@rendec.net, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org, tangnianyao@huawei.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Tue, 15 Dec 2026 12:47:01 +0000,
-Jia He <justin.he@arm.com> wrote:
-> 
-> GICv4.1 defines VMAPP {V=0} as self-synchronising, so the driver does
-> not follow it with a VSYNC. On GIC-700 (erratum 4850137), GIC-700T
-> (erratum 4860755) and GIC-720AE (erratum 4860751), the ITS advances
-> GITS_CREADR without waiting for the Distributor to complete the unmap.
-> As a result:
-> 
-> - the virtual pending table can still be read or written for some time
->   after a VMAPP {V=0, Alloc=1};
-> 
-> - a VMAPP {V=0, Alloc=0} and a VMAPP {V=0, Alloc=1} issued on different
->   ITSs can be reordered, leading to spurious VMAPP_NO_MAP errors.
-> 
-> The erratum requires a SYNC or VSYNC on the same ITS after the VMAPP.
-> Use a VSYNC: on affected parts, keep the vPE as the sync object for
-> the unmap, so that the driver follows it with a VSYNC as on GICv4.0.
-> The driver waits for the VSYNC before unmapping the vPE from the next
-> ITS, which also takes care of the reordering.
-> 
-> This VSYNC was removed by commit 80e9963fb3b5 ("irqchip/gic-v3-its:
-> Fix VSYNC referencing an unmapped VPE on GIC v4.1"), since the
-> architecture allows a VSYNC to a vPE that is not mapped to generate
-> an SError. The affected parts do not report an error in this case.
-> 
-> No fixed revision is currently documented. Match by product ID and
-> implementer, leaving the workaround enabled for all revisions of
-> these products.
-> 
-> The additional VSYNC is only issued when unmapping a vPE; it does
-> not add overhead to the normal interrupt delivery or vCPU load/put
-> paths.
-> 
-> Suggested-by: Marc Zyngier <maz@kernel.org>
-> Signed-off-by: Jia He <justin.he@arm.com>
-> ---
->  Documentation/arch/arm64/silicon-errata.rst |  6 ++++
->  drivers/irqchip/irq-gic-v3-its.c            | 33 +++++++++++++++++++--
->  2 files changed, 37 insertions(+), 2 deletions(-)
+Hi Quentin,
 
-Thanks for putting this together.
+On Tue, 15 Dec 2026 12:28:43 +0000, Quentin Perret <qperret@google.com> wrote:
+[...]
+> The original discussion was about the VMM giving pinned memory to a
+> pVM, but I think Sashiko's comment here is a bit different.
+>
+> Running out of memory budget under memcg, or running out of
+> non-moveable pages in the system isn't something we can blame on the
+> VMM. We really shouldn't livelock the vCPUs in this situation, IMO.
+> So, unless there is a better way to differentiate the reasons why we
+> got -ENOMEM back from pin_user_pages(), we can't just outright repaint
+> it to 0...
 
-Reviewed-by: Marc Zyngier <maz@kernel.org>
+Yup... I missed this.
 
-	M.
+We could make GUP return -EBUSY when a folio is left unmigrated, and
+-ENOMEM only when an allocation fails. KVM would return to the guest
+only on -EBUSY, wdyt:
 
--- 
-Without deviation from the norm, progress is not possible.
+diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
+index 82917dc9465ac..6b559886aae9e 100644
+--- a/arch/arm64/kvm/mmu.c
++++ b/arch/arm64/kvm/mmu.c
+@@ -1875,9 +1875,9 @@ static int protected_pkvm_mem_abort(const struct kvm_s2_fault_desc *s2fd)
+ 		kvm_send_hwpoison_signal(s2fd->hva, PAGE_SHIFT);
+ 		ret = 0;
+ 		goto dec_account;
+-	} else if (ret == -ENOMEM) {
++	} else if (ret == -EBUSY) {
+ 		/*
+-		 * GUP returns -ENOMEM when it can't migrate a folio for a
++		 * GUP returns -EBUSY when it can't migrate a folio for a
+ 		 * long-term pin, e.g. while another vCPU is pinning it.
+ 		 */
+ 		ret = 0;
+diff --git a/mm/gup.c b/mm/gup.c
+index 2b405cce2ca5c..1b9264ccfa27d 100644
+--- a/mm/gup.c
++++ b/mm/gup.c
+@@ -2377,10 +2377,13 @@ migrate_longterm_unpinnable_folios(struct list_head *movable_folio_list,
+ 			.reason = MR_LONGTERM_PIN,
+ 		};
+ 
+-		if (migrate_pages(movable_folio_list, alloc_migration_target,
+-				  NULL, (unsigned long)&mtc, MIGRATE_SYNC,
+-				  MR_LONGTERM_PIN, NULL)) {
+-			ret = -ENOMEM;
++		ret = migrate_pages(movable_folio_list, alloc_migration_target,
++				    NULL, (unsigned long)&mtc, MIGRATE_SYNC,
++				    MR_LONGTERM_PIN, NULL);
++		if (ret) {
++			/* A positive value is the number of folios left unmigrated. */
++			if (ret > 0)
++				ret = -EBUSY;
+ 			goto err;
+ 		}
+ 	}
+
+I'll send this as v3, with the mm change as its own patch.
+
+Cheers,
+/fuad
