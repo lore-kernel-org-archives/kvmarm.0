@@ -1,75 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797366588;
-	b=DDByQOdaV6dKfo9aktkxDTEG1HUWJpm49rEUATHQ4JpwhmGm26fb7tFvtpBTd4Sut6FN
-	 gTaoEd+Y3HTLUswD87+d6Y2J6W6jrNPLsLS4POn9e6ZiyKVoGzJyYjGisYuquoA1/Z6oP
-	 rlopaVMHt9hxMoY8qAFhEzjQHHHZmjB6+rXfh0O7+7iqGKcV1HaUiWTW9XCgQTfYvJJj6
-	 eEBnc13aXjRMSdljoz2LPdLU+Trb9uSWvut3q6h74lZlypI0C4Bgx1fXS9PR04KBxIH6z
-	 5OipbuB451JZ76eup45JN7DPk0Kvw+sosD2qQwzfjISxhV8Kuon5rAl/+Zbu1HV4bsA==
+	t=1797368013;
+	b=vIaInQwyx2BkYbF8zGuDcMdYZBmXQ8o9bZBNoHWFjujE3LsWRLH/inIwU7CoPXude6+k
+	 YRWID9UpqIQ8AHv7XO0UaMPj16IaLYOPrl7wbWxx9MyooIFFPuT0kdUlapQ8e/U5dHcp0
+	 alpp3ZcsygVW3VmK9FfSpRx3ZInuDt8tRQctqM/ggw/4O5CP6OrKcHeZNeZNg9GjYAEmV
+	 isAa6CgLqhg9PfJKV49WSKoQsd29jmfgq+MuuVcxXERBuTRLJBFabx7IlPWNOdyF+VjAa
+	 fY2dH55FiclfD4nekJAHxN7POFP5bP/UeoWXiAtpeQT1KkjYRu45iSgVmg74DCwpg/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797366588;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797368013;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=C6ryLzVlIFmItJGFS6PZm0bTdqpMfDhb1YAQvqyGikE=;
-	b=fO6xdFskXQ/AK5Ftk/JKbXkckf4Bfci/+EcJPTROiMILkR21ZxRec+0IQQh8FVXrvb33
-	 oD5tujMbxtDN87dSXHBuu9iFTIj5GqM9nay14EVvWBmXsf6zgMKEVjC1MrJNFcR2uIfk5
-	 zvlbDBPsXklyYvgcVkFjoDnnSZd/Y7Aa3bi5utPhv4TolQdFoLzlH5Knaje8Ho2Rq0N4M
-	 WpHsAdKbeSgFxNoBoUpl0Hr8enzW7Woly5jC0yvl5+umH2gA1Zwqn5IdKyXQPPOyf6u04
-	 a8Eda3OIQ1mS3NAwgx5qZ2oZi0dJ0Kp13MNkBpTTu+yZsqeBQlCR51QZ+8gPQh3dKjQ==
+	bh=tgAb5TtrXRric0zDTb8bAWNJtTXE6HNlJURTZ6cvdUQ=;
+	b=OQogLdpl5Jq1g/JP8J6NFx2HmOvKxK5JlHaTWRfHhoz3SaQf7NVN8To5uZqY7l/afhaI
+	 VgNCmrLnF4ykGWXRpnOhygEZgN1cPwN1Qz6YpwT20vsrbNODJhhd99E6vPTkWnUi6hmN2
+	 xmR4sm/1fkEzP301FRRpJ0gs1S2dmI79WtuQeAaNI14Gc8ZTxA4hsSJKH5Gsw9utzJQVe
+	 xs0tbk1Y0ZpopmypxXl1y+FZuSiuLiQJoHQ31u17+RgO7VaF4bJHgldGAJXQdScRhEHBm
+	 XdhQhXZVNzWfl/6Wo9dr2u7SD208JHybcYtsFp214b6D3DEry5DGZM+CHBmtXpfcWlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=N3ahP+Th;
-	arc=none smtp.remote-ip=209.85.161.69
-Received: from mail-oo1-f69.google.com (mail-oo1-f69.google.com [209.85.161.69])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=AdTbAlfV;
+	arc=none smtp.remote-ip=209.85.161.70
+Received: from mail-oo1-f70.google.com (mail-oo1-f70.google.com [209.85.161.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FAB3606A31D
-	for <kvmarm@lists.linux.dev>; Tue, 15 Dec 2026 20:29:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FAB3606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AD14606A682
+	for <kvmarm@lists.linux.dev>; Tue, 15 Dec 2026 20:53:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AD14606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=N3ahP+Th
-Received: by mail-oo1-f69.google.com with SMTP id 006d021491bc7-71df9c43302so1317149eaf.1
-        for <kvmarm@lists.linux.dev>; Tue, 15 Dec 2026 12:29:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=AdTbAlfV
+Received: by mail-oo1-f70.google.com with SMTP id 006d021491bc7-71ae9b6983eso1639537eaf.1
+        for <kvmarm@lists.linux.dev>; Tue, 15 Dec 2026 12:53:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797366587; x=1797971387; darn=lists.linux.dev;
+        d=google.com; s=20260707; t=1797368012; x=1797972812; darn=lists.linux.dev;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=C6ryLzVlIFmItJGFS6PZm0bTdqpMfDhb1YAQvqyGikE=;
-        b=N3ahP+ThBOZyxP8YNkTGNJUNNXJdp27qI+XN+q3Y6FXSL50UtC8VYvwt7gBYt60ZFN
-         +rbYghTofo820t6V59ruHGDFLNZjtOOp/g2QNL4PRcq9l9f9ctXGCpFzfUgvJ7fSV3xj
-         kw3uXEQi/kxkBfxJ5pes1+mHdXj98Y/90VsbWiphYxgrGKPygsoOCKyAEMzcfTyMHYhH
-         KSHxaZWkzf4vQ/g8/qAadPsICf9gbzNzV8FB0i51Z3xigY4w1OMkmAaReoWtcSGvaoTW
-         ifXmFNHKurG+LONM5kBUVSeL8PJwYvvyYkDXniTNDdwbInOc/ueccMPeAvre2FCDyyK/
-         x6/Q==
+        bh=tgAb5TtrXRric0zDTb8bAWNJtTXE6HNlJURTZ6cvdUQ=;
+        b=AdTbAlfVaSY/lfH+O7s6M4ZbicIv1uSQxiC6gjeArVzw5n8aH5ADScoIFYgKqVOtHB
+         dNyLhE0iJ5fu8a/3kuFhWOZfxK79NNEWHWW9vMThEZ2weQs+viIg8/g3IABycjao4BOO
+         4OpHoz23zT1ZSrKyi0LD4d1Q+lOuOE2FytNGXsmY6j6/5DZttaz55WPAK+Mf5c08ZFDc
+         Obyfpkhhx39m/s+uyjAr4sIXTr0Jhxecd4FhIE3gZyu1VMQZzjWdMTw0Okrk880KlO0t
+         ehnMf0+uIuPRrvDXhvN0xVMI5GJhkCQ3fkYoYeeSgnRf7mWieFKgSR60yWJ9HAp4IvT/
+         1xMA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797366587; x=1797971387;
+        d=1e100.net; s=20260707; t=1797368012; x=1797972812;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=C6ryLzVlIFmItJGFS6PZm0bTdqpMfDhb1YAQvqyGikE=;
-        b=vTbIGRkXJjuDPL8m2dUl8tQqOJthyJCsWEH1aIC+7tZ2Gf9Xs8SxUoerDzwTVhqGC+
-         7BU2bzDOMp3ZoaoVCpVaUttoUJMZ/b4qNNPIi/+a1J+BNT2LiaMoWSJKrHqV9s3H5iyU
-         1eR4LBs2vMQr3jaocfua2t414o3PkXjR6QEuzcSTxABLADpQjNJXVt5W8r8cyT5m8TRq
-         P8ObiAPe9a+e8PLiSGdlTVwlrvZaasef0xNNcu9+yICAf1HphUs6uTETZ4fwf+kFY5Nr
-         yOe/PrjR28gvYAZm3J3txy9jeUr5muh9E46a4jcYjLLthRqbgLwp2Vr3MBqpXx/Qek52
-         kUpg==
-X-Forwarded-Encrypted: i=1; AL+hErF8/bzqNUE+m7DNhaBuKGogWJ5AYwsS+27K3zMo0YR/LsCZW6VFdIp50g2U1rYlt9Y/2lXdbhc=@lists.linux.dev
-X-Gm-Message-State: AB4q+uEmmIGQdJojcigkCew6M3z3BtrieUi4pgq3oq4MBhzls2msOcvE
-	dFmmePCvGu7ukSbfTNz6M2Fldm4Eq1tSualZdPjdxFUxjVJTBcXMB3R1eLp2uRKRZZelnyz6NiN
-	YPILGlgcbq5xi2/6khRqdUVtiQA==
-X-Received: from ioit15-n2.prod.google.com ([2002:a05:6602:89cf:20b0:9eb:369f:34e7])
+        bh=tgAb5TtrXRric0zDTb8bAWNJtTXE6HNlJURTZ6cvdUQ=;
+        b=ltEVLKn4TWsXzPguimbHuxNKxYocO3lc1VVl2i8KQfp7aGNAPhcJuyjRnuyWkvTFJA
+         N/OO8RBYNF36xyz8iFS/AxaLet/6Y8OHMA7Dkv71c0MB1Oa+SFpcmvuyEfF1cBDTwkp8
+         EXgrOmVm4keU8ziFPKAp1D5V88pZFBGvFRJLuePy/B8Zy6irBmqak7l/zf6MaLp/isEk
+         imXlHDSKExnYtUM2XWeecE+Cmttcn7In07RjZLTrp0cCBqiQ53urOBjWNWhjvXegab1E
+         NuP2WC0FjlhEzFIKjz9pIyM8I4yvPAjOFX8FlBWq7TX3OFm+mp0eU/IEMj5El56bQ6wX
+         yRUA==
+X-Forwarded-Encrypted: i=1; AL+hErHIPMlP+WdpbUGC74nstxgVQX1tJvE3vvoOR8zZ6wHlazkHk98qjQEB8Rk2B1zO9RfEfpuJfnk=@lists.linux.dev
+X-Gm-Message-State: AB4q+uEnvTGNss2YLUYPOmveMmBcoCERSgeN20FyWAmtxsQIEwMNGLev
+	MW1Lf9xr61Ll6yNF9D43MRPhtonQbDeC2Ih1FSPkqlN+uSjFiIeR9amchXindnmp9X/6/Y18MOw
+	HqzcJkfK+W0i/cwHBjXYWBfwfbw==
+X-Received: from iomg8.prod.google.com ([2002:a6b:7608:0:b0:9c7:a54b:cec3])
  (user=coltonlewis job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6820:2204:b0:6dc:7513:c06d with SMTP id 006d021491bc7-71dbae69803mr2634668eaf.50.1797366587074;
- Tue, 15 Dec 2026 12:29:47 -0800 (PST)
-Date: Tue, 15 Dec 2026 20:29:46 +0000
-In-Reply-To: <86cxr3ufm8.wl-maz@kernel.org>
+ 2002:a05:6820:338f:20b0:71b:bfbf:c524 with SMTP id 006d021491bc7-71f690b993cmr290193eaf.59.1797368011917;
+ Tue, 15 Dec 2026 12:53:31 -0800 (PST)
+Date: Tue, 15 Dec 2026 20:53:31 +0000
+In-Reply-To: <86bj6nueww.wl-maz@kernel.org>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -79,40 +79,25 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 Mime-Version: 1.0
-References: <20261214231716.2552730-1-coltonlewis@google.com> <86cxr3ufm8.wl-maz@kernel.org>
+References: <20261208230353.1005512-1-coltonlewis@google.com>
+ <20261208230353.1005512-3-coltonlewis@google.com> <sashiko-outbox-257655@kernel.org>
+ <o4p7kck3ikkkkjvaddysv4722wpizf2ehnylz7dsgyz6b6vco7@cumxvvedapgv>
+ <20261209235357.2232994-1-coltonlewis@google.com> <86bj6nueww.wl-maz@kernel.org>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261215202946.2364608-1-coltonlewis@google.com>
-Subject: Re: [PATCH] KVM: arm64: nv: Use FEAT_PAuth2 XOR semantics in kvm_auth_eretax()
+Message-ID: <20261215205331.2438450-1-coltonlewis@google.com>
+Subject: Re: [PATCH v4 2/2] KVM: arm64: nv: Avoid duplicate guest stage-2
+ mapping entries
 From: Colton Lewis <coltonlewis@google.com>
 To: Marc Zyngier <maz@kernel.org>
-Cc: Oliver Upton <oupton@kernel.org>, Fuad Tabba <fuad.tabba@linux.dev>, 
-	Joey Gouly <joey.gouly@arm.com>, Steffen Eiden <seiden@linux.ibm.com>, 
-	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
-	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, kvmarm@lists.linux.dev, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
+Cc: Wei-Lin Chang <weilin.chang@arm.com>, Oliver Upton <oupton@kernel.org>, kvmarm@lists.linux.dev, 
+	kvm@vger.kernel.org, sashiko-reviews@lists.linux.dev
 Content-Type: text/plain; charset="UTF-8"
 
 Marc Zyngier <maz@kernel.org> writes:
 
-> The architecture doesn't know what a kernel address is. I can run my
-> kernel from TTBR0 if I so decide (and some do).
+> 3 appears to be the least wrong option, as it doesn't result in a
+> DoS. You can always account for the memory allocated to the reverse
+> map and nuke the whole MMU if it becomes too big (for some definition
+> of big).
 
-Fair point. I will reword the commit message to refer to addresses with
-VA[55] == 1 instead.
-
-> Please give an example. Please quote the existing pseudocode, and show
-> that what is implemented doesn't match what is required.
-
-I will quote the Auth() pseudocode and add a worked example.
-
-> It needs to be. I've seen enough bugs in QEMU to not trust it. And to
-> test it we need a selftest that compares an ERETAx at EL1 with one at
-> EL2, both passing and failing.
-
-I will test on bare-metal hardware and include a selftest.
-
-> Is that deviation from the pseudocode comment still accurate?
-
-No, I'll drop that comment.
+Thanks. In that case you can merge only patch 1.
