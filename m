@@ -1,57 +1,76 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797339278;
-	b=C3yj8r9iCx6T4cGRoVSDnvKb5Mu49nLiHEXbU+slDzto6zVA/gs/BVcT+RCISoF99D3u
-	 lFfpJuHgi86RvaNvvvpEJPTSIq1VtGRbwYHxZsxuRLVL10Bg/UdZC1pb1DKbb/PpCBK+U
-	 LntZyb3eKq8IFDr2xvG9eoGiVQ6mEHM5O5cLUdiE2gjnVpG1reaSSsT79ouKuSojXVIVE
-	 KBsGScDHZ3qhobYXUqGe0ZSCIAJ31+kGY99GdR+9dH9GCUec2EmD0NINWBZwJzaLWmLin
-	 Z+K91vxMr6ieLXXKr650VOit+S0iwdAQvxId67lwYsYlbi7a/Et4MJ6p3QyNY3N/vgg==
+	t=1797340580;
+	b=EklL7a2QnsM41bwBsm4PTfE1Xmc7aoTl89Mr0hcNolPF7VDa7l9h2C3EZ0z7oDxZtd4/
+	 ypqCaArKmEhnoWBzSnk1wyMDLtTeGBTHde/HOZDnc4HHW0+U8BhSWDrtugUOlPXHB+IeM
+	 6+jVsy8emgsXoekgExzdv/bzbdZx94YPQ7xI7ej6mF8qBrwIkRj88XVWB5bqsui7gAnfv
+	 8iCM6kp2ruXv/LQ2bpTPt5D6f6RiW1S+8Q5/rOihYHG+87p3skKMbDkJbU2CcfceM/1F3
+	 6Am0Td38tXTo5TeKPtAuzEGxwm40qxZT/snkjvfjWUYr0aUrpjKo4/U1Re85S8w8ZcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797339278;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=9fmtjt+uvg6BXLaS6R9a8xul0QdDIoWIi9WiFzjNxB8=;
-	b=DnTBbYs+t6HXWjkohL9pTBAbUaR6qGPfzpXxZCnA+IxZ4nFLQ4GWCiO0JWWjyJNvgDop
-	 ddcA2uMsQeQbo9ZrNtdH9w4uzgEVfTeMv8mz/3TK5pTgMKyyzdIvf9M0JjdeN3Zk1xOME
-	 uQTmZbzw21noLZREGtr1lVINvJBiWY9aFWI5F1t5zNyffIVafHGCSkibQEcIaxJ+oC4pS
-	 xCrg4dctAgt9QIfHfh1tIef9ErWFCez4kj4apg7FLzEXzH5KeHy6RhS+H+mXmqhAwc1KZ
-	 fO23dXrNeHR+em0qU9Dutmd218oZD4JlDhv2xcGvJwfE7L0jeNPF2hWB/ks5ZiqohMw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797340580;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
+	 X-SA-Exim-Scanned;
+	bh=M8oJxkPkArmg8aMbmIuOSFb0keIJIzlEvJejT7BGhOA=;
+	b=WH9JGW5oBPyNlGbRKkzT1eyVUknFtMXeVqjXvp+vlKht7O1orwm6t4buFmv4HN20UY97
+	 R5+kMkANNAHB4zxbDDI+9u7/QMQC9Qg1dDoeMlo1FIsFduND132jKNxTFmXBfkKTO6I4n
+	 0src9bmLJ05kxdWyi6r8K6zjF3XtbHbSO7pBuLBknaHZW9Oc3cXsdAovDhl8wenLDbQgS
+	 YXw3AmdqEQgspV5Y8/GiwPd2G+/DwUdiFwYBegdNjcd9RKJekRTbrWVJr4Fp2zJUveahQ
+	 LJ9j+vIkl82QQOaPtBTd4WevoCz5suVpxmnEXMEdeaEg8VDgMA75upvgTPCmqvV+zDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oqZqz9uQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eidRfO32;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A71F606A31D
-	for <kvmarm@lists.linux.dev>; Tue, 15 Dec 2026 12:54:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53981606A31D;
+	Tue, 15 Dec 2026 13:16:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oqZqz9uQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 142E41F00936;
-	Tue, 15 Dec 2026 12:54:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eidRfO32
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1BC211F00936;
+	Tue, 15 Dec 2026 13:16:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797339278;
-	bh=9fmtjt+uvg6BXLaS6R9a8xul0QdDIoWIi9WiFzjNxB8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=oqZqz9uQ214LSS8EJp1IhXS4ABxm6ubOZCEba61foOnebyIrtZXv5JktQxFQrqhjh
-	 djoS5O0PoitZnhEy4flPuvuWrYAJUGRg5B+nIP5T6xjZ1E72lYPmGDXV32gXkt8zqW
-	 4n9AWXSPhWynBXHC+RQPXl4sm5ZJnN2+347aFOY9hBhr9ixvn3z97L5dI38xENSKUk
-	 nzYFH1Xjhscq1Y3/F6xwgQqFS+uC/djGDDDOaBKk/CTL+UB9x9h6pbqh5XwC+wEw81
-	 BQgMUwwcp/xUHkeND8LYK1+8QMJuHfNNHnXqzlNb/KhSZNGvYbP3bJhawQVdRqNt/w
-	 JTWB2nz/u3lBw==
-Message-ID: <sashiko-outbox-270620@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] irqchip/gic-v3-its: Work around GIC-700/700T/720AE
- VMAPP errata
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jia He" <justin.he@arm.com>
-Cc: kvmarm@lists.linux.dev, "Oliver Upton" <oupton@kernel.org>, "Marc
- Zyngier" <maz@kernel.org>
+	s=k20260515; t=1797340580;
+	bh=M8oJxkPkArmg8aMbmIuOSFb0keIJIzlEvJejT7BGhOA=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=eidRfO32Bu8Zw/mZj+YIilL427jQ75U5ba13u9nHyVOUmTE6ALEHT+MfHlBQPr51A
+	 li7UeLCFdYRAMjafP/7sMce42im0F98blaL/xNXVmGQ44CxuNO/kUZJ38KQq7yVXvx
+	 TsKTTd+mkMgx8m/F2n5t0sbiCpqh4NEcdCuP7OUn6SPp6pc7PUuEPGA+/ZlMD5hTAR
+	 QueHzCsfSVWZAiODefRl1AI/kMtpC2sTY8LTQ5J4TlDwEDcIGboPqg10lwCYO7Lg6w
+	 sTeXtaRXJxTLNYEcNp/56gc+aH23jULF6fEHn/QAQJ6houLBUR9bDVyDk1bWpuRe0C
+	 jwp7iPmRij7ig==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xdSO9-0000000BfNp-2vJ2;
+	Tue, 15 Dec 2026 13:16:17 +0000
+Date: Tue, 15 Dec 2026 13:16:17 +0000
+Message-ID: <868q1qvg4e.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Jia He <justin.he@arm.com>
+Cc: Thomas Gleixner <tglx@kernel.org>,
+	nd@arm.com,
+	Radu Rendec <radu@rendec.net>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Nianyao Tang <tangnianyao@huawei.com>,
+	linux-arm-kernel@lists.infradead.org,
+	kvmarm@lists.linux.dev,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] irqchip/gic-v3-its: Work around GIC-700/700T/720AE VMAPP errata
 In-Reply-To: <20261215124701.3374208-1-justin.he@arm.com>
 References: <20261215124701.3374208-1-justin.he@arm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -60,63 +79,59 @@ List-Subscribe: <mailto:kvmarm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 12:54:37 +0000
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: justin.he@arm.com, tglx@kernel.org, nd@arm.com, radu@rendec.net, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org, tangnianyao@huawei.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] irqchip/gic-v3-its: missing Fixes trailer for commit
-  80e9963fb3b5
---
-
-commit a257c1e69220da7b092ec60dc54e921bade8d814
-Author: Jia He <justin.he@arm.com>
-
-> irqchip/gic-v3-its: Work around GIC-700/700T/720AE VMAPP errata
->
-> GICv4.1 defines VMAPP {V=3D0} as self-synchronising, so the driver does
+On Tue, 15 Dec 2026 12:47:01 +0000,
+Jia He <justin.he@arm.com> wrote:
+> 
+> GICv4.1 defines VMAPP {V=0} as self-synchronising, so the driver does
 > not follow it with a VSYNC. On GIC-700 (erratum 4850137), GIC-700T
 > (erratum 4860755) and GIC-720AE (erratum 4860751), the ITS advances
 > GITS_CREADR without waiting for the Distributor to complete the unmap.
 > As a result:
->
+> 
 > - the virtual pending table can still be read or written for some time
->   after a VMAPP {V=3D0, Alloc=3D1};
->
-> - a VMAPP {V=3D0, Alloc=3D0} and a VMAPP {V=3D0, Alloc=3D1} issued on dif=
-ferent
+>   after a VMAPP {V=0, Alloc=1};
+> 
+> - a VMAPP {V=0, Alloc=0} and a VMAPP {V=0, Alloc=1} issued on different
 >   ITSs can be reordered, leading to spurious VMAPP_NO_MAP errors.
->
+> 
 > The erratum requires a SYNC or VSYNC on the same ITS after the VMAPP.
 > Use a VSYNC: on affected parts, keep the vPE as the sync object for
 > the unmap, so that the driver follows it with a VSYNC as on GICv4.0.
 > The driver waits for the VSYNC before unmapping the vPE from the next
 > ITS, which also takes care of the reordering.
->
+> 
 > This VSYNC was removed by commit 80e9963fb3b5 ("irqchip/gic-v3-its:
 > Fix VSYNC referencing an unmapped VPE on GIC v4.1"), since the
 > architecture allows a VSYNC to a vPE that is not mapped to generate
 > an SError. The affected parts do not report an error in this case.
->
+> 
 > No fixed revision is currently documented. Match by product ID and
 > implementer, leaving the workaround enabled for all revisions of
 > these products.
->
+> 
 > The additional VSYNC is only issued when unmapping a vPE; it does
 > not add overhead to the normal interrupt delivery or vCPU load/put
 > paths.
->
+> 
 > Suggested-by: Marc Zyngier <maz@kernel.org>
 > Signed-off-by: Jia He <justin.he@arm.com>
+> ---
+>  Documentation/arch/arm64/silicon-errata.rst |  6 ++++
+>  drivers/irqchip/irq-gic-v3-its.c            | 33 +++++++++++++++++++--
+>  2 files changed, 37 insertions(+), 2 deletions(-)
 
-[Severity: Low]
-Since commit 80e9963fb3b5 ("irqchip/gic-v3-its: Fix VSYNC referencing an
-unmapped VPE on GIC v4.1") exposed these GIC parts to the errata and is a
-stable candidate, should this include a Fixes tag for stable tracking?
+Thanks for putting this together.
 
-  Fixes: 80e9963fb3b5 ("irqchip/gic-v3-its: Fix VSYNC referencing an unmapp=
-ed VPE on GIC v4.1")
+Reviewed-by: Marc Zyngier <maz@kernel.org>
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215124701.3374=
-208-1-justin.he@arm.com?part=3D1
+	M.
+
+-- 
+Without deviation from the norm, progress is not possible.
