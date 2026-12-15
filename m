@@ -1,109 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797371033;
-	b=p0J+CbfOCnNenvu2A0pc1kgtGzKPbVnXWwLA1ByWnOFM1sIjZCfmQB5p+InSZWvxN1LP
-	 k2/q1yEXX4TY1cxu+o3nP6u0f/toxi+wJdjPtlx8IBUnuJHfuVI02sndN3WbUDwx+aKt1
-	 OvKEok/KHyX1gVWU4bCpeIbOnuid7c9NrTOavAzjKF1lBo6Kh0VVnvQhroQPcQtN5U5Eu
-	 p0TIZulH4pgPraw91hkWMkV3V53Y0BGdY1FQ3ZWWabIq+ZVPrCXlsrws2b95J8NdePHlS
-	 3K0DIUb3hW4sMJXr4HakHE+GWVfaQisU9f1ReYMauWgcaaMNDDamOtJFisjue1jXvag==
+	t=1797374011;
+	b=0mPbgQvL72t7K4j1ljF1YvGpgfTM5IFGA/b7FBnRA6KhuZuQ3xGlIIz9KLTj1dC9FiI8
+	 O6NsGLGndhsSeD2psKzPr38INYjNf2sGwFVyh92RACQr+tBsT6rRx4pBe5oTxkM2OXlve
+	 gUTTh+5abaRzyTmDChnAtk+mRYW8iUJ+F3OQgXR+zwnPQkP8tMQ/heost+0TUEthmlGan
+	 AzVt44I/QFMXMSpOjsjLTwEaawauVzAXJY7FRacB1IZQVqHOPj2S/8RCWoL6ggG1xlHck
+	 RzLiu+aN+6UYoSZSEf1Iqjc1BxynpDA3Vv1jnNIXPs5PwBUVIQ6e7NvLX6Q+2+W281A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797371033;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=G2YIxl464PIDDYPjDMor1fzJYcELCQzOx0IYuMHdSYA=;
-	b=5O0DnSw+zDGjDf0NVxTPw4IJB/zyRq8HmytqRgGKEXTP8Wl++WpORo6h7g6dRiA7vH4x
-	 oEUM0BPHp7LFcrdeMoA64558dHBwBqnCWoJZRNldfXTUjWODbofyzGez0E9YLYTTMECzi
-	 nkQPYC3qUJcsHBYnaviohpCg+yCeExZtHD+/W4GYKbrSeGrcK4nyQ/pD/ULVkuacDiK1C
-	 mHi5ajfZbXAbmFWDgXQczkXLky68ImqdHLv5jHruIDA71cgM9dmlA6U0PRm1aJHw86Td+
-	 IRDacZ3FYnoIyD2nHWXO1B70wn8uVhys7PEd9e0SnvxHw72Ko3XJ9YtZGm226jMjXmg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797374011;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=+GNrZmYEMO9Qn7Qfoq57UrQonitLkBxqCEg5QJWotGM=;
+	b=MxJZ105mwdjaeYwA8kxVfVyYibyyVbyGl5rsgYz9RHkflfl+ZBHD0vARXafCFGbkiNp4
+	 k/nppzYK1VEyaVqnKO4KmgWsf8i432BpzVCD3dWV5uuxN+L8b3o/auFfOmuDpGqX19iQ7
+	 zquoohveGvcRehne+OxArCMJaLqd4HbeWinSJeNmghqB4W3lcjE8qJFssosHdkKd9lPUV
+	 uf2jbnL55ZUNa/Y0FGscTtr1d8nJcWsp56cXN/BiRP4nSzdYL5H2AMVFp1JHhsaKTLIE6
+	 6WRgnieKbFFig22YkvfWxHs+oIEyYWlzfqSC/8ULgPvmZcfozHVpNGTgsd3mA5JnwDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=alien8.de;
-	spf=pass smtp.mailfrom=alien8.de;
-	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=fifTbgEq;
-	arc=none smtp.remote-ip=65.109.113.108
-Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cYVxh48z;
+	arc=none smtp.remote-ip=209.85.161.69
+Received: from mail-oo1-f69.google.com (mail-oo1-f69.google.com [209.85.161.69])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB97D606A31D;
-	Tue, 15 Dec 2026 21:43:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB97D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12711606A324
+	for <kvmarm@lists.linux.dev>; Tue, 15 Dec 2026 22:33:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12711606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=fifTbgEq
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id EB7AE40E021D;
-	Tue, 15 Dec 2026 21:43:49 +0000 (UTC)
-X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
-Received: from mail.alien8.de ([127.0.0.1])
-	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10024)
-	with ESMTP id bPr_Qg5zY02i; Tue, 15 Dec 2026 21:43:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
-	t=1797371026; bh=G2YIxl464PIDDYPjDMor1fzJYcELCQzOx0IYuMHdSYA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=fifTbgEqaeAVyOyfFpOPMC5YVsbi82SIYvPb0TGy0104Ngq64ON87BkvzB+guNF89
-	 mA9u4Ntdf+UIvlOPMihk4bInCmeEK8R/vevB1txBWKx/TRLul4pfJISkGdRnvBsKRM
-	 IP5aviZ5R03J58NpiCTdRD/qQEUK0z54xg4QHg+Cna/w86ukuX1XHWYIrG/xKQuAxx
-	 oEkjQi7JfKNUcmbYALQv/f8OB/qRdHmUYX0Y+X4+i7DSLSk4+apVDaMTECAc9xYYmq
-	 HKJ83jaCu3W3+noOQuvwszag/PargdL8LrYMNfbvlEtivS9wasVsswDEHzcFo/4u7Y
-	 RuseWl/lpaYNO+A5lK5/09YlHdb6kP5r9pXjRO00gkvehEone3jhye9BAKoqHgpOu1
-	 mSC3HMasj1NzTp5MXiyTYB+GYKAFmwGdP7RxLLc6CLB+iwMev37xPh66soSlNdXBlU
-	 xrdV+15AN7SdMMBJ+hpMYHesDvIHRE5zeegcglNf7B4j5LStfqAa04Ay7cGy+f3ado
-	 Ws2tGCPE725aNPkVzVW5UONa5EEpR60JLseMRbwVOTXHei3xQablvyyJjNaZm+dYku
-	 x1/uCFfTSljG46fMEbZ02gOOn++GXnk+xJgnEMYhD17gEieOdbd7oh5O0y66U5iJQ9
-	 kmvMywsKMZABCMCZvFsx5fx8=
-Received: by mail.alien8.de (SuperMail on ZX Spectrum 128k, from userid 1005)
-	id 55E3440E023A; Tue, 15 Dec 2026 21:43:46 +0000 (UTC)
-Date: Tue, 15 Dec 2026 21:43:46 +0000
-From: Borislav Petkov <bp@alien8.de>
-To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: linux-coco@lists.linux.dev, Andrew Morton <akpm@linux-foundation.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
-	Marc Zyngier <maz@kernel.org>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Steven Price <steven.price@arm.com>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Will Deacon <will@kernel.org>,
-	"T.J. Mercier" <tjmercier@google.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
-	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
-	linaro-mm-sig@lists.linaro.org,
-	linux-arm-kernel@lists.infradead.org, linux-media@vger.kernel.org,
-	linux-mm@kvack.org, kvmarm@lists.linux.dev, patches@lists.linux.dev
-Subject: Re: [PATCH v11 07/23] x86/mm: Clear memory after successful
- decryption transitions
-Message-ID: <20261215214346.GCayG0koH39qO5YH67@fat_crate.local>
-References: <20261209064954.GHaxj6ErRX06c_GdtI@fat_crate.local>
- <yq5a1p7qud3z.fsf@kernel.org>
- <20261209160359.GAaxl774VMtTFOAMH-@fat_crate.local>
- <yq5acxr5ra33.fsf@kernel.org>
- <20261213064059.GDax49-y9e7DeVAymZ@fat_crate.local>
- <yq5azeu9e7jt.fsf@kernel.org>
- <20261213221307.GKax8YczYovPlxZEIw@fat_crate.local>
- <yq5ase00344m.fsf@kernel.org>
- <20261214061158.GAax-IripWzjPJIycu@fat_crate.local>
- <yq5ald5s2x7i.fsf@kernel.org>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cYVxh48z
+Received: by mail-oo1-f69.google.com with SMTP id 006d021491bc7-719112c89f1so1637784eaf.1
+        for <kvmarm@lists.linux.dev>; Tue, 15 Dec 2026 14:33:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797374010; x=1797978810; darn=lists.linux.dev;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+GNrZmYEMO9Qn7Qfoq57UrQonitLkBxqCEg5QJWotGM=;
+        b=cYVxh48zS+VXkPPQL5pLs8y3YvZET7eD747BC/6DnTEAOFm9wbbMlRm4FA4BfkSdyQ
+         DdWmM6XSCn2EU2BhduamrDMpMjy6QpUFKe2PYtwdukNoPhGYg40VlVm0oWceNof7aAkF
+         tBMYZtrLcotcqbAlZXNTXNS9JJ/I01PzkAG0kCWMutcpJyBR3FS/Z3StGQivLR8Y/Eb1
+         nJzk1K2UMlomVNYMNIqz3NbqPtVeg5UWO4y9iFhgK7F63HMbTYWklipfB1FrdgDKir9V
+         agTkKQMnUUqQH6oy8g914kzBre7ateg1LJhQwxPuz7Np61v2K/XfmbNsy1Yqty7hn0HJ
+         JQYQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797374010; x=1797978810;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+GNrZmYEMO9Qn7Qfoq57UrQonitLkBxqCEg5QJWotGM=;
+        b=d8GCj1jvGXefcJwK8gSZXfaoo2AmsCbEppt7uV7bVN7dloYk3ezHvKKnG2l318Ukf8
+         fe61pFuEk3Ohyb2CPshZfVo66xtbXv97mkXiBnKz9BUwoZpy+DXJeMfGrDQlXVbfXmoF
+         IyB9Y1TjP+GGTq48kQlhZrzFUHXzdVJxx6/L0gZf2LrIUpWTn58UnJf2HMt208kKuux1
+         XtCkk5SkTTL592hp+LTmtykubYP41T4moU39FHOuMRZMOzCxFTlHkOWB4aXZjKAQwyd0
+         BgH+tF0Oh4wkVrsn7bzP9e/2siNOx+9YCxTBLvOBx7/PwvESbUaySGB1X/JPLgZOy4Ze
+         TcmQ==
+X-Forwarded-Encrypted: i=1; AL+hErG4dzCFjL41EEfSyBnSDEwg9qlr0huUUhG53LzLsGBbfZB9pjQRHSRtTZHpXbs+6nxpqgZ/1N8=@lists.linux.dev
+X-Gm-Message-State: AB4q+uG/kuAu0TsLXp6gQJLhtdbeLa5aHcLKeqS29HLFhphFUcRZWZv8
+	u4RL/vCkBfWYr2ElESldCqhfifo68mX4yPO+7VAi6RR2Ujeka41ASY5N2rZ9f2eVxNbLdjfg7xl
+	KCeyk8q4if7zYmQTdE31Zs0Yw5w==
+X-Received: from iloo16-n2.prod.google.com ([2002:a05:6e02:6110:20b0:550:139c:f3a2])
+ (user=coltonlewis job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6820:55d8:10b0:709:f34e:e466 with SMTP id 006d021491bc7-71f6e9ce4admr449846eaf.88.1797374009723;
+ Tue, 15 Dec 2026 14:33:29 -0800 (PST)
+Date: Tue, 15 Dec 2026 22:33:29 +0000
+In-Reply-To: <20261211182238.2460233-1-coltonlewis@google.com>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -112,28 +78,35 @@ List-Subscribe: <mailto:kvmarm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <yq5ald5s2x7i.fsf@kernel.org>
+Mime-Version: 1.0
+References: <20261211182238.2460233-1-coltonlewis@google.com>
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
+Message-ID: <20261215223329.2819879-1-coltonlewis@google.com>
+Subject: Re: [PATCH v11 00/31] ARM64 PMU Partitioning
+From: Colton Lewis <coltonlewis@google.com>
+To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>
+Cc: Colton Lewis <coltonlewis@google.com>, Catalin Marinas <catalin.marinas@arm.com>, 
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+	Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Paolo Bonzini <pbonzini@redhat.com>, Russell King <linux@armlinux.org.uk>, 
+	Jonathan Corbet <corbet@lwn.net>, Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
+	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
+	Shuah Khan <skhan@linuxfoundation.org>, James Clark <james.clark@linaro.org>, 
+	Alexandru Elisei <alexandru.elisei@arm.com>, Mingwei Zhang <mizhang@google.com>, 
+	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>, kvmarm@lists.linux.dev, 
+	linux-arm-kernel@lists.infradead.org, kvm@vger.kernel.org, 
+	linux-perf-users@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Mon, Dec 14, 2026 at 11:49:03AM +0530, Aneesh Kumar K.V wrote:
-> I have v12 ready to post. It splits the changes more finely and includes
-> some of the x86-specific changes I discussed in my previous email. Would
-> you prefer to review that version, or should I wait for your feedback on
-> this series before posting it?
+I see Sashiko got a pickiness upgrade. I went through its v11 findings
+and found several real fixes for v12, including FEAT_PMUv3_ICNTR
+isolation, downgraded guest PMUVer trapping, ACPI hotplug cpumask
+handling, perf ctx_time_freeze, dynamic HDFGWTR trapping for untrapped
+PMINTEN/PMCR_EL0 with pending overflows, and hot-path overhead
+reductions. The FGT indirect-access and HPMD warnings are false
+positives, and the emulated PMU HCCD reload item is pre-existing.
 
-I can look at v12, that's fine.
+I will queue these fixes for v12.
 
-On Mon, Dec 14, 2026 at 11:57:45AM +0530, Aneesh Kumar K.V wrote:
-> The reason I avoided that approach is that we would need to add the new
-> helper to all supported architectures, and there would be no users of
-> set_memory_decrypted() outside x86 afterward. If you feel strongly about
-> this, I can use arch_make_cc_shared() as the architecture helper and
-> update the series accordingly.
-
-If set_memory_decrypted() becomes x86-only, that's fine if the code has been
-converted properly and you can't deal with x86 cases because you don't have
-the hw, you can't test, ... that's fine, we will fix things up eventually.
-
-Thx.
+-- Colton
