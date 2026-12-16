@@ -1,81 +1,118 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.112
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797453277;
-	b=GSm9SyPHdNpj/9bLUxgM1efd1KlVkFI6HLt5w/BlQ2sMLG6p9e/yNxCrGPFBq2wzyoq3
-	 fmS7pXKkYRmkCA/qcYl3AA7rmUouvESRhaDq3+HK81DVNMJeX43DBbHWnRIxhdP0LYWeN
-	 RPKMxN9qcTUxhhWwe+1uvAtjh+pfiBJGF4XAr5eZm0YfhQZEleqmNwkaFbLXQkQD7KIO/
-	 JioHTR50UfvlwgW3oEn8COPN6u1wN5sX0e4HJmgbgT/UENU68fIkcSvwEhCpgkyKWLPbX
-	 xHIAHvGoFd2BvaBcBSKCTGwrB2qzmXeiZBwbelpQXSh3i+g+B5iP04qjo4T03IE81Tw==
+	t=1797457468;
+	b=oUutxb6KcvNZxOLTfJ94GiwxOFMFrTSffI+SNmTfpe60qwavHhQnSr24lVv+dc7jIc2N
+	 rslgR7a+1JI7mYeVIIcsjHMOzb/wA0+ExvFBxHjYsZPdL4GJ6l9jpPeQ7l7dZNZmCFwbi
+	 V4Gsyj2qWHH+Oxo+hy/Q7xv/ws1wPPVIk8pAYcptAW/jQWLHnPdiHpYDCBTNKM3D8bc8S
+	 xad8f8AyDL6kl7nQ86JZDrx/fgW9AxrTAipjue2RnHZp5zsCOOZAnTjcGtWPSlfGdxOZs
+	 onqXxOEdG7sKHH5wby5v1+k83dN2icr0MAYhj/gEJhHVY02Om/O8zU/tyLjptye63Bw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797453277;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=hSCsrK0ILaPRGrMwtMEKA4lAy0tDzJ/G10q7LpUu4vM=;
-	b=gJHgOGnMqQ0u234ym1XA1p5xRm99O7M1uSxp9oVPPBRuHXM/0bm1I9qtdEi5rZh8xU1r
-	 /qxfr8Qz/reSv1Gq3zrtXbPfS4U6p1EUIqizfg2yAZGWXrrRh5/tf/udBYATHCVZMlcX4
-	 tzpQ8Nlw1wDXG5YyEAfzfVQmowpZViVKwbMmisub0xu+9DsGDJT4qfeIsxPOtSsZyYFkq
-	 J4D9LTax7up4K7ol5c3LOrNcV4T/jbxGqPsY2KmLetL8lqhHcRE3f4ARIzELm7UdXaS5b
-	 GfbRM6zYR0M+6PxJVItDzPgutD5XToSEkLpm/vfSGqJT5/cZx2nxRs3Xae6PTnUvezA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797457468;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:
+	 X-SA-Exim-Mail-From:X-SA-Exim-Scanned;
+	bh=3zHipBPKF589T6u1nUkSrZayG9+q/WrJ9RtcMnMhuxg=;
+	b=DQQj1YA1QZXF0KIoyQyBwXpbrCqNFJKHrh6rw0NmDt3hKA+uMDgdMtwgis9Kg3acDa3O
+	 bgkXdmx8l0bXJni9r7qcdVJwjentwD91V2QRb1pm+q5XUF36T/3uBt33ZifX3tOjGc8RI
+	 u+1gzwKy7Z+xuBOWjCY35F+oLTtGv8CxSsTqhjt5yLZw3bnBTP2YwxGnNLvcNFHZlIFtI
+	 U5EVIdAoJnlnpkoLGB3PawnxjObpE++bKjwUGUmlHXaps82ivXWEKO6ODHbI0a3xTIZXO
+	 fmKDn+LBA2bL7WvKKagDXg6a0EV/334xPkSgoOrvzBC3ITb9K8O5zvvBcHMB/FxzTrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=lRGMBk9U;
-	arc=none smtp.remote-ip=95.215.58.112
-Received: from mta1.migadu.com (out-112.mta1.migadu.com [95.215.58.112])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oFGPZmn9;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 800CB606A693
-	for <kvmarm@lists.linux.dev>; Wed, 16 Dec 2026 20:34:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 800CB606A693
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D3BF606A68C;
+	Wed, 16 Dec 2026 21:44:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=lRGMBk9U
-X-Envelope-To: kvmarm@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=ie/yS4v95k9W10VdiZRe3QpekJmcbAfZybfNJQukEtY=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797453273; v=1; x=1798058073;
- b=lRGMBk9UpubuQL3Y3HPdRmziMi/ezF2O6lbN+Rkw30F/0Cih48h5DxKzVAIvmw8u5jd7HP4i
- Xcg/zvA7XM141PLAwTj4qT9h8irJvnNsMlaOG2YZq36WWj8SLUMJp8O4sh1RVFlLCN1OAEdPztO
- We3Fizgg0OC4uYhlO1+fFi+o=
-X-Envelope-To: kvmarm@lists.linux.dev
-Received: by mta11.migadu.com with ESMTPS id f9c4e35256a9da9a;
-	Wed, 16 Dec 2026 20:34:32 +0000
-X-Mizu-Trace-ID: f9c4e35256a9da9a
-X-Migadu-Flow: FLOW_OUT
-From: Usama Arif <usama.arif@linux.dev>
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: Usama Arif <usama.arif@linux.dev>,
-	leo.bras@arm.com,
-	maz@kernel.org,
-	oupton@kernel.org,
-	fuad.tabba@linux.dev,
-	joey.gouly@arm.com,
-	seiden@linux.ibm.com,
-	suzuki.poulose@arm.com,
-	yuzenghui@huawei.com,
-	catalin.marinas@arm.com,
-	will@kernel.org,
-	mark.rutland@arm.com,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oFGPZmn9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED84A1F00936;
+	Wed, 16 Dec 2026 21:44:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797457468;
+	bh=3zHipBPKF589T6u1nUkSrZayG9+q/WrJ9RtcMnMhuxg=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=oFGPZmn94yXcaZNVumGDYSWF9D0GGhxEtPfM/csP3BqqYTNhguzXKWvRkIllkh2X5
+	 QXhL0oWN4HaLEj2GDiasNrrUwObTuFjbrI6q83TGBpJSEKWJiL2Zbxaj6GDlY7IbNM
+	 tNXXlt4FoVdoBVRLCo5wd0m0yUBcoE7u/l7yhvfwO7Z/+et2+vJI2ypbYHxVqA7QQL
+	 oAI+3q+D6kP33O+XDe9TtsNTolI5FsakHu3YCe8MLyr+sJmbJWGNmIY02Q5aDo8Rkf
+	 JLXKDoJ+RN0rW667SRbOl/XKyWbFKVhAbukxOTWd2bDQH+DJKtE+qh4EvLHc6ni+Oo
+	 1u2bHPEE74L5g==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=lobster-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xdwnR-0000000CLis-1u9d;
+	Wed, 16 Dec 2026 21:44:25 +0000
+Date: Wed, 16 Dec 2026 21:48:21 +0000
+Message-ID: <874iccoq1m.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Dmytro Maluka <dmaluka@chromium.org>
+Cc: Paolo Bonzini <pbonzini@redhat.com>,
+	Amit Machhiwal <amachhiw@linux.ibm.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Colton Lewis <coltonlewis@google.com>,
+	Eric Auger <eauger@redhat.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Gautam Menghani <gautam@linux.ibm.com>,
+	Gavin Shan <gshan@redhat.com>,
+	Gokul K <gokul02k@gmail.com>,
+	Hemanth Selam <hemanth.selam@gmail.com>,
+	Hiroyuki Katsura <hk590@cam.ac.uk>,
+	Itaru Kitayama <itaru.kitayama@fujitsu.com>,
+	Jack Thomson <jackabt@amazon.com>,
+	Jiaqi Yan <jiaqiyan@google.com>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
+	Jonathan Davies <jonathan.davies@nutanix.com>,
+	Karl Mehltretter <kmehltretter@gmail.com>,
+	Leonardo Bras <leo.bras@arm.com>,
+	Like Xu <likexu@tencent.com>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Mark Brown <broonie@kernel.org>,
+	Nina Schoetterl-Glausch <nsg@linux.ibm.com>,
+	Oliver Upton <oupton@kernel.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Sascha Bischoff <sascha.bischoff@arm.com>,
+	Sean Christopherson <seanjc@google.com>,
+	Sebastian Ene <sebastianene@google.com>,
+	Sebastian Ott <sebott@redhat.com>,
+	Shen Yongchao <grayhat@foxmail.com>,
+	Shuai Xue <xueshuai@linux.alibaba.com>,
+	Stefan Teodorescu <fane@google.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Steven Price <steven.price@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Tharit Tangkijwanichakul <tharitt97@gmail.com>,
+	Vincent Donnefort <vdonnefort@google.com>,
+	Wang Han <wanghan@linux.alibaba.com>,
+	Wei-Lin Chang <weilin.chang@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Yuan Yao <yaoyuan@linux.alibaba.com>,
+	Zenghui Yu <zenghui.yu@linux.dev>,
+	Zenghui Yu <yuzenghui@huawei.com>,
 	kvmarm@lists.linux.dev,
 	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	riel@surriel.com,
-	shakeel.butt@linux.dev,
-	kernel-team@meta.com,
-	rkeilty@meta.com,
-	atish.patra@linux.dev,
-	dgreid@meta.com
-Subject: Re: [PATCH v3] KVM: arm64: Size the stage-2 memcache from kvm_mmu_cache_min_pages()
-Date: Wed, 16 Dec 2026 12:34:25 -0800
-Message-ID: <20261216203426.545815-1-usama.arif@linux.dev>
-X-Mailer: git-send-email 2.53.1
-In-Reply-To: <ax_8QQhXKr8fLYzQ@gremlin>
-References: 
+	kvm@vger.kernel.org,
+	Chuanxiao Dong <chuanxiao.dong@intel.com>,
+	Grzegorz Jaszczyk <jaszczyk@chromium.org>,
+	Vineeth Pillai <vineeth@bitbyteword.org>,
+	Aashish Sharma <aashish@aashishsharma.net>
+Subject: Re: [GIT PULL] KVM/arm64 updates for Linux 7.4
+In-Reply-To: <ayLFJ7nnvZYeYCsR@google.com>
+References: <20261014162126.964330-1-maz@kernel.org>
+	<CABgObfYVHtFGopM=vCY2vt2N-CON=_5BN4YFiZknwvyrgP5mfw@mail.gmail.com>
+	<86qzhs1ay2.wl-maz@kernel.org>
+	<CABgObfbkbEY_MuD7Y=Y1GYSrHjp=nKfE8-Vy+QHqKMyCVurJ9Q@mail.gmail.com>
+	<86pkxc1acv.wl-maz@kernel.org>
+	<ayLFJ7nnvZYeYCsR@google.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -84,168 +121,75 @@ List-Subscribe: <mailto:kvmarm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: dmaluka@chromium.org, pbonzini@redhat.com, amachhiw@linux.ibm.com, catalin.marinas@arm.com, coltonlewis@google.com, eauger@redhat.com, fuad.tabba@linux.dev, gautam@linux.ibm.com, gshan@redhat.com, gokul02k@gmail.com, hemanth.selam@gmail.com, hk590@cam.ac.uk, itaru.kitayama@fujitsu.com, jackabt@amazon.com, jiaqiyan@google.com, joey.gouly@arm.com, jonathan.cameron@oss.qualcomm.com, jonathan.davies@nutanix.com, kmehltretter@gmail.com, leo.bras@arm.com, likexu@tencent.com, ljs@kernel.org, broonie@kernel.org, nsg@linux.ibm.com, oupton@kernel.org, rdunlap@infradead.org, sascha.bischoff@arm.com, seanjc@google.com, sebastianene@google.com, sebott@redhat.com, grayhat@foxmail.com, xueshuai@linux.alibaba.com, fane@google.com, seiden@linux.ibm.com, steven.price@arm.com, rostedt@goodmis.org, suzuki.poulose@arm.com, tharitt97@gmail.com, vdonnefort@google.com, wanghan@linux.alibaba.com, weilin.chang@arm.com, will@kernel.org, yaoyuan@linux.alibaba.com, zenghui.yu@linux.dev, yuzeng
+ hui@huawei.com, kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org, kvm@vger.kernel.org, chuanxiao.dong@intel.com, jaszczyk@chromium.org, vineeth@bitbyteword.org, aashish@aashishsharma.net
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-On Mon, 14 Dec 2026 15:05:34 +0000 "Lorenzo Stoakes (ARM)" <ljs@kernel.org> wrote:
+On Wed, 16 Dec 2026 17:06:47 +0000,
+Dmytro Maluka <dmaluka@chromium.org> wrote:
+>=20
+> On Wed, Oct 14, 2026 at 06:05:20PM +0100, Marc Zyngier wrote:
+> > On Wed, 14 Oct 2026 17:56:40 +0100,
+> > Paolo Bonzini <pbonzini@redhat.com> wrote:
+> > >=20
+> > > On Wed, Oct 14, 2026 at 6:52=E2=80=AFPM Marc Zyngier <maz@kernel.org>=
+ wrote:
+> > > >
+> > > > On Wed, 14 Oct 2026 17:30:50 +0100,
+> > > > Looks pretty good to me:
+> > >=20
+> > > Good, applied (I idly wonder what the x86 maintainers would think of
+> > > KVM growing a memory allocator...).
+> >=20
+> > If x86 ever grows something like pKVM, I have no doubt that this will
+> > be a requirement, just like the whole caretaker thingy will eventually
+> > grow into a full-blown hypervisor.
+> >=20
+> > Bloat knows no boundary!
+>=20
+> FWIW in our out-of-tree pKVM/x86 implementation we are not using an
+> allocator like this. We keep using the "legacy" method that arm64 used
+> to use, i.e. the host allocates contiguous page-aligned memory for
+> hypervisor's structures and donates them in-band in hypercalls. For x86
+> use cases (i.e. without TrustZone in the picture, etc) that seems to
+> work well enough so far.
 
-> The subject is kinda not correct as you don't actually call
-> kvm_mmu_cache_min_pages() :P
+If you don't need it, that's absolutely fine. pKVM/arm64 has the need,
+and what it needs it gets. It is that simple.
 
-Yes, thanks for pointing that out, next version will be:
-"KVM: arm64: Size the stage-2 memcaches from the IPA limit".
+> And we couldn't really use this arm64's allocator as is. Dynamically
+> mapping and unmapping hypervisor VAs to arbitrary PAs requires flushing
+> TLB for hyp stage-1 for all CPUs immediately upon an unmap, which we
+> can't just do, since on x86 (at least on Intel) flushing a remote CPU's
+> TLB requires sending an IPI to that CPU (or any other way to interrupt
+> it), while interrupts are disabled in the hypervisor.
 
->
-> On Mon, Dec 07, 2026 at 06:45:04AM -0800, Usama Arif wrote:
-> > When fewer than kvm_mmu_cache_min_pages() pages are left, a stage-2
-> > fault that may need new tables refills the vCPU's memcache to
-> > KVM_ARCH_NR_OBJS_PER_MEMORY_CACHE, 40 on arm64, although one map
-> > allocates at most kvm_mmu_cache_min_pages(), 3 or fewer. Only vCPU
-> > destruction frees the memcache, so the rest stays allocated: up to
-> > 2.5 MiB per vCPU with 64 KiB pages. On a 64 KiB host running 101 VMs
-> > with 4 vCPUs and 1 GiB each, the memcaches held 986 MiB, against 25 MiB
-> > of stage-2 tables in use.
-> >
-> > Size the memcaches at kvm_mmu_cache_min_pages() of the deepest stage-2
-> > the host supports, the one for kvm_ipa_limit, so that a refill covers
-> > one map on any of a VM's stage-2s. A memcache's capacity can't change
-> > once it has been used, and with NV the vCPU's memcache also feeds the
-> > shadow stage-2s, which are sized from kvm_ipa_limit.
-> > kvm_phys_addr_ioremap()'s temporary memcache uses the same capacity.
-> > The pKVM hypervisor memcache and the eager split cache are unchanged.
-> >
-> > With a 48-bit IPA limit, that is 3 pages with 4 KiB pages and 2 with
-> > 16 KiB and 64 KiB pages, so the memcaches on the host above hold at
-> > most 51 MiB instead of 986 MiB, saving at least 935 MiB. Stage-2 faults
-> > took as long as with 40 on 4 KiB, 16 KiB and 64 KiB kernels, and so did
-> > block splits under dirty logging with 4 KiB pages. With 16 KiB and
-> > 64 KiB pages, splits were up to about 0.1 ms per VM faster with 40,
-> > which allocates their tables in advance and in bigger batches.
-> >
-> > Suggested-by: Marc Zyngier <maz@kernel.org>
-> > Suggested-by: Leonardo Bras <leo.bras@arm.com>
-> > Signed-off-by: Usama Arif <usama.arif@linux.dev>
-> 
-> I commented over on the patch itself, but this is reliant on [0] as
-> otherwise reducing the amount topped up can trigger the bug fixed there a
-> lot more easily.
-> 
-> I think the dependency should probably be stated here also.
-> 
+Sorry, but I can't bring myself to care about lesser architectures ;-)
 
-Agreed, I will state it in v4.
+>=20
+> So we have to avoid modifying any hyp stage-1 mappings at runtime (we
+> can remove and re-add mappings, but not change them), in particular to
+> avoid re-mapping a VA to a different PA. That might seem quite
+> restrictive, but, well, pKVM is supposed to be a small simple
+> specialized hypervisor.
 
-> [0]:https://lore.kernel.org/kvmarm/20261203-fix-nv-cache-topup-v2-1-afc8fc1f87a2@kernel.org/
-> 
-> > ---
-> > v2 -> v3: ttps://lore.kernel.org/all/20261130143039.867874-1-usama.arif@linux.dev/
-> > - One capacity per host from kvm_ipa_limit, computed at top-up, instead
-> >   of one per VM in struct kvm_arch (Leo).
-> > - Cover one map instead of two. 2x and 4x were no faster than 1x [2].
-> >
-> > [2] https://lore.kernel.org/all/25bc8bdf-53b4-40ad-ad56-db71aedd0d23@linux.dev/
-> > ---
-> >  arch/arm64/kvm/mmu.c | 19 ++++++++++++++++---
-> >  1 file changed, 16 insertions(+), 3 deletions(-)
-> >
-> > diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
-> > index 042dc53267cb36..4491a4ce67b1ba 100644
-> > --- a/arch/arm64/kvm/mmu.c
-> > +++ b/arch/arm64/kvm/mmu.c
-> > @@ -994,6 +994,18 @@ static int kvm_init_ipa_range(struct kvm_s2_mmu *mmu, unsigned long type)
-> >  	return 0;
-> >  }
-> >
-> > +/*
-> > + * Cover the deepest stage-2 the host supports, which is the size of the shadow
-> > + * stage-2s that share a vCPU's memcache with the VM's stage-2. Like
-> > + * kvm_get_vtcr(), use at least 2 levels.
-> 
-> You're not really saying why you're using 2 levels? I guess maybe clearer
-> as 'see comment in kvm_get_vtcr()'?
-> 
-> But actually that kind of points to a duplication here really I think.
-> 
-> > + */
-> > +static int kvm_mmu_cache_capacity(void)
-> > +{
-> > +	int levels = max_t(int, stage2_pgtable_levels(get_kvm_ipa_limit()), 2);
-> 
-> I don't think this has to be a max_t(), could just be:
-> 
-> 	const int levels = max(stage2_pgtable_levels...);
-> 
-> > +
-> > +	return levels - 1;
-> > +}
-> 
-> Actually I think you can just fold this into stage2_pgtable_levels() in
-> stage2_pgtable.h like:
-> 
-> #define stage2_pgtable_levels(ipa)      max(ARM64_HW_PGTABLE_LEVELS((ipa) - 4), 2)
-> 
-> Since the only actual user of this function is kvm_get_vtcr(), which
-> already immediately applies the max(..., 2) anyway.
-> 
-> Then kvm_mmu_cache_capacity() becomes:
-> 
-> static int kvm_mmu_cache_capacity(void)
-> {
->         return kvm_stage2_levels_for_ipa(get_kvm_ipa_limit()) - 1;
-> }
-> 
-> Which is lovely and neat :)
-> 
-> And obviously you can then de-duplicate the max(..., 2) bit from
-> kvm_get_vtcr() too.
->
+No. pKVM is supposed to be a *useful* hypervisor, and not a limited
+toy. It is expected to be strictly equivalent to the "full fat" KVM,
+only with added CoCo guarantees. Every aspect of it that is not in
+line with KVM is a bug that will eventually have to be fixed.
 
-That's much nicer, thanks. kvm_get_vtcr() is indeed the only user, so in
-v4 stage2_pgtable_levels() (I kept that name) applies the max(), and
-kvm_get_vtcr() loses its clamp. Its comment about the 2 levels moves
-next to the max(), which also answers why 2. kvm_mmu_cache_capacity()
-becomes:
-
-static int kvm_mmu_cache_capacity(void)
-{
-        return stage2_pgtable_levels(get_kvm_ipa_limit()) - 1;
-}
-
-and the max_t() goes away. kvm_get_vtcr() returns the same VTCR as
-before for every IPA size.
+Maybe pKVM/x86 will one day be a thing (sorry, out of tree doesn't
+count) and be more restricted in what it does, but as I said above, I
+don't feel that I need to care about that.
 
 Thanks,
-Usama
 
-> > +
-> >  /*
-> >   * Assume that @pgt is valid and unlinked from the KVM MMU to free the
-> >   * page-table without taking the kvm_mmu_lock and without performing any
-> > @@ -1317,8 +1329,8 @@ int kvm_phys_addr_ioremap(struct kvm *kvm, phys_addr_t guest_ipa,
-> >  	guest_ipa &= PAGE_MASK;
-> >
-> >  	for (addr = guest_ipa; addr < guest_ipa + size; addr += PAGE_SIZE) {
-> > -		ret = kvm_mmu_topup_memory_cache(&cache,
-> > -						 kvm_mmu_cache_min_pages(mmu));
-> > +		ret = __kvm_mmu_topup_memory_cache(&cache, kvm_mmu_cache_capacity(),
-> > +						   kvm_mmu_cache_min_pages(mmu));
-> >  		if (ret)
-> >  			break;
-> >
-> > @@ -1672,7 +1684,8 @@ static int topup_mmu_memcache(struct kvm_s2_mmu *mmu, void *memcache)
-> >  	int min_pages = kvm_mmu_cache_min_pages(mmu);
-> >
-> >  	if (!is_protected_kvm_enabled())
-> > -		return kvm_mmu_topup_memory_cache(memcache, min_pages);
-> > +		return __kvm_mmu_topup_memory_cache(memcache, kvm_mmu_cache_capacity(),
-> > +						    min_pages);
-> >
-> >  	return topup_hyp_memcache(memcache, min_pages);
-> >  }
-> > --
-> > 2.53.1-Meta
-> >
-> 
-> --
-> Cheers, Lorenzo
-> 
+	M.
+
+--=20
+Jazz isn't dead. It just smells funny.
