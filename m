@@ -1,82 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797437943;
-	b=xxUWonrLqiDKY0wUUcnvRbu8UuNyA48c+CP/o59IjYlOjSHu4jZhgcxLiUgCll66wWni
-	 R/UgqZtH7oM/4fgr904c1ujzy0In94jKLaNb4RfYKE2JNN4WRBVWRnJLAf5zs43Zl3QGK
-	 0p41w7nNAHSdbCTuAHtbO1ym9GlLVMt9NzWintzGCXOmh515TP3EcXWHkGYvdScsBoDKp
-	 SUy/bEkqtyAruk0QL+/UgOb9CuKw1BKz9O0lZr5SkpawyTTzSR1SmkSurj15FAByJVrtE
-	 cHVyW6mMfPii2mKT/vmEi1e82p50XvnLxCo8/e2bTlsHhc0ubmuV/TWCs6ZA48fuB+w==
+	t=1797438632;
+	b=3xkuQa5lmHA/whjXC1t9OdfpKdm9UFb4ivBVNwRe9GqkI2JAX64VD6iQ8EdVXwZTUfvt
+	 qnEOgjxXDXdCEM6jJDQFE6wEMXGpyaawOjEcYqGEPMuOBTRWRfqke1FnyYDV4mD/HRvpu
+	 3BYMri2eVBdiAAYrXXETcoe74Ti3zdr3cc7ZXsMbR7q7x7TLu6hfMepTl3kAH0wTnTn0e
+	 1jb6bUCuftuUzb9JmCEjGvYTbtUI9/ufFVkBJdpfYXPmA7u5XrW3NxuJJ7X2btKB/qxit
+	 8vbtTV3OXcG0rtmk4UCO5kXiQRquEi+WBVgh9j2x4XmvIlHADTsqFHSpXatCADDxq2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797437943;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=WtZJ/yUNPDGQVYyUiZF+tahcgR8N8iH5d4E8Bpirrn0=;
-	b=Uhpr24ZhzEbijSlUhFkuN+UMK+BzHopscFqLDqgCRvYSXftaoEhz/qEXVfNjKx6xkNp0
-	 Nml+Fk+H4IX5EGsMKJm/q0NKKTz61XAd8L3qvKCtQmCK1qKvkPfalx59LN0OvD3vmsdSM
-	 c9voiJUi/2s0uWDvDUoGO9KTegzqDK0yqn214Z6rlcnBR1XETKZAEKjA2AbhoiiRdp5L2
-	 aNE4jff7f0EaIjSiZDFUIccaYJ3d0dHkxvlRlUOra7wiODeAhloHV2vAWCKdLIjHfQ7if
-	 d0U26kbVa9D/kSKtIfyusofFfCYVwOr57yh5Ky730mARUwpHRaQRJEcAoOiyw/QuoGw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438632;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=F10kzd4231RZl5266GLwxMJNFAiLjf2N4fOND5tdQDE=;
+	b=B3hDiXyGSFdBrQWvTI70DiooMrgtCKUzWfZYexb7gcZ8jwUaW1Sose1JT6bNFaZHLX+m
+	 z3UgNcs0LHYGwRzcOFSEgWfbiEK3BnTPdZTOXpFb+Ar/z4ppajds05KwuclP4kHsJTrOi
+	 RNwiw0LWiyhp4eX10tenM/VVMex0SKJKghR54XYwuk43AHCjbol9ge1iGXyWEvHgmlZw4
+	 +xk6LFXGdBjg7SreV3BcN2eX/oGs+sJGZrxgueY3+JajN5R+1B6exYjDjR5mklgD7jvi0
+	 USso+9MO7YQEAI84afZpK91MrXCDlObjUA2H604mTqRBLB+5dNawnXn4S5IxBiYXpLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=UFOQTDYD;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 68F8E606A327;
-	Wed, 16 Dec 2026 16:19:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68F8E606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TTDOXU8y;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0969F606A31D;
+	Wed, 16 Dec 2026 16:30:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=UFOQTDYD
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 38CE916F8;
-	Wed, 16 Dec 2026 08:19:00 -0800 (PST)
-Received: from e122027.arm.com (unknown [10.57.33.226])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id C36543F871;
-	Wed, 16 Dec 2026 08:18:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797437942; bh=EUdh63DTdsL0VeIhaWAPEP08Wjy/FRV4rolErGitd2E=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=UFOQTDYDLRMvo8wZO3OkhiRnqS/WvjZUEE5EPZEHUWle/TyKTOR0iXV+ymU8qJf/p
-	 QYlGs8OH4My7gEew3QeI07qj4bplkzEaKaCcsTDQYuW34GWTdaBrmkpYT2p4spktvk
-	 j02BW8U8BrZ5SCHnX8rZsOYkbx8GaDtTGgRl1f3s=
-From: Steven Price <steven.price@arm.com>
-To: kvm@vger.kernel.org,
-	kvmarm@lists.linux.dev
-Cc: Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Marc Zyngier <maz@kernel.org>,
-	Will Deacon <will@kernel.org>,
-	James Morse <james.morse@arm.com>,
-	Oliver Upton <oliver.upton@linux.dev>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Joey Gouly <joey.gouly@arm.com>,
-	Alexandru Elisei <alexandru.elisei@arm.com>,
-	Christoffer Dall <christoffer.dall@arm.com>,
-	Fuad Tabba <tabba@google.com>,
-	linux-coco@lists.linux.dev,
-	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
-	Gavin Shan <gshan@redhat.com>,
-	Shanker Donthineni <sdonthineni@nvidia.com>,
-	Alper Gun <alpergun@google.com>,
-	"Aneesh Kumar K . V" <aneesh.kumar@kernel.org>,
-	Emi Kisanuki <fj0570is@fujitsu.com>,
-	Vishal Annapurve <vannapurve@google.com>,
-	WeiLin.Chang@arm.com,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Kohei Enju <enju.kohei@fujitsu.com>,
-	Steven Price <steven.price@arm.com>,
-	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-Subject: [PATCH v8 12/12] KVM: arm64: CCA: Add Realm stage-2 MMU operations
-Date: Wed, 16 Dec 2026 16:17:46 +0000
-Message-ID: <20261216161749.161009-13-steven.price@arm.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261216161749.161009-1-steven.price@arm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TTDOXU8y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 937081F00936;
+	Wed, 16 Dec 2026 16:30:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797438631;
+	bh=F10kzd4231RZl5266GLwxMJNFAiLjf2N4fOND5tdQDE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=TTDOXU8ywlqJ5PmDUb2ubE+P+L8p5Ug6Hi7GHSAUHC7ywwJs3nQ9pNoQK5nzEKiBK
+	 NDloNPWDqP80ncdtX/ej8YNk+WxuHX2V5l/D415Sxk5mJaY8tWAY33aX3fxAPGBAfG
+	 n876MYSPA4f3wi/IHlcaKOOt5EpJ4rMxMk/7JDis8CiUiAt8n7vlLdX/qS5aqHgAm7
+	 QyxMX8BHd8p8N6vPkE61Nzc260r7lNqTL5aGZ64ywyCDAvcKvkZKH8B35U0Qa9Xb1g
+	 Ahak6aG/NQMoaHtTjdMp6+lfQOXjMGOYAZXtLBvIAwj08djYwZh8dhOElXgJrQru4k
+	 4YATjkrof0n2w==
+Message-ID: <sashiko-outbox-273479@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v8 05/12] KVM: arm64: CCA: Add basic infrastructure for
+ creating a realm
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Steven Price" <steven.price@arm.com>, kvm@vger.kernel.org, kvmarm@lists.linux.dev
+Cc: "Oliver Upton" <oupton@kernel.org>, "Marc Zyngier" <maz@kernel.org>
+In-Reply-To: <20261216161749.161009-6-steven.price@arm.com>
 References: <20261216161749.161009-1-steven.price@arm.com>
+ <20261216161749.161009-6-steven.price@arm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -86,151 +61,47 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Wed, 16 Dec 2026 16:30:31 +0000
 
-From: Suzuki K Poulose <suzuki.poulose@arm.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] KVM: arm64: CCA: kvm_rmm_ipa_limit() omits
+  RMI_FEATURE_REGISTER_0_LPA2 check
+--
 
-Register the Realm stage-2 MMU operations now that the RMM mapping and
-unmapping helpers are available. Route unmapping through the RMM, and
-use the Realm-specific fault handler for Realm memory faults.
+commit 322fe6b1d9b3048e6843ae46490eff24494a8922
+Author: Steven Price <steven.price@arm.com>
 
-The RMM handles TLB invalidation when stage-2 mappings change, so the
-host has no separate TLB flush to perform. Realm stage-2 does not
-support access flags, including for shared IPAs.
+KVM: arm64: CCA: Add basic infrastructure for creating a realm
 
-Realm teardown destroys non-root RTTs through RMI. After successful
-undelegation, the Realm stage-2 destruction callback frees the root RTT
-pages. On teardown failure, it releases host bookkeeping but retains
-references to pages that may remain delegated.
+This commit introduces skeleton functions for initializing and destroying a
+Realm VM, selects ARM_RMM_RMI in KVM Kconfig, and bounds Realm IPA sizes
+against both the KVM and RMM limits.
 
-Signed-off-by: Suzuki K Poulose <suzuki.poulose@arm.com>
-Signed-off-by: Steven Price <steven.price@arm.com>
-Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-Reviewed-by: Kohei Enju <enju.kohei@fujitsu.com>
----
-Changes since v7:
-- Move the protected-VM access-flag fault check into the new
-  preparatory patch.
+> diff --git a/arch/arm64/kvm/rmi.c b/arch/arm64/kvm/rmi.c
+> new file mode 100644
+> index 0000000000000..a75f4c2512c0c
+> --- /dev/null
+> +++ b/arch/arm64/kvm/rmi.c
+> @@ -0,0 +1,56 @@
+[ ... ]
+> +u32 kvm_rmm_ipa_limit(void)
+> +{
+> +	return u64_get_bits(rmi_feat_reg(0), RMI_FEATURE_REGISTER_0_S2SZ);
+> +}
 
-Changes since v6:
-- Warn and reject an unexpected Realm access-flag fault.
+[Severity: Low]
+Can RMM report RMI_FEATURE_REGISTER_0_S2SZ above 48 while
+RMI_FEATURE_REGISTER_0_LPA2 is clear?  This rests on an RMM specification
+detail that could not be confirmed from the kernel source, since
+arm64_init_rmi() reads RmiFeatureRegister0 before selecting the granule siz=
+e.
 
-Changes since v5:
-- Move protected VM debugfs handling into the VM flavour patch.
+If so, on a 4KB or 16KB host with CPU LPA2 support, get_kvm_ipa_limit() can
+return up to 52 while kvm_rmm_ipa_limit() returns the uncapped S2SZ value.
+Unlike kvm_set_ipa_limit(), it does not cap to 48 bits without LPA2, so
+kvm_init_ipa_range() would accept an IPA size above 48 that RMM cannot back.
 
-Changes since v4:
-- Omit Realm stage-2 debugfs dumps because the host cannot access RTTs.
-
-Changes since v3:
-- Register realm_mem_abort() as the Realm stage-2 fault handler.
-
-Changes since v2:
-- Move common stage-2 destruction dispatch to a separate patch;
-  retain the Realm-specific destruction callback here.
----
- arch/arm64/kvm/mmu.c | 47 ++++++++++++++++++++++++++++++++++++++++++--
- 1 file changed, 45 insertions(+), 2 deletions(-)
-
-diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
-index 6a8d3515704a..4678c9cd4bcc 100644
---- a/arch/arm64/kvm/mmu.c
-+++ b/arch/arm64/kvm/mmu.c
-@@ -191,6 +191,12 @@ static int kvm_vm_flush_remote_tlbs(struct kvm *kvm)
- 	return 0;
- }
- 
-+static int realm_flush_remote_tlbs(struct kvm *kvm)
-+{
-+	/* Nothing to do here, RMM does the job */
-+	return 0;
-+}
-+
- /**
-  * kvm_arch_flush_remote_tlbs() - flush all VM TLB entries for v7/8
-  * @kvm:	pointer to kvm structure.
-@@ -218,6 +224,13 @@ static int kvm_vm_flush_remote_tlbs_range(struct kvm *kvm,
- 	return 0;
- }
- 
-+static int realm_flush_remote_tlbs_range(struct kvm *kvm,
-+					 gfn_t gfn, u64 nr_pages)
-+{
-+	/* Nothing to do here, RMM does the job */
-+	return 0;
-+}
-+
- int kvm_arch_flush_remote_tlbs_range(struct kvm *kvm,
- 				     gfn_t gfn, u64 nr_pages)
- {
-@@ -353,6 +366,15 @@ static void no_stage2_unmap_range(struct kvm_s2_mmu *mmu,
- {
- }
- 
-+static void realm_stage2_unmap_range(struct kvm_s2_mmu *mmu,
-+				     phys_addr_t start, u64 size, bool may_block,
-+				     enum kvm_gfn_range_filter filter)
-+{
-+	struct kvm *kvm = kvm_s2_mmu_to_kvm(mmu);
-+
-+	kvm_realm_unmap_range_filter(kvm, start, size, may_block, filter);
-+}
-+
- /*
-  * Unmapping vs dcache management:
-  *
-@@ -1054,6 +1076,17 @@ static void pkvm_stage2_destroy(struct kvm_pgtable *pgt)
- 	pkvm_pgtable_stage2_destroy_pgd(pgt);
- }
- 
-+static void realm_stage2_destroy(struct kvm_pgtable *pgt)
-+{
-+	/*
-+	 * Realm RTTs are inaccessible to the host and may contain stale data
-+	 * after the RMM has released them. The non-root RTTs are explicitly
-+	 * destroyed through RMI before the RD is destroyed; only the root PGD
-+	 * pages remain to be freed here.
-+	 */
-+	kvm_pgtable_stage2_destroy_pgd(pgt);
-+}
-+
- static void kvm_stage2_destroy(struct kvm_pgtable *pgt)
- {
- 	struct kvm *kvm = kvm_s2_mmu_to_kvm(pgt->mmu);
-@@ -2480,7 +2513,7 @@ static int kvm_vm_mem_abort(const struct kvm_s2_fault_desc *s2fd)
- 		return user_mem_abort(s2fd, NULL, kvm_s2_fault_map);
- }
- 
--static int __maybe_unused realm_mem_abort(const struct kvm_s2_fault_desc *s2fd)
-+static int realm_mem_abort(const struct kvm_s2_fault_desc *s2fd)
- {
- 	struct kvm *kvm = s2fd->vcpu->kvm;
- 
-@@ -3363,6 +3396,16 @@ static const struct kvm_vm_s2_ops kvm_default_vm_s2_ops = {
- 	.vm_mem_abort			= kvm_vm_mem_abort,
- };
- 
-+static const struct kvm_vm_s2_ops realm_vm_s2_ops = {
-+	.vm_stage2_destroy		= realm_stage2_destroy,
-+	.vm_flush_remote_tlbs		= realm_flush_remote_tlbs,
-+	.vm_flush_remote_tlbs_range	= realm_flush_remote_tlbs_range,
-+	.vm_age_gfn			= no_age_gfn,
-+	.vm_test_age_gfn		= no_age_gfn,
-+	.vm_stage2_unmap_range		= realm_stage2_unmap_range,
-+	.vm_mem_abort			= realm_mem_abort,
-+};
-+
- #define KVM_VM_S2_OPS(flavor, ops)		\
- 		[(flavor)] = &(ops)
- 
-@@ -3371,7 +3414,7 @@ static const struct kvm_vm_s2_ops *arm64_vm_s2_ops[] = {
- 	KVM_VM_S2_OPS(VM_NVHE, kvm_default_vm_s2_ops),
- 	KVM_VM_S2_OPS(VM_PKVM, pkvm_vm_s2_ops),
- 	KVM_VM_S2_OPS(VM_PROTECTED_PKVM, protected_pkvm_vm_s2_ops),
--	[VM_REALM] = NULL,
-+	KVM_VM_S2_OPS(VM_REALM, realm_vm_s2_ops),
- };
- 
- static int kvm_vm_init_vm_s2_ops(struct kvm *kvm)
--- 
-2.43.0
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216161749.1610=
+09-1-steven.price@arm.com?part=3D5
