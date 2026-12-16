@@ -1,136 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440820;
-	b=KsTTykHkySHRjQ9WfWF1oOnsD0YWzsESqxh6vjpj0HTbdtpNlcukI1u73d4BMqhB6+BP
-	 nNlJ0Ry39+AFZR3gAd3Q29WPP2KB3EpIx+8ILZssUnz6yBjqESzLf5/250ICRuwkvzG81
-	 4Z0PLr9jsu6kFGQzWLzS1t2Y47G3D7ZwhoVz2fsAqiBQ3Y/NOFDayoBLcXtVVzbtIb22Y
-	 z8OXiZnyNzLUv41wTINg8I9kaW/F63BdY42oJ0+hXtRSP/zL22jLxTQuGPngKapT+VIbL
-	 xmz5zOZXM9oGt4PJbaCsc6ko65GlfscUM37s0eR4ZhXtbA2FMzy+LtvLNXDzobeTpYA==
+	t=1797441061;
+	b=d2hnaWM4gMrI99Xy8G4QVgIIIwBTOinveewONvL5KQ4daWHhS0WW2DDjtkUeFRHoLs+2
+	 8x3WX52x7LGJBkn4HewN/cmeZDfVXWegigf9WYHx/1or2A1NFWIP/0VEkpKUk804U/G59
+	 8NGJ0NW7UjPzygY5eoF1fqXeFbjfm/njf4RJBz9I7zfjTopin3sDyRoCpwWfPWRWmIhlD
+	 VwrGhhBjKMuLeDGne2C1vuNhg12Tvqq3UIJJwMf5A37IcLTQekxBzgTMl8Bbz+Qjwc1k+
+	 CaVYm8cN0cbWdV/X9TjuujBtzplhPoe8JUAgmCzr6ng65XobJEqGHIlN2dI/R4nfP9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440820;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=UaVZ3ow+GuBSv+d8hU925sZmglL3Kp0mIVpIsx22jb8=;
-	b=dObsbFb5mRqm4NBEP12M3SspPSYwpd3zO/ge4FSOhe9kRkrYIf6++z/hsPW+uCwYiq9A
-	 tfpthdgIfv9aYVt6RgPAu6YWSVAqkwB9uY3tJn5USNYByxxKNjaeatIZFxRLHCxbwMOHs
-	 cRmOdID4OUhkP3K+L5l9NBBQwXPkY13Lamhsd5d7NRLleGLOKagWBi/SueE7uHw9sa7hz
-	 uKeTD5boDL3aAZCT1aM+NI9yBmow4LO9C8iQxCr34j9L2EqqvSTAUXo7tAMT5exDmJtIy
-	 r9ba16S4rTXwtHb63Nvp1AlKR1sRVjYxUZF5Q5qkSJ322GHKJPLGTsJIoz8HyRCVaQQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441061;
+	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=KjMUK32sH8FLfSzVcmjH57glqO616usCVzEXVNVsDUc=;
+	b=bOkL7J4gekl8wEQ2NxdYokoj7kSiFbDC5M+Q4TLimABKR/7QgUMZSiQPj9O+y0ATa6Kk
+	 1G1SHSQ7jjfkPLp79x33mQVtIb/IWlXZbrDn3dOvs41kc0nZYImubiuSTx9iKtGTnEaFj
+	 87QdFTRZam73ANi8u8f2D22in+kyak9+71ORoS/u0NsgfECqG+OqdyJ3XzIa1VZ3wA3wN
+	 fRpbi34k+3dz1BT8QAW5QjAYX780FBPie0kY2bfNKQEtR+AhaAWUwgieEfwqEuu3pCTId
+	 pS4kDoBa+OPiiO9JFEerOxjQTabehEGscpiDe4HQA5yUoBf0pjKqDGbIf9N1I1jFhKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=BwyBtcTu;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B8vhG7SY;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44EB7606A324
-	for <kvmarm@lists.linux.dev>; Wed, 16 Dec 2026 17:07:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44EB7606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34723606A322;
+	Wed, 16 Dec 2026 17:11:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=BwyBtcTu
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-492690dd5daso1793297f8f.1
-        for <kvmarm@lists.linux.dev>; Wed, 16 Dec 2026 09:07:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1797440818; x=1798045618; darn=lists.linux.dev;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=UaVZ3ow+GuBSv+d8hU925sZmglL3Kp0mIVpIsx22jb8=;
-        b=BwyBtcTuRW2T6COv9T3xSONeneoQoGHaXhe8xxWHNFMRHqPBnTTRULkyaG24nHjk/9
-         27JJC41LWXLswK15X4JKG3fBf7/4MtBccDziaQ79XeSkrnTiASvSDu6BZMq5jRAOENfa
-         F6nPXVbqnIOIP5h8+IK2cfQ7mUJWJOxqQvBpI=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797440818; x=1798045618;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=UaVZ3ow+GuBSv+d8hU925sZmglL3Kp0mIVpIsx22jb8=;
-        b=xQ/QdUZZxnmVgy2V4oG7rRmCUKCz5tqIAWt1+eB5jiZbxUf6D2Tezvq2lJk4nDYw62
-         b6oed4NfEO8qAV3Sn1b5pHboG6vX+YlTOsDdMfTLMy7XU0JwH8bMSVg9HkxV0IG4bLpZ
-         BVvVanKibNx6jgPh9miePLUZJ7O/tSlieZsHOrJ+8YWhtKrhmVV1vhbt8h4qzHOJBJFM
-         y0ZsIV+8ZJkyjcxa+K0BKQpb8dOlNvIH4C1ajeJjlUvc3YmCjcBbkv0t3X9rjLhZCcRi
-         GnYsldA9PJxWXKocOAvCkGq8gsDFnEvqpnLQZlGP6M95zFCyQ+KiALSL6m3Bdi/O4/ID
-         JRMg==
-X-Forwarded-Encrypted: i=1; AL+hErHhClbKhS6cw/jotzta0+Hz10QJgxVR2TdGq0Z9cWWnzXQsRG0CFm5pogubfR/uJmxy0b85Gf8=@lists.linux.dev
-X-Gm-Message-State: AB4q+uEe7sY1sSnGZkslh/5Xyso3sfgxC4TcS53nAKoXJ8SD/ZU3CqOc
-	DuvDbKL0IyYVxoPxroWX9yK3ubs/ZW80nKaxwsYEtXxG+vuXvJ3cqLUa/bpUA+aQVA==
-X-Gm-Gg: AZFdTZfEePJqvwAMu3279Tg8w4DRpdQ8hsrkbaZMED9K6HtU2sfkp9XmaSm5NpNO8UB
-	OQHjlfRwW5e20KWMCy03VnEpaJ1lr9EEv9TArTvXWyg3mbsNyMo31ZNMHPkmJo7sJsDTrwPbbda
-	Inq1NKr8k1nMeuxtOCH9w3QPxmuwn1EXXxbbpbgo9xlTwKqqE85tryzVK5BM1qN6Jc67B15EKQ0
-	ESSHhMp9AuJhiS6QpZ7Ndu8WhawalySfufnmYfMplg2nh3JQe3i3xBbC1sA2HmWUpATdAuOHlnK
-	+XJB2796TeftV8m0egoF5A3bCJcnuZKF4pUB8dBkZIyrY/dWqhrm65Dx+/pt6LkhhAHCEDmt8vk
-	MuHel6a6+VAgZqCqPruQo+rCTL8Qw+MzZwi2ZNOEGTKB3pBd/jorJeMW+tPaFRQ+IoC54mwi/m+
-	WucoZzdF7uFWo8FpC/3o5MLAeCatOKS30zcOUHTN3ZiZvgMpS/I2a7dWykWNazbaMV5m20i8KaI
-	cr0OTbDJHKK3hYqMwZs1nMoDTyG736ZqIegzo0YHbtk/zwnFC37cGxwwkOZ/aUNfZVCc8h86IXl
-	mg0/FtbTki9biQXX5pu23KRfA0M/6K5kt7NImCqivHoLOuYQt7k2MP2FRvv17IT03U83wTCcu35
-	0RSxzM54MoA==
-X-Received: by 2002:a05:6000:18a6:b0:4d1:45e4:6e12 with SMTP id ffacd0b85a97d-4ea7a8868b4mr6466542f8f.3.1797440818490;
-        Wed, 16 Dec 2026 09:06:58 -0800 (PST)
-Received: from google.com ([2a00:79e0:285b:8:43a5:5ff1:c524:df1c])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5b89e530sm7175948f8f.10.2026.12.16.09.06.55
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 09:06:58 -0800 (PST)
-Date: Wed, 16 Dec 2026 18:06:47 +0100
-From: Dmytro Maluka <dmaluka@chromium.org>
-To: Marc Zyngier <maz@kernel.org>
-Cc: Paolo Bonzini <pbonzini@redhat.com>,
-	Amit Machhiwal <amachhiw@linux.ibm.com>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B8vhG7SY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 733F01F01562;
+	Wed, 16 Dec 2026 17:10:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797441061;
+	bh=KjMUK32sH8FLfSzVcmjH57glqO616usCVzEXVNVsDUc=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=B8vhG7SYgjZtM2kkhVuZ6r7glZWy3NhRkQqLfpNzEZKfPXOhCvUQyWUqu4ZvWgm6q
+	 4dO5PhW1k1xs6AEGYhy4HESRjCT/xPim6dYsr7IlTfMJSzapBbtFcsy3Zk9IkjtYkL
+	 yYBCiQAc2PpLLgvn6+SlAzjq2BQCzOUZrs65Zj3k9B7jPApK/MUm0b3OYnkSyX/l3Z
+	 sfJI+Yonl5OsmBzpmQmFcKOfye7c5bDmuYboaBy+ERaOGjJGE+y4VAuEAyi1Xom/17
+	 U90MXY2ISu4gDI4Hn0IT5WnQYSEygSiV0qiHw00frci+eLAcNZ+pqKYVpPlnHoRAQx
+	 pkmtEV+P1XCBg==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: Dave Hansen <dave.hansen@intel.com>,
+	Borislav Petkov <bp@alien8.de>,
 	Catalin Marinas <catalin.marinas@arm.com>,
-	Colton Lewis <coltonlewis@google.com>,
-	Eric Auger <eauger@redhat.com>, Fuad Tabba <fuad.tabba@linux.dev>,
-	Gautam Menghani <gautam@linux.ibm.com>,
-	Gavin Shan <gshan@redhat.com>, Gokul K <gokul02k@gmail.com>,
-	Hemanth Selam <hemanth.selam@gmail.com>,
-	Hiroyuki Katsura <hk590@cam.ac.uk>,
-	Itaru Kitayama <itaru.kitayama@fujitsu.com>,
-	Jack Thomson <jackabt@amazon.com>, Jiaqi Yan <jiaqiyan@google.com>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
-	Jonathan Davies <jonathan.davies@nutanix.com>,
-	Karl Mehltretter <kmehltretter@gmail.com>,
-	Leonardo Bras <leo.bras@arm.com>, Like Xu <likexu@tencent.com>,
-	Lorenzo Stoakes <ljs@kernel.org>, Mark Brown <broonie@kernel.org>,
-	Nina Schoetterl-Glausch <nsg@linux.ibm.com>,
-	Oliver Upton <oupton@kernel.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Sascha Bischoff <sascha.bischoff@arm.com>,
-	Sean Christopherson <seanjc@google.com>,
-	Sebastian Ene <sebastianene@google.com>,
-	Sebastian Ott <sebott@redhat.com>,
-	Shen Yongchao <grayhat@foxmail.com>,
-	Shuai Xue <xueshuai@linux.alibaba.com>,
-	Stefan Teodorescu <fane@google.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
+	Jason Gunthorpe <jgg@nvidia.com>
+Cc: linux-coco@lists.linux.dev,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Joerg Roedel <joro@8bytes.org>,
+	Marc Zyngier <maz@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Robin Murphy <robin.murphy@arm.com>,
 	Steven Price <steven.price@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
 	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Tharit Tangkijwanichakul <tharitt97@gmail.com>,
-	Vincent Donnefort <vdonnefort@google.com>,
-	Wang Han <wanghan@linux.alibaba.com>,
-	Wei-Lin Chang <weilin.chang@arm.com>, Will Deacon <will@kernel.org>,
-	Yuan Yao <yaoyuan@linux.alibaba.com>,
-	Zenghui Yu <zenghui.yu@linux.dev>,
-	Zenghui Yu <yuzenghui@huawei.com>, kvmarm@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org, kvm@vger.kernel.org,
-	Chuanxiao Dong <chuanxiao.dong@intel.com>,
-	Grzegorz Jaszczyk <jaszczyk@chromium.org>,
-	Vineeth Pillai <vineeth@bitbyteword.org>,
-	Aashish Sharma <aashish@aashishsharma.net>
-Subject: Re: [GIT PULL] KVM/arm64 updates for Linux 7.4
-Message-ID: <ayLFJ7nnvZYeYCsR@google.com>
-References: <20261014162126.964330-1-maz@kernel.org>
- <CABgObfYVHtFGopM=vCY2vt2N-CON=_5BN4YFiZknwvyrgP5mfw@mail.gmail.com>
- <86qzhs1ay2.wl-maz@kernel.org>
- <CABgObfbkbEY_MuD7Y=Y1GYSrHjp=nKfE8-Vy+QHqKMyCVurJ9Q@mail.gmail.com>
- <86pkxc1acv.wl-maz@kernel.org>
+	Will Deacon <will@kernel.org>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+	linaro-mm-sig@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-media@vger.kernel.org, linux-mm@kvack.org,
+	kvmarm@lists.linux.dev, patches@lists.linux.dev
+Subject: Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
+ decryption transitions
+In-Reply-To: <c099624c-0337-49fe-8cff-efecb3d03f58@intel.com>
+References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
+ <20261216053807.127524-10-aneesh.kumar@kernel.org>
+ <20261216071955.GBayI7m4XXa4-E-SsL@fat_crate.local>
+ <yq5aecbhk4hk.fsf@kernel.org>
+ <c099624c-0337-49fe-8cff-efecb3d03f58@intel.com>
+Date: Wed, 16 Dec 2026 22:40:43 +0530
+Message-ID: <yq5a7bh9jgmk.fsf@kernel.org>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -140,45 +100,69 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <86pkxc1acv.wl-maz@kernel.org>
+Content-Type: text/plain
 
-On Wed, Oct 14, 2026 at 06:05:20PM +0100, Marc Zyngier wrote:
-> On Wed, 14 Oct 2026 17:56:40 +0100,
-> Paolo Bonzini <pbonzini@redhat.com> wrote:
-> > 
-> > On Wed, Oct 14, 2026 at 6:52 PM Marc Zyngier <maz@kernel.org> wrote:
-> > >
-> > > On Wed, 14 Oct 2026 17:30:50 +0100,
-> > > Looks pretty good to me:
-> > 
-> > Good, applied (I idly wonder what the x86 maintainers would think of
-> > KVM growing a memory allocator...).
-> 
-> If x86 ever grows something like pKVM, I have no doubt that this will
-> be a requirement, just like the whole caretaker thingy will eventually
-> grow into a full-blown hypervisor.
-> 
-> Bloat knows no boundary!
+Dave Hansen <dave.hansen@intel.com> writes:
 
-FWIW in our out-of-tree pKVM/x86 implementation we are not using an
-allocator like this. We keep using the "legacy" method that arm64 used
-to use, i.e. the host allocates contiguous page-aligned memory for
-hypervisor's structures and donates them in-band in hypercalls. For x86
-use cases (i.e. without TrustZone in the picture, etc) that seems to
-work well enough so far.
+> On 12/16/26 00:35, Aneesh Kumar K.V wrote:
+>> Catalin/Jason, any opinion on adding arch_cc_make_shared() with this
+>> zeroing guarantee and using that for CoCo private-to-shared conversion?
+>
+> Aneesh, something is wrong here. I think it's because this series is too
+> big and trying to do too many things at once. It's at v12 and on its way
+> to v120.
+>
+> This zeroing stuff should be its own series.
+>
+> When you do that, it would be nice to have a single, coherent list of
+> all the implementations you're trying to cover plus their required and
+> desired zeroing rules.
+>
+> I do agree with Boris that the current implementation seems to conflate
+> the memory allocation *user* need for memory zeroing with the platform need.
+>
+> Also, I suspect this is trying to prematurely optimize things that don't
+> particularly need optimization. In the TDX world, for instance,
+> converting a page is a really heavy-duty operation. It's
+> slooooooooooooow. If the page was cleared twice, nobody would notice or
+> care.
+>
+> A _simple_ implementation might be to do the pKVM-required behavior
+> (clear before convert) universally. It wouldn't be optimized for things
+> like TDX, but TDX also wouldn't even notice.
 
-And we couldn't really use this arm64's allocator as is. Dynamically
-mapping and unmapping hypervisor VAs to arbitrary PAs requires flushing
-TLB for hyp stage-1 for all CPUs immediately upon an unmap, which we
-can't just do, since on x86 (at least on Intel) flushing a remote CPU's
-TLB requires sending an IPI to that CPU (or any other way to interrupt
-it), while interrupts are disabled in the hypervisor.
 
-So we have to avoid modifying any hyp stage-1 mappings at runtime (we
-can remove and re-add mappings, but not change them), in particular to
-avoid re-mapping a VA to a different PA. That might seem quite
-restrictive, but, well, pKVM is supposed to be a small simple
-specialized hypervisor.
+The API I am adding, alloc_cc_shared(), need to guarantees that the
+returned memory is shared and zeroed.
+
+That means we need a memset() after set_memory_decrypted(), because
+memory zeroed before conversion may not remain zeroed afterwards. For
+pKVM and s390, we also need to clear it before conversion to avoid
+exposing private data to the host.
+
+So one implementation could simply be:
+
+    alloc_pages(gfp | __GFP_ZERO, order);
+    set_memory_decrypted(...);
+    memset(...);
+
+with the usual error handling. Is that what you are suggesting?
+
+Another option would be to add a __weak arch_cc_make_shared() that calls
+set_memory_decrypted() and then memset(), as below. We could override it
+on s390 and arm64.
+
+int __weak arch_cc_make_shared(unsigned long addr, size_t size)
+{
+	int ret;
+
+	ret = set_memory_decrypted(addr, size >> PAGE_SHIFT);
+	if (ret)
+		return ret;
+
+	memset((void *)addr, 0, size);
+	return 0;
+}
+
+
+-aneesh
