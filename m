@@ -1,89 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797415324;
-	b=rJHh/a4VVvkl3Nt4ild9tpj4D4D9QGpZkULQrX3nNLeDfZaq4YFrWUlEi4bMgnoyTXMq
-	 YxrsOISmcQHphtdRCpv0n3Oy8D6jNPJD8JXkJ436axLWzMO+6oQ20/BWepL/t4AU+MhaD
-	 CbYAKNoDCEEsj+I/ViUvTEwYcdXmg1d3G0YBnoSe/7InD4fixUfzSZF22USm729V1AYpf
-	 6et9QwzjDxIUfDSVofwL8yuTYJDTr/Dd9lFUMUcBHvKCmk2qP7FdzB9rDQONgW+8C+sd/
-	 uc6KbqnmKws53FOodwqwdirwaCUKqs27kn3LXcF+t4M+F8YuElZQwJ5E4QQPXQaPcHA==
+	t=1797415326;
+	b=0/+aQYQmmxbJep32LlOCGDSdLGjjDWk/UspxQzQiNzvVKMugwCbc742G1ZP+c6sHmlsA
+	 aD9Y2gctcE4krghJCv3M450i5kUS8CoBCtMsjti0rqomgdHezSS87tB5dbZEV2KVuDquX
+	 NeF0MRFta8LlpR9rgVr38q66WPrGjCExzCuL5eAmULCNiDvSRKzd51Qlk3JIishFdQhMQ
+	 9haN6hctSLp9o55ZJnjFE3G/SXBhnh/gd/axEgq6JzbVLs3dtK4ycqL8XxD2mPftunenE
+	 l/lf2UsdfHr/8jymvxI8oH+BmEFhZm+ssOLpVZQf429TZizvUEWjGQ3ZaOdnPOYnX9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797415324;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797415326;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=629TDcVckIeDDzZbSWnG190huwP/WfvnchOjgJRRLNk=;
-	b=T3Eyemep6k8ZVPdsod4C9/OHCN4GOf4u71yyXQKrEM4Boc9H8nfek/anBvBiulbp+G/+
-	 HjkrK+PAxzJO4XvOIRWUz1vJeNshBnBoa5GnapCYPWraDLeXYXt7NV3iCrBjVXHdUWrMi
-	 hL6RwCStv+qslBOVsjjifrJsf7WEL83euY046XldNxiente4/0cnFh9Z3D34j2bn5VgbU
-	 qm929cWuAPqcgFgmbrNq3/rTGy4AsTrflYQ807o3K5ISdwC2ei6CRVEPUJ/AHT6n1EZzx
-	 dVzXdxBpBx5PgbsS0vBaTlM7nCLLG+0P8jo0TltQcqL6RtnpoOOQ70NpJ0yA2jVGMdg==
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
+	bh=ql5OfhnNIZQQExU9WaPZqPLfAEC5gNxOF/lTTEpw2wc=;
+	b=yypwCo5cma4gSYytTU/RrATHsGjF8qkO7xwOJUUHwS3gp61iXRucZ5F+GIbFbvSdI33/
+	 2v1pDMf07QEVxNEDIOhZSfcNQIQcPXFWv5OBS4QNf6QZJcVnRUg0kfScpGsnco1AswXh9
+	 G6QjByVRmjo1xdNEPkDBTSnBtHIXVZ3EofHEDgQKCR/+Xn4db+LL25HSMvvYoKSb+UAEO
+	 hDu28pL8TX0OYa2d8TSme8fRNy8fpf5Z3nIDsPIma0DtnAgx0x/gHRal6qWEijv9k4Hid
+	 np2ZNXqLCcIavuH60pH4sb3OpqhL5WQxClQ+5PcMcy/slPmj37HpEq4BRLXjYGn3yuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=pereq.eu;
 	spf=pass smtp.mailfrom=cryspen.com;
-	dkim=pass header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=XEcy8o6Y;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	dkim=pass header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=dodY54M8;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F530606A320
-	for <kvmarm@lists.linux.dev>; Wed, 16 Dec 2026 10:02:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F530606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 575BD606A32E
+	for <kvmarm@lists.linux.dev>; Wed, 16 Dec 2026 10:02:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 575BD606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pereq.eu
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cryspen.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=XEcy8o6Y
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bd46dde6e3so10214155e9.3
-        for <kvmarm@lists.linux.dev>; Wed, 16 Dec 2026 02:02:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=dodY54M8
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bcb9d0f8c0so18253075e9.0
+        for <kvmarm@lists.linux.dev>; Wed, 16 Dec 2026 02:02:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=pereq.eu; s=google; t=1797415322; x=1798020122; darn=lists.linux.dev;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=629TDcVckIeDDzZbSWnG190huwP/WfvnchOjgJRRLNk=;
-        b=XEcy8o6Ypc029kkUjIrHsZQbNhCHD2dGit/Ma3Wxf0gh+6f3WPw5PSZKZGoNJ9XfQ8
-         +8IYrPgKuXisJlqTZ/d00e3oVB1u9FEf1O8xsE1STQJN8ILdsWqRHy2HKdH4m9jqLLux
-         /SkA676ahpIPKgLM3tELzvDubs7A7dz3yMrcYuiYAOPFAGUgIMvmI04f8HaenkDbHaBC
-         I7kJnRd8r6AM2uUnDC3YrvaLM1XG2WfVMvz7QyGLzobRNr1KaLlrSMFuOTJLInZSCgmA
-         p+X4FsPukU4GkaV79rSX7u5+k32MMb3seMvYEmVB+oqD/TQj+XQQCg1nVQ2YBE11cWrF
-         AK/g==
+        d=pereq.eu; s=google; t=1797415325; x=1798020125; darn=lists.linux.dev;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ql5OfhnNIZQQExU9WaPZqPLfAEC5gNxOF/lTTEpw2wc=;
+        b=dodY54M8snQJ8P6TEOuk+Ho3GnJ9p+/RUUCUAsgmep7UA1pDaLB6n7EYuJb2sN+zCo
+         6DEmrq0CzDzXMlNF11Qtr9k/kea1NUVMBq85kXQghyiEI35i5gQpqDg/3QKGZF12j9mq
+         8GiYhAVuCT725OZSRijIVVFVZBRuLnKuWeY1yYajJ0ADWvWus+BDCIDiCDK67Jvy/68y
+         MrDhb98+KtxIpryvNogeR4LUjqTF42cRU41QMuFSGcX6/tSFcHAJx06RbNRVBIYGvbdS
+         LNWVrkyb0Ri4hKU9dpjPi1B2nS/6pMsAx4P/CvniOdVKnr7qQglp8gsKxjB8JzqXdWMM
+         Gw8Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797415322; x=1798020122;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=629TDcVckIeDDzZbSWnG190huwP/WfvnchOjgJRRLNk=;
-        b=CJJ6GuSS7RQ2QZYddIWdS6qcdGNeu3InQaGkZjiZHgan2vFx2lfYjNEjHOxvXWjlme
-         ClEZHvF4a6ijxzBSQsaWpHjNEdcZu7vGsXY+OdD9hw9oiswvt8aeL1Cwvg/igLdoTkcY
-         Sp9+IEklybaVz4Czt34ek9hkBdlsUvXXg1j5+SBziFDqBu3B1YTTa8fNP7gUrkuNo5Cf
-         eeHk+hhcB7gviOPYaf57ewrkwKbIpULlt2LmonW5ofN4jmUUdSMQlFqRPLJbDZngX3kU
-         paSpqw7KP/ug2FYBGeAnkqUFYHRgQT5ND6kRG31EQKG61+zxie/7ZscdEAeYxJDfMxf/
-         UZnw==
-X-Forwarded-Encrypted: i=1; AL+hErHvpsfLLVHOM1LqPgz2Kg8do8N+u4gwg4eIKBE7CFkVMT2ebTlvT715DdcQkHWeipAXpwGYU64=@lists.linux.dev
-X-Gm-Message-State: AB4q+uFZGqn6/IK4FDd2E0SjzEj8Qv0heqkvpHYb/BgrycMeiogLfwEk
-	pKGomiad8NOqjkHCpeEZiW5ahWHWIk7+KiHjOhEbKO/lErtoYSnJOJ5K/4/vnFPmS4y6aLZ8d0S
-	dl6QXlHg=
-X-Gm-Gg: AZFdTZcPJ0Gc16Y59EYvgbKdJIc6GszNEoyE+X7TBKqRyN0oza3kAVNNOVGlThv09aF
-	rvM74KAqgrCT6TPYudibesWCCkpRtE1vCOxnB6hBSNaINubfsUwO4VOtO7hljDpURwZsAF+OKLi
-	aT8o5rZ6xxFfXQPvkpdzVNuNJ8CicFULQ3GJQiYCbDBGOKyex+F5eQuO/zX0+bhawwy3oYoEk2k
-	OUaNd3WBKIqKt7pLRdoL/zW0qc1DAMHzXUKtd9hyBbxmhrcrz90eG8fdlihw2k/vw+dcHsKYvca
-	rp25uknYPXx6uslZG/ty3zXWXZHS+XfnrllvZuyrcwni6Ov7rJo3q5GJ9+Pq4XnE0mbigzRk2A9
-	vbxi16EdoVVikS/w9MYXTWfmotPnof+RXzlPrA1IIzgcXOwAqFbl6cR/ij2olcdd9M4nXdBRK5D
-	ZHYTFId07S0B5M515YqJ63dw1AlrbVpjpjVMAm4T5Mycf35T81kK5cadcJBaBcwRegp/zC/OSei
-	yXSAxKFJ/tTVLOKZW5dEeEOtiqEPgcCTdCcZ7XyaYW1vHa4LiqQ16GCTqzH8itLAzatpqFdvCv8
-	D8HPy/ES/2ySpLvGkdh6pFWtDgzz39ELF2IbBSlCBdWwhZmBc0Gr8PeJICBp8bI=
-X-Received: by 2002:a05:600d:6504:20b0:4bd:84dc:6b3c with SMTP id 5b1f17b1804b1-4bd92d42d53mr27060465e9.27.1797415320527;
-        Wed, 16 Dec 2026 02:02:00 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797415325; x=1798020125;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ql5OfhnNIZQQExU9WaPZqPLfAEC5gNxOF/lTTEpw2wc=;
+        b=YcRnBpUy2JxoqFZ7kMREMiFp4Ia4rVYnk3ykbyyj6HkzRe0GLfHUT5GrXTP1ePPIeI
+         TTQGAL0wdnM0p+mRImRM45F8P1NMnAcbjEiO4baWW5XaBurPy99H/Zqkg7DP0PD2a/Y2
+         88henp0w0Ca2rrjC9PZ+qgDFV6KMOj5Wjitma1u0NH3KoR/3+weHq6mD/AU58CqwBz4K
+         kNdcK+t92HqG1+36zr7oEpGL8pYLtuZzAHdkJjmLrSGUdIoIootNFycKQWBtQGnE/zYY
+         Bi45CsjziuidPkkR/lleDzECbDjO55n2fuuIcm2kNKU05M8JVPcMB6RNpAE/o+ilQVZw
+         UvQg==
+X-Forwarded-Encrypted: i=1; AL+hErGcXzrednLPUmLLzr78L60XUivFl5z+/v22PHLUcSJDnAM6NYOP30w4mPMf3bMuc1YcuYvbKB4=@lists.linux.dev
+X-Gm-Message-State: AB4q+uFBxaso9fpaAtW1aoRLn7d3MbZYjiNx5kvgXlnMyXI6Esl1pT57
+	LqmxS8gysm8Uqm8/k3NCjyxQHQeXic+0cqWPwUf+Z9joVCKSMHypVgWRMXRfWfpW09Y=
+X-Gm-Gg: AZFdTZeAMLBPKOLDW1AGKGW45oyz2QJFK+WLsZT0F+rM6eb4KjlS+/e1lel15ujLb36
+	QuWh625n8xO7m+SETcJ3mXZUfSaArHi66pycPBbuj0BgIrXJcw5ci2rIsvLOpBgxQ+5iHS2Z1ER
+	hwOBBCSziR4myq3iZLpT8SYXFL8Pi4IkHaWd0nYMUzl2eUxW6adW/Pj542PESC8hMNASkg/JTL3
+	mK0syD52bbi2khyUGItQIPW5v/pZ1weETlWjoD/Y0/rDKXkps3tDC5hbCte7/HrR7laFwWLNiRQ
+	934KmP00j6/gD1uR7HIcW2Zvb23QmVgPrFDLJ0HcZ39gIzTetwTxQ8QA8BMr4TUL6/fyAwboQSO
+	xayNrFEf9gNaY3uJdvdcoq5+o3+3WmX1fVRqy8xzxbZTlPHZUfsALTyGxU3VNFfPK4xyzvUT/lp
+	T1OXC+s7AEiD1WN85qkju309RU9wLpSnVF9NB/Dku7MG/jVXqmU4dWucusRJkvJRmBKi1IwlQXt
+	Ao0jE3mvHEga8A2b5YhxgwpJkMuLJ9np5QJnTznR5vx+QQQVAc2a4FJhuACUH6AKk59C/61SPM4
+	4kx7XBu9J6DRNKY8A/gEUc+kTuwC7EGnaPq+y8xSiQ==
+X-Received: by 2002:a05:600c:8b55:b0:4bd:87f3:b2c9 with SMTP id 5b1f17b1804b1-4bd93a096e3mr32778285e9.3.1797415324291;
+        Wed, 16 Dec 2026 02:02:04 -0800 (PST)
 Received: from localhost ([2c0f:3d00:6be:8900:2be5:31ba:2a22:f6a6])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5bf52882sm4597694f8f.32.2026.12.16.02.01.59
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8977c8d4sm178452785e9.4.2026.12.16.02.02.02
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 02:02:00 -0800 (PST)
+        Wed, 16 Dec 2026 02:02:03 -0800 (PST)
 From: Dan Carpenter <dan@pereq.eu>
-Subject: [PATCH v2 0/4] KVM: arm64: vgic-v2: Don't emulate GICV accesses
- for a VM without a vgic
-Date: Wed, 16 Dec 2026 13:01:26 +0300
-Message-Id: <20261216-vgic-v2-proxy-v2-0-2f9b7b54a699@pereq.eu>
+Date: Wed, 16 Dec 2026 13:01:27 +0300
+Subject: [PATCH v2 1/4] KVM: arm64: vgic: Set the GIC addresses to
+ VGIC_ADDR_UNDEF at VM creation
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -94,12 +93,10 @@ List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WOwQ6CMAyGX4X0bA3rVNST72E4wChQD4AbLBDCu
- 7vhyYOn5mv/fvlXcGyFHdyTFSx7cdJ3AeiQgGmLrmGUKjBQShdF6oS+EYOecLD9vGCVkSZtsjA
- VhJ/Bci3z7nvmX3ZT+WIzRklMlIVjLG3RmTaufnXxGEOtuLG3y97Kqyj7V8ArVHitsptRda11e
- n4MbPl95Anybds+47qdNeAAAAA=
-X-Change-ID: 20261214-vgic-v2-proxy-d72323c7d721
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261216-vgic-v2-proxy-v2-1-2f9b7b54a699@pereq.eu>
+References: <20261216-vgic-v2-proxy-v2-0-2f9b7b54a699@pereq.eu>
+In-Reply-To: <20261216-vgic-v2-proxy-v2-0-2f9b7b54a699@pereq.eu>
 To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, 
  Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
  Steffen Eiden <seiden@linux.ibm.com>, 
@@ -113,56 +110,73 @@ Cc: Karthik Bhargavan <karthik@pereq.eu>,
  Dan Carpenter <dan@pereq.eu>, stable@vger.kernel.org
 X-Mailer: b4 0.16.0
 
-The vgic-v2-cpuif-proxy code was emulating a VGIC that didn't exist.
+Currently, the vgic base addresses are only set to VGIC_ADDR_UNDEF in
+kvm_vgic_create().  So, in a VM without an in-kernel vgic the
+->vgic_cpu_base address stays at zero which is a valid address.  QEMU
+puts its flash starting at address zero.
 
-In my first version, I fixed this by checking that the gicv_model was v2.
-However, the more complete fix is to set the gicv base addresses to
-VGIC_UNDEF_ADDR earlier (instead of leaving them as zero).  That way
-they aren't a valid address when we don't have a GICV.
+To trigger this bug, set up a GICv2 host whose GICV region isn't page
+aligned.  For example, a 64K-page host booted with ACPI.  This host will
+print this at boot:
 
-I'm still sending the original patch as patch 2, because it's the right
-thing to do, but the real fix is in patch 1.
+   kvm [1]: GICV region size/alignment is unsafe, using trapping (reduced performance)
 
-I also added two bonus fixes (patches 2 and 3) for the vgic-v2 proxy.  I
-was planning to send them later, but I realized that if I didn't send
-them now then Sashiko was going to find the bugs and complain at me.
+Then, boot a VM without a vgic such as QEMU with "kernel-irqchip=off".
 
----
-Changes in v2:
-- Add new patches 1, 3 and 4.
-- Link to v1: https://patch.msgid.link/20261214-vgic-v2-proxy-v1-1-8d79c1ff3305@pereq.eu
+Here is where the second half comes into play.  The
+__vgic_v2_perform_cpuif_access() function checks:
 
-To: Marc Zyngier <maz@kernel.org>
-To: Oliver Upton <oupton@kernel.org>
-To: Fuad Tabba <fuad.tabba@linux.dev>
-To: Joey Gouly <joey.gouly@arm.com>
-To: Steffen Eiden <seiden@linux.ibm.com>
-To: Suzuki K Poulose <suzuki.poulose@arm.com>
-To: Zenghui Yu <yuzenghui@huawei.com>
-To: Catalin Marinas <catalin.marinas@arm.com>
-To: Will Deacon <will@kernel.org>
-To: Mark Rutland <mark.rutland@arm.com>
-Cc: Karthik Bhargavan <karthik@pereq.eu>
-Cc: Clément Blaudeau <clement@cryspen.com>
-Cc: linux-arm-kernel@lists.infradead.org
-Cc: kvmarm@lists.linux.dev
+arch/arm64/kvm/hyp/vgic-v2-cpuif-proxy.c
+    49          /* If not for GICV, move on */
+    50          if (fault_ipa <  vgic->vgic_cpu_base ||
+    51              fault_ipa >= (vgic->vgic_cpu_base + KVM_VGIC_V2_CPU_SIZE))
+    52                  return 0;
+
+The ->vgic_cpu_base is zero and KVM_VGIC_V2_CPU_SIZE is 8k.  (Although
+the second page can't be accessed).  So the vgic-v2-cpuif-proxy will
+try to emulate 32-bit reads and writes to the first 4k.  These accesses
+should go to QEMU's flash but will instead go to the host's GICV.
+(Instruction fetches work so the firmware can still execute from that
+page, only reads and writes are affected.)
+
+Reading from the host's GICV is a small information leak.  It exposes
+the GICV state left by the previous VM to run on that CPU.
+
+Fix this by setting dist->vgic_dist_base and dist->vgic_cpu_base to
+VGIC_ADDR_UNDEF in kvm_vgic_early_init().  This ensures that the
+"if (fault_ipa < vgic->vgic_cpu_base)" test in
+__vgic_v2_perform_cpuif_access() returns early.
+
+Fixes: bf8feb39642b ("arm64: KVM: vgic-v2: Add GICV access from HYP")
+Cc: stable@vger.kernel.org
 Signed-off-by: Dan Carpenter <dan@pereq.eu>
-
 ---
-Dan Carpenter (4):
-      KVM: arm64: vgic: Set the GIC addresses to VGIC_ADDR_UNDEF at VM creation
-      KVM: arm64: vgic-v2: Check VGIC model in __vgic_v2_perform_cpuif_access()
-      KVM: arm64: vgic-v2: Fix __is_be() for EL0 accesses
-      KVM: arm64: vgic-v2: Sign extend GICV reads done with LDRSW
+v2: New patch.
 
- arch/arm64/kvm/hyp/vgic-v2-cpuif-proxy.c | 13 +++++++++++--
- arch/arm64/kvm/vgic/vgic-init.c          |  2 ++
- 2 files changed, 13 insertions(+), 2 deletions(-)
+Sashiko complained that ->vgic_cpu_base shares a union with the GICv3
+rd_regions list, but that's fine.  It's a list head and it needs to
+be initialized before it can be used.  Whether it's set to zero at the
+start or all ones, doesn't make a difference.  The INIT_LIST_HEAD()
+happens in kvm_vgic_create() for a GICv3 vgic and nothing uses it before
+that.
 ---
-base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
-change-id: 20261214-vgic-v2-proxy-d72323c7d721
+ arch/arm64/kvm/vgic/vgic-init.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Best regards,
---  
-Dan Carpenter <dan@pereq.eu>
+diff --git a/arch/arm64/kvm/vgic/vgic-init.c b/arch/arm64/kvm/vgic/vgic-init.c
+index 7050e274b742..85b9347b44ff 100644
+--- a/arch/arm64/kvm/vgic/vgic-init.c
++++ b/arch/arm64/kvm/vgic/vgic-init.c
+@@ -54,6 +54,8 @@ void kvm_vgic_early_init(struct kvm *kvm)
+ 	struct vgic_dist *dist = &kvm->arch.vgic;
+ 
+ 	xa_init_flags(&dist->lpi_xa, XA_FLAGS_LOCK_IRQ);
++	dist->vgic_dist_base = VGIC_ADDR_UNDEF;
++	dist->vgic_cpu_base = VGIC_ADDR_UNDEF;
+ }
+ 
+ /* CREATION */
+
+-- 
+2.53.0
 
