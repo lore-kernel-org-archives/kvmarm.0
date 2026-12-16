@@ -1,118 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797457468;
-	b=oUutxb6KcvNZxOLTfJ94GiwxOFMFrTSffI+SNmTfpe60qwavHhQnSr24lVv+dc7jIc2N
-	 rslgR7a+1JI7mYeVIIcsjHMOzb/wA0+ExvFBxHjYsZPdL4GJ6l9jpPeQ7l7dZNZmCFwbi
-	 V4Gsyj2qWHH+Oxo+hy/Q7xv/ws1wPPVIk8pAYcptAW/jQWLHnPdiHpYDCBTNKM3D8bc8S
-	 xad8f8AyDL6kl7nQ86JZDrx/fgW9AxrTAipjue2RnHZp5zsCOOZAnTjcGtWPSlfGdxOZs
-	 onqXxOEdG7sKHH5wby5v1+k83dN2icr0MAYhj/gEJhHVY02Om/O8zU/tyLjptye63Bw==
+	t=1797458871;
+	b=1SLs+VESr/NrTHwv5xrV2AL0iwOJ7J9uSsXdDp/6VY14IXpZ+LGFs3cNZblPPMUA8d1B
+	 4ECZBusFtgGGcFlPgmN3ZDQdw8tvFr1fyQjo+9bqKK9BMCQaXWv8DW0gLwEMNXpA4R0rw
+	 E/d5YHlAWbB/4ojNTwurCLAti68TrB3JzFAbWk0dyaSha5BbkecgLT3pwV8OLC/zo+uLS
+	 RP+kc2W1oMoNyJoLHJAf/ethxmYX8IoskPa1Bqvq9n8/Bgl+eoxdhLnQ5TwzwWJil3e33
+	 vOL00pr82ct9C7m9cQOHNzCxFA7g6V4XN+Qc64lZJqkUEm8eIky6pCvV37dj/vj97fA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797457468;
-	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:
-	 X-SA-Exim-Mail-From:X-SA-Exim-Scanned;
-	bh=3zHipBPKF589T6u1nUkSrZayG9+q/WrJ9RtcMnMhuxg=;
-	b=DQQj1YA1QZXF0KIoyQyBwXpbrCqNFJKHrh6rw0NmDt3hKA+uMDgdMtwgis9Kg3acDa3O
-	 bgkXdmx8l0bXJni9r7qcdVJwjentwD91V2QRb1pm+q5XUF36T/3uBt33ZifX3tOjGc8RI
-	 u+1gzwKy7Z+xuBOWjCY35F+oLTtGv8CxSsTqhjt5yLZw3bnBTP2YwxGnNLvcNFHZlIFtI
-	 U5EVIdAoJnlnpkoLGB3PawnxjObpE++bKjwUGUmlHXaps82ivXWEKO6ODHbI0a3xTIZXO
-	 fmKDn+LBA2bL7WvKKagDXg6a0EV/334xPkSgoOrvzBC3ITb9K8O5zvvBcHMB/FxzTrQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797458871;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=UNbgyYFNdj5jgPTrgEv5iHldVPxHCTbQVR2DdNiyOiw=;
+	b=bZbibaJXQARe0pnSJNFZ97ZqwP4le3es4wADH9JRD4zDDEF9tehAdJ+yS+dh3BYxcU/s
+	 U9pU1/ImeGPDsyYmS8D0wP460A5nEcx3A0PBPHR6iX8NxcyQM9NTGFr+GnHVSDUdXNzaS
+	 VCKbPvTvjd3G26uV0GveUKARWiwP5RtxQrwkTplfNW2/AEQPPy65VWYYHf2insjclpBIb
+	 WcldGCD+G/OeSG+ON4rymLhKJcyR2EmDyRrWwe6TBOLPTMoVyFJX766TuLNORX5I6jMQu
+	 rktzKbFsNIwE0RT4nktt9jUn1DW2RDdmCm8bxpl9i+CsRRyVi+rqhyjz8lp7orzFTbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oFGPZmn9;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D3BF606A68C;
-	Wed, 16 Dec 2026 21:44:28 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=QBX5Bd+b;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 85B7E606A32D;
+	Wed, 16 Dec 2026 22:07:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85B7E606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oFGPZmn9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED84A1F00936;
-	Wed, 16 Dec 2026 21:44:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797457468;
-	bh=3zHipBPKF589T6u1nUkSrZayG9+q/WrJ9RtcMnMhuxg=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=oFGPZmn94yXcaZNVumGDYSWF9D0GGhxEtPfM/csP3BqqYTNhguzXKWvRkIllkh2X5
-	 QXhL0oWN4HaLEj2GDiasNrrUwObTuFjbrI6q83TGBpJSEKWJiL2Zbxaj6GDlY7IbNM
-	 tNXXlt4FoVdoBVRLCo5wd0m0yUBcoE7u/l7yhvfwO7Z/+et2+vJI2ypbYHxVqA7QQL
-	 oAI+3q+D6kP33O+XDe9TtsNTolI5FsakHu3YCe8MLyr+sJmbJWGNmIY02Q5aDo8Rkf
-	 JLXKDoJ+RN0rW667SRbOl/XKyWbFKVhAbukxOTWd2bDQH+DJKtE+qh4EvLHc6ni+Oo
-	 1u2bHPEE74L5g==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=lobster-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xdwnR-0000000CLis-1u9d;
-	Wed, 16 Dec 2026 21:44:25 +0000
-Date: Wed, 16 Dec 2026 21:48:21 +0000
-Message-ID: <874iccoq1m.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Dmytro Maluka <dmaluka@chromium.org>
-Cc: Paolo Bonzini <pbonzini@redhat.com>,
-	Amit Machhiwal <amachhiw@linux.ibm.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Colton Lewis <coltonlewis@google.com>,
-	Eric Auger <eauger@redhat.com>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Gautam Menghani <gautam@linux.ibm.com>,
-	Gavin Shan <gshan@redhat.com>,
-	Gokul K <gokul02k@gmail.com>,
-	Hemanth Selam <hemanth.selam@gmail.com>,
-	Hiroyuki Katsura <hk590@cam.ac.uk>,
-	Itaru Kitayama <itaru.kitayama@fujitsu.com>,
-	Jack Thomson <jackabt@amazon.com>,
-	Jiaqi Yan <jiaqiyan@google.com>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
-	Jonathan Davies <jonathan.davies@nutanix.com>,
-	Karl Mehltretter <kmehltretter@gmail.com>,
-	Leonardo Bras <leo.bras@arm.com>,
-	Like Xu <likexu@tencent.com>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Mark Brown <broonie@kernel.org>,
-	Nina Schoetterl-Glausch <nsg@linux.ibm.com>,
-	Oliver Upton <oupton@kernel.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Sascha Bischoff <sascha.bischoff@arm.com>,
-	Sean Christopherson <seanjc@google.com>,
-	Sebastian Ene <sebastianene@google.com>,
-	Sebastian Ott <sebott@redhat.com>,
-	Shen Yongchao <grayhat@foxmail.com>,
-	Shuai Xue <xueshuai@linux.alibaba.com>,
-	Stefan Teodorescu <fane@google.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Steven Price <steven.price@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Tharit Tangkijwanichakul <tharitt97@gmail.com>,
-	Vincent Donnefort <vdonnefort@google.com>,
-	Wang Han <wanghan@linux.alibaba.com>,
-	Wei-Lin Chang <weilin.chang@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Yuan Yao <yaoyuan@linux.alibaba.com>,
-	Zenghui Yu <zenghui.yu@linux.dev>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	kvmarm@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	kvm@vger.kernel.org,
-	Chuanxiao Dong <chuanxiao.dong@intel.com>,
-	Grzegorz Jaszczyk <jaszczyk@chromium.org>,
-	Vineeth Pillai <vineeth@bitbyteword.org>,
-	Aashish Sharma <aashish@aashishsharma.net>
-Subject: Re: [GIT PULL] KVM/arm64 updates for Linux 7.4
-In-Reply-To: <ayLFJ7nnvZYeYCsR@google.com>
-References: <20261014162126.964330-1-maz@kernel.org>
-	<CABgObfYVHtFGopM=vCY2vt2N-CON=_5BN4YFiZknwvyrgP5mfw@mail.gmail.com>
-	<86qzhs1ay2.wl-maz@kernel.org>
-	<CABgObfbkbEY_MuD7Y=Y1GYSrHjp=nKfE8-Vy+QHqKMyCVurJ9Q@mail.gmail.com>
-	<86pkxc1acv.wl-maz@kernel.org>
-	<ayLFJ7nnvZYeYCsR@google.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=QBX5Bd+b
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 029301476;
+	Wed, 16 Dec 2026 14:07:47 -0800 (PST)
+Received: from [10.57.34.6] (unknown [10.57.34.6])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 482943F628;
+	Wed, 16 Dec 2026 14:07:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797458869; bh=YXb5dN8JU6aBKPt2CBCwJWX2esJ7IRPUYkmPGlLI/ZQ=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=QBX5Bd+bvJFCmhlqH88v4+yjoWorFw03zNZoxSVikKOkZmjl14pYbyc8KxNxFEPXj
+	 EAEUS5lwpy1DJxAYu4xGB7h0qxZCMQYXxwHER+rETUC9PpqlE/IcNvyW15sUhmGSwq
+	 Rr7j43n6296N6R9mSJ4iNrgnNLoQio9Fr0Awry6c=
+Message-ID: <8a8db10c-38e5-4b0b-9f73-7546b7d08fd7@arm.com>
+Date: Wed, 16 Dec 2026 22:07:44 +0000
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -121,75 +52,68 @@ List-Subscribe: <mailto:kvmarm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: dmaluka@chromium.org, pbonzini@redhat.com, amachhiw@linux.ibm.com, catalin.marinas@arm.com, coltonlewis@google.com, eauger@redhat.com, fuad.tabba@linux.dev, gautam@linux.ibm.com, gshan@redhat.com, gokul02k@gmail.com, hemanth.selam@gmail.com, hk590@cam.ac.uk, itaru.kitayama@fujitsu.com, jackabt@amazon.com, jiaqiyan@google.com, joey.gouly@arm.com, jonathan.cameron@oss.qualcomm.com, jonathan.davies@nutanix.com, kmehltretter@gmail.com, leo.bras@arm.com, likexu@tencent.com, ljs@kernel.org, broonie@kernel.org, nsg@linux.ibm.com, oupton@kernel.org, rdunlap@infradead.org, sascha.bischoff@arm.com, seanjc@google.com, sebastianene@google.com, sebott@redhat.com, grayhat@foxmail.com, xueshuai@linux.alibaba.com, fane@google.com, seiden@linux.ibm.com, steven.price@arm.com, rostedt@goodmis.org, suzuki.poulose@arm.com, tharitt97@gmail.com, vdonnefort@google.com, wanghan@linux.alibaba.com, weilin.chang@arm.com, will@kernel.org, yaoyuan@linux.alibaba.com, zenghui.yu@linux.dev, yuzeng
- hui@huawei.com, kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org, kvm@vger.kernel.org, chuanxiao.dong@intel.com, jaszczyk@chromium.org, vineeth@bitbyteword.org, aashish@aashishsharma.net
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 01/12] KVM: arm64: Reject stage-2 access flag faults
+ for protected VMs
+Content-Language: en-GB
+To: Steven Price <steven.price@arm.com>, kvm@vger.kernel.org,
+ kvmarm@lists.linux.dev
+Cc: Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>,
+ Will Deacon <will@kernel.org>, James Morse <james.morse@arm.com>,
+ Oliver Upton <oliver.upton@linux.dev>, Zenghui Yu <yuzenghui@huawei.com>,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ Joey Gouly <joey.gouly@arm.com>, Alexandru Elisei
+ <alexandru.elisei@arm.com>, Christoffer Dall <christoffer.dall@arm.com>,
+ Fuad Tabba <tabba@google.com>, linux-coco@lists.linux.dev,
+ Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
+ Gavin Shan <gshan@redhat.com>, Shanker Donthineni <sdonthineni@nvidia.com>,
+ Alper Gun <alpergun@google.com>, "Aneesh Kumar K . V"
+ <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>,
+ Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com,
+ Lorenzo Pieralisi <lpieralisi@kernel.org>,
+ Kohei Enju <enju.kohei@fujitsu.com>
+References: <20261216161749.161009-1-steven.price@arm.com>
+ <20261216161749.161009-2-steven.price@arm.com>
+From: Suzuki K Poulose <suzuki.poulose@arm.com>
+In-Reply-To: <20261216161749.161009-2-steven.price@arm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Wed, 16 Dec 2026 17:06:47 +0000,
-Dmytro Maluka <dmaluka@chromium.org> wrote:
->=20
-> On Wed, Oct 14, 2026 at 06:05:20PM +0100, Marc Zyngier wrote:
-> > On Wed, 14 Oct 2026 17:56:40 +0100,
-> > Paolo Bonzini <pbonzini@redhat.com> wrote:
-> > >=20
-> > > On Wed, Oct 14, 2026 at 6:52=E2=80=AFPM Marc Zyngier <maz@kernel.org>=
- wrote:
-> > > >
-> > > > On Wed, 14 Oct 2026 17:30:50 +0100,
-> > > > Looks pretty good to me:
-> > >=20
-> > > Good, applied (I idly wonder what the x86 maintainers would think of
-> > > KVM growing a memory allocator...).
-> >=20
-> > If x86 ever grows something like pKVM, I have no doubt that this will
-> > be a requirement, just like the whole caretaker thingy will eventually
-> > grow into a full-blown hypervisor.
-> >=20
-> > Bloat knows no boundary!
->=20
-> FWIW in our out-of-tree pKVM/x86 implementation we are not using an
-> allocator like this. We keep using the "legacy" method that arm64 used
-> to use, i.e. the host allocates contiguous page-aligned memory for
-> hypervisor's structures and donates them in-band in hypercalls. For x86
-> use cases (i.e. without TrustZone in the picture, etc) that seems to
-> work well enough so far.
+On 16/12/2026 16:17, Steven Price wrote:
+> Protected VMs do not use stage-2 access flags. Reject an unexpected
+> access flag fault before calling handle_access_fault(), which cannot
+> make the mapping young for pKVM and would otherwise report the fault as
+> handled.
+> 
+> This applies to both pKVM and CCA realms, so establish the common
+> behavior before introducing realm stage-2 MMU operations.
+> 
+> Signed-off-by: Steven Price <steven.price@arm.com>
 
-If you don't need it, that's absolutely fine. pKVM/arm64 has the need,
-and what it needs it gets. It is that simple.
+Reviewed-by: Suzuki K Poulose <suzuki.poulose@arm.com>
 
-> And we couldn't really use this arm64's allocator as is. Dynamically
-> mapping and unmapping hypervisor VAs to arbitrary PAs requires flushing
-> TLB for hyp stage-1 for all CPUs immediately upon an unmap, which we
-> can't just do, since on x86 (at least on Intel) flushing a remote CPU's
-> TLB requires sending an IPI to that CPU (or any other way to interrupt
-> it), while interrupts are disabled in the hypervisor.
 
-Sorry, but I can't bring myself to care about lesser architectures ;-)
+> ---
+> New patch for v8
+> ---
+>   arch/arm64/kvm/mmu.c | 5 +++++
+>   1 file changed, 5 insertions(+)
+> 
+> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
+> index 1db10d8d6db7..0607ee9dc5d2 100644
+> --- a/arch/arm64/kvm/mmu.c
+> +++ b/arch/arm64/kvm/mmu.c
+> @@ -2562,6 +2562,11 @@ int kvm_handle_guest_abort(struct kvm_vcpu *vcpu)
+>   	VM_BUG_ON(ipa >= kvm_phys_size(mmu));
+>   
+>   	if (esr_fsc_is_access_flag_fault(esr)) {
+> +		/* Protected VMs have no stage-2 access flags. */
+> +		if (WARN_ON_ONCE(kvm_vm_is_protected(kvm))) {
+> +			ret = -EFAULT;
+> +			goto out_unlock;
+> +		}
+>   		handle_access_fault(vcpu, fault_ipa);
+>   		ret = 1;
+>   		goto out_unlock;
 
->=20
-> So we have to avoid modifying any hyp stage-1 mappings at runtime (we
-> can remove and re-add mappings, but not change them), in particular to
-> avoid re-mapping a VA to a different PA. That might seem quite
-> restrictive, but, well, pKVM is supposed to be a small simple
-> specialized hypervisor.
-
-No. pKVM is supposed to be a *useful* hypervisor, and not a limited
-toy. It is expected to be strictly equivalent to the "full fat" KVM,
-only with added CoCo guarantees. Every aspect of it that is not in
-line with KVM is a bug that will eventually have to be fixed.
-
-Maybe pKVM/x86 will one day be a thing (sorry, out of tree doesn't
-count) and be more restricted in what it does, but as I said above, I
-don't feel that I need to care about that.
-
-Thanks,
-
-	M.
-
---=20
-Jazz isn't dead. It just smells funny.
