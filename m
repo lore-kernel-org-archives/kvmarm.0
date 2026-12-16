@@ -1,69 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797448280;
-	b=T1lHi4gShi5IVL9qrLmr7guPmFtRDtgZWyshxo2DPZflvT7zvclWO3GYAxGoGtsATnoT
-	 oL8q7cp9igjVXWh5FQinaqOlIn5SMuN/gK+MIYPAutnXl+fA68xPTfumEvumnRffJr5j+
-	 7CmrmPNvJtfyMucKiBfA85c5izmM5f/Qwgn2f4C8ge89O/cV9jNRHnLLg7vgPvlGLgl34
-	 AeQFiQkPYoGqQgomti3+eC1UaJqut31ZIt2tA7ZWfSOW2JfvHj4RV8ty6Cs3iHlkvI73J
-	 F84pLWxZg9OFSeDSb9Dm3xblLnWdCw6TOvvNO0vHxvATJPyQXmoHIt8H96VF/JXFAcw==
+	t=1797449060;
+	b=t2xp5k1tFMFFUA68lY2R8eN5t+HIO2ynyVkXgpSQy9+rl6lf2lw3FdifmsiV2ChRFv3s
+	 SExMpQmJsx3/dMCqdtGfm+rcyO87asyrBtmZtjr4Z258IN+ABeSaIHUNDWdGQijWnawTm
+	 yVUj0F8GNg/8pPQps8j8nJvAMvjgGumRIAPV3deEeE6naWiPS9sW9/GvKjHYD/r1LOAb2
+	 7X8Tdnble0YzQi6f+TgQ8Z26VUa5iIG0HeLS8VdU3ft8PdIc2vwCIKqDsKPFVgD01N040
+	 aOGAEyxTjVtG+ONdxMXPWVfwvDLjA2hm7sfOgfyDSbIpGoZMe3lsoGU/veB9WJyRjEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797448280;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Xb/W7OoiEj8Xtwcm3mFJz/kzepCs5uE6eEEOETqgLiE=;
-	b=t4FiSPFvEz5Hp92q5cvR+yhpNUByt5D1z5p1UwrN4sCpDt96HvNuUIVf39IbkiA6s5d8
-	 aUm+Lfahurie56F5UgX+inKYkGh09kyMW7x4alK5cuV9q6U7y5bGNl/U+wHj4wene/mUa
-	 5whqJLp6ZC7Qv3JsVCeH5cPA5luoJVD3tKiZ4Wf/dshjadwZYQOJJcKVNWO03SWqKzvFy
-	 44hgVnzLSGQzx23r++EwRt4h0O4CqcNU0t54WDCvFNDZQzBIxooxcXZ3wjrjux23LvmeT
-	 y3ZiJuHpJqLC1FtPvO+HG4kFD+MFJvqz7igQUXXUfThHL7Ep4W8fUpwm4g5WBewuWBA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797449060;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=vfI1/tTM2P81Tzt1+tYNbBkF4zL1EOZ/ppE3RxT+0ZQ=;
+	b=IFP+Tb6QCtLqgu6yVLZiSPhuihWvetor0qf21BbgYAPglzXwFfPXSFQKevQJCBGERJ1e
+	 fSxw+CzIjA70pysg7SnNNQe0L4Z2pDkYOslM/ZRt8EbpGC7zVYq/LXQykEZtQo+oUKo2X
+	 Wlos/dNZ5eB8xVI3bhjRklhqXKCZxOK517GEjoEn9FfPurffm1HVezRtd6VcxXlkek9B/
+	 rsuIsLlR4LOp/IGbjF54Jha3e0Klof5/Dx1OvTAW0eHQaXarJQc7Y/l6i3GiA+sBTOkRe
+	 sma84cAZQLHCQP29WglBRJKyVYKue2ypTYxvVWJ62t2dRDnvvpdvUlNrXEk4v7+haGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dd6tvqBZ;
-	arc=none smtp.remote-ip=192.198.163.10
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33FBB606A31D;
-	Wed, 16 Dec 2026 19:11:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33FBB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=nv7cUPHL;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 18ACC606A320
+	for <kvmarm@lists.linux.dev>; Wed, 16 Dec 2026 19:24:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18ACC606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dd6tvqBZ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797448281; x=1828984281;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=Xb/W7OoiEj8Xtwcm3mFJz/kzepCs5uE6eEEOETqgLiE=;
-  b=dd6tvqBZM/yag/z4V3CB29SUNJaK84JjaDCU6ll3twROp5oM6bzqnOKM
-   cGquy6uBp6MN0XBGAd5i2D6HOBISpYr/bwgCWc2Y7cqhzWe7TbJmTcewH
-   O8DZjBqk2iUWRIOTEa/FuL0O1t0LEDQyKdLtAFKrKGtd0/kHjHomPiKsA
-   ZoDqW1L9iyEqct+EUCjfqhEFgbFTxrPZya/nhqnBJ78tjosuGRaSV371D
-   CIM0dS+orB2NI8WtPzv/sd281IpXC8UYQTCm1BSaPl8Qe/HrUwGpAiT0+
-   //dqIPRLmLMLtKTlmsDmcpMJCJ2oT47caM8TjC2pKgf+M3fehtGII3zv0
-   w==;
-X-CSE-ConnectionGUID: /G0flZImQ0S7D1XIWbFcdw==
-X-CSE-MsgGUID: aNRIs41ZQ2GI2ZoZEzw35g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6438156"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6438156"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 11:11:20 -0800
-X-CSE-ConnectionGUID: zaG2MQkAQzmprKpCQAZP5w==
-X-CSE-MsgGUID: WgmFVn8VTAeMhN2tFNLMvg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17360757"
-Received: from gmitchel-mobl2.amr.corp.intel.com (HELO [10.125.110.75]) ([10.125.110.75])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 11:11:18 -0800
-Message-ID: <84a73278-1e56-40cd-8351-fb9db245778e@intel.com>
-Date: Wed, 16 Dec 2026 11:11:15 -0800
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=nv7cUPHL
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id F3E76143D;
+	Wed, 16 Dec 2026 11:24:15 -0800 (PST)
+Received: from arm.com (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 80DDE3F632;
+	Wed, 16 Dec 2026 11:24:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797449058; bh=AP8Md0fYKdzJwZjM5J0qntLNPqIyejdqLpeW6QIXT/I=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=nv7cUPHLibV4jpclWQIqPZU9BleBPefBb4ReDTMw9YKH1ifddze/I/Kmj0XOne0rq
+	 r3b7z5BS3bTZ/96+x4F4DUIVFBaiQ2c7kj7Pj+DbIq20uBs8KxjCMpcmlTTwUzapMz
+	 cz8I1s1kXdHvw7NBxt+elSAwZx8K+CFzijG9qCyQ=
+Date: Wed, 16 Dec 2026 19:24:12 +0000
+From: Catalin Marinas <catalin.marinas@arm.com>
+To: Tomohiro Misono <misono.tomohiro@fujitsu.com>
+Cc: Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, Marc Zyngier <maz@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
+	Oliver Upton <oupton@kernel.org>, Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Vladimir Murzin <vladimir.murzin@arm.com>,
+	Kohei Enju <enju.kohei@fujitsu.com>,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-perf-users@vger.kernel.org,
+	kvmarm@lists.linux.dev
+Subject: Re: [PATCH v4 5/5] arm64: Add workaround to replace WFE with NOP for
+ FUJITSU-MONAKA Erratum E#030004
+Message-ID: <ayLlXOXFdRqzCBUG@arm.com>
+References: <20261127-monaka-fix-for-upstream-v4-0-3395c415bbe4@fujitsu.com>
+ <20261127-monaka-fix-for-upstream-v4-5-3395c415bbe4@fujitsu.com>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -73,98 +74,42 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
- decryption transitions
-To: Jason Gunthorpe <jgg@nvidia.com>
-Cc: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
- Borislav Petkov <bp@alien8.de>, Catalin Marinas <catalin.marinas@arm.com>,
- linux-coco@lists.linux.dev, Andrew Morton <akpm@linux-foundation.org>,
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
- Joerg Roedel <joro@8bytes.org>, Marc Zyngier <maz@kernel.org>,
- Marek Szyprowski <m.szyprowski@samsung.com>,
- Robin Murphy <robin.murphy@arm.com>, Steven Price <steven.price@arm.com>,
- Sumit Semwal <sumit.semwal@linaro.org>,
- Suzuki K Poulose <suzuki.poulose@arm.com>, Will Deacon <will@kernel.org>,
- "T.J. Mercier" <tjmercier@google.com>,
- Madhavan Srinivasan <maddy@linux.ibm.com>, Heiko Carstens
- <hca@linux.ibm.com>, Christian Borntraeger <borntraeger@linux.ibm.com>,
- Sven Schnelle <svens@linux.ibm.com>,
- Dave Hansen <dave.hansen@linux.intel.com>, Kiryl Shutsemau <kas@kernel.org>,
- Rick Edgecombe <rick.p.edgecombe@intel.com>,
- Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
- Ingo Molnar <mingo@redhat.com>, Haiyang Zhang <haiyangz@microsoft.com>,
- Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
- Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
- Alexander Gordeev <agordeev@linux.ibm.com>,
- Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
- Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
- dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
- linaro-mm-sig@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
- linux-media@vger.kernel.org, linux-mm@kvack.org, kvmarm@lists.linux.dev,
- patches@lists.linux.dev
-References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
- <20261216053807.127524-10-aneesh.kumar@kernel.org>
- <20261216071955.GBayI7m4XXa4-E-SsL@fat_crate.local>
- <yq5aecbhk4hk.fsf@kernel.org>
- <c099624c-0337-49fe-8cff-efecb3d03f58@intel.com>
- <20261216185959.GB4979@nvidia.com>
-From: Dave Hansen <dave.hansen@intel.com>
-Content-Language: en-US
-Autocrypt: addr=dave.hansen@intel.com; keydata=
- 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
-In-Reply-To: <20261216185959.GB4979@nvidia.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261127-monaka-fix-for-upstream-v4-5-3395c415bbe4@fujitsu.com>
 
-On 12/16/26 10:59, Jason Gunthorpe wrote:
->> Aneesh, something is wrong here. I think it's because this series is too
->> big and trying to do too many things at once. It's at v12 and on its way
->> to v120.
-> I think you should try to implement an allocator API and come with
-> *simple* conversions in one series to consume it. It can be
-> ineffecient with extra memzeroing.
+On Fri, Nov 27, 2026 at 02:36:34PM +0900, Tomohiro Misono wrote:
+> This option adds a workaround for FUJITSU-MONAKA erratum E#030004.
+> 
+> On affected CPUs, if a wake-up event generated by clearing the
+> global exclusive monitor or by a SEV instruction arrives in the
+> same cycle as a WFE instruction commits, the CPU may fail to
+> advance the program counter and re-execute the same WFE
+> instruction. If no further wake-up event occurs, the CPU may
+> remain waiting indefinitely (for example, in spinlock code).
+> This may cause a system hang before the generic timer event stream
+> is enabled. WFI, WFIT, and WFET instructions are not affected.
+> 
+> After the event stream is enabled (shortly after the secondary CPU
+> bring-up), event stream could wake up affected cores.
+> However, in order to prevent the condition during secondary CPU
+> bring-up, the workaround replaces all WFE instructions in host kernel
+> code with NOP using the boot alternative framework before the secondary
+> CPU bring-up on the MONAKA CPU.
 
-I just want to double down on this point. I'm a million percent in
-agreement with Jason on this.
+Are there power implications with this change or you don't care for such
+deployment? All waiters become busy polling.
+
+The event stream is currently only enabled from a core_initcall(), after
+smp_init(), so it doesn't cover secondary CPU bring-up. An alternative
+may be to enable the event stream in .cpu_enable() for this erratum. At
+a quick look, we don't have any locks on this path before the
+secondaries reach it. For the primary CPU, we don't care anyway since
+there's no contention to trigger the WFE. We also need to avoid clearing
+the event stream in arch_counter_set_user_access().
+
+Anyway, not saying it is simpler/better, just wondering whether it has
+been considered as an alternative to NOPs.
+
+-- 
+Catalin
