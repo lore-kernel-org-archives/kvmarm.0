@@ -1,57 +1,173 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797405943;
-	b=rCE+Sf4fte7mI/rBF1p+7J7sf3+rup0yCSm2dPLFuQXeiPd7jxvLUCOBgBQ80PUx5Eqj
-	 YRqyV01jUcmPR6nwUSPtqAD+4qt3pL/8+pfx2IKibOHq0YhwOzU4b+zrN1CfyH1fzZlXO
-	 fmCpkU48i82bBO2P4QGk299ukvyycIyx0KXQ7Q8hXsmRewfGI3huY+a0HUIKkbn6pM6KG
-	 8B92Oe9SBUMOW8n5yv6p8NmmjSk6YUrXSltIfkMMXSI7peIjrH1N9b2S5AjVUpooVlI25
-	 m/yWas7CX5PCMiaxg5SJp6esyFkXMcMY9o0YSPvTNkkvET6Jk4u9mr/zTkFbjsYimEg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797405943;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=2Wvt/DzA8R6v/nwqXk2rYa9j1s4BClE2HD8vE0Jlorg=;
-	b=ZfknBkXG0a1J7nsHrHqWS4ADruu6+bFit5W+jP7VZDQYCiq+bl4N7/yL1sCdfs7Eb1b4
-	 fWVpVLDciyI7SRMAneZIPBCWSK+4jAxVAOajATPuSegf9GkcsOWxB91HRIe0xC6zDhpSc
-	 ar0PkOH3euRgxUZf6jNHe0nCD3G6C2lkO3peHA0E5v1cEyvh6RmzV/f84MELVyCJEMcXM
-	 nKan/FgHA5mu9n6vMKBIlPzJHAngYClMFOb/sRfRbs1XdxJZLpPB2mYX8d2ceAWX8b7AI
-	 9MuhDzoc7vo841+Z1VPZ0+EVIR5flUXYOAf5b8Jzy6ItaKna4o6TrqWOG6rlcv9hOpQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BigAwuwg;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=2 smtp.remote-ip=52.101.72.45
+ARC-Seal: i=3; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797406136;
+	b=T7wgsmo+79DWpBfABHxqa8HNOegOS/EOI+xcyZGPjXzmjVI62trYL1inp8Wl31+vWuEi
+	 M1pYfbrxZPWnEerKSMs9ZEKjK4CvQflu+tWFrpc4DnEwcX0tUdbeDL1hcVcNXWazFCLE/
+	 XbJ96Mp1eyDDcVT8x3KhkikfpiNs8WFb/x2rzvxaFYJEbdaTI3zZk3BqUrKGqjMeBUAnT
+	 wuZ/mUqxWaw59fKJmQba/k8QS3Re8Z1XjAbsKqJv8vLJeswNgL4TzfhZwEpnTw6DrYFT6
+	 jmSfoKvDt+TG9FNFFrartCABAhQbzy08IBeJ6MaX0i1ci4kwj+LzPeR9FW4EHN8A8xw==
+ARC-Message-Signature: i=3; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797406136;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:
+	 DKIM-Signature:Received:Received:From:To:CC:Subject:Thread-Topic:
+	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 Authentication-Results-Original:x-ms-traffictypediagnostic:
+	 client-request-id:request-id:X-MS-Office365-Filtering-Correlation-Id:
+	 x-checkrecipientrouted:nodisclaimer:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam-Untrusted:
+	 X-Microsoft-Antispam-Message-Info-Original:
+	 X-Forefront-Antispam-Report-Untrusted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:
+	 X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
+	 X-EOPAttributedMessage:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStripped:
+	 X-MS-PublicTrafficType:X-MS-Office365-Filtering-Correlation-Id-Prvs:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=1viR9ip0PuuI+XHO02vF50FheCOLE3XZppvC1JkkUmQ=;
+	b=G49699zE7puSWgd+Voc4prPzMVhwFebq7DOW2U2b4Uxpm74I/ko/kfeesHZ1OPPdcDyp
+	 u2dndtHhq8zoqJzgb4bIUoN3HWDkvfPoOLbQdMlHxUqy1YkArkvm/We7pmiSksaW3DUQD
+	 zYxv/0lPyW0Bzvgrou+tHG6JunF5E20DeWDJVt1voEVLAdFkOXsd9Scmv2mNFkCIOwTAW
+	 UCD9ER9FKDqe4ZJn4MkxnrD4U7GPLnpX0eHDO5N+4apkqBh1SFNxOQ3NFxfd6crcUfP1+
+	 KL4pfwwpP+P+gElKaCbEsVe5VWWDxbC7TBxhh9pHoW7n8+Fo17X9Rph+ZL0pMgC7PqA==
+ARC-Authentication-Results: i=3; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=MHH9aoVH;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=MHH9aoVH;
+	arc=pass header.oldest-pass=2 smtp.remote-ip=52.101.72.45
+Received: from AM0PR02CU008.outbound.protection.outlook.com (mail-westeuropeazon11013045.outbound.protection.outlook.com [52.101.72.45])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6222C606A31D;
-	Wed, 16 Dec 2026 07:25:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C73F606A31F;
+	Wed, 16 Dec 2026 07:28:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C73F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BigAwuwg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C63D01F00936;
-	Wed, 16 Dec 2026 07:25:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797405943;
-	bh=2Wvt/DzA8R6v/nwqXk2rYa9j1s4BClE2HD8vE0Jlorg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=BigAwuwgfhxOmIGSI4Bqb9Ea167Sk9Jl6BYk8xjKLB5cbSqWJy9p0RW395LJMWfz9
-	 1tZlAYbrqx44pcfJRltq6Cbzt/E7uLSDd/Q+axNV6cEk9cZuNyuejTRWHXnhXPYS89
-	 CDK5kMEbxOBoyeAsvo5zEFxrlqeFBdyUxqi0y/QjJge0DE5Pb+OoZCxoo4hmBQB1AN
-	 4mm433qw9kzOzSU3TeV0XsXnbUVnJw5pNjevHEL6ukUu/oaX+ADEKmE3O3bBupRiOo
-	 +X7AWJaO9lIWjP/DfRN2DNI26Q8KcSPm9WcLOfMibCC5PRtqtVm2Vx8jDygt/7SwHp
-	 OZxx6jZhdcZ1g==
-Message-ID: <sashiko-outbox-272371@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/3] KVM: arm64: selftests: Test exceptions injected
- with KVM_SET_VCPU_EVENTS
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Dan Carpenter" <dan@pereq.eu>
-Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, "Oliver Upton" <oupton@kernel.org>, "Marc
- Zyngier" <maz@kernel.org>
-In-Reply-To: <20261216-nv-selftests-v1-3-edf9df930080@pereq.eu>
-References: <20261216-nv-selftests-v1-0-edf9df930080@pereq.eu>
- <20261216-nv-selftests-v1-3-edf9df930080@pereq.eu>
-Content-Type: text/plain; charset=utf-8
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=MHH9aoVH;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=MHH9aoVH
+ARC-Seal: i=2; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=pass;
+ b=fbIxCPNGYUzpsOmrp3t5CvIUZ56El+UIFY+o/RRciyDGJFTA09KSNHMOzY//fzAFmQK0xnvqNrKrjxFLIJQsn4cKXwMmw9rw9lPg0LB5xrpwHp5d8MnO1doRw5uTGLXCoITFP0FASXanUzYF+inZJ20NDAqtOGBSzaqM0kaX8SnCRCNUAJJNHxXDcn0BznPOzbtKCFKCNRUAcYL7Vgr+YrSaFwc5vSN9corhYgkkVj03CJee362n6ew1aFNbLmzpwTYw9Pk/L7EfRBTXodZQ026tsK65It8Eq6Bqf+6c7eO7ummgffuSQ+wWUD24m2y68nS179Yr7RVW0c430T3vgQ==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=1viR9ip0PuuI+XHO02vF50FheCOLE3XZppvC1JkkUmQ=;
+ b=r+gsRUfQNohxBtERg2RGlkMTpYA9VxMddzzYDzoMQXdpUqJWRYlvYkSrDlkzblWRZJi9OQLBVnQ94PHT3JxBrfhUpDR/HMy4akTc5R7dhg7GKewEewfJqLE+KRahyE962N2KwBkyxMOiPuwKLk4pxDY4RpRH8qb1uzOFEVWN/Z3CuN6KdT0y9wFZnosLGYSoYABEnKsTyj/wB8FDqh31Hx+l/u3YiY2bkY2hcYtk7o+tcb7pmQLrJHSHXDdEFQbqDDgjSX1d7jVGk3yOSCvAU0ymI16xjWZB7bgtk3xhBeZKPsQHnILRIXBUe+I7igp0jgUqOHdMEI38TFe+h+B5Rw==
+ARC-Authentication-Results: i=2; mx.microsoft.com 1; spf=pass (sender ip is
+ 4.158.2.129) smtp.rcpttodomain=kernel.org smtp.mailfrom=arm.com; dmarc=pass
+ (p=none sp=none pct=100) action=none header.from=arm.com; dkim=pass
+ (signature was verified) header.d=arm.com; arc=pass (0 oda=1 ltdi=1
+ spf=[1,1,smtp.mailfrom=arm.com] dkim=[1,1,header.d=arm.com]
+ dmarc=[1,1,header.from=arm.com])
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=1viR9ip0PuuI+XHO02vF50FheCOLE3XZppvC1JkkUmQ=;
+ b=MHH9aoVH9nTatVu7p83Yo+WE6sMVkGNzS6FvPkQcaoOeDghtpOQyerLcx1KGhCuG/YVnKGScRiYrcUQ85ifSeS0e6F0FqqF8LocIzFk1Zjx/dHOi97xk6GQ11RfxNlEB0AvVjrYc7lhiZ6U1jg/PhPAI9IR+5q7zJpfhSGX6GIo=
+Received: from AM0PR10CA0025.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:208:17c::35)
+ by GV4PR08MB11252.eurprd08.prod.outlook.com (2603:10a6:150:2eb::8) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Wed, 16 Dec
+ 2026 07:28:41 +0000
+Received: from DB3PEPF0000885F.eurprd02.prod.outlook.com
+ (2603:10a6:208:17c::4) by AM0PR10CA0025.outlook.office365.com
+ (2603:10a6:208:17c::35) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Wed,
+ 16 Dec 2026 07:28:41 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 4.158.2.129) smtp.mailfrom=arm.com; dkim=pass (signature was verified)
+ header.d=arm.com;dmarc=pass action=none header.from=arm.com;
+Received-SPF: Pass (protection.outlook.com: domain of arm.com designates
+ 4.158.2.129 as permitted sender) receiver=protection.outlook.com;
+ client-ip=4.158.2.129; helo=outbound-uk1.az.dlp.m.darktrace.com; pr=C
+Received: from outbound-uk1.az.dlp.m.darktrace.com (4.158.2.129) by
+ DB3PEPF0000885F.mail.protection.outlook.com (10.167.242.10) with Microsoft
+ SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.6
+ via Frontend Transport; Wed, 16 Dec 2026 07:28:40 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Crq5SxXFEfNBouoNg1W7mIzW7IR+hGXZQo59KTUkQDKIqDLf2bW9+f592MY6AMOcZHtYyllASE4R0s6W+KEn/mBOcgv1eWZme5sg3hdJN0otpsYZifU25OJ/x79iIPNnMegmj3YRfF0ilREhIE3MC8Ud9IoY9eh3pYRmu8/2vjpCb+Kpi+i3oBhgcxm6bZVg5PD76r/p+izAr+nt0BF/lexp2bQdNDrpM9xJluELJ7AxJukXmL2Xv5T1IZbSE9FXDW/ftaek4ornt6RWTIDNmbBjJ13PUNbrYxPlYiqYI/qWiMp7n/GOLaIfL92zetGF+rCRLH6GKFjcTFkxZUVA0Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=1viR9ip0PuuI+XHO02vF50FheCOLE3XZppvC1JkkUmQ=;
+ b=pSWF9du5N55szW5p7dFmV/tl5cUQzYxTKWZlhiFkw1ZUDSi1y2ZFSW7Xed8cVwZqyuMURE9S/IZXb/uT4scfBtujj6meod3lUkrALc8ohajgJsPokmmUkBOEI6CIidaOEt0slyRPjBLn+ipG7TF4fdHemfMeifY+1JYAXK2gkXLx+my3VyWFl7vPLYs3iIb25FiY5wAPx8cQVU2X/gbR2HWhL5xATMo/ZfHF8NrcU7bLse2Glv8qajmQtnGyAm5OfKdPN7PlEOqmkBpIx5jbZWu9BBY1C1Lf82z4jtR6RNfC4zTJw96LlpehjJCO8HiDLe6YB1sO0Vi4WY1ie0qPdQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=arm.com; dmarc=pass action=none header.from=arm.com; dkim=pass
+ header.d=arm.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=1viR9ip0PuuI+XHO02vF50FheCOLE3XZppvC1JkkUmQ=;
+ b=MHH9aoVH9nTatVu7p83Yo+WE6sMVkGNzS6FvPkQcaoOeDghtpOQyerLcx1KGhCuG/YVnKGScRiYrcUQ85ifSeS0e6F0FqqF8LocIzFk1Zjx/dHOi97xk6GQ11RfxNlEB0AvVjrYc7lhiZ6U1jg/PhPAI9IR+5q7zJpfhSGX6GIo=
+Received: from AS2PR08MB9786.eurprd08.prod.outlook.com (2603:10a6:20b:605::22)
+ by MIWPR08MB483353.eurprd08.prod.outlook.com with HTTP via P2P; Wed, 16 Dec
+ 2026 07:28:08 +0000
+Received: from AS2PR08MB9786.eurprd08.prod.outlook.com
+ ([fe80::d721:dfdb:2f83:155]) by AS2PR08MB9786.eurprd08.prod.outlook.com
+ ([fe80::d721:dfdb:2f83:155%6]) with mapi id 15.21.0709.015; Wed, 16 Dec 2026
+ 07:28:08 +0000
+From: Justin He <Justin.He@arm.com>
+To: Marc Zyngier <maz@kernel.org>
+CC: Oliver Upton <oupton@kernel.org>, nd <nd@arm.com>, Sascha Bischoff
+	<Sascha.Bischoff@arm.com>, Lorenzo Pieralisi <lpieralisi@kernel.org>, Joey
+ Gouly <Joey.Gouly@arm.com>, Suzuki Poulose <Suzuki.Poulose@arm.com>, Zenghui
+ Yu <yuzenghui@huawei.com>, Fuad Tabba <fuad.tabba@linux.dev>, Steffen Eiden
+	<seiden@linux.ibm.com>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	"linux-arm-kernel@lists.infradead.org"
+	<linux-arm-kernel@lists.infradead.org>, "kvmarm@lists.linux.dev"
+	<kvmarm@lists.linux.dev>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>, "linux-rt-devel@lists.linux.dev"
+	<linux-rt-devel@lists.linux.dev>
+Subject: RE: [PATCH v3 2/3] KVM: arm64: gic-v5: Leave WFI on an IRS reload
+ request
+Thread-Topic: [PATCH v3 2/3] KVM: arm64: gic-v5: Leave WFI on an IRS reload
+ request
+Thread-Index:
+ AQHdiulg6R9no447EEGvJlNvLa/mx7dbGwwAgADDUqCAAQ0mAIAAstZQgAC5oQCAAOWQsA==
+Date: Wed, 16 Dec 2026 07:28:08 +0000
+Message-ID:
+ <AS2PR08MB9786D979256D63526F50F5E4F75E2@AS2PR08MB9786.eurprd08.prod.outlook.com>
+References: <20261213100043.741587-1-justin.he@arm.com>
+	<20261213100043.741587-3-justin.he@arm.com>	<877bhdnq6n.wl-maz@kernel.org>
+	<AS2PR08MB9786F4DD05C54129615C33EDF7502@AS2PR08MB9786.eurprd08.prod.outlook.com>
+	<86ecbjvf73.wl-maz@kernel.org>
+	<AS2PR08MB978696C532D4561440418313F75F2@AS2PR08MB9786.eurprd08.prod.outlook.com>
+ <865wwuv5df.wl-maz@kernel.org>
+In-Reply-To: <865wwuv5df.wl-maz@kernel.org>
+Accept-Language: en-US, zh-CN
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+Authentication-Results-Original: mx.microsoft.com 1; dkim=none (message not
+ signed) header.d=none;dmarc=none action=none header.from=arm.com;
+x-ms-traffictypediagnostic:
+	AS2PR08MB9786:EE_|MIWPR08MB483353:EE_|DB3PEPF0000885F:EE_|GV4PR08MB11252:EE_
+client-request-id: 6553b3a0-fa5b-4e2e-801f-ec65e4b516b4
+request-id: 690f561a-d81b-4aa2-6660-08df5b4621b8
+X-MS-Office365-Filtering-Correlation-Id: 45229759-c9dd-43ff-f685-08df5b46352e
+x-checkrecipientrouted: true
+nodisclaimer: true
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam-Untrusted:
+ BCL:0;ARA:13230040|10070799003|7416014|376014|1800799024|23010399003|366016|5023799004|56012099006|4143699003|11063799006|38070700021|22082099003|18002099003|261021121427099003|261026140227099003|261102123227099003|261022105027099003|261026121527099003|261009223027099003|261028144727099003|261022075727099003|10067099003;
+X-Microsoft-Antispam-Message-Info-Original:
+ Hwt1/XwAMFHrXHfuJs4PMisx4lAUv3F3piwl2ygt69qcAGdlTKxMGGFVA1uASr0DWAztYV8Rd4EoqbH8Q0XhfxRYz7roTw5GCwaR1YyLHoyAdeqZ7N7XOxqPiXZs01k6en+WNyMAtTX8xETcZsLx3OFjwaISRb7XBblfc5cKZAV3My0Qi4LpAWtYGES3wEzNIryIweqAQ/I9M4bT018QG61REs5A89gAJ8Ba3YMzzUdCJlSKIzV3yWTDtWDQf9R/X+i43fSBCTDU5CfWMcYf3E5Eu2bz/nEdthGAoGksOTycQ/f1o5d/bW61eh0RWKyH9QtWvR8jtIiS3wO0ch1EV/NjiYX2YJYgt7NTwvXHfoLQ3Qaa+66cPaP/Q1ZUM0ATlbyoxoEfRJ1dNeZ7Zie1z6AOSgtVJdbjLdJn3NjQlOaKdV/KLEEU8nTdUnI/JUKVk1S7MO1lJJZEmBwT8qTPCDImTTTyKpxIKQFVeXAgF4yn4pP7lAYx2NkDLln8NZKEdDsuEJClCrgtUFRn8AcrrV4HagBrRlfVmm2FNvZTRmTnUknD4O/TEty6qs73uumMK0UnHyNCAc0hrqoFFPBZuesVKUhmhHopCLjdSDGFPvE7CPNy6TKVvK91vudw40Li75f8vltTcsvEQWKFvVQxgc+xgws4t+9FST8N1tVMW1o4rEZUaIwjL2f4VEcXCMHEyZpjUftwzHnuJOPnHQLRKg8CgTo5IayCbpk8IPd9N0U=
+X-Forefront-Antispam-Report-Untrusted:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(10070799003)(7416014)(376014)(1800799024)(23010399003)(366016)(5023799004)(56012099006)(4143699003)(11063799006)(38070700021)(22082099003)(18002099003)(261021121427099003)(261026140227099003)(261102123227099003)(261022105027099003)(261026121527099003)(261009223027099003)(261028144727099003)(261022075727099003)(10067099003);DIR:OUT;SFP:1101;
+Content-Type: text/plain; charset="iso-8859-1"
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
@@ -62,218 +178,137 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 07:25:41 +0000
+X-Exchange-RoutingPolicyChecked:
+ jqAHS4uc2+60OeHVRuPHcscipHjkvQIRY411KWJCfrxHeWnOiwUTwogKXBBPPy3cVU/pVU5QHeq89KZdwZqnRd27UYlgntrI5cpB38IacfFjZFf+F+3/xSrIB6RizQBauRrLpaQf4bgMIjBPLUQKGkSoazrDXo8dZCCCRc91fIveCWBaqYyY1wruqG62YC6/ERL3ApsZ9ed7N6u6CcpHL/8RlD1oF9gaq/eFyFjJwYIEOEEJbmnwFdUu+7+OT7OnOmRaHtZZCMIv3YYKqEKeBMbsZkf8zHMqWz+bvcKNuWJI76c3UOuIa4WU7uA0GesZ049DDrsOvm55tDm2DQrIIA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MIWPR08MB483353
+X-EOPAttributedMessage: 0
+X-MS-Exchange-Transport-CrossTenantHeadersStripped:
+ DB3PEPF0000885F.eurprd02.prod.outlook.com
+X-MS-PublicTrafficType: Email
+X-MS-Office365-Filtering-Correlation-Id-Prvs:
+	690f561a-d81b-4aa2-6660-08df5b4621b8
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|35042699022|7416014|376014|14060799003|23010399003|36860700016|82310400026|4143699003|11063799006|5023799004|56012099006|22082099003|18002099003|261026140227099003|261022075727099003|261028144727099003|261026121527099003|261022105027099003|261021121427099003|261102123227099003|261009223027099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	AnEI0/WXnUgud4Sv57cHPMSnLskqDZiGV8cxx69LiCL6HdSVJt408hQ5amNtB+c0CN2LCVnT0sunH/Rhef7vUi7/Hveo+Qa9wgRODFpCYpM58p/Cgcbfw+7UwOhn3e1nwTgIvz9wdhuo7YxBmbx4Ca1vfdLBQNi0xg2nNMtTpISUc1zA9fV0+6dbM0X5bsAx9aw/Hiu39rmsW8n7OK/hTjBaZXVXEPbYobBI3sCMUc/1cgleweYxNrduV3I41uaKQeodwErUqAW/ETESRXvU549bPyZg58c8KBMN0JMOmppqhBAR6LMQ1lUhYLSjI7ZkUFtY3xYrJhgfi/5ak1Cn1s415hTTafSmsHj95N3af/8971n9008gmJaM1wFWDnczWMY3noM08eTcMq8PQit5My9X9sYqu8jg1SMXb2ddboMfNTUsS/uDwOMDXysNjvt5NmHkWN78ne35H774lGhQZXhtpRxO6V9tQPRmOx9R0168Q7I14bl09eRnQWt/ZLjvzkb1XTL3DZYP8Z0uoWX9S8hpx95YUQC6Mg4DUapuXp4QeGv2y52bgzfFuAAjHR4xLKaf8PAu/lbzxy0mzMfPRlODIE7s0lY9uXJNqU9cCkOpx0FG/9u9MM4PKxW0tuStXK+pPAQsEYsR6ABaXo3RP0volIgVg/XWTvNQy8oeTRNX8hexxLee5IJbTqOoNoKrxcNFRJykkq5WWQSJmRUOaw==
+X-Forefront-Antispam-Report:
+	CIP:4.158.2.129;CTRY:GB;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:outbound-uk1.az.dlp.m.darktrace.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(1800799024)(35042699022)(7416014)(376014)(14060799003)(23010399003)(36860700016)(82310400026)(4143699003)(11063799006)(5023799004)(56012099006)(22082099003)(18002099003)(261026140227099003)(261022075727099003)(261028144727099003)(261026121527099003)(261022105027099003)(261021121427099003)(261102123227099003)(261009223027099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	9Re1WQGaQLsdDHNWObRQ9yO3gULGJ24lAZ1JQjR/9fIOJyVZXuiMIiIyBmgCivgsox8T9rNU5a6sdigZ+npTXiY7If62mBWeW4xrw4o0FSgt8/gRqv8c4wip98tpLdiG1g8XnSaE4/2J2e8ltUZkCtfaxTYkyzicfCYcD4nPwrCqWxrS1uYaOJfBcnZoErCTvuG/hqEczsfqhNrNl/yw7/Sz2v0zIEM3VIdT3jsJKEpnSJuKyT4RJ0eZGdEUvLYBvs9EmzHmWm5K8eu7908rAl1g2Vqki1zOT6Q1CbIux9VFYK6KU1Thouy0ec4fa3Jquq3y7VgPlMD5uEu8EWf1I9SCz75EnOjPcjCjdhISGxNkYmflQ7mg96rz/N4fJdBeEDP7dA8fZEwZS+UyaD5RFCYdAQtjWk/ZH+j9nKuk9rFBANaab5IX1+2BkvwyPyhQ
+X-OriginatorOrg: arm.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 07:28:40.6986
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 45229759-c9dd-43ff-f685-08df5b46352e
+X-MS-Exchange-CrossTenant-Id: f34e5979-57d9-4aaa-ad4d-b122a662184d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=f34e5979-57d9-4aaa-ad4d-b122a662184d;Ip=[4.158.2.129];Helo=[outbound-uk1.az.dlp.m.darktrace.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	DB3PEPF0000885F.eurprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV4PR08MB11252
 
-Thank you for your contribution! Sashiko AI review found 8 potential
-issues to consider:
-- [Medium] selftests/kvm: missing noinline on body() with global asm
-  label mmio_load
-- [Medium] selftests/kvm: L1_EL1 SError MMIO read_outcome() and docs
-  contradict KVM
-- [Low] selftests/kvm: test_case() misattributes libkvm KSFT_SKIP exits
-  as NMEA
-- [Low] selftests/kvm: describe_exit() reads kvm_run.mmio union on
-  non-MMIO exits
-- [Low] selftests/kvm: duplicates external_aborts.c helpers and fork
-  isolation
-- [Low] KVM: arm64: selftests: run() does not retry __vcpu_run() on
-  EINTR
-- [Low] KVM: arm64: selftests: unchecked waitpid() reads uninitialized
-  status
-- [Low] KVM: arm64: selftests: question on SCTLR2_EL1.NMEA and virtual
-  SError
---
 
-commit b36ab3cfb54148ed1bc96e7b9d8fac2634189aa8
-Author: Dan Carpenter <dan@pereq.eu>
 
-KVM: arm64: selftests: Test exceptions injected with KVM_SET_VCPU_EVENTS
+> -----Original Message-----
+[...]
+> The first thing to fix here is the total nightmare that our WFI
+> handling is. I have a small series at [1] that I have very lightly
+> tested. Can you please try that and work out what is needed on top of
+> it?
+>=20
 
-This commit adds an arm64 KVM selftest that injects an SError or synchronous
-external data abort via KVM_SET_VCPU_EVENTS across EL1, vEL2, and L2
-contexts, masking states, exit types, and intervening userspace operations,
-verifying that the guest takes the exception once with the expected target
-EL, vector, and ESR.
+Hi Marc,
 
-> diff --git a/tools/testing/selftests/kvm/arm64/pending_exceptions.c b/too=
-ls/testing/selftests/kvm/arm64/pending_exceptions.c
-> new file mode 100644
-> index 0000000000000..0e2be043b43ae
-> --- /dev/null
-> +++ b/tools/testing/selftests/kvm/arm64/pending_exceptions.c
-> @@ -0,0 +1,562 @@
+I tried 20c032bb84da on a GICv4.1 host and a GICv5 FVP with WFI
+trapping forced. The Group 1 vSGI test passed 10/10 on GICv4.1
+(previously 0/10). The IRS enable test passed all nine iterations
+on GICv5 with halt polling disabled.
 
-[ ... ]
+But I ran into two problems.
 
-> +static void body(void)
-> +{
-> +	if (g_masked =3D=3D MASKED_NMEA)
-> +		write_sysreg_s(read_sysreg_s(SYS_SCTLR2_EL1) | SCTLR2_EL1_NMEA, SYS_SC=
-TLR2_EL1);
-> +	if (g_masked !=3D UNMASKED)
-> +		local_serror_disable();
-> +	else
-> +		local_serror_enable();
-> +	isb();
-> +
-> +	if (g_exit =3D=3D EXIT_UCALL) {
-> +		GUEST_SYNC(0);
-> +	} else {
-> +		u64 val =3D 0;
-> +
-> +		asm volatile(".global mmio_load\n"
-> +			     "mmio_load: ldr %0, [%1]"
-> +			     : "+r" (val) : "r" (MMIO_ADDR) : "memory");
-> +		WRITE_ONCE(loaded, val);
-> +	}
+On GICv5, I had a guest loop on WFI with an SPI injected every 5 ms
+while moving the vCPU between CPUs every 1 ms. The test timed out
+after 90 seconds both with the default halt_poll_ns and with zero.
 
-[Severity: Medium]
-Should body() be marked noinline?  Because enter_l2() takes the address of
-body() (forcing an out-of-line copy) while guest_code() calls it directly,
-the compiler at -O2 can inline or clone body() into guest_code(), duplicati=
-ng
-the global mmio_load label and failing assembly (or breaking PC matching in
-skip_aborted_load()).
+I haven't traced the timeout to a specific path yet. One possibility
+is that an IRQ is already pending when kvm_vcpu_block() first checks.
+We've called kvm_vgic_put() by then, but can return without a context
+switch, so nothing makes the vPE resident again. A successful halt
+poll also leaves IN_WFI set, although it skips the put.
 
-[ ... ]
+On GICv4.1, I sent SIGUSR1 to a sleeping, suspended vCPU with no IRQ
+pending. KVM_RUN returned 0 with KVM_EXIT_SYSTEM_EVENT / WAKEUP
+instead of -1 with errno set to EINTR. The test is below.
 
-> +static int read_outcome(int context, int masked)
-> +{
-> +	if (context =3D=3D L2_TO_L1)
-> +		return READ_DROPPED;
-> +	if (masked !=3D UNMASKED)
-> +		return READ_COMPLETES;
+Sched-in clears IN_WFI, so kvm_arch_vcpu_runnable() returns true
+when kvm_vcpu_suspend() checks for a wakeup event.
 
-[Severity: Low]
-This rests on an ARM64 architectural detail that could not be confirmed from
-the kernel source: does SCTLR2_EL1.NMEA unmask a pending virtual SError
-(HCR_EL2.VSE) at EL1 when PSTATE.A is set?  If so, taking the virtual SError
-on mmio_load (taken_elr =3D=3D exit_pc, reads =3D=3D 2) in the L1_EL1 MASKE=
-D_NMEA
-MMIO-read case would be valid, and returning READ_COMPLETES here would cause
-run_case() to fail the test.
+Would it make sense to pair the VGIC put and load around
+kvm_vcpu_halt() and skip both in the scheduler callbacks while
+in WFI? That would still avoid the double load and cover the
+case where we return without a context switch.
 
-> +	return context =3D=3D L1_EL1 ? READ_EITHER : READ_DROPPED;
-> +}
+For suspend, could we keep the original interrupt check so that
+a host signal alone doesn't count as a guest wakeup event?
 
-[Severity: Medium]
-Should read_outcome() return READ_COMPLETES for L1_EL1 unmasked SErrors
-instead of READ_EITHER?
+I've only compile-tested this approach. My main concern is that
+skipping the common VGIC put/load also affects nested KVM and pKVM.
+I haven't tested whether both still restore the right interrupt
+state if the vCPU migrates during WFI.
 
-For a vCPU without EL2, kvm_inject_serror_esr() sets HCR_EL2_VSE without
-setting PENDING_EXCEPTION, so commit_pending_events() leaves mmio_needed se=
-t.
-On the next KVM_RUN, kvm_handle_mmio_return() checks
-kvm_pending_external_abort() (which only tests PENDING_EXCEPTION), completes
-the MMIO read, and advances PC past mmio_load before guest entry.
+--- test_suspend_sig.c ---
+// SPDX-License-Identifier: GPL-2.0
+#define _GNU_SOURCE
+#include <errno.h>
+#include <fcntl.h>
+#include <linux/kvm.h>
+#include <pthread.h>
+#include <signal.h>
+#include <stdio.h>
+#include <sys/ioctl.h>
+#include <sys/mman.h>
+#include <unistd.h>
 
-The vCPU therefore never re-executes mmio_load with the virtual SError
-pending, which contradicts the header comment and commit message (and
-run_case()'s reads !=3D (on_load ? 2 : 1) check would reject a re-run load =
-that
-took a stage-2 abort first anyway).  Accepting READ_EITHER also lets a
-regression that emulates SError entry on non-NV vCPUs, as fixed in commit
-3bd107ed6b23 ("KVM: arm64: Only emulate an SError's entry for vCPUs with
-NV"), pass silently.
+static void sig_noop(int s) {}
+static int vcpu_fd, run_ret, run_errno;
+static struct kvm_run *run;
 
-[ ... ]
+static void *runner(void *arg)
+{
+	errno =3D 0;
+	run_ret =3D ioctl(vcpu_fd, KVM_RUN, 0);
+	run_errno =3D errno;
+	return NULL;
+}
 
-> +static bool vcpu_has_ras(struct kvm_vcpu *vcpu)
-> +{
-> +	u64 pfr0 =3D vcpu_get_reg(vcpu, KVM_ARM64_SYS_REG(SYS_ID_AA64PFR0_EL1));
-> +
-> +	return SYS_FIELD_GET(ID_AA64PFR0_EL1, RAS, pfr0);
-> +}
+int main(void)
+{
+	int kvm =3D open("/dev/kvm", O_RDWR);
+	int vm =3D ioctl(kvm, KVM_CREATE_VM, 0);
+	struct kvm_vcpu_init init =3D {};
+	struct kvm_mp_state mp =3D { .mp_state =3D KVM_MP_STATE_SUSPENDED };
+	pthread_t t;
 
-[Severity: Low]
-This duplicates vcpu_has_ras(), MMIO_ADDR, and SERROR_ISS from
-arm64/external_aborts.c, which already tests KVM_SET_VCPU_EVENTS SError and
-SEA injection.  Could these cases extend external_aborts.c or share common
-helpers?  Similarly, test_case() hand-rolls fork()/waitpid() isolation and
-TAP comments that kselftest_harness.h already provides (as used by
-arm64/nv_s2_tlbi_test.c).
+	signal(SIGUSR1, sig_noop);
+	vcpu_fd =3D ioctl(vm, KVM_CREATE_VCPU, 0);
+	ioctl(vm, KVM_ARM_PREFERRED_TARGET, &init);
+	ioctl(vcpu_fd, KVM_ARM_VCPU_INIT, &init);
+	run =3D mmap(NULL, ioctl(kvm, KVM_GET_VCPU_MMAP_SIZE, 0),
+		   PROT_READ | PROT_WRITE, MAP_SHARED, vcpu_fd, 0);
+	ioctl(vcpu_fd, KVM_SET_MP_STATE, &mp);
 
-[ ... ]
+	pthread_create(&t, NULL, runner, NULL);
+	usleep(100000);
+	pthread_kill(t, SIGUSR1);
+	pthread_join(t, NULL);
 
-> +static int run(struct kvm_vcpu *vcpu, struct ucall *uc, char *buf, size_=
-t len)
-> +{
-> +	struct kvm_run *r =3D vcpu->run;
-> +	int cmd;
-> +
-> +	if (__vcpu_run(vcpu)) {
-> +		snprintf(buf, len, "KVM_RUN failed, errno %d", errno);
-> +		return -1;
-> +	}
+	printf("ret=3D%d errno=3D%d exit_reason=3D%u sys_event_type=3D%u\n",
+	       run_ret, run_errno, run->exit_reason, run->system_event.type);
+	return 0;
+}
 
-[Severity: Low]
-Should this retry __vcpu_run() while it returns -1 with errno =3D=3D EINTR,=
- as
-_vcpu_run() in lib/kvm_util.c does?  Without the retry loop, a signal
-interrupting KVM_RUN causes a spurious test failure.
+___=A0
+Best Regards,
+Jia He (Justin)
 
-[ ... ]
-
-> +static void describe_exit(struct kvm_vcpu *vcpu, char *buf, size_t len, =
-const char *what)
-> +{
-> +	struct kvm_run *r =3D vcpu->run;
-> +
-> +	snprintf(buf, len, "%s: exit reason %u, MMIO %s 0x%llx, pc 0x%lx", what=
-, r->exit_reason,
-> +		 r->mmio.is_write ? "write to" : "read from", r->mmio.phys_addr,
-> +		 (unsigned long)vcpu_get_reg(vcpu, ARM64_CORE_REG(regs.pc)));
-> +}
-
-[Severity: Low]
-Does describe_exit() read inactive kvm_run union members when r->exit_reason
-is not KVM_EXIT_MMIO?  run_case() calls it on the exit_reason !=3D
-KVM_EXIT_MMIO error path, so formatting r->mmio only for KVM_EXIT_MMIO (and
-using exit_reason_str()) would avoid garbled failure messages.
-
-[ ... ]
-
-> +static void test_case(int kind, int context, int masked, int exit_kind, =
-int op, bool el2)
-> +{
-> +	char name[128], buf[512];
-> +	const char *err;
-> +	int status;
-> +	pid_t pid;
-
-[ ... ]
-
-> +	if (!pid) {
-> +		err =3D run_case(kind, context, masked, exit_kind, op, buf, sizeof(buf=
-));
-> +		if (err =3D=3D SKIPPED)
-> +			_exit(KSFT_SKIP);
-> +		if (err)
-> +			printf("# %s: %s\n", name, err);
-> +		fflush(stdout);
-> +		_exit(err ? 1 : 0);
-> +	}
-> +
-> +	waitpid(pid, &status, 0);
-
-[Severity: Low]
-Can waitpid() return -1 (for example on EINTR) and leave status
-uninitialized?  The WIFEXITED/WIFSIGNALED checks below would then read
-uninitialized stack memory while leaving the child unreaped.
-
-> +	if (WIFEXITED(status) && !WEXITSTATUS(status))
-> +		ksft_test_result_pass("%s\n", name);
-> +	else if (WIFEXITED(status) && WEXITSTATUS(status) =3D=3D KSFT_SKIP)
-> +		ksft_test_result_skip("%s: no FEAT_DoubleFault2 and FEAT_SCTLR2\n", na=
-me);
-
-[Severity: Low]
-Does mapping every child KSFT_SKIP exit to missing FEAT_DoubleFault2 and
-FEAT_SCTLR2 misattribute skips coming from libkvm?  test_assert() on EACCES
-and __TEST_REQUIRE() also exit the child with KSFT_SKIP, so using a distinct
-exit code or probing vcpu_has_nmea() up front like test_supports_el2() would
-keep the skip reason accurate.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-nv-selftes=
-ts-v1-0-edf9df930080@pereq.eu?part=3D3
