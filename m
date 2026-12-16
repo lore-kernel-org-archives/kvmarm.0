@@ -1,48 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797447345;
-	b=Ut+B1FCEy6Sx8bjAop7jCFWsCYXqrR7Ru/K/1dJZX9I9ih/q9Ygr4RzPsuPcTOonIjj1
-	 72pJE4DFXG9SA0c3IlP63baN1crU6Hm669KyOrkJNZkKC1S5FuI5HqO/qv29MMK64Le4j
-	 oHXfX39pQxK2lLeEcAri98Vlc+m3znhA5JSAa5KShQJGciDb26wnEjHJgd5U/HZQzVpC9
-	 /Xi321h416MyNh2ZRU+DW/3j74OsYWhmuAOljQJWUIzHoNuQsZ8d55xQgWYf0CtF4qft6
-	 1+NxWIzysON5VVx9o7W28lKAmeWyC93XRtq0HqN6ovW/1dG5wgeIZJ+RZ0Wk6PNr6Lw==
+	b=HSJKwBrrMMo2WW8cnlTFkgEYOzse05LM4m6r3WekVuNVxrDZkAtBCbfLIdd/N59L1lS1
+	 WkKK1nBBK+0hW6nRu5+15Vv8RmWhOxpxdUV9DuujWRmXCX+wpXdvua4p2QX90+1jiO5MX
+	 yvIYtesnUnif4fQ0K6SqgQQBDxgy+fcBzQ/+NGVh7viZp52RTSpwuUCUYVvBq2Bx6mIzX
+	 ijfZJ8KyaohwkOPi5DHhThVfizNOoD1LVPdvr+nMqa5M7VuJDB44JGM/VxZZjUwI3EhQp
+	 6NOoLPeqy7qfLLw8j1DcjuJeL/LDnGZNSDJk44gopTr+83AckF35lFGRSZfLSdDSBwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797447345;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=IhgQ0RJD/sGk+kAyLhN5xqHe2qxQxAUu2K1VujY3oXk=;
-	b=lDWf0v8rTe9ZGsEB7sn5QgXlJ5a7Es6J6ThTeSUtAdLdpgVz2hv77EQ07FT3XtQ3y0xh
-	 LXFDWDHKsLxcLHRpLGuj/I1F7wRdtQoQ74GzJHrX3fQ2FfIQQEqGi3PzkJbdYWpWv7rD4
-	 RuzQe2Vfh3lt42RP47USQtB73XJhe/rSdzTC35hQSdsaJUdxkgMN9Oti7XimE/SqS2IMc
-	 O8+JlqF7ilqadQ8AUrVQl2B+IduYGN0wFOssbeT+cCHLRymx+1PC/FDMFpWR14vY2nNzM
-	 x4oknannEXiOaiofaRXsFvJHfegZhKbO54Y8nHSvSbJtpzO11qJ8xREExkingT1vCig==
+	bh=P6bPhe+mffMf7dFHiEZ7NphowxkIOGZwM85wXF7ffHs=;
+	b=HdnGy3gLflEbI0rb5T9+aFty0dmOH0SB6fcchKKX5EreRF9uqAxUDbaBg3D/La8p1Rl/
+	 iPWnYfHX2DUHOv+Q2tH6crqNIgCBCsbGl46boSmYXEoOcK8Thly8eMQTNgicMZ5gfQD9n
+	 i3hG3f584osHrftQV1sLeJ0hZ6FsOASjXMqlhzVjiJYAaRSGnVMwPZZ9ioBucTCXraZR5
+	 HMl9kzOoOy5o9XzV0WkOGta8K8pxiWYJpAFirEQyj6eswAJH68zHpbEGqymDaLwsfTCir
+	 Z8HqJuPMnUOCo/fKCmt8wAQx5hAWlx/yjhn+dfmBirmz0ODfOoQwxTaxF0Y64NXLbsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E9GjkBqJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jw5G1XSm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FBA5606A324;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BAE4606A329;
 	Wed, 16 Dec 2026 18:55:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E9GjkBqJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A516C1F01562;
-	Wed, 16 Dec 2026 18:55:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jw5G1XSm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A3CC1F01569;
+	Wed, 16 Dec 2026 18:55:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797447344;
-	bh=IhgQ0RJD/sGk+kAyLhN5xqHe2qxQxAUu2K1VujY3oXk=;
+	s=k20260515; t=1797447345;
+	bh=P6bPhe+mffMf7dFHiEZ7NphowxkIOGZwM85wXF7ffHs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=E9GjkBqJSsQBJw5qrqDEMTTcw9GU8CbrFok5Jv66TDYROYXXb8SOVGPxj40J1veno
-	 xktkgxItJutNyx5qDrTDfcJun+0UsuEYuGuemNI0iueY57baDbA5fPl5FZV8NpQJP4
-	 EvOpozy4rUOrPCX2NprBQYBhgi2Tb53TXQajazjEzEZoziJJ7ECBeUpkm5JhTImhKo
-	 VNImKMvk0b59onnuByfjojnStbl2OywunbjygfD7sUEZakWXlDibQDk6I508mkDkWA
-	 LsScxfOORrQQru8/9ljbSGYQHLZ4BMJbR3wNpIe2otLh+YIVxVAsUzT6HKCu/tbacY
-	 P1HTpH7EMatiQ==
+	b=jw5G1XSmXbls4sDWewUw7MggbQKqpljRvyWhTm+eSIfo4FzJG2Ng38+7ZposA/k6n
+	 AHI8mRA5DvvRV6pqIznMdRqcKXVs4VxBELU+2hS5zVBjQe0or4sSRfYQbWjcAe6QkL
+	 BWq/fpbFto4jaqHh4+ZjrcoK7fAnK6FwShJa9jmKYcPGKuiC0x27KJ6BSjOv+g4gJ8
+	 gHaIUXCIVa3V9vK0yuAcDKgJtPmHg+jv6LMxI7HR3jDqBt9ADywbaINDLVtymSgd2n
+	 yFBUwz0Xf6FCdmM+2GEw7EmxQoSxyQ8B1aNEwCe1q9I4YQSEP5ngaO28f21VSo/S+D
+	 7GRvOwVCtj4ig==
 From: Oliver Upton <oupton@kernel.org>
 To: Marc Zyngier <maz@kernel.org>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
+	Fuad Tabba <fuad.tabba@linux.dev>
+Cc: Oliver Upton <oupton@kernel.org>,
 	Joey Gouly <joey.gouly@arm.com>,
 	Steffen Eiden <seiden@linux.ibm.com>,
 	Suzuki K Poulose <suzuki.poulose@arm.com>,
@@ -50,19 +51,16 @@ To: Marc Zyngier <maz@kernel.org>,
 	Catalin Marinas <catalin.marinas@arm.com>,
 	Will Deacon <will@kernel.org>,
 	Mark Rutland <mark.rutland@arm.com>,
-	Raghavendra Rao Ananta <rananta@google.com>,
-	Atish Patra <atish.patra@linux.dev>
-Cc: Oliver Upton <oupton@kernel.org>,
+	Vincent Donnefort <vdonnefort@google.com>,
 	linux-arm-kernel@lists.infradead.org,
 	kvmarm@lists.linux.dev,
-	Atish Patra <atishp@meta.com>,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2] KVM: arm64: Skip deferred TLB invalidation for empty unmaps
-Date: Wed, 16 Dec 2026 10:55:32 -0800
-Message-ID: <179744729926.1095271.11925617373057608312.b4-ty@kernel.org>
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 0/4] KVM: arm64: Fixes for a vCPU caught in a disallowed AArch32 mode
+Date: Wed, 16 Dec 2026 10:55:33 -0800
+Message-ID: <179744729930.1095271.4225586812413016149.b4-ty@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261210-kvm-arm64-s2-empty-unmap-tlbi-v2-1-ff10d6b582f3@meta.com>
-References: <20261210-kvm-arm64-s2-empty-unmap-tlbi-v2-1-ff10d6b582f3@meta.com>
+In-Reply-To: <20261208084618.2006915-1-fuad.tabba@linux.dev>
+References: <20261208084618.2006915-1-fuad.tabba@linux.dev>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -75,20 +73,27 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-On Thu, 10 Dec 2026 13:45:29 -0800, Atish Patra wrote:
-> Since commit 7657ea920c54 ("KVM: arm64: Use TLBI range-based instructions
-> for unmap"), kvm_pgtable_stage2_unmap() on CPUs with FEAT_TLBIRANGE and
-> stage-2 FWB defers the invalidation to one range TLBI after the walk.
-> But it gets issued even if the walk did not find a valid PTE.
-> Before that commit and CPUs without the above features doesn't issue
-> a TLBI if PTE is not cleared.
+On Tue, 08 Dec 2026 08:46:14 +0000, Fuad Tabba wrote:
+> Changes since v1 [1]:
+>   - Kill the VM if a guest enters AArch32 when it isn't allowed. (Marc)
+>   - New patches to kill a protected VM in that case as well.
+> 
+> If a guest enters AArch32 when it isn't allowed, KVM lets the VMM
+> initialize the vCPU again. With NV, that can free the VNCR page that
+> the virtual timer still reads. This series kills the VM instead.
 > 
 > [...]
 
 Applied to next, thanks!
 
-[1/1] KVM: arm64: Skip deferred TLB invalidation for empty unmaps
-      https://git.kernel.org/kvmarm/kvmarm/c/33f28a6b28a7
+[1/4] KVM: arm64: Kill the VM if a guest enters AArch32 when it isn't allowed
+      https://git.kernel.org/kvmarm/kvmarm/c/53dedc90e151
+[2/4] KVM: arm64: Remove AArch32 from the host's view of protected VMs
+      https://git.kernel.org/kvmarm/kvmarm/c/a8cd5754a3ca
+[3/4] KVM: arm64: Update the host's copy of a protected vCPU's mode on every exit
+      https://git.kernel.org/kvmarm/kvmarm/c/2ae542c224d1
+[4/4] KVM: arm64: Use the VM's ID_AA64PFR0_EL1 to check if AArch32 is allowed
+      https://git.kernel.org/kvmarm/kvmarm/c/e07fdc67ceba
 
 --
 Best,
