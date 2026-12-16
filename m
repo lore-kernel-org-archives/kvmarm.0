@@ -1,88 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797405208;
-	b=Dua2OqMsvtSlO5RAkSsCfAxDUpwK69HomVhI1/NlM41r7074j4nIXfEW6r991cJ0a8yO
-	 G0YZkIXLyozM425jASMipC0+/IFHtrXY3iPttcOWJlWiqOz45yJsKv12e8HNC+QiCq+ZE
-	 ArTvtO3J346wiwv9nC9XSIytA88chI25HaGTrYrFKiAYdMB71vDV9h3gyfZwbu1c2iTve
-	 1W6FH5tIblBBUlRGsz+k80Hwhbn10BukRQZ5mqqr44kb3BmARk8HE8tpbMtkcsyDZA8O7
-	 uQppaayU1tI8a9X8S4vnDdcvFnOrT493brO9czmPLo5spJ6ClQZqH2VRuVYYpttZJ2g==
+	t=1797405481;
+	b=3enjiGnp9RzC4vGsNLjgC6BHV/3L/9Ll7cOLctcaNFC2BKb0w0YE42TYXLOZguvtgp6J
+	 j2Ze1YEBHylWoSmHz07VpQf0t8k0RbTg0WV2iQpIg0+kIVCD1hjgDH+o/miWZsWPjkA2C
+	 wh8Vhj4lS78uqjOaIQAOrMp2oRkFtvNH2GNH77NfivxCFp90aLximlwJbeIsmCpXytBr8
+	 jMy2JqU3WtDpn9+bJm+JOkJBj45PQN2gNyFkqnELZaTXW6qHUF+7dEbxBlgo1MzLCaFxO
+	 R+15CuK3f4dZ1YWcsdt2eDCdyQk0c/bTIaqVj42wpfLgohCsmwI0AiWn58KDy2eQELQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797405208;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=cy2RvbXAiKzdbM8LrYbQeOmS0I0Sr9IhzRX10JPRWVk=;
-	b=ZDF5Mkkzd8Uxq7lictpNTE7zZ4ooik2ksnCEdi8C/5U0xp8npxrJjsKiCf6/1dJEg/G+
-	 TTY6gPZRB0JO5MomUwxQil8MP9OFvRI8HvZ1G8p/+leXx0u3pxZv4WAIscaMCSF+f05LK
-	 JHZMU87gb/WrpsmViqfGlkE+Xaq4X073JLbJqLl1Br0zGKkrvQ4VTFgypXkAlu4RxiSFh
-	 StFOSmiV5XTuhdC/zmECIb557gf99oLcKoPR+LffC0WiEzVi7TsnOKfxAh2dT5BXEYIYE
-	 gGqwtjpM6qh7EWnRtwt+AyJUcj/2Cu4QxNsSwWet0gON16uI6pm8lZgEK2CNH2YqUHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797405481;
+	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=O7R1pxXoZKmIJaI6oaodEal1gMhMFWgYirwwH0Z5kFA=;
+	b=DFQB64dlaV4eql+77muO3NxTZrLOFNzlOsJQmsMZjIbgiK5IgNY0iFH+mhC5Un2u8NIS
+	 eRcwW+h/MbdsuoWzhSyEM4wJTlqcPGB28/NHbl7e/JezzPCnmwpoa6lppoKvtIZI4IZEb
+	 dJtrY9gcurZiSKtHo6PC9k2CKEgrHOyRUcLvsBfQBQKlO5FCCDr32pEL3yeV8uzv2wHTN
+	 Wst9s4Hg1P1+/9kKKmCe0cfo/3ZpMUTeDRsaaCg7eg+c+MQmvh096JViTyeGBvGjtFALJ
+	 dDklWN+KdM7nm6cSINiSnfF3EDeaMZf2BS5LS6LcS7XxmKky5sMV8xcMmGLuX6X9AJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pereq.eu;
-	spf=pass smtp.mailfrom=cryspen.com;
-	dkim=pass header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=IXo9bBAS;
-	arc=none smtp.remote-ip=209.85.221.46
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WSnGGYPo;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA3C7606A332
-	for <kvmarm@lists.linux.dev>; Wed, 16 Dec 2026 07:13:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA3C7606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pereq.eu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cryspen.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E120B606A692;
+	Wed, 16 Dec 2026 07:18:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=IXo9bBAS
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-492fcbfaa88so1025747f8f.3
-        for <kvmarm@lists.linux.dev>; Tue, 15 Dec 2026 23:13:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=pereq.eu; s=google; t=1797405206; x=1798010006; darn=lists.linux.dev;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=cy2RvbXAiKzdbM8LrYbQeOmS0I0Sr9IhzRX10JPRWVk=;
-        b=IXo9bBASuFdOt3LiPph6nEOQT6PrqYQp83msc1DlfQrIWHGkBADP5uo3ZWALQjzw2f
-         kn0Wuvm9raH0UavUdV1zvz0vsrgEbFLS1nJEHEgybNN2N1+qYOv+CEbQv34Hb5xFPhGX
-         g7MI3wZX6f6oPhi1rqR2JLHFZx/fRjGCndvnjnGun72XyRt9XAAi1q7o953/0dMzWqLH
-         AZ7oXWcSh/4L92tnYzC/Mapz4PjvpyzN8n0mi6+MMEmly/1D8RDIXacgnAOBsMfLDK5+
-         NBBm7uRN/JiTiCdUWiPvfRF9QdU07Q/v+EzhlBlWm/xOD8fuMWt4o1A5dMklvqhMOg5A
-         QBcQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797405206; x=1798010006;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=cy2RvbXAiKzdbM8LrYbQeOmS0I0Sr9IhzRX10JPRWVk=;
-        b=RzcuJCuTXY033fuy2OxTE2W2p7/twVFYOS+VTf69M8VzM3CxXi7FaVag5JxfVrUHMk
-         00MRRt+6cihL24KWispDLIIqhIXdNgyREduPnSdM4/2qJURO1/Hpeyu8lF8nPdihVyvx
-         LdEDc14BMqiDom3ou//PrWo8c8BcIw71GPQfNExKC9ItQoM0eHsGoCR/O6JP2dHLn26o
-         Se1Z6HA6DSe0UUmmJgmaqP0PWRNZv6YKE+KLpJBi328Mbwfsct/4hmzTGWttPRqeNkya
-         qxkkCEueovTMIty6Rke99bsCOqKjD0kSgtgMQhLKw5AN1znNL5KErhGMBgYMH8ThPEDy
-         f5CA==
-X-Forwarded-Encrypted: i=1; AL+hErEhWvmH7JzzW7X15nC8XjB1WXOOGk2B/txovpz+0e2VQFkafHyuFknrlwAhwoUDmy/OWaVYo68=@lists.linux.dev
-X-Gm-Message-State: AB4q+uGWJaaVE3Xu73uBsn62Rf27bJyhOZd1v+EMB6JaJ95zjKZ+WhMC
-	SHVUA5J8ZJLorPVUrLwrbpEcSON3Jrh3unWeXplHNHYNVfVBI7Y360Y9XQ0cTfNu5Ek=
-X-Gm-Gg: AZFdTZcr+k9AGfqGUgHpEOADwQzkRQL4yAZePxoLDGeLRfkuNA+dymoDMIA25Robykc
-	nxwbuK0qXKWt2wcdvWxKeGn1LPAGCuG8yBSau3ieavxj2HfJIHzv8ABx7CmuK8KmMBQfEHoCkj8
-	VG+mnSSMt+9GVGmLNnDadKLEjI1sJLYBvo9iaCC+N2rYs0VNojAJzfYu+WWcKQCFnAsBNil/oQI
-	txbcsthO9BgMi5Onl1oa1KQAkn8j/vV+6Q459at0CUb1WXnHXgv7AAtomzOCDXbiWwlrj9sABaf
-	q7EVkNdLN2JtuM2l37p9i54wLobDXA06nsHXujOdy5nHu+mtoUkMRGon1d4kZzkRVGYmTi6ucnK
-	NMqbw71k/hQDiNofWKOfC0Py8KAVylvDw5s7/3YUDaqbCDzNtiu+rcBb3iFFgsjQfBEGjsgCR5V
-	/aRXKBi0j06VuEcKI2I+lEPSom4I02tsI5tbOLtulvv5cmJgRPn9LNbFITwS62lJK7dyuoiPGPX
-	NYv9i2dWwB+8skJHg6OyUpy1Z8oPb/xU2awuNnTC9OXYiNgfFdDmSYm11nzbNwpy1D1lqaMs3pR
-	5AIe8iDxt6IuFhOtORwLildBaJFpVuxFgEcphhNN2A==
-X-Received: by 2002:a5d:6f1b:0:b0:4af:9172:3238 with SMTP id ffacd0b85a97d-4ea7fa42b1bmr2376167f8f.43.1797405205826;
-        Tue, 15 Dec 2026 23:13:25 -0800 (PST)
-Received: from localhost ([2c0f:3d00:6be:8900:2be5:31ba:2a22:f6a6])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5b89e616sm4340922f8f.14.2026.12.15.23.13.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 23:13:25 -0800 (PST)
-From: Dan Carpenter <dan@pereq.eu>
-Date: Wed, 16 Dec 2026 10:13:12 +0300
-Subject: [PATCH 3/3] KVM: arm64: selftests: Test exceptions injected with
- KVM_SET_VCPU_EVENTS
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WSnGGYPo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C1531F00936;
+	Wed, 16 Dec 2026 07:17:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797405480;
+	bh=O7R1pxXoZKmIJaI6oaodEal1gMhMFWgYirwwH0Z5kFA=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=WSnGGYPoZDEUSW2jQ9T+oOw1PWjKopQbUejqFegMHdRNsNooAiHa73HG2y7eJR9Zz
+	 SKn/rEc2jTauOsLQYQPp6r0dtAJHwg3DF37TLwh4NgURBfVVOqX1KUzkVT/D+FKrVQ
+	 CbRjN+fnMsWKiGc/bVl/EOFnzij7zWVe6Wne87nHJgZZIfjXZ+wP+0sxE9eFnIyPqa
+	 cwI3N0H96J/0Kvx5B3ph1rjbx5OiFJOnVSieT/UMtCEuxzpOELfbhKXYlOyf0ULZDD
+	 tp1zmPq0Ek2jCA8bIwu5QoQem5Xf7BdrHZPZ4xkkM2+V5TmQ3hZFdZF6TG11qaHebj
+	 V8Rubp6MdBAng==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: Alexey Kardashevskiy <aik@amd.com>, linux-coco@lists.linux.dev
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Joerg Roedel <joro@8bytes.org>,
+	Marc Zyngier <maz@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Will Deacon <will@kernel.org>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+	linaro-mm-sig@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-media@vger.kernel.org, linux-mm@kvack.org,
+	kvmarm@lists.linux.dev, patches@lists.linux.dev
+Subject: Re: [PATCH v11 16/23] dma-pool: Align shared atomic pools to the
+ CoCo sharing granule
+In-Reply-To: <yq5ao6alkazv.fsf@kernel.org>
+References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
+ <20261202095446.2029567-17-aneesh.kumar@kernel.org>
+ <244c7754-f82a-4e9e-97b2-b00bfac28afe@amd.com>
+ <yq5ao6alkazv.fsf@kernel.org>
+Date: Wed, 16 Dec 2026 12:47:42 +0530
+Message-ID: <yq5ald5pk82x.fsf@kernel.org>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -92,646 +97,221 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-nv-selftests-v1-3-edf9df930080@pereq.eu>
-References: <20261216-nv-selftests-v1-0-edf9df930080@pereq.eu>
-In-Reply-To: <20261216-nv-selftests-v1-0-edf9df930080@pereq.eu>
-To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, 
- Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
- Steffen Eiden <seiden@linux.ibm.com>, 
- Suzuki K Poulose <suzuki.poulose@arm.com>, 
- Zenghui Yu <yuzenghui@huawei.com>, 
- Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
- Mark Rutland <mark.rutland@arm.com>, Paolo Bonzini <pbonzini@redhat.com>, 
- Sean Christopherson <seanjc@google.com>, Shuah Khan <shuah@kernel.org>
-Cc: Karthik Bhargavan <karthik@pereq.eu>, 
- =?utf-8?q?Cl=C3=A9ment_Blaudeau?= <clement@cryspen.com>, 
- linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, 
- linux-kernel@vger.kernel.org, kvm@vger.kernel.org, 
- linux-kselftest@vger.kernel.org, Dan Carpenter <dan@pereq.eu>
-X-Mailer: b4 0.16.0
+Content-Type: text/plain
 
-Add a test that injects an SError or a synchronous external abort with
-the KVM_SET_VCPU_EVENTS ioctl and checks that the guest takes it exactly
-once, at the right exception level and vector, with the right ESR.
+Aneesh Kumar K.V <aneesh.kumar@kernel.org> writes:
 
-The test runs every combination of:
+> Alexey Kardashevskiy <aik@amd.com> writes:
+>
+>> On 2/12/26 20:54, Aneesh Kumar K.V (Arm) wrote:
+>
+>  [ ... 59 lines skipped ... ] 
+>
+>>> @@ -92,6 +95,21 @@ static int atomic_pool_expand(struct dma_gen_pool *dma_pool, size_t pool_size,
+>>>   	int ret = -ENOMEM;
+>>>   	pgprot_t prot __maybe_unused;
+>>>   
+>>> +	if (dma_pool->cc_shared) {
+>>> +		int err;
+>>> +
+>>> +		err = cc_shared_round_size(pool_size, &shared_size);
+>>> +		if (err)
+>>> +			return err;
+>>> +
+>>> +		pool_size = shared_size;
+>>> +		min_order = get_order(cc_shared_granule_size());
+>>> +		if (min_order > MAX_PAGE_ORDER)
+>>> +			return -E2BIG;
+>>> +
+>>> +		attrs = __DMA_ATTR_ALLOC_CC_SHARED;
+>>
+>>
+>> am I correct to assume I can ditch https://lore.kernel.org/r/20260916115159.1938195-10-aik@amd.com now?
+>>
+>
+>
+> It is not clear to me why that change was needed before. We should
+> already be marking things correctly. This patch passes attrs to
+> dma_alloc_from_contiguous().
+>
 
-- the exception: an SError or an external data abort;
-- where the vcpu is: EL1 without EL2, vEL2, or L2 with the exception
-  routed to L1 (HCR_EL2.AMO and TEA) or delivered to L2;
-- SErrors masked or unmasked, and for a VM without EL2 also masked with
-  SCTLR2_EL1.NMEA set;
-- the exit that userspace injects on: a ucall or an MMIO read;
-- what userspace does before the next KVM_RUN: nothing, two KVM_RUN
-  calls with immediate_exit, a KVM_GET/SET_VCPU_EVENTS round trip, or a
-  KVM_GET/SET_ONE_REG round trip of every register.
 
-When the SError is injected on an MMIO read, the test checks what
-happens to the read.  When KVM emulates the SError's entry (a vcpu with
-EL2 and SErrors unmasked, or an SError routed to L1), the read is
-cancelled and the load runs again after the SError.  A masked SError
-lets the read complete.  NMEA doesn't unmask the virtual SError that a
-VM without EL2 gets, so that read completes too.  The cases with NMEA
-are skipped unless the VM has FEAT_DoubleFault2 and FEAT_SCTLR2.
+I think I now understand why this is needed. We should do something
+similar to swiotlb_map() here. How about the following?
 
-A VM without EL2 and SErrors unmasked may do either.  The vcpu runs the
-load with the virtual SError pending, and the architecture doesn't say
-whether the SError or the load's stage 2 abort is taken first
-(R_RBZYL), so the test accepts both, as long as the read runs again
-only when the SError was taken on it.
+commit 2b5bfcdcc874f0e14669b7aa09f7f4cf521ebe6b
+Author: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
+Date:   Wed Dec 16 12:14:15 2026 +0530
 
-Each case runs in a child process, so that a failure in one doesn't
-stop the others.
+    dma-direct: Derive SWIOTLB allocation attributes from the pool
+    
+    A restricted SWIOTLB pool can contain shared memory even when
+    force_dma_unencrypted() is false for the device. For example, an SME
+    host may attach a shared pool to a device that supports encrypted DMA.
+    
+    Return the pool's sharing state through swiotlb_alloc() and use it when
+    checking the DMA mask and constructing the DMA address. This allows the
+    allocation to succeed with addressing that matches its backing memory.
+    
+    Also use the pool's sharing state when mapping the buffer into
+    userspace. The allocation attributes are local to the allocator and are
+    not passed back by a later dma_mmap_attrs() call. Add
+    is_swiotlb_shared() so this check works for any SWIOTLB pool, with a
+    stub when SWIOTLB is disabled.
+    
+    Fixes: d5fd03cdd6c0 ("dma: swiotlb: track pool encryption state and honor DMA_ATTR_CC_SHARED")
+    Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
 
-Signed-off-by: Dan Carpenter <dan@pereq.eu>
----
- tools/testing/selftests/kvm/Makefile.kvm           |   1 +
- .../selftests/kvm/arm64/pending_exceptions.c       | 562 +++++++++++++++++++++
- 2 files changed, 563 insertions(+)
-
-diff --git a/tools/testing/selftests/kvm/Makefile.kvm b/tools/testing/selftests/kvm/Makefile.kvm
-index e930c8bbbd40..c84a216580b2 100644
---- a/tools/testing/selftests/kvm/Makefile.kvm
-+++ b/tools/testing/selftests/kvm/Makefile.kvm
-@@ -200,6 +200,7 @@ TEST_GEN_PROGS_arm64 += arm64/nv_s2_tlbi_test
- TEST_GEN_PROGS_arm64 += arm64/external_aborts
- TEST_GEN_PROGS_arm64 += arm64/mmio_sign_ext
- TEST_GEN_PROGS_arm64 += arm64/page_fault_test
-+TEST_GEN_PROGS_arm64 += arm64/pending_exceptions
- TEST_GEN_PROGS_arm64 += arm64/psci_test
- TEST_GEN_PROGS_arm64 += arm64/sea_to_user
- TEST_GEN_PROGS_arm64 += arm64/set_id_regs
-diff --git a/tools/testing/selftests/kvm/arm64/pending_exceptions.c b/tools/testing/selftests/kvm/arm64/pending_exceptions.c
-new file mode 100644
-index 000000000000..0e2be043b43a
---- /dev/null
-+++ b/tools/testing/selftests/kvm/arm64/pending_exceptions.c
-@@ -0,0 +1,562 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * pending_exceptions - Test that an exception userspace injects with
-+ * KVM_SET_VCPU_EVENTS is taken exactly once, at the right place, whatever
-+ * userspace does before the vcpu runs again.
-+ *
-+ * Each case is one combination of:
-+ *
-+ *   kind:    an SError or a synchronous external data abort (SEA)
-+ *   context: EL1 of a VM without EL2, vEL2, or L2 with the exception routed
-+ *            to L1 (HCR_EL2.{AMO,TEA}) or delivered to L2
-+ *   masking: SErrors masked or unmasked (PSTATE.A) when the vcpu exits, and
-+ *            for a VM without EL2 also masked with SCTLR2_EL1.NMEA set
-+ *   exit:    the exit that userspace injects on: a ucall (an MMIO write) or
-+ *            an MMIO read that userspace completes
-+ *   op:      what userspace does before the next KVM_RUN: nothing, two
-+ *            KVM_RUN calls with immediate_exit, a KVM_GET/SET_VCPU_EVENTS
-+ *            round trip, or a KVM_GET/SET_ONE_REG round trip of every
-+ *            register
-+ *
-+ * After the injection the guest unmasks SErrors twice and finishes.  The
-+ * exception must have been taken once, at the expected exception level and
-+ * vector, with the expected ESR.
-+ *
-+ * An SError injected on an MMIO read whose entry KVM emulates (a vCPU with
-+ * EL2 and SErrors unmasked, or an SError routed to L1) cancels the read: the
-+ * SError is taken on the load, which runs again.  A masked SError lets the
-+ * read complete, and is taken later; NMEA doesn't unmask the virtual SError
-+ * that a VM without EL2 gets.  A VM without EL2 and SErrors unmasked may see
-+ * either: the vcpu runs the load with the virtual SError pending, and the
-+ * architecture doesn't say which of the two exceptions is taken first
-+ * (R_RBZYL).  The read must run again only when the SError was taken on it.
-+ */
-+#include <sys/wait.h>
-+
-+#include <asm/sysreg.h>
-+
-+#include "kvm_util.h"
-+#include "processor.h"
-+#include "test_util.h"
-+#include "ucall.h"
-+
-+#define MMIO_ADDR		0x8000000ULL
-+#define MMIO_DATA		0x5a5a5a5a5a5a5a5aULL
-+#define SERROR_ISS		(ESR_ELx_ISV | 0x1d1ed)
-+
-+enum kind { SERROR, SEA, NR_KINDS };
-+enum context { L1_EL1, L1_EL2, L2_TO_L1, L2_TO_L2, NR_CONTEXTS };
-+enum mask { UNMASKED, MASKED, MASKED_NMEA, NR_MASKS };
-+enum exit { EXIT_UCALL, EXIT_MMIO_READ, NR_EXITS };
-+enum op { OP_NONE, OP_IMMEDIATE_EXIT, OP_EVENTS, OP_ONE_REG, NR_OPS };
-+
-+static const char * const kind_name[] = { "SError", "SEA" };
-+static const char * const context_name[] = { "EL1", "vEL2", "L2 to L1", "L2 to L2" };
-+static const char * const mask_name[] = { "unmasked", "masked", "masked with NMEA" };
-+static const char * const exit_name[] = { "ucall", "MMIO read" };
-+static const char * const op_name[] = { "nothing", "immediate_exit", "events round trip",
-+					"ONE_REG round trip" };
-+
-+/* The case, set by userspace */
-+static int g_context, g_masked, g_exit;
-+static u64 l2_stack_top;
-+
-+/* What the guest saw */
-+static int taken;
-+static u64 taken_el, taken_lower, taken_esr, taken_elr;
-+static u64 loaded;
-+
-+static void record(struct ex_regs *regs, bool lower)
+diff --git a/include/linux/swiotlb.h b/include/linux/swiotlb.h
+index 5f24edf47b68..f0e22644ba85 100644
+--- a/include/linux/swiotlb.h
++++ b/include/linux/swiotlb.h
+@@ -176,6 +176,12 @@ static inline struct io_tlb_pool *swiotlb_find_pool(struct device *dev,
+ 	return NULL;
+ }
+ 
++/* Report the backing memory state for an address in a SWIOTLB pool. */
++static inline bool is_swiotlb_shared(struct device *dev, phys_addr_t paddr)
 +{
-+	WRITE_ONCE(taken, READ_ONCE(taken) + 1);
-+	WRITE_ONCE(taken_el, get_current_el());
-+	WRITE_ONCE(taken_lower, lower);
-+	WRITE_ONCE(taken_esr, read_sysreg(esr_el1));
-+	WRITE_ONCE(taken_elr, regs->pc);
++	return swiotlb_find_pool(dev, paddr) && dev->dma_io_tlb_mem->cc_shared;
 +}
 +
-+static void serror_current(struct ex_regs *regs)
+ static inline bool is_swiotlb_force_bounce(struct device *dev)
+ {
+ 	struct io_tlb_mem *mem = dev->dma_io_tlb_mem;
+@@ -206,6 +212,12 @@ static inline struct io_tlb_pool *swiotlb_find_pool(struct device *dev,
+ {
+ 	return NULL;
+ }
++
++static inline bool is_swiotlb_shared(struct device *dev, phys_addr_t paddr)
 +{
-+	record(regs, false);
++	return false;
 +}
 +
-+static void serror_lower(struct ex_regs *regs)
+ static inline bool is_swiotlb_force_bounce(struct device *dev)
+ {
+ 	return false;
+@@ -290,7 +302,7 @@ extern void swiotlb_print_info(void);
+ 
+ #ifdef CONFIG_DMA_RESTRICTED_POOL
+ struct page *swiotlb_alloc(struct device *dev, size_t size,
+-		unsigned long attrs);
++		unsigned long *attrs);
+ bool swiotlb_free(struct device *dev, struct page *page, size_t size);
+ void swiotlb_free_from_pool(struct device *dev,
+ 		phys_addr_t tlb_addr, struct io_tlb_pool *pool);
+@@ -301,7 +313,7 @@ static inline bool is_swiotlb_for_alloc(struct device *dev)
+ }
+ #else
+ static inline struct page *swiotlb_alloc(struct device *dev, size_t size,
+-		unsigned long attrs)
++		unsigned long *attrs)
+ {
+ 	return NULL;
+ }
+diff --git a/kernel/dma/direct.c b/kernel/dma/direct.c
+index eb8612fa5b1c..5dc54ba84101 100644
+--- a/kernel/dma/direct.c
++++ b/kernel/dma/direct.c
+@@ -70,10 +70,10 @@ static gfp_t dma_direct_optimal_gfp_mask(struct device *dev, u64 *phys_limit)
+ 	return 0;
+ }
+ 
+-bool dma_coherent_ok(struct device *dev, phys_addr_t phys, size_t size)
++static bool __dma_coherent_ok(struct device *dev, phys_addr_t phys, size_t size,
++		bool unencrypted)
+ {
+-	bool require_decrypted = force_dma_unencrypted(dev);
+-	dma_addr_t dma_addr = phys_to_dma_direct(dev, phys, require_decrypted);
++	dma_addr_t dma_addr = phys_to_dma_direct(dev, phys, unencrypted);
+ 
+ 	if (dma_addr == DMA_MAPPING_ERROR)
+ 		return false;
+@@ -81,12 +81,18 @@ bool dma_coherent_ok(struct device *dev, phys_addr_t phys, size_t size)
+ 		min_not_zero(dev->coherent_dma_mask, dev->bus_dma_limit);
+ }
+ 
++bool dma_coherent_ok(struct device *dev, phys_addr_t phys, size_t size)
 +{
-+	record(regs, true);
++	return __dma_coherent_ok(dev, phys, size, force_dma_unencrypted(dev));
 +}
 +
-+extern char mmio_load[];
-+
-+/*
-+ * An abort injected on the MMIO read replaces the read, so skip it.  On a
-+ * ucall the library has already completed the write, and the abort is taken
-+ * on the next instruction.
-+ */
-+static void skip_aborted_load(struct ex_regs *regs)
-+{
-+	if (regs->pc == (u64)mmio_load)
-+		regs->pc += 4;
-+}
-+
-+static void sea_current(struct ex_regs *regs)
-+{
-+	record(regs, false);
-+	skip_aborted_load(regs);
-+}
-+
-+static void sea_lower(struct ex_regs *regs)
-+{
-+	record(regs, true);
-+	skip_aborted_load(regs);
-+}
-+
-+/* The code that exits to userspace, in the context under test */
-+static void body(void)
-+{
-+	if (g_masked == MASKED_NMEA)
-+		write_sysreg_s(read_sysreg_s(SYS_SCTLR2_EL1) | SCTLR2_EL1_NMEA, SYS_SCTLR2_EL1);
-+	if (g_masked != UNMASKED)
-+		local_serror_disable();
+ static struct page *dma_direct_alloc_swiotlb(struct device *dev, size_t size,
+-		unsigned long attrs)
++		unsigned long *attrs)
+ {
+ 	struct page *page = swiotlb_alloc(dev, size, attrs);
+ 
+-	if (page && !dma_coherent_ok(dev, page_to_phys(page), size)) {
++	if (page && !__dma_coherent_ok(dev, page_to_phys(page), size,
++				       *attrs & __DMA_ATTR_ALLOC_CC_SHARED)) {
+ 		swiotlb_free(dev, page, size);
+ 		return NULL;
+ 	}
+@@ -292,7 +298,7 @@ void *dma_direct_alloc(struct device *dev, size_t size,
+ 	}
+ 
+ 	if (is_swiotlb_for_alloc(dev)) {
+-		page = dma_direct_alloc_swiotlb(dev, size, attrs);
++		page = dma_direct_alloc_swiotlb(dev, size, &attrs);
+ 		if (page) {
+ 			/*
+ 			 * swiotlb allocations comes from pool already marked
+@@ -441,7 +447,7 @@ struct page *dma_direct_alloc_pages(struct device *dev, size_t size,
+ 						  &cpu_addr, gfp, attrs);
+ 
+ 	if (is_swiotlb_for_alloc(dev)) {
+-		page = dma_direct_alloc_swiotlb(dev, size, attrs);
++		page = dma_direct_alloc_swiotlb(dev, size, &attrs);
+ 		if (!page)
+ 			return NULL;
+ 
+@@ -640,7 +646,8 @@ int dma_direct_mmap(struct device *dev, struct vm_area_struct *vma,
+ 	const pgoff_t pgoff_end = vma_end_pgoff(vma);
+ 	int ret = -ENXIO;
+ 
+-	if (force_dma_unencrypted(dev))
++	if (force_dma_unencrypted(dev) ||
++	    is_swiotlb_shared(dev, PFN_PHYS(pfn)))
+ 		attrs |= DMA_ATTR_CC_SHARED;
+ 
+ 	vma->vm_page_prot = dma_pgprot(dev, vma->vm_page_prot, attrs);
+diff --git a/kernel/dma/swiotlb.c b/kernel/dma/swiotlb.c
+index 32908a559bcf..bcd6782f450b 100644
+--- a/kernel/dma/swiotlb.c
++++ b/kernel/dma/swiotlb.c
+@@ -2000,7 +2000,8 @@ static inline void swiotlb_create_debugfs_files(struct io_tlb_mem *mem,
+ 
+ #ifdef CONFIG_DMA_RESTRICTED_POOL
+ 
+-struct page *swiotlb_alloc(struct device *dev, size_t size, unsigned long attrs)
++struct page *swiotlb_alloc(struct device *dev, size_t size,
++		unsigned long *attrs)
+ {
+ 	struct io_tlb_mem *mem = dev->dma_io_tlb_mem;
+ 	struct io_tlb_pool *pool;
+@@ -2011,9 +2012,6 @@ struct page *swiotlb_alloc(struct device *dev, size_t size, unsigned long attrs)
+ 	if (!mem)
+ 		return NULL;
+ 
+-	if (mem->cc_shared != !!(attrs & __DMA_ATTR_ALLOC_CC_SHARED))
+-		return NULL;
+-
+ 	align = (1 << (get_order(size) + PAGE_SHIFT)) - 1;
+ 	index = swiotlb_find_slots(dev, 0, size, align, &pool);
+ 	if (index == -1)
+@@ -2027,6 +2025,12 @@ struct page *swiotlb_alloc(struct device *dev, size_t size, unsigned long attrs)
+ 		return NULL;
+ 	}
+ 
++	/* Derive DMA addressing and CPU mappings from the pool's memory. */
++	if (mem->cc_shared)
++		*attrs |= __DMA_ATTR_ALLOC_CC_SHARED;
 +	else
-+		local_serror_enable();
-+	isb();
++		*attrs &= ~__DMA_ATTR_ALLOC_CC_SHARED;
 +
-+	if (g_exit == EXIT_UCALL) {
-+		GUEST_SYNC(0);
-+	} else {
-+		u64 val = 0;
-+
-+		asm volatile(".global mmio_load\n"
-+			     "mmio_load: ldr %0, [%1]"
-+			     : "+r" (val) : "r" (MMIO_ADDR) : "memory");
-+		WRITE_ONCE(loaded, val);
-+	}
-+
-+	/* Give a pending SError, and a second one if there is one, a chance */
-+	local_serror_enable();
-+	isb();
-+	local_serror_disable();
-+	local_serror_enable();
-+	isb();
-+	local_serror_disable();
-+
-+	GUEST_DONE();
-+}
-+
-+/*
-+ * Run L2 at EL1 on the test's stage 1, with no stage 2 of L1's own, and with
-+ * SErrors and external aborts routed to L1 or not.  With E2H=1 the _EL1
-+ * accessors reach the EL2 registers and the _EL12 accessors the EL1 ones.
-+ */
-+static void enter_l2(void)
-+{
-+	u64 hcr = read_sysreg(hcr_el2) & ~(HCR_EL2_TGE | HCR_EL2_VM | HCR_EL2_AMO | HCR_EL2_TEA);
-+
-+	if (g_context == L2_TO_L1)
-+		hcr |= HCR_EL2_AMO | HCR_EL2_TEA;
-+
-+	write_sysreg_s(read_sysreg(sctlr_el1), SYS_SCTLR_EL12);
-+	write_sysreg_s(read_sysreg(tcr_el1), SYS_TCR_EL12);
-+	write_sysreg_s(read_sysreg(ttbr0_el1), SYS_TTBR0_EL12);
-+	write_sysreg_s(read_sysreg(mair_el1), SYS_MAIR_EL12);
-+	write_sysreg_s(read_sysreg(cpacr_el1), SYS_CPACR_EL12);
-+	write_sysreg_s(read_sysreg(vbar_el1), SYS_VBAR_EL12);
-+	write_sysreg(l2_stack_top, sp_el1);
-+	write_sysreg(0, vttbr_el2);
-+	write_sysreg(hcr, hcr_el2);
-+	isb();
-+
-+	write_sysreg(PSR_MODE_EL1h | PSR_F_BIT | PSR_I_BIT | PSR_A_BIT | PSR_D_BIT, spsr_el2);
-+	write_sysreg((u64)body, elr_el2);
-+	asm volatile("eret");
-+	GUEST_FAIL("eret to L2 returned");
-+}
-+
-+static void guest_code(void)
-+{
-+	if (g_context == L2_TO_L1 || g_context == L2_TO_L2)
-+		enter_l2();
-+
-+	/* As a guest hypervisor runs: SErrors at EL2 are only taken with AMO */
-+	if (g_context == L1_EL2) {
-+		write_sysreg(read_sysreg(hcr_el2) | HCR_EL2_AMO, hcr_el2);
-+		isb();
-+	}
-+	body();
-+}
-+
-+struct expect {
-+	u64 el;
-+	bool lower;
-+	u64 ec;
-+};
-+
-+/*
-+ * Without RAS, HCR_EL2.TEA is RES0 and an external abort from L2 stays in L2.
-+ */
-+static struct expect expected(int kind, int context, bool ras)
-+{
-+	struct expect e = { .el = 1 };
-+
-+	if (context == L1_EL2) {
-+		e.el = 2;
-+	} else if (context == L2_TO_L1 && (kind == SERROR || ras)) {
-+		e.el = 2;
-+		e.lower = true;
-+	}
-+	if (kind == SERROR)
-+		e.ec = ESR_ELx_EC_SERROR;
-+	else
-+		e.ec = e.lower ? ESR_ELx_EC_DABT_LOW : ESR_ELx_EC_DABT_CUR;
-+	return e;
-+}
-+
-+enum read_outcome { READ_COMPLETES, READ_DROPPED, READ_EITHER };
-+
-+/* What an SError injected on an MMIO read does to the read */
-+static int read_outcome(int context, int masked)
-+{
-+	if (context == L2_TO_L1)
-+		return READ_DROPPED;
-+	if (masked != UNMASKED)
-+		return READ_COMPLETES;
-+	return context == L1_EL1 ? READ_EITHER : READ_DROPPED;
-+}
-+
-+static bool vcpu_has_nmea(struct kvm_vcpu *vcpu)
-+{
-+	u64 pfr1 = vcpu_get_reg(vcpu, KVM_ARM64_SYS_REG(SYS_ID_AA64PFR1_EL1));
-+	u64 mmfr3 = vcpu_get_reg(vcpu, KVM_ARM64_SYS_REG(SYS_ID_AA64MMFR3_EL1));
-+
-+	return SYS_FIELD_GET(ID_AA64PFR1_EL1, DF2, pfr1) &&
-+	       SYS_FIELD_GET(ID_AA64MMFR3_EL1, SCTLRX, mmfr3);
-+}
-+
-+static bool vcpu_has_ras(struct kvm_vcpu *vcpu)
-+{
-+	u64 pfr0 = vcpu_get_reg(vcpu, KVM_ARM64_SYS_REG(SYS_ID_AA64PFR0_EL1));
-+
-+	return SYS_FIELD_GET(ID_AA64PFR0_EL1, RAS, pfr0);
-+}
-+
-+static void one_reg_round_trip(struct kvm_vcpu *vcpu)
-+{
-+	struct kvm_reg_list *list = vcpu_get_reg_list(vcpu);
-+	u8 val[256];
-+	struct kvm_one_reg reg = { .addr = (u64)val };
-+	u64 i;
-+
-+	for (i = 0; i < list->n; i++) {
-+		reg.id = list->reg[i];
-+		if (KVM_REG_SIZE(reg.id) > sizeof(val) ||
-+		    __vcpu_ioctl(vcpu, KVM_GET_ONE_REG, &reg))
-+			continue;
-+		/* Registers that can't be written after the first run fail */
-+		__vcpu_ioctl(vcpu, KVM_SET_ONE_REG, &reg);
-+	}
-+	free(list);
-+}
-+
-+/* KVM_RUN, and the ucall it stopped on, or -1 with the reason in buf */
-+static int run(struct kvm_vcpu *vcpu, struct ucall *uc, char *buf, size_t len)
-+{
-+	struct kvm_run *r = vcpu->run;
-+	int cmd;
-+
-+	if (__vcpu_run(vcpu)) {
-+		snprintf(buf, len, "KVM_RUN failed, errno %d", errno);
-+		return -1;
-+	}
-+	if (r->exit_reason == KVM_EXIT_MMIO && r->mmio.phys_addr != vcpu->vm->ucall_mmio_addr)
-+		return UCALL_NONE;
-+
-+	cmd = get_ucall(vcpu, uc);
-+	if (cmd == UCALL_ABORT) {
-+		snprintf(buf, len, "guest assert: %.200s", (const char *)uc->buffer);
-+		return -1;
-+	}
-+	if (cmd == UCALL_UNHANDLED) {
-+		snprintf(buf, len, "unhandled exception, vector %lu, ec 0x%lx%s, pc 0x%lx",
-+			 uc->args[0], uc->args[1], uc->args[2] ? "" : " (not valid)",
-+			 (unsigned long)vcpu_get_reg(vcpu, ARM64_CORE_REG(regs.pc)));
-+		return -1;
-+	}
-+	return cmd;
-+}
-+
-+static void describe_exit(struct kvm_vcpu *vcpu, char *buf, size_t len, const char *what)
-+{
-+	struct kvm_run *r = vcpu->run;
-+
-+	snprintf(buf, len, "%s: exit reason %u, MMIO %s 0x%llx, pc 0x%lx", what, r->exit_reason,
-+		 r->mmio.is_write ? "write to" : "read from", r->mmio.phys_addr,
-+		 (unsigned long)vcpu_get_reg(vcpu, ARM64_CORE_REG(regs.pc)));
-+}
-+
-+#define SKIPPED		((const char *)1)
-+
-+/* Returns NULL on success, SKIPPED, or why the case failed */
-+static const char *run_case(int kind, int context, int masked, int exit_kind, int op,
-+			    char *buf, size_t len)
-+{
-+	struct kvm_vcpu_events events = {};
-+	struct kvm_vcpu_init init;
-+	struct kvm_vcpu *vcpu;
-+	struct expect e;
-+	struct kvm_vm *vm;
-+	struct ucall uc;
-+	bool ras;
-+	gva_t stack;
-+	u64 exit_pc;
-+	int cmd, reads = 1;
-+
-+	vm = vm_create(1);
-+	kvm_get_default_vcpu_target(vm, &init);
-+	if (context == L1_EL1)
-+		init.features[0] &= ~BIT(KVM_ARM_VCPU_HAS_EL2);
-+	else
-+		init.features[0] |= BIT(KVM_ARM_VCPU_HAS_EL2);
-+	vcpu = aarch64_vcpu_add(vm, 0, &init, guest_code);
-+	kvm_arch_vm_finalize_vcpus(vm);
-+	ras = vcpu_has_ras(vcpu);
-+	e = expected(kind, context, ras);
-+	if (masked == MASKED_NMEA && !vcpu_has_nmea(vcpu)) {
-+		kvm_vm_free(vm);
-+		return SKIPPED;
-+	}
-+
-+	vm_init_descriptor_tables(vm);
-+	vcpu_init_descriptor_tables(vcpu);
-+	vm_install_exception_handler(vm, VECTOR_ERROR_CURRENT, serror_current);
-+	vm_install_exception_handler(vm, VECTOR_ERROR_LOWER_64, serror_lower);
-+	vm_install_sync_handler(vm, VECTOR_SYNC_CURRENT, ESR_ELx_EC_DABT_CUR, sea_current);
-+	vm_install_sync_handler(vm, VECTOR_SYNC_LOWER_64, ESR_ELx_EC_DABT_LOW, sea_lower);
-+	virt_map(vm, MMIO_ADDR, MMIO_ADDR, 1);
-+
-+	stack = vm_alloc(vm, 4 * vm->page_size, KVM_UTIL_MIN_VADDR);
-+	l2_stack_top = stack + 4 * vm->page_size;
-+	g_context = context;
-+	g_masked = masked;
-+	g_exit = exit_kind;
-+	sync_global_to_guest(vm, l2_stack_top);
-+	sync_global_to_guest(vm, g_context);
-+	sync_global_to_guest(vm, g_masked);
-+	sync_global_to_guest(vm, g_exit);
-+
-+	/* Run to the exit that userspace injects on */
-+	cmd = run(vcpu, &uc, buf, len);
-+	if (cmd < 0)
-+		goto fail;
-+	if (exit_kind == EXIT_UCALL) {
-+		if (cmd != UCALL_SYNC) {
-+			describe_exit(vcpu, buf, len, "no ucall before the injection");
-+			goto fail;
-+		}
-+	} else {
-+		if (cmd != UCALL_NONE || vcpu->run->exit_reason != KVM_EXIT_MMIO ||
-+		    vcpu->run->mmio.is_write || vcpu->run->mmio.phys_addr != MMIO_ADDR) {
-+			describe_exit(vcpu, buf, len, "expected an MMIO read");
-+			goto fail;
-+		}
-+		memcpy(vcpu->run->mmio.data, &(u64){ MMIO_DATA }, sizeof(u64));
-+	}
-+	exit_pc = vcpu_get_reg(vcpu, ARM64_CORE_REG(regs.pc));
-+
-+	if (kind == SERROR) {
-+		events.exception.serror_pending = true;
-+		if (ras) {
-+			events.exception.serror_has_esr = true;
-+			events.exception.serror_esr = SERROR_ISS;
-+		}
-+	} else {
-+		events.exception.ext_dabt_pending = true;
-+	}
-+	vcpu_events_set(vcpu, &events);
-+
-+	switch (op) {
-+	case OP_IMMEDIATE_EXIT:
-+		vcpu_run_complete_io(vcpu);
-+		vcpu_run_complete_io(vcpu);
-+		break;
-+	case OP_EVENTS:
-+		vcpu_events_get(vcpu, &events);
-+		vcpu_events_set(vcpu, &events);
-+		break;
-+	case OP_ONE_REG:
-+		one_reg_round_trip(vcpu);
-+		break;
-+	}
-+
-+	cmd = run(vcpu, &uc, buf, len);
-+	if (cmd < 0)
-+		goto fail;
-+
-+	/* The read again, after an SError that cancelled it */
-+	if (cmd == UCALL_NONE && exit_kind == EXIT_MMIO_READ && kind == SERROR &&
-+	    vcpu->run->exit_reason == KVM_EXIT_MMIO && !vcpu->run->mmio.is_write &&
-+	    vcpu->run->mmio.phys_addr == MMIO_ADDR) {
-+		reads++;
-+		memcpy(vcpu->run->mmio.data, &(u64){ MMIO_DATA }, sizeof(u64));
-+		cmd = run(vcpu, &uc, buf, len);
-+		if (cmd < 0)
-+			goto fail;
-+	}
-+
-+	if (cmd != UCALL_DONE) {
-+		describe_exit(vcpu, buf, len, "expected the guest to finish");
-+		sync_global_from_guest(vm, taken);
-+		sync_global_from_guest(vm, taken_elr);
-+		snprintf(buf + strlen(buf), len - strlen(buf),
-+			 "; taken %d times, last ELR 0x%lx, the exit was at 0x%lx", taken,
-+			 (unsigned long)taken_elr, (unsigned long)exit_pc);
-+		goto fail;
-+	}
-+
-+	sync_global_from_guest(vm, taken);
-+	sync_global_from_guest(vm, taken_el);
-+	sync_global_from_guest(vm, taken_lower);
-+	sync_global_from_guest(vm, taken_esr);
-+	sync_global_from_guest(vm, taken_elr);
-+	sync_global_from_guest(vm, loaded);
-+
-+	if (taken != 1) {
-+		snprintf(buf, len, "taken %d times", taken);
-+		goto fail;
-+	}
-+	if (taken_el != e.el || taken_lower != e.lower) {
-+		snprintf(buf, len, "taken at EL%lu from %s, expected EL%lu from %s",
-+			 (unsigned long)taken_el, taken_lower ? "a lower EL" : "the same EL",
-+			 (unsigned long)e.el, e.lower ? "a lower EL" : "the same EL");
-+		goto fail;
-+	}
-+	if (ESR_ELx_EC(taken_esr) != e.ec) {
-+		snprintf(buf, len, "ESR 0x%lx, expected EC 0x%lx", (unsigned long)taken_esr,
-+			 (unsigned long)e.ec);
-+		goto fail;
-+	}
-+	if (kind == SERROR && ras && (taken_esr & ESR_ELx_ISS_MASK) != SERROR_ISS) {
-+		snprintf(buf, len, "ESR 0x%lx, expected ISS 0x%lx", (unsigned long)taken_esr,
-+			 (unsigned long)SERROR_ISS);
-+		goto fail;
-+	}
-+	if (kind == SERROR && exit_kind == EXIT_MMIO_READ) {
-+		int outcome = read_outcome(context, masked);
-+		bool on_load = taken_elr == exit_pc;
-+
-+		if (reads != (on_load ? 2 : 1) ||
-+		    (outcome != READ_EITHER && on_load != (outcome == READ_DROPPED))) {
-+			snprintf(buf, len,
-+				 "the read ran %d times, SError at 0x%lx, load at 0x%lx, expected %s",
-+				 reads, (unsigned long)taken_elr, (unsigned long)exit_pc,
-+				 outcome == READ_DROPPED ? "it dropped" :
-+				 outcome == READ_COMPLETES ? "it completed" : "either");
-+			goto fail;
-+		}
-+		if (loaded != MMIO_DATA) {
-+			snprintf(buf, len, "the read returned 0x%lx", (unsigned long)loaded);
-+			goto fail;
-+		}
-+	}
-+
-+	/* The abort replaces the access the vcpu exited on */
-+	if (kind == SEA && taken_elr != exit_pc) {
-+		snprintf(buf, len, "ELR 0x%lx, the exit was at 0x%lx", (unsigned long)taken_elr,
-+			 (unsigned long)exit_pc);
-+		goto fail;
-+	}
-+	if (kind == SEA && (taken_esr & ESR_ELx_FSC_TYPE) != ESR_ELx_FSC_EXTABT) {
-+		snprintf(buf, len, "ESR 0x%lx, expected an external abort",
-+			 (unsigned long)taken_esr);
-+		goto fail;
-+	}
-+
-+	kvm_vm_free(vm);
-+	return NULL;
-+fail:
-+	kvm_vm_free(vm);
-+	return buf;
-+}
-+
-+/*
-+ * Runs one case in a child, so that a library assert in one case doesn't stop
-+ * the others.
-+ */
-+static void test_case(int kind, int context, int masked, int exit_kind, int op, bool el2)
-+{
-+	char name[128], buf[512];
-+	const char *err;
-+	int status;
-+	pid_t pid;
-+
-+	snprintf(name, sizeof(name), "%s in %s, %s, after a %s, then %s",
-+		 kind_name[kind], context_name[context],
-+		 kind == SEA ? "-" : mask_name[masked],
-+		 exit_name[exit_kind], op_name[op]);
-+
-+	if (context != L1_EL1 && !el2) {
-+		ksft_test_result_skip("%s: no EL2\n", name);
-+		return;
-+	}
-+
-+	fflush(stdout);
-+	pid = fork();
-+	TEST_ASSERT(pid >= 0, "fork() failed");
-+	if (!pid) {
-+		err = run_case(kind, context, masked, exit_kind, op, buf, sizeof(buf));
-+		if (err == SKIPPED)
-+			_exit(KSFT_SKIP);
-+		if (err)
-+			printf("# %s: %s\n", name, err);
-+		fflush(stdout);
-+		_exit(err ? 1 : 0);
-+	}
-+
-+	waitpid(pid, &status, 0);
-+	if (WIFEXITED(status) && !WEXITSTATUS(status))
-+		ksft_test_result_pass("%s\n", name);
-+	else if (WIFEXITED(status) && WEXITSTATUS(status) == KSFT_SKIP)
-+		ksft_test_result_skip("%s: no FEAT_DoubleFault2 and FEAT_SCTLR2\n", name);
-+	else if (WIFEXITED(status))
-+		ksft_test_result_fail("%s\n", name);
-+	else
-+		ksft_test_result_fail("%s: killed by signal %d\n", name,
-+				      WIFSIGNALED(status) ? WTERMSIG(status) : 0);
-+}
-+
-+/* NMEA only for a VM without EL2, where the SError is a virtual one */
-+static int nr_masks(int kind, int context)
-+{
-+	if (kind != SERROR)
-+		return 1;
-+	return context == L1_EL1 ? NR_MASKS : MASKED_NMEA;
-+}
-+
-+int main(void)
-+{
-+	int kind, context, masked, exit_kind, op, n = 0;
-+	bool el2 = test_supports_el2();
-+
-+	/* Masking only matters for an SError */
-+	for (context = 0; context < NR_CONTEXTS; context++)
-+		for (kind = 0; kind < NR_KINDS; kind++)
-+			n += nr_masks(kind, context) * NR_EXITS * NR_OPS;
-+
-+	ksft_print_header();
-+	ksft_set_plan(n);
-+
-+	for (context = 0; context < NR_CONTEXTS; context++) {
-+		for (kind = 0; kind < NR_KINDS; kind++) {
-+			for (masked = (kind == SERROR ? UNMASKED : MASKED);
-+			     masked < (kind == SERROR ? nr_masks(kind, context) : MASKED + 1);
-+			     masked++) {
-+				for (exit_kind = 0; exit_kind < NR_EXITS; exit_kind++) {
-+					for (op = 0; op < NR_OPS; op++)
-+						test_case(kind, context, masked,
-+							  exit_kind, op, el2);
-+				}
-+			}
-+		}
-+	}
-+
-+	ksft_finished();
-+}
-
--- 
-2.53.0
+ 	return pfn_to_page(PFN_DOWN(tlb_addr));
+ }
+ 
 
