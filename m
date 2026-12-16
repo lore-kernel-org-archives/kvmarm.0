@@ -1,105 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797405650;
-	b=o5Q0yfylbytliBgi/gMj8pJTfEIDq6N9Dk4QG+8NUH0rpkOrjcpBGMgpiJsZwHauCWFn
-	 8o3Xii/FbJVPJ6qX5oenZm3HqW0pfzPLey45pSpmASu2NuVZKsMymFD5DV8jEL0pRg99T
-	 SqH3Kgc2kqBbMP0JAOkXArKaJ3EqoJfiULj+sB42KHAdSMcHAJoDnBw/E5Bv+K6cweDnK
-	 BvlMgxXRApCo+naJnKWQgrq/BoaxFWE6EMKoVwZufw2f5ixkt/9y8E/kL1wZRw0AbnaoH
-	 NCRwChcJBeY2s3MEA3g+MK+yn7WmCMSGHXWqxJd4xe55PlMBdUOrj71uvq8ByjuwTAQ==
+	t=1797405943;
+	b=rCE+Sf4fte7mI/rBF1p+7J7sf3+rup0yCSm2dPLFuQXeiPd7jxvLUCOBgBQ80PUx5Eqj
+	 YRqyV01jUcmPR6nwUSPtqAD+4qt3pL/8+pfx2IKibOHq0YhwOzU4b+zrN1CfyH1fzZlXO
+	 fmCpkU48i82bBO2P4QGk299ukvyycIyx0KXQ7Q8hXsmRewfGI3huY+a0HUIKkbn6pM6KG
+	 8B92Oe9SBUMOW8n5yv6p8NmmjSk6YUrXSltIfkMMXSI7peIjrH1N9b2S5AjVUpooVlI25
+	 m/yWas7CX5PCMiaxg5SJp6esyFkXMcMY9o0YSPvTNkkvET6Jk4u9mr/zTkFbjsYimEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797405650;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=30UrNdjIyH4ngzngbhU/fzV0bQCyv9cgUubcUgdvfjg=;
-	b=F/9DJLYSJS2qKjdEeUMv5MXP459HESIg8XLJLcyGHWcKy2ti0yxo69L8qKtFuYI9smIy
-	 Yu629rii1y0URHJOmgw5OT1zQfmVPQnKjTEvT+AoSttJXf5cQYrKWwLkF26HLoMDBYh/Y
-	 9ciqV0/0Id8YtR/aemrOjxeQcFEwMTeUc9PAcu7tF2fW7/eD+qiltp8wkNa0oIo1QUC1Z
-	 h79vXenYPFaIGP22bEBsn2QdfjzqEu/85N9uMb6kAHXlD9l7HkqDEAMwqXw0wBujIhjP9
-	 I4f4Dys4AILyH/c/T4P7lmXP2U2ielmf3hnWQ7l4uFgYN3TMZiUigeM36TlTKTs/4Ag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797405943;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=2Wvt/DzA8R6v/nwqXk2rYa9j1s4BClE2HD8vE0Jlorg=;
+	b=ZfknBkXG0a1J7nsHrHqWS4ADruu6+bFit5W+jP7VZDQYCiq+bl4N7/yL1sCdfs7Eb1b4
+	 fWVpVLDciyI7SRMAneZIPBCWSK+4jAxVAOajATPuSegf9GkcsOWxB91HRIe0xC6zDhpSc
+	 ar0PkOH3euRgxUZf6jNHe0nCD3G6C2lkO3peHA0E5v1cEyvh6RmzV/f84MELVyCJEMcXM
+	 nKan/FgHA5mu9n6vMKBIlPzJHAngYClMFOb/sRfRbs1XdxJZLpPB2mYX8d2ceAWX8b7AI
+	 9MuhDzoc7vo841+Z1VPZ0+EVIR5flUXYOAf5b8Jzy6ItaKna4o6TrqWOG6rlcv9hOpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=alien8.de;
-	spf=pass smtp.mailfrom=alien8.de;
-	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b="gB5GdmH/";
-	arc=none smtp.remote-ip=65.109.113.108
-Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BigAwuwg;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D218A606A31D;
-	Wed, 16 Dec 2026 07:20:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D218A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6222C606A31D;
+	Wed, 16 Dec 2026 07:25:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=gB5GdmH/
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 5B2CD40E021D;
-	Wed, 16 Dec 2026 07:20:45 +0000 (UTC)
-X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
-Received: from mail.alien8.de ([127.0.0.1])
-	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
-	with ESMTP id ISBVouOnCGW0; Wed, 16 Dec 2026 07:20:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
-	t=1797405641; bh=30UrNdjIyH4ngzngbhU/fzV0bQCyv9cgUubcUgdvfjg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=gB5GdmH/h604Rc/8HG1XwPZg/iKqujTHZra3O+l86ezfDPf/+0iNMwLOrlplaB4SR
-	 YtbR70IsNVowk/pS5LS2vns1xvnauMtNp8yyHFI/DvfsI/ibGl9Y9qq2jIMC4K1SD6
-	 aINGulnmTPXIgMHACynQc9tzWXzw+bNmG1yqUEC+cQ8qjAAspz4TcaIyjKSyJa2y5H
-	 bOR4RmjLGncXwO3KiWSk8aBXN4qWoCZzLJxojEiELILx1mcRVlNE2MlZ8QyfugCh44
-	 8ulCImpQCBjhQDpMcoh5/oAIPN7eE1spgzXbGITxWB4Se/OhR6Vw40vLR+MSxcaSAe
-	 fy+q/MWujYywdGIMcKNpGXQ7yRFIUSiuj7wLViypS/fLmGvYUtmxlJM32cHeHGfZbF
-	 AYDt/YUE1ck9y+S/0TeqNozuuJ4JSLU7EMfJlkGVjxvQTasj/kFMWpnv/TwEugS/Uj
-	 AvlrNd2Kq5ThlueSIWYEbqzzhVgyucYHn0dd9sAY2qhFWwOgwVkGsO+0CwHHspX/fJ
-	 pBR+1pEL8dpxwUTW6xYRVB8+9PDfZyv3hYLUIK3SvaO8Z025CDCYuEGiWYb8pcAbvx
-	 gk/Ax9no6xHFjcpjQR+LImk+xqFSukfvAf4cw66ckCRjTAAloQn3FAhsFgTA2gZDiX
-	 8erNPIpvqz9/4d16lNRAJWHY=
-Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::1b])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
-	(No client certificate requested)
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 5A5B940E01B4;
-	Wed, 16 Dec 2026 07:19:58 +0000 (UTC)
-Date: Tue, 15 Dec 2026 23:19:55 -0800
-From: Borislav Petkov <bp@alien8.de>
-To: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
-Cc: linux-coco@lists.linux.dev, Andrew Morton <akpm@linux-foundation.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
-	Marc Zyngier <maz@kernel.org>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Steven Price <steven.price@arm.com>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Will Deacon <will@kernel.org>,
-	"T.J. Mercier" <tjmercier@google.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
-	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
-	linaro-mm-sig@lists.linaro.org,
-	linux-arm-kernel@lists.infradead.org, linux-media@vger.kernel.org,
-	linux-mm@kvack.org, kvmarm@lists.linux.dev, patches@lists.linux.dev
-Subject: Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
- decryption transitions
-Message-ID: <20261216071955.GBayI7m4XXa4-E-SsL@fat_crate.local>
-References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
- <20261216053807.127524-10-aneesh.kumar@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BigAwuwg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C63D01F00936;
+	Wed, 16 Dec 2026 07:25:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797405943;
+	bh=2Wvt/DzA8R6v/nwqXk2rYa9j1s4BClE2HD8vE0Jlorg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=BigAwuwgfhxOmIGSI4Bqb9Ea167Sk9Jl6BYk8xjKLB5cbSqWJy9p0RW395LJMWfz9
+	 1tZlAYbrqx44pcfJRltq6Cbzt/E7uLSDd/Q+axNV6cEk9cZuNyuejTRWHXnhXPYS89
+	 CDK5kMEbxOBoyeAsvo5zEFxrlqeFBdyUxqi0y/QjJge0DE5Pb+OoZCxoo4hmBQB1AN
+	 4mm433qw9kzOzSU3TeV0XsXnbUVnJw5pNjevHEL6ukUu/oaX+ADEKmE3O3bBupRiOo
+	 +X7AWJaO9lIWjP/DfRN2DNI26Q8KcSPm9WcLOfMibCC5PRtqtVm2Vx8jDygt/7SwHp
+	 OZxx6jZhdcZ1g==
+Message-ID: <sashiko-outbox-272371@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 3/3] KVM: arm64: selftests: Test exceptions injected
+ with KVM_SET_VCPU_EVENTS
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Dan Carpenter" <dan@pereq.eu>
+Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, "Oliver Upton" <oupton@kernel.org>, "Marc
+ Zyngier" <maz@kernel.org>
+In-Reply-To: <20261216-nv-selftests-v1-3-edf9df930080@pereq.eu>
+References: <20261216-nv-selftests-v1-0-edf9df930080@pereq.eu>
+ <20261216-nv-selftests-v1-3-edf9df930080@pereq.eu>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -109,96 +62,218 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261216053807.127524-10-aneesh.kumar@kernel.org>
+Date: Wed, 16 Dec 2026 07:25:41 +0000
 
-On Wed, Dec 16, 2026 at 11:07:39AM +0530, Aneesh Kumar K.V (Arm) wrote:
-> Clear the final mapping after __set_memory_enc_dec() succeeds.
-> Conversion may change the contents, so zeroing must follow the
-> successful transition. This applies to the common x86 wrapper, including
-> when no encryption change is needed.
-> 
-> Cc: Dave Hansen <dave.hansen@linux.intel.com>
-> Cc: Andy Lutomirski <luto@kernel.org>
-> Cc: Peter Zijlstra <peterz@infradead.org>
-> Cc: Thomas Gleixner <tglx@kernel.org>
-> Cc: Ingo Molnar <mingo@redhat.com>
-> Cc: Borislav Petkov <bp@alien8.de>
-> Cc: x86@kernel.org
-> Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
-> ---
->  arch/x86/mm/pat/set_memory.c | 12 +++++++++++-
->  1 file changed, 11 insertions(+), 1 deletion(-)
-> 
-> diff --git a/arch/x86/mm/pat/set_memory.c b/arch/x86/mm/pat/set_memory.c
-> index 2aea3c72dd75..17379586093e 100644
-> --- a/arch/x86/mm/pat/set_memory.c
-> +++ b/arch/x86/mm/pat/set_memory.c
-> @@ -2545,7 +2545,17 @@ EXPORT_SYMBOL_GPL(set_memory_encrypted);
->  
->  int set_memory_decrypted(unsigned long addr, int numpages)
->  {
-> -	return __set_memory_enc_dec(addr, numpages, false);
-> +	int ret = __set_memory_enc_dec(addr, numpages, false);
+Thank you for your contribution! Sashiko AI review found 8 potential
+issues to consider:
+- [Medium] selftests/kvm: missing noinline on body() with global asm
+  label mmio_load
+- [Medium] selftests/kvm: L1_EL1 SError MMIO read_outcome() and docs
+  contradict KVM
+- [Low] selftests/kvm: test_case() misattributes libkvm KSFT_SKIP exits
+  as NMEA
+- [Low] selftests/kvm: describe_exit() reads kvm_run.mmio union on
+  non-MMIO exits
+- [Low] selftests/kvm: duplicates external_aborts.c helpers and fork
+  isolation
+- [Low] KVM: arm64: selftests: run() does not retry __vcpu_run() on
+  EINTR
+- [Low] KVM: arm64: selftests: unchecked waitpid() reads uninitialized
+  status
+- [Low] KVM: arm64: selftests: question on SCTLR2_EL1.NMEA and virtual
+  SError
+--
+
+commit b36ab3cfb54148ed1bc96e7b9d8fac2634189aa8
+Author: Dan Carpenter <dan@pereq.eu>
+
+KVM: arm64: selftests: Test exceptions injected with KVM_SET_VCPU_EVENTS
+
+This commit adds an arm64 KVM selftest that injects an SError or synchronous
+external data abort via KVM_SET_VCPU_EVENTS across EL1, vEL2, and L2
+contexts, masking states, exit types, and intervening userspace operations,
+verifying that the guest takes the exception once with the expected target
+EL, vector, and ESR.
+
+> diff --git a/tools/testing/selftests/kvm/arm64/pending_exceptions.c b/too=
+ls/testing/selftests/kvm/arm64/pending_exceptions.c
+> new file mode 100644
+> index 0000000000000..0e2be043b43ae
+> --- /dev/null
+> +++ b/tools/testing/selftests/kvm/arm64/pending_exceptions.c
+> @@ -0,0 +1,562 @@
+
+[ ... ]
+
+> +static void body(void)
+> +{
+> +	if (g_masked =3D=3D MASKED_NMEA)
+> +		write_sysreg_s(read_sysreg_s(SYS_SCTLR2_EL1) | SCTLR2_EL1_NMEA, SYS_SC=
+TLR2_EL1);
+> +	if (g_masked !=3D UNMASKED)
+> +		local_serror_disable();
+> +	else
+> +		local_serror_enable();
+> +	isb();
 > +
-> +	/*
-> +	 * Firmware may scrub pages with nonzero values during private-to-shared
-> +	 * conversion.
+> +	if (g_exit =3D=3D EXIT_UCALL) {
+> +		GUEST_SYNC(0);
+> +	} else {
+> +		u64 val =3D 0;
+> +
+> +		asm volatile(".global mmio_load\n"
+> +			     "mmio_load: ldr %0, [%1]"
+> +			     : "+r" (val) : "r" (MMIO_ADDR) : "memory");
+> +		WRITE_ONCE(loaded, val);
+> +	}
 
-Which firmware? Where?
+[Severity: Medium]
+Should body() be marked noinline?  Because enter_l2() takes the address of
+body() (forcing an out-of-line copy) while guest_code() calls it directly,
+the compiler at -O2 can inline or clone body() into guest_code(), duplicati=
+ng
+the global mmio_load label and failing assembly (or breaking PC matching in
+skip_aborted_load()).
 
->	 * Clear the final shared mapping after the transition so
-> +	 * that callers receive zeroed memory.
-> +	 */
-> +	if (!ret)
-> +		memset((void *)addr, 0, (size_t)numpages << PAGE_SHIFT);
+[ ... ]
 
-So I looked.
+> +static int read_outcome(int context, int masked)
+> +{
+> +	if (context =3D=3D L2_TO_L1)
+> +		return READ_DROPPED;
+> +	if (masked !=3D UNMASKED)
+> +		return READ_COMPLETES;
 
-Lemme see if I understand it correctly:
+[Severity: Low]
+This rests on an ARM64 architectural detail that could not be confirmed from
+the kernel source: does SCTLR2_EL1.NMEA unmask a pending virtual SError
+(HCR_EL2.VSE) at EL1 when PSTATE.A is set?  If so, taking the virtual SError
+on mmio_load (taken_elr =3D=3D exit_pc, reads =3D=3D 2) in the L1_EL1 MASKE=
+D_NMEA
+MMIO-read case would be valid, and returning READ_COMPLETES here would cause
+run_case() to fail the test.
 
-"Zero memory at the point required by each arm64 sharing implementation."
-- that sounds like some ARM requirement.
+> +	return context =3D=3D L1_EL1 ? READ_EITHER : READ_DROPPED;
+> +}
 
-So you're adding alloc_cc_shared() and basically making it a rule that if some
-sort of memory encryption is in use, then memory should always be zeroed.
-I fail to find an explanation why, maybe there is one.
+[Severity: Medium]
+Should read_outcome() return READ_COMPLETES for L1_EL1 unmasked SErrors
+instead of READ_EITHER?
 
-Oh and caller should be careful not to zero it twice.
+For a vCPU without EL2, kvm_inject_serror_esr() sets HCR_EL2_VSE without
+setting PENDING_EXCEPTION, so commit_pending_events() leaves mmio_needed se=
+t.
+On the next KVM_RUN, kvm_handle_mmio_return() checks
+kvm_pending_external_abort() (which only tests PENDING_EXCEPTION), completes
+the MMIO read, and advances PC past mmio_load before guest entry.
 
-Why twice? Because you're basically saying, oh well, set_memory_decrypted() is
-a good place to unconditionally clear memory - the name is fitting </irony>
-- so let's do it there. You're basically dancing around a bad choice
-- something I've been trying to explain so many times already - by toggling
- the GFP flags.
+The vCPU therefore never re-executes mmio_load with the virtual SError
+pending, which contradicts the header comment and commit message (and
+run_case()'s reads !=3D (on_load ? 2 : 1) check would reject a re-run load =
+that
+took a stage-2 abort first anyway).  Accepting READ_EITHER also lets a
+regression that emulates SError entry on non-NV vCPUs, as fixed in commit
+3bd107ed6b23 ("KVM: arm64: Only emulate an SError's entry for vCPUs with
+NV"), pass silently.
 
-Dunno, I would've done the straight-forward thing:
+[ ... ]
 
-void *alloc_cc_shared_node(int nid, gfp_t gfp
+> +static bool vcpu_has_ras(struct kvm_vcpu *vcpu)
+> +{
+> +	u64 pfr0 =3D vcpu_get_reg(vcpu, KVM_ARM64_SYS_REG(SYS_ID_AA64PFR0_EL1));
+> +
+> +	return SYS_FIELD_GET(ID_AA64PFR0_EL1, RAS, pfr0);
+> +}
 
-...
+[Severity: Low]
+This duplicates vcpu_has_ras(), MMIO_ADDR, and SERROR_ISS from
+arm64/external_aborts.c, which already tests KVM_SET_VCPU_EVENTS SError and
+SEA injection.  Could these cases extend external_aborts.c or share common
+helpers?  Similarly, test_case() hand-rolls fork()/waitpid() isolation and
+TAP comments that kselftest_harness.h already provides (as used by
+arm64/nv_s2_tlbi_test.c).
 
-	if (encrypted && cc_make_shared(addr, size)) {
-		...
-	}
+[ ... ]
 
-	if (gfp &= __GFP_ZERO)
-		memset()
+> +static int run(struct kvm_vcpu *vcpu, struct ucall *uc, char *buf, size_=
+t len)
+> +{
+> +	struct kvm_run *r =3D vcpu->run;
+> +	int cmd;
+> +
+> +	if (__vcpu_run(vcpu)) {
+> +		snprintf(buf, len, "KVM_RUN failed, errno %d", errno);
+> +		return -1;
+> +	}
 
-That's it. Plain and simple. Clear the memory when the caller requests it.
+[Severity: Low]
+Should this retry __vcpu_run() while it returns -1 with errno =3D=3D EINTR,=
+ as
+_vcpu_run() in lib/kvm_util.c does?  Without the retry loop, a signal
+interrupting KVM_RUN causes a spurious test failure.
 
-No hijacking of existing interfaces, no adding of a _nozero() new ones.
-Setting memory to decrypted did not really have anything to do with clearing
-that memory.
+[ ... ]
 
-But maybe I'm missing an aspect and this needs to be that unnecessarily
-confusing for some reason.
+> +static void describe_exit(struct kvm_vcpu *vcpu, char *buf, size_t len, =
+const char *what)
+> +{
+> +	struct kvm_run *r =3D vcpu->run;
+> +
+> +	snprintf(buf, len, "%s: exit reason %u, MMIO %s 0x%llx, pc 0x%lx", what=
+, r->exit_reason,
+> +		 r->mmio.is_write ? "write to" : "read from", r->mmio.phys_addr,
+> +		 (unsigned long)vcpu_get_reg(vcpu, ARM64_CORE_REG(regs.pc)));
+> +}
 
-Thx.	
+[Severity: Low]
+Does describe_exit() read inactive kvm_run union members when r->exit_reason
+is not KVM_EXIT_MMIO?  run_case() calls it on the exit_reason !=3D
+KVM_EXIT_MMIO error path, so formatting r->mmio only for KVM_EXIT_MMIO (and
+using exit_reason_str()) would avoid garbled failure messages.
 
--- 
-Regards/Gruss,
-    Boris.
+[ ... ]
 
-https://people.kernel.org/tglx/notes-about-netiquette
+> +static void test_case(int kind, int context, int masked, int exit_kind, =
+int op, bool el2)
+> +{
+> +	char name[128], buf[512];
+> +	const char *err;
+> +	int status;
+> +	pid_t pid;
+
+[ ... ]
+
+> +	if (!pid) {
+> +		err =3D run_case(kind, context, masked, exit_kind, op, buf, sizeof(buf=
+));
+> +		if (err =3D=3D SKIPPED)
+> +			_exit(KSFT_SKIP);
+> +		if (err)
+> +			printf("# %s: %s\n", name, err);
+> +		fflush(stdout);
+> +		_exit(err ? 1 : 0);
+> +	}
+> +
+> +	waitpid(pid, &status, 0);
+
+[Severity: Low]
+Can waitpid() return -1 (for example on EINTR) and leave status
+uninitialized?  The WIFEXITED/WIFSIGNALED checks below would then read
+uninitialized stack memory while leaving the child unreaped.
+
+> +	if (WIFEXITED(status) && !WEXITSTATUS(status))
+> +		ksft_test_result_pass("%s\n", name);
+> +	else if (WIFEXITED(status) && WEXITSTATUS(status) =3D=3D KSFT_SKIP)
+> +		ksft_test_result_skip("%s: no FEAT_DoubleFault2 and FEAT_SCTLR2\n", na=
+me);
+
+[Severity: Low]
+Does mapping every child KSFT_SKIP exit to missing FEAT_DoubleFault2 and
+FEAT_SCTLR2 misattribute skips coming from libkvm?  test_assert() on EACCES
+and __TEST_REQUIRE() also exit the child with KSFT_SKIP, so using a distinct
+exit code or probing vcpu_has_nmea() up front like test_supports_el2() would
+keep the skip reason accurate.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-nv-selftes=
+ts-v1-0-edf9df930080@pereq.eu?part=3D3
