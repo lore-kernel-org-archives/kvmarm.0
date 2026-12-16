@@ -1,102 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797432855;
-	b=HM/R2Z6zwyfdV+/TIEhEuFzkqN2TIaUgbfM0qXb0Ym+xA2hh5+EBeWSc0FocYP8KagGD
-	 klijpFCiGH+VSmSwWzngw/N7yCNpFtPBSBX6AmBW8j8X4Kyk79QOPOkj2OYeKTA8wpS/p
-	 yj5WMkmYAPVAdmFgoNKz7ygFOkWs3mrer+7FpHyNKy3FNc69xshwo+HNX6AxWw+tQ+Laj
-	 ngTNwQHZWWqJsAGCp+2gMYuDtBplc8gcv7HEEM87jJBRnF1x0vrBfZ1fmf6pRymOuW+tN
-	 8RGsJ0w/Oni5R9gqYIFt/0SHIPZFJkOooKxzAfnqd4CeQZFZdnrZTsl1X56+MkBmHgw==
+	t=1797437882;
+	b=JR8e/WF5Gycg38EbNJMxueuqcDwe0lFNagwahgHFvHINDQYKzRY6IpKCwDCL4f1OpU7Z
+	 o9sI2gfn+wms/h9DsKV5kuwT1c21RekxJgdA4LnBMEoJLZzQrSJX4qgQoxuWxIJIHbLga
+	 dNVELhMZL4bi5als4cDz3DQCF1bRD4bsxnij+RABncDZfYYHuzVQGDCG+JwNTadkeAp49
+	 hFf3k3N1zODpUNleO6296nfF+m+R/EwdtVjE6D8N/3J/EwYQ3eCVgsHSqPzoyBx6JMhp+
+	 x25ltryfKK54CzEcM8bNK3YPWd0IrnZfVk3gaAPFbMGZAvUG1bmOxju02/xePtA0eBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797432855;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=qu6XGTnS/+67qN2vvSCQJ0/i7GV5MfhecUpwVb/xhd4=;
-	b=v+mdODrelGuhpL0bDYemeSRjeaFY8fyqcOjpUhypmzWGp5ku7XC6f0011I4EYMdkPCiH
-	 IPr00TwhO5ZA7RNC7CbuanjzgC/iBAal1qg0TVVRIuWc7xsbqe9yS4zti4K+6bAfyo4Ri
-	 MPPChs5CsioOw4CvymPThqRjIc+4BSkipRH5Llzdjz2w/D/hUgwrwk1Klfe/L2Y28Aln9
-	 Dh5BjKX0g7b6Y68IbBjnaPkAfT8OK1TDCys5oOO6kdWYfr6DFmJ1/o/pSiZdY2/u69MbT
-	 HNh0yoeSzbWDKmBH463g8u9Ls0AKGWJhnnlLn7hTKJ2UbWq+b79KCcUz31n98RiHung==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797437882;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=DA9u143UlB0+etyLmdPQ0dmi5WJTiEMIGWDZ8Etx6sM=;
+	b=OrdS1xAiINcLAmZY6NRqBUHg7uXvgtbhcoRHtHLfsTksE6vim6ieMHNLT+rgnJtgSMK1
+	 +bCm5fGjNqCMjWy929Hdio5y1JO/2Y1pWzMPvC7vIjpAg7GmSeSqbk2Duf1lq+fKdyN4Y
+	 KTn7xOB4xA8eJdhC/BKxvJoxfSuq72O+3Mj9L0DPP1XgLbs+C6kFNh599kwo7kNOz1hqw
+	 FCSA/LNsqig679rFJiF3b7sLmXc61MqVVyExJ7Kg0rtcKPGHZSvw6/o6+Ims4oDvOfKVL
+	 htioKT4T4ZO8kGO69OgV/AMrzLmL/s+T0akWE89SgSV5eCeTefMhN45bUPwCJ5fiDvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pereq.eu;
-	spf=pass smtp.mailfrom=cryspen.com;
-	dkim=pass header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b="J7KJ4/Kp";
-	arc=none smtp.remote-ip=209.85.222.181
-Received: from mail-qk1-f181.google.com (mail-qk1-f181.google.com [209.85.222.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A70F606A33F
-	for <kvmarm@lists.linux.dev>; Wed, 16 Dec 2026 14:54:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A70F606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pereq.eu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cryspen.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=kRjPDw27;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B2C6F606A326;
+	Wed, 16 Dec 2026 16:18:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2C6F606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=J7KJ4/Kp
-Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-93f2f2edb19so193777585a.0
-        for <kvmarm@lists.linux.dev>; Wed, 16 Dec 2026 06:54:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=pereq.eu; s=google; t=1797432853; x=1798037653; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=qu6XGTnS/+67qN2vvSCQJ0/i7GV5MfhecUpwVb/xhd4=;
-        b=J7KJ4/KpjEkPvFjz7XIbqqYOfPlFhFyrWUO45duY+QOvh9YeHFe+iQaKyCUrfwSk87
-         /hOEpvjF5ZRkkx7SJMNfWP2XSOUgMKYiKM5ky5QO50pawzEOQ/NxKXIEst3qe3K4gJHk
-         j6kW3MT/GByeAb6IuvMaWEI6LZWyi2fvJ2aWSlJFt8pFPjVshuyB8VrCThyIlxEXfVQ2
-         ZDriotMQDgG83vouqBDMt7a84MQ9JaiuBkO5dj7pRe+DmC4ggUVI4WcJmTM8Zfqc7Nqd
-         hx3Ba3Jatds98Xy3S0VK1cYJDKxhfPL7BZUTofXXonBAyzSco+GPjEwIlGShtbGnshTu
-         UAHQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797432853; x=1798037653;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=qu6XGTnS/+67qN2vvSCQJ0/i7GV5MfhecUpwVb/xhd4=;
-        b=JXkltDkYamSxIW6ZHTyCdb4D4kYwpsL4I9/3YaPiRfu9DeR0By1Nh1wkq4+nATwzMA
-         15TzfCvHOdhemaMqIO2alTUQjM1BCpnYqigSf5ECRqLm+lRc7eCQVd7d95KWCsoPwt93
-         BDg6vUIptl6d6tn//AkXyRS/Su1cRnID0T5VGYJicgfc8JvR3E1wmYpyVtP+31dWWAE8
-         09sEtvqx9pNMQaojgBrnQo3Kjhtb+3DNtkw6cibcGX9r4SXG84Y9/4thvevY02UN/CXx
-         r/hLTF3xWUszgqyYwi/AFSfRhIIwbjnad3tq4E/cO+ijwubynXaqHkhQwCtdPG9m5fCB
-         +HlA==
-X-Forwarded-Encrypted: i=1; AL+hErG42wtkHlFl5OFmZSHege/f2VYOQ8Vnp55qT0Yw9Ecbl1xWVYjKI9rv/ss9eqnEAh8v2aCXEds=@lists.linux.dev
-X-Gm-Message-State: AB4q+uE5GpHpb/ykzgF3KyszogotAnTLPlxtUq7TT7jbtn5jnhmbnc+1
-	aV1ltwiaYwoxPBOIW3rYiSmlFt6jvhRklV2OB8jY+smRzzry3djIXd/cJTlB2qYSl4Q=
-X-Gm-Gg: AZFdTZf53L/MCmJ5MNUjnGt5miyzcrViBilVSf93IuishDTeu3ZyERP879lMmvhmxss
-	9eja65nKWyhHqMh4yV5Pdgx3Nx3f+Ky3xTpMFV5KcNnuo6xQKNwFwftb7xkE8+vaakc7UtumxNU
-	GjPtgTjl+tG8FlyOqyet/l4K5qrd5H/v+d5d5vRZsjBu0mIdXfwhg1Z9dShgis4LkFPEkbpi2qo
-	c4LeAY3wThM32lMXCvbvag2Twqnftt5Istvs6JrJmR/cb8/cr+sXHH+a8U0XQhShmC3M2VrWFDm
-	De0akpLMWaR+UBB+1tSrEdnL0okRWFjJxSFH4iT/kXC92Gn7hhWQ/65AZ2HhOjk6o8ZG1yftWSN
-	8SnHbekZ8XKooEC0vjAlZHU1U0C3yBhGySpF1awhyecUEzqSCk3LnrrSCEgH9zeAhXzgQtdrWFj
-	MTmVUk3hgh0XGVqzQtbKzuU5ZaJW0JGWz0HKMPPNRAHXjQwRWNvwDr1BpQFY1PnJC19fLXBpv0R
-	twHhsya+cJBN95yOBRsVRnVUIHxuyYnNG5D912sQBbhasNfLVXZqw/827EH5n0trd07gaoOhlAA
-	wgy5RovWPyoeTtZl0MX2p+zccChYbEWRAQ2E5Xn8og==
-X-Received: by 2002:a05:620a:6696:b0:949:7502:69c with SMTP id af79cd13be357-94d49b0ea49mr349058785a.73.1797432853167;
-        Wed, 16 Dec 2026 06:54:13 -0800 (PST)
-Received: from localhost ([2c0f:3d00:6be:8900:2be5:31ba:2a22:f6a6])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d82361c3csm146632485a.39.2026.12.16.06.54.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 06:54:12 -0800 (PST)
-Date: Wed, 16 Dec 2026 17:54:08 +0300
-From: Dan Carpenter <dan@pereq.eu>
-To: Fuad Tabba <fuad.tabba@linux.dev>
-Cc: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>,
-	kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=kRjPDw27
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 2CC84143D;
+	Wed, 16 Dec 2026 08:17:58 -0800 (PST)
+Received: from e122027.arm.com (unknown [10.57.33.226])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id D6CA73F628;
+	Wed, 16 Dec 2026 08:17:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797437880; bh=jv9t7DezIsTt1RbEvIpe3bbo+NDXDdZZ8VmqTVlvEzs=;
+	h=From:To:Cc:Subject:Date:From;
+	b=kRjPDw27+s4J9OeH171GNGB5faJ0vqXhrffW2hNxH+FzNXBLU78AiEzrx/puNXCku
+	 wbMjeVo8SHt3qNxFuZ184OsWXXlL69gMBJVzpVnX2CDIHHPvYEaUHh3z20NBrf7uoI
+	 YdfxTzL1HG6s6CWcFwBc9SIA9vpbX5uZzSCsxgAk=
+From: Steven Price <steven.price@arm.com>
+To: kvm@vger.kernel.org,
+	kvmarm@lists.linux.dev
+Cc: Steven Price <steven.price@arm.com>,
 	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
+	Marc Zyngier <maz@kernel.org>,
+	Will Deacon <will@kernel.org>,
+	James Morse <james.morse@arm.com>,
+	Oliver Upton <oliver.upton@linux.dev>,
 	Suzuki K Poulose <suzuki.poulose@arm.com>,
 	Zenghui Yu <yuzenghui@huawei.com>,
-	Vincent Donnefort <vdonnefort@google.com>,
-	Quentin Perret <qperret@google.com>,
-	Mark Rutland <mark.rutland@arm.com>, Fuad Tabba <tabba@google.com>
-Subject: Re: [PATCH v3] KVM: arm64: Only emulate an SError's entry for vCPUs
- with NV
-Message-ID: <ayKmECqbs-TNEc2M@stanley.mountain>
-References: <20261007080833.371899-1-fuad.tabba@linux.dev>
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Joey Gouly <joey.gouly@arm.com>,
+	Alexandru Elisei <alexandru.elisei@arm.com>,
+	Christoffer Dall <christoffer.dall@arm.com>,
+	Fuad Tabba <tabba@google.com>,
+	linux-coco@lists.linux.dev,
+	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
+	Gavin Shan <gshan@redhat.com>,
+	Shanker Donthineni <sdonthineni@nvidia.com>,
+	Alper Gun <alpergun@google.com>,
+	"Aneesh Kumar K . V" <aneesh.kumar@kernel.org>,
+	Emi Kisanuki <fj0570is@fujitsu.com>,
+	Vishal Annapurve <vannapurve@google.com>,
+	WeiLin.Chang@arm.com,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Kohei Enju <enju.kohei@fujitsu.com>
+Subject: [PATCH v8 00/12] KVM: arm64: CCA: Prepare Realm memory management
+Date: Wed, 16 Dec 2026 16:17:34 +0000
+Message-ID: <20261216161749.161009-1-steven.price@arm.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -106,110 +82,161 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261007080833.371899-1-fuad.tabba@linux.dev>
+Content-Transfer-Encoding: 8bit
 
-On Wed, Oct 07, 2026 at 09:08:33AM +0100, Fuad Tabba wrote:
-> kvm_inject_serror_esr() emulates an SError's exception entry when the
-> host's copy of PSTATE says SErrors are unmasked, although only NV needs
-> this, for a nested context whose guest hypervisor owns the vSError. A
-> protected vCPU's PSTATE lives at EL2, and the VMM can unmask SErrors in
-> the host's copy before the first run, so KVM emulates the entry on that
-> copy and the guest never takes the SError.
-> 
-> Emulate the entry only for a vCPU with NV, which protected VMs don't
-> support, and otherwise pend the SError through HCR_EL2.VSE, as KVM did
-> before commit ce66109cec867 ("KVM: arm64: nv: Take "masked" aborts to
-> EL2 when HCRX_EL2.TMEA is set").
-> 
-> Fixes: 872383bd12e11 ("KVM: arm64: Add per-EC entry/exit state marshalling for protected guests")
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Closes: https://lore.kernel.org/all/20261001142109.794CA1F000FF@smtp.kernel.org/
-> Suggested-by: Oliver Upton <oupton@kernel.org>
-> Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
-> ---
-> v3:
->  - Gate the emulated entry in kvm_inject_serror_esr() on vcpu_has_nv(),
->    instead of masking SErrors in the host copy at first run (Oliver).
-> 
-> v2:
->  - Set PSTATE.A and clear SCTLR2_EL1.NMEA in the host copy when the hyp
->    vCPU is created, instead of testing vcpu_is_protected() in
->    kvm_inject_serror_esr() (Marc).
-> 
-> Applies on kvmarm/next. A follow-up to "KVM: arm64: Confine protected VM
-> vCPU state to EL2" [1], from Sashiko's review of its v4 patch 12.
-> 
-> v2: https://lore.kernel.org/r/20261006092826.2201763-1-fuad.tabba@linux.dev/
-> v1: https://lore.kernel.org/r/20261005050352.836980-1-fuad.tabba@linux.dev/
-> [1] https://lore.kernel.org/all/20261001135711.1640520-1-fuad.tabba@linux.dev/
-> 
->  arch/arm64/kvm/inject_fault.c | 10 +++++-----
->  1 file changed, 5 insertions(+), 5 deletions(-)
-> 
-> diff --git a/arch/arm64/kvm/inject_fault.c b/arch/arm64/kvm/inject_fault.c
-> index d6c4fc16f8795..96bf926ca520e 100644
-> --- a/arch/arm64/kvm/inject_fault.c
-> +++ b/arch/arm64/kvm/inject_fault.c
-> @@ -371,15 +371,15 @@ int kvm_inject_serror_esr(struct kvm_vcpu *vcpu, u64 esr)
->  	}
->  
->  	/*
-> -	 * Emulate the exception entry if SErrors are unmasked. This is useful if
-> -	 * the vCPU is in a nested context w/ vSErrors enabled then we've already
-> -	 * delegated he hardware vSError context (i.e. HCR_EL2.VSE, VSESR_EL2,
-> -	 * VDISR_EL2) to the guest hypervisor.
-> +	 * With NV, emulate the exception entry if SErrors are unmasked: in a
-> +	 * nested context with vSErrors enabled, the hardware vSError context
-> +	 * (i.e. HCR_EL2.VSE, VSESR_EL2, VDISR_EL2) is delegated to the guest
-> +	 * hypervisor. Otherwise, HCR_EL2.VSE delivers it once it is unmasked.
->  	 *
->  	 * As we're emulating the SError injection we need to explicitly populate
->  	 * ESR_ELx.EC because hardware will not do it on our behalf.
->  	 */
-> -	if (!serror_is_masked(vcpu)) {
-> +	if (vcpu_has_nv(vcpu) && !serror_is_masked(vcpu)) {
->  		pend_serror_exception(vcpu);
->  		esr |= FIELD_PREP(ESR_ELx_EC_MASK, ESR_ELx_EC_SERROR) | ESR_ELx_IL;
->  		vcpu_write_sys_reg(vcpu, esr, exception_esr_elx(vcpu));
+This series adds the memory management plumbing for CCA, building on the
+basic RMM support [1]. Thanks to everyone who reviewed and tested the
+earlier versions. Because of the changes to the teardown paths I
+haven't kept the Tested-by tags and I'd appreciate it if you could double
+check everything still works.
 
-This change got flagged...
+The first patch is new and rejects unexpected stage-2 access-flag faults
+for both pKVM and CCA Realms. The remaining patches introduce internal
+Realm VM state, prepare Realm stage-2 setup and teardown, and provide
+RTT mapping and invalidation helpers.  Realm memslots are restricted to
+the lower half of the IPA space because the protected and shared halves
+alias each other. The final patch connects the helpers to KVM's stage-2
+MMU operations.
 
-  For a VM without nested virtualization, with PSTATE.A set and
-  SCTLR2_EL1.NMEA set, serror_is_masked() is false. That used to
-  emulate the SError's entry; since 3bd107ed6b23 ("KVM: arm64: Only
-  emulate an SError's entry for vCPUs with NV") it goes through
-  HCR_EL2.VSE, and a virtual SError is masked by PSTATE.A alone.
-  So the guest doesn't take a non-maskable SError until it clears A.
+This is the memory management portion of the larger Realm host series.
+Realm descriptor creation, REC entry and exit, activation, and the new
+uAPI follow in the integration stack. This series alone does not enable
+Realm creation.
 
-  Note: I can't test this on QEMU because it doesn't support
-  FEAT_DoubleFault2.
+The integration branch [2] includes Realm creation, REC entry and exit,
+and the remaining host support on top of this series. The MM branch [3]
+contains just this series.
 
-  Proposed fix below:
+Changes since v7:
+- Split the protected-VM access-flag fault check into a preparatory patch
+  so it covers both pKVM and Realms before Realm MMU operations are added.
+- Move the DYING state transition into stage-2 teardown and unmap the
+  protected IPA half even after failed activation leaves a Realm DEAD.
+- Yield during the RTT teardown walk, and keep root RTT pages counted as
+  secondary page tables when they must remain pinned after an error.
+- Define the protected-IPA helper in the RTT teardown patch, before its
+  first use, so that intermediate patch builds.
+- Pin granules when RTT cleanup undelegation fails and RMM progress is
+  unknown. Limit runtime fault cleanup to granules actually reached by
+  delegation, and assert the stage-2 write lock is held there.
 
-regards,
-dan carpenter
+Changes since v6:
+- Clarify which Realm lifecycle states are internal to KVM.
+- Account the SRO allocation to the VM. Improve private invalidation's
+  cache top-up retry and continue after an undelegation error.
+- Serialize final Realm teardown with configuration changes. Correct
+  the RTT walk at the end of a partial range, and retain references
+  to root RTT pages that may remain delegated on teardown failure.
+- Retry mapping an already delegated page instead of assuming another
+  vCPU installed its mapping. Pin remaining pages when failed
+  undelegation leaves progress unknown.
+- Warn and reject unexpected Realm access-flag faults.
+- Add Reviewed-by tags from Jonathan Cameron, Kohei Enju, Suzuki K
+  Poulose and Fuad Tabba.
 
-diff --git a/arch/arm64/kvm/inject_fault.c b/arch/arm64/kvm/inject_fault.c
---- a/arch/arm64/kvm/inject_fault.c
-+++ b/arch/arm64/kvm/inject_fault.c
-@@ -373,13 +373,16 @@ int kvm_inject_serror_esr(struct kvm_vcpu *vcpu, u64 esr)
- 	/*
- 	 * With NV, emulate the exception entry if SErrors are unmasked: in a
- 	 * nested context with vSErrors enabled, the hardware vSError context
- 	 * (i.e. HCR_EL2.VSE, VSESR_EL2, VDISR_EL2) is delegated to the guest
--	 * hypervisor. Otherwise, HCR_EL2.VSE delivers it once it is unmasked.
-+	 * hypervisor.  Also emulate it when PSTATE.A is set and SCTLR2_EL1.NMEA
-+	 * makes the SError non-maskable: a virtual SError is masked by PSTATE.A
-+	 * alone.  Otherwise, HCR_EL2.VSE delivers it once it is unmasked.
- 	 *
- 	 * As we're emulating the SError injection we need to explicitly populate
- 	 * ESR_ELx.EC because hardware will not do it on our behalf.
- 	 */
--	if (vcpu_has_nv(vcpu) && !serror_is_masked(vcpu)) {
-+	if (!serror_is_masked(vcpu) &&
-+	    (vcpu_has_nv(vcpu) || (*vcpu_cpsr(vcpu) & PSR_A_BIT))) {
- 		pend_serror_exception(vcpu);
- 		esr |= FIELD_PREP(ESR_ELx_EC_MASK, ESR_ELx_EC_SERROR) | ESR_ELx_IL;
- 		vcpu_write_sys_reg(vcpu, esr, exception_esr_elx(vcpu));
+Changes since v5:
+- Drop the guest_memfd mmap patch altogether.
+- Move RTT teardown after the RTT mapping and invalidation helpers.
+  Private invalidation can top up its local cache after dropping
+  mmu_lock, then restart the RTT walk. Shared invalidation retains
+  atomic splits and its block-unmap fallback.
+- Move protected VM fault lock, cache, pre-fault and stage-2 debugfs
+  decisions into a separate VM flavour patch. The Realm fault and
+  stage-2 operations patches now focus on Realm-specific behaviour.
+- Add Reviewed-by tags from Suzuki K Poulose and Fuad Tabba.
+
+Changes since v4:
+- Permit private-only guest_memfd backing by dropping the arm64 memslot
+  check that previously required mmap-capable guest_memfd.
+- Restrict Realm memslots to the protected IPA half and advertise Realm
+  private-memory support in separate patches. Remove the early
+  post-creation Realm memslot change restriction; faults validate the
+  guest_memfd state when mappings are made.
+- Unmap only private mappings during Realm teardown. Drop RTT folding
+  during unmap; shared invalidation uses atomic splits and unmaps the
+  enclosing block if a split cannot be allocated.
+- Preserve completed RMI mappings on partial failure or interruption,
+  and account for partially mapped writable backing memory.
+- Skip stage-2 debugfs dumps for Realms because the host cannot read
+  their RTTs.
+
+Changes since v3:
+- Keep pKVM-specific protected VM handling in the nVHE path and move
+  stage-2 destruction dispatch before basic Realm infrastructure.
+- Derive the Realm RTT start level from VTCR, matching KVM's minimum
+  two-level stage-2 layout for narrow IPAs on 64K-page hosts.
+- Split Realm guest_memfd and userspace-backed faults into dedicated
+  paths, leaving the native fault handlers unchanged.
+- Unmap earlier shared mappings when a later RMI map call fails.
+- Clarify the early memslot validation rationale and the arm64-wide
+  effect of in-place guest_memfd conversion.
+
+Changes since v2:
+- Move RMM mode reservation and RMI availability and feature checks to
+  the integration stack.
+- Require mmap-capable guest_memfd backing for all arm64 VMs and route
+  all guest_memfd faults through gmem_abort().
+- Store the Realm Descriptor physical address from initial Realm setup,
+  and improve SRO cleanup and RTT teardown error handling.
+- Use a local MMU cache for RTT invalidation, handle failed splits, and
+  validate returned RTT levels.
+- Bound protected RMI mapping calls to the encoded range and tighten
+  RTT creation, retry, and error handling.
+- Split common stage-2 destruction dispatch into its own patch before
+  registering the Realm stage-2 MMU operations.
+
+Changes since v1:
+- Add a guest_memfd prerequisite patch that checks whether the backing
+  file supports mmap when preparing an arm64 memslot.
+- Combine the RMI availability and feature checks into one patch, and
+  move Realm vCPU feature restrictions to the integration stack.
+- Correct Realm IPA sizing and RTT teardown, including teardown before
+  activation, RTT accounting, and handling of missing or folded RTTs.
+- Rework RTT mapping to respect IPA and physical alignment, handle
+  partial RMI progress, and retry interrupted operations.
+- Preserve private mappings when a Realm guest_memfd memslot deletion is
+  rejected, and tighten Realm fault handling and stage-2 destruction.
+
+[1] https://lore.kernel.org/all/20261007073537.2454351-1-suzuki.poulose@arm.com/
+[2] https://gitlab.arm.com/linux-arm/linux-cca
+    branch: cca-host-mm/v8/integration
+[3] https://gitlab.arm.com/linux-arm/linux-cca
+    branch: cca-host-mm/v8/mm
+
+Steven Price (8):
+  KVM: arm64: Reject stage-2 access flag faults for protected VMs
+  KVM: arm64: Dispatch stage-2 destruction by VM flavor
+  KVM: arm64: CCA: Add basic infrastructure for creating a realm
+  KVM: arm64: CCA: Add Realm RTT mapping and invalidation helpers
+  KVM: arm64: CCA: Destroy RTTs
+  KVM: arm64: CCA: Advertise private memory support for Realms
+  KVM: arm64: Select protected VM behaviour by VM flavour
+  KVM: arm64: CCA: Support runtime faulting of memory
+
+Suzuki K Poulose (4):
+  KVM: arm64: CCA: Introduce Realms
+  KVM: arm64: Pass range filter to stage2_unmap_range
+  KVM: arm64: CCA: Restrict Realm memslots to the lower IPA half
+  KVM: arm64: CCA: Add Realm stage-2 MMU operations
+
+ arch/arm64/include/asm/kvm_emulate.h |  29 +
+ arch/arm64/include/asm/kvm_host.h    |  27 +-
+ arch/arm64/include/asm/kvm_mmu.h     |   4 +-
+ arch/arm64/include/asm/kvm_rmi.h     | 107 ++++
+ arch/arm64/kvm/Kconfig               |   1 +
+ arch/arm64/kvm/Makefile              |   2 +-
+ arch/arm64/kvm/arm.c                 |  13 +-
+ arch/arm64/kvm/mmu.c                 | 322 +++++++++--
+ arch/arm64/kvm/pkvm.c                |   2 +-
+ arch/arm64/kvm/psci.c                |   3 +-
+ arch/arm64/kvm/ptdump.c              |   4 +-
+ arch/arm64/kvm/rmi.c                 | 837 +++++++++++++++++++++++++++
+ drivers/firmware/arm_rmm/rmi.c       |  10 -
+ include/linux/arm-rmi-cmds.h         |   8 +
+ 14 files changed, 1308 insertions(+), 61 deletions(-)
+ create mode 100644 arch/arm64/include/asm/kvm_rmi.h
+ create mode 100644 arch/arm64/kvm/rmi.c
+
+-- 
+2.43.0
+
