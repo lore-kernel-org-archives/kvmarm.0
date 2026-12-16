@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797437892;
-	b=wxPXaFry+u74R+jp7uCMROt38AkDc61xmxcZH+MdaI/347q0unVL1wPtx287iHLjAJtv
-	 OKPu2YuWxmGOAaaw4/xrQn7DTzoPulRs2c75obrpI5lDm3918p8avztMZKb8gsGQT+nyK
-	 M+j2RdZZwyiNG2X/JoXxmzgYltovAE8ldrDpnTGP2E8K+Df52kQDOa2x2oFqADQnqhrha
-	 oVTSWTro6JrmQIk5KReyrKuHj2fGKq1seKXVQC/QeaZc8GdRPW04EalnfyHzU7YayMgoU
-	 YP815k9QoF0a1HfMc8cgmrhQJMQCrU5MyFQBeIIP4Od6uyMn8oqKp4r4cj7ync0+CBw==
+	t=1797437897;
+	b=dTCLZp1KKqCLdMMRAfkQxWfnSLJVWi9NZ4k0mExa07o51X64hbJ5zstPloGnMDD2J6p/
+	 X0rvmF0LKzZBsdUKi64ZuU4mdnx4+yPS9n8MFISMhQpvx60fOK5lqdS8VzOgMT1O0riB4
+	 nqh4XqvjPFzLGvqk8VwPQyeHtpTFU2+nftokWniImRVDVftSVt231hYDC3G4/iwhXrEbc
+	 5aXqzK867l3vbYxQ/bQqAbOESI4rwWdnPFvxikpmj82VtmPeH9V2xIlmAPzflPEGL4f2X
+	 NTdg6mryuY9QEpGKOexGkedlZncnFf6sOQGlS/rfuWvKAbMCoNQelbNUWEbQ0XpST0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797437892;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797437897;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=oL9o/JTfpRjMD8QDDH2ZyoxGiDUIjEi//sOu7Edp3ew=;
-	b=4AJujRkrOejgTQCi5e6kvdkDjWvHeZC6q7yWeb1bG4AdByJzdGeIleKv68VJhuRHvfiW
-	 RhMaPC2GMEfgXDXE0ic5+tWIzBMLZoYFXJjeC69sjqYTjj4D5t6FQiFL3b0GXpxEelO8E
-	 ETTpLzrZ9KW1fI8Ovhzyii0V4JsvruO7zQJi0GfFi3VUrxpRBxyYiT2ArI/IoNDLMwIqg
-	 geBQzoFMNG0w7w169SKipYuwfQNu20XJsmi3AcqnyPfGVWUQJM5pD9iDAcNhoo0eolL4g
-	 F7mLsywinQ9BaruwaxJn9/5BcqgHHOsmB2w4E7+HNV234rrQBe0HWTaALT0Tm9A7Waw==
+	bh=FJon52uyTNnwboB2YH0NOlmaSQDAUFCu4RZpbAHf/P4=;
+	b=K4AbROYzR+AjXNNVMcSSbOl0/Gh93x6qjdLDkQgmprJehABZdd6eNcT0veCWN6cgAb3F
+	 RJAL+p8u1pL0EfEq6MSC6vwB/9/pXo5LMIwvrSffOvEej8q1pFFqW5hut7/qapWsL2mir
+	 qd2BssXSTm2JMGgY9326yF2KLqBK8Mw61KjiGArxT9NorHR7+hzpeU5XliutgdM5EGGfe
+	 izjWi/bqAnP+B4G2YArn2KWVmq/N1tZxg47/5NbZyZzHw+V/C9+WtRxwE75nBR94BALE6
+	 BBgHVBagVZafHKOVP/1blKfB/5hg/+TAZS+NJh8XKfpcRUzo09T15nLJWfI1OobAjEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=FlW89bQT;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=FHrJc6qQ;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id EE0E6606A321;
-	Wed, 16 Dec 2026 16:18:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE0E6606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 17A87606A321;
+	Wed, 16 Dec 2026 16:18:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17A87606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=FlW89bQT
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=FHrJc6qQ
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id A470A143D;
-	Wed, 16 Dec 2026 08:18:08 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id E8FF71476;
+	Wed, 16 Dec 2026 08:18:13 -0800 (PST)
 Received: from e122027.arm.com (unknown [10.57.33.226])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id C43933F628;
-	Wed, 16 Dec 2026 08:18:06 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id B101F3F628;
+	Wed, 16 Dec 2026 08:18:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797437891; bh=du+wVQuGDg6bYRCnV8FE/hvUhrK7x4N1COUXpi3xXas=;
+	t=1797437896; bh=HlYHMn+ae8QZLrMTsyvsGy7a20W047Sr421T7tYwxOs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=FlW89bQTfutW3LHDDXPx2r5GW4j0a+1ShGCMVAfxTCiyfgkx/tez8CvLn+7/ZDnvw
-	 bjgyJHui55vIQ2lC4MYX4lHcWmGmWrOUgCLx4BJ7PgM2Ac6tsARdcRA5qpWCmEMXmQ
-	 /9yeQWJnictcPb6kLkDY64EqdeDLhpfEUhZCyGFE=
+	b=FHrJc6qQi8YCklk2bPAH029PxTyLfN4rXn3ApnLTK4+8g5UWhIbhuspEA05f/JIkf
+	 yKZKOGpPl3/TUxGbNySVqvgEA8oznfYa3yQhlCl2wdErKXmSV8ysWCfKMBct3sZy46
+	 tiTO4qSNL6XcPi4Fd2eQefIW3WWLI64VWQn0At3c=
 From: Steven Price <steven.price@arm.com>
 To: kvm@vger.kernel.org,
 	kvmarm@lists.linux.dev
@@ -72,9 +72,9 @@ Cc: Suzuki K Poulose <suzuki.poulose@arm.com>,
 	Steven Price <steven.price@arm.com>,
 	Fuad Tabba <fuad.tabba@linux.dev>,
 	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-Subject: [PATCH v8 02/12] KVM: arm64: CCA: Introduce Realms
-Date: Wed, 16 Dec 2026 16:17:36 +0000
-Message-ID: <20261216161749.161009-3-steven.price@arm.com>
+Subject: [PATCH v8 03/12] KVM: arm64: Pass range filter to stage2_unmap_range
+Date: Wed, 16 Dec 2026 16:17:37 +0000
+Message-ID: <20261216161749.161009-4-steven.price@arm.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261216161749.161009-1-steven.price@arm.com>
 References: <20261216161749.161009-1-steven.price@arm.com>
@@ -91,245 +91,126 @@ Content-Transfer-Encoding: 8bit
 
 From: Suzuki K Poulose <suzuki.poulose@arm.com>
 
-Introduce the Realm VM flavor and per-VM state tracking. Realm and
-protected pKVM states are mutually exclusive, so share their storage
-in kvm_arch. Update pKVM callers of the protected VM helpers to
-check the VM flavor.
-
-Realm VMs cannot be created yet; RMI initialization and the creation
-UABI follow in later patches.
+With the introduction of private memory support, we need to handle
+invalidation requests with filters for a given type. Pass the range
+filter down to the stage-2 unmap operation.
 
 Signed-off-by: Suzuki K Poulose <suzuki.poulose@arm.com>
 Signed-off-by: Steven Price <steven.price@arm.com>
 Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
-Reviewed-by: Kohei Enju <enju.kohei@fujitsu.com>
 Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-
+Reviewed-by: Kohei Enju <enju.kohei@fujitsu.com>
 ---
-Changes since v6:
-- Clarify which Realm states are internal to KVM.
+ arch/arm64/include/asm/kvm_host.h |  4 +++-
+ arch/arm64/kvm/mmu.c              | 31 +++++++++++++++++++++++--------
+ 2 files changed, 26 insertions(+), 9 deletions(-)
 
-Changes since v3:
-- Keep protected-VM helper semantics specific to pKVM in nVHE,
-  and use VM flavor checks for pKVM power-state handling.
-
-Changes since v1:
-- Move RMI initialization to the RMI checks patch and Realm vCPU
-  feature restrictions to the follow-on integration series. Keep
-  this patch focused on the Realm VM flavor and per-VM state.
-- Limit pKVM power state handling to pKVM vCPUs.
----
- arch/arm64/include/asm/kvm_emulate.h | 16 ++++++++
- arch/arm64/include/asm/kvm_host.h    | 17 +++++---
- arch/arm64/include/asm/kvm_rmi.h     | 60 ++++++++++++++++++++++++++++
- arch/arm64/kvm/arm.c                 |  4 +-
- arch/arm64/kvm/mmu.c                 |  1 +
- arch/arm64/kvm/pkvm.c                |  2 +-
- arch/arm64/kvm/psci.c                |  3 +-
- 7 files changed, 95 insertions(+), 8 deletions(-)
- create mode 100644 arch/arm64/include/asm/kvm_rmi.h
-
-diff --git a/arch/arm64/include/asm/kvm_emulate.h b/arch/arm64/include/asm/kvm_emulate.h
-index 334211b8b2ee..32021bdf2610 100644
---- a/arch/arm64/include/asm/kvm_emulate.h
-+++ b/arch/arm64/include/asm/kvm_emulate.h
-@@ -831,4 +831,20 @@ static inline void kvm_reset_vcpu_psci(struct kvm_vcpu *vcpu,
- 	vcpu_set_reg(vcpu, 0, reset_state->r0);
- }
- 
-+static inline enum realm_state kvm_realm_state(struct kvm *kvm)
-+{
-+	return READ_ONCE(kvm->arch.realm.state);
-+}
-+
-+static inline void kvm_set_realm_state(struct kvm *kvm,
-+				       enum realm_state new_state)
-+{
-+	WRITE_ONCE(kvm->arch.realm.state, new_state);
-+}
-+
-+static inline bool kvm_realm_is_created(struct kvm *kvm)
-+{
-+	return kvm_vm_is_realm(kvm) && kvm_realm_state(kvm) != REALM_STATE_NONE;
-+}
-+
- #endif /* __ARM64_KVM_EMULATE_H__ */
 diff --git a/arch/arm64/include/asm/kvm_host.h b/arch/arm64/include/asm/kvm_host.h
-index 97332ffcb130..8438251e1d1b 100644
+index 8438251e1d1b..9d6258b213d1 100644
 --- a/arch/arm64/include/asm/kvm_host.h
 +++ b/arch/arm64/include/asm/kvm_host.h
-@@ -29,6 +29,7 @@
- #include <asm/kvm.h>
- #include <asm/kvm_asm.h>
- #include <asm/kvm_hcall.h>
-+#include <asm/kvm_rmi.h>
- #include <asm/vncr_mapping.h>
- 
- #define __KVM_HAVE_ARCH_INTC_INITIALIZED
-@@ -408,6 +409,7 @@ enum kvm_arm_vm_flavor {
- 	VM_PKVM,		/* Normal guests on pKVM */
- 	MARKER(__VM_PROTECTED),
- 	VM_PROTECTED_PKVM,	/* Protected VM */
-+	VM_REALM,		/* CCA */
- 	VM_FLAVOR_MAX
+@@ -233,6 +233,7 @@ struct kvm_vcpu_ops {
  };
  
-@@ -501,11 +503,14 @@ struct kvm_arch {
- 	/* Count the number of VNCR_EL2 TLBs */
- 	atomic_t vncr_tlb_count;
+ struct kvm_gfn_range;
++enum kvm_gfn_range_filter;
+ struct kvm_s2_fault_desc;
  
--	/*
--	 * For an untrusted host VM, 'pkvm.handle' is used to lookup
--	 * the associated pKVM instance in the hypervisor.
--	 */
--	struct kvm_protected_vm pkvm;
-+	union {
-+		/*
-+		 * For an untrusted host VM, 'pkvm.handle' is used to lookup
-+		 * the associated pKVM instance in the hypervisor.
-+		 */
-+		struct kvm_protected_vm pkvm;
-+		struct realm realm;
-+	};
- 
- #ifdef CONFIG_PTDUMP_STAGE2_DEBUGFS
- 	/* Nested virtualization info */
-@@ -1596,6 +1601,8 @@ struct kvm *kvm_arch_alloc_vm(void);
- 
- #endif	/* __KVM_NVHE_HYPERVISOR__ */
- 
-+#define kvm_vm_is_realm(kvm)		((kvm)->arch.vm_flavor == VM_REALM)
-+
- #define kvm_has_mte(kvm)					\
- 	(system_supports_mte() &&				\
- 	 test_bit(KVM_ARCH_FLAG_MTE_ENABLED, &(kvm)->arch.flags))
-diff --git a/arch/arm64/include/asm/kvm_rmi.h b/arch/arm64/include/asm/kvm_rmi.h
-new file mode 100644
-index 000000000000..0913d9b9f6bb
---- /dev/null
-+++ b/arch/arm64/include/asm/kvm_rmi.h
-@@ -0,0 +1,60 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+/*
-+ * Copyright (C) 2023-2026 ARM Ltd.
-+ */
-+
-+#ifndef __ASM_KVM_RMI_H
-+#define __ASM_KVM_RMI_H
-+
-+/**
-+ * enum realm_state - State of a Realm
-+ *
-+ * REALM_STATE_NEW and REALM_STATE_ACTIVE mirror the RMM's Realm lifecycle
-+ * states. REALM_STATE_NONE, REALM_STATE_DYING and REALM_STATE_DEAD are
-+ * KVM-internal states. KVM does not track REALM_SYSTEM_OFF or REALM_ZOMBIE
-+ * separately as they naturally lead to teardown.
-+ */
-+enum realm_state {
-+	/**
-+	 * @REALM_STATE_NONE:
-+	 *      Realm has not yet been created. rmi_realm_create() has not
-+	 *      yet been called.
-+	 */
-+	REALM_STATE_NONE,
-+	/**
-+	 * @REALM_STATE_NEW:
-+	 *      Realm is under construction, Realm Descriptor has been created,
-+	 *      but it is not yet activated. Memory may be populated.
-+	 */
-+	REALM_STATE_NEW,
-+	/**
-+	 * @REALM_STATE_ACTIVE:
-+	 *      Realm has been created and is eligible for execution with
-+	 *      rmi_rec_enter(). Memory may no longer be populated with known
-+	 *	contents.
-+	 */
-+	REALM_STATE_ACTIVE,
-+	/**
-+	 * @REALM_STATE_DYING:
-+	 *      Realm teardown is in progress or stopped after an RMI error.
-+	 */
-+	REALM_STATE_DYING,
-+	/**
-+	 * @REALM_STATE_DEAD:
-+	 *      Realm is unavailable for use. Set during activation so a failure
-+	 *      cannot be retried, and after root RTT undelegation during teardown.
-+	 *      It does not guarantee that all delegated pages were reclaimed.
-+	 */
-+	REALM_STATE_DEAD,
-+};
-+
-+/**
-+ * struct realm - Additional per VM data for a Realm
-+ *
-+ * @state: The lifetime state machine for the realm
-+ */
-+struct realm {
-+	enum realm_state state;
-+};
-+
-+#endif /* __ASM_KVM_RMI_H */
-diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
-index 157bf4b81202..d79e5451923d 100644
---- a/arch/arm64/kvm/arm.c
-+++ b/arch/arm64/kvm/arm.c
-@@ -877,7 +877,8 @@ static void __kvm_arm_vcpu_power_off(struct kvm_vcpu *vcpu, u32 mp_state)
- /* The guest's own CPU_OFF: EL2 has already powered the vCPU off. */
- void kvm_arm_vcpu_power_off(struct kvm_vcpu *vcpu)
- {
--	u32 mp_state = vcpu_is_protected(vcpu) ? KVM_MP_STATE_UNINITIALIZED : KVM_MP_STATE_STOPPED;
-+	u32 mp_state = vcpu->kvm->arch.vm_flavor == VM_PROTECTED_PKVM ?
-+		       KVM_MP_STATE_UNINITIALIZED : KVM_MP_STATE_STOPPED;
- 
- 	spin_lock(&vcpu->arch.mp_state_lock);
- 	__kvm_arm_vcpu_power_off(vcpu, mp_state);
-@@ -2312,6 +2313,7 @@ static const struct kvm_vcpu_ops *arm64_vcpu_ops[] = {
- 	KVM_VCPU_OPS(VM_VHE, vhe_vcpu_ops),
- 	KVM_VCPU_OPS(VM_PKVM, pkvm_vcpu_ops),
- 	KVM_VCPU_OPS(VM_PROTECTED_PKVM, pkvm_vcpu_ops),
-+	[VM_REALM] = NULL,
+ struct kvm_vm_s2_ops {
+@@ -243,7 +244,8 @@ struct kvm_vm_s2_ops {
+ 					  u64 nr_pages);
+ 	void (*vm_stage2_unmap_range)(struct kvm_s2_mmu *mmu,
+ 				      phys_addr_t start, u64 size,
+-				      bool may_block);
++				      bool may_block,
++				      enum kvm_gfn_range_filter filter);
+ 	int (*vm_mem_abort)(const struct kvm_s2_fault_desc *s2fd);
  };
  
- static void kvm_init_vcpu_ops(struct kvm_vcpu *vcpu)
 diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
-index 0607ee9dc5d2..819f881d6925 100644
+index 819f881d6925..de3446b44d37 100644
 --- a/arch/arm64/kvm/mmu.c
 +++ b/arch/arm64/kvm/mmu.c
-@@ -3170,6 +3170,7 @@ static const struct kvm_vm_s2_ops *arm64_vm_s2_ops[] = {
- 	KVM_VM_S2_OPS(VM_NVHE, kvm_default_vm_s2_ops),
- 	KVM_VM_S2_OPS(VM_PKVM, pkvm_vm_s2_ops),
- 	KVM_VM_S2_OPS(VM_PROTECTED_PKVM, protected_pkvm_vm_s2_ops),
-+	[VM_REALM] = NULL,
- };
+@@ -324,7 +324,8 @@ static int kvm_pgtable_stage2_unmap_tracked(struct kvm_pgtable *pgt,
  
- static int kvm_vm_init_vm_s2_ops(struct kvm *kvm)
-diff --git a/arch/arm64/kvm/pkvm.c b/arch/arm64/kvm/pkvm.c
-index 016997288fd2..8241a05e25d1 100644
---- a/arch/arm64/kvm/pkvm.c
-+++ b/arch/arm64/kvm/pkvm.c
-@@ -192,7 +192,7 @@ static int __pkvm_create_hyp_vcpu(struct kvm_vcpu *vcpu)
- 	 * Mirror EL2's seeding of power_state from mp_state. The hyp vCPU is
- 	 * published, so take mp_state_lock against kvm_psci_vcpu_on().
- 	 */
--	if (vcpu_is_protected(vcpu)) {
-+	if (vcpu->kvm->arch.vm_flavor == VM_PROTECTED_PKVM) {
- 		spin_lock(&vcpu->arch.mp_state_lock);
- 		if (kvm_arm_vcpu_stopped(vcpu))
- 			WRITE_ONCE(vcpu->arch.mp_state.mp_state, KVM_MP_STATE_UNINITIALIZED);
-diff --git a/arch/arm64/kvm/psci.c b/arch/arm64/kvm/psci.c
-index b01f8d44033f..d14414d66dd5 100644
---- a/arch/arm64/kvm/psci.c
-+++ b/arch/arm64/kvm/psci.c
-@@ -68,7 +68,8 @@ static unsigned long kvm_psci_vcpu_on(struct kvm_vcpu *source_vcpu)
- 	 * STOPPED before that is the VMM's pause.
- 	 */
- 	if (!kvm_arm_vcpu_stopped(vcpu) ||
--	    (vcpu_is_protected(vcpu) && !kvm_pkvm_vcpu_is_powered_off(vcpu))) {
-+	    (vcpu->kvm->arch.vm_flavor == VM_PROTECTED_PKVM &&
-+	     !kvm_pkvm_vcpu_is_powered_off(vcpu))) {
- 		if (kvm_psci_version(source_vcpu) != KVM_ARM_PSCI_0_1)
- 			ret = PSCI_RET_ALREADY_ON;
- 		else
+ static void kvm_vm_stage2_unmap_range(struct kvm_s2_mmu *mmu,
+ 				      phys_addr_t start,
+-				      u64 size, bool may_block)
++				      u64 size, bool may_block,
++				      enum kvm_gfn_range_filter filter)
+ {
+ 	struct kvm *kvm = kvm_s2_mmu_to_kvm(mmu);
+ 	int (*fn)(struct kvm_pgtable *, u64, u64);
+@@ -339,14 +340,16 @@ static void kvm_vm_stage2_unmap_range(struct kvm_s2_mmu *mmu,
+ 
+ static void pkvm_stage2_unmap_range(struct kvm_s2_mmu *mmu,
+ 				    phys_addr_t start,
+-				    u64 size, bool may_block)
++				    u64 size, bool may_block,
++				    enum kvm_gfn_range_filter filter)
+ {
+ 	WARN_ON(stage2_apply_range(mmu, start, start + size,
+ 				   pkvm_pgtable_stage2_unmap, may_block));
+ }
+ 
+ static void no_stage2_unmap_range(struct kvm_s2_mmu *mmu,
+-				  phys_addr_t start, u64 size, bool may_block)
++				  phys_addr_t start, u64 size, bool may_block,
++				  enum kvm_gfn_range_filter filter)
+ {
+ }
+ 
+@@ -388,25 +391,36 @@ static int kvm_pgtable_stage2_unmap_tracked(struct kvm_pgtable *pgt, u64 addr, u
+ }
+ 
+ /**
+- * kvm_stage2_unmap_range -- Clear stage2 page table entries to unmap a range
++ * kvm_stage2_unmap_range_filter -- Clear stage2 page table entries to unmap a
++ * range
+  * @mmu:   The KVM stage-2 MMU pointer
+  * @start: The intermediate physical base address of the range to unmap
+  * @size:  The size of the area to unmap
+  * @may_block: Whether or not we are permitted to block
++ * @filter: Filter for the ipa range (private and/or shared)
+  *
+  * Clear a range of stage-2 mappings, lowering the various ref-counts.  Must
+  * be called while holding mmu_lock otherwise another faulting VCPU may
+  * come in and mess with things behind our backs.
+  */
+-void kvm_stage2_unmap_range(struct kvm_s2_mmu *mmu, phys_addr_t start,
+-			    u64 size, bool may_block)
++static void kvm_stage2_unmap_range_filter(struct kvm_s2_mmu *mmu, phys_addr_t start,
++					  u64 size, bool may_block,
++					  enum kvm_gfn_range_filter filter)
+ {
+ 	struct kvm *kvm = kvm_s2_mmu_to_kvm(mmu);
+ 
+ 	lockdep_assert_held_write(&kvm->mmu_lock);
+ 	WARN_ON(size & ~PAGE_MASK);
+ 
+-	kvm->arch.vm_s2_ops->vm_stage2_unmap_range(mmu, start, size, may_block);
++	kvm->arch.vm_s2_ops->vm_stage2_unmap_range(mmu, start, size,
++						   may_block, filter);
++}
++
++void kvm_stage2_unmap_range(struct kvm_s2_mmu *mmu, phys_addr_t start,
++			    u64 size, bool may_block)
++{
++	kvm_stage2_unmap_range_filter(mmu, start, size, may_block,
++				      KVM_FILTER_PRIVATE | KVM_FILTER_SHARED);
+ }
+ 
+ void kvm_stage2_flush_range(struct kvm_s2_mmu *mmu, phys_addr_t addr, phys_addr_t end)
+@@ -2602,7 +2616,8 @@ bool kvm_unmap_gfn_range(struct kvm *kvm, struct kvm_gfn_range *range)
+ 	if (!kvm->arch.mmu.pgt)
+ 		return false;
+ 
+-	kvm_stage2_unmap_range(&kvm->arch.mmu, gpa, size, may_block);
++	kvm_stage2_unmap_range_filter(&kvm->arch.mmu, gpa, size, may_block,
++				      range->attr_filter);
+ 	kvm_nested_unmap_cipa_range(kvm, gpa, size, may_block);
+ 
+ 	return false;
 -- 
 2.43.0
 
