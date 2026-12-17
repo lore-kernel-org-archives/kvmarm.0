@@ -1,94 +1,120 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797491270;
-	b=scX0ZpGPb2NnWnIO5d31NVVz+aXO47bnQ03wuzGLrI+e/jd8yux9Q3XP9u3Dr3cGEhjr
-	 DJ55LQ/v6TU2UIR8ETphq/lRPjRHANrm5G8zpRRYLFtiDSx89Z7DWb4cqaDF/fs1jsbAq
-	 W0t3tTtJTbc2w4jF0DQ2ITafNOnllZ3v/UEC9AbPdi4UCS+beWtWXOT/n4uKI16qUTy+f
-	 oYKszx0nVWZrFMngPCkUkiXHUQL61Q2wtCvM1rATa92pd0aMPLDLcUirwUJH/w+UgGOZa
-	 M9J8Z4SyV5Fn8oCVFAr/96hQ8ES/Wm6p2qhHgHij3G9iH+2c+jqT3xX/nO8GIpiewSg==
+	t=1797494709;
+	b=Ke0HWvMby4fAe2EKa3urR+PMJqGikzTrHfuhx1cojuwJLPJV4/RlcnXSgVBd0Ni8jl/r
+	 HWCYfhrOXVJp+Q/abZ2dMIMFzYY8yNakP5udLGKkkxtoEMtfNUlYiG3Wle35fRpRs+f6S
+	 P7kEGe92fnxTu+sx2b1vJwQmnN0ro+k98baKulw30r/LAhsfFhcKzksBmdx6TySfLXCd1
+	 KfBmvDvj+WlungsmVzWlsa3YQFzNlHys1pYchEXA1Jr7LJrJwNuFkOsO2nmR8YNZ26Wto
+	 gzpdbY9hEcGhnmR508q/QSFq+eJ3JZrzJCOIrDK+4zDj6AzFvTF87C7R+dGZzj8bcKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797491270;
-	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
-	 References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=jayGdWNMd318ZtixiD8Q/Q7ZsUZqPth9VDWegWvaHjw=;
-	b=axcLf/8z6zQSTwt5U6A6L5sZNsaS9E+JDRxme7rKLEBhC0CxCgnEwwhDcjoz3EjGrkQe
-	 JbxoLH5PjDEaCHIWC9VT4oWuzNc5oZHs4mKRpNZaBWzqadm1ZFFt7B5kuyfIRNz4tsWzJ
-	 M53+8rdDiGCvNO7CQx1fp3DBeickj+NZkLI6USJHJ5kGWIraqlnJnGqg5mQ2ntSGJV2HE
-	 /gV4P1CdCOf12zN4IBx3o13qu5WGNWnBLV0a57hDoasa2zg4LdAjucooHIhwyhRnw8dz6
-	 TbKwzAdD0Y3r2POr8VCNa8GKrznrvYWG5SSjSD2CLziDF3MtwMl1kb5bN3O9LCnoWqg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797494709;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
+	 X-SA-Exim-Scanned;
+	bh=krIsAKs4cXVIepCdfQcq++kmlzHCOM9t2VWl7abku2g=;
+	b=kOxDvkcY3m2BHVLopJxHZ6dJL+6IUuQpYnDnlksQAxTaQtW7bRTOtOHPe8lOYm3c5by+
+	 GUiTGzHNX5Qup7nQVDhSmHjTUVaN9EulzEdTXLgtcMF0V5l6pvlhsTix2mIBlqx18gy5D
+	 pktz0gyzeim9+69Lj2TEJRFlsvYGPtDcbFDOXEx1talV4qVUk4i7Hnc+oSg6wzqj7kaxf
+	 yGOoIrviDMew+ZYikJcj0u3tQOPGkTHBllMmU/IdLbPrIbnluNcjxzwTEe+K7Udui+eKw
+	 FtCZvYIU74zQnS93qqsbympq0v+/zebvJCLOjrrvGHyBfYbfjdcr9aABha2X16wywdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ozrZFqUe;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZTvbby+S;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7465606A31D;
-	Thu, 17 Dec 2026 07:07:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 357F2606A32C;
+	Thu, 17 Dec 2026 08:05:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ozrZFqUe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 380241F01564;
-	Thu, 17 Dec 2026 07:07:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZTvbby+S
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E9CC31F00936;
+	Thu, 17 Dec 2026 08:05:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797491270;
-	bh=jayGdWNMd318ZtixiD8Q/Q7ZsUZqPth9VDWegWvaHjw=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=ozrZFqUeDrjusoKiXXf70MI/K7I5ro2SxyqteEgOexV2UGkmyOvSkW8yHpaYnx3JS
-	 ccMiQ7BSc98y1m3LT0HtvYrvz1/rIYTV/yBR8NgT5gEZxfYTUFph8pkn1c9f4gkR4E
-	 Ch6X2yx1Usx0RjJp8cwKeljc27xXHNkmombWj/zEC36FvZTZshPCCxQMMV2qQiAM0w
-	 Dlh5WZB11cll23YKTsHXfN0WOecMR6W6PFgji4t9rmSOR0EZzrQpGm1HU0km3co3Qs
-	 q4UQ0aTC4sdQVvCLDZiSvOVbw04EwFjVO2ntSgVkAJ5OcdoL+HilibQbEY7LcBejSy
-	 MDA7HAOllSu1Q==
-X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
-From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
-To: Alexey Kardashevskiy <aik@amd.com>, linux-coco@lists.linux.dev
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Joerg Roedel <joro@8bytes.org>,
-	Marc Zyngier <maz@kernel.org>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Steven Price <steven.price@arm.com>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Will Deacon <will@kernel.org>,
-	"T.J. Mercier" <tjmercier@google.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	s=k20260515; t=1797494709;
+	bh=krIsAKs4cXVIepCdfQcq++kmlzHCOM9t2VWl7abku2g=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=ZTvbby+SvqWKATBbZzUph3DfuBBG2o+TzkE8Pdnt9aJOVyG0veidJsbIP9iyielpV
+	 SWfKzaXzCRwxRcKLuCxvl/T949eQ7z4PRNt9E1cjk0To3pGvyMIj3FeZZ6mtWSRD1u
+	 eltXSpJVW/8JsHxeftVwP8PHF+/fVXjbTuLJqhIEs6XNChlg6lI/roNekUNfMsHOZT
+	 KyDuklS0db78BZissb1bPGFZsYTevkEZkqFO94OiQbpkUMFLWb8MxLr51eRAZ0qzka
+	 b1uUNR+d0AfxnI18wfM6L7yDvxJzE61vE3EATFyMIv4+oVPJTjcxa55ZgAWUMwE4tz
+	 prwRfaNis8jyw==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xe6U5-0000000CVIC-3z56;
+	Thu, 17 Dec 2026 08:05:06 +0000
+Date: Thu, 17 Dec 2026 08:05:05 +0000
+Message-ID: <8633rwuyby.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Sean Christopherson <seanjc@google.com>
+Cc: Dmytro Maluka <dmaluka@chromium.org>,
 	Paolo Bonzini <pbonzini@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>,
-	Dexuan Cui <decui@microsoft.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
-	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
-	linaro-mm-sig@lists.linaro.org,
+	Amit Machhiwal <amachhiw@linux.ibm.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Colton Lewis <coltonlewis@google.com>,
+	Eric Auger <eauger@redhat.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Gautam Menghani <gautam@linux.ibm.com>,
+	Gavin Shan <gshan@redhat.com>,
+	Gokul K <gokul02k@gmail.com>,
+	Hemanth Selam <hemanth.selam@gmail.com>,
+	Hiroyuki Katsura <hk590@cam.ac.uk>,
+	Itaru Kitayama <itaru.kitayama@fujitsu.com>,
+	Jack Thomson <jackabt@amazon.com>,
+	Jiaqi Yan <jiaqiyan@google.com>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
+	Jonathan Davies <jonathan.davies@nutanix.com>,
+	Karl Mehltretter <kmehltretter@gmail.com>,
+	Leonardo Bras <leo.bras@arm.com>,
+	Like Xu <likexu@tencent.com>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Mark Brown <broonie@kernel.org>,
+	Nina Schoetterl-Glausch <nsg@linux.ibm.com>,
+	Oliver Upton <oupton@kernel.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Sascha Bischoff <sascha.bischoff@arm.com>,
+	Sebastian Ene <sebastianene@google.com>,
+	Sebastian Ott <sebott@redhat.com>,
+	Shen Yongchao <grayhat@foxmail.com>,
+	Shuai Xue <xueshuai@linux.alibaba.com>,
+	Stefan Teodorescu <fane@google.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Steven Price <steven.price@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Tharit Tangkijwanichakul <tharitt97@gmail.com>,
+	Vincent Donnefort <vdonnefort@google.com>,
+	Wang Han <wanghan@linux.alibaba.com>,
+	Wei-Lin Chang <weilin.chang@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Yuan Yao <yaoyuan@linux.alibaba.com>,
+	Zenghui Yu <zenghui.yu@linux.dev>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	kvmarm@lists.linux.dev,
 	linux-arm-kernel@lists.infradead.org,
-	linux-media@vger.kernel.org, linux-mm@kvack.org,
-	kvmarm@lists.linux.dev, patches@lists.linux.dev
-Subject: Re: [PATCH v11 16/23] dma-pool: Align shared atomic pools to the
- CoCo sharing granule
-In-Reply-To: <95fc9bb4-bafc-4ef8-934e-5239eb5c0912@amd.com>
-References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
- <20261202095446.2029567-17-aneesh.kumar@kernel.org>
- <244c7754-f82a-4e9e-97b2-b00bfac28afe@amd.com>
- <yq5ao6alkazv.fsf@kernel.org> <yq5ald5pk82x.fsf@kernel.org>
- <95fc9bb4-bafc-4ef8-934e-5239eb5c0912@amd.com>
-Date: Thu, 17 Dec 2026 12:37:33 +0530
-Message-ID: <yq5a1p7gjsga.fsf@kernel.org>
+	kvm@vger.kernel.org,
+	Chuanxiao Dong <chuanxiao.dong@intel.com>,
+	Grzegorz Jaszczyk <jaszczyk@chromium.org>,
+	Vineeth Pillai <vineeth@bitbyteword.org>,
+	Aashish Sharma <aashish@aashishsharma.net>
+Subject: Re: [GIT PULL] KVM/arm64 updates for Linux 7.4
+In-Reply-To: <ayMRkl6no-xIeC3V@seanjc-mac.roam.internal>
+References: <20261014162126.964330-1-maz@kernel.org>
+	<CABgObfYVHtFGopM=vCY2vt2N-CON=_5BN4YFiZknwvyrgP5mfw@mail.gmail.com>
+	<86qzhs1ay2.wl-maz@kernel.org>
+	<CABgObfbkbEY_MuD7Y=Y1GYSrHjp=nKfE8-Vy+QHqKMyCVurJ9Q@mail.gmail.com>
+	<86pkxc1acv.wl-maz@kernel.org>
+	<ayLFJ7nnvZYeYCsR@google.com>
+	<874iccoq1m.wl-maz@kernel.org>
+	<ayMRkl6no-xIeC3V@seanjc-mac.roam.internal>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -97,29 +123,29 @@ List-Subscribe: <mailto:kvmarm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: seanjc@google.com, dmaluka@chromium.org, pbonzini@redhat.com, amachhiw@linux.ibm.com, catalin.marinas@arm.com, coltonlewis@google.com, eauger@redhat.com, fuad.tabba@linux.dev, gautam@linux.ibm.com, gshan@redhat.com, gokul02k@gmail.com, hemanth.selam@gmail.com, hk590@cam.ac.uk, itaru.kitayama@fujitsu.com, jackabt@amazon.com, jiaqiyan@google.com, joey.gouly@arm.com, jonathan.cameron@oss.qualcomm.com, jonathan.davies@nutanix.com, kmehltretter@gmail.com, leo.bras@arm.com, likexu@tencent.com, ljs@kernel.org, broonie@kernel.org, nsg@linux.ibm.com, oupton@kernel.org, rdunlap@infradead.org, sascha.bischoff@arm.com, sebastianene@google.com, sebott@redhat.com, grayhat@foxmail.com, xueshuai@linux.alibaba.com, fane@google.com, seiden@linux.ibm.com, steven.price@arm.com, rostedt@goodmis.org, suzuki.poulose@arm.com, tharitt97@gmail.com, vdonnefort@google.com, wanghan@linux.alibaba.com, weilin.chang@arm.com, will@kernel.org, yaoyuan@linux.alibaba.com, zenghui.yu@linux.dev, yuzeng
+ hui@huawei.com, kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org, kvm@vger.kernel.org, chuanxiao.dong@intel.com, jaszczyk@chromium.org, vineeth@bitbyteword.org, aashish@aashishsharma.net
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-Alexey Kardashevskiy <aik@amd.com> writes:
+On Wed, 16 Dec 2026 22:32:50 +0000,
+Sean Christopherson <seanjc@google.com> wrote:
+> 
+> On Wed, Dec 16, 2026, Marc Zyngier wrote:
+> >
+> > Sorry, but I can't bring myself to care about lesser architectures ;-)
+> 
+> LOL, love you too Marc :-)
 
-> On 16/12/26 18:17, Aneesh Kumar K.V wrote:
->> Aneesh Kumar K.V <aneesh.kumar@kernel.org> writes:
->> 
->>> Alexey Kardashevskiy <aik@amd.com> writes:
->>>
->>>> On 2/12/26 20:54, Aneesh Kumar K.V (Arm) wrote:
+Hey, for once, there is something that works (sort of) better on my
+shitty architecture than on yours. I'm not going to hold back! :D
 
- [ ... 141 lines skipped ... ] 
+Happy holiday!
 
->
-> Back to my patch, I thought since we say "SWIOTLB is always shared",
-> enforcing it right away would be easier to follow.
->
+	M.
 
-We currently use shared SWIOTLB memory in CoCo guests, but we track that
-explicitly through io_tlb_mem::cc_shared. I think DMA addressing should
-follow that field rather than assume that every SWIOTLB allocation is
-shared.
-
-
--aneesh
+-- 
+Without deviation from the norm, progress is not possible.
