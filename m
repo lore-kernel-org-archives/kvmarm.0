@@ -1,56 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797527129;
-	b=JHxh4ebGM7T7HbBYXEvnagDFQzkVBE2PjzMr9opZx518m7yiE2WthXN2nJk3SP33TYF6
-	 Qo905sT46ve8QgiMmiLiGEFkmwxYAa2pw3ozRL0yRshrXslA70YHSzMP2OjHKIdwmsnMr
-	 rpQbaIsMGWgwSs8wl9OHuJeU6Vz9W2kPA64akF9wsygkYCg8o2ZpJqb+o2i/ugvb0h65O
-	 j1H3u69Q6zT/1YxDeweLElsCFnCUqB1GaI512+GNcUInspLRlwJVyc/vsyVRWWfVKP7jb
-	 4U5LyZlCcL+5S8gXiNJyhP5mBBF6jvjnsUw9H04LsH78aWUrrEkJrPPtFg3u9we67oQ==
+	t=1797527180;
+	b=3q1WTjx/Yuh7FTiB7JakIx5YLzFe9pRh/lTpEJfPUnZiovK0oWFuNXN+MN5CBLnudvZl
+	 utf/f97XbSXQrDy4L1mcnDLpZro/HXpv2MneceSZs/Z2ugd3g9u2TkAe6WX1ouVDrJri0
+	 8YSMdEL46ADRGDd2OOWpYdNXyuC04UqJxK52N6k5b04sRzBoUiHfCdfD4Tz5xg+eT7rJE
+	 mqvSjcveQDP/DVl2Myw8WVLEjsmYAtrgshFaYvrCvE+k6nHwck1yMW+Kri2IXqzO73Ssu
+	 3CAnbOK8+jkiFaFLGnOjfZ4PyJ81BHTz8/qp18yddBkoLNveZ0PRK+bfdPG/XiEd2tQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797527129;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=WO685bpIocra6qJjdtXJ2rVh76y++mFsUcIjMX94NlU=;
-	b=FUFbVQeBUeZoPiAJgqma3BagUKyo7xqi8NQ9GLB8hJs7e1DH/bIwgsEJZZhFhGTPwfol
-	 AVq89K4Y3Kkcfo/NlWx/YOs+2ok06fMBcTgxNi7MPDYZjSe1RKJ17Sep9KD5si4oofPN/
-	 E8rQ9smP9TEVOQOHIhBJkA7Y9zBpjsYmc2Uru0b7EgsFD9OVXu6I5nYy+HN77tz4k0gcm
-	 TgovJom8yPvprxQEeY+HaqoHViBhav+ei79gHvEuwpCxcxJhIZP+dSz2hTJmJ2ktx5jX5
-	 Qh5i8vz50X1+Ich+qzSArbgdp6vD2sIL0Hf+/+7BEy2nRD87QeNnlXBHQm3dZGfmAUA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797527180;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
+	 X-SA-Exim-Scanned;
+	bh=HiSHnq2aMvDV2Ww57140WcwNAlAB8l1wGu5M0m+/WIU=;
+	b=I98jhs0D5zgafdkVVUJ7w/1mVXJbVqplvjNlEVWgbROwuThH95sJrTO2elm/9e4o7Ci2
+	 Z4r0HgV//nQv35QMKdIU6+s14A5BBHtXNHCkneDy7Pwy+kbbshT9t/Zz/ogVWOPXnfM9I
+	 fp48gqHG2/WkpQSEwA2vInc1BmCVbtdj6W8imoyNp2xIiQOujA58Qx2VBMRfMV3y1csbw
+	 Ns/lyabcw4n2VIK0U4F8K/+3cOJAu2JbkjhNGoMSCLn+Dyt4NUg4qwqbRleezEcQHdI5C
+	 gNNA2TjYk/TKvDUdHpJgdKtQt/SmFt99Dyi+HDrHOh7enBcJs/4XW2FcpPE4LG4EESg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DOOb11Ke;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n6gi4Ovg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B05F3606A323
-	for <kvmarm@lists.linux.dev>; Thu, 17 Dec 2026 17:05:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C9D3606A329
+	for <kvmarm@lists.linux.dev>; Thu, 17 Dec 2026 17:06:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DOOb11Ke
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 23D631F000D9;
-	Thu, 17 Dec 2026 17:05:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n6gi4Ovg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE7FC1F000D9;
+	Thu, 17 Dec 2026 17:06:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797527129;
-	bh=WO685bpIocra6qJjdtXJ2rVh76y++mFsUcIjMX94NlU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=DOOb11Kez5VPEgynvy+PnV4MeFWQJSlz0v+tx8N/NhSpYUG3AFRwdmbiBUgmXRr1r
-	 m+UDmZbKJt3ze3FRu40E1zNUxACU+i4xHuHKFrLXH8rkAV+FG40fxWIeFGYh+UU8ZD
-	 P+Dq79DQ6OD8JruYkQvDH/sC5m6LYVl4GtHHSDPtAQjR9Vq4dtvLVzsckdhlBEbIRK
-	 uThne4GGyCsvyovtjUgeYqsVQLTK6R4jk6CjfEaSNUh63XQZCmH7Lp6D0798FcocSj
-	 oq4jbNi1o6Tmtll5LkO0693qbenalKEM75YeVbJKdb4b25Kl0XOHumIa39GOgeU2oB
-	 19fSdvz/6GEDg==
-Message-ID: <sashiko-outbox-275728@kernel.org>
-From: sashiko-bot@kernel.org
+	s=k20260515; t=1797527179;
+	bh=HiSHnq2aMvDV2Ww57140WcwNAlAB8l1wGu5M0m+/WIU=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=n6gi4OvgpaSDRxvIlv7aaZLuYQdmBNQ8qDysim8hGFD1bv7AzVGm7JgQIpLiGp3w/
+	 4zh6CpCCGna0hlSsNktiXxufs3+6U4U3MpNmUViKUKPKk7hgQmp3bcO46hnNNZucMl
+	 OqDxh35FDYAhP8J0bwU1ebFDR89UvjWOmKr5uOBixLsgwF0r8a11hCVr8arvLYgGCK
+	 Pu2cwSdsksk5tlpNcYGWvm7FGYuWFQQDA1SaWsOiSA9lxCzWgIwVE1vcleD7rmq3ED
+	 hrKCEst6Y3NyYkhvz4ekKJo12i3VBw14krMQQ+D4NvZJNeCJMaJoQswl6KqIPlxcNc
+	 DejznHlupMo7g==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xeEvp-0000000CjPS-2XSu;
+	Thu, 17 Dec 2026 17:06:17 +0000
+Date: Thu, 17 Dec 2026 17:06:17 +0000
+Message-ID: <86wlp7u99y.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Kajetan Puchalski <kajetan.puchalski@arm.com>
+Cc: Oliver Upton <oupton@kernel.org>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	linux-arm-kernel@lists.infradead.org,
+	kvmarm@lists.linux.dev
 Subject: Re: [PATCH] KVM: arm64: nv: Sanitize CPTR_EL2
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Kajetan Puchalski" <kajetan.puchalski@arm.com>
-Cc: kvmarm@lists.linux.dev, "Oliver Upton" <oupton@kernel.org>, "Marc
- Zyngier" <maz@kernel.org>
 In-Reply-To: <20261217164615.1019886-2-kajetan.puchalski@arm.com>
 References: <20261217164615.1019886-2-kajetan.puchalski@arm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -59,128 +76,94 @@ List-Subscribe: <mailto:kvmarm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 17:05:28 +0000
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: kajetan.puchalski@arm.com, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] KVM: arm64: nv: handle_sve() forwards EC_SVE to vEL2 when SVE
-  is unexposed
-- [Medium] KVM: arm64: nv: vcpu_read_sys_reg() returns unsanitised
-  CPTR_EL2 under NV2p1
-- [Low] KVM: arm64: nv: CPTR_EL2 in get_reg_fixed_bits() bypasses
-  check_feature_map()
-- [Low] KVM: arm64: nv: architectural RESx polarity of CPTR_EL2 TFP/FPEN
-  without FP
---
-
-commit 9e8a9c3c81f6cb81fa256eb76f19d6b5b48fd414
-Author: Kajetan Puchalski <kajetan.puchalski@arm.com>
-
-KVM: arm64: nv: Sanitize CPTR_EL2
-
-This commit moves CPTR_EL2 into the sanitised system register range, defines
-its RES0 and RES1 masks for both nVHE and VHE layouts in
-get_reg_fixed_bits(), and applies those masks on the CPTR_EL2 write path in
-vcpu_write_sys_reg().
-
+On Thu, 17 Dec 2026 16:46:15 +0000,
+Kajetan Puchalski <kajetan.puchalski@arm.com> wrote:
+> 
+> Accesses to CPTR_EL2 are not RES0/RES1 sanitised, meaning that e.g. a
+> guest writing to a field which should be RES0 due to a particular
+> feature not being exposed by the host can observe the write taking
+> effect as if the feature was exposed. Specifically, on a system with
+> FEAT_AMUv1 implemented on the host but not exposed by KVM, the guest can
+> still use CPTR_EL2.TAM and receive vEL2 traps of AMU register accesses
+> instead of receiving injected undefined register exceptions.
+> 
+> Move CPTR_EL2 to sanitised regs, apply the correct RES0 and RES1 masks
+> depending on the VHE layout, and apply the masks in the
+> vcpu_write_sys_reg fast path to ensure correct guest behaviour.
+> 
+> Fixes: e19d533126ac ("KVM: arm64: nv: Add trap description for CPTR_EL2")
+> Signed-off-by: Kajetan Puchalski <kajetan.puchalski@arm.com>
+> ---
+>  arch/arm64/include/asm/kvm_host.h |  2 +-
+>  arch/arm64/kvm/config.c           | 20 ++++++++++++++++++++
+>  arch/arm64/kvm/nested.c           |  4 ++++
+>  arch/arm64/kvm/sys_regs.c         |  1 +
+>  4 files changed, 26 insertions(+), 1 deletion(-)
+> 
+> diff --git a/arch/arm64/include/asm/kvm_host.h b/arch/arm64/include/asm/kvm_host.h
+> index 0614c3b3a40d..c7cab3f48149 100644
+> --- a/arch/arm64/include/asm/kvm_host.h
+> +++ b/arch/arm64/include/asm/kvm_host.h
+> @@ -599,7 +599,6 @@ enum vcpu_sysreg {
+>  
+>  	/* EL2 registers */
+>  	ACTLR_EL2,	/* Auxiliary Control Register (EL2) */
+> -	CPTR_EL2,	/* Architectural Feature Trap Register (EL2) */
+>  	HACR_EL2,	/* Hypervisor Auxiliary Control Register */
+>  	TTBR0_EL2,	/* Translation Table Base Register 0 (EL2) */
+>  	TTBR1_EL2,	/* Translation Table Base Register 1 (EL2) */
+> @@ -626,6 +625,7 @@ enum vcpu_sysreg {
+>  
+>  	/* Anything from this can be RES0/RES1 sanitised */
+>  	MARKER(__SANITISED_REG_START__),
+> +	CPTR_EL2,	/* Architectural Feature Trap Register (EL2) */
+>  	SCTLR_EL2,	/* System Control Register (EL2) */
+>  	TCR_EL2,	/* Translation Control Register (EL2) */
+>  	TCR2_EL2,	/* Extended Translation Control Register (EL2) */
 > diff --git a/arch/arm64/kvm/config.c b/arch/arm64/kvm/config.c
-> index e51be90a20bf1..e4ff0a0b73d81 100644
+> index 6f668148ccc1..a5b9060517f8 100644
 > --- a/arch/arm64/kvm/config.c
 > +++ b/arch/arm64/kvm/config.c
-> @@ -1838,6 +1838,26 @@ struct resx get_reg_fixed_bits(struct kvm *kvm, en=
-um vcpu_sysreg reg)
+> @@ -1820,6 +1820,26 @@ struct resx get_reg_fixed_bits(struct kvm *kvm, enum vcpu_sysreg reg)
 >  	case ICH_HFGITR_EL2:
->  		resx =3D compute_reg_resx_bits(kvm, &ich_hfgitr_desc, 0, 0);
+>  		resx = compute_reg_resx_bits(kvm, &ich_hfgitr_desc, 0, 0);
 >  		break;
 > +	case CPTR_EL2:
 > +		if (kvm_has_feat(kvm, FEAT_E2H0)) {
-> +			resx =3D (struct resx) {
-> +				.res0 =3D CPTR_NVHE_EL2_RES0 | CPTR_EL2_TAM |
+> +			resx = (struct resx) {
+> +				.res0 = CPTR_NVHE_EL2_RES0 | CPTR_EL2_TAM |
 > +					CPTR_EL2_TTA,
-> +				.res1 =3D CPTR_NVHE_EL2_RES1 | CPTR_EL2_TSM,
+> +				.res1 = CPTR_NVHE_EL2_RES1 | CPTR_EL2_TSM,
 > +			};
 > +			if (!kvm_has_feat(kvm, FEAT_SVE))
-> +				resx.res1 |=3D CPTR_EL2_TZ;
+> +				resx.res1 |= CPTR_EL2_TZ;
 > +		} else {
-> +			resx =3D (struct resx) {
-> +				.res0 =3D CPTR_VHE_EL2_RES0 | CPTR_EL2_TAM |
+> +			resx = (struct resx) {
+> +				.res0 = CPTR_VHE_EL2_RES0 | CPTR_EL2_TAM |
 > +					CPACR_EL1_TTA | CPACR_EL1_SMEN,
 > +			};
 > +			if (!kvm_has_feat(kvm, FEAT_SVE))
-> +				resx.res0 |=3D CPACR_EL1_ZEN;
-
-[Severity: High]
-Does forcing CPTR_EL2_TZ to RES1 and CPACR_EL1_ZEN to RES0 when FEAT_SVE is
-unexposed cause handle_sve() to forward ESR_ELx_EC_SVE to vEL2 instead of
-injecting an undefined instruction exception?
-
-Unlike CPTR_EL2.TAM, ZEN =3D=3D 0b00 (which translate_cptr_el2_to_cpacr_el1=
-()
-produces when TZ =3D=3D 1) enables traps in ____cptr_xen_trap_enabled().
-Because handle_sve() does not check vcpu_has_sve(vcpu), an SVE instruction
-in a non-SVE nested guest now always injects ESR_ELx_EC_SVE into vEL2.
-
-Gating the forwarding check in handle_sve() or guest_hyp_sve_traps_enabled()
-on vcpu_has_sve(vcpu) would keep these traps injecting UNDEF when SVE is not
-exposed.
-
+> +				resx.res0 |= CPACR_EL1_ZEN;
 > +			if (!kvm_has_feat(kvm, FEAT_S1POE))
-> +				resx.res0 |=3D CPACR_EL1_E0POE;
+> +				resx.res0 |= CPACR_EL1_E0POE;
 > +		}
 > +		break;
 
-[Severity: Low]
-Could CPTR_EL2 be described with DECLARE_FEAT_MAP and compute_reg_resx_bits=
-()
-like the other registers in get_reg_fixed_bits() (including dual-layout
-TCR_EL2)?
+Huh, that's exactly the sort of things we have worked very hard to
+move away from. Please look at the way we deal with TCR_EL2 which has
+two different layouts depending on the VHE-ness of the guest, and
+model the CPTR_EL2 handling similarly.
 
-Building struct resx manually skips the boot-time 64-bit completeness check
-in check_feature_map() and hardcodes TAM, TTA, and TSM/SMEN instead of tying
-them to the existing FEAT_AMUv1, FEAT_TRC_SR, and FEAT_SME macros, which
-could silently go stale if KVM later exposes those features to NV guests.
+Thanks,
 
-[Severity: Low]
-This question rests on an ARM architecture detail this review could not
-confirm: when neither FEAT_FP nor FEAT_AdvSIMD is implemented, are
-CPTR_EL2.TFP (when E2H=3D0) and CPTR_EL2.FPEN (when E2H=3D1) architecturally
-fixed as RES1/RES0 rather than writable?
+	M.
 
-If so, get_reg_fixed_bits() leaves CPTR_EL2_TFP and CPACR_EL1_FPEN
-writable on hosts without FP/AdvSIMD instead of sanitising them (which
-would also require kvm_handle_fpasimd() to gate
-guest_hyp_fpsimd_traps_enabled() on system_supports_fpsimd()).
-
-[ ... ]
-
-> diff --git a/arch/arm64/kvm/sys_regs.c b/arch/arm64/kvm/sys_regs.c
-> index 5ca7326079919..fd5dcd213e993 100644
-> --- a/arch/arm64/kvm/sys_regs.c
-> +++ b/arch/arm64/kvm/sys_regs.c
-> @@ -397,6 +397,7 @@ void vcpu_write_sys_reg(struct kvm_vcpu *vcpu, u64 va=
-l, enum vcpu_sysreg reg)
->  			write_sysreg_el1(val, SYS_CNTKCTL);
->  			break;
->  		case CPTR_EL2:
-> +			val =3D kvm_vcpu_apply_reg_masks(vcpu, CPTR_EL2, val);
->  			write_sysreg_el1(val, SYS_CPACR);
->  			break;
->  		default:
-
-[Severity: Medium]
-Should vcpu_read_sys_reg() also apply kvm_vcpu_apply_reg_masks() on the
-SR_LOC_SPECIAL CPTR_EL2 read path?
-
-On an ARM64_HAS_NV2P1 host, __activate_cptr_traps_vhe() does not set
-CPTR_EL2_TCPAC for a VHE nested guest at vEL2, so guest writes to CPACR_EL1
-update hardware SYS_CPACR_EL12 directly and can retain host feature bits
-that KVM hides from the guest.
-
-While SYSREGS_ON_CPU is set, vcpu_read_sys_reg() returns raw
-read_sysreg_el1(SYS_CPACR) without masking, exposing unsanitised bits and
-disagreeing with the masked value saved by __sysreg_save_vel2_state().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217164615.1019=
-886-2-kajetan.puchalski@arm.com?part=3D1
+-- 
+Without deviation from the norm, progress is not possible.
