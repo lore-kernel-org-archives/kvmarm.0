@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797486475;
-	b=Y+tM2DbtqGnR6WQOk19MWNxNVcCOKpRsWiY1PNtyVXibV4Grqqoffd6SQhFU223nENJC
-	 sIoO+4KyTet+L4khoE45MfpVCHvMC4gfKQV/57D2TcMwx5lm6A4Vtp2HyPQiXBb6YcS5D
-	 L9d3uMKF6Jb/zLm2HfX/E6yH3AwYswuNNmL5Mpsnu8GFLlr5Rix50TOlH7/iY5Llhhqbk
-	 2l30anbf49AAcBZQewAJPQ4jPXNVolTxweX2DLoINd8Uxq/pZTgCIX2fo7ZHdGjGZDyQE
-	 81Tl2yVyyNCroSPkM8+yCZrky2h9DrTpj6JaMqkfvwrTo2zOvaMcW/of7umNTsmI3Jg==
+	t=1797486477;
+	b=IIlTfS6FHZKyobtjJzwMCS8eNfGkvYrsCiGHHxyhHTQlbkhdbqOxrKDjHBfRomDNijeC
+	 Qdn4C7kybGbNPyLwzb08KYKTLfwhn6Sr9QteBTAq3n32SCIIJ84sLG2LUAxwm0LeDSQxQ
+	 Nc2qRT5EhL0AscAD4nCut/ZAJWKRN8MdO5e77Vo47dYtPGb//DsC6Q5OMKhCGu+SiPDaW
+	 qFqPZ9Zn97WnB0Qge65x6vL3dXD8LhMHyu0eqLXD3Iwbq6L9TUcPNqj/3vO+KRVsbdCqT
+	 8gDIqCFMpLt3Y/MEg6npv6If1m0G425p9ZzlKTwbe0nDZCkUmUbXfDWcESkNadJU39w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797486475;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797486477;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=dfbHUCUg57KNx0nfj3FFRXQ/L86KAtrKTl4SS1WUaiA=;
-	b=zlNmkxECSKsAkJT8FvOpTftwuobI47wPCw4603MxUbviAwmmCSTOd0GKpLY7XyDiYrku
-	 u1JVbS9j/RxGJqpyWhE9cs0GbOsbtxKpA86F6NHlYh0zV5CxJZ/6lSlG4DQRAZ116LuBX
-	 9IDtMrEfxzD+TrMQ7MnHhcUHiLtqoFWoQ6SG9XvBMt3nsMcNprkAnynWFwYY9fMU7jD1T
-	 YxKrjTaagIxWf3Fq+ePcXlSnXFUsDnPRbZAQb6Uvvqz4WZHarn8D0Xt7vE2lO7XV9BoLB
-	 OCKYr/7gbHmf8niUjHEhZaxbH9HByrnmCFVE4kzWE21Oux7GRv/D8R0DWNJcAqJEN7A==
+	bh=0DsoP6m2I9aqdAYqJXOXlHkHu8r6JmelSLHs2KYf8Nw=;
+	b=IEYxhBryRX1R19f0OFZmO7l0xvssxxS+4/t7LjKZnQKMKx1bog54sYuUPC0rv5x0vnsr
+	 c1XKNxZTnksT/LFmHKTZc9yGzWeRVD4NQxRe833AXrItCEM6cPvdMj8RSG3Hqkhpy3UEh
+	 nCMzJSQii00Xjcc6Ee6VykeyUbl8WNQ2RvXVsMMDALDnqJSfo9/jJ8ZSt7WcklFsgbqjj
+	 a9dr36NNjg+MSWrD5oPYCxsdtdKJLQDex7mPNDZXDkOZmPstfb2Cedm9wAylW1GzSD306
+	 24bw29gEtwIFNAkN4k5x5v0s3xBrw+GjeiwyaDpVMdMTnYpdnVryFB9dF4IQwloMacg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j4dGc3CD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DTOrTvgv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F207606A320
-	for <kvmarm@lists.linux.dev>; Thu, 17 Dec 2026 05:47:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32308606A31D
+	for <kvmarm@lists.linux.dev>; Thu, 17 Dec 2026 05:47:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j4dGc3CD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 14A1F1F01568;
-	Thu, 17 Dec 2026 05:47:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DTOrTvgv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 16EA61F0156C;
+	Thu, 17 Dec 2026 05:47:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797486474;
-	bh=dfbHUCUg57KNx0nfj3FFRXQ/L86KAtrKTl4SS1WUaiA=;
+	s=k20260515; t=1797486476;
+	bh=0DsoP6m2I9aqdAYqJXOXlHkHu8r6JmelSLHs2KYf8Nw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=j4dGc3CDuugpsvh2YajY2F6ja/s40eM1sr1dTEEA8onhthhwWI002fPVuLR2vJdkd
-	 cn416yHlBhPNINcubeR05aIQgbwgF1K6OVblz8C34OMIYM7fy0lI0xfnzgwAjfiE/M
-	 wxpHGmtuh7buiZSvBICIqMMNG92FK6bT2LbDoVOU+9SsbJWis5NXSUT6TYixfW/Nu7
-	 k5WYFRjYB6uWeH4xc/2yL39CKzaf5CFjTkpeepnoZQyjtjU+8hNQe9ZhgNGuNcpuF3
-	 irsBey/hVfgGNmz8B/vGDpQsSl7D+d9s/WmiFjINQU32tE7jH/apTK7bGYsmWeoWwW
-	 g1TsXarSWo+tQ==
-Message-ID: <sashiko-outbox-274540@kernel.org>
+	b=DTOrTvgvDgdCvGIJ7Hx/3j+iEU58oMetjMJHdqSeZMSve1ev4wi0b15Ki5X+K6RGq
+	 C8jee5r9sXYREeBO4TPOCCcMsKcnw44lcFad2ZTdimr20PhrPrFuo0s3LTGQzs6MwI
+	 H2YzmiPakxfwhz5LRuX19SqmkU97qO45VnrTj3Ixusewo/nPPkpWLD6P8/84mbsy6p
+	 x8eRM2lRXXX8HXzC2s/4uyY3aM7VRLSQhrTjqNfLT30K3rvNLsy9uCQEcW2bBPUiwr
+	 H2Ok6qIDW6xukHlJl7nvqPQx+7d085jF8wjcITFSjb69yeGzUJ3ggrJoraFlIhWIyt
+	 QQNhN9MWiLe5g==
+Message-ID: <sashiko-outbox-274541@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v12 14/37] drivers: hv: Allocate shared VMBus chunks
- with alloc_cc_shared_node
+Subject: Re: [PATCH v12 15/37] virt: tdx-guest: Allocate quote buffer with
+ alloc_cc_shared
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?QW5lZXNoIEt1bWFyIEsuViAoQXJtKQ==?= <aneesh.kumar@kernel.org>
 Cc: "Andrew Morton" <akpm@linux-foundation.org>, "Catalin Marinas" <catalin.marinas@arm.com>,
@@ -63,9 +63,9 @@ Cc: "Andrew Morton" <akpm@linux-foundation.org>, "Catalin Marinas" <catalin.mari
  Zijlstra" <peterz@infradead.org>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Gerald
  Schaefer" <gerald.schaefer@linux.ibm.com>, "Vasily Gorbik" <gor@linux.ibm.com>, x86@kernel.org, dri-devel@lists.freedesktop.org, linux-mm@kvack.org, kvmarm@lists.linux.dev, "Oliver
  Upton" <oupton@kernel.org>, media-ci@linuxtv.org
-In-Reply-To: <20261216053807.127524-15-aneesh.kumar@kernel.org>
+In-Reply-To: <20261216053807.127524-16-aneesh.kumar@kernel.org>
 References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
- <20261216053807.127524-15-aneesh.kumar@kernel.org>
+ <20261216053807.127524-16-aneesh.kumar@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvmarm@lists.linux.dev
@@ -77,120 +77,63 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 05:47:52 +0000
+Date: Thu, 17 Dec 2026 05:47:54 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] hv: vmbus_alloc_buffer() ignores cc_shared_granule_size() and
-  alloc size
-- [Medium] hv: vmbus_alloc_buffer() retries and leaks on
-  cc_make_shared() failure
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] virt: tdx-guest: power-of-two over-allocation in
+  alloc_quote_buf()
 --
 
-commit 1fa72922d07d89a335aac2c358e4897b26726d52
+commit 1f7f2500e937a19e08261db6a1442414f4f8f82a
 Author: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
 
-drivers: hv: Allocate shared VMBus chunks with alloc_cc_shared_node
+virt: tdx-guest: Allocate quote buffer with alloc_cc_shared
 
-This commit switches vmbus_alloc_buffer() and vmbus_free_buffer() to alloca=
-te
-and free host-visible VMBus buffer chunks via alloc_cc_shared_node() and
-free_cc_shared() instead of calling alloc_pages_node() and
-set_memory_decrypted()/set_memory_encrypted() directly.
+This commit replaces alloc_pages_exact()/free_pages_exact() and manual
+set_memory_decrypted()/set_memory_encrypted() calls for the TDX guest quote
+buffer with alloc_cc_shared() and free_cc_shared().
 
-> diff --git a/drivers/hv/channel.c b/drivers/hv/channel.c
-> index 997e78182f8d0..9f93cfeb17b94 100644
-> --- a/drivers/hv/channel.c
-> +++ b/drivers/hv/channel.c
+> diff --git a/drivers/virt/coco/tdx-guest/tdx-guest.c b/drivers/virt/coco/=
+tdx-guest/tdx-guest.c
+> index 11d741da3b35f..a7c1cf71f7a6a 100644
+> --- a/drivers/virt/coco/tdx-guest/tdx-guest.c
+> +++ b/drivers/virt/coco/tdx-guest/tdx-guest.c
 
 [ ... ]
 
-> @@ -704,6 +697,7 @@ void *vmbus_alloc_buffer(struct vmbus_channel *channe=
-l,
-> =20
->  	while (remaining) {
->  		struct page *page;
-> +		void *chunk;
->  		gfp_t gfp;
-> =20
->  		order =3D min(order, ilog2(remaining));
-> @@ -712,30 +706,20 @@ void *vmbus_alloc_buffer(struct vmbus_channel *chan=
-nel,
->  		 * Use __GFP_NORETRY | __GFP_NOWARN to avoid OOM-killing,
->  		 * but try harder at order 0 since that is the final
->  		 * fallback.
-> -		 * __GFP_COMP stores order information in the page folio.
->  		 */
-> -		gfp =3D GFP_KERNEL | __GFP_ZERO;
-> +		gfp =3D GFP_KERNEL;
->  		if (order)
-> -			gfp |=3D __GFP_COMP | __GFP_NORETRY | __GFP_NOWARN;
-> +			gfp |=3D __GFP_NORETRY | __GFP_NOWARN;
-> =20
-> -		page =3D alloc_pages_node(cpu_to_node(channel->target_cpu),
-> -					gfp, order);
-> -		if (!page) {
-> +		chunk =3D alloc_cc_shared_node(cpu_to_node(channel->target_cpu),
-> +					     gfp, PAGE_SIZE << order);
-> +		if (!chunk) {
->  			if (!order--)
->  				goto err;
->  			continue;
->  		}
-> =20
-> -		ret =3D set_memory_decrypted((unsigned long)page_address(page),
-> -					   1U << order);
-> -		if (ret) {
-> -			/*
-> -			 * set_memory_decrypted() failed; the page state is
-> -			 * unknown so it must be leaked rather than freed.
-> -			 */
-> -			goto err;
-> -		}
+>  static struct tdx_quote_buf *alloc_quote_buf(void)
+>  {
+> -	size_t alloc_size =3D PAGE_ALIGN(get_quote_buf_size());
+> -	struct tdx_quote_buf *buf;
+> -	unsigned int count;
 > -
+> -	count =3D alloc_size >> PAGE_SHIFT;
+> -
+> -	buf =3D alloc_pages_exact(alloc_size, GFP_KERNEL | __GFP_ZERO);
+> -	if (!buf)
+> -		return NULL;
+> -
+> -	if (set_memory_decrypted((unsigned long)buf, count))
+> -		return NULL;
+> -
+> -	return buf;
+> +	return alloc_cc_shared(GFP_KERNEL, get_quote_buf_size());
+>  }
 
-[Severity: Medium]
-Can this retry loop leak multiple chunks when cc_make_shared() fails?
+[Severity: Low]
+Can switching from alloc_pages_exact() to alloc_cc_shared() permanently pin
+nearly twice as much shared memory for the quote buffer?
 
-Previously, set_memory_decrypted() failure jumped straight to err and leaked
-only that chunk.  alloc_cc_shared_node() returns NULL on both allocation and
-cc_make_shared() failures (after leaking the chunk), so vmbus_alloc_buffer()
-now treats a transition error as an order fallback.
+When tdx_get_max_quote_size() reports a power-of-two size such as 128 KiB,
+get_quote_buf_size() adds the 24-byte struct tdx_quote_buf header, pushing
+the request just past a power-of-two boundary.
 
-On a persistent failure, such as -EBUSY from __set_memory_enc_dec() after
-set_memory_enc_stop_conversion() acquires mem_enc_lock during kexec, the lo=
-op
-retries down to order 0 and permanently leaks a chunk at every order.  On a
-transient failure, it leaks the chunk and continues instead of aborting.
-
-> +		page =3D virt_to_page(chunk);
->  		chunks[chunk_cnt++] =3D page;
-> =20
->  		for (i =3D 0; i < (1U << order); i++)
-
-[Severity: Medium]
-Does vmbus_alloc_buffer() handle cc_shared_granule_size() larger than
-PAGE_SIZE properly?
-
-alloc_cc_shared_node() rounds len up to cc_shared_granule_size(), so its
-minimum order is granule_order =3D get_order(cc_shared_granule_size()).  If
-fragmentation drops order to 0, __GFP_NORETRY | __GFP_NOWARN is cleared on
-a multi-page granule and order stays latched at 0 for all remaining pages.
-
-Each remaining page then allocates, zeroes, and transitions a full granule
-just to map one page (16x memory and transition amplification on a 64 KiB
-granule for a netvsc receive buffer), and the inflated chunk_cnt multiplies
-free_cc_shared() transitions on teardown as well.
-
-Even without fragmentation, non-granule-aligned tails like the 255-page
-netvsc transmit buffer split across every set bit in remaining and allocate
-a separate granule for each piece.  During fallback, decrementing order from
-granule_order - 1 to 1 also repeats the same rounded-up allocation.
-
-Flooring the minimum order at granule_order (dropping __GFP_NORETRY |
-__GFP_NOWARN there) and consuming min(remaining,
-cc_shared_alloc_size(chunk) >> PAGE_SHIFT) pages per chunk would fix this.
+Unlike alloc_pages_exact(), alloc_cc_shared() rounds up to a compound order
+and retains the unused tail pages until module unload.  That converts and
+pins 256 KiB instead of 132 KiB, even though tdx_report_new_locked() only
+passes PAGE_ALIGN(quote_buf_size) to tdx_hcall_get_quote().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216053807.1275=
-24-1-aneesh.kumar@kernel.org?part=3D14
+24-1-aneesh.kumar@kernel.org?part=3D15
