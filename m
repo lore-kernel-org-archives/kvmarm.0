@@ -1,50 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797507556;
-	b=lBSj6P4iMdGqymnydhnlsUhVsdysVDnWwDaGNptSq+DoWF7nhR/bJlvpxzghED6hDJvJ
-	 SdWM5dxsHp2tWiGj6uT6Nu2folJQ4o+31HqmOi/i0NFclBo4ZNA5nL4mFjfOXfMY46wWx
-	 AC5ZKJWsa0FrOpwve1cjjUeQFmK2zziP0p8Ryf1kp5u4/TJpV6Ts+vq1WsOcT4d+IbSDg
-	 uqsT3ZerFTym+ZkhuGZcOjXYE2YJXzskCjYi5Vvu51GbQDFMvxn/W0rptSCgpG5QFjLKi
-	 jEjqPRNjTCcfzf/CqFpeFiV94cyElnF8DUHLGu+jaCkUfvfCLmLH7dHch7BrwscLTHg==
+	t=1797507558;
+	b=GtRoulDY5R9ZeZQND3KANSkiEehUr98WnawMwrL9XUBjK0TsEllqOdt8MHLFVh1KN5sP
+	 PPVgMV42+5wfP5d49TZncqaMYJ8y4MohXawhqXiXBq3wh96A0kLsJmFqueDYy6Z8CVmPg
+	 dOIhHyID3niSikYi0WCH+OrtP16k3aNFJO+LFtGPWRlbBGmfst5tixu+7TIrZJFiHFYgY
+	 4TnnrlyxtkOAiRoDwiBjSdvoQyvNUtIOej2nCI4sWKJpqgpikgD1qjnZJe1PN+R6N4Jbz
+	 wdkDjDWEVkujhiFlpExlnIr/X507Ur0tywq9t6VowKx16C/PFpCy3z3WT9gzcJWzbZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797507556;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797507558;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=3cfts6Hd7ojRPPN3sFLt51/Y9MMmCPJB6kMgb5pUxgw=;
-	b=5J/OFg9HiUyzcSPdCn/G3T0yzLYxi4yqFFtHMPtDvyGxXnGFK0wYZF+dItthyvwoHCKq
-	 4X/9lp+CfDOO7zxZdYr7CBTZ91PrOCPxM093D+wnjVfbckW4v3i8rQkkPKoX9NSdDWBpK
-	 7EQeM6zHBt4ObCd+C7fCRZq81BpWKxJN0ioPOq9ufPJHh3UkYi+vfQL+IvOs7jQVaLv0p
-	 fPDrB4TFkUL6egU8gbcqlXSF4gXjBRfgIm0wyNu0owsOf2sD5TqL+jSijHZYGseTd+TM3
-	 rDsOcoVddbMbVvEMb+JjzGzIkaJhOhG+ZcuQlNjKagY2YJSkbyrGy8RQavbCE3+eAlg==
+	bh=91sa+1C4zwlH4yKFYKfz20nRWRVoi75HaNH0dbGQW+g=;
+	b=SaAVENlNqnNGzqldsZHtKB4Vy+TXSPpbGF9Ywxc3oV6TBx0Jf7bTP37Fu4QzQULtGNr7
+	 vg8TDN99Hemg0cfXmIL9w5cbrMQSuymHDzGBpuoS19Omu7UmMGbpAyZygy3eG/qFKroQE
+	 dTZqSRjQsUnwKcw8BQnot4KQEeMMyRROQr3Ypt00TTK4vjYZGjgfOPlLuVQZSor9oXroQ
+	 vFqwfFe57+wS18e2kPVS/vtXRd3IO1QYDs/szQKKjHf7caxvjDTFGFBvyJVxUEiEZM9H0
+	 fX28q89YhGTRv3LG7GgMmYcmnDDCyO5pbSRYRUlvR8fDKNn/ZSg9DNOZiZ01qn3gyWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=MIdqdFY+;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="r3s/WW+q";
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9D2FD606A33A
-	for <kvmarm@lists.linux.dev>; Thu, 17 Dec 2026 11:39:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D2FD606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5E0BA606A68C
+	for <kvmarm@lists.linux.dev>; Thu, 17 Dec 2026 11:39:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E0BA606A68C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=MIdqdFY+
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=r3s/WW+q
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 56F0019F6;
-	Thu, 17 Dec 2026 03:39:12 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 134FD1476;
+	Thu, 17 Dec 2026 03:39:14 -0800 (PST)
 Received: from e133894.arm.com (e133894.arm.com [10.2.80.62])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 82EE93F86F;
-	Thu, 17 Dec 2026 03:39:13 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 524343F86F;
+	Thu, 17 Dec 2026 03:39:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797507555; bh=QJ3fXWethcobR1DPfkQFJaGo6VxGrAaTWemVU5v+Cj0=;
+	t=1797507556; bh=coFMWYY6S9lLIfH9tBSWbK7v3F0afig8bhKnG9Yu08A=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=MIdqdFY+ppfQNW3q0BoTUnW2jb/vcgGqSsxUPEoTOlsGUzeHZ8c8jb0i/mOQ+J6r4
-	 j4pSiiD3KVpZjeQ0BkkOJnDNEDFSAF+3gDBAF/x6xpQBhCI7pzBrztfYCRrOzNR4zB
-	 /yi6mBwXDuVjavQ7wKfoXB0B/+eJ1nQrw9JejLSY=
+	b=r3s/WW+qi2Yr1EkaKwHZvPI5o9JSPqvhr92ymmXPo4F8/hFpehYrmKULHS6cTvFyD
+	 qy+xJ03z5IgqZwHBnxBK4oaXk/eEN6weW5OgMsdcSGCvC5/chkvqe3pNNha5mVyBu7
+	 jY4Tyz2yrFMZB9CjvUGTEq59LUF7qga9JJqgp5H0=
 From: Sascha Bischoff <sascha.bischoff@arm.com>
-Date: Thu, 17 Dec 2026 11:38:30 +0000
-Subject: [PATCH 03/10] KVM: selftests: Check VGICv5 IRS PA range
+Date: Thu, 17 Dec 2026 11:38:31 +0000
+Subject: [PATCH 04/10] KVM: arm64: gic-v5: Simplify SPI selection for the
+ single virtual IRS
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -56,7 +57,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-kvm-vgicv5-fixes-v1-3-4e187e919e8f@arm.com>
+Message-Id: <20261217-kvm-vgicv5-fixes-v1-4-4e187e919e8f@arm.com>
 References: <20261217-kvm-vgicv5-fixes-v1-0-4e187e919e8f@arm.com>
 In-Reply-To: <20261217-kvm-vgicv5-fixes-v1-0-4e187e919e8f@arm.com>
 To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>
@@ -68,92 +69,97 @@ Cc: Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>,
  Sascha Bischoff <sascha.bischoff@arm.com>
 X-Mailer: b4 0.15.2
 
-The IRS reset value and the PA range restored by userspace follow
-the same KVM address limit. A regression in either path could let
-the virtual IRS advertise a wider range than KVM can support.
+The virtual IRS owns every SPI and starts at ID zero. IDR5 and IDR6
+therefore advertise the same count, and userspace cannot restore a
+different count or a nonzero IDR7 base.
 
-Derive the expected IRS_IDR0.PA_RANGE from KVM_CAP_ARM_VM_IPA_SIZE
-and check the reset value through the IRS register attributes. Try
-each field encoding, checking that accepted values read back as
-written and that an out-of-range value returns -EINVAL and leaves
-IDR0 intact. Restore the original register before the other
-attribute checks.
+Use the local SPI count as the exclusive upper bound for SPI_SELR.
+A zero count already rejects every unsigned ID. Return zero for IDR7
+and validate the migration value against zero, since the base is fixed.
 
 Signed-off-by: Sascha Bischoff <sascha.bischoff@arm.com>
 ---
- tools/testing/selftests/kvm/arm64/vgic_v5.c        | 39 ++++++++++++++++++++++
- tools/testing/selftests/kvm/include/arm64/gic_v5.h |  1 +
- 2 files changed, 40 insertions(+)
+ arch/arm64/kvm/vgic/vgic-irs-v5.c | 30 +++++++++---------------------
+ include/kvm/arm_vgic.h            |  4 ----
+ 2 files changed, 9 insertions(+), 25 deletions(-)
 
-diff --git a/tools/testing/selftests/kvm/arm64/vgic_v5.c b/tools/testing/selftests/kvm/arm64/vgic_v5.c
-index 5bf7d99d29147..46af291b231c5 100644
---- a/tools/testing/selftests/kvm/arm64/vgic_v5.c
-+++ b/tools/testing/selftests/kvm/arm64/vgic_v5.c
-@@ -1099,6 +1099,43 @@ static void test_vgic_v5_nr_irqs_attrs(void)
+diff --git a/arch/arm64/kvm/vgic/vgic-irs-v5.c b/arch/arm64/kvm/vgic/vgic-irs-v5.c
+index 5c4d0a630c44a..2fee7132f8a23 100644
+--- a/arch/arm64/kvm/vgic/vgic-irs-v5.c
++++ b/arch/arm64/kvm/vgic/vgic-irs-v5.c
+@@ -81,8 +81,8 @@ static unsigned long vgic_v5_mmio_read_irs_misc(struct kvm_vcpu *vcpu,
+ 		value = FIELD_PREP(GICV5_IRS_IDR6_SPI_IRS_RANGE, irs->idr6.spi_irs_range);
+ 		break;
+ 	case GICV5_IRS_IDR7:
+-		value = FIELD_PREP(GICV5_IRS_IDR7_SPI_BASE, irs->idr7.spi_base);
+-		break;
++		/* The single virtual IRS owns all SPIs, starting at ID 0. */
++		return 0;
+ 	case GICV5_IRS_IIDR:
+ 		/* Revision, Variant, ProductID are implementation defined */
+ 		value = FIELD_PREP(GICV5_IRS_IIDR_PRODUCT_ID, PRODUCT_ID_KVM);
+@@ -223,23 +223,12 @@ static void vgic_v5_mmio_write_irs_misc(struct kvm_vcpu *vcpu, gpa_t addr,
  
+ static bool vgic_v5_is_spi_selr_valid(struct vgic_v5_irs *irs, u32 id)
+ {
+-	/* Invalid - we don't have any SPIs at all */
+-	if (irs->idr5.spi_range == 0)
+-		return false;
+-
+-	/* Invalid - we don't have any on this IRS */
+-	if (irs->idr6.spi_irs_range == 0)
+-		return false;
+-
+-	/* Invalid - ID is less than min */
+-	if (id < irs->idr7.spi_base)
+-		return false;
+-
+-	/* Invalid - ID is greater than max */
+-	if (id >= (irs->idr7.spi_base + irs->idr6.spi_irs_range))
+-		return false;
+-
+-	return true;
++	/*
++	 * The single virtual IRS owns every SPI starting at ID 0, so
++	 * the local SPI count is the exclusive upper bound. A zero
++	 * count rejects every SPI.
++	 */
++	return id < irs->idr6.spi_irs_range;
  }
  
-+static void test_vgic_v5_irs_pa_range(int gic_fd)
-+{
-+	static const u8 pa_bits[] = { 32, 36, 40, 42, 44, 48, 52, 56 };
-+	unsigned int limit = kvm_check_cap(KVM_CAP_ARM_VM_IPA_SIZE);
-+	u64 idr0, val, readback;
-+	u32 pa_range = 0;
-+	int ret, i;
-+
-+	for (i = 0; i < ARRAY_SIZE(pa_bits); i++) {
-+		if (pa_bits[i] <= limit)
-+			pa_range = i;
-+	}
-+
-+	kvm_device_attr_get(gic_fd, KVM_DEV_ARM_VGIC_GRP_IRS_REGS,
-+			    GICV5_IRS_IDR0, &idr0);
-+	TEST_ASSERT_EQ(FIELD_GET(GICV5_IRS_IDR0_PA_RANGE, idr0), pa_range);
-+
-+	for (i = 0; i <= FIELD_MAX(GICV5_IRS_IDR0_PA_RANGE); i++) {
-+		val = (idr0 & ~GICV5_IRS_IDR0_PA_RANGE) |
-+		      FIELD_PREP(GICV5_IRS_IDR0_PA_RANGE, i);
-+		ret = __kvm_device_attr_set(gic_fd, KVM_DEV_ARM_VGIC_GRP_IRS_REGS,
-+					    GICV5_IRS_IDR0, &val);
-+		if (i <= pa_range)
-+			TEST_ASSERT(!ret, "IRS rejected PA range %d", i);
-+		else
-+			TEST_ASSERT(ret && errno == EINVAL,
-+				    "IRS accepted unsupported PA range %d", i);
-+
-+		kvm_device_attr_get(gic_fd, KVM_DEV_ARM_VGIC_GRP_IRS_REGS,
-+				    GICV5_IRS_IDR0, &readback);
-+		TEST_ASSERT_EQ(readback, i <= pa_range ? val : idr0);
-+	}
-+
-+	kvm_device_attr_set(gic_fd, KVM_DEV_ARM_VGIC_GRP_IRS_REGS,
-+			    GICV5_IRS_IDR0, &idr0);
-+}
-+
- static void test_vgic_v5_irs_regs_attrs(void)
- {
- 	struct kvm_vcpu *vcpu;
-@@ -1190,6 +1227,8 @@ static void test_vgic_v5_irs_regs_attrs(void)
- 				    GICV5_IRS_IDR0, NULL);
- 	TEST_ASSERT(ret && errno == EFAULT, "GICv5 IRS_REGS set with bad pointer");
+ static unsigned long vgic_v5_mmio_read_irs_spi(struct kvm_vcpu *vcpu,
+@@ -681,7 +670,7 @@ static int vgic_v5_mmio_uaccess_write_irs(struct kvm_vcpu *vcpu, gpa_t addr,
+ 			return -EINVAL;
+ 		break;
+ 	case GICV5_IRS_IDR7:
+-		if (FIELD_GET(GICV5_IRS_IDR7_SPI_BASE, val) != irs_data->idr7.spi_base)
++		if (val & GICV5_IRS_IDR7_SPI_BASE)
+ 			return -EINVAL;
+ 		break;
+ 	case GICV5_IRS_IST_BASER:
+@@ -1086,7 +1075,6 @@ int kvm_vgic_v5_irs_init(struct kvm *kvm, unsigned int nr_spis)
+ 	/* We have a single IRS, only. All SPIs reside here! */
+ 	irs->idr5.spi_range = nr_spis;
+ 	irs->idr6.spi_irs_range = nr_spis;
+-	irs->idr7.spi_base = 0;
  
-+	test_vgic_v5_irs_pa_range(v.gic_fd);
-+
- 	/* ID restore validation rejects unsupported values. */
- 	ret = __kvm_device_attr_get(v.gic_fd, KVM_DEV_ARM_VGIC_GRP_IRS_REGS,
- 				    GICV5_IRS_IDR0, &val);
-diff --git a/tools/testing/selftests/kvm/include/arm64/gic_v5.h b/tools/testing/selftests/kvm/include/arm64/gic_v5.h
-index 2d455515563e0..7f59b4da3aeb2 100644
---- a/tools/testing/selftests/kvm/include/arm64/gic_v5.h
-+++ b/tools/testing/selftests/kvm/include/arm64/gic_v5.h
-@@ -75,6 +75,7 @@
- #define GICV5_IRS_SWERR_SYNDROMER1	0x03d0
+ 	irs->cr1.sh = 0;
+ 	irs->cr1.oc = 0;
+diff --git a/include/kvm/arm_vgic.h b/include/kvm/arm_vgic.h
+index 4b2c41917b77c..71025d814c331 100644
+--- a/include/kvm/arm_vgic.h
++++ b/include/kvm/arm_vgic.h
+@@ -455,10 +455,6 @@ struct vgic_v5_irs {
+ 		u32 spi_irs_range;
+ 	} idr6;
  
- #define GICV5_IRS_IDR0_SETLPI		BIT(9)
-+#define GICV5_IRS_IDR0_PA_RANGE		GENMASK(5, 2)
- #define GICV5_IRS_IDR0_INT_DOM		GENMASK(1, 0)
- #define GICV5_IRS_IDR0_INT_DOM_SECURE		0b00
- 
+-	struct {
+-		u32 spi_base;
+-	} idr7;
+-
+ 	struct {
+ 		u8 sh;
+ 		u8 oc;
 
 -- 
 2.34.1
