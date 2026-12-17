@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797486486;
-	b=ukdqGsgLwCPVTSgrN8zt9IHOJuSMr8ifXMKJTsH4FK1pZAXSk4V+2kwFvDKsj9U0hUtN
-	 oczRkP7NcAPFljvogezEdmw7BN/fhuIRfL7J+qgZv/4scOmCFaVSc9nP5lqjhuVv1qy9H
-	 wiWdjtV7LMWFdLoJNPnLUTpS0SB2FDhtXdsZ8UPdhq2I3WnqRCUhgRuSuqqxPHRSxlBgg
-	 seolpvh+Tcocv2zAUwV7a6ZH8Jj608FeSNl144Yej5ykyHCnov2ei4Ta2eMMVapHll0lM
-	 RHHBfeRs/4sYMD8cZQ0tmUJ6t0V6tBDzf7m/vpvkJ4GLJ6pGqsno94rvwxu+U5fD2xQ==
+	t=1797486488;
+	b=ID5UZDgP8DHgPJEjuuW6Iz34Kj7fKmzP1oU3alwKRDDi5PMqvs+id4PXcKkzPmzd/fiF
+	 lJwW0Om1lw6irUAUWj5EwLk/lhVIKllkLKmxLNDlw2j55lbOVRrztMD7Sf5FXayIXBfO9
+	 31zHj+tshPzUPfYd7zWWBjVx8gy77+W63xg0WRFYmqlU9IDIfkKGC/tPDbc74xXwgiP6L
+	 0aE4/KlnF/L4vP8LWCLFLgbmX0MXsmY9cKMB8A7/qDhMQFy09R4SIFl6LcdiNatE+iy4N
+	 ZHYAfIYaxJwPIx1umQHAVUMoqOrLBvtZu4/YYL+JKpbAL2SdQUwJhjN5xuxwcfk+DQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797486486;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797486488;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=PhOPVvNe74w3ywKW6M3A1qHRtygLbs426PlKXWohBa8=;
-	b=ALeS50AtW7Djk/J2WThI0rXkTzqpM/cYMtLyzhDWKN7/ptkMidu5fcW4+aWgQscvUTbN
-	 y1FVv3UYWnP7RtsKct0JdlXJD6k2r5wREJwPhhnTF1AvV0+0eNn9LMRWySLL5SP3wRKmB
-	 M9Y5QLmFBehVcAyCuvVDesYjRvbnB4ODXXPZMSKPbqPUsBWTompKQ5pPGoT9Zc4+6Ug9Y
-	 oh7CXQv4Cs74agDWMAzv/lOIB5T5msmC60SZfa+9ck3gnZ6j9PZjWj83+f0uI47dhFUhE
-	 jnipxcR7PYY3N0b6JASkutLhaijtTAvG2LVZ7Vgnbe6d7D2qVSmWBIGmLJK+4G3gpIQ==
+	bh=y6rN/RPO+5wrye+lVpslbWz5WEiMUq2R+XHkY/a3zWI=;
+	b=nLDT5bHrEfOWBLKl3U3jU4uyW3fP6VIQ/ppKsjyQOi2zQDgeC6PsSIobnHhbvQlwCu65
+	 9AVqVDO8lSrKGxqXbdfYmB/uD1Ccx7C5UvjSFoDkwKAvxBoiYSVGn+8epL7EpXBCuB7f3
+	 It6Gg3JwCJKQLeRm7yp23YCwzlNfGVBHgSxHHr9izqaRK/1XP1GLB1Cu4s3UY/EBuoD3I
+	 UG4466HbGZeNujQXE8IdQJgN4wI3OzWFeuPRTnxH7AUIlWrgT6EOET9jtD6J2Cmq4hSbG
+	 hIfKokMHG1cTSIDZrjS7yOsmT+De7xYdQw2hdDCqx/o7dK7RP2TIjqXASVDqJkpVt8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A3pDbojm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JKlIJ18Y;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B963F606A320
-	for <kvmarm@lists.linux.dev>; Thu, 17 Dec 2026 05:48:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9274606A320
+	for <kvmarm@lists.linux.dev>; Thu, 17 Dec 2026 05:48:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A3pDbojm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 162FC1F01567;
-	Thu, 17 Dec 2026 05:48:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JKlIJ18Y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F8071F01567;
+	Thu, 17 Dec 2026 05:48:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797486486;
-	bh=PhOPVvNe74w3ywKW6M3A1qHRtygLbs426PlKXWohBa8=;
+	s=k20260515; t=1797486488;
+	bh=y6rN/RPO+5wrye+lVpslbWz5WEiMUq2R+XHkY/a3zWI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=A3pDbojmX+F9BVMlTSDXp+QW0qB5LKCBwLrMB1Hsr9AFCyRTdM979djmA4b0IPNF1
-	 KGPBnTM1ljZKDXi60WbhL9yRP54qdcLFVHjnMKfXmP473fAaYE8NTfU+DnV4XZWEHv
-	 Fb38xUaH7TqPt7t4EeIslHwzDN8V4Ig3zZFXtV21VInLFkTnwnlYhi/oDsaiGMmy75
-	 pY1WR2BlujnDzqDaOPDAnCXJtMQaGJq3brfWwVm5yb7azzJc+S4Rd+pmfDiGD4OSNz
-	 ZnEydDccUNu4aDskNuavs8WV84RgPddolTUvOL6kc7ZEcHghbY1YW62Yt/fu9weKNP
-	 zZxrmfpPk5MEQ==
-Message-ID: <sashiko-outbox-274554@kernel.org>
+	b=JKlIJ18YDHYoduL8+qC5171Lyr4Ev0waIMTwAfduR4bUHzX8JzKuMPDOmY1Wza9PD
+	 Os5IY7RP4/P3erNhFJ2Ov3zP58OV5aRGcJtR8gZPH2Jc19PADXG74jh7egoZrY7ESZ
+	 HpeL0gKJZxYSGOJoiGR9YS0yr1RIyhTKV1dL2090jIgkT1bdBmnOGcuHSRMwWRe2cW
+	 PdC6nMtx0egSJPXa9XylYj+SLbVCzbYc8ok1tOXfFUOstryKsdNDvhH7DbmgKc3RFj
+	 0+/s3e8xmB1H4yYyBmTUg7JjTdu4xsqvQ+asgqTMcMMCDon0WkPhQzxJcJUxlwlHTR
+	 0XGgh4N5Vo22Q==
+Message-ID: <sashiko-outbox-274555@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v12 28/37] dma-direct: Use CoCo shared allocation and
- release
+Subject: Re: [PATCH v12 29/37] swiotlb: Use the shared allocator for dynamic
+ pools
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?QW5lZXNoIEt1bWFyIEsuViAoQXJtKQ==?= <aneesh.kumar@kernel.org>
 Cc: "Andrew Morton" <akpm@linux-foundation.org>, "Catalin Marinas" <catalin.marinas@arm.com>,
@@ -63,9 +63,9 @@ Cc: "Andrew Morton" <akpm@linux-foundation.org>, "Catalin Marinas" <catalin.mari
  Zijlstra" <peterz@infradead.org>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Gerald
  Schaefer" <gerald.schaefer@linux.ibm.com>, "Vasily Gorbik" <gor@linux.ibm.com>, x86@kernel.org, dri-devel@lists.freedesktop.org, linux-mm@kvack.org, kvmarm@lists.linux.dev, "Oliver
  Upton" <oupton@kernel.org>, media-ci@linuxtv.org
-In-Reply-To: <20261216053807.127524-29-aneesh.kumar@kernel.org>
+In-Reply-To: <20261216053807.127524-30-aneesh.kumar@kernel.org>
 References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
- <20261216053807.127524-29-aneesh.kumar@kernel.org>
+ <20261216053807.127524-30-aneesh.kumar@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvmarm@lists.linux.dev
@@ -77,87 +77,155 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 05:48:04 +0000
+Date: Thu, 17 Dec 2026 05:48:06 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] dma-direct: speculative CoCo conversions in
-  __dma_direct_alloc_pages()
-- [Medium] dma-direct: power-of-two rounding waste in
-  __dma_direct_alloc_pages()
+- [Medium] swiotlb: total_used underflow on transient pool unmap after
+  slab rounding
+- [Medium] swiotlb: CoCo shared transition and leak risk before
+  phys_limit check
+- [Medium] swiotlb: wasted memset and slot init on expanded transient
+  pools
 --
 
-commit d5fc37d4320c0b42953550b222362a93d77a5e4a
+commit 243fda3a03a223a9e4f8e1a92f9d7a491d456708
 Author: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
 
-dma-direct: Use CoCo shared allocation and release
+swiotlb: Use the shared allocator for dynamic pools
 
-This commit switches dma-direct shared page allocations and frees to use
-dma_alloc_contiguous() with __DMA_ATTR_ALLOC_CC_SHARED and
-alloc_cc_shared_node() / free_cc_shared(), removing the explicit
-set_memory_decrypted() and set_memory_encrypted() calls from direct.c.
+This commit switches dynamic SWIOTLB pool allocations to use
+alloc_cc_shared() and free_cc_shared() for shared memory, and returns the
+actual allocation size from swiotlb_alloc_tlb() so swiotlb_alloc_pool() can
+use the rounded-up capacity.
 
-> diff --git a/kernel/dma/direct.c b/kernel/dma/direct.c
-> index 16c3144004ad5..eb8612fa5b1cd 100644
-> --- a/kernel/dma/direct.c
-> +++ b/kernel/dma/direct.c
+> diff --git a/kernel/dma/swiotlb.c b/kernel/dma/swiotlb.c
+> index 786954bc5e6a6..14c5ecfad1dc2 100644
+> --- a/kernel/dma/swiotlb.c
+> +++ b/kernel/dma/swiotlb.c
 
 [ ... ]
 
-> @@ -132,18 +117,28 @@ static struct page *__dma_direct_alloc_pages(struct=
- device *dev, size_t size,
->  	WARN_ON_ONCE(!PAGE_ALIGNED(size));
+>  static struct page *alloc_dma_pages(gfp_t gfp, size_t bytes,
+> -		u64 phys_limit, unsigned long attrs)
+> +		u64 phys_limit, unsigned long attrs, size_t *alloc_size)
+>  {
+> -	unsigned int order =3D get_order(bytes);
+>  	bool cc_shared =3D attrs & __DMA_ATTR_ALLOC_CC_SHARED;
+> +	unsigned int order =3D get_order(bytes);
+>  	struct page *page;
+>  	phys_addr_t paddr;
+>  	void *vaddr;
 > =20
->  	gfp |=3D dma_direct_optimal_gfp_mask(dev, &phys_limit);
-> -	page =3D dma_alloc_contiguous(dev, size, gfp, 0, NULL);
-> +	page =3D dma_alloc_contiguous(dev, size, gfp, attrs, NULL);
->  	if (page) {
->  		if (dma_coherent_ok(dev, page_to_phys(page), size) &&
->  		    (allow_highmem || !PageHighMem(page)))
->  			return page;
+> -	page =3D alloc_pages(gfp, order);
+> -	if (!page)
+> -		return NULL;
+> +	if (cc_shared) {
+> +		vaddr =3D alloc_cc_shared(gfp, bytes);
+> +		if (!vaddr)
+> +			return NULL;
+> +
+> +		page =3D virt_to_page(vaddr);
+> +		bytes =3D cc_shared_alloc_size(vaddr);
+> +	} else {
+> +		page =3D alloc_pages(gfp, order);
+> +		if (!page)
+> +			return NULL;
+> +
+> +		bytes =3D PAGE_SIZE << order;
+> +	}
 > =20
-> -		__dma_direct_free_pages(dev, page, size, 0);
-> +		__dma_direct_free_pages(dev, page, size, attrs);
+>  	paddr =3D page_to_phys(page);
+> -	if (paddr + bytes - 1 > phys_limit) {
+> -		__free_pages(page, order);
+> +	if (paddr > phys_limit || bytes - 1 > phys_limit - paddr) {
+> +		if (cc_shared)
+> +			free_cc_shared(vaddr);
+> +		else
+> +			__free_pages(page, order);
+> +
+>  		return ERR_PTR(-EAGAIN);
 >  	}
 
 [Severity: Medium]
-Can passing __DMA_ATTR_ALLOC_CC_SHARED to dma_alloc_contiguous() here (and
-calling alloc_cc_shared_node() in the retry loop below) trigger wasted
-private/shared conversions before dma_coherent_ok() validates the address?
+Does calling alloc_cc_shared() before checking phys_limit cause wasted
+shared/private transitions and risk leaking pages on retry?
 
-__dma_alloc_contiguous() tries dma_contiguous_default_area even when gfp
-has GFP_DMA32 or GFP_DMA set.  When default CMA sits above 4 GB on x86_64,
-a 32-bit or mask-restricted device with force_dma_unencrypted() converts
-the CMA block to shared, rejects it, and converts it right back to private.
+Previously, alloc_dma_pages() checked phys_limit on private pages and freed
+out-of-range allocations directly with __free_pages(), only calling
+set_memory_decrypted() once a valid range was obtained.
 
-Each discarded attempt still runs vm_unmap_aliases(), cross-CPU
-cpa_flush() IPIs, direct-map splits, and hypervisor calls, turning a
-single conversion into three or more.
+When swiotlb_alloc_tlb() retries across zones on a confidential computing
+guest (for example when CONFIG_ZONE_DMA32 is disabled or phys_limit falls
+between zone boundaries), alloc_cc_shared() now transitions the multi-MB
+buffer to shared memory (incurring hypercalls, direct-map splits, broadcast
+TLB shootdowns, and zeroing) before checking phys_limit.
 
-> -	while ((va =3D alloc_pages_exact_nid(node, size, gfp)) &&
-> -	       !dma_coherent_ok(dev, virt_to_phys(va), size)) {
-> -		free_pages_exact(va, size);
-> +	for (;;) {
-> +		if (shared)
-> +			va =3D alloc_cc_shared_node(node, gfp, size);
-> +		else
-> +			va =3D alloc_pages_exact_nid(node, size, gfp);
+If the allocation lands above phys_limit, free_cc_shared() has to convert
+the pages back via cc_make_private(), and if that conversion fails,
+free_cc_shared() permanently leaks the rejected buffer.
+
+[ ... ]
+
+> @@ -865,7 +883,7 @@ static struct io_tlb_pool *swiotlb_alloc_pool(struct =
+device *dev,
+> =20
+>  	tlb_size =3D nslabs << IO_TLB_SHIFT;
+>  	while (!(tlb =3D swiotlb_alloc_tlb(dev, mem, tlb_size,
+> -					 phys_limit, gfp, &tlb_vaddr))) {
+> +					 phys_limit, gfp, &tlb_vaddr, &tlb_size))) {
+>  		if (nslabs <=3D minslabs)
+>  			goto error_tlb;
+>  		nslabs =3D ALIGN(nslabs >> 1, IO_TLB_SEGSIZE);
+> @@ -873,6 +891,8 @@ static struct io_tlb_pool *swiotlb_alloc_pool(struct =
+device *dev,
+>  		tlb_size =3D nslabs << IO_TLB_SHIFT;
+>  	}
+> =20
+> +	nslabs =3D tlb_size >> IO_TLB_SHIFT;
 
 [Severity: Medium]
-Does switching the shared buddy fallback to alloc_cc_shared_node() regress
-commit 641a9b9cc697 ("dma-mapping: use exact allocation for DMA pages")
-for non-power-of-two allocations?
+Can expanding nslabs to the full allocation size cause mem->total_used to
+underflow when a transient pool is unmapped?
 
-alloc_cc_shared_node() allocates a compound block of PAGE_SIZE <<
-get_order(size) without returning unused tail pages, and converts and
-zeroes the full power-of-two range (with free_cc_shared() converting the
-same range back).
+For non-cc_shared transient pools requested by swiotlb_find_slots(),
+alloc_dma_pages() rounds *alloc_size up to PAGE_SIZE << order, making
+pool->nslabs larger than nr_slots(alloc_size) whenever the bounce buffer is
+not a power-of-two multiple of PAGE_SIZE (for example, a 2 KiB mapping on
+4 KiB pages yields pool->nslabs of 2 instead of 1).
 
-For non-power-of-two allocations hitting the buddy fallback (such as with
-CONFIG_DMA_CMA disabled), this wastes up to nearly 2x memory and
-conversion work.  On x86, rounding a 33-page request to 64 pages also
-crosses tlb_single_page_flush_ceiling into a full flush_tlb_all().
+swiotlb_search_pool_area() only adds the requested nslots to
+mem->total_used via inc_used_and_hiwater(), and the extra slabs in a
+transient pool are never allocated.  On unmap, swiotlb_del_transient()
+calls dec_used(dev->dma_io_tlb_mem, pool->nslabs), subtracting the inflated
+pool->nslabs.
+
+Once mem->total_used drops below zero, inc_used_and_hiwater_real() assigns
+the negative count to unsigned long new_used, wrapping near ULONG_MAX and
+permanently corrupting mem->used_hiwater and io_tlb_used in debugfs.
+Keeping the requested nslabs for transient pools, or decrementing by
+pool->areas[0].used in swiotlb_del_transient(), would avoid the underflow.
+
+> +
+>  	slot_order =3D get_order(array_size(sizeof(*pool->slots), nslabs));
+>  	pool->slots =3D (struct io_tlb_slot *)
+>  		__get_free_pages(gfp, slot_order);
+
+[Severity: Medium]
+Will expanding nslabs for single-use transient pools add unnecessary slot
+initialization and memset() overhead on the GFP_NOWAIT fallback path?
+
+When swiotlb_find_slots() falls back to a transient pool for a
+non-cc_shared mapping whose size is not a power-of-two multiple of
+PAGE_SIZE, swiotlb_init_io_tlb_pool() now initializes all rounded-up
+pool->slots entries and synchronously zeroes the full nslabs << IO_TLB_SHIFT
+buffer with memset() in GFP_NOWAIT DMA mapping context (up to 64 KiB
+instead of 2 KiB on 64 KiB page kernels).
+
+Because transient pools are attached only to dev->dma_io_tlb_pools for that
+single bounce buffer and freed on unmap, none of the extra slabs can ever
+be reused.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216053807.1275=
-24-1-aneesh.kumar@kernel.org?part=3D28
+24-1-aneesh.kumar@kernel.org?part=3D29
