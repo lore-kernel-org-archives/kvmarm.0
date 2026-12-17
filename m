@@ -1,48 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797486466;
-	b=u7vL6XQoLf9O999HTJL1qcqOJGIPjWWUDZwfqLB5FogJuTJqbnxrQRyWQxSDLbrdWaOK
-	 I64InOL1cigKRWWy/+WTE3XKa0VxTucfbfb9ayzIY+UCGtgaX+rnygBd0pQ8nu7nae+Pv
-	 suNcLmqE5re6mj5+V/V7p4GlK5evqSgOz8S8yVPifSiTgQhKG4u7UxiKl5PVugt+J18Ga
-	 5rHjZIcs/pk4vHRlBMOyiABlufy5e+uhWh1bgsWC7kXPMKEdn83lvHMCsEMIeGv1HQowv
-	 zm7NjRrT+r2Rs3Y1uVZastOgk1eSOKcv3qscV1KM0RqhP3b6hLu54dzCGmiLoahLlaw==
+	t=1797486468;
+	b=Jwwt/x+RZpa+rjJlbLVLRPJLcAjQ9ReBTsco2lzx1+kSuVIwRxct/XDXtsO4uuuI0JaQ
+	 9NsW+FHqNuMerYzwGrjH7+0SHSYush0n6QnvvDZlBVNs+10wq/DhhSc8gjNEGgigvDBOW
+	 36ErAbExNVP7QfyePp5+khjAOzwjsSJyhex/HOaT2pNv00vYI8M6grvDVPNnICj/heekO
+	 NLlF0Ox3VHldlYq7yyURgtSwin87QyUb31C3L5zw5OZjyq/EpMvBndiEeVWmYmtWJdlzJ
+	 Qu8D00s0AkTVb0qgKprcNHF8ZJcPHe5Q6pKoPkD/Wo64ySqiXBTngZXhoiDRG+jcJ1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797486466;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797486468;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=U/+7LSOUlZ8u9i72wfMwbdUhzUmlnrscf0UcLhrQEyA=;
-	b=e0+MvQllr1jP2BHFvgMZBn+jTmcuzUwaNn5kJpiXp7d7V0kV1Oy7lhyuLaaiTYvBkI/9
-	 vfMO2QDqmC8hm/zwjSDfPShmCZeVVQuL9omZSVeM4zTLDeVVB+m/IzSmVFjGWo40yAhGW
-	 X9exYa+4sacGUMUcAz6Shx9mMWOqRflYgtskMbhUkRA97h1pOvjO3il69HYYNDPZJnzn0
-	 9XhZvFKjuZhBzYW8a/fEWuw0GQvd8GYy0ojGF+HJqXeHi6i7rqdHMgeKZQKGbjvFjKQyZ
-	 8w19ww80TutLDew7k5c9H2T2BXCoAjuF6soAVQ4RnkDl7gQtRraXbhxrZSvybLOkCtg==
+	bh=NYZ5vW3goZo8y1MkAolq2Ssg6CmkO2dmYHfzPftfwCo=;
+	b=1Zhychqjkeqs8fnBZNiaavEjsSobYdBswoQzFtIEV86cSdCC6J9C4+ou0yKNH17GvOfB
+	 0XB3csXKLpkOe58zWrj+kDkE1IGgm+is3mIHbr53S0XYE4Ve04LCM4K730RekhINxRqjd
+	 K2lCumKQHXm2YUzw/7av6oGj7HMHhUuaW+PwY+xTaSbI3Vz20oeyXfT04dErYvUpAYApP
+	 WcemZkNUF5oetZf+lVJrK/gIePqjw0khjrl9SRxGGgeEbZsFcvA1YoVSn/K9pc9f/D7P8
+	 Bz8d87uPJrA/kBPxxRSqL1R+Es9kALSHLZhsvwWgzroU8PsSBwKrHtWpTbK0hmyPZ5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L7ZIjDOR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IvWfH+cp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A29F0606A32F
-	for <kvmarm@lists.linux.dev>; Thu, 17 Dec 2026 05:47:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A734F606A320
+	for <kvmarm@lists.linux.dev>; Thu, 17 Dec 2026 05:47:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L7ZIjDOR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8CB021F01568;
-	Thu, 17 Dec 2026 05:47:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IvWfH+cp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C4C51F0156F;
+	Thu, 17 Dec 2026 05:47:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797486466;
-	bh=U/+7LSOUlZ8u9i72wfMwbdUhzUmlnrscf0UcLhrQEyA=;
+	s=k20260515; t=1797486468;
+	bh=NYZ5vW3goZo8y1MkAolq2Ssg6CmkO2dmYHfzPftfwCo=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=L7ZIjDORocl2V6P0G+DGMUAx9Qei/cdahhJ6XPSkWykcjxi66bSMcnr6Fn4p6M9Q5
-	 NH6zAHP2G2zEuzwCZ+i6TzZqRfaA+1Kop0DV+spUylYlJDZ3kOo6qxONjvahBRdmlM
-	 FIPRJItBFBWSuWIBCv7TBTTFp+mK7Jn6InQbTLXO3xHOouAj4jryJk8cpqGWyS8DKz
-	 6yXAtu4mzragHMFl+SJf58J2lgTJWSri/HMnjlJe5Xt+5qGHQqk4UBORqMCW0Rgt6c
-	 Gty34AgU94G+Vyn0IhbDpsummZ0Bsncvz7yvPb3VwbUDwSLdnf4sdBuQPdGnEO3R2T
-	 4CnDMIvR5G+dw==
-Message-ID: <sashiko-outbox-274528@kernel.org>
+	b=IvWfH+cppK9slZ4cejarAMKAiPuaOsCW715apu6CqSnd07e7zOZ05oCV6X3VheT+4
+	 uhqvwV+95mjx/IxaPK4H73Qm7BCd0hAxZhQwncT3zTQZfVJaZOrKHWIfoHWO2xZEFs
+	 AbEsi22i6VTZ7EJZ4WO0iogp0MEhGdkVN4+7388sE4sqbCnAfpuZGJSBknSMIumuN/
+	 4jXlQxZw2jfKtCia5VwLgY+1ahml8NCBBdbRJtldLLqpw8QAtpTSwO7spfgQWf/szg
+	 bZ822sPnv3CYs1WY7YNLYCqHWLOigssyLmoLlM91ESdIq+qQL4iExzuc2PUg9imY8G
+	 SIRVfXB2Jog1Q==
+Message-ID: <sashiko-outbox-274535@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v12 02/37] mm: Add an allocator for CoCo shared memory
+Subject: Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
+ decryption transitions
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?QW5lZXNoIEt1bWFyIEsuViAoQXJtKQ==?= <aneesh.kumar@kernel.org>
 Cc: "Andrew Morton" <akpm@linux-foundation.org>, "Catalin Marinas" <catalin.marinas@arm.com>,
@@ -62,9 +63,9 @@ Cc: "Andrew Morton" <akpm@linux-foundation.org>, "Catalin Marinas" <catalin.mari
  Zijlstra" <peterz@infradead.org>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Gerald
  Schaefer" <gerald.schaefer@linux.ibm.com>, "Vasily Gorbik" <gor@linux.ibm.com>, x86@kernel.org, dri-devel@lists.freedesktop.org, linux-mm@kvack.org, kvmarm@lists.linux.dev, "Oliver
  Upton" <oupton@kernel.org>, media-ci@linuxtv.org
-In-Reply-To: <20261216053807.127524-3-aneesh.kumar@kernel.org>
+In-Reply-To: <20261216053807.127524-10-aneesh.kumar@kernel.org>
 References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
- <20261216053807.127524-3-aneesh.kumar@kernel.org>
+ <20261216053807.127524-10-aneesh.kumar@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvmarm@lists.linux.dev
@@ -76,133 +77,95 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 05:47:44 +0000
+Date: Thu, 17 Dec 2026 05:47:46 +0000
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] mm: KASAN-tagged addr in cc_make_shared() leaks memory on
-  arm64 CCA
-- [Medium] mm: alloc_cc_shared_node() ignores caller GFP_NOFS/NOIO in
-  cc_make_shared()
-- [Low] mm: commit message contradicts unconditional zeroing in
-  alloc_cc_shared_node()
-- [Low] mm: alloc_cc_shared() lacks _noprof and alloc_hooks() profiling
-  wrappers
-- [Low] mm: cc_make_shared() and cc_make_private() lack might_sleep()
-  and docs
+- [Medium] x86/mm: redundant zeroing in set_memory_decrypted() on
+  non-CoCo x86
+- [Medium] x86/mm: CoCo boot stall from up-to-1 GiB SWIOTLB clear in
+  set_memory_decrypted()
+- [Medium] x86/mm: redefining set_memory_decrypted() to zero ignores
+  maintainer NAK
 --
 
-commit fa162e3ec344b9f2fec27da0a7b7cd1ef50df107
+commit 4eba249dff11565d23644e88419e6a6952404acf
 Author: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
 
-mm: Add an allocator for CoCo shared memory
+x86/mm: Clear memory after successful decryption transitions
 
-This commit adds alloc_cc_shared(), alloc_cc_shared_node(),
-free_cc_shared(), and supporting granule and transition helpers in
-mm/cc_shared.c for allocating physically contiguous CoCo shared memory.
+This commit updates set_memory_decrypted() on x86 to zero the memory
+range with memset() whenever __set_memory_enc_dec() returns 0.
 
-> support. Preserve task NUMA policy for NUMA_NO_NODE. Defer requested
-> zeroing until after the transition, which may modify memory contents.
-
-[Severity: Low]
-Does this description match the implementation?  alloc_cc_shared_node()
-strips __GFP_ZERO and unconditionally zeroes the allocation with memset(),
-matching its kernel-doc ("The entire allocation is shared and zeroed.")
-even when __GFP_ZERO was not passed.
-
-> diff --git a/mm/cc_shared.c b/mm/cc_shared.c
-> new file mode 100644
-> index 0000000000000..e60e2269adb61
-> --- /dev/null
-> +++ b/mm/cc_shared.c
-
-[ ... ]
-
-> +int cc_make_shared(void *addr, size_t size)
-> +{
-> +	int ret =3D cc_validate_transition(addr, size);
+> diff --git a/arch/x86/mm/pat/set_memory.c b/arch/x86/mm/pat/set_memory.c
+> index 2aea3c72dd75a..17379586093ef 100644
+> --- a/arch/x86/mm/pat/set_memory.c
+> +++ b/arch/x86/mm/pat/set_memory.c
+> @@ -2545,7 +2545,17 @@ EXPORT_SYMBOL_GPL(set_memory_encrypted);
+> =20
+>  int set_memory_decrypted(unsigned long addr, int numpages)
+>  {
+> -	return __set_memory_enc_dec(addr, numpages, false);
+> +	int ret =3D __set_memory_enc_dec(addr, numpages, false);
 > +
-> +	if (ret)
-> +		return ret;
+> +	/*
+> +	 * Firmware may scrub pages with nonzero values during private-to-shared
+> +	 * conversion. Clear the final shared mapping after the transition so
+> +	 * that callers receive zeroed memory.
+> +	 */
+> +	if (!ret)
+> +		memset((void *)addr, 0, (size_t)numpages << PAGE_SHIFT);
 > +
-> +	return set_memory_decrypted((unsigned long)addr, size >> PAGE_SHIFT);
-> +}
+> +	return ret;
+>  }
 
 [Severity: Medium]
-Does passing a KASAN-tagged addr to set_memory_decrypted() and
-set_memory_encrypted() fail and leak memory on arm64 CCA Realm guests?
+As reported by Borislav Petkov on v11 [1], should set_memory_decrypted()
+retain its existing non-zeroing semantics instead of unconditionally
+zeroing the range?
 
-Under CONFIG_KASAN_SW_TAGS or CONFIG_KASAN_HW_TAGS, page_address(page)
-returns a linear-map pointer with a non-0xff top-byte tag.  On arm64,
-cc_validate_transition() succeeds because virt_addr_valid() and
-virt_to_page() strip the tag, but __set_memory_enc_dec() checks
-__is_lm_address(addr) without stripping it and returns -EINVAL.
-alloc_cc_shared_node() and free_cc_shared() then permanently leak the
-compound allocation.
+Redefining set_memory_decrypted() and adding the opt-out
+set_memory_decrypted_nozero() helper leaves the x86 maintainer's API
+objection unaddressed and forces untouched callers such as
+__vmbus_establish_gpadl() to pay for redundant zeroing.
 
-Under CONFIG_KASAN_HW_TAGS, hardware MTE tags written during alloc_pages()
-are also not preserved across a destructive private-to-shared transition,
-risking tag check faults on subsequent accesses.  Passing
-(unsigned long)kasan_reset_tag(addr) in cc_make_shared() and
-cc_make_private(), and accounting for MTE tags under CONFIG_KASAN_HW_TAGS,
-would avoid both issues.
-
-> +
-> +int cc_make_private(void *addr, size_t size)
-> +{
-> +	int ret =3D cc_validate_transition(addr, size);
-> +
-> +	if (ret)
-> +		return ret;
-> +
-> +	return set_memory_encrypted((unsigned long)addr, size >> PAGE_SHIFT);
-> +}
-
-[Severity: Low]
-As reported by Catalin Marinas on RFC v7 [1], should cc_make_shared() and
-cc_make_private() call might_sleep() and document their sleepable context
-requirement?
-
-Both call set_memory_decrypted() or set_memory_encrypted(), which take
-mutexes and allocate page tables on CoCo platforms (such as
-vmap_purge_lock on x86 and pgtable_split_lock on arm64).  Unlike
-alloc_cc_shared_node() and free_cc_shared(), neither helper has a
-might_sleep() check, so atomic-context misuse would go undetected under
-CONFIG_DEBUG_ATOMIC_SLEEP on non-CoCo hosts.
-
-[ ... ]
-
-> +	if (nid =3D=3D NUMA_NO_NODE)
-> +		page =3D alloc_pages(gfp, order);
-> +	else
-> +		page =3D alloc_pages_node(nid, gfp, order);
-
-[Severity: Low]
-Should alloc_cc_shared_node() and alloc_cc_shared() use _noprof variants
-wrapped with alloc_hooks() in include/linux/cc_shared.h?
-
-Calling alloc_pages() and alloc_pages_node() directly attributes all CoCo
-shared allocations in /proc/allocinfo to mm/cc_shared.c rather than the
-calling driver or subsystem when CONFIG_MEM_ALLOC_PROFILING is enabled.
-
-[ ... ]
-
-> +	if (encrypted && cc_make_shared(addr, size)) {
+Keeping set_memory_decrypted() unchanged and adding a separate helper
+(such as cc_decrypt_memory() or arch_make_cc_shared()) for callers that
+need decryption plus zeroing would avoid changing the existing interface.
 
 [Severity: Medium]
-Can cc_make_shared() perform GFP_KERNEL reclaim even when the caller
-passed GFP_NOIO, GFP_NOFS, or a non-reclaiming gfp mask?
+Does this unconditionally zero the buffer even when memory encryption is
+inactive?
 
-set_memory_decrypted() can split large direct-map mappings with hardcoded
-GFP_PGTABLE_KERNEL (for example in x86 split_large_page() and arm64
-split_kernel_leaf_mapping_locked()).  Callers such as DMA pool allocations
-with GFP_NOIO or DRM TTM with GFP_NOFS can then recurse into block-I/O or
-filesystem reclaim while holding locks.  Wrapping cc_make_shared() with
-memalloc_apply_gfp_scope(gfp) and memalloc_restore_scope(), as in
-__pcpu_map_pages(), would preserve the caller's reclaim constraints.
+When cc_platform_has(CC_ATTR_MEM_ENCRYPT) is false, __set_memory_enc_dec()
+returns 0 without touching page tables or memory, yet this memset() still
+runs.
 
-[1] https://lore.kernel.org/r/arOlmBBWdZTi8Xre@arm.com
+On standard non-confidential x86 Hyper-V guests, hv_uio_probe() allocates
+47 MiB of receive and send buffers with vzalloc() and passes them through
+__vmbus_establish_gpadl() to set_memory_decrypted(), adding 47 MiB of
+redundant vmalloc writes per device probe.
+
+[Severity: Medium]
+Can synchronously zeroing the full range here cause a boot-time latency
+regression on confidential-computing x86 guests?
+
+mem_encrypt_setup_arch() sizes the default SWIOTLB pool up to 1 GiB,
+which swiotlb_memblock_alloc() already zeroes via memblock_alloc().
+Calling set_memory_decrypted() in swiotlb_update_mem_attributes() during
+single-threaded early boot now writes up to 1 GiB of newly shared memory.
+
+On SEV-SNP and TDX guests, touching every newly shared page forces host
+EPT/NPT page-fault VM exits across the entire bounce pool even though
+bounce slots are overwritten on DMA use.
+
+Separately, atomic_pool_expand() zeroes up to 4 MiB upfront via
+set_memory_decrypted() even though __dma_alloc_from_pool() still zeroes
+every sub-allocation returned from the pool.
+
+[1] https://lore.kernel.org/r/20261209160359.GAaxl774VMtTFOAMH-@fat_crate.l=
+ocal
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216053807.1275=
-24-1-aneesh.kumar@kernel.org?part=3D2
+24-1-aneesh.kumar@kernel.org?part=3D9
