@@ -1,86 +1,138 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797504780;
-	b=Myj+aeuToK6ktbOGQLRX90EnVlJnThDEs3ZAui/umAj8oQS0KKrJ+dZuoTDQxT8D2V//
-	 ZGHnTFtJshA1128550jTCRCPt2T4WvPMfyS09D+8lY5Mv7mCqHLu/T/yjAMi139eow61c
-	 pZMdWpgs3o+B836YQAusYckC65GzPasH5slxYvkx0Hivvmt9r8tN0KQN4NEJFpsK9p7Al
-	 NfsBwgCu8NkthvUMXlO/+cKRH84Ln+80T7r2hNbI7P+1too1cgN0IZ2r6Nd3cUuE/bdx4
-	 Qtz5bmcQu/63LQthnflQeaMiJoSSIQ3yTguT9Mdh1i81LeI0ryfpwpgyFOmrWROx0Hw==
+	t=1797505005;
+	b=f4+SlYZewGeaadNzZprEOnVRRManRCjiEo/bagM5vai0R0JZE1Jo7FOcZuknejLLu2e5
+	 SKM1GiNaplW5Jsho2DTsFAzPGjoregsrd8c35CRXpIJcBe6xOm+sit4ixhkj/B9coSDLR
+	 QfCLBvngUwdBHItQR53wNnrVpZh2HyKhEAF0q+FD4miJulf8/CxgrRVax+a+N+lWZQ4qL
+	 9xDlmh6i+yGQdRxhMD2Y67S1SLqgMbw5A0ZEVbx3gkWkhhorC/EZTN0dlDOL2/enXu+v9
+	 2jBQ50naCGCh5KF7dN+mN0ZELSNoER/rvg8Fs3GblTPzYsYAadhDC+mZF2XB1cCHTXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797504780;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797505005;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=hBFt9mfV16Uu6IuiPUypJctEQ8EIggGcdrOpxtQdGgI=;
-	b=L9BZx97cNVsnAKzWHennr22ENxAWbIZwkdoHZ8IXIaU1l+bnl5LvhrdXN4qL93n+aN3N
-	 thY2N/lIqJKZXxd005YnlKyahv9NJivnDpjLbF6VeK/fp6R6YK0tCebfOIKTn+85Gqtuc
-	 1FsunUU2i2G0RGQ44Q4rMr54qkVP2w9FH03UOf9xV44zju+1WacgG3GLVUUJMXcZqYgtB
-	 obzoeqzDbN14kdfH7nf/OOR2clznIs0nCSZsaJbqMcupDT5griCDXe0qovTe/pAPn81dW
-	 abHb5xUCmJPPbfFWxN3XHdonA4JRvJ2c8e2p9Reb6oU+Za5zMBnns2GTEQ4h21l25Vg==
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=E6KaGrrR/fi+fWM1jp0NXer4ABiyn6LHwAeWc1FeN1k=;
+	b=jenzzZuk951PVU0nR6Cz6qTmlhX6jq1/R4YGESgfFAVrX6tqpE1/XBBbDQkiBfUAB7dg
+	 B79Zu35n0Ya4mof2H7UNgqwaaK2FQtoft14N9cv0S2yHRATcYNYyRnMU8nSiB1NHq3+C7
+	 G/BxKxWxvD1u1yuKtN0xf6re/hlYFJfBPl8ui7KUSS1H2u0rQWEGwI7HSe6APRPGlLxNK
+	 W1MVEC/Pu9taDJof/hDxq+Psb00KJh4pjkNGmA+qab0DaAClrQqghUAysfXHS5kYAe3zA
+	 fKd+1yUd5omgT/Qt+L+MUPVt5ukt/od+pEry1G7OXLTLttSPZMzEK02t5wqCBSoCxfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pereq.eu;
-	spf=pass smtp.mailfrom=cryspen.com;
-	dkim=pass header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=RjKBlxMp;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=gEkxVvxF;
+	arc=none smtp.remote-ip=209.85.208.49
+Received: from mail-ed1-f49.google.com (mail-ed1-f49.google.com [209.85.208.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 528AE606A334
-	for <kvmarm@lists.linux.dev>; Thu, 17 Dec 2026 10:53:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 528AE606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pereq.eu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cryspen.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1E9E606A31D
+	for <kvmarm@lists.linux.dev>; Thu, 17 Dec 2026 10:56:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1E9E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=RjKBlxMp
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so4516985e9.3
-        for <kvmarm@lists.linux.dev>; Thu, 17 Dec 2026 02:53:00 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=gEkxVvxF
+Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6b8c60e0d39so756244a12.2
+        for <kvmarm@lists.linux.dev>; Thu, 17 Dec 2026 02:56:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=pereq.eu; s=google; t=1797504779; x=1798109579; darn=lists.linux.dev;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=hBFt9mfV16Uu6IuiPUypJctEQ8EIggGcdrOpxtQdGgI=;
-        b=RjKBlxMpW/ybdZU5L6aVNtLSAYRy/By+L/GWbGqPHJeHAmKLpXBLN1gCMvl2XNq6im
-         2TNb4pKzs4gP1R20H+pP3XBZt5iX3fMqNDWw1eQHv1stPpOOseIc6poeUVMZKMOBZxxl
-         eE5Ms07c6vd924L3ElRaAmBUBBLtVTCDlB8PTZHZuD1URp4/NGx34oT5N2qXoZdlaQ0h
-         tDRYHS5k0+hlCH08kf6kdTZWdrRabTPvX3GIoKf3u2JZJEl2HA/AYOwU6XxexxdHDeQw
-         Eq6J7TxE1uiraLxJt4Cv9uWxJ9k41wIHSM4t+w58Yam97MjJ4i3A1TDUSdqoyS9m31mS
-         e1pA==
+        d=chromium.org; s=google; t=1797505003; x=1798109803; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=E6KaGrrR/fi+fWM1jp0NXer4ABiyn6LHwAeWc1FeN1k=;
+        b=gEkxVvxFNdiJvQPDkwpv4SpzGsyUaZw61P/sZoAptp5wDgeCAzGHzImpeI6xohT//h
+         k3yB3Xcqvvzm6cO+XBTyLCoGd02YrNp71Zf7XmwsA1ks/OQZzTr+hQ0T9qWduMAUhahy
+         UMSa0G5RSnGdqvKDTgM18nZPYLNS1ug7/t8BM=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797504779; x=1798109579;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=hBFt9mfV16Uu6IuiPUypJctEQ8EIggGcdrOpxtQdGgI=;
-        b=j24HcE22MnpTA5oNAdg7jtN5ZKxB7vk91vQUJLfNbpj/K/Hw6OxKFvjoJcxc+fFzTV
-         d082XUOCVul7B/CFqYscDjrjG14dD5KiXWfXyeX24Kf3CQvewiReLjol/6/pXc4aSuVn
-         8neLGZMQRcqLHOg/h5H05/P9hr4NbHhcAo4vTB2kQzXGTCutSCKOei7UiJdeIm9r5WHL
-         Gcw5Gi+p3QyML9xM9UFX9xH4FnFPVvqO9oSp6y0L4DEaDGqZIffg6Y0h0QQoaBjwkx2d
-         ol2vnjnM5sFpVTptW8dZoHS58a7MmFBNKQEpwrhhNtT2pLfQOxNKY0P07Nte3tUBn6or
-         KQQQ==
-X-Forwarded-Encrypted: i=1; AL+hErGFzSn7tG0Agf91SLWBqqfYgJbcCishxankWcIxv8S2QueGrX0zeiF8BoxE476OAu82chJh7hE=@lists.linux.dev
-X-Gm-Message-State: AB4q+uEr0ew2QHEDhb4frTf/msNEnCfvR/Etu9K8zu5/UFPA2x+51+9V
-	ivm6+dHJGOsdZBu43eqz4k96d8p6cTdSjEQtk5vIvdzjfGhWq02JLbFhygacEeGPzos=
-X-Gm-Gg: AZFdTZci6Rj1LS5bE0nMwJb1hZxm3BATMbNoRnHfPY9eaAOUcS5qb3Yi85Zh0I+zhz/
-	g96LAsxMzEFucpUQ+xgA2aalDqTdz7M6UaVRajw4mGGE3OLlt43D1x9XsomTvbg29TON16eqtTk
-	JK0ZEo/7euOiMI1fD0ZKoCasnbkLk3Z5w6aTIIrqTCZOl5CSzJWtT6vWo3jVhv3ZP+QUmPSLEi9
-	FoXDyxiERlxzq9i8he3u9ar5xBbqbDdSBTJjkM6BAgZzrJPOXMkode5xDjwtT5Zvrw2r1lRu4RF
-	4TbReCF4CBnnIMdLhEi3wlUjM71Y+FNI83iXy3tl1hEyxQywyFb/VfCJ8CK4ZaO6rp/gejSvCxK
-	5hdeRCeA1/SYrjFWXjP8TpAknzpUqsfQt/GFRx904xC1mWVH93Usafe1Il6ydJiUlAtWxlBCw2i
-	jtCtCQ/7Z0t1Zz+ecpXtWjCbbRz0XsoZHkqm2yJV7WqeYBFdHjsthgSCwPM+4jF53koreJ8w0Vz
-	El0xJlzyubgSte88n2MinJjAXcgNbMeGNe60+F+fIA87BReRrvyr7KozNx5013W4gyI8x1JvOtg
-	ZUJGEND1S0xqfoveHzaYvCltJo2HVuVF8q42fi/V1Q==
-X-Received: by 2002:a05:600c:6209:b0:4bd:96c1:5643 with SMTP id 5b1f17b1804b1-4bd9e0dea24mr23731685e9.29.1797504778540;
-        Thu, 17 Dec 2026 02:52:58 -0800 (PST)
-Received: from localhost ([2c0f:3d00:6be:8900:2be5:31ba:2a22:f6a6])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8970ebdesm192911155e9.2.2026.12.17.02.52.57
+        d=1e100.net; s=20260707; t=1797505003; x=1798109803;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=E6KaGrrR/fi+fWM1jp0NXer4ABiyn6LHwAeWc1FeN1k=;
+        b=sobSImk84yS+qyh4M35flLJsOY/RtvHriuc+o/kS4tQHr04x5cqnlROccZuOkKNO6y
+         5ga5B4c99kvlS+3KAJb3g7IJ9vkcuGN9mprrl0u5chzNo56gft4auWj4xfDsqlT+ydQ3
+         yo4Z1QzHU9BXon0k75FnRaVRYNJ9LYcOz735MVsyC2Rq+CBY4RfoXtMSbEbTRWZ40Bk5
+         K5oaR7nTOw7rgIm2mrjvegog6034BkQ9xtJb7FEUbzaJDl41hTo9zJjgaAmC6o+iQ3iL
+         zQwWb1xR5b16Y7FJA0mvL0KQt/yxv58BKq3Aaxe6NoHwO8cA670btxYvgblREvYYbyOi
+         NYXA==
+X-Forwarded-Encrypted: i=1; AL+hErGLYtOakjMafQAOMYDV4GdIz/T2faxgKSLwUGVzhx2rd1mfwNsrXrGq28JqWkW/O2PXJjNxTVU=@lists.linux.dev
+X-Gm-Message-State: AB4q+uE2/WGnfTXuE5I1p6i+ZSQPOCz0AJ/EF5EkXgEcgZ4xrDef5co3
+	9rxDo4pxKzQm4Zrcr0v+SdKkR+Fl1pT2o4WsACtcB/Jh6Qd1yr1igbWa73YWCZsSTg==
+X-Gm-Gg: AZFdTZdwVzSnFdT+ntu9ehCYKX2ljpnQLeGY/s3n+3DuX3fxWb2pCapilw00dKXj3Tz
+	x/a1Vo2ArtA/ICPkaafymtimn/l4turGcsos3z+C8Zw/WmsNlW9/IM1CKx+h4ycYTMI8amzyqN+
+	4n3KrYYZlycHN+mC866OJmn5RvKFuVK4Y1UHFLKjaak9H1doiJtygFqgLrDfJec77wYjttdZS6t
+	aiP7nuqbRDuZpuouZXdRM0bHSVLz6UpIpGkgBtAvrBV76srFht1xVeJg/RkYNk5R+FWYqClR2Fv
+	+SdWwY7fTVzD6aRhT6zkrI8dlpEKWuXnKCBrbeZgHnc2Bvx+MC9L84TmveYFOFuF3Wb17GQG4Gb
+	bs08uNbvyceQaTkbSVudXxGunmTy2/oKU3iOYd9CJkPX+7Dj/fdITgcxGAHmvWE0KXBzrHv1uI3
+	Z7u75zOWtWZGQ3kkAhOI5xYQiihu2hsKmM6tW8G3WUglozuOTjuovvZd7wInDZZImFdliUrouBE
+	jKGCkB6E+Nfkl5CmRyEwP9ytvOzFSVGrBlmVzOlf8B9tpqHUdMD2hwPHERjMqDHwhzlibGC+p9v
+	XFtkHZG6YPdAX35EFh2x3/EMbm0jNw5/XccZ4sR3d3ddO+Gi1Wl+
+X-Received: by 2002:a05:6402:a6d1:20b0:6c5:ca00:5d99 with SMTP id 4fb4d7f45d1cf-6cb364418e0mr666487a12.35.1797505003094;
+        Thu, 17 Dec 2026 02:56:43 -0800 (PST)
+Received: from google.com ([2a02:a31b:20c3:6680:a24:689a:8e14:1cdc])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c8064d7f8bsm2721651a12.31.2026.12.17.02.56.39
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 02:52:58 -0800 (PST)
-From: Dan Carpenter <dan@pereq.eu>
-Date: Thu, 17 Dec 2026 13:52:37 +0300
-Subject: [PATCH] KVM: arm64: Accept a full size pKVM fixblock
+        Thu, 17 Dec 2026 02:56:41 -0800 (PST)
+Date: Thu, 17 Dec 2026 11:56:31 +0100
+From: Dmytro Maluka <dmaluka@chromium.org>
+To: Marc Zyngier <maz@kernel.org>
+Cc: Paolo Bonzini <pbonzini@redhat.com>,
+	Amit Machhiwal <amachhiw@linux.ibm.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Colton Lewis <coltonlewis@google.com>,
+	Eric Auger <eauger@redhat.com>, Fuad Tabba <fuad.tabba@linux.dev>,
+	Gautam Menghani <gautam@linux.ibm.com>,
+	Gavin Shan <gshan@redhat.com>, Gokul K <gokul02k@gmail.com>,
+	Hemanth Selam <hemanth.selam@gmail.com>,
+	Hiroyuki Katsura <hk590@cam.ac.uk>,
+	Itaru Kitayama <itaru.kitayama@fujitsu.com>,
+	Jack Thomson <jackabt@amazon.com>, Jiaqi Yan <jiaqiyan@google.com>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
+	Jonathan Davies <jonathan.davies@nutanix.com>,
+	Karl Mehltretter <kmehltretter@gmail.com>,
+	Leonardo Bras <leo.bras@arm.com>, Like Xu <likexu@tencent.com>,
+	Lorenzo Stoakes <ljs@kernel.org>, Mark Brown <broonie@kernel.org>,
+	Nina Schoetterl-Glausch <nsg@linux.ibm.com>,
+	Oliver Upton <oupton@kernel.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Sascha Bischoff <sascha.bischoff@arm.com>,
+	Sean Christopherson <seanjc@google.com>,
+	Sebastian Ene <sebastianene@google.com>,
+	Sebastian Ott <sebott@redhat.com>,
+	Shen Yongchao <grayhat@foxmail.com>,
+	Shuai Xue <xueshuai@linux.alibaba.com>,
+	Stefan Teodorescu <fane@google.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Steven Price <steven.price@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Tharit Tangkijwanichakul <tharitt97@gmail.com>,
+	Vincent Donnefort <vdonnefort@google.com>,
+	Wang Han <wanghan@linux.alibaba.com>,
+	Wei-Lin Chang <weilin.chang@arm.com>, Will Deacon <will@kernel.org>,
+	Yuan Yao <yaoyuan@linux.alibaba.com>,
+	Zenghui Yu <zenghui.yu@linux.dev>,
+	Zenghui Yu <yuzenghui@huawei.com>, kvmarm@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, kvm@vger.kernel.org,
+	Chuanxiao Dong <chuanxiao.dong@intel.com>,
+	Grzegorz Jaszczyk <jaszczyk@chromium.org>,
+	Vineeth Pillai <vineeth@bitbyteword.org>,
+	Aashish Sharma <aashish@aashishsharma.net>
+Subject: Re: [GIT PULL] KVM/arm64 updates for Linux 7.4
+Message-ID: <ayO_38LxPPR4GTQD@google.com>
+References: <20261014162126.964330-1-maz@kernel.org>
+ <CABgObfYVHtFGopM=vCY2vt2N-CON=_5BN4YFiZknwvyrgP5mfw@mail.gmail.com>
+ <86qzhs1ay2.wl-maz@kernel.org>
+ <CABgObfbkbEY_MuD7Y=Y1GYSrHjp=nKfE8-Vy+QHqKMyCVurJ9Q@mail.gmail.com>
+ <86pkxc1acv.wl-maz@kernel.org>
+ <ayLFJ7nnvZYeYCsR@google.com>
+ <874iccoq1m.wl-maz@kernel.org>
+ <ayMiXmS0ZSW2f4zp@google.com>
+ <861p7guwxu.wl-maz@kernel.org>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -90,61 +142,44 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-arm64-pkvm-fixblock-exact-pmd-rejected-v1-1-1a8976c3322f@pereq.eu>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/42NUQ7CIBBEr9Lst5sUMK3xKsYPWLYWK5RAbZo0v
- bugF/DzTd7M7JA5Oc5wbXZIvLrs5lBAnBqgUYcHo7OFQbayE1L0qJPvzhin1ePgNvOaaULeNC0
- YvcXET6aFLbbqQtT3pAZloIzFxEX/Ht3uP85vU+W6Xg2jM6NJOtBYoz9/aguO4wPHJtYNyAAAA
- A==
-X-Change-ID: 20261217-arm64-pkvm-fixblock-exact-pmd-rejected-038cc77c3f3b
-To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, 
- Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
- Steffen Eiden <seiden@linux.ibm.com>, 
- Suzuki K Poulose <suzuki.poulose@arm.com>, 
- Zenghui Yu <yuzenghui@huawei.com>, 
- Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
- Mark Rutland <mark.rutland@arm.com>, 
- Vincent Donnefort <vdonnefort@google.com>, 
- Quentin Perret <qperret@google.com>
-Cc: Karthik Bhargavan <karthik@pereq.eu>, 
- =?utf-8?q?Cl=C3=A9ment_Blaudeau?= <clement@cryspen.com>, 
- linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, 
- Dan Carpenter <dan@pereq.eu>
-X-Mailer: b4 0.16.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <861p7guwxu.wl-maz@kernel.org>
 
-We want to accept a given block if the offset and size are less than
-or equal to the max size.  This code only accepts for less than so
-change the < to <=.
+On Thu, Dec 17, 2026 at 08:35:09AM +0000, Marc Zyngier wrote:
+> On Wed, 16 Dec 2026 23:44:30 +0000,
+> Dmytro Maluka <dmaluka@chromium.org> wrote:
+> > It would be actually nice if we could reuse this allocator on x86 (its
+> > implementation looks largely arch-agnostic anyway), if not the
+> > unfortunate x86 HW limitation I mentioned.
+> 
+> Ultimately, if TLB invalidation requires IPIs, you are going to need
+> to handle that one way or another, even if that means doing it in a
+> very specific critical section. That, or invent your own RCU-like
+> mechanism to allow the publishing of new data to the other CPUs.
 
-Fixes: c353fde17d8f ("KVM: arm64: np-guest CMOs with PMD_SIZE fixmap")
-Signed-off-by: Dan Carpenter <dan@pereq.eu>
----
-Note. I don't have a way to test pKVM so I haven't tested this on a
-live machine, only on a simulated environment.
----
- arch/arm64/kvm/hyp/nvhe/mm.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Keeping interrupts completely disabled in the hypervisor (so that the
+hypervisor doesn't meddle in the host's interrupts, modulo NMIs) is an
+advantage I wouldn't like to lose.
 
-diff --git a/arch/arm64/kvm/hyp/nvhe/mm.c b/arch/arm64/kvm/hyp/nvhe/mm.c
-index 83b74c5223c3..0833ff7e489b 100644
---- a/arch/arm64/kvm/hyp/nvhe/mm.c
-+++ b/arch/arm64/kvm/hyp/nvhe/mm.c
-@@ -412,7 +412,7 @@ static int create_fixblock(void)
- 	/* Find a RAM phys address, PMD aligned */
- 	for (i = 0; i < hyp_memblock_nr; i++) {
- 		phys = ALIGN(hyp_memory[i].base, PMD_SIZE);
--		if (phys + PMD_SIZE < (hyp_memory[i].base + hyp_memory[i].size))
-+		if (phys + PMD_SIZE <= (hyp_memory[i].base + hyp_memory[i].size))
- 			break;
- 	}
- 
+We can surely do a deferred stage-1 TLB flush upon the next VM-exit to
+the hypervisor on a remote CPU (haven't tried that yet though).
 
----
-base-commit: 18bc3012f24ca15c0650f707cbaf55e49d3d64f8
-change-id: 20261217-arm64-pkvm-fixblock-exact-pmd-rejected-038cc77c3f3b
+BTW this problem is only about hyp stage-1, not about host or guest
+stage-2 (as we can always kick a CPU out of guest mode to let it flush
+its stage-2 TLB).
 
-Best regards,
---  
-Dan Carpenter <dan@pereq.eu>
+> > A standalone sub-page allocator inside this
+> > hypervisor (as opposed to relying on host-side page-granular
+> > allocations) is not a prerequisite for functional equivalence to regular
+> > KVM, it is just an efficiency thing, correct?
+> 
+> We're running VMs on devices that have less than 8GB of RAM, where the
+> host OS is the epitome of bloat, where carve-outs and overhead of
+> memory management are already frowned upon. At this stage, being
+> efficient is pretty much a make or break choice.
 
+FWIW so are we, with the same exact bloated host OS. :) We just haven't
+encountered a case when occasional page-granular donations of a few
+structs like struct kvm and struct kvm_vcpu were an actual pain point
+on x86.
