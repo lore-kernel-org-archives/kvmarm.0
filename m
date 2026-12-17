@@ -1,57 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797524012;
-	b=Dh8JtoyWTJOhOTzCZhbUwRUJHDa1Qfz8VURvelR1gq9dy2NZ9821Ir9g8Y+mc5LCh8Sl
-	 jy8eGaE+BoggT1t8mow0O6HyT5Y4zdN0n8uCZCpf2xuTAgNnupgfVHBTP1lqRL5/PzrGX
-	 Y5ceDXBr4b3rdhl3289ZalgDn2xxevoWMzAHeSn58BStGc7TnISINkI/HzLcYXXfdVouB
-	 d4jWtg+ss2WBpYXNW74q+Y9tYGDBquszDNV+QptRkF/KAwbFNqeJ90JuficMyrh02NwSp
-	 Pb8wx2rgDOy+8tg8FKT/hkFhHNtfc5NQ6WwS2vKJdjrTxMtUbTGVBTMWSiFBjTkA17g==
+	t=1797524198;
+	b=ZxIjfAJnQ4eGjWYtCPgaB3tx+mtmNKxBFIHMGA54up2vJ6tNpy9VzMNnrO5DXypPaRrl
+	 UK/WGc+PoyQ+QzW2Wf9Kelqh3MCWF+SYQq1Ht4g0WVp0elgd/XSHscfYYsE1hh2xzlhK5
+	 Dja5oWdtkA+jW5G60FAIQ6kGH1mhmqXpxSXJSgbv2iFERCQ6f+GIQTWREV3vxsGAihjkN
+	 ApPxOSCoYiS9hxUDU8kI2N1rS264xpto1s1m62qbgpw+chtTyB5Bgq2vS9rP5k442pXBa
+	 5H9xn44jZgGGQtLD1UgIv/Jv8rk/xDb2O4lGFLkjshL2nrVial3sVTZ6M8rFfeGJaCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797524012;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=7kGwqfZEIdiK7Z374ETnYkNTq5J2mSKDF3yDw0fscp8=;
-	b=mbn/i9yjuqIxbXyvOZ/7qGXlLA0qXcJtiumncltY4sqr9RfcfKPl37+VYCnXEpTG5FuP
-	 j6z5YvBNaQPqUZK2b3GDOBjk6LP0Rk8QgGZrl5lAH3jdsbDnwTMIzDOCzmWo5jXjCccWS
-	 K1jdnvt7+rlFIzOT20HQYiXRG8zKMfq5Kw2IvRVkTDixc8KCKA2AgiEGaMi1uf5ySUIgu
-	 XIA5AylafrXH1DPZAbx24kKreLq/Jh3WDROUGza8w+q/thOu1KeD9K4vvqxC/cIZOCzPq
-	 Fcce/fdkvUtjSkzE9LzdwAWBQJcmcIAm46jiDCz/DlySQb/QBqTXjBXLCv4kZXDlaUQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797524198;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=g6FrbNJT0CMIdvdmKb7i9m2AHVSpopaOxWiOZUCAgsI=;
+	b=xFEFc9bqGGYB7A8VFY0R5CEurIq/GRuhIHa0mYFhvwaxyrHHXLiwpbiBriYiiVl3nJ/x
+	 hJTIUi40sO2u99PkKFbIjLLgTwgE7ohZp34V9/5LeCaLLIvnrf0uk0pdNBZhUZlweqBqT
+	 kHXjV3fiUSvH//NGNihcQ/QAQmQrxM97oPA8BDc4xKOXMq5gunlZb45oTxikJzE0oIhOa
+	 iMBkDDtqzPHfySW2YNpUxe+Vv0Vw/J2z663qTewIKH628H48NccGrhVheNYLcydA175tN
+	 UqzYe5fwosbXA0MV8MAjzskyXQR7heU8oRmFj3govs5KQs6cbKlSf9GKdjI74OWyIqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DAdcnyCD;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5397606A329;
-	Thu, 17 Dec 2026 16:13:32 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=iHSRqQR4;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 083C8606A32D;
+	Thu, 17 Dec 2026 16:16:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 083C8606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DAdcnyCD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5B031F000DE;
-	Thu, 17 Dec 2026 16:13:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797524012;
-	bh=7kGwqfZEIdiK7Z374ETnYkNTq5J2mSKDF3yDw0fscp8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=DAdcnyCDDpARxZIFWHvCvOZ54W3dVa0Nt2O3dx7a/SHj86VyR/tuhtlz537nBtgGR
-	 EqTHrSJYvvWt19lT7TVfeWe/G9jYfgYaiK5DELdaPXRoi1WcyxsX1Acifrp/LqKb8j
-	 iejH2+1GcnzmnLL7cwk15VD/Rm6MtRxtcZJ4ZI53WH1Vv/B/YFDBWvtGYEji4nR8Lt
-	 5WcodtSMKnmPUpE4IeHd9LjYI7jyPo1F2sFFw+y+4YEB1KqRigdTZ4C14jOZnloxyC
-	 A6A2y16DW8A7Sf79GeSpeJSIUz5U3ZBrvQt3fAHMKOc61MnpR5wXzhKmTCqusCWLo5
-	 9BXkgHjt/6CVw==
-Date: Thu, 17 Dec 2026 16:13:26 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Usama Arif <usama.arif@linux.dev>
-Cc: leo.bras@arm.com, maz@kernel.org, oupton@kernel.org, 
-	fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, 
-	yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, 
-	kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, riel@surriel.com, shakeel.butt@linux.dev, kernel-team@meta.com, 
-	rkeilty@meta.com, atish.patra@linux.dev, dgreid@meta.com
-Subject: Re: [PATCH v4] KVM: arm64: Size the stage-2 memcaches from the IPA
- limit
-Message-ID: <ayQIfsrnk0xqCq9Y@gremlin>
-References: <20261217152521.806062-1-usama.arif@linux.dev>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=iHSRqQR4
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 7E608143D;
+	Thu, 17 Dec 2026 08:16:34 -0800 (PST)
+Received: from [10.0.128.178] (e122027.cambridge.arm.com [10.0.128.178])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 00DBD3F628;
+	Thu, 17 Dec 2026 08:16:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797524197; bh=GolL4fGOgMW4X9B0tsrML1wwLK3Udf69Yab2zoRcm+I=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=iHSRqQR4oGn5xz5sDmTtAo8uXanUUsKNEGmSb8pGK80GSmB2r0FhP1QaTBZqSTO8Y
+	 Jtyl7Yr3Nr8EvzKqVcYdT0+nQgXOH9R2xC8Iuk+GRIzlBUdryfzlgLVZWp/6Enfz7n
+	 VUj1CXEyUVuWI603IrdUEyHCB2MXkZOlNvHZ4h2s=
+Message-ID: <6df3a9c6-6b59-415b-8459-15d6c3546e0a@arm.com>
+Date: Thu, 17 Dec 2026 16:16:29 +0000
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -61,169 +53,147 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217152521.806062-1-usama.arif@linux.dev>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 07/12] KVM: arm64: CCA: Destroy RTTs
+To: Suzuki K Poulose <suzuki.poulose@arm.com>, kvm@vger.kernel.org,
+ kvmarm@lists.linux.dev
+Cc: Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>,
+ Will Deacon <will@kernel.org>, James Morse <james.morse@arm.com>,
+ Oliver Upton <oliver.upton@linux.dev>, Zenghui Yu <yuzenghui@huawei.com>,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ Joey Gouly <joey.gouly@arm.com>, Alexandru Elisei
+ <alexandru.elisei@arm.com>, Christoffer Dall <christoffer.dall@arm.com>,
+ Fuad Tabba <tabba@google.com>, linux-coco@lists.linux.dev,
+ Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
+ Gavin Shan <gshan@redhat.com>, Shanker Donthineni <sdonthineni@nvidia.com>,
+ Alper Gun <alpergun@google.com>, "Aneesh Kumar K . V"
+ <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>,
+ Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com,
+ Lorenzo Pieralisi <lpieralisi@kernel.org>,
+ Kohei Enju <enju.kohei@fujitsu.com>,
+ Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+References: <20261216161749.161009-1-steven.price@arm.com>
+ <20261216161749.161009-8-steven.price@arm.com>
+ <b5105b8e-b122-4764-9695-1948bfdf36ef@arm.com>
+From: Steven Price <steven.price@arm.com>
+Content-Language: en-GB
+In-Reply-To: <b5105b8e-b122-4764-9695-1948bfdf36ef@arm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 17, 2026 at 07:25:21AM -0800, Usama Arif wrote:
-> When fewer than kvm_mmu_cache_min_pages() pages are left, a stage-2
-> fault that may need new tables refills the vCPU's memcache to
-> KVM_ARCH_NR_OBJS_PER_MEMORY_CACHE, 40 on arm64, although one map
-> allocates at most kvm_mmu_cache_min_pages(), 3 or fewer. Only vCPU
-> destruction frees the memcache, so the rest stays allocated: up to
-> 2.5 MiB per vCPU with 64 KiB pages. On a 64 KiB host running 101 VMs
-> with 4 vCPUs and 1 GiB each, the memcaches held 986 MiB, against 25 MiB
-> of stage-2 tables in use.
->
-> Size the memcaches for one map on the deepest stage-2 the host
-> supports, the one for kvm_ipa_limit, so that a refill covers a map on
-> any of a VM's stage-2s. A memcache's capacity can't change once it has
-> been used, and with NV the vCPU's memcache also feeds the shadow
-> stage-2s, which are sized from kvm_ipa_limit.
-> kvm_phys_addr_ioremap()'s temporary memcache uses the same capacity.
-> The pKVM hypervisor memcache and the eager split cache are unchanged.
->
-> kvm_get_vtcr() uses at least 2 levels, and the capacity has to assume
-> the same, or it would be 0 with 64 KiB pages and a 32-bit IPA limit.
-> Move that minimum into stage2_pgtable_levels(), which only
-> kvm_get_vtcr() used.
->
-> With a 48-bit IPA limit, the capacity is 3 pages with 4 KiB pages and
-> 2 with 16 KiB and 64 KiB pages, so the memcaches on the host above hold
-> at most 51 MiB instead of 986 MiB, saving at least 935 MiB. Stage-2
-> faults took as long as with 40 on 4 KiB, 16 KiB and 64 KiB kernels, and
-> so did block splits under dirty logging with 4 KiB pages. With 16 KiB
-> and 64 KiB pages, splits were up to about 0.1 ms per VM faster with 40,
-> which allocates their tables in advance and in bigger batches.
->
-> Suggested-by: Marc Zyngier <maz@kernel.org>
-> Suggested-by: Leonardo Bras <leo.bras@arm.com>
-> Signed-off-by: Usama Arif <usama.arif@linux.dev>
+On 17/12/2026 11:11, Suzuki K Poulose wrote:
+> Hi Steven
+> 
+> On 16/12/2026 16:17, Steven Price wrote:
+>> The RMM owns the stage 2 page tables for a realm, and KVM must request
+>> that the RMM creates/destroys entries as necessary. The physical pages
+>> to store the page tables are delegated to the realm as required, and can
+>> be undelegated when no longer used.
+>>
+>> Creating new RTTs is the easy part, destroying them is a little more
+>> tricky. The result of realm_rtt_destroy() can be used to effectively
+>> walk the tree and destroy the entries (undelegating pages that were
+>> given to the realm).
+>>
+>> REALM_DESTROY requires no RECs, live mappings, or non-root RTTs. During
+>> stage-2 teardown, mark a NEW or ACTIVE Realm DYING and unmap the
+>> protected
+>> IPA half. Also unmap it when failed activation has already marked the
+>> Realm DEAD. After the RECs have been destroyed, use REALM_TERMINATE to
+>> move the Realm to ZOMBIE, then destroy non-root RTTs before destroying
+>> the RD. Unprotected entries are not live and need no explicit unmap.
+>> On successful teardown, undelegate the root RTTs only after the RD has
+>> gone away. If teardown fails, retain references to root RTT pages that
+>> may still be delegated while releasing host bookkeeping.
+> 
+> The patch looks good to me overall. Since we have to repost this in the
+> next cycle, one minor nit below.
+> 
+> 
+>>
+>> Signed-off-by: Steven Price <steven.price@arm.com>
+>> Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+>>
+> 
+> ...
+> 
+>> +
+>>   void kvm_uninit_stage2_mmu(struct kvm *kvm)
+>>   {
+>> -    kvm_free_stage2_pgd(&kvm->arch.mmu);
+>> +    if (kvm_realm_is_created(kvm))
+>> +        kvm_realm_uninit_stage2(&kvm->arch.mmu);
+>> +    else
+>> +        kvm_free_stage2_pgd(&kvm->arch.mmu);
+> 
+> 
+> ^^^ Could we free the stage2 pgd for Realm in a single place, in
+> kvm_destroy_realm() ? See below.
+> 
+>     if (kvm_vm_is_realm(kvm))
+>         kvm_realm_uninit_stage2(&kvm->arch.mmu);
+>     else
+>         kvm_free_stage2_pgd(&kvm->arch.mmu);
+> 
 
-Thanks, LGTM, so:
+That doesn't handle the cases where kvm_arch_init_vm() can fail after
+allocating the stage2 tables (but before kvm_init_realm()) - in that
+case we don't call kvm_destroy_realm() and it would seem a little odd to
+do so.
 
-Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+Obviously we could further special case in kvm_arch_init_vm(), but what
+I've got seems neater overall.
 
-Also tested locally and all good, with pre-fault self tests all passing, so:
+>>       kvm_mmu_free_memory_cache(&kvm->arch.mmu.split_page_cache);
+>>   }
+>>   
+> 
+> ...
+> 
+>> @@ -351,26 +484,58 @@ void kvm_destroy_realm(struct kvm *kvm)
+>>   {
+>>       struct realm *realm = &kvm->arch.realm;
+>>       size_t pgd_size = kvm_pgtable_stage2_pgd_size(kvm->arch.mmu.vtcr);
+>> +    phys_addr_t pgd_phys;
+>> +    phys_addr_t phys;
+>> +
+>> +    /*
+>> +     * Serialize final Realm destruction with Realm creation and
+>> stage-2 unmapping,
+> 
+> minor nit: s/stage-2 unmapping/stage-2 tear down/ ?
+> 
+> This could be confused with stage2 unmapping triggered by other things
+> (e.g., conversions)
 
-Tested-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+Ack.
 
-> ---
-> This depends on Lorenzo's "KVM: arm64: Unconditionally top up the mmu
-> memcache on user fault" [1]. Without it, a permission fault that has to
-> install a new mapping can find the memcache empty, as it already can
-> with 40, and a smaller capacity makes that easier to hit.
+Thanks,
+Steve
 
-Thanks!
+> 
+>> +     * which also access Realm state under config_lock.
+>> +     */
+>> +    mutex_lock(&kvm->arch.config_lock);
+>>         if (!kvm_realm_is_created(kvm))
+>>           goto out_free_sro;
+> 
+> goto out_free_pgd;
+> 
+> ...
+> 
+>> +out_free_pgd:
+>> +    /* Release host bookkeeping and any unreferenced root RTT pages. */
+>> +    kvm_free_stage2_pgd(&kvm->arch.mmu);
+>>   out_free_sro:
+>>       kfree(realm->sro);
+>>       realm->sro = NULL;
+>> +    mutex_unlock(&kvm->arch.config_lock);
+>>   }
+>>     int kvm_init_realm(struct kvm *kvm)
+> 
+> With that
+> 
+> Reviewed-by: Suzuki K Poulose <suzuki.poulose@arm.com>
+> 
 
->
-> v3 -> v4: https://lore.kernel.org/all/20261207144504.1408220-1-usama.arif@linux.dev/
-> - Retitle, as the patch doesn't use kvm_mmu_cache_min_pages() (Lorenzo).
-> - Move kvm_get_vtcr()'s minimum of 2 levels, and its comment, into
->   stage2_pgtable_levels() (Lorenzo).
-> - State the dependency on [1] (Lorenzo).
->
-> v2 -> v3: https://lore.kernel.org/all/20261130143039.867874-1-usama.arif@linux.dev/
-> - One capacity per host from kvm_ipa_limit, computed at top-up, instead
->   of one per VM in struct kvm_arch (Leo).
-> - Cover one map instead of two. 2x and 4x were no faster than 1x [2].
->
-> [1] https://lore.kernel.org/all/20261203-fix-nv-cache-topup-v2-1-afc8fc1f87a2@kernel.org/
-> [2] https://lore.kernel.org/all/25bc8bdf-53b4-40ad-ad56-db71aedd0d23@linux.dev/
-> ---
->  arch/arm64/include/asm/stage2_pgtable.h |  6 +++++-
->  arch/arm64/kvm/hyp/pgtable.c            |  6 ------
->  arch/arm64/kvm/mmu.c                    | 17 ++++++++++++++---
->  3 files changed, 19 insertions(+), 10 deletions(-)
->
-> diff --git a/arch/arm64/include/asm/stage2_pgtable.h b/arch/arm64/include/asm/stage2_pgtable.h
-> index cf57da90b5d152..40544920170250 100644
-> --- a/arch/arm64/include/asm/stage2_pgtable.h
-> +++ b/arch/arm64/include/asm/stage2_pgtable.h
-> @@ -8,6 +8,7 @@
->  #ifndef __ARM64_S2_PGTABLE_H_
->  #define __ARM64_S2_PGTABLE_H_
->
-> +#include <linux/minmax.h>
->  #include <linux/pgtable.h>
->
->  /*
-> @@ -19,8 +20,11 @@
->   * IPA_SHIFT at stage2 expected by the hardware can be calculated using
->   * the same logic used for the (non-collapsible) stage1 page tables but for
->   * (IPA_SHIFT - 4).
-> + *
-> + * Use a minimum 2 level page table to prevent splitting host PMD huge pages
-> + * at stage2.
->   */
-> -#define stage2_pgtable_levels(ipa)	ARM64_HW_PGTABLE_LEVELS((ipa) - 4)
-> +#define stage2_pgtable_levels(ipa)	max(ARM64_HW_PGTABLE_LEVELS((ipa) - 4), 2)
->  #define kvm_stage2_levels(mmu)		VTCR_EL2_LVLS((mmu)->vtcr)
->
->  /*
-> diff --git a/arch/arm64/kvm/hyp/pgtable.c b/arch/arm64/kvm/hyp/pgtable.c
-> index 45bb3247312c42..9fe6c0a3b09d28 100644
-> --- a/arch/arm64/kvm/hyp/pgtable.c
-> +++ b/arch/arm64/kvm/hyp/pgtable.c
-> @@ -621,13 +621,7 @@ u64 kvm_get_vtcr(u64 mmfr0, u64 mmfr1, u32 phys_shift)
->
->  	vtcr |= FIELD_PREP(VTCR_EL2_PS, kvm_get_parange(mmfr0));
->  	vtcr |= FIELD_PREP(VTCR_EL2_T0SZ, (UL(64) - phys_shift));
-> -	/*
-> -	 * Use a minimum 2 level page table to prevent splitting
-> -	 * host PMD huge pages at stage2.
-> -	 */
->  	lvls = stage2_pgtable_levels(phys_shift);
-> -	if (lvls < 2)
-> -		lvls = 2;
->
->  	/*
->  	 * When LPA2 is enabled, the HW supports an extra level of translation
-> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
-> index d95465b86fa626..0d5dedd5390b6d 100644
-> --- a/arch/arm64/kvm/mmu.c
-> +++ b/arch/arm64/kvm/mmu.c
-> @@ -994,6 +994,16 @@ static int kvm_init_ipa_range(struct kvm_s2_mmu *mmu, unsigned long type)
->  	return 0;
->  }
->
-> +/*
-> + * A memcache's capacity can't change once used, and a vCPU's memcache also
-> + * feeds the shadow stage-2s, so cover a map on the deepest stage-2 the host
-> + * supports: the one for kvm_ipa_limit.
-> + */
-> +static int kvm_mmu_cache_capacity(void)
-> +{
-> +	return stage2_pgtable_levels(get_kvm_ipa_limit()) - 1;
-> +}
-> +
->  /*
->   * Assume that @pgt is valid and unlinked from the KVM MMU to free the
->   * page-table without taking the kvm_mmu_lock and without performing any
-> @@ -1317,8 +1327,8 @@ int kvm_phys_addr_ioremap(struct kvm *kvm, phys_addr_t guest_ipa,
->  	guest_ipa &= PAGE_MASK;
->
->  	for (addr = guest_ipa; addr < guest_ipa + size; addr += PAGE_SIZE) {
-> -		ret = kvm_mmu_topup_memory_cache(&cache,
-> -						 kvm_mmu_cache_min_pages(mmu));
-> +		ret = __kvm_mmu_topup_memory_cache(&cache, kvm_mmu_cache_capacity(),
-> +						   kvm_mmu_cache_min_pages(mmu));
->  		if (ret)
->  			break;
->
-> @@ -1671,7 +1681,8 @@ static int topup_mmu_memcache(struct kvm_s2_mmu *mmu, void *memcache)
->  	int min_pages = kvm_mmu_cache_min_pages(mmu);
->
->  	if (!is_protected_kvm_enabled())
-> -		return kvm_mmu_topup_memory_cache(memcache, min_pages);
-> +		return __kvm_mmu_topup_memory_cache(memcache, kvm_mmu_cache_capacity(),
-> +						    min_pages);
->
->  	return topup_hyp_memcache(memcache, min_pages);
->  }
-> --
-> 2.53.1-Meta
->
-
---
-Cheers, Lorenzo
