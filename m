@@ -1,64 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797526046;
-	b=mvzZprdAYF0P92ZWNGZhrw4hAgCRd7XQ9yL5Xa3/Ajb7m52vfJrWDN5yzxzs3I5Vf98B
-	 5hHYwjZHJLHTqowbsf3qcbvdsISoEftXRrrfOuQ5MWw84F4BqfWozPt7S4LT+w+Nf+nYJ
-	 YBl9NCnK57c6WJP6DF48D8TIdwNSQAUOCeTUvKR1k58+G56YxzgWr7bp935Qcm+uohFe2
-	 lsIiOydOGnPlp5a3rPK4Pe1t6g8nEGDsjprkS+k0qxwMtejP/e7DbKiTFgeNmvJ+Gi9Wv
-	 KnertMflbo+30SMOI7cq58BwTYoj5XC3+y6maIE8PQZ1GCXCswKdLnYe8gODM+GqRjw==
+	t=1797526107;
+	b=1yhoPpM/5GIC6hURAipiKhBcYZRdZ55dtgZ9Mm4ztCDYiUs2VxbEI74R1k/i2AouBzMF
+	 JrmbB3Ibc9DRxIAsobvfS5k4IqV9RFN0l0li72WFQHA+p3UW54iqkt4LlCHE9Ja+CUFsI
+	 /NESrjlEBEm4hancbvOxidx0le/L0+RepTkSDnVf4kxVoDadc/HjBz92oCyG0X1T83ZIF
+	 OSWTmgGT3+NNuuQjpqakXXnRqKiD7oTmQtAmdrcofFk/W/hWBUZ1aKxV6BbnABe1umeH1
+	 xhQ0bRUc+6KNtWPCErJ/xHT0cAuH4aM/WsRBCGHkzcLAuNX/k7yiA8Vi/1qJD2o1u2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797526046;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=NLAn/AdqCuGKFWyCytojUkayiQB4eWkhTrMi4Dm3J4E=;
-	b=stFmfACbb/YFQ0UraAZMil5wPc9/n8lWHzqdfW3dzrwKjIDPPc1knyqc9QRYjvaFgmsg
-	 n9qed+iqYORyOVYpM2YTDZRpnwkL0mRXeQWCewPKu8YM6nqVokSwDVONNhsoEh3amVQAU
-	 n/KSMysrGPt+Lwv+JXyGAgB07odEWQ/b6PH8Gc7ewU3wnYxIxmVCMgck6MLFdjX1GxAN+
-	 1gIhtnml1OjyFGmwUp6TRxlxb5juupELEvsFpyd5S+XRdYroMWtiNd3E8WBmMzYX1Vbse
-	 KPS6AyhRZC330y9oZj+OmkiEff9cqMBOecWLcScFUeCuN2Vvyy8lE7Sv0HjYfjb8lJg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797526107;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=+p3BJRg/ZvbL5XCsh7v1r1MZLoz1kwEijrV7IZbKuX4=;
+	b=rgPykHRbZX47BGf4Z5Det9BaDHiVpUnX1TRuGVUP3kvkZoGNMCgMw8ZJDUO/VgEGbwXl
+	 oLg8pUGLiyZQkiWlxKfKOZ72hmWpREvJqwLO9wDSesXGFJXgCgWJ1KOSDAZhM5ed3/NrT
+	 LZ87L+61biyMLuNLx20ltihKREULnXbDNSgQDCgkxFEoV1hV8y6SB6WWeoGsNpqKQbl79
+	 y4L7IoQBYmwGtO6xQhB/x0ezVNjCjrW/M58NEvYq2cxI1q5RCGL6Lxzr+A1nTF4PnRfmK
+	 Y1jTIlvywuzjUZpPZYm7j6pgk6YUcb44W9xGZkpREdkpE3SNZn81OnQhRWNaa2VV1+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=UvRT7RAh;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6CB98606A329
-	for <kvmarm@lists.linux.dev>; Thu, 17 Dec 2026 16:47:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CB98606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=SE3z8lhR;
+	arc=none smtp.remote-ip=209.85.214.199
+Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5560D606A31D
+	for <kvmarm@lists.linux.dev>; Thu, 17 Dec 2026 16:48:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5560D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=UvRT7RAh
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 0D400143D;
-	Thu, 17 Dec 2026 08:47:23 -0800 (PST)
-Received: from gentoo-vm (kajpuc01-mac-mini.manchester.arm.com [10.33.9.44])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id DE3F63F628;
-	Thu, 17 Dec 2026 08:47:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797526045; bh=jlfnD78rDU/i/4Vsc1yDR9Jf25ynVJYnMxsmnBRnYrc=;
-	h=From:To:Cc:Subject:Date:From;
-	b=UvRT7RAh2Dqc/laX1YJ04WZYA5U0+orEDFRL22Zad4IuBpDr9I7f+kYusAI5Kf1TF
-	 Y+rbkidbohofwR/n3mr5R2B0IQWcO1cLKhogJQ4LrsCuD30KCKFgCi0Zq1gVLNkik4
-	 CPVMQ6/zTficMrDddImFAwsOke0wMeH2OOz6ro6Q=
-From: Kajetan Puchalski <kajetan.puchalski@arm.com>
-To: Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>
-Cc: Kajetan Puchalski <kajetan.puchalski@arm.com>,
-	linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev
-Subject: [PATCH] KVM: arm64: nv: Sanitize CPTR_EL2
-Date: Thu, 17 Dec 2026 16:46:15 +0000
-Message-ID: <20261217164615.1019886-2-kajetan.puchalski@arm.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=SE3z8lhR
+Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f5319947d3so14242535ad.0
+        for <kvmarm@lists.linux.dev>; Thu, 17 Dec 2026 08:48:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797526107; x=1798130907; darn=lists.linux.dev;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+p3BJRg/ZvbL5XCsh7v1r1MZLoz1kwEijrV7IZbKuX4=;
+        b=SE3z8lhRdQYuMq+X6xnzrjdLTyhj2VmiVZQ+hepYrKVsWz+80QMCRcKA+X+DC7JCtQ
+         l2kvkU5GVnDQRxkYKG8K7OQ1drM1qJ+btI4P/ftEuNXilpZWSRk/ql+IkV+mOzuONSFz
+         T1c0kL/FI23owVgjtejTL+Rf91TcHpVd/10lwaQbFwGenXaI73UVxlUuuZ3ABNzcsV+7
+         1Y3rdRr5VgZBbttCGidSzB1vMMY23xMbGtQRv7LkHEGPlEJK4y+PgVAO+ohX1iQh8edN
+         VRfPIhzj4zNAJ14dUljEaOmDUnGcIe0hlyjxhAaG2FzhmqMExXLcNWS3bGBERCrdQaqJ
+         409Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797526107; x=1798130907;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+p3BJRg/ZvbL5XCsh7v1r1MZLoz1kwEijrV7IZbKuX4=;
+        b=CxosDZw+D8sjqjhCSzTz0cu+EqQW09djEf9xAE9Vmh959UuWsnH1OqNkUBc6oI5ZdI
+         mEicEpjWgru5+2CTBc83ci6nlJLHfcVwtuCVmGC6yuQ0Ck11v9jG7Dtu3JVorJjb1t1g
+         O8m61zK3hqjToVbyj5E48njTgrijr5u/qLuMk3fHLrHvmZ1vHQivVwASug3acYTRuX07
+         JFLBjqqrqx3ctMs31I42BHFxaSD6Se2Uxz4EnibcDK4z0/FqTFOZj+IbWdbpvaXuL/P1
+         TUuPgIX4HKuq0YEuJr/EWzzxvRg+hx9oZvW2W76YS6SVSaN5xvV666Ed+91YGD5pmOdI
+         nVeg==
+X-Forwarded-Encrypted: i=1; AL+hErHFry7WLDNZHg1cXa46h/wopMXu4McVFi/5Vyxe6W8i0TtczbXRMTJaKbNN1nLtJF1YTse0rIs=@lists.linux.dev
+X-Gm-Message-State: AB4q+uHzamsN7ug2W9OikYsYLFnGUKrQPvMqG2ZOeDFYac6nOS/EemKc
+	zKIfmQMlP58gTQRySblSflMTAQeM6ClS6qE6qfPGIcVXD3R8rscU2WfzFJ7rJOZIKwboagihTPg
+	Yxf+CBA==
+X-Received: from plde2.prod.google.com ([2002:a17:902:d382:b0:2f5:3c56:bcd3])
+ (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:902:da8e:b0:2f5:5595:ad6
+ with SMTP id d9443c01a7336-2f555950ce5mr18538165ad.26.1797526106426; Thu, 17
+ Dec 2026 08:48:26 -0800 (PST)
+Date: Thu, 17 Dec 2026 08:48:25 -0800
+In-Reply-To: <05bb7edd-f998-4d04-ae1e-7be485380172@sirena.org.uk>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -67,108 +77,73 @@ List-Subscribe: <mailto:kvmarm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <05bb7edd-f998-4d04-ae1e-7be485380172@sirena.org.uk>
+Message-ID: <ayQSWe-Jrz0mGG-d@seanjc-mac.roam.internal>
+Subject: Re: Test failures in pre_fault_memory_test in -next
+From: Sean Christopherson <seanjc@google.com>
+To: Mark Brown <broonie@kernel.org>
+Cc: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, Fuad Tabba <fuad.tabba@linux.dev>, 
+	Joey Gouly <joey.gouly@arm.com>, Steffen Eiden <seiden@linux.ibm.com>, 
+	Suzuki K Poulose <suzuki.poulose@arm.com>, Aishwarya.TCV@arm.com, 
+	linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev
+Content-Type: text/plain; charset="us-ascii"
 
-Accesses to CPTR_EL2 are not RES0/RES1 sanitised, meaning that e.g. a
-guest writing to a field which should be RES0 due to a particular
-feature not being exposed by the host can observe the write taking
-effect as if the feature was exposed. Specifically, on a system with
-FEAT_AMUv1 implemented on the host but not exposed by KVM, the guest can
-still use CPTR_EL2.TAM and receive vEL2 traps of AMU register accesses
-instead of receiving injected undefined register exceptions.
+On Thu, Dec 17, 2026, Mark Brown wrote:
+> Hi,
+> 
+> For the past day or two there have been failures in the
+> pre_fault_memory selftest on several arm64 platforms:
+> 
+> # selftests: kvm: pre_fault_memory_test
+> # Random seed: 0x18a30816
+> # Testing guest mode: PA-bits:40,  VA-bits:48,  4K pages
+> # Testing memory backing src type: anonymous
+> # Testing guest mode: PA-bits:40,  VA-bits:48, 64K pages
+> # Testing memory backing src type: anonymous
+> # Testing guest mode: PA-bits:36,  VA-bits:48,  4K pages
+> # Testing memory backing src type: anonymous
+> # Testing guest mode: PA-bits:36,  VA-bits:48, 64K pages
+> # Testing memory backing src type: anonymous
+> # 
+> # ==== Test Assertion Failure ====
+> #   pre_fault_memory_test.c:334: !ret
+> #   pid=3310 tid=3310 errno=16 - Device or resource busy
+> #      1	0x0000000000402687: test_pre_fault_dirty_ring at pre_fault_memory_test.c:334 (discriminator 4)
+> #      2	 (inlined by) main at pre_fault_memory_test.c:424 (discriminator 4)
+> #      3	0x0000ffc9bbdb251b: ?? ??:0
+> #      4	0x0000ffc9bbdb25fb: ?? ??:0
+> #      5	0x0000000000402c2f: _start at ??:?
+> #   KVM_PRE_FAULT_MEMORY failed, rc: -1 errno: 16 (Device or resource busy
+> not ok 51 selftests: kvm: pre_fault_memory_test # exit=254
+> 
+> That is on i.MX8MP-EVK (4xA53, GICv3), the Arm internal CI is also
+> seeing this on N1SDP and TX2.
+> 
+> Full log:
+> 
+>    https://lava.sirena.org.uk/scheduler/job/396018#L3652
+> 
+> I've got a bisect that shows this happening due to a merge with the
+> kvm-x86 tree in -next but I'm not sure how accurate that is:
 
-Move CPTR_EL2 to sanitised regs, apply the correct RES0 and RES1 masks
-depending on the VHE layout, and apply the masks in the
-vcpu_write_sys_reg fast path to ensure correct guest behaviour.
+I'm guessing it's spot on.  I suspect the issue is that the new testcase that came
+in via kvm-x86 commit 0a4c6ef2d632 ("KVM: selftests: Test KVM_PRE_FAULT_MEMORY
+against a full dirty ring") is colliding with comimt e0c6b1757f66 ("KVM: arm64:
+Initialise vCPU state before KVM_PRE_FAULT_MEMORY") from the KVM arm64 tree.
 
-Fixes: e19d533126ac ("KVM: arm64: nv: Add trap description for CPTR_EL2")
-Signed-off-by: Kajetan Puchalski <kajetan.puchalski@arm.com>
----
- arch/arm64/include/asm/kvm_host.h |  2 +-
- arch/arm64/kvm/config.c           | 20 ++++++++++++++++++++
- arch/arm64/kvm/nested.c           |  4 ++++
- arch/arm64/kvm/sys_regs.c         |  1 +
- 4 files changed, 26 insertions(+), 1 deletion(-)
+I think this will fix things?
 
-diff --git a/arch/arm64/include/asm/kvm_host.h b/arch/arm64/include/asm/kvm_host.h
-index 0614c3b3a40d..c7cab3f48149 100644
---- a/arch/arm64/include/asm/kvm_host.h
-+++ b/arch/arm64/include/asm/kvm_host.h
-@@ -599,7 +599,6 @@ enum vcpu_sysreg {
- 
- 	/* EL2 registers */
- 	ACTLR_EL2,	/* Auxiliary Control Register (EL2) */
--	CPTR_EL2,	/* Architectural Feature Trap Register (EL2) */
- 	HACR_EL2,	/* Hypervisor Auxiliary Control Register */
- 	TTBR0_EL2,	/* Translation Table Base Register 0 (EL2) */
- 	TTBR1_EL2,	/* Translation Table Base Register 1 (EL2) */
-@@ -626,6 +625,7 @@ enum vcpu_sysreg {
- 
- 	/* Anything from this can be RES0/RES1 sanitised */
- 	MARKER(__SANITISED_REG_START__),
-+	CPTR_EL2,	/* Architectural Feature Trap Register (EL2) */
- 	SCTLR_EL2,	/* System Control Register (EL2) */
- 	TCR_EL2,	/* Translation Control Register (EL2) */
- 	TCR2_EL2,	/* Extended Translation Control Register (EL2) */
-diff --git a/arch/arm64/kvm/config.c b/arch/arm64/kvm/config.c
-index 6f668148ccc1..a5b9060517f8 100644
---- a/arch/arm64/kvm/config.c
-+++ b/arch/arm64/kvm/config.c
-@@ -1820,6 +1820,26 @@ struct resx get_reg_fixed_bits(struct kvm *kvm, enum vcpu_sysreg reg)
- 	case ICH_HFGITR_EL2:
- 		resx = compute_reg_resx_bits(kvm, &ich_hfgitr_desc, 0, 0);
- 		break;
-+	case CPTR_EL2:
-+		if (kvm_has_feat(kvm, FEAT_E2H0)) {
-+			resx = (struct resx) {
-+				.res0 = CPTR_NVHE_EL2_RES0 | CPTR_EL2_TAM |
-+					CPTR_EL2_TTA,
-+				.res1 = CPTR_NVHE_EL2_RES1 | CPTR_EL2_TSM,
-+			};
-+			if (!kvm_has_feat(kvm, FEAT_SVE))
-+				resx.res1 |= CPTR_EL2_TZ;
-+		} else {
-+			resx = (struct resx) {
-+				.res0 = CPTR_VHE_EL2_RES0 | CPTR_EL2_TAM |
-+					CPACR_EL1_TTA | CPACR_EL1_SMEN,
-+			};
-+			if (!kvm_has_feat(kvm, FEAT_SVE))
-+				resx.res0 |= CPACR_EL1_ZEN;
-+			if (!kvm_has_feat(kvm, FEAT_S1POE))
-+				resx.res0 |= CPACR_EL1_E0POE;
-+		}
-+		break;
- 	default:
- 		WARN_ON_ONCE(1);
- 		resx = (typeof(resx)){};
-diff --git a/arch/arm64/kvm/nested.c b/arch/arm64/kvm/nested.c
-index 78d5b18dbd2d..ba1ac7fe011c 100644
---- a/arch/arm64/kvm/nested.c
-+++ b/arch/arm64/kvm/nested.c
-@@ -2135,6 +2135,10 @@ int kvm_init_nv_sysregs(struct kvm_vcpu *vcpu)
- 	resx = get_reg_fixed_bits(kvm, MDCR_EL2);
- 	set_sysreg_masks(kvm, MDCR_EL2, resx);
- 
-+	/* CPTR_EL2 */
-+	resx = get_reg_fixed_bits(kvm, CPTR_EL2);
-+	set_sysreg_masks(kvm, CPTR_EL2, resx);
+diff --git tools/testing/selftests/kvm/pre_fault_memory_test.c tools/testing/selftests/kvm/pre_fault_memory_test.c
+index 9588781fc540..1f4a7eedc916 100644
+--- tools/testing/selftests/kvm/pre_fault_memory_test.c
++++ tools/testing/selftests/kvm/pre_fault_memory_test.c
+@@ -312,6 +312,8 @@ static void test_pre_fault_dirty_ring(void)
+        vm = vm_create(1);
+        vm_enable_dirty_ring(vm, TEST_RING_SIZE);
+        vcpu = vm_vcpu_add(vm, 0, NULL);
++       kvm_arch_vm_finalize_vcpus(vm);
 +
- 	/* CNTHCTL_EL2 */
- 	resx.res0 = GENMASK(63, 20);
- 	resx.res1 = 0;
-diff --git a/arch/arm64/kvm/sys_regs.c b/arch/arm64/kvm/sys_regs.c
-index 5555e17a7710..910a4c0d6f00 100644
---- a/arch/arm64/kvm/sys_regs.c
-+++ b/arch/arm64/kvm/sys_regs.c
-@@ -394,6 +394,7 @@ void vcpu_write_sys_reg(struct kvm_vcpu *vcpu, u64 val, enum vcpu_sysreg reg)
- 			write_sysreg_el1(val, SYS_CNTKCTL);
- 			break;
- 		case CPTR_EL2:
-+			val = kvm_vcpu_apply_reg_masks(vcpu, CPTR_EL2, val);
- 			write_sysreg_el1(val, SYS_CPACR);
- 			break;
- 		default:
--- 
-2.56.1
+        gfns = vcpu_map_dirty_ring(vcpu);
 
+        /* A ring entry is a host page. */
