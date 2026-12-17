@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797486477;
-	b=IIlTfS6FHZKyobtjJzwMCS8eNfGkvYrsCiGHHxyhHTQlbkhdbqOxrKDjHBfRomDNijeC
-	 Qdn4C7kybGbNPyLwzb08KYKTLfwhn6Sr9QteBTAq3n32SCIIJ84sLG2LUAxwm0LeDSQxQ
-	 Nc2qRT5EhL0AscAD4nCut/ZAJWKRN8MdO5e77Vo47dYtPGb//DsC6Q5OMKhCGu+SiPDaW
-	 qFqPZ9Zn97WnB0Qge65x6vL3dXD8LhMHyu0eqLXD3Iwbq6L9TUcPNqj/3vO+KRVsbdCqT
-	 8gDIqCFMpLt3Y/MEg6npv6If1m0G425p9ZzlKTwbe0nDZCkUmUbXfDWcESkNadJU39w==
+	t=1797486479;
+	b=O6tuuy5mWgVXhp3hYIBrS5VHEv8B9U6YIwjvZMexWLWkk1HnBZKmo2SHh+uflWDThQsq
+	 cn2j1Pg47lBKcz78YSY2dD+mrJm/EPQRQXIsGvRLzunGWJ/irJU5g2HITRyaDVlwOf2cJ
+	 xSEgM2V5o5tdGvIQG7Sy7vbUD54JfpxsIHkR95XkKVmzhT9It86MIyx9h15he/Ztxmnji
+	 eBd5QkP/fxMH03BWfF2ppEpNWltzBJ2zNc99hcw9bUgHinel59ILraHk6KWrO5AA6wlha
+	 hXUiAxYBp19P1UWOTXox9bVdymVJmOW3jRdjBZ0LTKp28qzUepn30AfEij9cfxHot1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797486477;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797486479;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=0DsoP6m2I9aqdAYqJXOXlHkHu8r6JmelSLHs2KYf8Nw=;
-	b=IEYxhBryRX1R19f0OFZmO7l0xvssxxS+4/t7LjKZnQKMKx1bog54sYuUPC0rv5x0vnsr
-	 c1XKNxZTnksT/LFmHKTZc9yGzWeRVD4NQxRe833AXrItCEM6cPvdMj8RSG3Hqkhpy3UEh
-	 nCMzJSQii00Xjcc6Ee6VykeyUbl8WNQ2RvXVsMMDALDnqJSfo9/jJ8ZSt7WcklFsgbqjj
-	 a9dr36NNjg+MSWrD5oPYCxsdtdKJLQDex7mPNDZXDkOZmPstfb2Cedm9wAylW1GzSD306
-	 24bw29gEtwIFNAkN4k5x5v0s3xBrw+GjeiwyaDpVMdMTnYpdnVryFB9dF4IQwloMacg==
+	bh=9ZOUJ/Q67kavfsjkhvWRQnOpOBnHfSBpT7qNZMX50u4=;
+	b=Hbh4g+MratL10uwJomg7+8IoCc/KCVfKPJVIUWb9KEzd1/H7PTN/WqV4xr4apf2NJWv/
+	 pMyJM4YOxRnIqruXkApzAkSjBtOMW9diq8uPjJwx8r5yT5wgh0l+17ez9D7Ugq5j4GYdG
+	 Gif1EiKf48vRAQQJ/8BbGubi0AM+JwJdM8CqYAtGgeQjHGfFltctfV3JMCoL0aymZLrV7
+	 R7uHbAzU2+lHbMEtlK9uXUnkJqqEKqZWhgJ1Y5Tu5XMYWPe93S+6IdV+xizlytsLEhVuc
+	 Aq11sNH6MZqFzcCtK1WirDmH8F0gZ09Zso9JkGLP9pYYg2E1BbobKuSC1H6W3Tt4Zyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DTOrTvgv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ceWBZ878;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32308606A31D
-	for <kvmarm@lists.linux.dev>; Thu, 17 Dec 2026 05:47:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FDEF606A322
+	for <kvmarm@lists.linux.dev>; Thu, 17 Dec 2026 05:47:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DTOrTvgv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 16EA61F0156C;
-	Thu, 17 Dec 2026 05:47:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ceWBZ878
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 66DD81F01568;
+	Thu, 17 Dec 2026 05:47:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797486476;
-	bh=0DsoP6m2I9aqdAYqJXOXlHkHu8r6JmelSLHs2KYf8Nw=;
+	s=k20260515; t=1797486479;
+	bh=9ZOUJ/Q67kavfsjkhvWRQnOpOBnHfSBpT7qNZMX50u4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=DTOrTvgvDgdCvGIJ7Hx/3j+iEU58oMetjMJHdqSeZMSve1ev4wi0b15Ki5X+K6RGq
-	 C8jee5r9sXYREeBO4TPOCCcMsKcnw44lcFad2ZTdimr20PhrPrFuo0s3LTGQzs6MwI
-	 H2YzmiPakxfwhz5LRuX19SqmkU97qO45VnrTj3Ixusewo/nPPkpWLD6P8/84mbsy6p
-	 x8eRM2lRXXX8HXzC2s/4uyY3aM7VRLSQhrTjqNfLT30K3rvNLsy9uCQEcW2bBPUiwr
-	 H2Ok6qIDW6xukHlJl7nvqPQx+7d085jF8wjcITFSjb69yeGzUJ3ggrJoraFlIhWIyt
-	 QQNhN9MWiLe5g==
-Message-ID: <sashiko-outbox-274541@kernel.org>
+	b=ceWBZ878MYJG9Pn9cBU+3Pi5CiYtbiIxGl0LlqXnoPfULlf5wM+nS/C0tEOOAo0un
+	 8NKy0A2dWA50DloTMRXglEkbmqtTfvVnPLQVN2nKqlpNZk1lLxdBH9nQUFnA84mvnN
+	 W6WJPMEOVI7r+i1/wVLxGOQ1827hovHrHI/mXZof+QuBxVWNuLZANQ2IERd6EfYH3x
+	 qySyHkhHsnooNvWTx/hvuGFKc618pfhDlGrzHUaHzgHguI7x/2atcrtbndceNFHZJ/
+	 0fI6Sxcipd9CDWYDvehp0642VB2se8Jt1RgvcEfise6retqwEsDvlfnHrmjeEdWGje
+	 96782MqE67H8w==
+Message-ID: <sashiko-outbox-274546@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v12 15/37] virt: tdx-guest: Allocate quote buffer with
- alloc_cc_shared
+Subject: Re: [PATCH v12 20/37] irqchip/gic-v3-its: Allocate shared tables
+ using CoCo shared memory allocator
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?QW5lZXNoIEt1bWFyIEsuViAoQXJtKQ==?= <aneesh.kumar@kernel.org>
 Cc: "Andrew Morton" <akpm@linux-foundation.org>, "Catalin Marinas" <catalin.marinas@arm.com>,
@@ -63,9 +63,9 @@ Cc: "Andrew Morton" <akpm@linux-foundation.org>, "Catalin Marinas" <catalin.mari
  Zijlstra" <peterz@infradead.org>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Gerald
  Schaefer" <gerald.schaefer@linux.ibm.com>, "Vasily Gorbik" <gor@linux.ibm.com>, x86@kernel.org, dri-devel@lists.freedesktop.org, linux-mm@kvack.org, kvmarm@lists.linux.dev, "Oliver
  Upton" <oupton@kernel.org>, media-ci@linuxtv.org
-In-Reply-To: <20261216053807.127524-16-aneesh.kumar@kernel.org>
+In-Reply-To: <20261216053807.127524-21-aneesh.kumar@kernel.org>
 References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
- <20261216053807.127524-16-aneesh.kumar@kernel.org>
+ <20261216053807.127524-21-aneesh.kumar@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvmarm@lists.linux.dev
@@ -77,63 +77,186 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 05:47:54 +0000
+Date: Thu, 17 Dec 2026 05:47:56 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] virt: tdx-guest: power-of-two over-allocation in
-  alloc_quote_buf()
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] irqchip/gic-v3-its: sleepable alloc_cc_shared_node() called in
+  atomic context
+- [Medium] irqchip/gic-v3-its: LPI kexec reservation omits
+  granule-rounded shared size
+- [Low] irqchip/gic-v3-its: itt_alloc_pool() bypasses pool at PAGE_SIZE,
+  not granule
 --
 
-commit 1f7f2500e937a19e08261db6a1442414f4f8f82a
+commit 1012cf8981d70c8c8934fc6d7fba5fb64891d8ac
 Author: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
 
-virt: tdx-guest: Allocate quote buffer with alloc_cc_shared
+irqchip/gic-v3-its: Allocate shared tables using CoCo shared memory allocat=
+or
 
-This commit replaces alloc_pages_exact()/free_pages_exact() and manual
-set_memory_decrypted()/set_memory_encrypted() calls for the TDX guest quote
-buffer with alloc_cc_shared() and free_cc_shared().
+This commit switches GICv3 ITS table and command queue allocations from
+alloc_pages_node() and set_memory_decrypted() to alloc_cc_shared_node()
+and free_cc_shared(), and adds the granule-rounded allocation size to
+itt_pool.
 
-> diff --git a/drivers/virt/coco/tdx-guest/tdx-guest.c b/drivers/virt/coco/=
-tdx-guest/tdx-guest.c
-> index 11d741da3b35f..a7c1cf71f7a6a 100644
-> --- a/drivers/virt/coco/tdx-guest/tdx-guest.c
-> +++ b/drivers/virt/coco/tdx-guest/tdx-guest.c
+> diff --git a/drivers/irqchip/irq-gic-v3-its.c b/drivers/irqchip/irq-gic-v=
+3-its.c
+> index ada5c30af41ea..cc64384109def 100644
+> --- a/drivers/irqchip/irq-gic-v3-its.c
+> +++ b/drivers/irqchip/irq-gic-v3-its.c
 
 [ ... ]
 
->  static struct tdx_quote_buf *alloc_quote_buf(void)
+> @@ -213,47 +212,18 @@ static DEFINE_IDA(its_vpeid_ida);
+> =20
+>  static gfp_t gfp_flags_quirk;
+> =20
+> -static struct page *its_alloc_pages_node(int node, gfp_t gfp,
+> -					 unsigned int order)
+> +static void *its_alloc_node(int node, gfp_t gfp, unsigned int order)
 >  {
-> -	size_t alloc_size =3D PAGE_ALIGN(get_quote_buf_size());
-> -	struct tdx_quote_buf *buf;
-> -	unsigned int count;
+> -	struct page *page;
+> -	int ret =3D 0;
 > -
-> -	count =3D alloc_size >> PAGE_SHIFT;
+>  	if (node =3D=3D NUMA_NO_NODE)
+>  		node =3D numa_mem_id();
+> =20
+> -	page =3D alloc_pages_node(node, gfp | gfp_flags_quirk, order);
 > -
-> -	buf =3D alloc_pages_exact(alloc_size, GFP_KERNEL | __GFP_ZERO);
-> -	if (!buf)
+> -	if (!page)
 > -		return NULL;
 > -
-> -	if (set_memory_decrypted((unsigned long)buf, count))
+> -	ret =3D set_memory_decrypted((unsigned long)page_address(page),
+> -				   1 << order);
+> -	/*
+> -	 * If set_memory_decrypted() fails then we don't know what state the
+> -	 * page is in, so we can't free it. Instead we leak it.
+> -	 * set_memory_decrypted() will already have WARNed.
+> -	 */
+> -	if (ret)
 > -		return NULL;
 > -
-> -	return buf;
-> +	return alloc_cc_shared(GFP_KERNEL, get_quote_buf_size());
+> -	return page;
+> -}
+> -
+> -static struct page *its_alloc_pages(gfp_t gfp, unsigned int order)
+> -{
+> -	return its_alloc_pages_node(NUMA_NO_NODE, gfp, order);
+> +	return alloc_cc_shared_node(node, gfp | gfp_flags_quirk,
+> +				    PAGE_SIZE << order);
 >  }
 
+[Severity: High]
+Can its_alloc_node() be called from atomic context here?
+
+alloc_cc_shared_node() unconditionally calls might_sleep(), but
+allocate_vpe_l1_table() invokes its_alloc(GFP_ATOMIC | __GFP_ZERO, ...)
+from the CPUHP_AP_IRQ_GIC_STARTING callback with interrupts disabled:
+
+  gic_starting_cpu() -> its_cpu_init() -> its_cpu_init_lpis() ->
+    allocate_vpe_l1_table()
+
+On GICv4.1 systems where a secondary CPU cannot inherit a VPE L1 table,
+this hits a sleeping-in-atomic-context splat under
+CONFIG_DEBUG_ATOMIC_SLEEP even on non-CoCo hosts, and can sleep in
+cc_make_shared() when CC_ATTR_MEM_ENCRYPT is active.
+
+its_setup_lpi_prop_table() and allocate_lpi_tables() also pass GFP_NOWAIT
+into alloc_cc_shared_node().
+
+[ ... ]
+
+> @@ -261,24 +231,27 @@ static struct gen_pool *itt_pool;
+>  static void *itt_alloc_pool(int node, int size)
+>  {
+>  	unsigned long addr;
+> -	struct page *page;
+> +	void *table_base;
+> =20
+> -	if (size >=3D PAGE_SIZE) {
+> -		page =3D its_alloc_pages_node(node, GFP_KERNEL | __GFP_ZERO, get_order=
+(size));
+> -
+> -		return page ? page_address(page) : NULL;
+> -	}
+> +	if (size >=3D PAGE_SIZE)
+> +		return its_alloc_node(node, GFP_KERNEL | __GFP_ZERO, get_order(size));
+> =20
+>  	do {
+>  		addr =3D gen_pool_alloc(itt_pool, size);
+>  		if (addr)
+>  			break;
+> =20
+> -		page =3D its_alloc_pages_node(node, GFP_KERNEL | __GFP_ZERO, 0);
+> -		if (!page)
+> +		table_base =3D its_alloc_node(node, GFP_KERNEL | __GFP_ZERO, 0);
+> +		if (!table_base)
+>  			break;
+> =20
+> -		gen_pool_add(itt_pool, (unsigned long)page_address(page), PAGE_SIZE, n=
+ode);
+> +		/*
+> +		 * Sharing-granule rounding may allocate more than PAGE_SIZE.
+> +		 * Add the entire shared allocation to the pool so the extra
+> +		 * space can be used for other ITTs.
+> +		 */
+> +		gen_pool_add(itt_pool, (unsigned long)table_base,
+> +			     cc_shared_alloc_size(table_base), node);
+>  	} while (!addr);
+> =20
+>  	return (void *)addr;
+> @@ -290,7 +263,7 @@ static void itt_free_pool(void *addr, int size)
+>  		return;
+> =20
+>  	if (size >=3D PAGE_SIZE) {
+> -		its_free_pages(addr, get_order(size));
+> +		free_cc_shared(addr);
+>  		return;
+>  	}
+
 [Severity: Low]
-Can switching from alloc_pages_exact() to alloc_cc_shared() permanently pin
-nearly twice as much shared memory for the quote buffer?
+Should itt_alloc_pool() and itt_free_pool() compare size against
+cc_shared_granule_size() instead of PAGE_SIZE?
 
-When tdx_get_max_quote_size() reports a power-of-two size such as 128 KiB,
-get_quote_buf_size() adds the 24-byte struct tdx_quote_buf header, pushing
-the request just past a power-of-two boundary.
+When the sharing granule is larger than PAGE_SIZE, any device with an ITT
+size between PAGE_SIZE and cc_shared_granule_size() bypasses itt_pool and
+takes a full-granule shared allocation and transition of its own instead
+of suballocating from the shared chunks already in the pool.
 
-Unlike alloc_pages_exact(), alloc_cc_shared() rounds up to a compound order
-and retains the unused tail pages until module unload.  That converts and
-pins 256 KiB instead of 132 KiB, even though tdx_report_new_locked() only
-passes PAGE_ALIGN(quote_buf_size) to tdx_hcall_get_quote().
+[ ... ]
+
+> @@ -2270,21 +2243,20 @@ static void gic_reset_prop_table(void *va)
+> =20
+>  static struct page *its_allocate_prop_table(gfp_t gfp_flags)
+>  {
+> -	struct page *prop_page;
+> +	void *addr;
+> =20
+> -	prop_page =3D its_alloc_pages(gfp_flags,
+> -				    get_order(LPI_PROPBASE_SZ));
+> -	if (!prop_page)
+> +	addr =3D its_alloc(gfp_flags, get_order(LPI_PROPBASE_SZ));
+> +	if (!addr)
+>  		return NULL;
+> =20
+> -	gic_reset_prop_table(page_address(prop_page));
+> +	gic_reset_prop_table(addr);
+> =20
+> -	return prop_page;
+> +	return virt_to_page(addr);
+>  }
+
+[Severity: Medium]
+Should its_setup_lpi_prop_table() and its_cpu_memreserve_lpi() pass
+cc_shared_alloc_size() to gic_reserve_range() instead of LPI_PROPBASE_SZ
+and LPI_PENDBASE_SZ?
+
+alloc_cc_shared_node() rounds up and shares a full sharing granule, which
+can exceed the 64 KiB LPI table sizes.  Across kexec in an EFI CoCo guest,
+the unreserved tail pages of those granules can be handed out as normal
+private RAM while the granule remains shared with the untrusted host.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216053807.1275=
-24-1-aneesh.kumar@kernel.org?part=3D15
+24-1-aneesh.kumar@kernel.org?part=3D20
