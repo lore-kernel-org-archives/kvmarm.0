@@ -1,92 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.139.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797485792;
-	b=RoTmATA8ZmwO0rGRAv/pxbyiPB9LCc8RrxgCppGyqGTpGGDwp+AXnyyRtsMdUzQzjuz0
-	 F5/oJGPkEv2cXaBivxrEgN9GCGmoxqsSfWaS41APb//77VhkvVlkloiWQFMfusTaMg4o4
-	 3GoeHj0LnJ804yGsFms8IEG6Ctm4ttOpF66HTEK76vsxc/xmkkCeh3SAvB1XlGOuA5dIu
-	 /orbXyYuOpWvuVgsCiQvLJXtZRIsBmHR0V9zcj4GpVBUGMPsBHCZHeew19rCTmt6KZl5X
-	 XIJ0k3ug+1K97Y6josx1TTdstnsooed+uEtg3NUYeoF2qdRM2G2+iDLW5LM4kp41pyw==
+	t=1797486466;
+	b=u7vL6XQoLf9O999HTJL1qcqOJGIPjWWUDZwfqLB5FogJuTJqbnxrQRyWQxSDLbrdWaOK
+	 I64InOL1cigKRWWy/+WTE3XKa0VxTucfbfb9ayzIY+UCGtgaX+rnygBd0pQ8nu7nae+Pv
+	 suNcLmqE5re6mj5+V/V7p4GlK5evqSgOz8S8yVPifSiTgQhKG4u7UxiKl5PVugt+J18Ga
+	 5rHjZIcs/pk4vHRlBMOyiABlufy5e+uhWh1bgsWC7kXPMKEdn83lvHMCsEMIeGv1HQowv
+	 zm7NjRrT+r2Rs3Y1uVZastOgk1eSOKcv3qscV1KM0RqhP3b6hLu54dzCGmiLoahLlaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797485792;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:Received:Received:Received:Date:
-	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=7b4oDNfhGnogR/JSM9B2VPOdjKrPLZ2mwMJOsyTRXhA=;
-	b=TvEBlYmLeA5vG7X8cXllbFPdEYCuvQ7lsJA5S65lXLdI+585ZUq+PHggal1vFtLV0J7P
-	 r5zkI1Mm7wuinOejN9SkvOP8ECw6bxOZpZY1rtyDpW99opCRPdwmzEhaFgsR024O7+Ftk
-	 SJ+5i939qaw5ToRxXHrzgkN/VFEzpxRhEdYmgF6b4XWm6PAN2kdWFYyaWss/W0Y0cIvli
-	 UyOIvZja15guPUrK5ff0Lv+4TjdPLBCwpinRwfM82VK779H9iXT58fI4zQJaU8llDDIgJ
-	 RdYnDcDgeIEkvbgREZLcI1wU9kY5s+qcU9EYsaoheMlwI6o2B3qUd7z2piGUZvk+8vg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797486466;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=U/+7LSOUlZ8u9i72wfMwbdUhzUmlnrscf0UcLhrQEyA=;
+	b=e0+MvQllr1jP2BHFvgMZBn+jTmcuzUwaNn5kJpiXp7d7V0kV1Oy7lhyuLaaiTYvBkI/9
+	 vfMO2QDqmC8hm/zwjSDfPShmCZeVVQuL9omZSVeM4zTLDeVVB+m/IzSmVFjGWo40yAhGW
+	 X9exYa+4sacGUMUcAz6Shx9mMWOqRflYgtskMbhUkRA97h1pOvjO3il69HYYNDPZJnzn0
+	 9XhZvFKjuZhBzYW8a/fEWuw0GQvd8GYy0ojGF+HJqXeHi6i7rqdHMgeKZQKGbjvFjKQyZ
+	 8w19ww80TutLDew7k5c9H2T2BXCoAjuF6soAVQ4RnkDl7gQtRraXbhxrZSvybLOkCtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fujitsu.com;
-	spf=pass smtp.mailfrom=fujitsu.com;
-	dkim=pass header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=eqA5xLXn;
-	arc=none smtp.remote-ip=68.232.139.139
-Received: from esa6.hc1455-7.c3s2.iphmx.com (esa6.hc1455-7.c3s2.iphmx.com [68.232.139.139])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L7ZIjDOR;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 675DB606A32A;
-	Thu, 17 Dec 2026 05:36:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 675DB606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=fujitsu.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fujitsu.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A29F0606A32F
+	for <kvmarm@lists.linux.dev>; Thu, 17 Dec 2026 05:47:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=eqA5xLXn
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
-  d=fujitsu.com; i=@fujitsu.com; q=dns/txt; s=fj2;
-  t=1797485791; x=1829021791;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=1GXZw8pv1WMUzuHOD3Nr0ZifGIaFYGwq0PPIAKwwJOU=;
-  b=eqA5xLXn78thW3+1N8085p26pvCZIy1qXQY/tQqon0B9dCwqP8VZHdvm
-   6P3sE/PXVOcSbU7k+kaZ2WwJNOI9ekc+TucCR3bCspFFjM2VLve+CAxom
-   T6CYPgxPahvoF3qI844n2jZXG4rzUziqKpFwRusElls97xEW3egrcz0c5
-   cIFhiY7Jo22StHxM2NOVmdwrcW1ihFK0EYRR1m1H2czcUo59CevwKg/62
-   BZ6UmtpIa3RePxuq2oxm/JzWbUFCmJ/4lZ6wuw0mIFssVMBfi7YH+vztS
-   CL6j8O4pFFQrPdMryA8L0BkvjFv5M0hGa8xidcQZJSDV7cwb3WZ90W2q9
-   Q==;
-X-CSE-ConnectionGUID: w2QcZy5kQDK0jH2Jpbbsyg==
-X-CSE-MsgGUID: 5sGyVyJ7SzikwRQWMZldEQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="269947432"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794841200"; 
-   d="scan'208";a="269947432"
-Received: from gmgwnl01.global.fujitsu.com ([52.143.17.124])
-  by esa6.hc1455-7.c3s2.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 14:36:24 +0900
-Received: from az2nlsmgm4.fujitsu.com (unknown [10.150.26.204])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by gmgwnl01.global.fujitsu.com (Postfix) with ESMTPS id 6693010000ED;
-	Thu, 17 Dec 2026 05:36:24 +0000 (UTC)
-Received: from az2nlsmom1.o.css.fujitsu.com (unknown [10.150.26.198])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by az2nlsmgm4.fujitsu.com (Postfix) with ESMTPS id 241C9100594B;
-	Thu, 17 Dec 2026 05:36:24 +0000 (UTC)
-Received: from FCCLS0092175.localdomain (unknown [10.8.239.116])
-	by az2nlsmom1.o.css.fujitsu.com (Postfix) with SMTP id C6E92826C99;
-	Thu, 17 Dec 2026 05:36:15 +0000 (UTC)
-Date: Thu, 17 Dec 2026 14:36:10 +0900
-From: Kohei Enju <enju.kohei@fujitsu.com>
-To: Steven Price <steven.price@arm.com>
-Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev, 
-	Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>, Will Deacon <will@kernel.org>, 
-	James Morse <james.morse@arm.com>, Oliver Upton <oliver.upton@linux.dev>, 
-	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, Joey Gouly <joey.gouly@arm.com>, 
-	Alexandru Elisei <alexandru.elisei@arm.com>, Christoffer Dall <christoffer.dall@arm.com>, 
-	Fuad Tabba <tabba@google.com>, linux-coco@lists.linux.dev, 
-	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>, Gavin Shan <gshan@redhat.com>, 
-	Shanker Donthineni <sdonthineni@nvidia.com>, Alper Gun <alpergun@google.com>, 
-	"Aneesh Kumar K . V" <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>, 
-	Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com, Lorenzo Pieralisi <lpieralisi@kernel.org>
-Subject: Re: [PATCH v8 01/12] KVM: arm64: Reject stage-2 access flag faults
- for protected VMs
-Message-ID: <ayN0tPPxHtYEQ9Zm@FCCLS0092175.localdomain>
-References: <20261216161749.161009-1-steven.price@arm.com>
- <20261216161749.161009-2-steven.price@arm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L7ZIjDOR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8CB021F01568;
+	Thu, 17 Dec 2026 05:47:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797486466;
+	bh=U/+7LSOUlZ8u9i72wfMwbdUhzUmlnrscf0UcLhrQEyA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=L7ZIjDORocl2V6P0G+DGMUAx9Qei/cdahhJ6XPSkWykcjxi66bSMcnr6Fn4p6M9Q5
+	 NH6zAHP2G2zEuzwCZ+i6TzZqRfaA+1Kop0DV+spUylYlJDZ3kOo6qxONjvahBRdmlM
+	 FIPRJItBFBWSuWIBCv7TBTTFp+mK7Jn6InQbTLXO3xHOouAj4jryJk8cpqGWyS8DKz
+	 6yXAtu4mzragHMFl+SJf58J2lgTJWSri/HMnjlJe5Xt+5qGHQqk4UBORqMCW0Rgt6c
+	 Gty34AgU94G+Vyn0IhbDpsummZ0Bsncvz7yvPb3VwbUDwSLdnf4sdBuQPdGnEO3R2T
+	 4CnDMIvR5G+dw==
+Message-ID: <sashiko-outbox-274528@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v12 02/37] mm: Add an allocator for CoCo shared memory
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?QW5lZXNoIEt1bWFyIEsuViAoQXJtKQ==?= <aneesh.kumar@kernel.org>
+Cc: "Andrew Morton" <akpm@linux-foundation.org>, "Catalin Marinas" <catalin.marinas@arm.com>,
+ =?utf-8?b?Q2hyaXN0aWFuIEvDtm5pZw==?= <christian.koenig@amd.com>, "Jason
+ Gunthorpe" <jgg@ziepe.ca>, "Joerg Roedel" <joro@8bytes.org>, "Marc Zyngier" <maz@kernel.org>, "Marek
+ Szyprowski" <m.szyprowski@samsung.com>, "Robin Murphy" <robin.murphy@arm.com>, "Steven
+ Price" <steven.price@arm.com>, "Sumit Semwal" <sumit.semwal@linaro.org>, "Suzuki
+ K Poulose" <suzuki.poulose@arm.com>, "Will Deacon" <will@kernel.org>, "T.J.
+ Mercier" <tjmercier@google.com>, "Madhavan Srinivasan" <maddy@linux.ibm.com>, "Heiko
+ Carstens" <hca@linux.ibm.com>, "Christian Borntraeger" <borntraeger@linux.ibm.com>, "Sven
+ Schnelle" <svens@linux.ibm.com>, "Dave Hansen" <dave.hansen@linux.intel.com>, "Kiryl
+ Shutsemau" <kas@kernel.org>, "Rick Edgecombe" <rick.p.edgecombe@intel.com>, "Paolo
+ Bonzini" <pbonzini@redhat.com>, "Thomas Gleixner" <tglx@kernel.org>, "Ingo
+ Molnar" <mingo@redhat.com>, "Borislav Petkov" <bp@alien8.de>, "Haiyang
+ Zhang" <haiyangz@microsoft.com>, "Wei Liu" <wei.liu@kernel.org>, "Dexuan
+ Cui" <decui@microsoft.com>, "Andy Lutomirski" <luto@kernel.org>, "Peter
+ Zijlstra" <peterz@infradead.org>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Gerald
+ Schaefer" <gerald.schaefer@linux.ibm.com>, "Vasily Gorbik" <gor@linux.ibm.com>, x86@kernel.org, dri-devel@lists.freedesktop.org, linux-mm@kvack.org, kvmarm@lists.linux.dev, "Oliver
+ Upton" <oupton@kernel.org>, media-ci@linuxtv.org
+In-Reply-To: <20261216053807.127524-3-aneesh.kumar@kernel.org>
+References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
+ <20261216053807.127524-3-aneesh.kumar@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -96,45 +76,133 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261216161749.161009-2-steven.price@arm.com>
+Date: Thu, 17 Dec 2026 05:47:44 +0000
 
-On 12/16 16:17, Steven Price wrote:
-> Protected VMs do not use stage-2 access flags. Reject an unexpected
-> access flag fault before calling handle_access_fault(), which cannot
-> make the mapping young for pKVM and would otherwise report the fault as
-> handled.
-> 
-> This applies to both pKVM and CCA realms, so establish the common
-> behavior before introducing realm stage-2 MMU operations.
-> 
-> Signed-off-by: Steven Price <steven.price@arm.com>
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [Medium] mm: KASAN-tagged addr in cc_make_shared() leaks memory on
+  arm64 CCA
+- [Medium] mm: alloc_cc_shared_node() ignores caller GFP_NOFS/NOIO in
+  cc_make_shared()
+- [Low] mm: commit message contradicts unconditional zeroing in
+  alloc_cc_shared_node()
+- [Low] mm: alloc_cc_shared() lacks _noprof and alloc_hooks() profiling
+  wrappers
+- [Low] mm: cc_make_shared() and cc_make_private() lack might_sleep()
+  and docs
+--
 
-Reviewed-by: Kohei Enju <enju.kohei@fujitsu.com>
+commit fa162e3ec344b9f2fec27da0a7b7cd1ef50df107
+Author: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
 
-> ---
-> New patch for v8
-> ---
->  arch/arm64/kvm/mmu.c | 5 +++++
->  1 file changed, 5 insertions(+)
-> 
-> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
-> index 1db10d8d6db7..0607ee9dc5d2 100644
-> --- a/arch/arm64/kvm/mmu.c
-> +++ b/arch/arm64/kvm/mmu.c
-> @@ -2562,6 +2562,11 @@ int kvm_handle_guest_abort(struct kvm_vcpu *vcpu)
->  	VM_BUG_ON(ipa >= kvm_phys_size(mmu));
->  
->  	if (esr_fsc_is_access_flag_fault(esr)) {
-> +		/* Protected VMs have no stage-2 access flags. */
-> +		if (WARN_ON_ONCE(kvm_vm_is_protected(kvm))) {
-> +			ret = -EFAULT;
-> +			goto out_unlock;
-> +		}
->  		handle_access_fault(vcpu, fault_ipa);
->  		ret = 1;
->  		goto out_unlock;
-> -- 
-> 2.43.0
-> 
+mm: Add an allocator for CoCo shared memory
+
+This commit adds alloc_cc_shared(), alloc_cc_shared_node(),
+free_cc_shared(), and supporting granule and transition helpers in
+mm/cc_shared.c for allocating physically contiguous CoCo shared memory.
+
+> support. Preserve task NUMA policy for NUMA_NO_NODE. Defer requested
+> zeroing until after the transition, which may modify memory contents.
+
+[Severity: Low]
+Does this description match the implementation?  alloc_cc_shared_node()
+strips __GFP_ZERO and unconditionally zeroes the allocation with memset(),
+matching its kernel-doc ("The entire allocation is shared and zeroed.")
+even when __GFP_ZERO was not passed.
+
+> diff --git a/mm/cc_shared.c b/mm/cc_shared.c
+> new file mode 100644
+> index 0000000000000..e60e2269adb61
+> --- /dev/null
+> +++ b/mm/cc_shared.c
+
+[ ... ]
+
+> +int cc_make_shared(void *addr, size_t size)
+> +{
+> +	int ret =3D cc_validate_transition(addr, size);
+> +
+> +	if (ret)
+> +		return ret;
+> +
+> +	return set_memory_decrypted((unsigned long)addr, size >> PAGE_SHIFT);
+> +}
+
+[Severity: Medium]
+Does passing a KASAN-tagged addr to set_memory_decrypted() and
+set_memory_encrypted() fail and leak memory on arm64 CCA Realm guests?
+
+Under CONFIG_KASAN_SW_TAGS or CONFIG_KASAN_HW_TAGS, page_address(page)
+returns a linear-map pointer with a non-0xff top-byte tag.  On arm64,
+cc_validate_transition() succeeds because virt_addr_valid() and
+virt_to_page() strip the tag, but __set_memory_enc_dec() checks
+__is_lm_address(addr) without stripping it and returns -EINVAL.
+alloc_cc_shared_node() and free_cc_shared() then permanently leak the
+compound allocation.
+
+Under CONFIG_KASAN_HW_TAGS, hardware MTE tags written during alloc_pages()
+are also not preserved across a destructive private-to-shared transition,
+risking tag check faults on subsequent accesses.  Passing
+(unsigned long)kasan_reset_tag(addr) in cc_make_shared() and
+cc_make_private(), and accounting for MTE tags under CONFIG_KASAN_HW_TAGS,
+would avoid both issues.
+
+> +
+> +int cc_make_private(void *addr, size_t size)
+> +{
+> +	int ret =3D cc_validate_transition(addr, size);
+> +
+> +	if (ret)
+> +		return ret;
+> +
+> +	return set_memory_encrypted((unsigned long)addr, size >> PAGE_SHIFT);
+> +}
+
+[Severity: Low]
+As reported by Catalin Marinas on RFC v7 [1], should cc_make_shared() and
+cc_make_private() call might_sleep() and document their sleepable context
+requirement?
+
+Both call set_memory_decrypted() or set_memory_encrypted(), which take
+mutexes and allocate page tables on CoCo platforms (such as
+vmap_purge_lock on x86 and pgtable_split_lock on arm64).  Unlike
+alloc_cc_shared_node() and free_cc_shared(), neither helper has a
+might_sleep() check, so atomic-context misuse would go undetected under
+CONFIG_DEBUG_ATOMIC_SLEEP on non-CoCo hosts.
+
+[ ... ]
+
+> +	if (nid =3D=3D NUMA_NO_NODE)
+> +		page =3D alloc_pages(gfp, order);
+> +	else
+> +		page =3D alloc_pages_node(nid, gfp, order);
+
+[Severity: Low]
+Should alloc_cc_shared_node() and alloc_cc_shared() use _noprof variants
+wrapped with alloc_hooks() in include/linux/cc_shared.h?
+
+Calling alloc_pages() and alloc_pages_node() directly attributes all CoCo
+shared allocations in /proc/allocinfo to mm/cc_shared.c rather than the
+calling driver or subsystem when CONFIG_MEM_ALLOC_PROFILING is enabled.
+
+[ ... ]
+
+> +	if (encrypted && cc_make_shared(addr, size)) {
+
+[Severity: Medium]
+Can cc_make_shared() perform GFP_KERNEL reclaim even when the caller
+passed GFP_NOIO, GFP_NOFS, or a non-reclaiming gfp mask?
+
+set_memory_decrypted() can split large direct-map mappings with hardcoded
+GFP_PGTABLE_KERNEL (for example in x86 split_large_page() and arm64
+split_kernel_leaf_mapping_locked()).  Callers such as DMA pool allocations
+with GFP_NOIO or DRM TTM with GFP_NOFS can then recurse into block-I/O or
+filesystem reclaim while holding locks.  Wrapping cc_make_shared() with
+memalloc_apply_gfp_scope(gfp) and memalloc_restore_scope(), as in
+__pcpu_map_pages(), would preserve the caller's reclaim constraints.
+
+[1] https://lore.kernel.org/r/arOlmBBWdZTi8Xre@arm.com
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216053807.1275=
+24-1-aneesh.kumar@kernel.org?part=3D2
