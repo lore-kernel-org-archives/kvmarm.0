@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797486468;
-	b=Jwwt/x+RZpa+rjJlbLVLRPJLcAjQ9ReBTsco2lzx1+kSuVIwRxct/XDXtsO4uuuI0JaQ
-	 9NsW+FHqNuMerYzwGrjH7+0SHSYush0n6QnvvDZlBVNs+10wq/DhhSc8gjNEGgigvDBOW
-	 36ErAbExNVP7QfyePp5+khjAOzwjsSJyhex/HOaT2pNv00vYI8M6grvDVPNnICj/heekO
-	 NLlF0Ox3VHldlYq7yyURgtSwin87QyUb31C3L5zw5OZjyq/EpMvBndiEeVWmYmtWJdlzJ
-	 Qu8D00s0AkTVb0qgKprcNHF8ZJcPHe5Q6pKoPkD/Wo64ySqiXBTngZXhoiDRG+jcJ1w==
+	t=1797486471;
+	b=q1Y0nPESPh8lUERrL+Od56HZIHAeBJsIBTITP4ZFQaSN1+W03Efr1f6vgaaoqSkGlTFs
+	 pvEWtXn7hL5yUqNm3LRssHp0DwU1kiezh0jaZDM5VimmjrnXoQ3Y8g5kE2zJlNIVGUXaE
+	 JsRAqW7i0MYRsmyxAYMB0PBBIDdGsNK0oIj0G1bTh1RXmQhbB1otG/NjUDzMv8aw1E4mq
+	 uDA2HkqTw1soSkH1d0fxFKmulDeT6SfcGdaUVT/JZbawftWlPLmMCuSFzG5/vuKm7VyFw
+	 mB9t7X4AEYfqudqukoPSs75mqCgx/9sQEQyN3AzJFczlICmJMxFVwpa2WjC9cSLZ/CA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797486468;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797486471;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=NYZ5vW3goZo8y1MkAolq2Ssg6CmkO2dmYHfzPftfwCo=;
-	b=1Zhychqjkeqs8fnBZNiaavEjsSobYdBswoQzFtIEV86cSdCC6J9C4+ou0yKNH17GvOfB
-	 0XB3csXKLpkOe58zWrj+kDkE1IGgm+is3mIHbr53S0XYE4Ve04LCM4K730RekhINxRqjd
-	 K2lCumKQHXm2YUzw/7av6oGj7HMHhUuaW+PwY+xTaSbI3Vz20oeyXfT04dErYvUpAYApP
-	 WcemZkNUF5oetZf+lVJrK/gIePqjw0khjrl9SRxGGgeEbZsFcvA1YoVSn/K9pc9f/D7P8
-	 Bz8d87uPJrA/kBPxxRSqL1R+Es9kALSHLZhsvwWgzroU8PsSBwKrHtWpTbK0hmyPZ5A==
+	bh=oNaI+SuETvGkGa8VGu6LvdW9FKIaQewLpIuh6JO6G0A=;
+	b=NFB0aWMB+CDhPnQwiGh//2wfBYUoxI3w174uKnMv81yIVVH/nzi4AnU3cAo5oC33Bip2
+	 i2WasNWUxHOQIkTPY0rr2WIKi990hT3drXTRBVaduDQZZjZEX9gIhulvYR7HeAmslh/98
+	 i4FbRrNOekg/tuHtGk3aGi0JWG48R5L5zAPcQwkuUeHLH3utJ3hCkpeGOPBMfG3b+kI5s
+	 aCm9HrvzYoDj+zgtplLDj6ONc15GjO8MwxLCOIdDHr0NXqFgROmOIRVzqbhcvsZR0+fC1
+	 QybfoUKCm+1I8JCsGuKlE+NHlYMsx53CZ6IElsCNYzUkwebL0o8w8w2qhY8e5uL7WnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IvWfH+cp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ROEaDOFQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A734F606A320
-	for <kvmarm@lists.linux.dev>; Thu, 17 Dec 2026 05:47:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19D5E606A320
+	for <kvmarm@lists.linux.dev>; Thu, 17 Dec 2026 05:47:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IvWfH+cp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C4C51F0156F;
-	Thu, 17 Dec 2026 05:47:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ROEaDOFQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A23D01F01568;
+	Thu, 17 Dec 2026 05:47:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797486468;
-	bh=NYZ5vW3goZo8y1MkAolq2Ssg6CmkO2dmYHfzPftfwCo=;
+	s=k20260515; t=1797486470;
+	bh=oNaI+SuETvGkGa8VGu6LvdW9FKIaQewLpIuh6JO6G0A=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=IvWfH+cppK9slZ4cejarAMKAiPuaOsCW715apu6CqSnd07e7zOZ05oCV6X3VheT+4
-	 uhqvwV+95mjx/IxaPK4H73Qm7BCd0hAxZhQwncT3zTQZfVJaZOrKHWIfoHWO2xZEFs
-	 AbEsi22i6VTZ7EJZ4WO0iogp0MEhGdkVN4+7388sE4sqbCnAfpuZGJSBknSMIumuN/
-	 4jXlQxZw2jfKtCia5VwLgY+1ahml8NCBBdbRJtldLLqpw8QAtpTSwO7spfgQWf/szg
-	 bZ822sPnv3CYs1WY7YNLYCqHWLOigssyLmoLlM91ESdIq+qQL4iExzuc2PUg9imY8G
-	 SIRVfXB2Jog1Q==
-Message-ID: <sashiko-outbox-274535@kernel.org>
+	b=ROEaDOFQiXKpACUHeJa7oXYLdqD1jUCvrhcwFD8knOmOgybgm5xULfAyemzChtEKD
+	 AXm3PWcJuoB8Wea82zPVDzr+Zk1WJeCYBoVK+ajiIg/WDvAA6q3VwAsSIzLqGJHbJI
+	 Ny8UEQbRQQeZSXFQKiax/myB9QSgSABFUh5ipEvURfNhxjxhXIeE/+YCKFLQ2sBRPX
+	 k16b7Lklwpr2AFvNE4lFQsBUDwt6IwND6Cc6zJAU0XbBrLMwgc0qqryXm4sWqEVyjH
+	 Tk0wLpEhTscYvWEsCnuWrWlGBiaQ2dlVfRF2Bh4RnPcwe/56lm6p7+0IcMNoiRLa1R
+	 IEj4bByOl3rMg==
+Message-ID: <sashiko-outbox-274536@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
- decryption transitions
+Subject: Re: [PATCH v12 10/37] mm: Document zeroing by
+ set_memory_decrypted() and update the fallback
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?QW5lZXNoIEt1bWFyIEsuViAoQXJtKQ==?= <aneesh.kumar@kernel.org>
 Cc: "Andrew Morton" <akpm@linux-foundation.org>, "Catalin Marinas" <catalin.marinas@arm.com>,
@@ -63,9 +63,9 @@ Cc: "Andrew Morton" <akpm@linux-foundation.org>, "Catalin Marinas" <catalin.mari
  Zijlstra" <peterz@infradead.org>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Gerald
  Schaefer" <gerald.schaefer@linux.ibm.com>, "Vasily Gorbik" <gor@linux.ibm.com>, x86@kernel.org, dri-devel@lists.freedesktop.org, linux-mm@kvack.org, kvmarm@lists.linux.dev, "Oliver
  Upton" <oupton@kernel.org>, media-ci@linuxtv.org
-In-Reply-To: <20261216053807.127524-10-aneesh.kumar@kernel.org>
+In-Reply-To: <20261216053807.127524-11-aneesh.kumar@kernel.org>
 References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
- <20261216053807.127524-10-aneesh.kumar@kernel.org>
+ <20261216053807.127524-11-aneesh.kumar@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvmarm@lists.linux.dev
@@ -77,95 +77,71 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 05:47:46 +0000
+Date: Thu, 17 Dec 2026 05:47:48 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] x86/mm: redundant zeroing in set_memory_decrypted() on
-  non-CoCo x86
-- [Medium] x86/mm: CoCo boot stall from up-to-1 GiB SWIOTLB clear in
-  set_memory_decrypted()
-- [Medium] x86/mm: redefining set_memory_decrypted() to zero ignores
-  maintainer NAK
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] mm: stale no-op and arm64 notes in kernel-page-tables.rst
 --
 
-commit 4eba249dff11565d23644e88419e6a6952404acf
+commit 5f3f82d7eb675de7408ad0c1862ea41635d549de
 Author: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
 
-x86/mm: Clear memory after successful decryption transitions
+mm: Document zeroing by set_memory_decrypted() and update the fallback
 
-This commit updates set_memory_decrypted() on x86 to zero the memory
-range with memset() whenever __set_memory_enc_dec() returns 0.
+This commit updates the kernel-doc comment in include/linux/set_memory.h to
+state that set_memory_decrypted() clears the range even when no encryption
+change is needed, and makes the generic fallback zero the memory with
+memset().
 
-> diff --git a/arch/x86/mm/pat/set_memory.c b/arch/x86/mm/pat/set_memory.c
-> index 2aea3c72dd75a..17379586093ef 100644
-> --- a/arch/x86/mm/pat/set_memory.c
-> +++ b/arch/x86/mm/pat/set_memory.c
-> @@ -2545,7 +2545,17 @@ EXPORT_SYMBOL_GPL(set_memory_encrypted);
+> diff --git a/include/linux/set_memory.h b/include/linux/set_memory.h
+> index 27c32fbabfec9..43ab0d62b87e4 100644
+> --- a/include/linux/set_memory.h
+> +++ b/include/linux/set_memory.h
+
+[ ... ]
+
+> @@ -21,7 +25,8 @@
+>   *
+>   * When an architecture does not implement these APIs they succeed witho=
+ut
+>   * doing anything, so a return value of 0 does not mean that the permiss=
+ions
+> - * were actually changed.
+> + * were actually changed. set_memory_decrypted() also clears the range,
+> + * including when no encryption change is needed.
+>   *
+>   * Callers that depend on the permissions being applied must ensure that=
+ the
+>   * architecture supports the required operation for the target addresses=
+. The
+
+[ ... ]
+
+> @@ -186,6 +191,7 @@ static inline int set_memory_encrypted(unsigned long =
+addr, int numpages)
 > =20
->  int set_memory_decrypted(unsigned long addr, int numpages)
+>  static inline int set_memory_decrypted(unsigned long addr, int numpages)
 >  {
-> -	return __set_memory_enc_dec(addr, numpages, false);
-> +	int ret =3D __set_memory_enc_dec(addr, numpages, false);
-> +
-> +	/*
-> +	 * Firmware may scrub pages with nonzero values during private-to-shared
-> +	 * conversion. Clear the final shared mapping after the transition so
-> +	 * that callers receive zeroed memory.
-> +	 */
-> +	if (!ret)
-> +		memset((void *)addr, 0, (size_t)numpages << PAGE_SHIFT);
-> +
-> +	return ret;
+> +	memset((void *)addr, 0, (size_t)numpages << PAGE_SHIFT);
+>  	return 0;
 >  }
+>  #endif /* CONFIG_ARCH_HAS_MEM_ENCRYPT */
 
-[Severity: Medium]
-As reported by Borislav Petkov on v11 [1], should set_memory_decrypted()
-retain its existing non-zeroing semantics instead of unconditionally
-zeroing the range?
+[Severity: Low]
+Should Documentation/mm/kernel-page-tables.rst be updated alongside
+include/linux/set_memory.h?
 
-Redefining set_memory_decrypted() and adding the opt-out
-set_memory_decrypted_nozero() helper leaves the x86 maintainer's API
-objection unaddressed and forces untouched callers such as
-__vmbus_establish_gpadl() to pay for redundant zeroing.
+The "Unimplemented APIs silently succeed" section still states that the
+generic stubs in include/linux/set_memory.h return 0 without doing any work,
+which now contradicts set_memory_decrypted() zeroing the range.
 
-Keeping set_memory_decrypted() unchanged and adding a separate helper
-(such as cc_decrypt_memory() or arch_make_cc_shared()) for callers that
-need decryption plus zeroing would avoid changing the existing interface.
-
-[Severity: Medium]
-Does this unconditionally zero the buffer even when memory encryption is
-inactive?
-
-When cc_platform_has(CC_ATTR_MEM_ENCRYPT) is false, __set_memory_enc_dec()
-returns 0 without touching page tables or memory, yet this memset() still
-runs.
-
-On standard non-confidential x86 Hyper-V guests, hv_uio_probe() allocates
-47 MiB of receive and send buffers with vzalloc() and passes them through
-__vmbus_establish_gpadl() to set_memory_decrypted(), adding 47 MiB of
-redundant vmalloc writes per device probe.
-
-[Severity: Medium]
-Can synchronously zeroing the full range here cause a boot-time latency
-regression on confidential-computing x86 guests?
-
-mem_encrypt_setup_arch() sizes the default SWIOTLB pool up to 1 GiB,
-which swiotlb_memblock_alloc() already zeroes via memblock_alloc().
-Calling set_memory_decrypted() in swiotlb_update_mem_attributes() during
-single-threaded early boot now writes up to 1 GiB of newly shared memory.
-
-On SEV-SNP and TDX guests, touching every newly shared page forces host
-EPT/NPT page-fault VM exits across the entire bounce pool even though
-bounce slots are overwritten on DMA use.
-
-Separately, atomic_pool_expand() zeroes up to 4 MiB upfront via
-set_memory_decrypted() even though __dma_alloc_from_pool() still zeroes
-every sub-allocation returned from the pool.
-
-[1] https://lore.kernel.org/r/20261209160359.GAaxl774VMtTFOAMH-@fat_crate.l=
-ocal
+Its arm64 section also still states that the memory encryption helpers are
+effective only when the kernel runs as a confidential guest, whereas
+set_memory_decrypted() in arch/arm64/mm/mem_encrypt.c (updated in commit
+"arm64: Zero memory during private-to-shared transitions") now clears the
+range even when crypt_ops is NULL.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216053807.1275=
-24-1-aneesh.kumar@kernel.org?part=3D9
+24-1-aneesh.kumar@kernel.org?part=3D10
