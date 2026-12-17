@@ -1,49 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797525897;
-	b=fnknqdoX+h8qD1fr6mVQeGmKKNFD/z4jkTmJifnezOrzC4EKY8fDWPe/VTLNbeioTns8
-	 PQwvywAXD5XijKhHK9IasUovDkKGD8dhnhOsi46l7Pm9X5v8tD7f2e/qt4X5L6DPe2BSz
-	 PtU8S8CqsL3RROBENfPi4IWEpRRQ6ZLlbm+bma+auo7vHWBcQogKc/nfyXnfonuO0q0b6
-	 E6gWWm4wV1unDj6id1Eg+2gdtCWBS6WrYd6NccVMzfTPQxX1hA5DMGB7gkcdZLCX7iB0T
-	 CuiECpmsmI72p+vHw8BZH/zmPiWff12srZX0csOcezH9dwPh5XQ8rXr5CfIV6l7yPDQ==
+	t=1797526046;
+	b=mvzZprdAYF0P92ZWNGZhrw4hAgCRd7XQ9yL5Xa3/Ajb7m52vfJrWDN5yzxzs3I5Vf98B
+	 5hHYwjZHJLHTqowbsf3qcbvdsISoEftXRrrfOuQ5MWw84F4BqfWozPt7S4LT+w+Nf+nYJ
+	 YBl9NCnK57c6WJP6DF48D8TIdwNSQAUOCeTUvKR1k58+G56YxzgWr7bp935Qcm+uohFe2
+	 lsIiOydOGnPlp5a3rPK4Pe1t6g8nEGDsjprkS+k0qxwMtejP/e7DbKiTFgeNmvJ+Gi9Wv
+	 KnertMflbo+30SMOI7cq58BwTYoj5XC3+y6maIE8PQZ1GCXCswKdLnYe8gODM+GqRjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797525897;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=gCLoVX81c+xXhum766crJkSL2ni9BtcZSJ4OU5kXpXk=;
-	b=ZL3WFkI6rE9leMEx4okYNyjhkbK4dDbxLWbV/QG53i2I0Nc6Wf4h6GvnYqg7JPAmGwBh
-	 U42wsd3y/pueDudMpVC5BMcEi4B/yKh+TWQmJ1MkpkB98g2Bt4xAO9jqIOwYWBjBAXMc+
-	 QllX8a8ze5ucClhwgj8d00+cwVNfVo5LT7uu31drq+AlUtk3puZHRj2m9lNXNke5vWGiD
-	 QqeFIAARCPWXQat+10AufmedI5naH1KzJDv1xycu6RxS2YxG0lID7S9slpiuQ2sOFx5ns
-	 7LEmAlu7UGDI9Y/bInQsVRI8A2mT6+ZQL2tjoFk+CSjLP2sr0H89Rh6f37QCA7irfPg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797526046;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=NLAn/AdqCuGKFWyCytojUkayiQB4eWkhTrMi4Dm3J4E=;
+	b=stFmfACbb/YFQ0UraAZMil5wPc9/n8lWHzqdfW3dzrwKjIDPPc1knyqc9QRYjvaFgmsg
+	 n9qed+iqYORyOVYpM2YTDZRpnwkL0mRXeQWCewPKu8YM6nqVokSwDVONNhsoEh3amVQAU
+	 n/KSMysrGPt+Lwv+JXyGAgB07odEWQ/b6PH8Gc7ewU3wnYxIxmVCMgck6MLFdjX1GxAN+
+	 1gIhtnml1OjyFGmwUp6TRxlxb5juupELEvsFpyd5S+XRdYroMWtiNd3E8WBmMzYX1Vbse
+	 KPS6AyhRZC330y9oZj+OmkiEff9cqMBOecWLcScFUeCuN2Vvyy8lE7Sv0HjYfjb8lJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Q6Vl9G4k;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=UvRT7RAh;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1DB06606A31D;
-	Thu, 17 Dec 2026 16:44:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DB06606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6CB98606A329
+	for <kvmarm@lists.linux.dev>; Thu, 17 Dec 2026 16:47:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CB98606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Q6Vl9G4k
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=UvRT7RAh
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 9840E143D;
-	Thu, 17 Dec 2026 08:44:52 -0800 (PST)
-Received: from [10.0.128.178] (e122027.cambridge.arm.com [10.0.128.178])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 2A11A3F628;
-	Thu, 17 Dec 2026 08:44:53 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 0D400143D;
+	Thu, 17 Dec 2026 08:47:23 -0800 (PST)
+Received: from gentoo-vm (kajpuc01-mac-mini.manchester.arm.com [10.33.9.44])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id DE3F63F628;
+	Thu, 17 Dec 2026 08:47:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797525895; bh=Jd0nfazd6DHbPA9kkKGOKeqmMh4fnKyg5YZhYFmGgdQ=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=Q6Vl9G4kptjfTR+0utMPMk6UiR0k5XAk0CiqimR371piLpbEe8/ZJe4AcFuUJ1Zmk
-	 HA7Eb8fYJsHHLXljonQHBGdMe4N3IzgLjF7Ma1JdRg0LPFISSzWBICtRxvufCwagce
-	 4ZK0ueibb4Ji1Yrr4VUhA8TEZKftruaSdDpC3/jk=
-Message-ID: <2998c2a2-c728-44d5-96bd-243cadc1e490@arm.com>
-Date: Thu, 17 Dec 2026 16:44:51 +0000
+	t=1797526045; bh=jlfnD78rDU/i/4Vsc1yDR9Jf25ynVJYnMxsmnBRnYrc=;
+	h=From:To:Cc:Subject:Date:From;
+	b=UvRT7RAh2Dqc/laX1YJ04WZYA5U0+orEDFRL22Zad4IuBpDr9I7f+kYusAI5Kf1TF
+	 Y+rbkidbohofwR/n3mr5R2B0IQWcO1cLKhogJQ4LrsCuD30KCKFgCi0Zq1gVLNkik4
+	 CPVMQ6/zTficMrDddImFAwsOke0wMeH2OOz6ro6Q=
+From: Kajetan Puchalski <kajetan.puchalski@arm.com>
+To: Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>
+Cc: Kajetan Puchalski <kajetan.puchalski@arm.com>,
+	linux-arm-kernel@lists.infradead.org,
+	kvmarm@lists.linux.dev
+Subject: [PATCH] KVM: arm64: nv: Sanitize CPTR_EL2
+Date: Thu, 17 Dec 2026 16:46:15 +0000
+Message-ID: <20261217164615.1019886-2-kajetan.puchalski@arm.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -53,112 +68,107 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 12/12] KVM: arm64: CCA: Add Realm stage-2 MMU
- operations
-To: sashiko-reviews@lists.linux.dev, kvm@vger.kernel.org,
- kvmarm@lists.linux.dev
-Cc: Oliver Upton <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>
-References: <20261216161749.161009-1-steven.price@arm.com>
- <20261216161749.161009-13-steven.price@arm.com>
- <sashiko-outbox-273530@kernel.org>
-From: Steven Price <steven.price@arm.com>
-Content-Language: en-GB
-In-Reply-To: <sashiko-outbox-273530@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 16/12/2026 16:48, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Medium] KVM: arm64: realm_map_protected() discards
->   rmi_delegate_range() status
-> - [Low] KVM: arm64: Does realm_s2_fault_map() need sanitise_mte_tags()?
-> --
-> 
-> commit 4ba4f1ea4ebeb8dbe21fc01f32eaf442928d0872
-> Author: Suzuki K Poulose <suzuki.poulose@arm.com>
-> 
-> KVM: arm64: CCA: Add Realm stage-2 MMU operations
-> 
-> This commit defines and registers realm_vm_s2_ops for VM_REALM, wiring up
-> Realm stage-2 teardown, no-op TLB flushes, RMM-backed range unmapping, and
-> realm_mem_abort() as the stage-2 fault handler.
-> 
->> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
->> index 997d4001ca841..35fc3e54f842b 100644
->> --- a/arch/arm64/kvm/mmu.c
->> +++ b/arch/arm64/kvm/mmu.c
-> 
-> [ ... ]
-> 
->> @@ -3363,6 +3396,16 @@ static const struct kvm_vm_s2_ops kvm_default_vm_s2_ops = {
->>  	.vm_mem_abort			= kvm_vm_mem_abort,
->>  };
->>  
->> +static const struct kvm_vm_s2_ops realm_vm_s2_ops = {
->> +	.vm_stage2_destroy		= realm_stage2_destroy,
->> +	.vm_flush_remote_tlbs		= realm_flush_remote_tlbs,
->> +	.vm_flush_remote_tlbs_range	= realm_flush_remote_tlbs_range,
->> +	.vm_age_gfn			= no_age_gfn,
->> +	.vm_test_age_gfn		= no_age_gfn,
->> +	.vm_stage2_unmap_range		= realm_stage2_unmap_range,
->> +	.vm_mem_abort			= realm_mem_abort,
->> +};
-> 
-> [Severity: Medium]
-> Can registering realm_mem_abort() turn a transient RMI_BLOCKED during
-> granule delegation into a fatal -ENXIO exit from KVM_RUN?
+Accesses to CPTR_EL2 are not RES0/RES1 sanitised, meaning that e.g. a
+guest writing to a field which should be RES0 due to a particular
+feature not being exposed by the host can observe the write taking
+effect as if the feature was exposed. Specifically, on a system with
+FEAT_AMUv1 implemented on the host but not exposed by KVM, the guest can
+still use CPTR_EL2.TAM and receive vEL2 traps of AMU register accesses
+instead of receiving injected undefined register exceptions.
 
-This was covered in my reply to the previous email from Sashiko.
+Move CPTR_EL2 to sanitised regs, apply the correct RES0 and RES1 masks
+depending on the VHE layout, and apply the masks in the
+vcpu_write_sys_reg fast path to ensure correct guest behaviour.
 
-> On a private fault, realm_gmem_abort() -> realm_map_ipa() ->
-> realm_map_protected() discards the return value of rmi_delegate_range():
-> 
-> arch/arm64/kvm/rmi.c:realm_map_protected() {
->     ...
-> 	if (rmi_delegate_range(phys, map_size, &delegated_phys)) {
-> 		if (delegated_phys == phys) {
-> 			...
-> 			map_size = PAGE_SIZE;
-> 		} else {
-> 			/* Partial delegation - map as much as we can */
-> 			map_size = delegated_phys - phys;
-> 		}
-> 	}
->     ...
-> }
-> 
-> If rmi_delegate_range() fails on the first granule with RMI_BLOCKED (after
-> rmi_smccc_invoke() exhausts its retries) or a negative errno,
-> delegated_phys remains equal to phys.  realm_map_protected() then assumes
-> the granule is already delegated and calls rmi_rtt_data_map() with
-> RMI_OP_MEM_DELEGATED on an undelegated granule.
-> 
-> rmi_rtt_data_map() fails with a non-RMI_BLOCKED error, which
-> realm_map_protected() converts to -ENXIO instead of -EAGAIN, aborting
-> KVM_RUN rather than retrying the fault in realm_gmem_abort().  Checking
-> for RMI_BLOCKED (returning -EAGAIN) or a negative errno when
-> delegated_phys == phys would avoid this.
-> 
-> [Severity: Low]
-> This question rests on an RMM architectural detail that could not be
-> confirmed from the kernel source: can a Realm guest access MTE allocation
-> tags on unprotected Normal Cacheable (MT_S2_FWB_NORMAL) stage-2 mappings,
-> and is KVM_CAP_ARM_MTE intended to be permitted for VM_REALM?
+Fixes: e19d533126ac ("KVM: arm64: nv: Add trap description for CPTR_EL2")
+Signed-off-by: Kajetan Puchalski <kajetan.puchalski@arm.com>
+---
+ arch/arm64/include/asm/kvm_host.h |  2 +-
+ arch/arm64/kvm/config.c           | 20 ++++++++++++++++++++
+ arch/arm64/kvm/nested.c           |  4 ++++
+ arch/arm64/kvm/sys_regs.c         |  1 +
+ 4 files changed, 26 insertions(+), 1 deletion(-)
 
-MTE is not permitted in realms and the VMM can't enable it.
-
-Steve
-
-> If yes, realm_mem_abort() dispatches shared non-guest_memfd faults to
-> user_mem_abort() with realm_s2_fault_map(), which unlike
-> kvm_s2_fault_map() never calls sanitise_mte_tags() before installing
-> Normal Cacheable mappings.  That would expose stale host allocation tags
-> to the Realm.
-> 
-> Conversely, if Realms do not support MTE, kvm_vm_ioctl_enable_cap() in
-> arch/arm64/kvm/arm.c does not currently reject KVM_CAP_ARM_MTE for
-> VM_REALM when no guest_memfd memslot is present.
-> 
+diff --git a/arch/arm64/include/asm/kvm_host.h b/arch/arm64/include/asm/kvm_host.h
+index 0614c3b3a40d..c7cab3f48149 100644
+--- a/arch/arm64/include/asm/kvm_host.h
++++ b/arch/arm64/include/asm/kvm_host.h
+@@ -599,7 +599,6 @@ enum vcpu_sysreg {
+ 
+ 	/* EL2 registers */
+ 	ACTLR_EL2,	/* Auxiliary Control Register (EL2) */
+-	CPTR_EL2,	/* Architectural Feature Trap Register (EL2) */
+ 	HACR_EL2,	/* Hypervisor Auxiliary Control Register */
+ 	TTBR0_EL2,	/* Translation Table Base Register 0 (EL2) */
+ 	TTBR1_EL2,	/* Translation Table Base Register 1 (EL2) */
+@@ -626,6 +625,7 @@ enum vcpu_sysreg {
+ 
+ 	/* Anything from this can be RES0/RES1 sanitised */
+ 	MARKER(__SANITISED_REG_START__),
++	CPTR_EL2,	/* Architectural Feature Trap Register (EL2) */
+ 	SCTLR_EL2,	/* System Control Register (EL2) */
+ 	TCR_EL2,	/* Translation Control Register (EL2) */
+ 	TCR2_EL2,	/* Extended Translation Control Register (EL2) */
+diff --git a/arch/arm64/kvm/config.c b/arch/arm64/kvm/config.c
+index 6f668148ccc1..a5b9060517f8 100644
+--- a/arch/arm64/kvm/config.c
++++ b/arch/arm64/kvm/config.c
+@@ -1820,6 +1820,26 @@ struct resx get_reg_fixed_bits(struct kvm *kvm, enum vcpu_sysreg reg)
+ 	case ICH_HFGITR_EL2:
+ 		resx = compute_reg_resx_bits(kvm, &ich_hfgitr_desc, 0, 0);
+ 		break;
++	case CPTR_EL2:
++		if (kvm_has_feat(kvm, FEAT_E2H0)) {
++			resx = (struct resx) {
++				.res0 = CPTR_NVHE_EL2_RES0 | CPTR_EL2_TAM |
++					CPTR_EL2_TTA,
++				.res1 = CPTR_NVHE_EL2_RES1 | CPTR_EL2_TSM,
++			};
++			if (!kvm_has_feat(kvm, FEAT_SVE))
++				resx.res1 |= CPTR_EL2_TZ;
++		} else {
++			resx = (struct resx) {
++				.res0 = CPTR_VHE_EL2_RES0 | CPTR_EL2_TAM |
++					CPACR_EL1_TTA | CPACR_EL1_SMEN,
++			};
++			if (!kvm_has_feat(kvm, FEAT_SVE))
++				resx.res0 |= CPACR_EL1_ZEN;
++			if (!kvm_has_feat(kvm, FEAT_S1POE))
++				resx.res0 |= CPACR_EL1_E0POE;
++		}
++		break;
+ 	default:
+ 		WARN_ON_ONCE(1);
+ 		resx = (typeof(resx)){};
+diff --git a/arch/arm64/kvm/nested.c b/arch/arm64/kvm/nested.c
+index 78d5b18dbd2d..ba1ac7fe011c 100644
+--- a/arch/arm64/kvm/nested.c
++++ b/arch/arm64/kvm/nested.c
+@@ -2135,6 +2135,10 @@ int kvm_init_nv_sysregs(struct kvm_vcpu *vcpu)
+ 	resx = get_reg_fixed_bits(kvm, MDCR_EL2);
+ 	set_sysreg_masks(kvm, MDCR_EL2, resx);
+ 
++	/* CPTR_EL2 */
++	resx = get_reg_fixed_bits(kvm, CPTR_EL2);
++	set_sysreg_masks(kvm, CPTR_EL2, resx);
++
+ 	/* CNTHCTL_EL2 */
+ 	resx.res0 = GENMASK(63, 20);
+ 	resx.res1 = 0;
+diff --git a/arch/arm64/kvm/sys_regs.c b/arch/arm64/kvm/sys_regs.c
+index 5555e17a7710..910a4c0d6f00 100644
+--- a/arch/arm64/kvm/sys_regs.c
++++ b/arch/arm64/kvm/sys_regs.c
+@@ -394,6 +394,7 @@ void vcpu_write_sys_reg(struct kvm_vcpu *vcpu, u64 val, enum vcpu_sysreg reg)
+ 			write_sysreg_el1(val, SYS_CNTKCTL);
+ 			break;
+ 		case CPTR_EL2:
++			val = kvm_vcpu_apply_reg_masks(vcpu, CPTR_EL2, val);
+ 			write_sysreg_el1(val, SYS_CPACR);
+ 			break;
+ 		default:
+-- 
+2.56.1
 
