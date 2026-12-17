@@ -1,56 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797530830;
-	b=vKUmXkTxS9ppDjyaGxqZpDaIggVGt/xEFLs6qA1qI1CRnCprmq3vpx7V0js5LWFOS8bX
-	 AZyEODRSBsSjGeLZBtUDCmaDlRkSTOOgwfbodQ0Yn4KkoTYGf7icWC8EXfCMjo6ytvPJ1
-	 7YL4Y0T6Q0IzLs3SzoXXMWKZQENOWa9yDbU3wCW5wRiT814CagQV6TLQRX6vbFkheKGfz
-	 I8acms4GkfvpAAz6XFZJhxtnm2O9ELE+VqhP9gYx1HUxaG94hA4aeq/lVjjNfMkF25tto
-	 3+NxN9yOKhC9cixJIa6zhH+HpdkMSUNBGSNEpp7rPy+x5I0gjvk/Jl37FH1vTcKOz2A==
+	t=1797548114;
+	b=2UVRv8DUReBiwmMrwSQuNw3+Ww6EmZkoBjchaB2kBtuaR3kkjr9JadnyI+NGL9PdJMPN
+	 OI681Ay4avR1CgFQsbpJK9jdJYAniU2TSsZI3tzPytjozag8ifY0eGslynyvOTPhS18cI
+	 AahT0iKxH/SK19MokjOz5lvziuNUsSyxX1WOx0WQlx6aWZQeo0x4AXhuKPvWPFoLV/svO
+	 Z1N4ercUk+G9rop1drdKxv0a2UGytc+gPS9rgcsMREX2SrXJjNDeYO9dCoCi7o4cS969P
+	 kUDbRtT2h9XuDMY4E2otLM0A8qemJPuDVyPqSdXz90rlOZETBTwdFJ7N8pLsw+ndFEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797530830;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=oHvBrbAeL88QWPa3RqUbVoWozDxo56cbBRbQISphfNY=;
-	b=G2e/AEpdP1tCR0URgZF3eRuj2VxuwMfNyHQS1OChuS9Jg2tW49LRr2+BTihPUwKlp5sH
-	 YRENscbjUrAUpIPHV4s5StfNBxL/9h8JlxB5ZDWipIOD9BTPszhQODUMCOPaUGEX2bb+X
-	 ocSN7RyXxNuRFqh9T46FNEoUGIsu4N0WRGHB5MWiS0kEbNrtox4WKRZ1+/l5BEy/kZDfF
-	 93t+pZOTuUH+DsudfFwFSoaxOCoZFbXO/ULb1hLo2LMwmA4QolcC2M4QOXVZi/IRKx61t
-	 WboxRPbQOZJoYiaDpAI9+aaAx9HnqMF6H+uE3nGYy66YQW35/dmHHiBav7HyKs0fMIw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797548114;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=++4TmwHw1xPtx64Ol+HvwIbg1aQY+HbZBsXXjk7dYAA=;
+	b=2UBYi32JgK4zWXsAXOJSyfdpleVQMiXo1J5bfPuBj1DQhCBsVfYmpQaF6/zJsxeAb09R
+	 o99XNwM7zxLUzIqw+EdacyuHUnHA1QK9C1bReeTXz0Aut9cLo8xzrzenF1n6CmjgXJRQb
+	 iodY4+ZGd5NgHxAFOqY/BENleprXOL1YD33ZBRbiqZP8UN6qsGfW9AB836AH2sKFxPWJS
+	 mMcxZ2N2et56Lql8tzDCDhi/VOi8DeqJGj346Oo+LTB1tq4EHac5+ppcQZB1ROWyFZcMt
+	 j75+oQ0Vbgmc0iI4jZtcw3AaNhfmuL6Ehitxwt05KDGfA+5pPl2alJbXPz9uYMEp3PQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="SpLOr8/d";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E2E4606A337
-	for <kvmarm@lists.linux.dev>; Thu, 17 Dec 2026 18:07:10 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=CsTqHcNS;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1114E606A323;
+	Thu, 17 Dec 2026 22:55:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1114E606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SpLOr8/d
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D7941F000D9;
-	Thu, 17 Dec 2026 18:07:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797530830;
-	bh=oHvBrbAeL88QWPa3RqUbVoWozDxo56cbBRbQISphfNY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=SpLOr8/djibQvBiA1IR0Sr21CQ4VFCgG6ltZLbLSxskmOIjh1Rp6khuy3xQwBknSI
-	 0p/BWag89pTVIKNQzJWR3ydMnP82TD6CX7rIPN/dCAcg2JK8ZLTbFM1BhbwBeb3Zmn
-	 HifBEsvJSIQEhQSsmPBwYPdYCsIQimYPUy7aPK8chDoJKrfIjd5Zb8fJWyoyJFDRTo
-	 +vq85LKJ6m76glaO5A7qlCXSeDAyGzUfD2Qlm1IthxtjzEm2ChWTnrjgL25gki9k6x
-	 GJJyDo6CZ7ADCPT+soI7N60pXvuqejLETjGuY+ZoEjC+KO4X1enpjfXhMWwi+aAoRv
-	 77sa3rutdEpyg==
-Date: Thu, 17 Dec 2026 10:07:08 -0800
-From: Oliver Upton <oupton@kernel.org>
-To: Sean Christopherson <seanjc@google.com>
-Cc: Mark Brown <broonie@kernel.org>, Marc Zyngier <maz@kernel.org>,
-	Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>, Aishwarya.TCV@arm.com,
-	linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev
-Subject: Re: Test failures in pre_fault_memory_test in -next
-Message-ID: <ayQkzIxEzp-lzqzW@kernel.org>
-References: <05bb7edd-f998-4d04-ae1e-7be485380172@sirena.org.uk>
- <ayQSWe-Jrz0mGG-d@seanjc-mac.roam.internal>
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=CsTqHcNS
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 5FC3C143D;
+	Thu, 17 Dec 2026 14:55:09 -0800 (PST)
+Received: from [10.57.32.195] (unknown [10.57.32.195])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 3B8AC3F628;
+	Thu, 17 Dec 2026 14:55:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797548112; bh=UPkBRB6PHnSyJCShk0Jz6f0r6ZyFkqEyOuwQoU52fNg=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=CsTqHcNSMib3fIHPuyRBYBfiHnyB72sdbCvDyTo6KxZTDPcaZKyXXfa4N2KkcyP++
+	 k7bn63QNShI2EtwI2nK3y/E9mMnJpCpKtjwvLXSxrhvxGAs+i0KQAvWJDQTBccDnPz
+	 UdxFaq5BbrujSLshwxc2UIJhPio2mASy37XhACFU=
+Message-ID: <6bea8903-d3e9-49b3-8fa9-d1859a2dc3f0@arm.com>
+Date: Thu, 17 Dec 2026 22:55:06 +0000
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -60,71 +53,105 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayQSWe-Jrz0mGG-d@seanjc-mac.roam.internal>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 07/12] KVM: arm64: CCA: Destroy RTTs
+Content-Language: en-GB
+To: Steven Price <steven.price@arm.com>, kvm@vger.kernel.org,
+ kvmarm@lists.linux.dev
+Cc: Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>,
+ Will Deacon <will@kernel.org>, James Morse <james.morse@arm.com>,
+ Oliver Upton <oliver.upton@linux.dev>, Zenghui Yu <yuzenghui@huawei.com>,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ Joey Gouly <joey.gouly@arm.com>, Alexandru Elisei
+ <alexandru.elisei@arm.com>, Christoffer Dall <christoffer.dall@arm.com>,
+ Fuad Tabba <tabba@google.com>, linux-coco@lists.linux.dev,
+ Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
+ Gavin Shan <gshan@redhat.com>, Shanker Donthineni <sdonthineni@nvidia.com>,
+ Alper Gun <alpergun@google.com>, "Aneesh Kumar K . V"
+ <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>,
+ Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com,
+ Lorenzo Pieralisi <lpieralisi@kernel.org>,
+ Kohei Enju <enju.kohei@fujitsu.com>,
+ Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+References: <20261216161749.161009-1-steven.price@arm.com>
+ <20261216161749.161009-8-steven.price@arm.com>
+ <b5105b8e-b122-4764-9695-1948bfdf36ef@arm.com>
+ <6df3a9c6-6b59-415b-8459-15d6c3546e0a@arm.com>
+From: Suzuki K Poulose <suzuki.poulose@arm.com>
+In-Reply-To: <6df3a9c6-6b59-415b-8459-15d6c3546e0a@arm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 17, 2026 at 08:48:25AM -0800, Sean Christopherson wrote:
-> On Thu, Dec 17, 2026, Mark Brown wrote:
-> > Hi,
-> > 
-> > For the past day or two there have been failures in the
-> > pre_fault_memory selftest on several arm64 platforms:
-> > 
-> > # selftests: kvm: pre_fault_memory_test
-> > # Random seed: 0x18a30816
-> > # Testing guest mode: PA-bits:40,  VA-bits:48,  4K pages
-> > # Testing memory backing src type: anonymous
-> > # Testing guest mode: PA-bits:40,  VA-bits:48, 64K pages
-> > # Testing memory backing src type: anonymous
-> > # Testing guest mode: PA-bits:36,  VA-bits:48,  4K pages
-> > # Testing memory backing src type: anonymous
-> > # Testing guest mode: PA-bits:36,  VA-bits:48, 64K pages
-> > # Testing memory backing src type: anonymous
-> > # 
-> > # ==== Test Assertion Failure ====
-> > #   pre_fault_memory_test.c:334: !ret
-> > #   pid=3310 tid=3310 errno=16 - Device or resource busy
-> > #      1	0x0000000000402687: test_pre_fault_dirty_ring at pre_fault_memory_test.c:334 (discriminator 4)
-> > #      2	 (inlined by) main at pre_fault_memory_test.c:424 (discriminator 4)
-> > #      3	0x0000ffc9bbdb251b: ?? ??:0
-> > #      4	0x0000ffc9bbdb25fb: ?? ??:0
-> > #      5	0x0000000000402c2f: _start at ??:?
-> > #   KVM_PRE_FAULT_MEMORY failed, rc: -1 errno: 16 (Device or resource busy
-> > not ok 51 selftests: kvm: pre_fault_memory_test # exit=254
-> > 
-> > That is on i.MX8MP-EVK (4xA53, GICv3), the Arm internal CI is also
-> > seeing this on N1SDP and TX2.
-> > 
-> > Full log:
-> > 
-> >    https://lava.sirena.org.uk/scheduler/job/396018#L3652
-> > 
-> > I've got a bisect that shows this happening due to a merge with the
-> > kvm-x86 tree in -next but I'm not sure how accurate that is:
+On 17/12/2026 16:16, Steven Price wrote:
+> On 17/12/2026 11:11, Suzuki K Poulose wrote:
+>> Hi Steven
+>>
+>> On 16/12/2026 16:17, Steven Price wrote:
+>>> The RMM owns the stage 2 page tables for a realm, and KVM must request
+>>> that the RMM creates/destroys entries as necessary. The physical pages
+>>> to store the page tables are delegated to the realm as required, and can
+>>> be undelegated when no longer used.
+>>>
+>>> Creating new RTTs is the easy part, destroying them is a little more
+>>> tricky. The result of realm_rtt_destroy() can be used to effectively
+>>> walk the tree and destroy the entries (undelegating pages that were
+>>> given to the realm).
+>>>
+>>> REALM_DESTROY requires no RECs, live mappings, or non-root RTTs. During
+>>> stage-2 teardown, mark a NEW or ACTIVE Realm DYING and unmap the
+>>> protected
+>>> IPA half. Also unmap it when failed activation has already marked the
+>>> Realm DEAD. After the RECs have been destroyed, use REALM_TERMINATE to
+>>> move the Realm to ZOMBIE, then destroy non-root RTTs before destroying
+>>> the RD. Unprotected entries are not live and need no explicit unmap.
+>>> On successful teardown, undelegate the root RTTs only after the RD has
+>>> gone away. If teardown fails, retain references to root RTT pages that
+>>> may still be delegated while releasing host bookkeeping.
+>>
+>> The patch looks good to me overall. Since we have to repost this in the
+>> next cycle, one minor nit below.
+>>
+>>
+>>>
+>>> Signed-off-by: Steven Price <steven.price@arm.com>
+>>> Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+>>>
+>>
+>> ...
+>>
+>>> +
+>>>    void kvm_uninit_stage2_mmu(struct kvm *kvm)
+>>>    {
+>>> -    kvm_free_stage2_pgd(&kvm->arch.mmu);
+>>> +    if (kvm_realm_is_created(kvm))
+>>> +        kvm_realm_uninit_stage2(&kvm->arch.mmu);
+>>> +    else
+>>> +        kvm_free_stage2_pgd(&kvm->arch.mmu);
+>>
+>>
+>> ^^^ Could we free the stage2 pgd for Realm in a single place, in
+>> kvm_destroy_realm() ? See below.
+>>
+>>      if (kvm_vm_is_realm(kvm))
+>>          kvm_realm_uninit_stage2(&kvm->arch.mmu);
+>>      else
+>>          kvm_free_stage2_pgd(&kvm->arch.mmu);
+>>
 > 
-> I'm guessing it's spot on.  I suspect the issue is that the new testcase that came
-> in via kvm-x86 commit 0a4c6ef2d632 ("KVM: selftests: Test KVM_PRE_FAULT_MEMORY
-> against a full dirty ring") is colliding with comimt e0c6b1757f66 ("KVM: arm64:
-> Initialise vCPU state before KVM_PRE_FAULT_MEMORY") from the KVM arm64 tree.
+> That doesn't handle the cases where kvm_arch_init_vm() can fail after
+> allocating the stage2 tables (but before kvm_init_realm()) - in that
+> case we don't call kvm_destroy_realm() and it would seem a little odd to
+> do so.
 > 
-> I think this will fix things?
+> Obviously we could further special case in kvm_arch_init_vm(), but what
+> I've got seems neater overall.
 
-Looks right to me, want to send a patch?
+Oh, I see. i.e., if the kvm_arch_init_vm() fails, we don't get a 
+kvm_arch_destroy_vm() call and thus no kvm_destroy_realm(). Instead
+there is only kvm_uninit_stage2_mmu() from the cleanup path.
 
-Thanks,
-Oliver
+Yep, I agree, what we have is the cleaner one.
 
-> diff --git tools/testing/selftests/kvm/pre_fault_memory_test.c tools/testing/selftests/kvm/pre_fault_memory_test.c
-> index 9588781fc540..1f4a7eedc916 100644
-> --- tools/testing/selftests/kvm/pre_fault_memory_test.c
-> +++ tools/testing/selftests/kvm/pre_fault_memory_test.c
-> @@ -312,6 +312,8 @@ static void test_pre_fault_dirty_ring(void)
->         vm = vm_create(1);
->         vm_enable_dirty_ring(vm, TEST_RING_SIZE);
->         vcpu = vm_vcpu_add(vm, 0, NULL);
-> +       kvm_arch_vm_finalize_vcpus(vm);
-> +
->         gfns = vcpu_map_dirty_ring(vcpu);
-> 
->         /* A ring entry is a host page. */
+Reviewed-by: Suzuki K Poulose <suzuki.poulose@arm.com>
+
+
