@@ -1,49 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797522893;
-	b=4WJKICr0DeCWZ5zrFKOmxlOjOX4+JkGZU4BP0MgE1lV+hjuVC2UA1JvOQcFileyglk0O
-	 ZgCM3Blm7pjQwVC8TOEo9WnAvjgGSo0A9v1NA1bnEUDevR82YvkC4vTrKozIWXRAGZPUU
-	 f34vmvmzz1pPCKrgo4HFj8QcRRuFm6iRqzvXTS50pV5qHr8o5ocpDy3+XkjURMKeBmTYq
-	 jbzvp9mNGdph7/S7UVqCdjT6XRCsf1koOSq6zlX1Z3ytPlWd/hFCzwTPhpmhc6N67TX60
-	 Ul82VHC8dnfHv3K/9fJLgatZV5xH1Xc8XUybA9m3Ueowb4dYrBViPxbKdOzM0zmJ73Q==
+	t=1797524012;
+	b=Dh8JtoyWTJOhOTzCZhbUwRUJHDa1Qfz8VURvelR1gq9dy2NZ9821Ir9g8Y+mc5LCh8Sl
+	 jy8eGaE+BoggT1t8mow0O6HyT5Y4zdN0n8uCZCpf2xuTAgNnupgfVHBTP1lqRL5/PzrGX
+	 Y5ceDXBr4b3rdhl3289ZalgDn2xxevoWMzAHeSn58BStGc7TnISINkI/HzLcYXXfdVouB
+	 d4jWtg+ss2WBpYXNW74q+Y9tYGDBquszDNV+QptRkF/KAwbFNqeJ90JuficMyrh02NwSp
+	 Pb8wx2rgDOy+8tg8FKT/hkFhHNtfc5NQ6WwS2vKJdjrTxMtUbTGVBTMWSiFBjTkA17g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797522893;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=9L9hBtx4eG/2WrktIVip53N8fDZIuANFQHNafJIHTmc=;
-	b=uhlYI9XF6ki+i5I9qVfSJ5eqG3n7gQlUtEUnqtHLbOZv8SC6doNxh8gWtT6nqKqRKdXa
-	 Fncj4Htp4IHBOSCwwWR+H5XFOxl0mfziMCtDkf+VG+59WJUaHZegwBBB++SdK4MMUeJZX
-	 nT9EoJb6ImTgpaqe8ZSO1Z5CzF/GM6jKJEpWTHh+iS66GLwMGYYbqe43vRYRqCOIFPj+7
-	 W+EBJ9lP8qchcGNr/xC/q1rJxKkKvC1mV3N14YFilJEUp6823OVMST3K5FDZ9aJQcMv5G
-	 XEqvFP9cJO/CBGNmeSiB95EZq+TecMwPgd5kvmcOa+InStWfOjXrhv98laJgS7H9D6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797524012;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=7kGwqfZEIdiK7Z374ETnYkNTq5J2mSKDF3yDw0fscp8=;
+	b=mbn/i9yjuqIxbXyvOZ/7qGXlLA0qXcJtiumncltY4sqr9RfcfKPl37+VYCnXEpTG5FuP
+	 j6z5YvBNaQPqUZK2b3GDOBjk6LP0Rk8QgGZrl5lAH3jdsbDnwTMIzDOCzmWo5jXjCccWS
+	 K1jdnvt7+rlFIzOT20HQYiXRG8zKMfq5Kw2IvRVkTDixc8KCKA2AgiEGaMi1uf5ySUIgu
+	 XIA5AylafrXH1DPZAbx24kKreLq/Jh3WDROUGza8w+q/thOu1KeD9K4vvqxC/cIZOCzPq
+	 Fcce/fdkvUtjSkzE9LzdwAWBQJcmcIAm46jiDCz/DlySQb/QBqTXjBXLCv4kZXDlaUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Jd979LPr;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 68350606A31D;
-	Thu, 17 Dec 2026 15:54:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68350606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DAdcnyCD;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5397606A329;
+	Thu, 17 Dec 2026 16:13:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Jd979LPr
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 240F7143D;
-	Thu, 17 Dec 2026 07:54:50 -0800 (PST)
-Received: from [10.0.128.178] (e122027.cambridge.arm.com [10.0.128.178])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 017D93F632;
-	Thu, 17 Dec 2026 07:54:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797522892; bh=wpDfuujEEI86Peh6OCn7Q745j62u79/Ae/LPMYIagAg=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=Jd979LPrmBBvFRQaYiI2oSaOmI8nw26UrXj+oS3KqTa2jt2b6uFZH1Y2d+WF9B/lF
-	 1w+oXz5G7qfGeTPJ6b4bp1DpjwXxBmYh7QWGwclkOf6Dbt3axK6ka48eb6N38JyTQL
-	 Pgy1Mx/sSiQWzmzp+YIXPxGfAX0pbU0KeMJ6lzKg=
-Message-ID: <75b6351a-5b0a-4f18-bc5a-b009d6f05ec0@arm.com>
-Date: Thu, 17 Dec 2026 15:54:49 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DAdcnyCD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5B031F000DE;
+	Thu, 17 Dec 2026 16:13:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797524012;
+	bh=7kGwqfZEIdiK7Z374ETnYkNTq5J2mSKDF3yDw0fscp8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=DAdcnyCDDpARxZIFWHvCvOZ54W3dVa0Nt2O3dx7a/SHj86VyR/tuhtlz537nBtgGR
+	 EqTHrSJYvvWt19lT7TVfeWe/G9jYfgYaiK5DELdaPXRoi1WcyxsX1Acifrp/LqKb8j
+	 iejH2+1GcnzmnLL7cwk15VD/Rm6MtRxtcZJ4ZI53WH1Vv/B/YFDBWvtGYEji4nR8Lt
+	 5WcodtSMKnmPUpE4IeHd9LjYI7jyPo1F2sFFw+y+4YEB1KqRigdTZ4C14jOZnloxyC
+	 A6A2y16DW8A7Sf79GeSpeJSIUz5U3ZBrvQt3fAHMKOc61MnpR5wXzhKmTCqusCWLo5
+	 9BXkgHjt/6CVw==
+Date: Thu, 17 Dec 2026 16:13:26 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Usama Arif <usama.arif@linux.dev>
+Cc: leo.bras@arm.com, maz@kernel.org, oupton@kernel.org, 
+	fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, 
+	yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, 
+	kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, riel@surriel.com, shakeel.butt@linux.dev, kernel-team@meta.com, 
+	rkeilty@meta.com, atish.patra@linux.dev, dgreid@meta.com
+Subject: Re: [PATCH v4] KVM: arm64: Size the stage-2 memcaches from the IPA
+ limit
+Message-ID: <ayQIfsrnk0xqCq9Y@gremlin>
+References: <20261217152521.806062-1-usama.arif@linux.dev>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -53,218 +61,169 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 11/12] KVM: arm64: CCA: Support runtime faulting of
- memory
-To: sashiko-reviews@lists.linux.dev, kvm@vger.kernel.org,
- kvmarm@lists.linux.dev
-Cc: Oliver Upton <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>
-References: <20261216161749.161009-1-steven.price@arm.com>
- <20261216161749.161009-12-steven.price@arm.com>
- <sashiko-outbox-273515@kernel.org>
-From: Steven Price <steven.price@arm.com>
-Content-Language: en-GB
-In-Reply-To: <sashiko-outbox-273515@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217152521.806062-1-usama.arif@linux.dev>
 
-On 16/12/2026 16:45, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 6 potential
-> issues to consider:
-> - [Medium] KVM: arm64: realm_map_protected() discards
->   rmi_delegate_range() error code
-> - [Medium] KVM: arm64: realm_map_unprotected() ignores
->   realm_unmap_shared_range() failures
-> - [Medium] KVM: arm64: realm_create_rtt_levels() turns RMI_BLOCKED into
->   WARN + fatal error
-> - [Low] KVM: arm64: does realm_gmem_abort() miss exclusive/atomic fault
->   handling?
-> - [Low] KVM: arm64: can private perm faults hit VM_WARN_ON_ONCE in
->   realm_gmem_abort()?
-> - [Low] KVM: arm64: realm_map_unprotected() may unmap live shared
->   mappings on races
+On Thu, Dec 17, 2026 at 07:25:21AM -0800, Usama Arif wrote:
+> When fewer than kvm_mmu_cache_min_pages() pages are left, a stage-2
+> fault that may need new tables refills the vCPU's memcache to
+> KVM_ARCH_NR_OBJS_PER_MEMORY_CACHE, 40 on arm64, although one map
+> allocates at most kvm_mmu_cache_min_pages(), 3 or fewer. Only vCPU
+> destruction frees the memcache, so the rest stays allocated: up to
+> 2.5 MiB per vCPU with 64 KiB pages. On a 64 KiB host running 101 VMs
+> with 4 vCPUs and 1 GiB each, the memcaches held 986 MiB, against 25 MiB
+> of stage-2 tables in use.
+>
+> Size the memcaches for one map on the deepest stage-2 the host
+> supports, the one for kvm_ipa_limit, so that a refill covers a map on
+> any of a VM's stage-2s. A memcache's capacity can't change once it has
+> been used, and with NV the vCPU's memcache also feeds the shadow
+> stage-2s, which are sized from kvm_ipa_limit.
+> kvm_phys_addr_ioremap()'s temporary memcache uses the same capacity.
+> The pKVM hypervisor memcache and the eager split cache are unchanged.
+>
+> kvm_get_vtcr() uses at least 2 levels, and the capacity has to assume
+> the same, or it would be 0 with 64 KiB pages and a 32-bit IPA limit.
+> Move that minimum into stage2_pgtable_levels(), which only
+> kvm_get_vtcr() used.
+>
+> With a 48-bit IPA limit, the capacity is 3 pages with 4 KiB pages and
+> 2 with 16 KiB and 64 KiB pages, so the memcaches on the host above hold
+> at most 51 MiB instead of 986 MiB, saving at least 935 MiB. Stage-2
+> faults took as long as with 40 on 4 KiB, 16 KiB and 64 KiB kernels, and
+> so did block splits under dirty logging with 4 KiB pages. With 16 KiB
+> and 64 KiB pages, splits were up to about 0.1 ms per VM faster with 40,
+> which allocates their tables in advance and in bigger batches.
+>
+> Suggested-by: Marc Zyngier <maz@kernel.org>
+> Suggested-by: Leonardo Bras <leo.bras@arm.com>
+> Signed-off-by: Usama Arif <usama.arif@linux.dev>
+
+Thanks, LGTM, so:
+
+Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+
+Also tested locally and all good, with pre-fault self tests all passing, so:
+
+Tested-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+
+> ---
+> This depends on Lorenzo's "KVM: arm64: Unconditionally top up the mmu
+> memcache on user fault" [1]. Without it, a permission fault that has to
+> install a new mapping can find the memcache empty, as it already can
+> with 40, and a smaller capacity makes that easier to hit.
+
+Thanks!
+
+>
+> v3 -> v4: https://lore.kernel.org/all/20261207144504.1408220-1-usama.arif@linux.dev/
+> - Retitle, as the patch doesn't use kvm_mmu_cache_min_pages() (Lorenzo).
+> - Move kvm_get_vtcr()'s minimum of 2 levels, and its comment, into
+>   stage2_pgtable_levels() (Lorenzo).
+> - State the dependency on [1] (Lorenzo).
+>
+> v2 -> v3: https://lore.kernel.org/all/20261130143039.867874-1-usama.arif@linux.dev/
+> - One capacity per host from kvm_ipa_limit, computed at top-up, instead
+>   of one per VM in struct kvm_arch (Leo).
+> - Cover one map instead of two. 2x and 4x were no faster than 1x [2].
+>
+> [1] https://lore.kernel.org/all/20261203-fix-nv-cache-topup-v2-1-afc8fc1f87a2@kernel.org/
+> [2] https://lore.kernel.org/all/25bc8bdf-53b4-40ad-ad56-db71aedd0d23@linux.dev/
+> ---
+>  arch/arm64/include/asm/stage2_pgtable.h |  6 +++++-
+>  arch/arm64/kvm/hyp/pgtable.c            |  6 ------
+>  arch/arm64/kvm/mmu.c                    | 17 ++++++++++++++---
+>  3 files changed, 19 insertions(+), 10 deletions(-)
+>
+> diff --git a/arch/arm64/include/asm/stage2_pgtable.h b/arch/arm64/include/asm/stage2_pgtable.h
+> index cf57da90b5d152..40544920170250 100644
+> --- a/arch/arm64/include/asm/stage2_pgtable.h
+> +++ b/arch/arm64/include/asm/stage2_pgtable.h
+> @@ -8,6 +8,7 @@
+>  #ifndef __ARM64_S2_PGTABLE_H_
+>  #define __ARM64_S2_PGTABLE_H_
+>
+> +#include <linux/minmax.h>
+>  #include <linux/pgtable.h>
+>
+>  /*
+> @@ -19,8 +20,11 @@
+>   * IPA_SHIFT at stage2 expected by the hardware can be calculated using
+>   * the same logic used for the (non-collapsible) stage1 page tables but for
+>   * (IPA_SHIFT - 4).
+> + *
+> + * Use a minimum 2 level page table to prevent splitting host PMD huge pages
+> + * at stage2.
+>   */
+> -#define stage2_pgtable_levels(ipa)	ARM64_HW_PGTABLE_LEVELS((ipa) - 4)
+> +#define stage2_pgtable_levels(ipa)	max(ARM64_HW_PGTABLE_LEVELS((ipa) - 4), 2)
+>  #define kvm_stage2_levels(mmu)		VTCR_EL2_LVLS((mmu)->vtcr)
+>
+>  /*
+> diff --git a/arch/arm64/kvm/hyp/pgtable.c b/arch/arm64/kvm/hyp/pgtable.c
+> index 45bb3247312c42..9fe6c0a3b09d28 100644
+> --- a/arch/arm64/kvm/hyp/pgtable.c
+> +++ b/arch/arm64/kvm/hyp/pgtable.c
+> @@ -621,13 +621,7 @@ u64 kvm_get_vtcr(u64 mmfr0, u64 mmfr1, u32 phys_shift)
+>
+>  	vtcr |= FIELD_PREP(VTCR_EL2_PS, kvm_get_parange(mmfr0));
+>  	vtcr |= FIELD_PREP(VTCR_EL2_T0SZ, (UL(64) - phys_shift));
+> -	/*
+> -	 * Use a minimum 2 level page table to prevent splitting
+> -	 * host PMD huge pages at stage2.
+> -	 */
+>  	lvls = stage2_pgtable_levels(phys_shift);
+> -	if (lvls < 2)
+> -		lvls = 2;
+>
+>  	/*
+>  	 * When LPA2 is enabled, the HW supports an extra level of translation
+> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
+> index d95465b86fa626..0d5dedd5390b6d 100644
+> --- a/arch/arm64/kvm/mmu.c
+> +++ b/arch/arm64/kvm/mmu.c
+> @@ -994,6 +994,16 @@ static int kvm_init_ipa_range(struct kvm_s2_mmu *mmu, unsigned long type)
+>  	return 0;
+>  }
+>
+> +/*
+> + * A memcache's capacity can't change once used, and a vCPU's memcache also
+> + * feeds the shadow stage-2s, so cover a map on the deepest stage-2 the host
+> + * supports: the one for kvm_ipa_limit.
+> + */
+> +static int kvm_mmu_cache_capacity(void)
+> +{
+> +	return stage2_pgtable_levels(get_kvm_ipa_limit()) - 1;
+> +}
+> +
+>  /*
+>   * Assume that @pgt is valid and unlinked from the KVM MMU to free the
+>   * page-table without taking the kvm_mmu_lock and without performing any
+> @@ -1317,8 +1327,8 @@ int kvm_phys_addr_ioremap(struct kvm *kvm, phys_addr_t guest_ipa,
+>  	guest_ipa &= PAGE_MASK;
+>
+>  	for (addr = guest_ipa; addr < guest_ipa + size; addr += PAGE_SIZE) {
+> -		ret = kvm_mmu_topup_memory_cache(&cache,
+> -						 kvm_mmu_cache_min_pages(mmu));
+> +		ret = __kvm_mmu_topup_memory_cache(&cache, kvm_mmu_cache_capacity(),
+> +						   kvm_mmu_cache_min_pages(mmu));
+>  		if (ret)
+>  			break;
+>
+> @@ -1671,7 +1681,8 @@ static int topup_mmu_memcache(struct kvm_s2_mmu *mmu, void *memcache)
+>  	int min_pages = kvm_mmu_cache_min_pages(mmu);
+>
+>  	if (!is_protected_kvm_enabled())
+> -		return kvm_mmu_topup_memory_cache(memcache, min_pages);
+> +		return __kvm_mmu_topup_memory_cache(memcache, kvm_mmu_cache_capacity(),
+> +						    min_pages);
+>
+>  	return topup_hyp_memcache(memcache, min_pages);
+>  }
 > --
-> 
-> commit 48a2373de69488995d7b81011d0018c024accaf2
-> Author: Steven Price <steven.price@arm.com>
-> 
-> KVM: arm64: CCA: Support runtime faulting of memory
-> 
-> This commit adds runtime stage-2 fault handling for Realm VMs, delegating
-> and mapping private guest_memfd pages via the RMM and mapping shared pages
-> as unprotected memory.
-> 
->> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
->> index 655e021ed8516..997d4001ca841 100644
->> --- a/arch/arm64/kvm/mmu.c
-> 
-> [ ... ]
-> 
->> @@ -1889,6 +1897,64 @@ static int gmem_abort(const struct kvm_s2_fault_desc *s2fd,
->>  	return ret;
->>  }
->>  
->> +static int realm_gmem_abort(const struct kvm_s2_fault_desc *s2fd)
->> +{
-> 
-> [ ... ]
-> 
->> +	gfn = kvm_gfn_from_fault(kvm, s2fd->fault_ipa);
->> +	is_private = kvm_realm_is_private_address(&kvm->arch.realm,
->> +						  s2fd->fault_ipa);
->> +	VM_WARN_ON_ONCE(write_fault && exec_fault);
->> +	VM_WARN_ON_ONCE(is_private && kvm_s2_fault_is_perm(s2fd));
-> 
-> [Severity: Low]
-> Can the RMM ever deliver a stage-2 permission fault (ESR_ELx_FSC_PERM) to
-> the host for a protected IPA, for example with RMI S2AP permission controls?
-> This rests on an RMM architectural detail that this review could not confirm.
+> 2.53.1-Meta
+>
 
-No, the RMM should never deliver such a fault. Rules CYRMT and MTZMC
-cover the situations when a REC exit can occur. Stage 2 permission
-faults only cause a REC-exit for an Unprotected IPA.
-
-> If the RMM can report such a fault, a Realm guest can trigger this
-> VM_WARN_ON_ONCE() (panicking a host with CONFIG_DEBUG_VM and
-> panic_on_warn=1), and execution then falls through to realm_map_protected()
-> on the already-mapped page.
-> 
-> [ ... ]
-> 
->> +	kvm_fault_lock(kvm);
->> +	if (mmu_invalidate_retry(kvm, mmu_seq)) {
->> +		ret = -EAGAIN;
->> +	} else {
->> +		ret = realm_map_ipa(kvm, s2fd->fault_ipa, pfn, PAGE_SIZE,
->> +				    prot, memcache, &mapped_top);
->> +		if (mapped_top > s2fd->fault_ipa)
->> +			ret = 0;
->> +	}
->> +	kvm_fault_unlock(kvm);
-> 
-> [Severity: Low]
-> Does the RMM forward a stage-2 unsupported exclusive or atomic access fault
-> (ESR_ELx_FSC_EXCL_ATOMIC) to the host in rec_exit.esr rather than handling
-> it internally?  This rests on an RMM architectural detail that this review
-> could not confirm.
-
-As above, no the RMM should not forward these.
-
-> kvm_handle_guest_abort() lets esr_fsc_is_excl_atomic_fault() reach
-> vm_mem_abort().  Unlike user_mem_abort() -> kvm_s2_fault_compute_prot(),
-> which calls kvm_inject_dabt_excl_atomic(), realm_gmem_abort() falls through
-> to realm_map_ipa() on an already-mapped page.
-> 
-> If reachable, a shared guest_memfd fault would unmap and remap the page in
-> an infinite loop under write_lock(&kvm->mmu_lock), while a private fault
-> would fail with -ENXIO or loop.
-> 
->> diff --git a/arch/arm64/kvm/rmi.c b/arch/arm64/kvm/rmi.c
->> index dd518aed5cd06..42fef721d3a9f 100644
->> --- a/arch/arm64/kvm/rmi.c
->> +++ b/arch/arm64/kvm/rmi.c
->> @@ -480,6 +480,291 @@ void kvm_realm_unmap_range_filter(struct kvm *kvm, unsigned long start,
->>  	}
->>  }
->>  
-> 
-> [ ... ]
-> 
->> +	if (rmi_delegate_range(phys, map_size, &delegated_phys)) {
->> +		if (delegated_phys == phys) {
->> +			/*
->> +			 * Another vCPU likely raced to delegate and map the page, but
->> +			 * it may also be delegated without a mapping after an error.
->> +			 * Try to map the page rather than assume it is already mapped.
->> +			 */
->> +			map_size = PAGE_SIZE;
->> +		} else {
->> +			/* Partial delegation - map as much as we can */
->> +			map_size = delegated_phys - phys;
->> +		}
->> +	}
-> 
-> [Severity: Medium]
-> Should realm_map_protected() inspect the return value of
-> rmi_delegate_range() when delegated_phys == phys?
-> 
-> rmi_delegate_range() can fail on the first granule with transient
-> RMI_BLOCKED (after rmi_smccc_invoke() exhausts its retries) or a negative
-> error such as -ECANCELED, leaving the granule undelegated.
-> 
-> Discarding the error proceeds to rmi_rtt_data_map() on an undelegated
-> granule and fails KVM_RUN with -ENXIO, instead of returning -EAGAIN so
-> realm_gmem_abort() can drop mmu_lock and retry (or propagating the negative
-> error).
-
-These are unlikely conditions, but I guess we could handle them by
-returning -EAGAIN (in the case of RMI_BLOCKED). -ECANCELED shouldn't
-happen - the only case is a buggy RMM which requests memory for a
-non-memory transferring operation. So I think just bubbling up the
-result code is fine in those situations.
-
-> [ ... ]
-> 
->> +			ret = realm_create_rtt_levels(realm, ipa, level,
->> +						      req_level,
->> +						      memcache);
->> +			if (ret)
->> +				goto err_undelegate;
-> 
-> [Severity: Medium]
-> Can transient RMI_BLOCKED during RTT creation here (and in
-> realm_map_unprotected()) fail KVM_RUN instead of retrying?
-> 
-> In realm_create_rtt_levels(), RMI_BLOCKED from rmi_rtt_create() triggers
-> WARN(1) and returns -ENXIO, and RMI_BLOCKED from rmi_delegate_page() in
-> alloc_delegated_granule() returns PHYS_ADDR_MAX, which becomes -ENOMEM.
-> 
-> Because realm_gmem_abort() and realm_s2_fault_map() only retry on -EAGAIN,
-> propagating -ENXIO or -ENOMEM aborts KVM_RUN instead of dropping mmu_lock
-> and retrying.
-
-Again, this is unlikely - RMI_BLOCKED is already retried (up to a
-limit). But I guess I can plumb this through to return -EAGAIN.
-
-> [ ... ]
-> 
->> +			/* Replace an existing mapping to update its permissions. */
->> +			if (level >= req_level) {
->> +				realm_unmap_shared_range(kvm, ipa, ipa_top, false,
->> +							 memcache);
->> +				continue;
->> +			}
-> 
-> [Severity: Medium]
-> What happens here if realm_unmap_shared_range() fails on RMI_BLOCKED or a
-> negative SRO error?
-> 
-> realm_unmap_shared_range() returns void, fires WARN_ON, and exits without
-> unmapping the conflicting entry.  realm_map_unprotected() then retries
-> rmi_rtt_unprot_map() until retries exceed REALM_MAP_MAX_RETRIES, firing
-> WARN_ON each time and failing KVM_RUN with -ENXIO instead of -EAGAIN.
-
-Yep, again I can update the code to handle a RMI_BLOCKED and return -EAGAIN.
-
-> [Severity: Low]
-> Does SMC_RMI_RTT_UNPROT_MAP return RMI_ERROR_RTT with level >= req_level
-> when an identical unprotected mapping already exists at ipa, rather than
-> succeeding idempotently?  This rests on an RMM architectural detail that
-> this review could not confirm.
-> 
-> Neither realm_gmem_abort() nor realm_s2_fault_map() tells
-> realm_map_unprotected() whether the fault is a permission fault or a
-> translation fault, and installing a mapping does not bump
-> kvm->mmu_invalidate_seq.
-> 
-> If the RMM returns RMI_ERROR_RTT on an existing identical mapping, two
-> vCPUs racing on a translation fault for the same shared IPA will cause the
-> second vCPU to unmap the live shared mapping under write_lock(&kvm->mmu_lock)
-> and invalidate stage-2 TLBs only to reinstall the identical entry.
-> 
-
-This isn't a bug - it's a potential optimisation. But as far as I can
-see it would be a rare situation so I don't think it's worth optimising for.
-
-Steve
-
+--
+Cheers, Lorenzo
