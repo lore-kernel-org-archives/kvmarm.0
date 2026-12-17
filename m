@@ -1,58 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797508339;
-	b=Pi5D8/ExFmOn5RGm5YiKbqpv+EFD8h7+0E+YJ8XXiOB2dpG5hmhRJw+oMzHkR5UQouig
-	 wJasUxtuNWUt10fxcn1LThm681VgOa8jkEPpYgNC2tFVlXjXXSqRjfNzWHDcqb9mcZxkD
-	 fVRx0KFJf9EnaG5gEYXasDGeL+wZh9bI1xhPYyopcLoULkfaOnH8Eda73+4dtoLR2cXxs
-	 GsrwFGRQHjZEHxxBdEnVT8GWBsLfEzcIx4k0VKi7amleAkQbuu+C/GOBHBKgRqaRgRc0A
-	 vvGcLz3URVXK7CmdzHH8gwRZ6FnU0KNz9FFKl14q4FkZSDWyw8LTtHmV/WRrx4mESXA==
+	t=1797510084;
+	b=IUuVTOY3CLwbpwl6jCwGt2lMtbG87O24tNNWGVfmfn0tv3BPC5nqxRAC8pvig0aX6nIW
+	 ve31+PGyysV6JokuCCHBwkUNMfZZK1yQhEZ5jL5WvnRWhoC9ZUFJHsD0JAykOatiefBQe
+	 zG0eV8SU1/8M0u2wwy6o0SqzoZpTBg/ugSdwqP8x+BKS7JyuYLbhTEDreRE10j8eRYt3o
+	 GdZqn8MCzFtWKbMIE85Rvl1T1qlBS6ZJhdqM/njuzeA8C2gwx6jhwLdMnahJgxJh4sFKm
+	 /4JPRI3qyAqcfpr0eaZ623TdmQtUpHUWDlNEBUHJ3A4fRkijUkenbM9RCdSB7C0ZOfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797508339;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=7Z0xaBQ9fZ2lG7Imio8lIIWj0QAzPrdKz1jn86vpZ6Q=;
-	b=fawC+VORn7wLVhjopS2gl8Lz300DSibqs20LuJubYXBerDRz1Pxif0zzKgf4tmf68RRk
-	 s4dYMpFaGWWoEKParQ6vRxD9TePWWnEn0SQxTJEqoU2AiYAQthFL9yzR78ccM5HNAhz6p
-	 D+JP9QyblyAiFMiMURhdQnwIPZQLEQkO7KtZRBBc54xNxRFlXlfajOnSmb+QxhiPO4XcY
-	 UiRLW77lvQ5W0DlFNlqNZj8wDfks692O/KkUmRUO7y2fPDd5FvD3q/uWllSjpQOylTIQl
-	 VrozO8aYiP2x1t0RFRiTGtK+16W4dC1honjyrLm8WYtHPYshc3pWfop4ggKlx0cFFTw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797510084;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=HjQuhAL4XViaU1fzyc+aGe05jMzhy3ay5Df5mKonAHI=;
+	b=iZF/m6lLnakGDmwBhlHojX0tdU78dz8/QmMQbLNszji3ZLFKNSEyxhvqibT3CZ2EDd2q
+	 6SISHjnAWo6plGoHQqljKZemZ39mRPvPvIlreF4+s8DnV7Mk6oPnTqalhJcASbtU6E3ug
+	 OOsrd16zl/k2U5t8RzTE2hNBoz9iwvJWPpTXDicDJLIvHCiCNlCEkjTOLIMo9wtvyIqYn
+	 dEsM1ZK5abVbLDavDZF7g3g1rjyGx1bojTfc86QCsTPyCnHbT3mUUvqTz43w1k3KtGdgX
+	 vrtwviTXc1ANQWo0oIy3HaQelLC3HiIxyvZdRuHAeh1AvJxwsshnCxTgr+85RxcDSSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=STCRwa0P;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5676E606A33F;
-	Thu, 17 Dec 2026 11:52:19 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=GkBpwB9+;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 86BDE606A33E;
+	Thu, 17 Dec 2026 12:21:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86BDE606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=STCRwa0P
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 03FB31F00936;
-	Thu, 17 Dec 2026 11:52:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797508339;
-	bh=7Z0xaBQ9fZ2lG7Imio8lIIWj0QAzPrdKz1jn86vpZ6Q=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=STCRwa0Pv5Ht2QBri4yxgI4eVbthau6mn3jZ1Giob+Jnhqdu9u2DMxIx8WxI/1Sr6
-	 GslQlUurEupbLd2pnLV5TpcAkvrDPOufPW5+r97PhQaANXKbo+mTMzwlgOw4lMwnKA
-	 jVmQDyDjVfVurMUH1Ac/xGnAaqshlL5Dfd4T+CFmL+HikgvQBwS+om6YhrZkXZiIIl
-	 3zMdFEdCtT0+oUrp9x1Z9VQMwlnudaGU2qndoROlZ/j2C4ZGcJhbPLwpPjVliVexuo
-	 NpGlYlrF9ja3Ej4j5GexKm0WPe1X8lXBFzRr2b5oE8GZBjkSzehOBj4YD8BV2hXClr
-	 yIm3zDYtML9Xg==
-Message-ID: <sashiko-outbox-275166@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 09/10] KVM: arm64: vgic-v5: Report irqfd resampling as
- unsupported
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Sascha Bischoff" <sascha.bischoff@arm.com>
-Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, "Oliver Upton" <oupton@kernel.org>, "Marc
- Zyngier" <maz@kernel.org>
-In-Reply-To: <20261217-kvm-vgicv5-fixes-v1-9-4e187e919e8f@arm.com>
-References: <20261217-kvm-vgicv5-fixes-v1-0-4e187e919e8f@arm.com>
- <20261217-kvm-vgicv5-fixes-v1-9-4e187e919e8f@arm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=GkBpwB9+
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 4024A19F6;
+	Thu, 17 Dec 2026 04:21:20 -0800 (PST)
+Received: from [10.57.34.6] (unknown [10.57.34.6])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id EAFE83F628;
+	Thu, 17 Dec 2026 04:21:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797510082; bh=JeE9XAcbEHOVgvPc7UcbdnahhwqHcUuPfbMo8WprGNA=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=GkBpwB9+AlREcj6FeKdYN0oEQKwPFZS6P0FjtnuOyYBsceCSSGBqXo5ucHVysby4Y
+	 QxDeT2knqoqE6ZTuASN0fQ0j+AbG/MH1z85IbQ/1DfOW4q1cbVX8/EKUL+PaG4jz8O
+	 /EjufgANDgSe7EGYMmzomarRAWuiLl0CXB1iUd+k=
+Message-ID: <9091b366-b5ba-4ded-916c-b9e2e86b176b@arm.com>
+Date: Thu, 17 Dec 2026 12:21:20 +0000
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -62,101 +53,163 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 11:52:18 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7 10/11] KVM: arm64: CCA: Support runtime faulting of
+ memory
+Content-Language: en-GB
+To: Kohei Enju <enju.kohei@fujitsu.com>
+Cc: Steven Price <steven.price@arm.com>, sashiko-reviews@lists.linux.dev,
+ kvm@vger.kernel.org, kvmarm@lists.linux.dev, Oliver Upton
+ <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>
+References: <20261210110722.31693-1-steven.price@arm.com>
+ <20261210110722.31693-11-steven.price@arm.com>
+ <sashiko-outbox-260928@kernel.org>
+ <axqkM0kkCn7dYNfJ@FCCLS0092175.localdomain>
+ <7ac0e7eb-41c2-4699-8a88-9c125390b8cb@arm.com>
+ <axtMARp_JffnfwSk@FCCLS0092175.localdomain>
+ <978a0435-9b68-4b83-b9b1-689b4b508dcd@arm.com>
+ <axvQfRDKtqaI9q7n@FCCLS0092175.localdomain>
+From: Suzuki K Poulose <suzuki.poulose@arm.com>
+In-Reply-To: <axvQfRDKtqaI9q7n@FCCLS0092175.localdomain>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] KVM: arm64: KVM_IRQFD still allows KVM_IRQFD_FLAG_RESAMPLE on
-  VGICv5 VMs
-- [Medium] KVM: arm64: KVM_CAP_IRQFD_RESAMPLE advertised on GICv5-only
-  and no-VGIC hosts
-- [Low] KVM: arm64: data race on no_irqfd_resample in
-  kvm_vm_ioctl_check_extension()
---
+Hi Kohei
 
-commit d36217b4fefaa911db8d7b06c9412f9bbce8936f
-Author: Sascha Bischoff <sascha.bischoff@arm.com>
+On 11/12/2026 10:40, Kohei Enju wrote:
+> On 12/11 10:19, Suzuki K Poulose wrote:
+>> On 11/12/2026 01:34, Kohei Enju wrote:
+>>> On 12/10 15:34, Suzuki K Poulose wrote:
+>>>> On 10/12/2026 13:28, Kohei Enju wrote:
+>>>>> On 12/10 11:39, sashiko-bot@kernel.org wrote:
+>>>>>> Thank you for your contribution! Sashiko AI review found 3 potential
+>>>>>> issues to consider:
+>>>>>> - [High] KVM: arm64: realm_map_protected() undelegates granules it did
+>>>>>>      not delegate
+>>>>>
+>>>>> Hi Steve,
+>>>>>
+>>>>> I tested this series on our hardware and believe this issue reported by
+>>>>> sashiko is valid.
+>>>>>
+>>>>> Please see the details below.
+>>>>>
+>>>>>> [ ... ]
+>>>>>>> +err_undelegate:
+>>>>>>> +	/*
+>>>>>>> +	 * Keep completed mappings: unmapping them would destroy their RIPAS.
+>>>>>>> +	 * A range which cannot be undelegated remains owned by the RMM.
+>>>>>>> +	 */
+>>>>>>> +	phys_top = phys + ipa_top - ipa;
+>>>>>>> +	if (WARN_ON(rmi_undelegate_range(phys, phys_top - phys))) {
+>>>>>>> +		/* Progress is unknown, so pin the whole range. */
+>>>>>>> +		for (; phys < phys_top; phys += PAGE_SIZE)
+>>>>>>> +			get_page(phys_to_page(phys));
+>>>>>>> +	}
+>>>>>>> +	return ret < 0 ? ret : -ENXIO;
+>>>>>>> +}
+>>>>>>
+>>>>>> [Severity: High]
+>>>>>> Can err_undelegate try to undelegate a live granule that this call did not
+>>>>>> delegate, firing a guest-drivable WARN_ON and leaking a folio reference?
+>>>>>
+>>>>> [Linux/KVM]
+>>>>>      [  563.866697] ------------[ cut here ]------------
+>>>>>      [  563.866726] WARNING: arch/arm64/kvm/rmi.c:838 at realm_map_ipa+0x464/0x598, CPU#49: CPU 35/KVM/5009
+>>>>>      [...]
+>>>>>      [  563.866965] pstate: 61402009 (nZCv daif +PAN -UAO -TCO +DIT -SSBS BTYPE=--)
+>>>>>      [  563.866970] pc : realm_map_ipa+0x464/0x598
+>>>>>      [  563.866975] lr : realm_map_ipa+0x1dc/0x598
+>>>>>      [  563.866979] sp : ffff8000f4ddb550
+>>>>>      [  563.866982] x29: ffff8000f4ddb590 x28: fffffffffffffff5 x27: 0000086057fd8000
+>>>>>      [  563.866989] x26: ffff082f95330ec8 x25: 0000000000000000 x24: ffff082f95330000
+>>>>>      [  563.866995] x23: 0000000000000000 x22: 0000000107204000 x21: ffff8000f4ddb5f8
+>>>>>      [  563.867001] x20: 0000086057fd9000 x19: 0000000107205000 x18: ffff8000a4b69060
+>>>>>      [  563.867007] x17: 0000000000000000 x16: 0000000000000000 x15: 0000000000000000
+>>>>>      [  563.867012] x14: 0000000000000000 x13: 0000000000000000 x12: 0000000000000000
+>>>>>      [  563.867018] x11: 0000000000000000 x10: 0000000000000000 x9 : 0000000000000000
+>>>>>      [  563.867024] x8 : 0000000000000000 x7 : 0000000000000000 x6 : 0000000000000000
+>>>>>      [  563.867029] x5 : 0000000000000000 x4 : 0000000000000000 x3 : 0000000000000000
+>>>>>      [  563.867035] x2 : 0000000000000000 x1 : 0000000000000000 x0 : 0000000000000001
+>>>>>      [  563.867042] Call trace:
+>>>>>      [  563.867046]  realm_map_ipa+0x464/0x598 (P)
+>>>>>      [  563.867052]  realm_mem_abort+0x284/0x3e0
+>>>>>      [  563.867080]  kvm_handle_guest_abort+0x484/0x708
+>>>>>      [  563.867085]  handle_exit+0xb8/0x208
+>>>>>      [  563.867095]  kvm_arch_vcpu_ioctl_run+0x274/0xcc8
+>>>>>      [  563.867100]  kvm_vcpu_ioctl+0x304/0x9d8
+>>>>>      [  563.867128]  __arm64_sys_ioctl+0xd4/0x168
+>>>>>      [  563.867146]  invoke_syscall+0xa8/0x130
+>>>>>      [  563.867160]  el0_svc_common.constprop.0+0x4c/0x140
+>>>>>      [  563.867164]  do_el0_svc+0x28/0x58
+>>>>>      [  563.867168]  el0_svc+0x48/0x310
+>>>>>      [  563.867186]  el0t_64_sync_handler+0xc0/0x108
+>>>>>      [  563.867191]  el0t_64_sync+0x1b8/0x1c0
+>>>>>      [  563.867199] ---[ end trace 0000000000000000 ]---
+>>>>>
+>>>>> [RMM]
+>>>>>      SMC_RMI_GRANULE_RANGE_DELEGATE    86057fd8000 86057fd9000 > RMI_ERROR_INPUT
+>>>>>      SMC_RMI_GRANULE_RANGE_UNDELEGATE  86057fd8000 86057fd9000 > RMI_ERROR_INPUT
+>>>>
+>>>> No, this is an RMM bug. RMI_GRANULE_RANGE_DELEGATE is supposed to skip
+>>>> granules in the UNDELEGATED state. See Failure condition `state`, which
+>>>> says:
+>>>>
+>>>> "While processing the target range, the RMM encountered a Granule whose
+>>>> state is neither GRAN_DELEGATED nor GRAN_UNDELEGATED."
+>>>
+>>> I'm not sure why we would expect the granule state to be in the
+>>> GRAN_UNDELEGATED (or GRAN_DELEGATED) here.
+>>>
+>>> If another vCPU has already completed RMI_RTT_DATA_MAP for the same IPA
+>>> using the same PA, wouldn't the granule be in GRAN_DATA state, in which
+>>> case RMI_ERROR_INPUT from RMI_GRANULE_RANGE_DELEGATE is expected?
+>>>
+>>>>
+>>>> The interesting question is, did RMI_RTT_DATA_MAP also fail ?
+>>>
+>>> I didn't see RMI_RTT_DATA_MAP return an error for that IPA range.
+>>>
+>>> However, realm_map_protected() explicitly handles RMI_SUCCESS with
+>>> out_top == ipa by setting ret = -EAGAIN and jumping to err_undelegate.
+>>
+>> There are two things here :
+>>
+>> 1. RMM must not return out_top == ipa if there already exists a mapping, it
+>> should report the ranges that it matched.
+>>
+>> 2. Lets say the first CPU succeeded in the Granule delegate and is in
+>> the DATA_MAP. Since we use the write lock for faults, only one should
+>> proceed with the DATA_MAP and complete it before the lock is released.
+>> So, definitely the second CPU must not see the partial progress and
+>> hit a RMI_BLOCKED or RMI_BUSY. So the second CPU must observe GRAN_DATA
+>> like you said, but the RMM must behave as (1).
+> 
+> I agree with (2).
+> 
+> On (1), I agree that out_top must advance once the RMM has matched the
+> entry. But TF-RMM checks for a pending IRQ **before** checking whether the
+> first leaf entry matches the requested PA, so it can return RMI_SUCCESS
+> with out_top == ipa even if the mapping already exists. My log doesn't
+> show out_top, so I can't confirm that this was the path taken.
 
-KVM: arm64: vgic-v5: Report irqfd resampling as unsupported
+Just an update on this one. We had a discussion on this w.r.t the RMM
+spec angle and confirmed that the behavior of the tf-RMM needs to be
+fixed. i.e., tf-RMM must return RMI_BUSY instead of RMI_SUCCESS, when
+it yields without making any "meaningful progress".
 
-This commit adds a no_irqfd_resample flag to struct vgic_dist, sets it
-during VGICv5 creation, and uses it to report KVM_CAP_IRQFD_RESAMPLE as
-unsupported on VGICv5 VMs.
+Section B4.2 RMI command return codes (RMM-v2.0-beta4) :
 
-> diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
-> index 6db64bf201feb..5aee0280561a1 100644
-> --- a/arch/arm64/kvm/arm.c
-> +++ b/arch/arm64/kvm/arm.c
-> @@ -410,6 +410,9 @@ int kvm_vm_ioctl_check_extension(struct kvm *kvm, lon=
-g ext)
->  	case KVM_CAP_IRQCHIP:
->  		r =3D vgic_present;
->  		break;
-> +	case KVM_CAP_IRQFD_RESAMPLE:
-> +		r =3D !kvm || !kvm->arch.vgic.no_irqfd_resample;
-> +		break;
+"
+The command failed to make progress, for an IMPDEF reason.
+The reason for the lack of progress may be temporary, and may be 
+resolved without requiring any action to be taken by the Host.
+The command did not result in any changes of system state.
+"
 
-[Severity: Medium]
-Should arm64 also override kvm_arch_irqfd_allowed() to reject
-KVM_IRQFD_FLAG_RESAMPLE when kvm->arch.vgic.no_irqfd_resample is set?
+Steven has addressed this in the series, but wanted to update you
+on the RMM behavioral change.
 
-Without an arm64 override, kvm_irqfd_assign() falls back to the weak
-default in virt/kvm/eventfd.c and still accepts KVM_IRQFD_FLAG_RESAMPLE on
-a VGICv5 VM when userspace probes KVM_IRQFD directly.
 
-Because VGICv5 never calls kvm_notify_acked_irq(), a level-triggered SPI
-asserted through that irqfd stays permanently asserted and resamplefd is
-never signaled.
-
-[Severity: Medium]
-Can this still advertise KVM_CAP_IRQFD_RESAMPLE on a GICv5-only host or a
-host without an in-kernel VGIC?
-
-When userspace queries /dev/kvm (kvm =3D=3D NULL) or queries a VM fd before
-KVM_CREATE_DEVICE, this returns 1 even if vgic_present is false or
-vgic_v5_probe() only registered KVM_DEV_TYPE_ARM_VGIC_V5 because
-ARM64_HAS_GICV5_LEGACY is absent.
-
-Userspace then assumes irqfd resampling is available even though no VM on
-the host can support it.  Gating this on vgic_present &&
-(kvm_vgic_global_state.type =3D=3D VGIC_V2 || vgic_host_has_gicv3()) in
-addition to the per-VM check would report 0 on those hosts.
-
-[ ... ]
-
-> diff --git a/arch/arm64/kvm/vgic/vgic-init.c b/arch/arm64/kvm/vgic/vgic-i=
-nit.c
-> index 7050e274b7420..0ae1ed7cd210f 100644
-> --- a/arch/arm64/kvm/vgic/vgic-init.c
-> +++ b/arch/arm64/kvm/vgic/vgic-init.c
-> @@ -217,6 +217,9 @@ int kvm_vgic_create(struct kvm *kvm, u32 type)
->  		 * time they will be correct.
->  		 */
->  		kvm_timer_init_vm(kvm);
-> +
-> +		/* VGICv5 doesn't notify KVM when an interrupt is deactivated. */
-> +		kvm->arch.vgic.no_irqfd_resample =3D true;
->  	}
-
-[Severity: Low]
-Is there a data race between this plain write to
-kvm->arch.vgic.no_irqfd_resample and the lockless read in
-kvm_vm_ioctl_check_extension()?
-
-CPU0                                 CPU1
-KVM_CREATE_DEVICE                    KVM_CHECK_EXTENSION
-  ...                                  kvm_vm_ioctl_check_extension()
-  kvm_vgic_create()
-    no_irqfd_resample =3D true             !kvm->arch.vgic.no_irqfd_resample
-                                           <-- data race (no locks held)
-
-kvm_vgic_create() runs under kvm->lock and kvm->arch.config_lock, while
-kvm_vm_ioctl() dispatches KVM_CHECK_EXTENSION with no locks held, so
-concurrent calls on the same VM fd trigger a KCSAN data race.
-
-Pairing WRITE_ONCE() here with READ_ONCE() in
-kvm_vm_ioctl_check_extension() eliminates the race.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-kvm-vgicv5=
--fixes-v1-0-4e187e919e8f@arm.com?part=3D9
+Cheers
+Suzuki
