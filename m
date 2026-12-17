@@ -1,108 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=207.54.90.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797475412;
-	b=z7bOBV+Jox6CgF+QgK9TewWAQLMbMvRnBl9nr80ex/0qzNNJiflL6jXxkns39fAzhh+s
-	 w+KZQkcIpNxNQkzWL7SnxlcgcqzO5z3ql+uCIKjWobtaMcULti9GrfYvnppBAoYE+4DRa
-	 R9v39hrmoYbXHCuFvTJilmzrytNE8aMsGyaj3tCVVXbqohaVUMKPQJCMTnHeXG2YW/HhN
-	 Tv5OPP/DH9mCyO+pQFpcfoFosysxU/OR+EGvC4n4YOptYVhyO1zs51sH0kAV32/XgdbK7
-	 zMRuIaKd+kcRcEykbYmFBc2c9BmP3WyKl1kqqoAx8rAnFG9gHe3dc3njmRMegBLryCQ==
+	t=1797484701;
+	b=kVQfmiXzCOZ/9G7d9m2qmjqf8K26989duhP84s29vAym6uxlU34d8Zv5lzGkF52BVjOa
+	 2Strdr/mKn1MI8vEsNbrnzSiMg2SefbVxT11fhPeqqxcE1EL6N8sadrEzYTkDIjx8Ayed
+	 xQc6l6pJqtIIcXYFm7UqnCOdtMroOczD+A0dFUDO8yPYojpgjFyLIi4D7SFg/uNKPzDzC
+	 +4ySp2uau8itVFL0+z/o/Fq4l5fG0SHkB+9o+MkcPxKyng5V0YfhWb2TTGWRu2OGT27cT
+	 XtFwDz1eOFT473yeYccwmps4ZxJJJu6g2Z+WjW8SUtqEopDdNn4CSGBLtGIpC9Sfr7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797475412;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=00TcMcEbzAONhh3xJe92pybKWpuuMq8IKzo0SzpfJVI=;
-	b=FWIEa9r3pRYM5vNN0x0nYo+k2ENmnTyb29aQQAnBmOKDsKiAYeiYp0DbFosGNgynrS7N
-	 M9nnDwmWfcDrH40l+pFFlQDUAl1rzbx5/j5EwmuPsTGK7X6rayh/3jK5S6z/twSdLgVcx
-	 CUsmZ74LrSt0jNljkCgp4TL3HUYnwZvEW+/afynC83jW/qZIwRgGEiMezjFuiCw8obcSi
-	 7hbUTOU/Ol2DDcH+mg0KXr1TflVMMMESoFniZcassUR/8ZCj9Ws6mMgN82z4tArVn7896
-	 z/2pHVFSu/F0rI0FE+QZ2g6N9c55ArDV6zI3xetGyYcueDhSKqpM0+eLypFbC20Zq5w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797484701;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:Received:Received:Received:Date:
+	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=8gviesKU9AEXe8MzITfIphdh8ZOHR/G/UKTV+SxAQ7I=;
+	b=f4zx+x2IKlG2ludMT8jv6QoBLZj2vDDwaJ8iewgDyUTblsGxHq/u0CXYSNJ0x4YeYwbl
+	 6ziz0enLDad9pHOGu3YT0ECn9ZVu/KrtDBQNxiMoFwwxD6cXZyqWZHm+UBGuBfHMG4N/b
+	 KBX22iaOUKBWCcwTyOV9X16gRe+0yw+sBO7jw0dL+naFmq0hzjyGBFNeW2lciDDiIAAuO
+	 P0wyrCM+ySstndRWR/K3AenOtzrch2myjtuqkusmMdRmVbu6P0erR9FP3n/Pbp7dkbuVL
+	 CN/jFxUrP8MxWoCom4EzWx5c0qRSRst4US8UHYsljO3gYG1X7F+mhA13R6m6MSoBCNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=alien8.de;
-	spf=pass smtp.mailfrom=alien8.de;
-	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b="kDO4Fb5/";
-	arc=none smtp.remote-ip=65.109.113.108
-Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=fujitsu.com;
+	spf=pass smtp.mailfrom=fujitsu.com;
+	dkim=pass header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=X2Vc7oFZ;
+	arc=none smtp.remote-ip=207.54.90.48
+Received: from esa2.hc1455-7.c3s2.iphmx.com (esa2.hc1455-7.c3s2.iphmx.com [207.54.90.48])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93900606A31D;
-	Thu, 17 Dec 2026 02:43:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93900606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72A67606A321;
+	Thu, 17 Dec 2026 05:18:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72A67606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=fujitsu.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fujitsu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=kDO4Fb5/
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id A4C0840E021D;
-	Thu, 17 Dec 2026 02:43:28 +0000 (UTC)
-X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
-Received: from mail.alien8.de ([127.0.0.1])
-	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
-	with ESMTP id xCpwEfD97n6o; Thu, 17 Dec 2026 02:43:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
-	t=1797475405; bh=00TcMcEbzAONhh3xJe92pybKWpuuMq8IKzo0SzpfJVI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=kDO4Fb5/FySD2oS0YEpqauUpVa7qHup8MX3HBzkF7nZ79hr4kbEuIFWNbVTrTCbTQ
-	 8aSiiQ5P5mTSXJp4Ha2WD0XJnfV2xdTOaEpBt8JUEhOnhsN0dc5F0tSQNdlBuLuOw4
-	 m1TaZWuS5RU9Vl2J6TCF/TPAolvBhbtdHso1XgLEr3zYp6BaQYAc6zE8DkICcRl6Kf
-	 j7yQ16dZyIYRd3fwd7gpjCd+aUQkph67GSu9CPqWFGJ0wH8vSCkPegj3LFP/PxAryT
-	 oxmFw+YnXRjtgaLiK7W3slGc5jH6hyELUzz2lojY/92CrdZ4oL+k37/piU9iG7pIYQ
-	 CaB8Bj1OXE4ABDzfXDfEasEWgcpHPrSYW7RvPgKl6eb8alncS3V/SuETXE6Kyu6VSM
-	 JFIpY7+KgyQd2tatQxh5CLErJLTPKjPmfb6qtgy8hkuAvnr+kkSVOLwVUX50TCrGPJ
-	 ND9FTWUCj14JllzcoRvCeTg4ZEFgmP393zuzfXDF++p3hjy5PPeRt5gMBpQ1Agabeo
-	 X5KIS4wgaGL/flqpGvrrBzlQVw9aW8KOkcUsw+FsmGcTtXQjXz4+IVns85cEMzhZlc
-	 0U/8B97uy3h8JXAwN9uYNTSw9jFWUI2cCM4IdCwX/UwHB+vFEWSOHFS8TS6exBA+Ql
-	 bxYyk+Vk6IT2nZ3NbYaN+1+M=
-Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::1b])
+	dkim=pass (2048-bit key) header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=X2Vc7oFZ
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
+  d=fujitsu.com; i=@fujitsu.com; q=dns/txt; s=fj2;
+  t=1797484701; x=1829020701;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=vNA+tNaK/XAm6xXtjYi0BEgaIudXbgdu5mF+6gC5TCU=;
+  b=X2Vc7oFZZxwFEP9g+0AbxGmMX2xe38oQIgn7DSofZ183LDFbtwUc5cYh
+   U/zl1zFKh7W9cwxCCdYab2JrNhKtT/H7KuCwOPDJ9UHdujgw/MxUuOOfk
+   1lONxDO//L4LBgOr2Xmu5F6EQOlIZJ+dfiA8OsUqWTkM3aL3eJiTf0sOW
+   dqzolpLkKSItg7+4hysmIURMmm+ps7A+Sr/onSyY72XNed/T4BMsWX2pR
+   A5V/bpDsMgIC/IyHqKkhPnfMWvyyy1uGdGcAL31m++9LvAxVHavhzOmRT
+   aOT/5XZgiiTOjJdWogoe+2C1m9xqzrJ47oisLZ/T22JxjAbjpmC2xrz+D
+   Q==;
+X-CSE-ConnectionGUID: LJZh8jJATQedt4ss8dgX8g==
+X-CSE-MsgGUID: LYSG57T1RgStssZ8tfKv2g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="265758217"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794841200"; 
+   d="scan'208";a="265758217"
+Received: from gmgwnl01.global.fujitsu.com ([52.143.17.124])
+  by esa2.hc1455-7.c3s2.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 14:18:13 +0900
+Received: from az2nlsmgm4.fujitsu.com (unknown [10.150.26.204])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 8AA0C40E01B4;
-	Thu, 17 Dec 2026 02:42:41 +0000 (UTC)
-Date: Wed, 16 Dec 2026 18:42:38 -0800
-From: Borislav Petkov <bp@alien8.de>
-To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: Catalin Marinas <catalin.marinas@arm.com>,
-	Jason Gunthorpe <jgg@nvidia.com>, linux-coco@lists.linux.dev,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
-	Marc Zyngier <maz@kernel.org>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Steven Price <steven.price@arm.com>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Will Deacon <will@kernel.org>,
-	"T.J. Mercier" <tjmercier@google.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
-	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
-	linaro-mm-sig@lists.linaro.org,
-	linux-arm-kernel@lists.infradead.org, linux-media@vger.kernel.org,
-	linux-mm@kvack.org, kvmarm@lists.linux.dev, patches@lists.linux.dev
-Subject: Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
- decryption transitions
-Message-ID: <20261217024238.GDayNMHjH8Um-igPVF@fat_crate.local>
-References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
- <20261216053807.127524-10-aneesh.kumar@kernel.org>
- <20261216071955.GBayI7m4XXa4-E-SsL@fat_crate.local>
- <yq5aecbhk4hk.fsf@kernel.org>
+	by gmgwnl01.global.fujitsu.com (Postfix) with ESMTPS id 0B43F1000349;
+	Thu, 17 Dec 2026 05:18:13 +0000 (UTC)
+Received: from az2nlsmom2.o.css.fujitsu.com (unknown [10.150.26.200])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by az2nlsmgm4.fujitsu.com (Postfix) with ESMTPS id BA6571007113;
+	Thu, 17 Dec 2026 05:18:12 +0000 (UTC)
+Received: from FCCLS0092175.localdomain (unknown [10.8.239.116])
+	by az2nlsmom2.o.css.fujitsu.com (Postfix) with SMTP id 559641800D6D;
+	Thu, 17 Dec 2026 05:18:03 +0000 (UTC)
+Date: Thu, 17 Dec 2026 14:17:58 +0900
+From: Kohei Enju <enju.kohei@fujitsu.com>
+To: Steven Price <steven.price@arm.com>
+Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev, 
+	Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>, Will Deacon <will@kernel.org>, 
+	James Morse <james.morse@arm.com>, Oliver Upton <oliver.upton@linux.dev>, 
+	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, Joey Gouly <joey.gouly@arm.com>, 
+	Alexandru Elisei <alexandru.elisei@arm.com>, Christoffer Dall <christoffer.dall@arm.com>, 
+	Fuad Tabba <tabba@google.com>, linux-coco@lists.linux.dev, 
+	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>, Gavin Shan <gshan@redhat.com>, 
+	Shanker Donthineni <sdonthineni@nvidia.com>, Alper Gun <alpergun@google.com>, 
+	"Aneesh Kumar K . V" <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>, 
+	Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com, Lorenzo Pieralisi <lpieralisi@kernel.org>
+Subject: Re: [PATCH v8 00/12] KVM: arm64: CCA: Prepare Realm memory management
+Message-ID: <ayNvXadIuzzLMNSP@FCCLS0092175.localdomain>
+References: <20261216161749.161009-1-steven.price@arm.com>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -114,18 +96,40 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <yq5aecbhk4hk.fsf@kernel.org>
+In-Reply-To: <20261216161749.161009-1-steven.price@arm.com>
 
-On Wed, Dec 16, 2026 at 02:05:19PM +0530, Aneesh Kumar K.V wrote:
-> I meant the CoCo firmware stack. As you can see from the existing x86
-> callers that need zeroed memory, they do memset() after a
-> private-to-shared conversion because the conversion can modify the
-> contents.
+On 12/16 16:17, Steven Price wrote:
+> This series adds the memory management plumbing for CCA, building on the
+> basic RMM support [1]. Thanks to everyone who reviewed and tested the
+> earlier versions. Because of the changes to the teardown paths I
+> haven't kept the Tested-by tags and I'd appreciate it if you could double
+> check everything still works.
+> 
+> The first patch is new and rejects unexpected stage-2 access-flag faults
+> for both pKVM and CCA Realms. The remaining patches introduce internal
+> Realm VM state, prepare Realm stage-2 setup and teardown, and provide
+> RTT mapping and invalidation helpers.  Realm memslots are restricted to
+> the lower half of the IPA space because the protected and shared halves
+> alias each other. The final patch connects the helpers to KVM's stage-2
+> MMU operations.
+> 
+> This is the memory management portion of the larger Realm host series.
+> Realm descriptor creation, REC entry and exit, activation, and the new
+> uAPI follow in the integration stack. This series alone does not enable
+> Realm creation.
+> 
+> The integration branch [2] includes Realm creation, REC entry and exit,
+> and the remaining host support on top of this series. The MM branch [3]
+> contains just this series.
 
-What CoCo firmware stack and what does that have to do with zeroed memory?
+Hi Steve, thanks for updating the series.
 
--- 
-Regards/Gruss,
-    Boris.
+I tested the v8 integration branch, booted Realm VMs, and ran some
+workloads inside them on our real hardware. I haven't encountered any
+issues so far.
 
-https://people.kernel.org/tglx/notes-about-netiquette
+For the series:
+Tested-by: Kohei Enju <enju.kohei@fujitsu.com>
+
+Thanks,
+Kohei
