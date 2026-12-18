@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797592897;
-	b=bcVTaDNtHko7YYgHbSbCGql/Er3c61XBRpw5Pl5NyWnyWO5xrZVwkAyY6GpgvdSb/Mg9
-	 999/6tbZnwP+qA+S7HSaNS78X8ofcPsB82ySgAZdNr4MRuzb/C+f0VpaVEWxD4Kl6jA2J
-	 DExcPSUgezMjvVatfMPYXSuQU88pxCQdwK33hNbNuuDksP16booSs7/pSGOK0au/fv6VM
-	 SWtKin/kVP31z48D3ctP7LYqYF4N8V324uiIdC8D1vmTerXLwdoVg66yT2YDO8oA6UGyS
-	 HXJ67rCwMhLxSfYG6Pu/PuM7IVZfjYzlu4424TR64sE7fmwWX66fcXoeCzZcoq7mzPg==
+	t=1797592900;
+	b=FclOjcxMGbcv9xUa5KmTySz2wG7U5FdTviF0b+k5A9tVP96lIgbaWZYHXdJxffz/40eN
+	 TM4W7IGO4DCT00ljxd4W/TiABmD0PMP6UDxcig/MpMsOVj4fT5HBr4RjMYhxkzpH7F7lz
+	 MGmuO012dckVHx4XFlWyBwWa9TOuNdHN0s96XMSOzjsksNVh5m7QoosH7o2yfginYrrlu
+	 YzObcFwubsirQcqEV+jennqeXykW5mXdQDd2vVVTeRhsXPO/LDdbGOAAbuUh4TEr5Ewwg
+	 EblGMLacTmqNB6qG6zCNBsmnpbZqdpYI8gFyiVmwl8tiMEUxUbAlpXqacpnnjdykWNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797592897;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797592900;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=/trIjN5DnYyjpZsImjfDCW4fP2cuI8LESVFxOgHZE8Q=;
-	b=kypB/D0kjOgdUdPLDtTnDv8C3GDBmLObBE8OjPCSo9HnSRQEHZgzKm5+BaioPMSh0ews
-	 4Iy4vTFCVfMHXSxkjairPqIhrPtz+veP4jSioLGsvaZcAs6TAgr/S8MFxGN5ZUA5Z8Uvo
-	 jjqhHKN8TSWUaifZQKiAIskV1nQu05MFAbxWQ0Vvg44OgClzKrSu2HKs1JuNG904EtI5G
-	 tO50IB3/Ntm1rGNpg8fu4OgwnqtsKABPQ6YZVfx6EMWhC8KP1mOmreuO5B7l6OafFSzoZ
-	 btfRtWJ9Blrbsjt2LBnyCji4sVhcJUJBN05x5dES1KdbJfnEjq/vvJ1JO6x2sQTFJIQ==
+	bh=eeXxs2yttyCoLbZ90Kff5tTXiE34q5+CYcD+3x6Si2Y=;
+	b=Lx3s94wJdUR39uD+dJVoID/Olfw66LgLUdcw/Fd1AtbI8Xoce+tYm7WoasV0W/c941Be
+	 AiRya4/Xl7oq4QAcIsiybjN8ECoTiWmrU7t7bLTghRPHaRS0rDL8YgjDIrxXUjkrvvN8p
+	 IwMBTHTEm6PbvplD1TTvvt5yIrlcYJI4KuUOJTMhD4ThVIrfbHXpoM7yygQZmRRJF9I5T
+	 niuQQ9xU34dI5baEvBnPm4QRfRahGnDgjBEgcVcs1i3gJRkRdec3Q0vTlBNNxm4fztzEZ
+	 hQzkZMNYP689Zvjzuv7JcPVl2Hf0Gi5/0j22rozn/zU8QQXo+mQbzmDAXZMwQZKOgYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=pereq.eu;
 	spf=pass smtp.mailfrom=cryspen.com;
-	dkim=pass header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=X5rfunas;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	dkim=pass header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=UcYc0nAh;
+	arc=none smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46F4E606A32D
-	for <kvmarm@lists.linux.dev>; Fri, 18 Dec 2026 11:21:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46F4E606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F298606A32E
+	for <kvmarm@lists.linux.dev>; Fri, 18 Dec 2026 11:21:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F298606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pereq.eu
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cryspen.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=X5rfunas
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bc37c1b6deso17475115e9.3
-        for <kvmarm@lists.linux.dev>; Fri, 18 Dec 2026 03:21:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=UcYc0nAh
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4eb1151b3easo1307757f8f.3
+        for <kvmarm@lists.linux.dev>; Fri, 18 Dec 2026 03:21:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=pereq.eu; s=google; t=1797592896; x=1798197696; darn=lists.linux.dev;
+        d=pereq.eu; s=google; t=1797592899; x=1798197699; darn=lists.linux.dev;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=/trIjN5DnYyjpZsImjfDCW4fP2cuI8LESVFxOgHZE8Q=;
-        b=X5rfunasa33M/zCEfxz5RLlS61ddzVOFua18tdaYXugqBENuC9WwcwwIp8hMBAWj31
-         AsFYaptb/GSFaSi+KyvxQs2m4gULSTKg4vPVGm9VII9DzJo36u5g1Wzkzk0fdWPdpk56
-         6t+XHWKu9EddquhPQOepbtfGBMIRowoeNgl14VBtZt9GNuaRJXVdfZ4tr25BYlfuQsSW
-         viKpOfnZLfw840fy95gpSl96wC/31TpE2JFX36vSYGGzFbqrv9OrwudiL1dY8cVTFFIw
-         EE6V9Gb3WR0KDjNUfR4w2hTtRIdjaKQqhVYUKeW84JA6rySO44Sxx2WXBHFQnlpdXzJy
-         30dw==
+        bh=eeXxs2yttyCoLbZ90Kff5tTXiE34q5+CYcD+3x6Si2Y=;
+        b=UcYc0nAhxG8B6ZBQmQXwz0zdgwhf+wH+QQvQbFz1mCLqCO2UJqeJbJqOa1HTB4bsK2
+         cc/l4DRiX6mgJY9y/ux0mNHHPZvCuWmNAHD0WzoEmS/4Nt6OYCpZLxF+i+qFQGyrk/Nt
+         hcvuR43gwWGE5ZiJVJ8PI3D4JItJQi99B5VK3bLadMcHLVjP9ZcrlgoeGHuvtJRzUrxF
+         lu8Nxp4Opa13jXkc9WsbWMn+fNqLnh2c+uPNid2pUL/KkzjHwEaOE5kEyEKNnavqYq+Z
+         wjAEK5rD2OMd7I51+yaZdP9TU8DnlEgyudEo8Zyt8/zf8/hvXfzMIqJ8gxb50enuv4VV
+         ZwCA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797592896; x=1798197696;
+        d=1e100.net; s=20260707; t=1797592899; x=1798197699;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=/trIjN5DnYyjpZsImjfDCW4fP2cuI8LESVFxOgHZE8Q=;
-        b=VEQYNVhZxhK2fiiy3K4ZNvauTSk5n9tuyvVa08ICFlAR3NBJwNVSJT5/ZX1w30QwiO
-         bqRijDESWAj4Cvp/7pi8t22+qjYqWqo3K42KRS0gdFhUvMZmy05lcByPnI5dTNgogkEc
-         FfP8OsjzVv8WLXpH8bqd9JNdsut8N/sR6PIv4MQ6juSUGc7jc6iJg0G3WKWwN7mk0MJw
-         jllCzmzqevWcJr+HzErmesBJXhOO3/kfpEQgPfh5qFO/mu4U71NYI3rWP/jUxQBTmj5Z
-         PlKj+XPeLVkdqOx6BWtQfD/AXlobLRhlxG9pY+m19uyMG6vDTVnLnLXWhN52HK8tMNUL
-         tJNg==
-X-Forwarded-Encrypted: i=1; AL+hErHAGFaZSTJElEuR0glPg7BCd4j5LD5oi8VUYw2x3U68+xSVpuIwCbg4w/U2XC5YpSSN9oDTkk8=@lists.linux.dev
-X-Gm-Message-State: AB4q+uGTtSShMfLO5r3O4qQy6rVCyTBPl80dQeHhsXeCSy/N41I4xb5y
-	AELBe5PsSTfD7zb55yamBLzo4AHb+nzExUfPQb++hei+pcPO8a4lH4si2tqHcOaUwEY=
-X-Gm-Gg: AZFdTZdoYUs06/C4vAS4hf+8NJRy8qwITwgjyPTUpUSDsj+EWeXIqRE/lg2iB5/pV4S
-	+nQQ1nYjNdzUB3iuGt+jbgi31XcNMEGuMiee5lF/icYGXMx8KkZMES3uJtOEZua4D4m8JmkzA4v
-	4rNwNhmcz5vxAXj38YXbqLqv8KBluezHuA5+iuf+BRyXz8IqOIJBvkH5zYPDvHkrSUdSq1FJG3u
-	SXrO75STT2O1epyz1ylGdIKKumNGR6rdlusKXxgErbJbGfOMr/VDjLzQ3YUwvTq3chDW/2KculC
-	R8m+a/hXNARfYCb9ZdxxmUGVO4SuRG8kUthgz7/CHkIn0By5WYWHLVNm+msmPwbO3nAE4D+xMCd
-	2ZAZBcrW8dapPNznRwSq7SAhmn8RAnxoO37jlChCQfK1hkQxGkEWv+a2iVIgBsTgOCMFQGj5bXB
-	MHmEu3DTjjLUeWunyCa4Z2jcL/HGdyn6zqs5xAdprLgYZiNghdeBE6yS1Ym8mz0AUMYRyKARz3O
-	Vd+5qam/Ox9Iz+v5+/pIozBN12V2lTe8mS2TE9S9PnFc/6TplSD7817Jzu3PWEUP0zVmIwLptCl
-	c5f5dWbCIzHSaLcb8UFy8oN6fkJR6+LxEpkBArqIGA==
-X-Received: by 2002:a05:600c:8b27:b0:4bd:957a:b3cc with SMTP id 5b1f17b1804b1-4bda5f6955amr29491115e9.30.1797592895728;
-        Fri, 18 Dec 2026 03:21:35 -0800 (PST)
+        bh=eeXxs2yttyCoLbZ90Kff5tTXiE34q5+CYcD+3x6Si2Y=;
+        b=0QwpYm9huAL67kWscoG8ohDHCFjAjE23GgUASJ75yeGOA+zMdt8IKnzEmxsZPMXdx0
+         KrRnGPZVdzcIF7vcXIxyiYZlDc69aKWvjYZhw6mR2L6wUfsgjKcAsIzSXnaR9dqxbdDR
+         Kuj9qmux7fSdRZDPxJMmijUoitymTe52z1OdtxNMFDRdXMDLcRUKvIn6Rba8N3ctWLBw
+         GNMhauEZq7doh+qjYt7+puruNoB43477aQnYPHn3ZZFn6yWLUUjtjXFZHAKBgDRlSJhK
+         ARdb0XhCmiPCl4qWMEzjllZ8zDF6QxS8vT9nnpab2G3w3yYxxi5053Z1eoSSiGHkLlD0
+         DrAQ==
+X-Forwarded-Encrypted: i=1; AL+hErEFAMBNtTZ1bY7mW+yu+WXjW/AKOLhaDUHERLKCr61oIVCLLqRye4BYlgR7TY3mRK+1Febo89s=@lists.linux.dev
+X-Gm-Message-State: AB4q+uE1n06Agf8KVXPFHWDeleZcQwn0Fkd+IbpiROYzUyyO4FJN9oqF
+	ghGQwHfzKffeUIXZLVoNeJAKSR//uygzRJd/IUk/2BYB8VusmvZg+Iyj+4RvRNw0kpo=
+X-Gm-Gg: AZFdTZfK8uVOW3t6HE5/VcJ4fZ4/J078wVHwvuWV0eNqCBlyc4WlXn1rvDbIiA5DWYV
+	38fzdQwbpJM3uXgqDJ5JvzrHgNfcaXKP0EX2jvnZUsXrU4xx5wgf7GoOc/WetQLR6m7XKmn43Sa
+	/eMoZ1dA+lx0Rk1yA9jVrwXy9/oNZq4O7QdMcFOQh+fInXMdzaOLo0o7J9LIlHb8SYNFiC3y8ED
+	dIHBkNytvakXhvLAcFT+TMdVeQbdwpjuyMaS1Qyn/wTrvoL4oZh59ZMyB/XoZ7iRqei0JmmY2gR
+	D2VlaN4BpHUvh5NCA2ghlfGu9t8dcCPMLdEgjjWPTkH76NGjLp2KUYEclIpgLvwjmvxbMXiJ+iR
+	rS+0A1VcrFj3OdGyqeZZFqLnGnyOCUqqyub/t6GcpeOlHGarbIdDsX1KpwBf5iOful5dSWqLzH5
+	GrtOIe4mbADyZaJRQEIIUS5ftxlgJlqnDYGP9Zm0kki8fco2C1MWbmELEQjiZOTjLbbCWFs+Ez4
+	xcOOWuUYn8IvRbmPpLSlqQ2lhL9wP493u3jq+VK0gDRAS5lnvRrLD6dOz5Y6vp1J5vnviS8gtm6
+	fpxoCwhkFchw+pcywgKjxYxiO3DeKJKXkZkkfWOVeMCnNA5OgeEVvuOQKFf17nM=
+X-Received: by 2002:a05:6000:45ca:b0:4ec:278:9e1f with SMTP id ffacd0b85a97d-4ec1df53df8mr6600235f8f.12.1797592898865;
+        Fri, 18 Dec 2026 03:21:38 -0800 (PST)
 Received: from localhost ([2c0f:3d00:6be:8900:2be5:31ba:2a22:f6a6])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bd7ec72sm356115615e9.2.2026.12.18.03.21.34
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eba2ea9c6asm12308885f8f.18.2026.12.18.03.21.37
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 03:21:35 -0800 (PST)
+        Fri, 18 Dec 2026 03:21:38 -0800 (PST)
 From: Dan Carpenter <dan@pereq.eu>
-Date: Fri, 18 Dec 2026 14:21:05 +0300
-Subject: [PATCH 3/5] KVM: arm64: vgic-v3: Reject REDIST_REGION after a
- legacy REDIST address
+Date: Fri, 18 Dec 2026 14:21:06 +0300
+Subject: [PATCH 4/5] KVM: arm64: selftests: Update the mixed REDIST_REGION
+ and REDIST test
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -94,7 +94,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-vgic-setup-v1-3-b4fac7ab895f@pereq.eu>
+Message-Id: <20261218-vgic-setup-v1-4-b4fac7ab895f@pereq.eu>
 References: <20261218-vgic-setup-v1-0-b4fac7ab895f@pereq.eu>
 In-Reply-To: <20261218-vgic-setup-v1-0-b4fac7ab895f@pereq.eu>
 To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, 
@@ -115,52 +115,34 @@ Cc: Karthik Bhargavan <karthik@pereq.eu>,
  Dan Carpenter <dan@pereq.eu>
 X-Mailer: b4 0.16.0
 
-A VMM places the GICv3 redistributors in one of two ways:
+This selftest checks for bugs where we mix the old
+KVM_VGIC_V3_ADDR_TYPE_REDIST and new KVM_VGIC_V3_ADDR_TYPE_REDIST_REGION
+redistributors.  It registers a REDIST region first followed by a
+REDIST_REGION, but it uses index 0, which is rejected by the index check,
+not the mixing check.  Add a REDIST_REGION with index 1.
 
-Old: KVM_VGIC_V3_ADDR_TYPE_REDIST
-New: KVM_VGIC_V3_ADDR_TYPE_REDIST_REGION
-
-They are described in Documentation/virt/kvm/devices/arm-vgic-v3.rst.
-It is not allowed to use both ways and vgic_v3_alloc_redist_region() has
-a check to enforce this but it is not strict enough.
-
-	/* Don't mix single region and discrete redist regions */
-	if (!count && rdreg->count)
-		return -EINVAL;
-
-For the old style REDIST, count is zero, and for the new style
-REDIST_REGION, count is non-zero.  The rdreg is the region the VMM
-registered before this one.  The check rejects a REDIST registered
-after a REDIST_REGION.  (Really, only one REDIST is allowed and the
-next if statement rejects a REDIST registered after anything).  But
-what the check leaves out is that a VMM could register a REDIST first
-and then REDIST_REGIONs after that.
-
-Add another clause to the if statement to reject REDIST_REGIONs
-registered after a REDIST.  "(count && !rdreg->count)".
-
-No VMMs actually do this so this doesn't have any effect on real life.
-It's just a correctness issue.
-
-Fixes: d9b201e99c61 ("KVM: arm64: vgic-v3: Fix some error codes when setting RDIST base")
 Signed-off-by: Dan Carpenter <dan@pereq.eu>
 ---
- arch/arm64/kvm/vgic/vgic-mmio-v3.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ tools/testing/selftests/kvm/arm64/vgic_init.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/arch/arm64/kvm/vgic/vgic-mmio-v3.c b/arch/arm64/kvm/vgic/vgic-mmio-v3.c
-index 02292f8e0b43..2c65aeeca516 100644
---- a/arch/arm64/kvm/vgic/vgic-mmio-v3.c
-+++ b/arch/arm64/kvm/vgic/vgic-mmio-v3.c
-@@ -934,7 +934,7 @@ static int vgic_v3_alloc_redist_region(struct kvm *kvm, uint32_t index,
- 					struct vgic_redist_region, list);
+diff --git a/tools/testing/selftests/kvm/arm64/vgic_init.c b/tools/testing/selftests/kvm/arm64/vgic_init.c
+index 5752ddedbaf8..fbf79032d619 100644
+--- a/tools/testing/selftests/kvm/arm64/vgic_init.c
++++ b/tools/testing/selftests/kvm/arm64/vgic_init.c
+@@ -237,6 +237,12 @@ static void subtest_dist_rdist(struct vm_gic *v)
+ 					    KVM_VGIC_V3_ADDR_TYPE_REDIST_REGION, &addr);
+ 		TEST_ASSERT(ret && errno == EINVAL,
+ 			    "attempt to mix GICv3 REDIST and REDIST_REGION");
++
++		addr = REDIST_REGION_ATTR_ADDR(NR_VCPUS, 0x100000, 0, 1);
++		ret = __kvm_device_attr_set(v->gic_fd, KVM_DEV_ARM_VGIC_GRP_ADDR,
++					    KVM_VGIC_V3_ADDR_TYPE_REDIST_REGION, &addr);
++		TEST_ASSERT(ret && errno == EINVAL,
++			    "attempt to mix GICv3 REDIST and REDIST_REGION index 1");
+ 	}
  
- 		/* Don't mix single region and discrete redist regions */
--		if (!count && rdreg->count)
-+		if ((!count && rdreg->count) || (count && !rdreg->count))
- 			return -EINVAL;
- 
- 		if (!count)
+ 	/*
 
 -- 
 2.53.0
