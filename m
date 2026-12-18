@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797592891;
-	b=VHraZi6CQFP6DJqCLp/T0FKQ2ro1GrVx9avRG1d3FhQ6Opv2p48LrzKVJXMLilU4Z+7P
-	 LHdkEgpwdZanuvB72wqrwGXh6CUa8L/kzlqMvIoPwoPaFZ8ts04fN1PAbM/RUn3rxYaid
-	 aJViwr36G2v/Yx+XV2/Bv6i2m/xH0Z0z0p95tAJWWCdPpaiYHKjmlsTIMtm9SIp8ktUU0
-	 /NAGmF1CjZufRVGCJ1NUPSXkNQ3g5LzFaWQY9QDoaDFshoO/evYsOXSopVH7G1L6Xvc7f
-	 UITaoqi8n9BgfdroKa37brSZGUn1nmZPYooFZiafKSw9S4RNNKmHWN4kKg6gZ1SkDWg==
+	t=1797592894;
+	b=I61mipRfNM6eolCMYHKeD0Hs/y7f1QZA/1T/giA/afqO+CQnaBPlxiNyIYCaTUZDXGk2
+	 kAjzIbYZOyHrXvemI0WEGQFUB77CxBe+9lD9w7rK726GiD4M5mNgmbVAs0ZEw34LXnAHo
+	 zoNQ0EKFJ/SMxPTO9ZHh1q7LAnu1SMCds7+cUZKoYu0jT+khpmqBymc+wIrNsoDn5FnWR
+	 s+s/eU6ZrZWK1pAE+JfAvcI+jYv1eEHVOhL+8AKrFxFD3ARlC8x9trsn3XbBc8aMsEhp/
+	 pdXPwHcPbvdc/g+CGx744J4d7hfpgIEnk8y9GniYKc32rQ3Qbdv1Ey5FnMhaV4N2Gkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797592891;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797592894;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=PCBmFKnZEWdPWbmA93hjcmTEDQFpdXV+O7QnAJtbpjI=;
-	b=5FGaLUMsQSlI8zlJCcOVa9LBWyuUEaYszcJNv79bOJj4fCIm3gECBlPDuqYQSoTXDuDC
-	 XKk2ui7XzutM3M5Lt6cyFPT1y1C2g831FITOwducAk0Gxw5oYfA4TOUK/NoDnCxIjKDf6
-	 I4riV4JsJD+61sg6uDjZadOkdRdnvsUEt7XTvDDHaz4vLOjNYwGZwmhZ4DLdiJYW+Dx+o
-	 b1Ddp0sNvKe0YFqGMJB7NfxGERtQsUE6upUPFACzxNcpk94iWNfde0/2KCLTvAx84yzg9
-	 TuzBiqWijFmG6fHRLLBaRqJX0gWI2XrcExeI8B1z+hcH6e4B8/HNo7sMcq+UwEQ07pA==
+	bh=Omdsuo1R5XSyAIraimZ6AdB2lZ8KGNlAqTetF2RD8Pc=;
+	b=iBLE3V6e6yUmvlrTWI3I/GppAEPXDQpXCYssaRSSgIjW1qiTyOAfDQfIaqhnZXXyy1j0
+	 ZHl809RqPLlmNuQc4b6BVTMYU86M45OneQD9dzpecyuqeHupGFo5S7Ar5z3cyCo5WCsN4
+	 x0trJHTEOj4iMSXkVYWBwxWe0X3XVke5oPS7TJw5lqiQ31UliVh6OWMUB3VFEOxBTFvJS
+	 5LPg1PdosZMaWliq6nmwvVQw69XfZ2zRV30oAHui/5X3ZJJpApzeyscSY8I6viCYExkzB
+	 akwIQ1Q2Xzd6G9uIjkXynNSjA5rHxVCq8rrRj0yEHL5W1EaCBtGDCPyoun4g4iQ3w5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=pereq.eu;
 	spf=pass smtp.mailfrom=cryspen.com;
-	dkim=pass header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b="I/6zpXUr";
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	dkim=pass header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=dw0xBJTE;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 621D7606A32D
-	for <kvmarm@lists.linux.dev>; Fri, 18 Dec 2026 11:21:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 621D7606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90F81606A332
+	for <kvmarm@lists.linux.dev>; Fri, 18 Dec 2026 11:21:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90F81606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pereq.eu
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cryspen.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=I/6zpXUr
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bd88ecdb6cso15645665e9.0
-        for <kvmarm@lists.linux.dev>; Fri, 18 Dec 2026 03:21:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=dw0xBJTE
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4ed5ab3b0bfso544145f8f.2
+        for <kvmarm@lists.linux.dev>; Fri, 18 Dec 2026 03:21:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=pereq.eu; s=google; t=1797592890; x=1798197690; darn=lists.linux.dev;
+        d=pereq.eu; s=google; t=1797592893; x=1798197693; darn=lists.linux.dev;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=PCBmFKnZEWdPWbmA93hjcmTEDQFpdXV+O7QnAJtbpjI=;
-        b=I/6zpXUrmIO/hMaqqF9Zxa1r0XiF9/H50E1Bxd67ZAKiUGFdrgfhHQvCZqYeHDBDhw
-         az9qgMqKPaMrvqW6XO1C/tZU8L4JXLax3gYGgmbxzTdOh0yOQrpg/aqLloK16ONm0o22
-         94b0oP4l37Ky5Ho+v+3BEbhzdUt1wVo8bKaBlgQ0wOntblkwoqNIE+898yM0CUYdmzix
-         a5Zp5k/sd3iRIunm7cPo+lWstw9R1VvsRG1DpqALNKEdd8UscluXEr2EvB/7nwhP5SOQ
-         pGu76jcprEkf4hakHU/zhxuqvk/6ip3a9vjUQ/LcuNwEVP286l1RYsxYCjQPm0bm652H
-         73xg==
+        bh=Omdsuo1R5XSyAIraimZ6AdB2lZ8KGNlAqTetF2RD8Pc=;
+        b=dw0xBJTEqN0M+OZJfdJOeBRhQKUFHk+b/fphuhKLLWbV4R5MLW/Z9AsNgQfFkzsJGQ
+         AsYtbC6EzixZS/j9QdMBpd3/l3jZArArVeNAcpBXtxsWaMEAYPl7L157M4tvdXktIzZr
+         N6Q/aZNKeNNZSGHdu8p7zaUdZvFrCHJCcHvW0RwiX3oP7sbFh8i54R0QmoROmvMNx7iA
+         LtNXWmV24Y5owQ8ncayjvQNQcWXOMRORlF0vY0uLdZEP0D8WhAdVuMSaHtMsHKDrXdh/
+         RvwpWP827CM0B0joLtE+IqyHJSPp+SLLfMTYOmmOT3ku3E8jVpmyw8KdBN0+rTYBOo+p
+         Iyhw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797592890; x=1798197690;
+        d=1e100.net; s=20260707; t=1797592893; x=1798197693;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=PCBmFKnZEWdPWbmA93hjcmTEDQFpdXV+O7QnAJtbpjI=;
-        b=mQAZMUKoFMsYBZJA+E8QfpuwErJAFuFOHWqGcG1YvggpH+qvWCyCUOVqoZo8MDTTi9
-         4K3+BMIU/B+AL1dUJXIwOapLfVg+6cQuiQUx3aSgWcyWIdMzIqwdBvZQqEtKr/1KRSew
-         uiZblPB9ZwHikfSbF+ulfAk8djZ3rtGoND2dl4fzwoGAw4xxTPMSyo+q4aQqRSQXT+Yu
-         C53NVx6FBIa3OmhoO+KcgkTIEDA6o4hk9CidotpuRwf5JBynR6ADnxB0Tuzt5IHG+Oiy
-         BpmfrNRzr7JpQm54tKL77ZIuvukHAHdcl+RtLAUi8trx6GKtjwpEibp6IdyBvUcrCOAK
-         VebA==
-X-Forwarded-Encrypted: i=1; AL+hErGTBsuXnd/IQW+P9xh+71uwhN6zE4pzKP9VA2tddKaEVe7I1CayIHCfOHgGAqhyP9jNN4MPnIw=@lists.linux.dev
-X-Gm-Message-State: AB4q+uGE2iMv9MALD7WNYEttNu0Tx08funC7uUTNNMa4/NJp6kaaj+Hz
-	5ej2c9+94+eQFq/x+wT6acDAftfrS+50rkZhmbV/xo/sCtiVbi3pq2xUYGelDK6huLQ=
-X-Gm-Gg: AZFdTZfGetwF/CMnM4aa5ZtjHX0ROLHVIJn57UpSpW/N6F+bqMPN7QQNHvY/1/81Z6E
-	jmUpla8ewqsfvE7c5lL5UJ3wuBOL6w/NJUY6o4I70a2uMdulEj7jvjW3VI5aJR8M7SD/E/Q23nA
-	fGgy5xz+ge3NKhNCWKg7JeKSEGhKN48UTk7nHVBUv3VvMYciViFsWDxf1Iw2JV8//Dm23Od4PNy
-	A+gPEtE7Z1pMtSTyxbhn0yweNO9FI4UkRGDrZldr6k9G1YwBI/18ckJFi5Iyq5p+SAEj6lQPdXa
-	MrJKqUn8am0lfhrMSHej6kZC3PqwpXIfClbfV2HUAXP3ctt8HbqGpHdsglrri/jVRSScWf2DJAy
-	pMb07uNru/3HLdNz+OiR4JBJdYNnLzEwC+VmtdxVk6IXgEa8djXXoKGYuRpuGFuwzpIwe3iUCvI
-	4htpkfHb0Hb6iaBfNCTQxk/kCICEsJTrySNdW6POX8mzZKZIMpupZlRMh6dVm0S1a4xHaIA9a3x
-	mBR9MoH10brzki+d/xfkVAh5qLl27noGdrki2JRDa20KLLdzfClm4eoytZj4hXXynX4qH5/8SdW
-	v3iwtoJGkvY4EZcEMzh5fTyMVl8Siue55lohO9pPMQ==
-X-Received: by 2002:a05:600d:c:b0:4bb:6687:5386 with SMTP id 5b1f17b1804b1-4bd9e0cea28mr72702445e9.19.1797592889718;
-        Fri, 18 Dec 2026 03:21:29 -0800 (PST)
+        bh=Omdsuo1R5XSyAIraimZ6AdB2lZ8KGNlAqTetF2RD8Pc=;
+        b=sduUGs3liwbdNp/XJdK5EtYl9ZgZJdgM2KE0z01GHVoAqGNYiAcmB9iWbbRvafDR7i
+         wjJqWdDFqAxQBSOCrh1F2d9oQl2+DSqWvxsjVWnwqD5JWd0tvKAia5eB3Fc4Ca2xaYvi
+         UrnVQ2p6WBkPtvehk8bZKe47v9S6o/i4v13bGa53R9dWCYtV6VOdO/MaQ5WYT8QP0/WJ
+         GNB0RSlGoUPsuazesPKtziU+2rcD8foFs5bwMgxEaOxQmpYyRhRrVETLOK0GNsvMhOce
+         9QI390x3/2r/D9HO1eTPPsLWAH6nMCBH5WsF43htDpa8FhZhKJztXJyXY7CaYJrAz0zu
+         wmvQ==
+X-Forwarded-Encrypted: i=1; AL+hErHcAADodJOg74C4S5CzEv8ArxioYpRI1Ew7mna02ACggVaZK/dbWTTm+FSPEsgz0nuUuftiOWw=@lists.linux.dev
+X-Gm-Message-State: AB4q+uGsPoiyPDl32c5pcawWlTC5fLyLpbBY2BqJ35iw3+mwZkjUbYcQ
+	cbXh3lZYeK3RYTrLmDHixnf5mDrCrrH1tQ7Itn5+L70qCiQb1bKamSp/3ceKPTDF/F4=
+X-Gm-Gg: AZFdTZciSDfie8cI1BzyHX2lKhtMpM0CJqFUoGPFHwy8EBg+vbBoiVRHCxI27gGbeh0
+	YGdVR9ab0JcHKued8E8ojRJyGNIy5u23ESF+dQGLxVftLwpiXLD/X4JjUeozVHwpBhAzM8V3arq
+	1DPJqXJJ/wQ2bUCvCdXsXfEP7BVbCU5ZV4TF5pMr2g4MVqdpHyhJnYgylQN2LExRoEVYS4TF3yF
+	6ZdkDzshZlGUqSMcblQSHhh53NehFYG/ooV/k2Isyh5506jrQaPnzTVdXF5ST0c/K0K9w9qe2WS
+	7gEDy1MIVtWOWyMC825BBj0Rj8ZhvK1jS/5U5/3oC6wc0+yPkpXHPr8ZBEjaJ+vj8nTZVTkYWU+
+	iLC0WDEcU8xBTSff7B8HvjAfQxL1EB25JViz8pM5GVJTU5PqW3e3428rPqMmSIhaLo4JkSYDgvz
+	s2hOwfYEQyctdBXtPG2SIReRB9V+6CcBMYcoN5MUrwp16nRdBrayyQVZ1S0hcxUUQe7/7oNm5OQ
+	/MsmTnXjhhaIhKPVQfTXmjk9geaG1PrvE1/lrJJVmuuCPwRpWR4GCchDuK+HkKAQTLTOToWXvQs
+	F436AD8Zr74H7wXwzr082t23aQpt0dhdO0UnmIpO6w==
+X-Received: by 2002:a05:6000:2307:b0:4ed:b3d4:4b4c with SMTP id ffacd0b85a97d-4edb3d44bdbmr1980497f8f.5.1797592892799;
+        Fri, 18 Dec 2026 03:21:32 -0800 (PST)
 Received: from localhost ([2c0f:3d00:6be:8900:2be5:31ba:2a22:f6a6])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eba2ea9c6asm12307982f8f.18.2026.12.18.03.21.28
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eb6d1e21fbsm14758960f8f.47.2026.12.18.03.21.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 03:21:29 -0800 (PST)
+        Fri, 18 Dec 2026 03:21:32 -0800 (PST)
 From: Dan Carpenter <dan@pereq.eu>
-Date: Fri, 18 Dec 2026 14:21:03 +0300
-Subject: [PATCH 1/5] KVM: arm64: vgic-its: Reset ->vgic_its_base on error
- path
+Date: Fri, 18 Dec 2026 14:21:04 +0300
+Subject: [PATCH 2/5] KVM: arm64: vgic: Don't lower max_vcpus when
+ kvm_vgic_create() fails
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -94,7 +94,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-vgic-setup-v1-1-b4fac7ab895f@pereq.eu>
+Message-Id: <20261218-vgic-setup-v1-2-b4fac7ab895f@pereq.eu>
 References: <20261218-vgic-setup-v1-0-b4fac7ab895f@pereq.eu>
 In-Reply-To: <20261218-vgic-setup-v1-0-b4fac7ab895f@pereq.eu>
 To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, 
@@ -115,29 +115,80 @@ Cc: Karthik Bhargavan <karthik@pereq.eu>,
  Dan Carpenter <dan@pereq.eu>
 X-Mailer: b4 0.16.0
 
-The ->vgic_its_base address is supposed to be VGIC_ADDR_UNDEF until
-we have a usable ITS device.  Reset it back to VGIC_ADDR_UNDEF if there
-was an error during setup.
+The kvm_vgic_create() function updates kvm->max_vcpus at the start
+of the function but doesn't reset it back to the original value on
+any error paths.
 
-Fixes: 30e1b684f0af ("KVM: arm/arm64: Register ITS iodev when setting base address")
+I'm going to go out on a limb here and say that I suspect most VMMs
+will give up if KVM_CREATE_DEVICE fails instead of continuing to try
+use the bogus VM.  Thus, this has very limited impact on real life.
+However our internal model is a special kind of stupid and will keep
+doing stuff.  ;)
+
+Delay setting the ->max_vcpus until the end of the function.
+
+Fixes: 3caa2d8c3b2d ("arm/arm64: KVM: make the maximum number of vCPUs a per-VM value")
 Signed-off-by: Dan Carpenter <dan@pereq.eu>
 ---
- arch/arm64/kvm/vgic/vgic-its.c | 2 ++
- 1 file changed, 2 insertions(+)
+ arch/arm64/kvm/vgic/vgic-init.c | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
-diff --git a/arch/arm64/kvm/vgic/vgic-its.c b/arch/arm64/kvm/vgic/vgic-its.c
-index fb6be8d74f21..68727c091db5 100644
---- a/arch/arm64/kvm/vgic/vgic-its.c
-+++ b/arch/arm64/kvm/vgic/vgic-its.c
-@@ -1905,6 +1905,8 @@ static int vgic_register_its_iodev(struct kvm *kvm, struct vgic_its *its,
- 	iodev->its = its;
- 	ret = kvm_io_bus_register_dev(kvm, KVM_MMIO_BUS, iodev->base_addr,
- 				      KVM_VGIC_V3_ITS_SIZE, &iodev->dev);
-+	if (ret)
-+		its->vgic_its_base = VGIC_ADDR_UNDEF;
- out:
- 	mutex_unlock(&kvm->slots_lock);
+diff --git a/arch/arm64/kvm/vgic/vgic-init.c b/arch/arm64/kvm/vgic/vgic-init.c
+index 7050e274b742..4af558a20751 100644
+--- a/arch/arm64/kvm/vgic/vgic-init.c
++++ b/arch/arm64/kvm/vgic/vgic-init.c
+@@ -72,6 +72,7 @@ int kvm_vgic_create(struct kvm *kvm, u32 type)
+ {
+ 	struct kvm_vcpu *vcpu;
+ 	unsigned long i;
++	int max_vcpus;
+ 	int ret;
  
+ 	/*
+@@ -130,15 +131,16 @@ int kvm_vgic_create(struct kvm *kvm, u32 type)
+ 		goto out_unlock;
+ 	ret = 0;
+ 
++	max_vcpus = kvm->max_vcpus;
+ 	switch (type) {
+ 	case KVM_DEV_TYPE_ARM_VGIC_V2:
+-		kvm->max_vcpus = VGIC_V2_MAX_CPUS;
++		max_vcpus = VGIC_V2_MAX_CPUS;
+ 		break;
+ 	case KVM_DEV_TYPE_ARM_VGIC_V3:
+-		kvm->max_vcpus = VGIC_V3_MAX_CPUS;
++		max_vcpus = VGIC_V3_MAX_CPUS;
+ 		break;
+ 	case KVM_DEV_TYPE_ARM_VGIC_V5:
+-		kvm->max_vcpus = kvm_vgic_global_state.max_gicv5_vcpus;
++		max_vcpus = kvm_vgic_global_state.max_gicv5_vcpus;
+ 		break;
+ 	}
+ 
+@@ -149,13 +151,13 @@ int kvm_vgic_create(struct kvm *kvm, u32 type)
+ 	 * creates them.
+ 	 */
+ 	kvm_for_each_vcpu(i, vcpu, kvm) {
+-		if (vcpu->vcpu_id >= kvm->max_vcpus) {
++		if (vcpu->vcpu_id >= max_vcpus) {
+ 			ret = -E2BIG;
+ 			goto out_unlock;
+ 		}
+ 	}
+ 
+-	if (atomic_read(&kvm->online_vcpus) > kvm->max_vcpus) {
++	if (atomic_read(&kvm->online_vcpus) > max_vcpus) {
+ 		ret = -E2BIG;
+ 		goto out_unlock;
+ 	}
+@@ -219,6 +221,7 @@ int kvm_vgic_create(struct kvm *kvm, u32 type)
+ 		kvm_timer_init_vm(kvm);
+ 	}
+ 
++	kvm->max_vcpus = max_vcpus;
+ 	goto out_unlock;
+ 
+ out_free_private_irqs:
 
 -- 
 2.53.0
