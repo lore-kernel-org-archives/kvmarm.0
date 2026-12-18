@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797606349;
-	b=KBmZN8SkYU78hAYcApSHpI7ausiXb9dn7OJSeE8b1yulkcuJRZ3EVxV2YK6FEkA6920l
-	 ImB50mCUNbJNaeuCX0ygIrqVUvJ2+Vj/uAeb7rPeJmSL7eXYlG9TK05qdjaJFhgHpFkW1
-	 OYD2rG1Orst4BIn9mEHgEsGMbDP/r3ru4zU1APYyPm79S2ExZ/0ZpOCyw9NZep5KI5y5A
-	 49HqoIWTce+xu5hzJkctliI1CPdfQvIPZ8W8soR65ErBzupljS0pwC4sXB68zruvP39JF
-	 OwcSrRI8cIebaFhdTpBfJDkmiBuJNPCozu1vDvr0EsRskBp+0bNjgdXBxTvqueWBCeA==
+	t=1797606657;
+	b=sWf1oi9I2LjEq1rerL0/VCrgYy/yxnGhTdiEoIY0iUhg4GU4mZZVvuZivY3bPcByQRFl
+	 B2hG/Wsx7zod7VfGZeIzGZOp7+MY2Ol00SAZhbsHSvCkObziW1PP7UcNqmVJgjudngxEJ
+	 96658Q0s6jXAtcwDJKyhwIotTtvq3yYM/38XT8GN2fW7NTlY9evSVqNjCEn0ROVCluKmF
+	 aV+W1ULAUk0y297l5ebru98zLI3Akb3uo150prdsZy0L2J3SqJsFmNYz8F8zScmEi4/7p
+	 GAygSFB13hGMCNLJvvUxPLTwor6YsB4I9c/flMQDM9UNxXXfcvVgPgAcX2ydrqJJKIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797606349;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797606657;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=JKtCOtdp21OC+GTDo1eVjNM5CcKFdTfsrWAgEAW/F/I=;
-	b=rwxuV2YyINCCL15x0MY6JcgcPv0/kzijsLa99J+mOU4siQJFE8EC2HVSlH2ks6xD5Oc3
-	 jpi13GSadCgRvoFnbcHhZMvEqYn2OzX+E+XeVOIVraVG8W4yup3xNkYE0UdGeDqHYcHI7
-	 uEpP1bqrF7AEvw2QFkkr+1SVnzXvrfMPdhN1V6o3i2XTmSI/uBEL1nKr+qnYcpi/hd4yq
-	 /1qU4QvK4+LjmsYMEWuEJe2B4cXGIty+/Ha5/rvEfrqx8eXPyNclEz/eJjbpkuUlI5EDD
-	 YhFKRfYl6tD/LuCIgN3VzaM7TnY4xcOsXL0gfx8IF70eIdLxp4NA1Y3wtHL+sZQYgTA==
+	bh=VoJFFCCTQZEM2FAeGcd49a9Zdy3ikdalpcYXeo5DZDw=;
+	b=oW4DfhUSGVMhmr4cLbdJ2OeZun2haUxHZW/+BR2eicY8DzAABHRtdZ9bsH7u1HRL/xwr
+	 IZeWposVT6cc/1ynEAnybWdASwaVO/X3o5UjY7DMgBeP6LlXW0cs60UzWNOToNESm96uh
+	 ZVuaFxPdWuWkLB2ef4eR5LyS/iWtziJytQRdTOTA6Hf8/DM4/WRIU0HF4ATRWrbAPM/AS
+	 Eg64gvtxCmvDeP9UqicW8mlKuRxaM9R8h8Gt5m/KdOwMukoAbYa2VntLzm9HWH9WCNGKq
+	 6DeW8UsKY5QhDuO4tX6WERqy/ff03WASLJKlIiQhZ4cXAX3RQaXlFCJuuFUfDRk5lZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RTlLXQvY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V+oBCnfU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77D60606A334;
-	Fri, 18 Dec 2026 15:05:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 991C1606A6A8;
+	Fri, 18 Dec 2026 15:10:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RTlLXQvY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E68561F000DD;
-	Fri, 18 Dec 2026 15:05:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V+oBCnfU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 13BC61F000DB;
+	Fri, 18 Dec 2026 15:10:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797606349;
-	bh=JKtCOtdp21OC+GTDo1eVjNM5CcKFdTfsrWAgEAW/F/I=;
+	s=k20260515; t=1797606657;
+	bh=VoJFFCCTQZEM2FAeGcd49a9Zdy3ikdalpcYXeo5DZDw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=RTlLXQvYXrhUJ8ihLNiJFEESDHbl7NJAANfVrb6C1EwGXZny/xxYHW6Dk+iCdINNG
-	 u9IC0OHhH988JrExuhsV5bt+i9ijk8dNt83FP1jeQjd4hXOPfWY3vguwm9jbrj/M+8
-	 KEw5YgZLrs4wBHXiTvdP19VMvgD5gT+ywiwQDhbqMozsYDvZx2v/2f63FV6HHXyxE+
-	 HQYD05qLxK0j4MPkdvU/aalHqQTZdQ9B9LW2TCF/PYhMQKNbPizlr7pnKn6nAfCRyj
-	 sOF5iD+jfGTXHygEl0csgBIjTe+QSQes7C0Wr+w294cjt+8pZIladXcw3Eqs1OKSBA
-	 YnYZq8M8m/5Uw==
-Message-ID: <sashiko-outbox-277985@kernel.org>
+	b=V+oBCnfU2lFvH1hTY73w8eAhfR41keyhKGHiVe12v5mzXRTFGRW7W0rrTRt2WZlaq
+	 bQv++gp1AKbnWN5QF2Mq1Hztn6NxY/UmrC1Hsrcm/rNyDZV2Exrw757DncvLpl3IK4
+	 1/7I4roRGAjmGP8ZvMzEwR2EFamVEbLqQHp5OKd6a3ucYnoQUG4V+TnB3gfT2r4OM7
+	 t0joh9TyWf7SqLucRbz3p4kQtFccl5rP00KXkEHGljuSTDYy2HvEib/jW6dUfP6Rw4
+	 /8VV9OdJZ+PQZhNcTUykHYpNvP+6I3yJVM1auYlSOu6TXoC9dFNHHzV2uEm3mZMSKF
+	 SIXlIGDiP/5Gw==
+Message-ID: <sashiko-outbox-277992@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 7/8] KVM: arm64: vgic-v5: Unblock WFI when enabling the
- IRS
+Subject: Re: [PATCH 6/8] KVM: arm64: Use KVM_REQ_UNBLOCK as WFI exit method
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Marc Zyngier" <maz@kernel.org>, kvmarm@lists.linux.dev, kvm@vger.kernel.org
 Cc: "Oliver Upton" <oupton@kernel.org>
-In-Reply-To: <20261218145455.3631025-8-maz@kernel.org>
+In-Reply-To: <20261218145455.3631025-7-maz@kernel.org>
 References: <20261218145455.3631025-1-maz@kernel.org>
- <20261218145455.3631025-8-maz@kernel.org>
+ <20261218145455.3631025-7-maz@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvmarm@lists.linux.dev
@@ -61,37 +60,72 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 15:05:48 +0000
+Date: Fri, 18 Dec 2026 15:10:56 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] KVM: arm64: missing Fixes trailer for commit 0829416d816e
+- [Medium] KVM: arm64: __vgic_reload() leaves GICv5 doorbells armed on
+  disable
 --
 
-commit 7b757c366c7cf0a2fe5012e0cee6f1186fa9a751
+commit a8b3c3cbf025baf25f23d1ef9c2f5f75839d309a
 Author: Sascha Bischoff <sascha.bischoff@arm.com>
 
-> KVM: arm64: vgic-v5: Unblock WFI when enabling the IRS
->
-> A vCPU entering WFI while the IRS is disabled does not request a
-> doorbell. If another vCPU enables the IRS, the reload request wakes
-> the thread, but the halt loop does not treat that request as a reason
-> to leave WFI. It can put the vCPU back to sleep without making its vPE
-> resident, so subsequent interrupts cannot wake it.
->
-> Use the __vgic_reload() primitive to force a reload on all vCPUs, kicking
-> them out of WFI is they were there the first place.
->
-> Signed-off-by: Sascha Bischoff <sascha.bischoff@arm.com>
-> Signed-off-by: Marc Zyngier <maz@kernel.org>
+KVM: arm64: Use KVM_REQ_UNBLOCK as WFI exit method
 
-[Severity: Low]
-This fixes a bug introduced when vgic_v5_put() stopped requesting a
-doorbell on WFI while the IRS is disabled.  Should this include:
+This commit consumes KVM_REQ_UNBLOCK in check_vcpu_requests() so running
+vCPUs do not leave it pending, and adds __vgic_reload() to reload vGIC
+state across vCPUs, unblocking halted vCPUs when the vGIC is enabled.
 
-  Fixes: 0829416d816e ("KVM: arm64: gic-v5: Set IRICHPPIDIS based on IRS en=
-able state")
+> diff --git a/arch/arm64/kvm/vgic/vgic.c b/arch/arm64/kvm/vgic/vgic.c
+> index 82008e1e2909b..9da77357ce604 100644
+> --- a/arch/arm64/kvm/vgic/vgic.c
+> +++ b/arch/arm64/kvm/vgic/vgic.c
+> @@ -1271,6 +1271,29 @@ void __vgic_put(struct kvm_vcpu *vcpu, bool enteri=
+ng_wfi)
+>  	}
+>  }
+> =20
+> +void __vgic_reload(struct kvm *kvm)
+> +{
+> +	const struct vgic_dist *vgic =3D &kvm->arch.vgic;
+> +	unsigned int request =3D KVM_REQ_RELOAD_GIC;
+> +
+> +	/*
+> +	 * On enable, queue reload without a kick, then broadcast UNBLOCK
+> +	 * once so WFI'd vCPUs leave the halt loop before reloading.  On
+> +	 * disable, reload alone is sufficient.
+> +	 */
+> +	if (vgic->enabled) {
+> +		struct kvm_vcpu *vcpu;
+> +		unsigned long i;
+> +
+> +		kvm_for_each_vcpu(i, vcpu, kvm)
+> +			kvm_make_request(KVM_REQ_RELOAD_GIC, vcpu);
+> +
+> +		request =3D KVM_REQ_UNBLOCK;
+> +	}
+> +
+> +	kvm_make_all_cpus_request(kvm, request);
+> +}
+
+[Severity: Medium]
+Does skipping KVM_REQ_UNBLOCK on disable leave GICv5 doorbells armed for
+blocked vCPUs?
+
+When a GICv5 vCPU enters WFI via kvm_vcpu_wfi() while vgic->enabled is
+true, vgic_v5_put() arms the hardware doorbell (ICH_CONTEXTR_EL2_DB).
+
+If another vCPU later disables the virtual IRS, __vgic_reload() sends
+only KVM_REQ_RELOAD_GIC.  Because kvm_vcpu_check_block() does not check
+that request, a blocked vCPU stays in kvm_vcpu_halt() and never re-runs
+vgic_v5_put() to disarm the doorbell.
+
+An arriving SPI or LPI then fires the doorbell and sets db_fired while
+the IRS is disabled.  kvm_vgic_vcpu_pending_irq() checks db_fired before
+vgic->enabled and __vgic_load() does not clear it, causing spurious WFI
+wakeups and false KVM_SYSTEM_EVENT_WAKEUP exits from kvm_vcpu_suspend().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218145455.3631=
-025-1-maz@kernel.org?part=3D7
+025-1-maz@kernel.org?part=3D6
