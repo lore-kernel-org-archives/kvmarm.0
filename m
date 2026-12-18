@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797605700;
-	b=0mIzLfBJn22S72VtK+buhS21yoil8lv3rF/RgfF9L0kKKGpo/EloAvBrlXLSrMqjRMRH
-	 h542UMGcWFrq4GYMm2/kk8fuAlaXJKwEJsNKNVsfQNuYR+f7RNKq11GFy+wauY5o9w1Ho
-	 a4HUn1YbeptxVCBYBwBbmEyVoI5TG+aYThNagVXhddckYQ+FDaIo/0FPk2BfBoI7KwFem
-	 ozew8ruJegUMZRwKlJOqDs37cKSvegQ/rvpCVcGMZFD6EaIHCK89fh/Yzo3sqx6pukNkh
-	 RbWhJlvPGgzqgZDqoMq6I5fh3ecyF5yiv5tnPP6chnTZFBJWC7D7atHy5fFIUBL/FpQ==
+	b=r+zbwHERBrQCSXQLGSr2cwL69dywIXT+yOaTq98eA/8NyET2pvpgGFYkf15sC1Kaep1l
+	 4XWXBLMrFCe2SFvqVx7cJQviqa//oWHy6tDlagEtxCaHGjbR7IxpbQUS5gT6qdRPSkdXM
+	 0HNg1dZpy7YFL7TvgYfHnRC+XtpBxF75DUd3UqNOFRws54LMzHevMIBO/lWih4wwO2ofD
+	 t6LIU1h5k253zF/QOl0zoCSKwflcItCF6SKs1Db5wqzkhpMUw6vR9gOnVTpw+Zld53IbN
+	 FSxut7Bb8zVMGF9b1d2kJvgaNGZsC+H6oXuDlcs9pCxNg2LWuOqTCqce93zfc9bTH2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797605700;
 	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:
 	 X-SA-Exim-Mail-From:X-SA-Exim-Scanned;
-	bh=LF2jZRUatpF/QvmV1zzbJat/9rTC5RgRuxZjCPqDaB8=;
-	b=ogMT39jHO6kjJP12ErQpyD+TSp4G8j82mAE8jShUCwWPTjFzy/IURGXJyNfN0KMcEHHY
-	 NFpyIrMJtTil8MR3QvsdLxcP6K8A3ceAZx6sIaidDfUibUcQl8HMZjGorMwQEmyeNw3RI
-	 lkZPNsaCrhqbyfy5fndE5JsqSO1lRB+pW6FwslyAi9PGD1TytBiFzLyvCmSqzCyoLKbzE
-	 6ro2xN3KrflAkTml63qbrjl90RjWR+Mz5O9EwRjCFEF69FAAFgPW/XS0ZGPl3dbHdrQGT
-	 wRaKeGY7SG57OiL8vSlI71jJqDMTuzWEeImmJnQUDCTfCe3g7IYEhQO/TEfuUIoVHmw==
+	bh=AcoHuYSX2T73aLnrjvwrQIzIuKVY9Jy8mFuexvyTDDo=;
+	b=hkSbK6g6Tmy974u9HzHStJmInqo4f5mijakSCGWrHhWqSUc3L1DMqJkWO+QxzBoDhG3x
+	 7mRU4emWahWRl1v7B3f+hR7ry9rC7tpX+GsIemC96eK70z3JiawWLeI6MIPhfvo71B/wT
+	 0Ap/fBkHcyHId6htZbxeHcLeW/KsZEqabe8dnlTV75qfwg1WMy7DY9oAOYGga8xAL8SHF
+	 8bKAgVgzu0IOVHPv5GSnj4/bSiqOUB5lqYcan6+ucEN+Rh3ZkA9wVC6PTGXd93cVg3gOC
+	 RUk9nLw9e1Nxz9toQDFxBuo9sqcVXBmmYBGpK6iIiKoboDnkAdYxVH1vwVsYGJ5MttA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DkZ3ToxF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qxcse6Hl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBD1F606A32D;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0B8A606A32E;
 	Fri, 18 Dec 2026 14:55:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DkZ3ToxF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A70C31F000DE;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qxcse6Hl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB94D1F000E4;
 	Fri, 18 Dec 2026 14:55:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797605700;
-	bh=LF2jZRUatpF/QvmV1zzbJat/9rTC5RgRuxZjCPqDaB8=;
+	bh=AcoHuYSX2T73aLnrjvwrQIzIuKVY9Jy8mFuexvyTDDo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DkZ3ToxF0ZwITq9dUlGNQ9bIt8Ozz7YEtvk+7CA7BRiKzRYVr4ZPX1mdm5gKfpZZ8
-	 wtKHKYvDW3v7KO+RenId6deW3TAZoiO3fJCEzqd+/9Fw44THtxKkfwqAt6z5WAoHKv
-	 6Iin23tvAI7aXkJ4zvhQO9Fd66bFsYYI0FdSmlY1apC+IpRd+voOOLfo6YkrZXm+91
-	 N5b2MCpZ77fDaNf69t6DB067KH8Dk3TpVi2+wfPx25BgOSwGiBB4UZqDOt5RsXNaPF
-	 ha9Qc7+MfvMQsZjY+Xwn2WK3EidKW+3WJFel2Osql7SGYe4L/lZkB/1w1WPACZPF/L
-	 BFTGdEQ2JEW0g==
+	b=Qxcse6HlLXAQBIHxt/WeAN30Mzaz9dx3j+ZBTlLrY5r7lzd/GB31JTr87ATHiianx
+	 C5MVrhwDuZ0/K3j5/YUXtkPGK4PF5R0MSjP1MlZPj+d14LNQR+rPK3VQBRTkJJ91dC
+	 D/JgLnCikJBBIkVUV41sueUEJMexkpsqGLIm3USF0WO2EuIrphD7hQVS3jVCpv306p
+	 027DhO+RxwzLC0zJSrY5rF/MW7pOxwOVgfbMsWJ7SK16koJCZyPVHISyqCCV4TqhUf
+	 n2RW6hv94QsPU4WHHQ7Bx9l41QvRuKr4/KM+4gUz8X0ZpPZ6/bG0BXyaX3wdAnxXMT
+	 mOPW/2kc/yPcA==
 Received: from sofa.misterjones.org ([185.219.108.64] helo=valley-girl.lan)
 	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.98.2)
 	(envelope-from <maz@kernel.org>)
-	id 1xeZMI-0000000DBAg-0NZD;
+	id 1xeZMI-0000000DBAg-2GxF;
 	Fri, 18 Dec 2026 14:54:58 +0000
 From: Marc Zyngier <maz@kernel.org>
 To: kvmarm@lists.linux.dev,
@@ -59,9 +59,9 @@ Cc: Steffen Eiden <seiden@linux.ibm.com>,
 	Fuad Tabba <fuad.tabba@linux.dev>,
 	Sascha Bischoff <sascha.bischoff@arm.com>,
 	Jia He <justin.he@arm.com>
-Subject: [PATCH 1/8] KVM: arm64: Move timer PPI unmasking to GICv3 load on GICv5 hosts
-Date: Fri, 18 Dec 2026 14:54:47 +0000
-Message-ID: <20261218145455.3631025-2-maz@kernel.org>
+Subject: [PATCH 3/8] KVM: arm64: vgic-v4: Drop custom tracking of residency
+Date: Fri, 18 Dec 2026 14:54:49 +0000
+Message-ID: <20261218145455.3631025-4-maz@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261218145455.3631025-1-maz@kernel.org>
 References: <20261218145455.3631025-1-maz@kernel.org>
@@ -80,90 +80,98 @@ X-SA-Exim-Rcpt-To: kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
 X-SA-Exim-Mail-From: maz@kernel.org
 X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-From: Sascha Bischoff <sascha.bischoff@arm.com>
+Now that we can reliably rely on the global WFI handling to only
+call into the vgic backend code when strictly required, drop the
+custom tracking of residency, as it has become pretty useless.
 
-KVM masks host delivery of the timer PPIs when it loads a vCPU on a
-vGICv5 platform so that the timers can signal the guest directly using
-DVI. It unmasks the PPIs when putting the vCPU, which can take the IRQ
-descriptor lock while the scheduler holds the runqueue lock. Lockdep
-can combine this with the opposite dependency from a device IRQ's
-affinity notifier because the two descriptors share a lock class.
-
-The guest's hardware timers are already disabled in timer_save_state()
-and the host uses a separate PPI for its timer. Therefore, we can
-leave the guest timer PPIs masked on vGICv5 put.
-
-A GICv3 guest on the same host needs its timer PPIs enabled for host
-delivery, and thus we unmask them again when entering a vGICv3-based
-guest. The existing Active update leaves the Enable bit alone, so
-unmask each PPI after restoring its Active state on GICv3 vCPU load.
-This removes the timer descriptor lock acquisition from schedule-out.
-
-Fixes: 9491c63b6cd7 ("KVM: arm64: gic-v5: Enlighten arch timer for GICv5")
-Reported-by: Jia He <justin.he@arm.com>
-Link: https://lore.kernel.org/all/AS2PR08MB97869EA200D80B59F3939235F75F2@AS2PR08MB9786.eurprd08.prod.outlook.com/
-Signed-off-by: Sascha Bischoff <sascha.bischoff@arm.com>
 Signed-off-by: Marc Zyngier <maz@kernel.org>
 ---
- arch/arm64/kvm/arch_timer.c | 36 ++++++++++++++++++++++++------------
- 1 file changed, 24 insertions(+), 12 deletions(-)
+ arch/arm64/kvm/vgic/vgic-v4.c      |  4 ++--
+ drivers/irqchip/irq-gic-v4.c       | 15 ++-------------
+ include/linux/irqchip/arm-gic-v4.h |  2 --
+ 3 files changed, 4 insertions(+), 17 deletions(-)
 
-diff --git a/arch/arm64/kvm/arch_timer.c b/arch/arm64/kvm/arch_timer.c
-index b2c5ba499aa5a..93111161b7d39 100644
---- a/arch/arm64/kvm/arch_timer.c
-+++ b/arch/arm64/kvm/arch_timer.c
-@@ -948,12 +948,6 @@ void kvm_timer_vcpu_put(struct kvm_vcpu *vcpu)
+diff --git a/arch/arm64/kvm/vgic/vgic-v4.c b/arch/arm64/kvm/vgic/vgic-v4.c
+index a2672af98885f..272b0f599d43c 100644
+--- a/arch/arm64/kvm/vgic/vgic-v4.c
++++ b/arch/arm64/kvm/vgic/vgic-v4.c
+@@ -362,7 +362,7 @@ int vgic_v4_put(struct kvm_vcpu *vcpu)
+ {
+ 	struct its_vpe *vpe = &vcpu->arch.vgic_cpu.vgic_v3.its_vpe;
  
- 	if (kvm_vcpu_is_blocking(vcpu))
- 		kvm_timer_blocking(vcpu);
+-	if (!vgic_supports_direct_irqs(vcpu->kvm) || !vpe->resident)
++	if (!vgic_supports_direct_irqs(vcpu->kvm))
+ 		return 0;
+ 
+ 	return its_make_vpe_non_resident(vpe, vgic_v4_want_doorbell(vcpu));
+@@ -373,7 +373,7 @@ int vgic_v4_load(struct kvm_vcpu *vcpu)
+ 	struct its_vpe *vpe = &vcpu->arch.vgic_cpu.vgic_v3.its_vpe;
+ 	int err;
+ 
+-	if (!vgic_supports_direct_irqs(vcpu->kvm) || vpe->resident)
++	if (!vgic_supports_direct_irqs(vcpu->kvm))
+ 		return 0;
+ 
+ 	/*
+diff --git a/drivers/irqchip/irq-gic-v4.c b/drivers/irqchip/irq-gic-v4.c
+index 019aa0ded1bf9..72dd8e7d8cc67 100644
+--- a/drivers/irqchip/irq-gic-v4.c
++++ b/drivers/irqchip/irq-gic-v4.c
+@@ -262,7 +262,6 @@ int its_make_vpe_non_resident(struct its_vpe *vpe, bool db)
+ {
+ 	struct irq_desc *desc = irq_to_desc(vpe->irq);
+ 	struct its_cmd_info info = { };
+-	int ret;
+ 
+ 	WARN_ON(preemptible());
+ 
+@@ -276,19 +275,13 @@ int its_make_vpe_non_resident(struct its_vpe *vpe, bool db)
+ 			enable_irq(vpe->irq);
+ 	}
+ 
+-	ret = its_send_vpe_cmd(vpe, &info);
+-	if (!ret)
+-		vpe->resident = false;
 -
--	if (vgic_is_v5(vcpu->kvm)) {
--		set_timer_irq_phys_active(map.direct_vtimer, false);
--		if (map.direct_ptimer)
--			set_timer_irq_phys_active(map.direct_ptimer, false);
--	}
+ 	vpe->ready = false;
+-
+-	return ret;
++	return its_send_vpe_cmd(vpe, &info);
  }
  
- void kvm_timer_sync_nested(struct kvm_vcpu *vcpu)
-@@ -1293,14 +1287,32 @@ static int timer_irq_set_vcpu_affinity(struct irq_data *d, void *vcpu)
- static int timer_irq_set_irqchip_state(struct irq_data *d,
- 				       enum irqchip_irq_state which, bool val)
+ int its_make_vpe_resident(struct its_vpe *vpe, bool g0en, bool g1en)
  {
--	bool passthrough = which != IRQCHIP_STATE_ACTIVE ||
--		!irqd_is_forwarded_to_vcpu(d) ||
--		(kvm_vgic_global_state.type == VGIC_V5 &&
--		 vgic_is_v3(kvm_get_running_vcpu()->kvm));
--
--	if (passthrough)
-+	if (which != IRQCHIP_STATE_ACTIVE || !irqd_is_forwarded_to_vcpu(d))
- 		return irq_chip_set_parent_state(d, which, val);
+ 	struct its_cmd_info info = { };
+-	int ret;
  
-+	if (kvm_vgic_global_state.type == VGIC_V5 &&
-+	    vgic_is_v3(kvm_get_running_vcpu()->kvm)) {
-+		int ret;
-+
-+		/*
-+		 * A GICv5 guest may have left the PPI disabled on
-+		 * this CPU. Set its Active bit to val before setting
-+		 * the enable bit (unmask) so the host can receive
-+		 * timer interrupts for the GICv3 guest.
-+		 */
-+		ret = irq_chip_set_parent_state(d, which, val);
-+		if (ret)
-+			return ret;
-+
-+		irq_chip_unmask_parent(d);
-+		return 0;
-+	}
-+
-+	/*
-+	 * Use the IRQ mask to emulate Active for the remaining
-+	 * forwarded timers. This also suppresses host delivery for
-+	 * timers using DVI on GICv5.
-+	 */
- 	if (val)
- 		irq_chip_mask_parent(d);
- 	else
+ 	WARN_ON(preemptible());
+ 
+@@ -301,11 +294,7 @@ int its_make_vpe_resident(struct its_vpe *vpe, bool g0en, bool g1en)
+ 		disable_irq_nosync(vpe->irq);
+ 	}
+ 
+-	ret = its_send_vpe_cmd(vpe, &info);
+-	if (!ret)
+-		vpe->resident = true;
+-
+-	return ret;
++	return its_send_vpe_cmd(vpe, &info);
+ }
+ 
+ int its_commit_vpe(struct its_vpe *vpe)
+diff --git a/include/linux/irqchip/arm-gic-v4.h b/include/linux/irqchip/arm-gic-v4.h
+index 0b0887099fd7a..96a5a3346dd98 100644
+--- a/include/linux/irqchip/arm-gic-v4.h
++++ b/include/linux/irqchip/arm-gic-v4.h
+@@ -45,8 +45,6 @@ struct its_vpe {
+ 	/* Doorbell interrupt */
+ 	int			irq;
+ 	irq_hw_number_t		vpe_db_lpi;
+-	/* VPE resident */
+-	bool			resident;
+ 	/* VPT parse complete */
+ 	bool			ready;
+ 	union {
 -- 
 2.47.3
 
