@@ -1,60 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797583490;
-	b=4OBlcRQlbMo/j93qUCcApSlz9eiL1l8cizO4bHesRXcYBWykgRGOLHGaHmYjuOr56JyQ
-	 ObsUnUVT6nUbOtMJWDYec5nItSmCcnZt61FMLV0tqWmD10d6oZbgbv+j0HRk2pO0dca9+
-	 fduR7lXPZZ3RciGEW4t5dikTnawdVJhXR1IIGUi1lGcYGYI3K1HrCIjr91o9uP7BkVgz+
-	 +0oq5TueNmVbBJQ6zrKmWiH/LpsTqUTwpshG8vDrooRMw1nRE7sI0xa9bIjZuTuWVaN+P
-	 cp3eBQc8ZQ96/RbQOyx/26H7zRJAfZ8ODKHOW6EN5mai/MPAPtdIFa6fagYDg7eZs4Q==
+	t=1797584403;
+	b=F89sYSCes1B+/LnwZ5srgQ3me79jZs9e31ZXZXajMNg8CNSjamY1xZnBX/CtVb3gaY6B
+	 yzaZ2FVTGJhl2OrK6ZsekJWIJ7UhuSvFhilHpWs2Bwa7RaNHSkY89ZmkOEoLlAITl0BqQ
+	 KYv6NI99yKUnE/JbXLGsnNgp56YcolHZlfrczKsW0YODHY6w5eIihYFQMD8RepMHNRD7/
+	 UmlF0g0vHBGvlykQ2/iRbzujxk2uEOkwkb2gNEPNaseWy1F2RL8XhdxTLHzHyv/YF2wSt
+	 etljp/LOoYejXCGmjGHUULs5/ezfbAB8fvcy3q7uJMsKXmRVKsPiQtIOi4ETwnnW2Ew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797583490;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=2JmV/PrCvQyKA8r8ujtI3XAEc/5o7ZraZvkQ863hfw4=;
-	b=osUc3TUq1SetsmjyTybYVjUo3fiCB+g0VMg2OK+CIIvSQGCbFWIyIhcId/1udcax1CM0
-	 vfUtPyDklBoXHWj8qBEYroMSxjXfA8g3D2HkyqjUp8cd78cFM/3u9h46Q63dlNiE/Jl9P
-	 ko8MZzZc6Q6QL4Pjtc6K/3taJW6Xvi9oT6xgMS3mzpgBc2U1vS9zDBjavx0HDc5bcTwWS
-	 oWLQXCmNjH6ZKaNoEubLwEEPBVPrDUxSTIzc2icYRrf2e/kKdAJlUmq2m9BXZ1V5Smp8H
-	 XtCwjDhdlxX75jMkFHsCD0dYSObijGdOH27uOELTFM4o7bbQutdv/G0rLqG1+D2C2AA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797584403;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=W3icOixQJ2oiv1Yiu7EEBsWEEEas8vcXTg1u7D42AvY=;
+	b=pWeyZdiV0Bu4hEgqE2x7KuSjclkdvxjTHyCR01kA5/Ec2o3faFnzkYDPmjPWMpqe1aUA
+	 dSXspw7fV2pncHvIKIdj63UWXTozEQOpj3Miqn1dpmbrba5BzlOa9rrWSukmTTWGyTAlh
+	 I5i5dbag/9eZBeXjK36VcJ61XPhVm4gxN7YcOVXZdxHKJv9MVoLnw18alD0UTH1r6sHs3
+	 FPqYmbcDboNb3f8xF7zTaP7IiBGXchHYLFc6CIAJHxm/8qH/zpCV+tcr7dD4HCSOarBx6
+	 ho3okC6bfWOll2CgeCWGWpmT6pLOIyXcc6pUmm60dioQGj62r2wEWuhYcf3cmanLpJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EXQDXkcN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g9wcBE83;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26540606A331
-	for <kvmarm@lists.linux.dev>; Fri, 18 Dec 2026 08:44:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4533606A332
+	for <kvmarm@lists.linux.dev>; Fri, 18 Dec 2026 09:00:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EXQDXkcN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F8AE1F000D9;
-	Fri, 18 Dec 2026 08:44:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g9wcBE83
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 406151F000DB;
+	Fri, 18 Dec 2026 09:00:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797583489;
-	bh=2JmV/PrCvQyKA8r8ujtI3XAEc/5o7ZraZvkQ863hfw4=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EXQDXkcNcpxv1sPHu1WDEVnTKi4D82NInXHbXI4TB9eTh74L/XPt9CxnsWcuoDI58
-	 CHyPMaFXzAoxQc3H+0vu5fquoHPiNptX7v70a3kW+qOTZrmc1uemf+IfvaRH3DBb9T
-	 C9/vatOgn/bo+zqHokAUpgtjdi6sMkmcUV7RvH2qjoNKhNphY/aJ/AEgnB8fPyrCiY
-	 4vjoBmsf5VaWYs/R/JwnD0U1wHB5QqVJOmagz/vk4E0sKZTUBltfCxWNMiXBU/42Cy
-	 qobRaF3qtlZzamqS/49sv21tmRm0NURaowqQZoxkenmvjS0ZQZPP986qBzb99hj4er
-	 +QEAaWbfxfyZg==
-From: Oliver Upton <oupton@kernel.org>
-To: kvmarm@lists.linux.dev
-Cc: Marc Zyngier <maz@kernel.org>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Wei-Lin Chang <weilin.chang@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Oliver Upton <oupton@kernel.org>
-Subject: [PATCH 10/11] KVM: arm64: nv: Invalidate perf events on nested transitions
-Date: Fri, 18 Dec 2026 00:44:10 -0800
-Message-ID: <20261218084411.1798759-11-oupton@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261218084411.1798759-1-oupton@kernel.org>
+	s=k20260515; t=1797584403;
+	bh=W3icOixQJ2oiv1Yiu7EEBsWEEEas8vcXTg1u7D42AvY=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=g9wcBE833j8MpRlbBAvBXYQhMjmq+qbeyZ20Pwn5kl5npsSvNJbh52aFMaU6HjMQo
+	 PnnHMSHF3SVX2BBlw/5f88ffUtS1AM9EXRZRFmApXu4kQTmSbtQiUGfkL8iC76GTGR
+	 Y6ujZUBG2QcLrSOynUBaFmfqBApktWNzMj5DxSZG09yIY2omeRFwvjI9aEn7EvI1Ev
+	 T3pGM3JzhLDPxQzY6RL8vpc01Q22sbA7r94BiSNzZj83mphLu6Mk+I0VZsnTnhIvY2
+	 rQsvOLIJYlCg0EORMEmy6By9xHtU+8zGaFZAMWA08zgPqlPcLH2hncW+wFRUagvsHi
+	 eHRbmO6RWJH4A==
+Message-ID: <sashiko-outbox-277083@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 02/11] KVM: arm64: Mask EL2-reserved bits on guest
+ bitmap reads
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Oliver Upton" <oupton@kernel.org>, kvmarm@lists.linux.dev
+Cc: "Marc Zyngier" <maz@kernel.org>
+In-Reply-To: <20261218084411.1798759-3-oupton@kernel.org>
 References: <20261218084411.1798759-1-oupton@kernel.org>
+ <20261218084411.1798759-3-oupton@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -64,62 +61,40 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Fri, 18 Dec 2026 09:00:01 +0000
 
-The handling of nested ERET / exception entry is insufficient as
-counters can have perf events attached while disabled (i.e.
-PMCNTENSET_EL0[n] = 0). If the guest enables the counters after the
-nested transition the backing perf event uses stale EL filter values.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] KVM: arm64: commit message contradicts get_pmreg() and
+  set_pmreg() masking
+--
 
-Fix it by computing the bitmask of counters that have perf events
-attached where the EL1 and EL2 filter values differ and invalidating the
-associated events.
+commit 2ef5579953905ebd8f51a72d1a5170e6f905bbb2
+Author: Akihiko Odaki <odaki@rsg.ci.i.u-tokyo.ac.jp>
 
-Fixes: ae323e035801 ("KVM: arm64: nv: Reprogram PMU events affected by nested transition")
-Signed-off-by: Oliver Upton <oupton@kernel.org>
----
- arch/arm64/kvm/pmu-emul.c | 16 ++++++----------
- 1 file changed, 6 insertions(+), 10 deletions(-)
+KVM: arm64: Mask EL2-reserved bits on guest bitmap reads
 
-diff --git a/arch/arm64/kvm/pmu-emul.c b/arch/arm64/kvm/pmu-emul.c
-index b0a407e84df5..1a84a8ccfc48 100644
---- a/arch/arm64/kvm/pmu-emul.c
-+++ b/arch/arm64/kvm/pmu-emul.c
-@@ -1384,14 +1384,12 @@ u64 kvm_vcpu_read_pmcr(struct kvm_vcpu *vcpu)
- 
- void kvm_pmu_nested_transition(struct kvm_vcpu *vcpu)
- {
--	bool reprogrammed = false;
--	unsigned long mask;
-+	unsigned long mask = kvm_pmu_implemented_counter_mask(vcpu);
- 	int i;
- 
- 	if (!vcpu->arch.pmu.created)
- 		return;
- 
--	mask = __vcpu_sys_reg(vcpu, PMCNTENSET_EL0);
- 	for_each_set_bit(i, &mask, 32) {
- 		struct kvm_pmc *pmc = kvm_vcpu_idx_to_pmc(vcpu, i);
- 
-@@ -1400,13 +1398,11 @@ void kvm_pmu_nested_transition(struct kvm_vcpu *vcpu)
- 		 * different at EL1 vs. EL2, as we're multiplexing the true EL1
- 		 * event filter bit for nested.
- 		 */
--		if (kvm_pmc_counts_at_el1(pmc) == kvm_pmc_counts_at_el2(pmc))
--			continue;
--
--		kvm_pmu_create_perf_event(pmc);
--		reprogrammed = true;
-+		if (!pmc->perf_event ||
-+		    kvm_pmc_counts_at_el1(pmc) == kvm_pmc_counts_at_el2(pmc))
-+			__clear_bit(i, &mask);
- 	}
- 
--	if (reprogrammed)
--		kvm_vcpu_pmu_restore_guest(vcpu);
-+	if (mask)
-+		kvm_pmu_invalidate_event_mask(vcpu, mask);
- }
--- 
-2.47.3
+This commit masks guest reads in access_pmcnten(), access_pminten(), and
+access_pmovs() with kvm_pmu_accessible_counter_mask() so EL2-reserved count=
+er
+bits read as zero.
 
+> Apply the accessible counter mask to reads in all three handlers,
+> covering both SET and CLR aliases. Leave the stored state and userspace
+> migration accesses unchanged so EL2-reserved bits remain preserved.
+
+[Severity: Low]
+Is this accurate about userspace migration accesses preserving EL2-reserved
+bits?
+
+At this commit, get_pmreg() and set_pmreg() in arch/arm64/kvm/sys_regs.c
+still mask with kvm_pmu_accessible_counter_mask(), dropping EL2-reserved
+bits whenever a nested vCPU is stopped outside EL2.
+
+This is only fixed later in the series by commit "KVM: arm64: Keep
+implemented counter mask EL-independent" and commit "KVM: arm64: PMU:
+Preserve EL2 bitmap state during migration".
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218084411.1798=
+759-1-oupton@kernel.org?part=3D2
