@@ -1,49 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797605447;
-	b=LerMGuqarDqrwIRcgsTDarP77oplwqyKC4OalfW4BGekTF+OCgZFzZIPbGe3TMh56nb5
-	 ewg0uS67tp9uBTNUwaHdHHzf4izwdhCq6S/V/ONMgHraxfaCJpdPRbbDIMn5EC5xD5tth
-	 pKmfhMlKAhT7z9hrQHnVbJMOSUIPrYu8uSKA/oPyr63/qGZsW6ZfnSEVlVKdjNfHcyKHX
-	 8zvS8c/STV44cOf2HShV2B1sIHYwIe9EpdjEXy1pIJFkZa53Gf5F5Q7tSvst4WI7PjHG/
-	 RAvnKabOkb4opy3c5jTBE9LAdEC/S1sdBEU7949iIZQzlN4TX1dJ5JPWa8/ZI58fQZg==
+	t=1797605700;
+	b=0mIzLfBJn22S72VtK+buhS21yoil8lv3rF/RgfF9L0kKKGpo/EloAvBrlXLSrMqjRMRH
+	 h542UMGcWFrq4GYMm2/kk8fuAlaXJKwEJsNKNVsfQNuYR+f7RNKq11GFy+wauY5o9w1Ho
+	 a4HUn1YbeptxVCBYBwBbmEyVoI5TG+aYThNagVXhddckYQ+FDaIo/0FPk2BfBoI7KwFem
+	 ozew8ruJegUMZRwKlJOqDs37cKSvegQ/rvpCVcGMZFD6EaIHCK89fh/Yzo3sqx6pukNkh
+	 RbWhJlvPGgzqgZDqoMq6I5fh3ecyF5yiv5tnPP6chnTZFBJWC7D7atHy5fFIUBL/FpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797605447;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=6m3Q/hK/V5oBlu8w+5EYL5QjDMiDxZhRsBSAWrP56d8=;
-	b=jmnnGOG/VHW/dSvPRe8qr4X8eg0O8uQVctw6n0CZv8Z2GTpkqrbY9Gi3AEGT5bPLicMz
-	 WAImEM8zrTe2BzZWgkSL9A27bjVc2zhXRI20nNXjkwScPZgSpDPAXFFek/GYurMIu3gMi
-	 IPm0upHNgkNT/8WVdaPHBkuDs2BICHV06A2QCP1HyC+KIh4tmmQcIwf6rihaEPuE9SBPf
-	 ms1B17tTfccmHgVNRcA/Pcao8LTypFU0o9szWIPqF4n+r/tLr3VupcvnVrZCbunATBwH6
-	 ljaHRj982UpN33BwDERWAeVIMEHtuy+bqdE7BHs7RVk9BrnahjHTTmYDK3gKmQYefgA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797605700;
+	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:
+	 X-SA-Exim-Mail-From:X-SA-Exim-Scanned;
+	bh=LF2jZRUatpF/QvmV1zzbJat/9rTC5RgRuxZjCPqDaB8=;
+	b=ogMT39jHO6kjJP12ErQpyD+TSp4G8j82mAE8jShUCwWPTjFzy/IURGXJyNfN0KMcEHHY
+	 NFpyIrMJtTil8MR3QvsdLxcP6K8A3ceAZx6sIaidDfUibUcQl8HMZjGorMwQEmyeNw3RI
+	 lkZPNsaCrhqbyfy5fndE5JsqSO1lRB+pW6FwslyAi9PGD1TytBiFzLyvCmSqzCyoLKbzE
+	 6ro2xN3KrflAkTml63qbrjl90RjWR+Mz5O9EwRjCFEF69FAAFgPW/XS0ZGPl3dbHdrQGT
+	 wRaKeGY7SG57OiL8vSlI71jJqDMTuzWEeImmJnQUDCTfCe3g7IYEhQO/TEfuUIoVHmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=rIZAZ16g;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9F5DC606A32D;
-	Fri, 18 Dec 2026 14:50:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F5DC606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DkZ3ToxF;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBD1F606A32D;
+	Fri, 18 Dec 2026 14:55:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=rIZAZ16g
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 0C9D21476;
-	Fri, 18 Dec 2026 06:50:43 -0800 (PST)
-Received: from [10.0.136.87] (M0PRX50XMG.cambridge.arm.com [10.0.136.87])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id E6D2B3F628;
-	Fri, 18 Dec 2026 06:50:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797605445; bh=qa5nPqu3z+dinYfskLZ1m1/90pgX+sX09UjYrYM8eB8=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=rIZAZ16gB15UUuaF+6CNkUux/1ine/Etj9S2ekB0lyNXV3ym7Jx4EJ/f5pYE8fr2d
-	 wvLT0mgRm5bCE6DPJuO0lHmhtrkXhvnoG96ey9lch3Ly5Ahsjif08dzvhcEkIUXF0A
-	 KRwq9AycbNR4td/5pTzua7rc0KF1ZJXEF0oeBfPk=
-Message-ID: <12b41606-5ca2-4c15-a3e2-2633a547448a@arm.com>
-Date: Fri, 18 Dec 2026 14:50:43 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DkZ3ToxF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A70C31F000DE;
+	Fri, 18 Dec 2026 14:55:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797605700;
+	bh=LF2jZRUatpF/QvmV1zzbJat/9rTC5RgRuxZjCPqDaB8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=DkZ3ToxF0ZwITq9dUlGNQ9bIt8Ozz7YEtvk+7CA7BRiKzRYVr4ZPX1mdm5gKfpZZ8
+	 wtKHKYvDW3v7KO+RenId6deW3TAZoiO3fJCEzqd+/9Fw44THtxKkfwqAt6z5WAoHKv
+	 6Iin23tvAI7aXkJ4zvhQO9Fd66bFsYYI0FdSmlY1apC+IpRd+voOOLfo6YkrZXm+91
+	 N5b2MCpZ77fDaNf69t6DB067KH8Dk3TpVi2+wfPx25BgOSwGiBB4UZqDOt5RsXNaPF
+	 ha9Qc7+MfvMQsZjY+Xwn2WK3EidKW+3WJFel2Osql7SGYe4L/lZkB/1w1WPACZPF/L
+	 BFTGdEQ2JEW0g==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=valley-girl.lan)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xeZMI-0000000DBAg-0NZD;
+	Fri, 18 Dec 2026 14:54:58 +0000
+From: Marc Zyngier <maz@kernel.org>
+To: kvmarm@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	kvm@vger.kernel.org
+Cc: Steffen Eiden <seiden@linux.ibm.com>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Oliver Upton <oupton@kernel.org>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Sascha Bischoff <sascha.bischoff@arm.com>,
+	Jia He <justin.he@arm.com>
+Subject: [PATCH 1/8] KVM: arm64: Move timer PPI unmasking to GICv3 load on GICv5 hosts
+Date: Fri, 18 Dec 2026 14:54:47 +0000
+Message-ID: <20261218145455.3631025-2-maz@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261218145455.3631025-1-maz@kernel.org>
+References: <20261218145455.3631025-1-maz@kernel.org>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -53,125 +74,96 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 09/10] KVM: arm64: vgic-v5: Report irqfd resampling as
- unsupported
-To: sashiko-reviews@lists.linux.dev
-Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org,
- Oliver Upton <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>
-References: <20261217-kvm-vgicv5-fixes-v1-0-4e187e919e8f@arm.com>
- <20261217-kvm-vgicv5-fixes-v1-9-4e187e919e8f@arm.com>
- <sashiko-outbox-275166@kernel.org>
-Content-Language: en-GB
+Content-Transfer-Encoding: 8bit
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org, kvm@vger.kernel.org, seiden@linux.ibm.com, joey.gouly@arm.com, suzuki.poulose@arm.com, oupton@kernel.org, yuzenghui@huawei.com, fuad.tabba@linux.dev, sascha.bischoff@arm.com, justin.he@arm.com
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+
 From: Sascha Bischoff <sascha.bischoff@arm.com>
-In-Reply-To: <sashiko-outbox-275166@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
 
-On 17/12/2026 11:52, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issues to consider:
-> - [Medium] KVM: arm64: KVM_IRQFD still allows KVM_IRQFD_FLAG_RESAMPLE on
->    VGICv5 VMs
-> - [Medium] KVM: arm64: KVM_CAP_IRQFD_RESAMPLE advertised on GICv5-only
->    and no-VGIC hosts
-> - [Low] KVM: arm64: data race on no_irqfd_resample in
->    kvm_vm_ioctl_check_extension()
-> --
-> 
-> commit d36217b4fefaa911db8d7b06c9412f9bbce8936f
-> Author: Sascha Bischoff <sascha.bischoff@arm.com>
-> 
-> KVM: arm64: vgic-v5: Report irqfd resampling as unsupported
-> 
-> This commit adds a no_irqfd_resample flag to struct vgic_dist, sets it
-> during VGICv5 creation, and uses it to report KVM_CAP_IRQFD_RESAMPLE as
-> unsupported on VGICv5 VMs.
-> 
->> diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
->> index 6db64bf201feb..5aee0280561a1 100644
->> --- a/arch/arm64/kvm/arm.c
->> +++ b/arch/arm64/kvm/arm.c
->> @@ -410,6 +410,9 @@ int kvm_vm_ioctl_check_extension(struct kvm *kvm, long ext)
->>   	case KVM_CAP_IRQCHIP:
->>   		r = vgic_present;
->>   		break;
->> +	case KVM_CAP_IRQFD_RESAMPLE:
->> +		r = !kvm || !kvm->arch.vgic.no_irqfd_resample;
->> +		break;
-> 
-> [Severity: Medium]
-> Should arm64 also override kvm_arch_irqfd_allowed() to reject
-> KVM_IRQFD_FLAG_RESAMPLE when kvm->arch.vgic.no_irqfd_resample is set?
-> 
-> Without an arm64 override, kvm_irqfd_assign() falls back to the weak
-> default in virt/kvm/eventfd.c and still accepts KVM_IRQFD_FLAG_RESAMPLE on
-> a VGICv5 VM when userspace probes KVM_IRQFD directly.
-> 
-> Because VGICv5 never calls kvm_notify_acked_irq(), a level-triggered SPI
-> asserted through that irqfd stays permanently asserted and resamplefd is
-> never signaled.
+KVM masks host delivery of the timer PPIs when it loads a vCPU on a
+vGICv5 platform so that the timers can signal the guest directly using
+DVI. It unmasks the PPIs when putting the vCPU, which can take the IRQ
+descriptor lock while the scheduler holds the runqueue lock. Lockdep
+can combine this with the opposite dependency from a device IRQ's
+affinity notifier because the two descriptors share a lock class.
 
-Yes, kvm_arch_irqfd_allowed() should be overridden to reject any 
-attempts to use resamplefd. I've added an override for it.
+The guest's hardware timers are already disabled in timer_save_state()
+and the host uses a separate PPI for its timer. Therefore, we can
+leave the guest timer PPIs masked on vGICv5 put.
 
-> 
-> [Severity: Medium]
-> Can this still advertise KVM_CAP_IRQFD_RESAMPLE on a GICv5-only host or a
-> host without an in-kernel VGIC?
-> 
-> When userspace queries /dev/kvm (kvm == NULL) or queries a VM fd before
-> KVM_CREATE_DEVICE, this returns 1 even if vgic_present is false or
-> vgic_v5_probe() only registered KVM_DEV_TYPE_ARM_VGIC_V5 because
-> ARM64_HAS_GICV5_LEGACY is absent.
-> 
-> Userspace then assumes irqfd resampling is available even though no VM on
-> the host can support it.  Gating this on vgic_present &&
-> (kvm_vgic_global_state.type == VGIC_V2 || vgic_host_has_gicv3()) in
-> addition to the per-VM check would report 0 on those hosts.
+A GICv3 guest on the same host needs its timer PPIs enabled for host
+delivery, and thus we unmask them again when entering a vGICv3-based
+guest. The existing Active update leaves the Enable bit alone, so
+unmask each PPI after restoring its Active state on GICv3 vCPU load.
+This removes the timer descriptor lock acquisition from schedule-out.
 
-No, that's overcomplicated and not needed. The existing behaviour is 
-that we always report it as being supported. Now, once GICv5 is created 
-we mark it as unsupported. There's no need to overcomplicate this - it 
-is supported by the arm64 KVM implementation in general, but not with GICv5.
+Fixes: 9491c63b6cd7 ("KVM: arm64: gic-v5: Enlighten arch timer for GICv5")
+Reported-by: Jia He <justin.he@arm.com>
+Link: https://lore.kernel.org/all/AS2PR08MB97869EA200D80B59F3939235F75F2@AS2PR08MB9786.eurprd08.prod.outlook.com/
+Signed-off-by: Sascha Bischoff <sascha.bischoff@arm.com>
+Signed-off-by: Marc Zyngier <maz@kernel.org>
+---
+ arch/arm64/kvm/arch_timer.c | 36 ++++++++++++++++++++++++------------
+ 1 file changed, 24 insertions(+), 12 deletions(-)
 
-> 
-> [ ... ]
-> 
->> diff --git a/arch/arm64/kvm/vgic/vgic-init.c b/arch/arm64/kvm/vgic/vgic-init.c
->> index 7050e274b7420..0ae1ed7cd210f 100644
->> --- a/arch/arm64/kvm/vgic/vgic-init.c
->> +++ b/arch/arm64/kvm/vgic/vgic-init.c
->> @@ -217,6 +217,9 @@ int kvm_vgic_create(struct kvm *kvm, u32 type)
->>   		 * time they will be correct.
->>   		 */
->>   		kvm_timer_init_vm(kvm);
->> +
->> +		/* VGICv5 doesn't notify KVM when an interrupt is deactivated. */
->> +		kvm->arch.vgic.no_irqfd_resample = true;
->>   	}
-> 
-> [Severity: Low]
-> Is there a data race between this plain write to
-> kvm->arch.vgic.no_irqfd_resample and the lockless read in
-> kvm_vm_ioctl_check_extension()?
-> 
-> CPU0                                 CPU1
-> KVM_CREATE_DEVICE                    KVM_CHECK_EXTENSION
->    ...                                  kvm_vm_ioctl_check_extension()
->    kvm_vgic_create()
->      no_irqfd_resample = true             !kvm->arch.vgic.no_irqfd_resample
->                                             <-- data race (no locks held)
-> 
-> kvm_vgic_create() runs under kvm->lock and kvm->arch.config_lock, while
-> kvm_vm_ioctl() dispatches KVM_CHECK_EXTENSION with no locks held, so
-> concurrent calls on the same VM fd trigger a KCSAN data race.
-> 
-> Pairing WRITE_ONCE() here with READ_ONCE() in
-> kvm_vm_ioctl_check_extension() eliminates the race.
-> 
-This really isn't needed unless userspace is actively trying to break 
-things for itself. It gains us nothing real by doing this.
+diff --git a/arch/arm64/kvm/arch_timer.c b/arch/arm64/kvm/arch_timer.c
+index b2c5ba499aa5a..93111161b7d39 100644
+--- a/arch/arm64/kvm/arch_timer.c
++++ b/arch/arm64/kvm/arch_timer.c
+@@ -948,12 +948,6 @@ void kvm_timer_vcpu_put(struct kvm_vcpu *vcpu)
+ 
+ 	if (kvm_vcpu_is_blocking(vcpu))
+ 		kvm_timer_blocking(vcpu);
+-
+-	if (vgic_is_v5(vcpu->kvm)) {
+-		set_timer_irq_phys_active(map.direct_vtimer, false);
+-		if (map.direct_ptimer)
+-			set_timer_irq_phys_active(map.direct_ptimer, false);
+-	}
+ }
+ 
+ void kvm_timer_sync_nested(struct kvm_vcpu *vcpu)
+@@ -1293,14 +1287,32 @@ static int timer_irq_set_vcpu_affinity(struct irq_data *d, void *vcpu)
+ static int timer_irq_set_irqchip_state(struct irq_data *d,
+ 				       enum irqchip_irq_state which, bool val)
+ {
+-	bool passthrough = which != IRQCHIP_STATE_ACTIVE ||
+-		!irqd_is_forwarded_to_vcpu(d) ||
+-		(kvm_vgic_global_state.type == VGIC_V5 &&
+-		 vgic_is_v3(kvm_get_running_vcpu()->kvm));
+-
+-	if (passthrough)
++	if (which != IRQCHIP_STATE_ACTIVE || !irqd_is_forwarded_to_vcpu(d))
+ 		return irq_chip_set_parent_state(d, which, val);
+ 
++	if (kvm_vgic_global_state.type == VGIC_V5 &&
++	    vgic_is_v3(kvm_get_running_vcpu()->kvm)) {
++		int ret;
++
++		/*
++		 * A GICv5 guest may have left the PPI disabled on
++		 * this CPU. Set its Active bit to val before setting
++		 * the enable bit (unmask) so the host can receive
++		 * timer interrupts for the GICv3 guest.
++		 */
++		ret = irq_chip_set_parent_state(d, which, val);
++		if (ret)
++			return ret;
++
++		irq_chip_unmask_parent(d);
++		return 0;
++	}
++
++	/*
++	 * Use the IRQ mask to emulate Active for the remaining
++	 * forwarded timers. This also suppresses host delivery for
++	 * timers using DVI on GICv5.
++	 */
+ 	if (val)
+ 		irq_chip_mask_parent(d);
+ 	else
+-- 
+2.47.3
 
-Thanks,
-Sascha
