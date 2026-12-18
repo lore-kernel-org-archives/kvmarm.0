@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797583459;
-	b=yRry6UtAKiq6930PgmFGs7/C5Pt7uJfGpWTR4YmUVUaNULba4lWHjsC1I20/NfURxyPV
-	 CCmDwHz2RAcfyvF/fXttVzlCOURtpP2FXq9/CIece7XPFZ8zmU7EV06rqouWQJACq6C8r
-	 0YXYWifD+d22zp7w44tQZ/TM8ebXOuTXiamKhlC7o2v4kISnEmA4kPhINhoJwKQyzm8A0
-	 ZbBkOZS/WBRd7t/LMX3dbFt+I5wvBprCWwSnbqq5AUmH/MVr6wzT6ulQGMknU2oOtrXxw
-	 z6kBDbEFrERnh3vlBhbDUzp0VHP1JZjF6sh+2gQpDQfPMxVLBiaBEQOVlOwTFQ0uqPQ==
+	b=4BnAnz7cIFExIG17d6/SBEiSQppseRpfSUsfTzwdWf+lUlPojq1fhus927QWQJn9mw9m
+	 p2vxOXvr98r9lVXNEONKxbqL61zNcILZcwT8gv55R6QBh4MwzUeLWto9e/90VOaYp2TEY
+	 075ZdQypRHtx3VOqwOilDPBHNL79n8tAuKkXrrwmtAiI0TZ8w2sXyd3VXbLSPzzfxiddb
+	 FfIjw6DX2iNgfiOGfPzUHXKJt2ZkY+d5pS6vBIFKqcWgXzQ6jcPBffDjUN/iTJSqRz1jg
+	 ZJoLw+lDVVL3tmgVu7tVUwKduiEKeMwJtDLfv2zg415irJtkNH9OL09HrdorY82m8yA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797583459;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Dayp6zgg7lfQRuvvhrR4NngyEHC1lJH7m8rCVcmkqww=;
-	b=AVt3NZDkf0+67pbCpY8XhBtAE6P2NKMfB1N5CCROwhacxSL9M/0sPkV/Mr+QvtXf7wW+
-	 eEz41XM8deM8jKMuBizQw+XjID3hd2aQZrRan53oBtQPBg36gpDzDuR1YqTVUux5Gdrjm
-	 AlXDDKBCyCNPNkccNdgbjxFAzCetLW9XN9/HcVzD5fRVcrzubJgeifvtzlmYtexz026bO
-	 PYIgF0ut15ohTQ4xSazF73HVxOLLIp3wVTFfv6NfFtBAME8cFJ5wtMsdOmMTTRNei6eoH
-	 FtjLhNjyaVAFGGYhEKv/52VTWvSfxgb0mPmaPrqg2wjf27Akek4VAXdNaFBZeOVtq1g==
+	bh=i3qVGX55kBi0klGw5fTQ71jZNjQfZMM6KZKdLIUTXl4=;
+	b=ri/kR0bt+pf90pA8Hw3Qgg/59eCcncMdgENe5ioBWc/r8FzFhuuVEay/JO5AFfoHecg0
+	 bIahb/KJNhQxarQpXpDmgszumWkvRnD87HQAnPfnR9U2yhFfEcKMVIb7kyKx0yrqzb543
+	 P/YbVYdyORlY75/dCHZBzX1+t77zDMYxxOpp11akMZ6/4q/eQPMc4rwbeFZrUZs5RmRU8
+	 qc8CVAX7SYEXC+/wBWR6oYP9jmGwE/Zfr+15qIogzIt50wa+Mydtsdd6j8Phgp+yBc4iQ
+	 oQU6kZITER7QFRH1CBcFc5ZVPWYUQATTD2k2bVrsI9j7qsBj2/aPcN4Tg6g5S7HTpAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MSnFAaLD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z5grVoua;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D0C560A2626
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5038460A262C
 	for <kvmarm@lists.linux.dev>; Fri, 18 Dec 2026 08:44:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MSnFAaLD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA7531F000DC;
-	Fri, 18 Dec 2026 08:44:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z5grVoua
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E3EE1F000DD;
+	Fri, 18 Dec 2026 08:44:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797583458;
-	bh=Dayp6zgg7lfQRuvvhrR4NngyEHC1lJH7m8rCVcmkqww=;
+	s=k20260515; t=1797583459;
+	bh=i3qVGX55kBi0klGw5fTQ71jZNjQfZMM6KZKdLIUTXl4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MSnFAaLDiZWq64tQqAEZdc0uSHTIlQTjkMqLQnGnQo82KpBCkGqT9fEySEQpx9z2X
-	 ULNBrva93C8YEinDmmMlRTyC0rBmdDHZ0RCkUUjuf3Oa+ciswQNaIJIGuXQn9wvAMX
-	 4/7GBBNzEXTDR91BAhTh/WOmAFZiJtO5AQEngf5mcTYuEdtLNuexy+DEe1e5LiMZor
-	 rfkTfKF8OAzYCqYSWE2eHi0j1poACxHPP54y4S6nE98G08ZnPkySLYRwe8N9tkoC8l
-	 p91w5pe/u5L3zW0ZxpPkxXu/W+nAydGv8zjJZ8lLpGKucrP0hIbvDDSeNLmOahHTAe
-	 CReF8f9O12Odg==
+	b=Z5grVoua7DSZTNMu6QDQnlT5in90LgfZfnJZqFo7c4SY8/jdjzlcoi/ieI2UWCQcp
+	 d8vHCqblGDDRh7DV/9uHcZ5o6uPzd45XZyxmYbH6mxQbyHPB2qVM2C+JO2j9DO3uKf
+	 1q+4MjLMOLxN+wgqthlcFReRC7YUykPRz6egWkeL2q9VhxftfZvaVy+xEQdq+kcWTn
+	 71K6Lqdf10KyG0D707cJbzYFfoLpwXTWpc3efJq28ItKI6k8boXV6tidzVMAyLRsEE
+	 e4razCLcUnWrnORfvRdmsvL7UJZFN420ntq5DswRqxNmhcmk6B7LEXBfi9lYllLISm
+	 OpRFXsBTBHJPg==
 From: Oliver Upton <oupton@kernel.org>
 To: kvmarm@lists.linux.dev
 Cc: Marc Zyngier <maz@kernel.org>,
@@ -49,9 +49,9 @@ Cc: Marc Zyngier <maz@kernel.org>,
 	Steffen Eiden <seiden@linux.ibm.com>,
 	Fuad Tabba <fuad.tabba@linux.dev>,
 	Oliver Upton <oupton@kernel.org>
-Subject: [PATCH 08/11] KVM: arm64: Invalidate perf events for PMCR_EL0.LP change
-Date: Fri, 18 Dec 2026 00:44:08 -0800
-Message-ID: <20261218084411.1798759-9-oupton@kernel.org>
+Subject: [PATCH 09/11] KVM: arm64: nv: Invalidate perf events for PMU fields in MDCR_EL2
+Date: Fri, 18 Dec 2026 00:44:09 -0800
+Message-ID: <20261218084411.1798759-10-oupton@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261218084411.1798759-1-oupton@kernel.org>
 References: <20261218084411.1798759-1-oupton@kernel.org>
@@ -66,59 +66,60 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Changes to the event overflow require reprogramming the backing perf
-event as the period is calculated based on the overflow. Invalidate the
-'first range' of PMU events when PMCR_EL0.LP changes. Opportunistically
-replace the open-coded mask computation with
-kvm_pmu_accessible_counter_mask() in the PMCR_EL0.P handler.
+There are many fields in MDCR_EL2 which change the configuration of the
+PMU, requiring the reprogramming the backing perf events. Invalidate the
+backing perf events and request a reload of the PMU prior to returning
+to the guest.
 
-Fixes: 11af4c37165e ("KVM: arm64: PMU: Implement PMUv3p5 long counter support")
+MDCR_EL2.HPME is excluded as enable/disable is already correctly handled
+for KVM_REQ_RELOAD_PMU.
+
+Fixes: a7484c80e5ca ("KVM: arm64: Allow userspace to request KVM_ARM_VCPU_EL2*")
 Signed-off-by: Oliver Upton <oupton@kernel.org>
 ---
- arch/arm64/kvm/pmu-emul.c | 19 ++++++++++++-------
- 1 file changed, 12 insertions(+), 7 deletions(-)
+ arch/arm64/kvm/sys_regs.c | 17 +++++++++++++----
+ 1 file changed, 13 insertions(+), 4 deletions(-)
 
-diff --git a/arch/arm64/kvm/pmu-emul.c b/arch/arm64/kvm/pmu-emul.c
-index 87162baf6171..b0a407e84df5 100644
---- a/arch/arm64/kvm/pmu-emul.c
-+++ b/arch/arm64/kvm/pmu-emul.c
-@@ -581,6 +581,8 @@ void kvm_pmu_software_increment(struct kvm_vcpu *vcpu, u64 val)
-  */
- void kvm_pmu_handle_pmcr(struct kvm_vcpu *vcpu, u64 val)
+diff --git a/arch/arm64/kvm/sys_regs.c b/arch/arm64/kvm/sys_regs.c
+index e8fa577961b5..69e1f3997490 100644
+--- a/arch/arm64/kvm/sys_regs.c
++++ b/arch/arm64/kvm/sys_regs.c
+@@ -3131,6 +3131,7 @@ static bool access_mdcr(struct kvm_vcpu *vcpu,
+ 			const struct sys_reg_desc *r)
  {
-+	unsigned long counters = kvm_pmu_accessible_counter_mask(vcpu) &
-+				 ~BIT(ARMV8_PMU_CYCLE_IDX);
- 	u64 old = __vcpu_sys_reg(vcpu, PMCR_EL0);
- 	int i;
+ 	u64 hpmn, val, old = __vcpu_sys_reg(vcpu, MDCR_EL2);
++	u64 mask;
  
-@@ -599,17 +601,20 @@ void kvm_pmu_handle_pmcr(struct kvm_vcpu *vcpu, u64 val)
- 	if ((old ^ val) & ARMV8_PMU_PMCR_DP)
- 		kvm_pmu_invalidate_event_mask(vcpu, BIT(ARMV8_PMU_CYCLE_IDX));
+ 	if (!p->is_write) {
+ 		p->regval = old;
+@@ -3150,15 +3151,23 @@ static bool access_mdcr(struct kvm_vcpu *vcpu,
+ 		u64p_replace_bits(&val, hpmn, MDCR_EL2_HPMN);
+ 	}
+ 
++	/* Read back after assignment to get the RESx sanitised view */
+ 	__vcpu_assign_sys_reg(vcpu, MDCR_EL2, val);
++	val = __vcpu_sys_reg(vcpu, MDCR_EL2);
+ 
+-	/*
+-	 * Request a reload of the PMU to enable/disable the counters
+-	 * affected by HPME.
+-	 */
++	/* Changes to the enable bit can be handled by KVM_REQ_RELOAD_PMU alone */
+ 	if ((old ^ val) & MDCR_EL2_HPME)
+ 		kvm_make_request(KVM_REQ_RELOAD_PMU, vcpu);
  
 +	/*
-+	 * Unlike the P bit, LP only affects the 'first range' of counters,
-+	 * regardless of EL. Unconditionally mask out the 'second range' of
-+	 * counters, i.e. the hyp's counter range.
++	 * Everything else changes the context of the counters and requires
++	 * reprogramming the backing perf events.
 +	 */
-+	if ((old ^ val) & ARMV8_PMU_PMCR_LP)
-+		kvm_pmu_invalidate_event_mask(vcpu,
-+					      counters & ~kvm_pmu_hyp_counter_mask(vcpu));
++	mask = MDCR_EL2_HPMN | MDCR_EL2_HLP | MDCR_EL2_HPMD | MDCR_EL2_HCCD;
++	if ((old ^ val) & mask)
++		kvm_pmu_invalidate_event_mask(vcpu, kvm_pmu_implemented_counter_mask(vcpu));
 +
- 	if (val & ARMV8_PMU_PMCR_C)
- 		kvm_pmu_set_counter_value(vcpu, ARMV8_PMU_CYCLE_IDX, 0);
- 
- 	if (val & ARMV8_PMU_PMCR_P) {
--		unsigned long mask = kvm_pmu_implemented_counter_mask(vcpu) &
--				     ~BIT(ARMV8_PMU_CYCLE_IDX);
--
--		if (!vcpu_is_el2(vcpu))
--			mask &= ~kvm_pmu_hyp_counter_mask(vcpu);
--
--		for_each_set_bit(i, &mask, 32)
-+		for_each_set_bit(i, &counters, 32)
- 			kvm_pmu_set_pmc_value(kvm_vcpu_idx_to_pmc(vcpu, i), 0, true);
- 	}
++
+ 	return true;
  }
+ 
 -- 
 2.47.3
 
