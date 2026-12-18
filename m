@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797583458;
-	b=SaXLjXkvzDz/2GZo7RvO7gn7hDnYD4zDD2mECJn8t+C1KCzWCCx3XSfR6k4gHfm8MlMm
-	 bScJ1Uues8/GPi2r5CLLp0na3tK/GLY3CYgTmtTop6yeMhBEk412zfxCyYqM4ZVDts1GC
-	 PQj0cF2t79r7ZB6Xzjqfp6hXWmvfjCQttlIHrRHkZ4vDoEUYniJnxY+rAR5eMKg/Cvcw4
-	 O7XVyAeUB2kHUf7KhlytUTGuFnA5R7dbuA2S7lTRl+mcI2Y4d0vRhkLe4TxdSWc8OQrxW
-	 5G94r0aH7mxwpqukFUGF2SLDaZoxzEPTsYpaz2FtaoY7yh7icgr/zguycXCjVuto4eQ==
+	b=S6ey4ofQdsNyB0U7T9KVyQtAPPv4rJMkjYw0S1F3kIKFxEWCkZDAiQ5GH/+qsbQzy733
+	 C+bwm4mEU4/B6xHpTrHecIbmnriarncbFK9Kqrd2/Qka8/F6DdO/KEoPHwS4vva6ViadO
+	 58qTFIldQkzrcwo1EQFU71RuWJmz5nZX9r3/qYB3Hl9JhHwne4iP5DNaGpTIan4k/+f7q
+	 eTyMWDCJ35W+2lVHPsgrehvoQpkJ7u3R5sQ/qTpMiy5mg7rhLliLdAZp5Kiz90JStECg9
+	 tySN4TTbjwTVn2taWVas2NUXeWqae12ip4ba/AQeszuJE0ojVSR3qMei2arQOWdT2iQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797583458;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=jCRDLFYKbCqlnFt9XrO/0QhdNnd7HnSTRBMBOHY2zT0=;
-	b=Aji3WTTxcoBbq0POwMG+uCW74NJJsxJW2m0MYHVtwuv8bRK3cmwnqvXTAISwAqWq/GQc
-	 YpVRfa+Y1aJ9rMY/QOc3wWhasR5JOOEolfM7eRHN0QM/5dUCRzuITuU72V1SpOsRVZ46X
-	 OoBQIUzvvNKVB+YySZWiEXpmp8DU62CexAfIV5+xJ4Q+uMzGIgTytlXsinjGx8FiFhJfJ
-	 JuuVFphYbrzzJ1hv8GPF5WfPT0peJuE6eRR9cCJW48IJW3u9rd+w3Atfox69Hue/uMUT0
-	 hu7WLzmyi5P63c4R8sNlGoQ4QvxRAYLPZ8eO8rEJ97Oz6tduNUQNyaLtoY0H0Oeikeg==
+	bh=6Wjh9ONrolYnup6qLi0RPbIPhoBugMZ9Usk9JxRcOSU=;
+	b=4qYS//oqKdoKj48SC+AAm3OfdeiAkRdsuyzX5uYiUtl+mqCXn1wQ3MNS3ZTZK3SyTp3G
+	 5DOr/nGn5BQFtY1QKohwWuu83KcEaaTnL3B1GrWd+tPjWSW2MNjBxyblMsjH/R2AlAZqj
+	 Ne4CHZTAUWxKkA4SJvgjIhGQYa4UQ/ybTovOybHt2RaG/fNXGQevEQC/UmDweHpAPm0uF
+	 7qOgn0IB2MSxxphAYylABvF7ET3AgbbkNxvY46MPrs8U+P7QqjXaF8X8/upIEL8KnhbCi
+	 l1RS9EN05HTiagBUVmADvNmosMHyE9pBfUJag+29vSUnwR5vYn4iYbtEehI2SyWMGqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g0Oe4nIY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GAfys4MS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E981460A2619
-	for <kvmarm@lists.linux.dev>; Fri, 18 Dec 2026 08:44:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 492A860A260F
+	for <kvmarm@lists.linux.dev>; Fri, 18 Dec 2026 08:44:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g0Oe4nIY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB28C1F000D9;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GAfys4MS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E496F1F000DC;
 	Fri, 18 Dec 2026 08:44:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797583457;
-	bh=jCRDLFYKbCqlnFt9XrO/0QhdNnd7HnSTRBMBOHY2zT0=;
+	s=k20260515; t=1797583458;
+	bh=6Wjh9ONrolYnup6qLi0RPbIPhoBugMZ9Usk9JxRcOSU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=g0Oe4nIYST1zMP9keicMCxXMX/ifrp8hHGAcDs/WIQar/jhnAxHYKDJoyPZAJjfnX
-	 Q4aHP0Fw+xuMfkmV3+8eWsId+czKKiFeinl0pdLpDfkJgCJQoRiR8EkEvsGo7FrrC7
-	 Qc0yGbekQPlf7WlcqWb8stZuhIWRPY5Kp/olthLoZNjz9zaemTmmmX/mu3IMotkxPh
-	 f0MmoqT3eJhlEiqGpNovre9eZKK1jQLPPCLzqJRrJwvB62U1l1Y58eNfABHs8aoGBV
-	 EHzvA3bPPsfM8ror30N7AKHNtQM0aOn72tDZHu9+VApskaXWX3hLmrg8P73jtUC76l
-	 RpQbqmev5wa2A==
+	b=GAfys4MSzxePOWyB3RUSm4/wOVdAcd/SavmtHnUke2fqPahhlRUwFOqUioEwpZByn
+	 2lYWnMaLEVwCbmmY6fXcpSAi8LM59tp/f5rXbrU954r+jl1fYFxTf0QPxmxO5kR/XO
+	 wK+Bo5hl+OMP572F2XDTDi4yy+F6XwSWSo6i38K4KdzxGwrQmuQ/YNAsr3vpGPLZfB
+	 PBn+QMdvyjbmTRzMRkq6RU4je/70UEnP8ViCpPUg/hOVEnW8f5VVpl8F083p3AOoTm
+	 5ColgNfl7MfseDQrkH2DRyOeMsdeKIVfZf1ULtxNL4hy+8e64SajCvZBB7tR80lEm3
+	 oGrObY7gs6TqA==
 From: Oliver Upton <oupton@kernel.org>
 To: kvmarm@lists.linux.dev
 Cc: Marc Zyngier <maz@kernel.org>,
@@ -50,9 +50,9 @@ Cc: Marc Zyngier <maz@kernel.org>,
 	Fuad Tabba <fuad.tabba@linux.dev>,
 	Akihiko Odaki <odaki@rsg.ci.i.u-tokyo.ac.jp>,
 	Oliver Upton <oupton@kernel.org>
-Subject: [PATCH 03/11] KVM: arm64: Keep implemented counter mask EL-independent
-Date: Fri, 18 Dec 2026 00:44:03 -0800
-Message-ID: <20261218084411.1798759-4-oupton@kernel.org>
+Subject: [PATCH 04/11] KVM: arm64: PMU: Preserve EL2 bitmap state during migration
+Date: Fri, 18 Dec 2026 00:44:04 -0800
+Message-ID: <20261218084411.1798759-5-oupton@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261218084411.1798759-1-oupton@kernel.org>
 References: <20261218084411.1798759-1-oupton@kernel.org>
@@ -69,46 +69,45 @@ Content-Transfer-Encoding: 8bit
 
 From: Akihiko Odaki <odaki@rsg.ci.i.u-tokyo.ac.jp>
 
-kvm_pmu_implemented_counter_mask() derives the counter count from
-kvm_vcpu_read_pmcr(). For a nested vCPU outside EL2, PMCR_EL0.N reflects
-MDCR_EL2.HPMN instead of the VM-wide counter count.
+KVM_GET_ONE_REG and KVM_SET_ONE_REG transfer raw vCPU state for
+migration. Masking PMU bitmap registers with counters accessible at the
+current EL drops EL2-reserved bits when the vCPU is stopped in EL1 or
+EL0.
 
-Consequently, processing a PMU reload while the saved context is L2 can
-clear and fail to recreate state for counters reserved for EL2.
+Use the implemented counter mask for these userspace accesses so the
+complete bitmap state survives migration. Guest register accesses
+continue to use the accessible counter mask.
 
-Build the implemented counter mask from nr_pmu_counters instead. Keep
-the EL-dependent HPMN restriction in
-kvm_pmu_accessible_counter_mask(), where it controls guest access.
-
-Fixes: 600f6fa5c90c ("KVM: arm64: Let kvm_vcpu_read_pmcr() return an EL-dependent value for PMCR_EL0.N")
+Fixes: 9a1c58cfefb0 ("KVM: arm64: nv: Adjust range of accessible PMCs according to HPMN")
+Closes: https://sashiko.dev/#/patchset/20260720-hybrid-v9-0-2b713ca1b5dc@rsg.ci.i.u-tokyo.ac.jp?part=5
 Signed-off-by: Akihiko Odaki <odaki@rsg.ci.i.u-tokyo.ac.jp>
-Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
-Tested-by: Fuad Tabba <fuad.tabba@linux.dev>
 Signed-off-by: Oliver Upton <oupton@kernel.org>
 ---
- arch/arm64/kvm/pmu-emul.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ arch/arm64/kvm/sys_regs.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/arch/arm64/kvm/pmu-emul.c b/arch/arm64/kvm/pmu-emul.c
-index 98cf3f72f60c..1cb1e662a99f 100644
---- a/arch/arm64/kvm/pmu-emul.c
-+++ b/arch/arm64/kvm/pmu-emul.c
-@@ -320,12 +320,12 @@ u64 kvm_pmu_accessible_counter_mask(struct kvm_vcpu *vcpu)
+diff --git a/arch/arm64/kvm/sys_regs.c b/arch/arm64/kvm/sys_regs.c
+index b215a998ea42..e8fa577961b5 100644
+--- a/arch/arm64/kvm/sys_regs.c
++++ b/arch/arm64/kvm/sys_regs.c
+@@ -1335,7 +1335,7 @@ static bool access_pmu_evtyper(struct kvm_vcpu *vcpu, struct sys_reg_params *p,
  
- u64 kvm_pmu_implemented_counter_mask(struct kvm_vcpu *vcpu)
+ static int set_pmreg(struct kvm_vcpu *vcpu, const struct sys_reg_desc *r, u64 val)
  {
--	u64 val = FIELD_GET(ARMV8_PMU_PMCR_N, kvm_vcpu_read_pmcr(vcpu));
-+	u64 n = vcpu->kvm->arch.nr_pmu_counters;
+-	u64 mask = kvm_pmu_accessible_counter_mask(vcpu);
++	u64 mask = kvm_pmu_implemented_counter_mask(vcpu);
  
--	if (val == 0)
-+	if (n == 0)
- 		return BIT(ARMV8_PMU_CYCLE_IDX);
- 	else
--		return GENMASK(val - 1, 0) | BIT(ARMV8_PMU_CYCLE_IDX);
-+		return GENMASK(n - 1, 0) | BIT(ARMV8_PMU_CYCLE_IDX);
- }
+ 	__vcpu_assign_sys_reg(vcpu, r->reg, val & mask);
+ 	kvm_make_request(KVM_REQ_RELOAD_PMU, vcpu);
+@@ -1345,7 +1345,7 @@ static int set_pmreg(struct kvm_vcpu *vcpu, const struct sys_reg_desc *r, u64 va
  
- static void kvm_pmc_enable_perf_event(struct kvm_pmc *pmc)
+ static int get_pmreg(struct kvm_vcpu *vcpu, const struct sys_reg_desc *r, u64 *val)
+ {
+-	u64 mask = kvm_pmu_accessible_counter_mask(vcpu);
++	u64 mask = kvm_pmu_implemented_counter_mask(vcpu);
+ 
+ 	*val = __vcpu_sys_reg(vcpu, r->reg) & mask;
+ 	return 0;
 -- 
 2.47.3
 
