@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797608267;
-	b=jSKznfw2xjgQJpmehGUwcl+8kBOXZKlsao7o1KylyeWLERgj7gCtVXYwHdEtHEEl20S4
-	 VEjxfll5mhmedL0vPHcFCtVmv8U1FpwNm/FV5Cigd2y2Di2cmGLnIMGQzAGvigi2puibi
-	 Ts6jeSwvoAgbOHmEP8usrwo2jldPArQMPA9Y/s8yWZGWqttIOR9z38ta7mF64fL//2Vaq
-	 HyobW1Mc6CO+r/RA5qmoM67NnZVdzg2CO79QvXt/PRY0ePUGtr+RiZMf/m8Iq0D9JcKlS
-	 Kz6IgYqgaAM94nEIzbt1pKv0XYuKYTK1MQjUvboYPYbIZWTr8Mz2tnw0H0h7ZMs/o1w==
+	t=1797608270;
+	b=o2KrvDfg1kxncXG18I/3wTIlzs8j2kIxd4T/EWBAHFq7+IuumAwH7eiKqYZDTCzYfDCn
+	 4oxyrNgo+DKVTj9dfmUE1uGmdkvW3nBfwrrRQc7zr3OmwNrhGUIy0TdD3bdqoIcnLXJfn
+	 DRvLpE2oMSdoruQOxl+mrNnWsGta9Dv02c/AsPMG12FVOYkJbTiaKR+bEbCLt7kQY+VTw
+	 Z/qJM7mg3hUQI6YRruCyZzf65HJ5ScNe9q5WC4psELtf7rDT5OVBxuCVuqo8rzuc81ojt
+	 fg5XbplNghWcc46yqFjvBN0uI6PcLMsGqGqXnLAZ0CasvNlfuxcNjZQuCOXJbGOjTZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797608267;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797608270;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=g83nuba6GUFfRDKlQDi0xz86qg6iTKMBkf7zp0/kpDU=;
-	b=jWi/P3PReNSCJO8Q1B0c3VJ/VbxYCbCq0ninRvTPwbPdty1ZZnpuF0xitu57je2kAObC
-	 Y05OXlaoOEKgJizOgcwIxw2TzcWXImPHYD8tPBGBAWuA4UX+AVvMgHU/KDYsX1+QsJIGx
-	 MOmtFl7oL1AwmpDHNDzat2pDyZ//zbcEF1jvjlQ2m3F1FEArlGCmonz2E6RLBbzjyuwBK
-	 vffjoAjnDzzdET6Vo2b8na29vLa/C2+qx4S7rHxqfnM+ZLCCjos429Tr7UrWZh/WOb7lm
-	 +SytTGd0HCCN87u4I1W0RDQ7z4BLF/KzdzeySj2BITdizWZUEmNkkp7zddA6VEMnGhQ==
+	bh=vt17WgbNnwn8Z44XiICa+ipRKVPjIAVEEdTxy63l2DQ=;
+	b=fKZ+l71IvgiedcMHvy+baZSRJwcCxPuxCUl6U3gUKEdJu5RklCUaTfk+NzCo+BcD6cXL
+	 nuc7mTMCpBcqbMUcrjJq0JtaXZ0ZD8O0F5FJdNH3ITlXS6CU/6T6AhB1IFE2dUm/OMRmm
+	 hr690cFMAQSrusrTfDkGYIpJBx10op3x1luXyRtN23PkFQRpERSJbeWVkLZru2W0yybBc
+	 arQBdcVTBLlczsCC1bq8T7tvq9TVlF6grq2nFoyl4TawVM6rqgHAMYM2O+EzN0c91b/zn
+	 EzHvDqhg+ti/pqQfxYqXJN+jucj6QuHoCieCwB3I/fIO8VmIOgOvuhJv+6BPVe8S5Sw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=sKE+j0hR;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=jg+GXjqU;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BCE71606A32F
-	for <kvmarm@lists.linux.dev>; Fri, 18 Dec 2026 15:37:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCE71606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DBF88606A332
+	for <kvmarm@lists.linux.dev>; Fri, 18 Dec 2026 15:37:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBF88606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=sKE+j0hR
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=jg+GXjqU
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 7FD491A00;
-	Fri, 18 Dec 2026 07:37:43 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 67EC51AC1;
+	Fri, 18 Dec 2026 07:37:45 -0800 (PST)
 Received: from e133894.arm.com (e133894.arm.com [10.2.80.62])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 9F7DE3F86F;
-	Fri, 18 Dec 2026 07:37:44 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 861813F86F;
+	Fri, 18 Dec 2026 07:37:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797608266; bh=qGen6QiA/DKayAYV48hTvLnFQ5xewg/PBY+wexG7S9c=;
+	t=1797608268; bh=ikP0Zcl2PauhcNb0N5lQ6naMEhbyYgYJCth7dGq1yMw=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=sKE+j0hRZhp3ghSkiW3Srcp0grQik+RY+cnBET3r6bfF8IN5N+iQa3/LODyPBwkJc
-	 LvSKVd+M6KWs9oFQ8A5xD1TByaqQcqeBJxDW8AnL6fdYAA3klOKkszc7IwAS4PXnWM
-	 0SNt9uvIA44PGkHrwfVKe30imghMR1CsiFiV6eq4=
+	b=jg+GXjqUUx4jG8qcuZ58vsmYpOo8ce1ox8NvEkoQzF2zrm/W15Whw/NduhFT75iFd
+	 mmw5c/mt3bwz1ind82MDa0Kn5TD3dUn2i5J6ST4l2UOw9o/iVmhIWuAO4yVfsHONn2
+	 54fD/vZ6v+/U//o1x9vWxhKAZ69GT37Xt7DJ4XkM=
 From: Sascha Bischoff <sascha.bischoff@arm.com>
-Date: Fri, 18 Dec 2026 15:36:58 +0000
-Subject: [PATCH v2 08/10] KVM: arm64: gic-v5: Gate VPE selection control on
- virtual 1ofN
+Date: Fri, 18 Dec 2026 15:36:59 +0000
+Subject: [PATCH v2 09/10] KVM: arm64: vgic-v5: Report irqfd resampling as
+ unsupported
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -57,7 +57,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-kvm-vgicv5-fixes-v2-8-99358ca7fa6b@arm.com>
+Message-Id: <20261218-kvm-vgicv5-fixes-v2-9-99358ca7fa6b@arm.com>
 References: <20261218-kvm-vgicv5-fixes-v2-0-99358ca7fa6b@arm.com>
 In-Reply-To: <20261218-kvm-vgicv5-fixes-v2-0-99358ca7fa6b@arm.com>
 To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>
@@ -69,77 +69,94 @@ Cc: Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>,
  Sascha Bischoff <sascha.bischoff@arm.com>
 X-Mailer: b4 0.15.2
 
-When setting up a VPE, KVM sets IRS_VPE_CR0.DPS to disable virtual
-1ofN selection before programming the doorbell. The write is
-unconditional, even on an IRS where virtual 1ofN is unavailable,
-and hence routing is already targeted and DPS is RES0.
+KVM advertises irqfd resampling for VGICv5 VMs, but GICv5 hardware
+handles guest interrupt deactivation without notifying KVM. This
+leaves KVM unable to deassert the interrupt and signal the resamplefd.
 
-Cache the host IRS_IDR0 and check VIRT_ONE_N before writing DPS.
-Only wait for the operation to complete if we issued the write.
+Set no_irqfd_resample on successful VGICv5 creation so the VM's
+KVM_CAP_IRQFD_RESAMPLE query returns zero as soon as KVM_CREATE_DEVICE
+succeeds, before VGIC initialisation.
 
-Fixes: d749533c006d4 ("KVM: arm64: gic-v5: Implement VPE IRS MMIO Ops")
-Reported-by: Fuad Tabba <fuad.tabba@linux.dev>
-Closes: https://lore.kernel.org/r/CA+EHjTxyzmrs_MmyR+mgd2i3o+WsCJXUDeFYMazx90HcMsRpcw@mail.gmail.com
+Return EINVAL for KVM_IRQFD assignments with KVM_IRQFD_FLAG_RESAMPLE
+once the VGICv5 is initialised. Plain irqfds remain available and
+the /dev/kvm capability query continues to report support.
+
+Fixes: 9b7aa05533f1b ("KVM: arm64: gic-v5: Probe for GICv5 device")
 Signed-off-by: Sascha Bischoff <sascha.bischoff@arm.com>
 ---
- arch/arm64/kvm/vgic/vgic-v5.c | 16 +++++++++-------
- include/kvm/arm_vgic.h        |  1 +
- 2 files changed, 10 insertions(+), 7 deletions(-)
+ arch/arm64/kvm/arm.c            | 17 ++++++++++++++++-
+ arch/arm64/kvm/vgic/vgic-init.c |  3 +++
+ include/kvm/arm_vgic.h          |  1 +
+ 3 files changed, 20 insertions(+), 1 deletion(-)
 
-diff --git a/arch/arm64/kvm/vgic/vgic-v5.c b/arch/arm64/kvm/vgic/vgic-v5.c
-index 605b910e130b7..427a0d3ae7024 100644
---- a/arch/arm64/kvm/vgic/vgic-v5.c
-+++ b/arch/arm64/kvm/vgic/vgic-v5.c
-@@ -85,6 +85,7 @@ static void vgic_v5_irs_cache_id_regs(const struct gic_kvm_info *info)
- 	irs_caps.irs_base = info->gicv5_irs.base;
- 	irs_caps.non_coherent = info->gicv5_irs.non_coherent;
+diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
+index 6db64bf201feb..1c748492a4bbd 100644
+--- a/arch/arm64/kvm/arm.c
++++ b/arch/arm64/kvm/arm.c
+@@ -410,6 +410,9 @@ int kvm_vm_ioctl_check_extension(struct kvm *kvm, long ext)
+ 	case KVM_CAP_IRQCHIP:
+ 		r = vgic_present;
+ 		break;
++	case KVM_CAP_IRQFD_RESAMPLE:
++		r = !kvm || !kvm->arch.vgic.no_irqfd_resample;
++		break;
+ 	case KVM_CAP_IOEVENTFD:
+ 	case KVM_CAP_USER_MEMORY:
+ 	case KVM_CAP_DESTROY_MEMORY_REGION_WORKS:
+@@ -427,7 +430,6 @@ int kvm_vm_ioctl_check_extension(struct kvm *kvm, long ext)
+ 	case KVM_CAP_VCPU_ATTRIBUTES:
+ 	case KVM_CAP_PTP_KVM:
+ 	case KVM_CAP_ARM_SYSTEM_SUSPEND:
+-	case KVM_CAP_IRQFD_RESAMPLE:
+ 	case KVM_CAP_COUNTER_OFFSET:
+ 	case KVM_CAP_ARM_WRITABLE_IMP_ID_REGS:
+ 	case KVM_CAP_ARM_SEA_TO_USER:
+@@ -1131,6 +1133,19 @@ bool kvm_arch_intc_initialized(struct kvm *kvm)
+ 	return vgic_initialized(kvm);
+ }
  
-+	irs_caps.idr0 = irs_readl_relaxed(GICV5_IRS_IDR0);
- 	irs_caps.idr2 = irs_readl_relaxed(GICV5_IRS_IDR2);
- 	irs_caps.idr3 = irs_readl_relaxed(GICV5_IRS_IDR3);
- 	irs_caps.idr4 = irs_readl_relaxed(GICV5_IRS_IDR4);
-@@ -359,7 +360,7 @@ static int vgic_v5_irs_set_up_vpe(u16 vm_id, u16 vpe_id,
- 				  irq_hw_number_t db_hwirq)
++bool kvm_arch_irqfd_allowed(struct kvm *kvm, struct kvm_irqfd *args)
++{
++	/*
++	 * Plain irqfds work with all VGIC models. Resampling needs an
++	 * interrupt deactivation notification, which VGICv5 cannot
++	 * readily provide.
++	 */
++	if (!(args->flags & KVM_IRQFD_FLAG_RESAMPLE))
++		return true;
++
++	return !kvm->arch.vgic.no_irqfd_resample;
++}
++
+ void kvm_pause_vcpu(struct kvm_vcpu *vcpu)
  {
- 	u64 vmap_vper, dbr, selr;
--	u32 statusr, cr0;
-+	u32 statusr;
- 	int ret;
+ 	DECLARE_BITMAP(vcpu_bitmap, KVM_MAX_VCPUS) = { };
+diff --git a/arch/arm64/kvm/vgic/vgic-init.c b/arch/arm64/kvm/vgic/vgic-init.c
+index 7050e274b7420..0ae1ed7cd210f 100644
+--- a/arch/arm64/kvm/vgic/vgic-init.c
++++ b/arch/arm64/kvm/vgic/vgic-init.c
+@@ -217,6 +217,9 @@ int kvm_vgic_create(struct kvm *kvm, u32 type)
+ 		 * time they will be correct.
+ 		 */
+ 		kvm_timer_init_vm(kvm);
++
++		/* VGICv5 doesn't notify KVM when an interrupt is deactivated. */
++		kvm->arch.vgic.no_irqfd_resample = true;
+ 	}
  
- 	lockdep_assert_held(&vgic_v5_irs_lock);
-@@ -393,13 +394,14 @@ static int vgic_v5_irs_set_up_vpe(u16 vm_id, u16 vpe_id,
- 	if (!FIELD_GET(GICV5_IRS_VPE_STATUSR_V, statusr))
- 		return -EINVAL;
- 
--	/* Set targeted only routing (disable 1ofN vPE selection) */
--	cr0 = GICV5_IRS_VPE_CR0_DPS;
--	irs_writel_relaxed(cr0, GICV5_IRS_VPE_CR0);
-+	if (irs_caps.idr0 & GICV5_IRS_IDR0_VIRT_ONE_N) {
-+		/* Disable 1ofN selection for this VPE. */
-+		irs_writel_relaxed(GICV5_IRS_VPE_CR0_DPS, GICV5_IRS_VPE_CR0);
- 
--	ret = vgic_v5_irs_wait_for_vpe_op();
--	if (ret)
--		return ret;
-+		ret = vgic_v5_irs_wait_for_vpe_op();
-+		if (ret)
-+			return ret;
-+	}
- 
- 	/*
- 	 * The VPE has not yet run. Therefore, make sure that all interrupts
+ 	goto out_unlock;
 diff --git a/include/kvm/arm_vgic.h b/include/kvm/arm_vgic.h
-index e4084613b3e24..02921824b005c 100644
+index 02921824b005c..9008a7dd0b9c1 100644
 --- a/include/kvm/arm_vgic.h
 +++ b/include/kvm/arm_vgic.h
-@@ -144,6 +144,7 @@ struct vgic_v5_irs_caps {
- 	void __iomem	*irs_base;
+@@ -459,6 +459,7 @@ struct vgic_dist {
  
- 	/* Raw host IRS ID registers */
-+	u32		idr0;
- 	u32		idr2;
- 	u32		idr3;
- 	u32		idr4;
+ 	/* Do injected MSIs require an additional device ID? */
+ 	bool			msis_require_devid;
++	bool			no_irqfd_resample;
+ 
+ 	int			nr_spis;
+ 
 
 -- 
 2.34.1
