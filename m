@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797583457;
-	b=qpweILFEscdfnOSvV/hXYfe8zqkJhSicDggxegNVYWSvZGSiHTapVhjADSyxKq45UnAu
-	 OUnC2kf3oRWn8NWfXL9Z3f2fcQlJGO65lAVpdTP73Aty4sEeNmH3B7dARATp9JrKKrmT6
-	 RoxlBhIdI2XCLkZngixQNaC3oGoVsb8O/fmZT6LEpy+Am+996gayca4ql9lV5ZUIAPJq0
-	 8x793VQPiamsnrr7T73lv7yNGKqIr9IKHIYRCpYnzn3JCJylBX5jLeA7rlZswzsmOk8G0
-	 6BEArctIKIZZe8HuwdvwJqvlEdg7TMI4K5BXcCpnhQ4mbZojFVw5LYrEdR7isZ20nEw==
+	t=1797583458;
+	b=SaXLjXkvzDz/2GZo7RvO7gn7hDnYD4zDD2mECJn8t+C1KCzWCCx3XSfR6k4gHfm8MlMm
+	 bScJ1Uues8/GPi2r5CLLp0na3tK/GLY3CYgTmtTop6yeMhBEk412zfxCyYqM4ZVDts1GC
+	 PQj0cF2t79r7ZB6Xzjqfp6hXWmvfjCQttlIHrRHkZ4vDoEUYniJnxY+rAR5eMKg/Cvcw4
+	 O7XVyAeUB2kHUf7KhlytUTGuFnA5R7dbuA2S7lTRl+mcI2Y4d0vRhkLe4TxdSWc8OQrxW
+	 5G94r0aH7mxwpqukFUGF2SLDaZoxzEPTsYpaz2FtaoY7yh7icgr/zguycXCjVuto4eQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797583457;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797583458;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=15ZMJMp+k38rZB8Np2/Rzm++VQgOKebZ8PnKRsEm8xM=;
-	b=YYiJZPIA/BNrRWng6w3QL0328oemPoOihPhTGSDtZ37hlSBvCFnGwxEpO5DXQ3Bl8m2i
-	 gmgFVxwyrZbK8HBxxYK1K++IYRFHhJn4W8TO+B5n01ADOzu43Tu5m4BCNP6oTVOTntveW
-	 PQ6Bnf3wT7dt03JxOwp7qRhDAZ+QGQzu4HeWZHOVGfNzKsRwNMXek19Rxg8wgriUPFFQQ
-	 Ku4YWj+t9PK16pXZyDrZHLkLVtEyovDiY1rq8rynGKVXA9mV+cz3Pvw85W3XrH6iv8gwp
-	 pMvaALDniHitnH2sgd/cjXiUby/lKfvFSjmZ7r6OB1pSNpjl1jXe2yuKwpliwm9WTyw==
+	bh=jCRDLFYKbCqlnFt9XrO/0QhdNnd7HnSTRBMBOHY2zT0=;
+	b=Aji3WTTxcoBbq0POwMG+uCW74NJJsxJW2m0MYHVtwuv8bRK3cmwnqvXTAISwAqWq/GQc
+	 YpVRfa+Y1aJ9rMY/QOc3wWhasR5JOOEolfM7eRHN0QM/5dUCRzuITuU72V1SpOsRVZ46X
+	 OoBQIUzvvNKVB+YySZWiEXpmp8DU62CexAfIV5+xJ4Q+uMzGIgTytlXsinjGx8FiFhJfJ
+	 JuuVFphYbrzzJ1hv8GPF5WfPT0peJuE6eRR9cCJW48IJW3u9rd+w3Atfox69Hue/uMUT0
+	 hu7WLzmyi5P63c4R8sNlGoQ4QvxRAYLPZ8eO8rEJ97Oz6tduNUQNyaLtoY0H0Oeikeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UaLtr29+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g0Oe4nIY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B20D560A2615
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E981460A2619
 	for <kvmarm@lists.linux.dev>; Fri, 18 Dec 2026 08:44:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UaLtr29+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 371D71F00AF0;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g0Oe4nIY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB28C1F000D9;
 	Fri, 18 Dec 2026 08:44:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797583457;
-	bh=15ZMJMp+k38rZB8Np2/Rzm++VQgOKebZ8PnKRsEm8xM=;
+	bh=jCRDLFYKbCqlnFt9XrO/0QhdNnd7HnSTRBMBOHY2zT0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UaLtr29+CRAftcN1mQcn3yNhc7uTcKZHXtfA5ltKsviMjzti4Jhblcen0Eo/WDv8t
-	 6CStLcWFgPA8qx4RINusLJL7FBviKLZkN2qnojCGogjKZeyoKeTFzCDO007eCFvdJW
-	 cdoJGbv2ELA9Rp/V32+PTlT6ypOxOrtRVjojzmyOZbiG/W0lvkLAn7SdnPwkYXgXbP
-	 Upu+7E5GXwUpDvbAc+YrJDBgtHs5P7DgNPzLIJAi69alwdJkDcIECYDbo0dfnHiE1U
-	 Pg2hfkE2bVGZPxO6fNbah0dvhr26GQP8OvnUwDeTF7BZJmIVUUkT31+nIc/axVXZX4
-	 QOogXIwjCFe3g==
+	b=g0Oe4nIYST1zMP9keicMCxXMX/ifrp8hHGAcDs/WIQar/jhnAxHYKDJoyPZAJjfnX
+	 Q4aHP0Fw+xuMfkmV3+8eWsId+czKKiFeinl0pdLpDfkJgCJQoRiR8EkEvsGo7FrrC7
+	 Qc0yGbekQPlf7WlcqWb8stZuhIWRPY5Kp/olthLoZNjz9zaemTmmmX/mu3IMotkxPh
+	 f0MmoqT3eJhlEiqGpNovre9eZKK1jQLPPCLzqJRrJwvB62U1l1Y58eNfABHs8aoGBV
+	 EHzvA3bPPsfM8ror30N7AKHNtQM0aOn72tDZHu9+VApskaXWX3hLmrg8P73jtUC76l
+	 RpQbqmev5wa2A==
 From: Oliver Upton <oupton@kernel.org>
 To: kvmarm@lists.linux.dev
 Cc: Marc Zyngier <maz@kernel.org>,
@@ -50,9 +50,9 @@ Cc: Marc Zyngier <maz@kernel.org>,
 	Fuad Tabba <fuad.tabba@linux.dev>,
 	Akihiko Odaki <odaki@rsg.ci.i.u-tokyo.ac.jp>,
 	Oliver Upton <oupton@kernel.org>
-Subject: [PATCH 01/11] KVM: arm64: Freeze counter count after first run
-Date: Fri, 18 Dec 2026 00:44:01 -0800
-Message-ID: <20261218084411.1798759-2-oupton@kernel.org>
+Subject: [PATCH 03/11] KVM: arm64: Keep implemented counter mask EL-independent
+Date: Fri, 18 Dec 2026 00:44:03 -0800
+Message-ID: <20261218084411.1798759-4-oupton@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261218084411.1798759-1-oupton@kernel.org>
 References: <20261218084411.1798759-1-oupton@kernel.org>
@@ -69,38 +69,46 @@ Content-Transfer-Encoding: 8bit
 
 From: Akihiko Odaki <odaki@rsg.ci.i.u-tokyo.ac.jp>
 
-PMU configuration is VM-scoped, but SET_NR_COUNTERS can be issued
-through any vCPU. Checking only whether that vCPU's PMU has been
-initialized allows userspace to change the counter count through an idle
-sibling after another vCPU has run.
+kvm_pmu_implemented_counter_mask() derives the counter count from
+kvm_vcpu_read_pmcr(). For a nested vCPU outside EL2, PMCR_EL0.N reflects
+MDCR_EL2.HPMN instead of the VM-wide counter count.
 
-Reject the attribute once any vCPU has run. This keeps the VM-wide
-implemented counter mask and the PMCR_EL0.N value stable after guest
-execution begins.
+Consequently, processing a PMU reload while the saved context is L2 can
+clear and fail to recreate state for counters reserved for EL2.
 
-Fixes: b7628c797376 ("KVM: arm64: Allow userspace to limit the number of PMU counters for EL2 VMs")
+Build the implemented counter mask from nr_pmu_counters instead. Keep
+the EL-dependent HPMN restriction in
+kvm_pmu_accessible_counter_mask(), where it controls guest access.
+
+Fixes: 600f6fa5c90c ("KVM: arm64: Let kvm_vcpu_read_pmcr() return an EL-dependent value for PMCR_EL0.N")
 Signed-off-by: Akihiko Odaki <odaki@rsg.ci.i.u-tokyo.ac.jp>
 Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
 Tested-by: Fuad Tabba <fuad.tabba@linux.dev>
 Signed-off-by: Oliver Upton <oupton@kernel.org>
 ---
- arch/arm64/kvm/pmu-emul.c | 3 +++
- 1 file changed, 3 insertions(+)
+ arch/arm64/kvm/pmu-emul.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/arch/arm64/kvm/pmu-emul.c b/arch/arm64/kvm/pmu-emul.c
-index 388a6244e7b2..98cf3f72f60c 100644
+index 98cf3f72f60c..1cb1e662a99f 100644
 --- a/arch/arm64/kvm/pmu-emul.c
 +++ b/arch/arm64/kvm/pmu-emul.c
-@@ -1133,6 +1133,9 @@ static int kvm_arm_pmu_v3_set_nr_counters(struct kvm_vcpu *vcpu, unsigned int n)
+@@ -320,12 +320,12 @@ u64 kvm_pmu_accessible_counter_mask(struct kvm_vcpu *vcpu)
+ 
+ u64 kvm_pmu_implemented_counter_mask(struct kvm_vcpu *vcpu)
  {
- 	struct kvm *kvm = vcpu->kvm;
+-	u64 val = FIELD_GET(ARMV8_PMU_PMCR_N, kvm_vcpu_read_pmcr(vcpu));
++	u64 n = vcpu->kvm->arch.nr_pmu_counters;
  
-+	if (kvm_vm_has_ran_once(kvm))
-+		return -EBUSY;
-+
- 	if (!kvm->arch.arm_pmu)
- 		return -EINVAL;
+-	if (val == 0)
++	if (n == 0)
+ 		return BIT(ARMV8_PMU_CYCLE_IDX);
+ 	else
+-		return GENMASK(val - 1, 0) | BIT(ARMV8_PMU_CYCLE_IDX);
++		return GENMASK(n - 1, 0) | BIT(ARMV8_PMU_CYCLE_IDX);
+ }
  
+ static void kvm_pmc_enable_perf_event(struct kvm_pmc *pmc)
 -- 
 2.47.3
 
