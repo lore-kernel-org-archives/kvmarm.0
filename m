@@ -1,54 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797587043;
-	b=paqQWNz3o8E7AVgSp9z/Qp84Y6Ooegx00SFkiHnMz3kdE0b70jPWYzujMPt1APX0k5wl
-	 KCbQ4OxOcBqPruUax9lMJs+2jiUzy3n2uywtzHzG3/aBuFBeskaa7WodmMAbClA/SAYXR
-	 mHA/wvhwG6thvygCynw0Y/oBIbhc/AdahkO6bwk/t+zqTcFt5nxjw8w/0bQS8Vc1YjJV3
-	 7VVRWs9mIQLjZ+uDkJTKwrihy+/rwH3VwYpyYQqzrRzesgWDjHco3zJuswULf3+bMfAtM
-	 ikzpTBFhuGIO61OCA64tD4u7MrsaQJYvTb954YtNJxeM4r4/cVfKisvZAU2dQZ/Lhpw==
+	t=1797587676;
+	b=kwKN/Qhxbussgnr5yyHK2ToHBcQXSUD3PvLhXBrp9Q5tvAjQlM6RKv3lKg5lF+IyFsKL
+	 vPC5lH+R82psDvz3iOQPWDi1IMQ9povLR4qTOHrTiF+zQgjpozjCIAx6oabpr5tgqzPJk
+	 S+wciHlUNbjCbc0gzV2HxQx3BwQwfSUW52DMx9G+l0vofPetG3BS6o5L4mdflAObKdi2A
+	 ODdaMJRh+aheCpgkgrPajDLd6LTAgHf4+MZYPLaVqJWgmqhAOPnMV9MQA+2/3vR/4/oig
+	 eGXx9WMVNt9bDHL0N0X1PV1pULjSEbbe1ym9Hb2B0dMZuIkn5fhye/WQhLUiakUPZyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797587043;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=U45SfACWYE3KR7YV2MiKZRJz87GorHOP6x38DVJApiA=;
-	b=tM/35G1TS45Mevll/a2xAtTBgSJDAlJc0VLFcAoq1SPKcoeX7ysysGR5sb9QnTt2OdWm
-	 8w1fsgjtVoLMVTWplXVBHMUldSCF5eIgMpMLFtTIkNnbjuBCUkmZVcDyHmwrjkqhm8lcp
-	 BZ5D1jg+gb3E0uQgwkF17GazGeTcN4EKHxkdJqRSiJfKeciKO58ofN1+jk4Uw6CeXUNDx
-	 kEfONaYt+Ik+GSy08dYezwZm1vAbgUNe1MVgEny4RjB4AzJTHsB1KN7yS+lvqKJ5kSabr
-	 /julEkGo94SQ4w2NvDhcVfOZxMmxcZeiNt6WhL0q2WCMMGhAO+ESYIK9NQXTk4iI71Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797587676;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=sLM2JIjmCWWAMVEMafjfPBZzacnmsb2jECLldbrNnhM=;
+	b=VZm1TSQP0l2nYXlXKg3cEWN6xQPNwjkBQ9EOhVa42pgTnB3dc9y0BCK3Wd4hqeHK9wrQ
+	 CcCBnU3vnjgLxH6UouUyGTyFhMqDt4ZIEXwtFHT9D6hPGV/8vb5G5qiyFknpBOVMYn7wQ
+	 DL05y9D8cSx/nxB0HdK70Lj4kMCj5DXlLkMV2CanrKjGl5TWio8a+wD401dUVLYVGbbpN
+	 xe7if8tz0ZvXPAi/6/b7ZQKrIEOJAnR9V/NQkLvrF9VcqNniFlTri8R2XxuOkvI6iyGm2
+	 3BdZodroJPwfYUSEGe9XxgJnc61DNyJlIVSN746TOJ/o2iMhSPXPjX+NlJ+o9zHkB8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YsjcV0wS;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 804E0606A331;
-	Fri, 18 Dec 2026 09:44:03 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=OskD56vJ;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 52B2A606A32D
+	for <kvmarm@lists.linux.dev>; Fri, 18 Dec 2026 09:54:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52B2A606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YsjcV0wS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 55CE11F000D9;
-	Fri, 18 Dec 2026 09:44:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797587043;
-	bh=U45SfACWYE3KR7YV2MiKZRJz87GorHOP6x38DVJApiA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=YsjcV0wSGWtHcLg8rHEuKF3ZJP0ATqBpuXdHS+MJh186y+bvi2aPFF2zl/LmnShls
-	 jhFu9163pQ2DnawlwjeGIWuPn/yaFGRym1ImnGUaCyqiGiZkUX4iScji69y13xk7Za
-	 U6cu4a0v/RQE4jIWp7BD1lAmiQEhs1cTvQkRoFs9p2pws7uuq9TxRS3q8fN1XS4qs0
-	 jJ8zXXrVoBafwRgdZPw4lEvwL/7cqy6IAt4N5arpUvnQyL2BP9XQHhUX3GgrPwxUEc
-	 vVOK7kngSwQhldEKRW6HGFW8R3k35NIly6shnCAqy+R1dLMHsh3r90bhLRoSB3tubS
-	 5DRpjxumd+BXw==
-Date: Fri, 18 Dec 2026 01:44:02 -0800
-From: Oliver Upton <oupton@kernel.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: kvmarm@lists.linux.dev, Marc Zyngier <maz@kernel.org>
-Subject: Re: [PATCH 10/11] KVM: arm64: nv: Invalidate perf events on nested
- transitions
-Message-ID: <ayUAYoT8xxByOyQQ@kernel.org>
-References: <20261218084411.1798759-1-oupton@kernel.org>
- <20261218084411.1798759-11-oupton@kernel.org>
- <sashiko-outbox-277091@kernel.org>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=OskD56vJ
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id D6F0E143D;
+	Fri, 18 Dec 2026 01:54:31 -0800 (PST)
+Received: from [10.57.32.195] (unknown [10.57.32.195])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 517743F632;
+	Fri, 18 Dec 2026 01:54:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797587674; bh=Trvi63A2f27ZUNgDsXWdHB2PUBH1rvZjvPcdY/uD3Es=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=OskD56vJOVjvWDKiyWGzlT4Mi5uXPkowqz9XzEEqRSKnrHwY590yLlOogoL3/PHSf
+	 H0HkvULxQkVtgPI695rOASGIB56qXzpayGgfbI0yNiG0fl2xZ7kongvZ+QbFOPfaul
+	 dZuMyo6qcIUtrnCJ73YVGEeT2m4JWFT0wsAuTJ7A=
+Message-ID: <88c72d22-fd0b-4e23-913d-d609570798d2@arm.com>
+Date: Fri, 18 Dec 2026 09:54:31 +0000
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -58,72 +53,39 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-277091@kernel.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 02/11] KVM: arm64: Mask EL2-reserved bits on guest bitmap
+ reads
+Content-Language: en-GB
+To: Oliver Upton <oupton@kernel.org>, kvmarm@lists.linux.dev
+Cc: Marc Zyngier <maz@kernel.org>, Joey Gouly <joey.gouly@arm.com>,
+ Zenghui Yu <yuzenghui@huawei.com>, Wei-Lin Chang <weilin.chang@arm.com>,
+ Steffen Eiden <seiden@linux.ibm.com>, Fuad Tabba <fuad.tabba@linux.dev>,
+ Akihiko Odaki <odaki@rsg.ci.i.u-tokyo.ac.jp>
+References: <20261218084411.1798759-1-oupton@kernel.org>
+ <20261218084411.1798759-3-oupton@kernel.org>
+From: Suzuki K Poulose <suzuki.poulose@arm.com>
+In-Reply-To: <20261218084411.1798759-3-oupton@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 18, 2026 at 09:05:35AM +0000, sashiko-bot@kernel.org wrote:
-> > @@ -1400,13 +1398,11 @@ void kvm_pmu_nested_transition(struct kvm_vcpu *vcpu)
-> >  		 * different at EL1 vs. EL2, as we're multiplexing the true EL1
-> >  		 * event filter bit for nested.
-> >  		 */
-> > -		if (kvm_pmc_counts_at_el1(pmc) == kvm_pmc_counts_at_el2(pmc))
-> > -			continue;
-> > -
-> > -		kvm_pmu_create_perf_event(pmc);
-> > -		reprogrammed = true;
-> > +		if (!pmc->perf_event ||
-> > +		    kvm_pmc_counts_at_el1(pmc) == kvm_pmc_counts_at_el2(pmc))
-> > +			__clear_bit(i, &mask);
-> >  	}
-> >  
-> > -	if (reprogrammed)
-> > -		kvm_vcpu_pmu_restore_guest(vcpu);
-> > +	if (mask)
-> > +		kvm_pmu_invalidate_event_mask(vcpu, mask);
-> >  }
+On 18/12/2026 08:44, Oliver Upton wrote:
+> From: Akihiko Odaki <odaki@rsg.ci.i.u-tokyo.ac.jp>
 > 
-> [Severity: Medium]
-> Does calling kvm_pmu_invalidate_event_mask() here regress nested
-> transition overhead by reloading every implemented PMU counter?
+> MDCR_EL2.HPMN reserves event counters for EL2. Their bits in the PMU
+> counter-enable, interrupt-enable, and overflow-status registers must
+> read as zero at lower exception levels. The guest access handlers
+> already mask writes, but return the raw bitmap on reads, exposing
+> EL2-reserved state to the nested guest.
 > 
-> kvm_pmu_invalidate_event_mask() stops the counters in mask and posts
-> KVM_REQ_RELOAD_PMU, discarding mask.  On guest re-entry,
-> kvm_vcpu_reload_pmu() passes kvm_pmu_implemented_counter_mask(vcpu) to
-> kvm_pmu_reprogram_counter_mask().
+> Apply the accessible counter mask to reads in all three handlers,
+> covering both SET and CLR aliases. Leave the stored state and userspace
+> migration accesses unchanged so EL2-reserved bits remain preserved.
 > 
-> Every unaffected counter with an attached perf_event then goes through
-> perf_event_enable() or perf_event_disable(), taking ctx->mutex and
-> ctx->lock even when already in the target state.  Any enabled counter
-> with a NULL perf_event also retries kvm_pmu_create_perf_event().
+> Fixes: 9a1c58cfefb0 ("KVM: arm64: nv: Adjust range of accessible PMCs according to HPMN")
+> Closes: https://sashiko.dev/#/patchset/20260914-hybrid-v10-0-92788053a691@rsg.ci.i.u-tokyo.ac.jp?part=6
+> Signed-off-by: Akihiko Odaki <odaki@rsg.ci.i.u-tokyo.ac.jp>
+> Signed-off-by: Oliver Upton <oupton@kernel.org>
 
-Sure, we could avoid locks if the state of the perf event already
-matches the state of the PMC. But that's not an issue specific to this
-change.
+Reviewed-by: Suzuki K Poulose <suzuki.poulose@arm.com>
 
-> [Severity: Low]
-> Can posting KVM_REQ_RELOAD_PMU here cause an extra aborted guest-entry
-> pass when injecting a nested hypervisor IRQ?
-> 
-> When KVM_REQ_GUEST_HYP_IRQ_PENDING triggers kvm_inject_nested_irq() ->
-> kvm_inject_nested() -> kvm_pmu_nested_transition(), check_vcpu_requests()
-> has already checked KVM_REQ_RELOAD_PMU:
-> 
-> arch/arm64/kvm/arm.c:check_vcpu_requests() {
-> 	...
-> 		if (kvm_check_request(KVM_REQ_RELOAD_PMU, vcpu))
-> 			kvm_vcpu_reload_pmu(vcpu);
-> 	...
-> 		check_nested_vcpu_requests(vcpu);
-> }
-> 
-> The pending KVM_REQ_RELOAD_PMU then makes kvm_vcpu_exit_request() abort
-> guest entry in kvm_arch_vcpu_ioctl_run() after disabling preemption and
-> IRQs and flushing hwstate, forcing the pre-entry loop to run twice.
-> Moving check_nested_vcpu_requests() before KVM_REQ_RELOAD_PMU would
-> avoid the extra pass.
-
-Again, this is micro-optimizing something that just plain hurts.
-
-Thanks,
-Oliver
