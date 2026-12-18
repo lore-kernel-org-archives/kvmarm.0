@@ -1,62 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797617690;
-	b=sP6nAhTLg7bjWsKYz5FPotWDS2+wvMPXddY4/hKf+nTGywosXB3hV1PwQB+dNIIBAizM
-	 OdDflvwjV6/Ctwqf5FBDU34/pSX+PfsitSYJU4s/8JjzgsDKOoYQqn7jKVvaqod079vd1
-	 C/xnMhJAjEaM/DfpyxJShAxu4eqc5b2lqgd89yTLj6yfcp5CmKVs8pFSWDpanw2JrSAaD
-	 2OdN8AMb5Jh+zTn68Mld1ziNA/V2VXRFP4vDeEv68+ECkJqx9ACDSLj9jCuLjCkLqhJwe
-	 3RzTahNmWNqkv1m27aCTVrGgirMuD3Y0mh7ea1iv3+oriQrzOkjsgT/BISPyoDSQ1Sg==
+	t=1797619599;
+	b=ZzFqlU6kau2Dp6qIRG2N23ZtRbdBaSVfOCfb9+ms3UYQcbqOS3/23uw5mxTFByvqE0Po
+	 GLZipRl8B5V6FffgkkahNiuCYqbxYSRzghEimPFfa56mkPemfIhbunYSV1yvsJxflb6Z5
+	 rXpEJPga4MIxXytJsQp7nAunFcRukDVLAmPSdn8s0GzsVzsUn73eG+rJH+L3v/WdNiQEy
+	 x0JdRebEmmQNbL/DdWTTF3PsA8BYoL/OoPA07ti1PgGK9WyTlgnBRtcMym6BU0+e9Xu/Q
+	 fbqHuu6RbXSjKsqStyZ+WAm4LMk9J1J54/Qwv97f3zVmajBmuxrwOWU/vyMhHwLOy2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797617690;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=dpLDq0qaACdWmTMD6yXLfTmO5mU8h1WpMGD+bDo/b2c=;
-	b=GqSgIi45+G6HJdTPv1I03MNtcE6cSjhBMQfyd9mc72b7vDbtiv80I7QIZU6jlOMxvcjK
-	 9uvODIYQ4cUBBVdCs72S6/u5jsoW/yyohnglyfswqNBivgU+j1U8PXoMq2yyDql+Ny9wi
-	 6RzQjOTez6vXHqdBBTBHZ2fmfwTZTII0Akn16fmwPAjAa1qaeMRVUvQC2tWfaXqNNFpbk
-	 yjJopLlsI31nktqAfy6HmqhM5nCblbLCIjksz0MGj43iuHNMCvgsosqTo+QcLDZGi5UzB
-	 C7z+wrH09lImxYlknPjoxPW8wQNJ7YyfJ25gUtEevuMyb+bGPOfYhy2S/bK8rEryvBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797619599;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:
+	 Content-Transfer-Encoding;
+	bh=on/P2y0P2uSAETY1psYak54A6Sih9jGNhtLy+S9uBaI=;
+	b=Ybi6ZSDS7YIL5Sk+Cc+iBH9HQYWyVZARMC6Y+PVsYtVnuBVzf5yfPcIJEGZ5A0BQZhgN
+	 QYUWusfUW14fNm3ANud9kxY2m9ZbXK5ZoPJ3xXNmMkdYNkR9g02gaBC7K/NdQfx7L8VPz
+	 mFGXOA2asO9Udddno9KzmmcTaGhPdARsNjgJMBT2RzauOhQmKPTpMIgdJ5IgIO3s9nQFQ
+	 bsaM9x+1R0bVp0WuDxifBwHgOBJhP4xghKRIMu0oLmP6AHx8tRqnS5yuYrHR3Run9nGX6
+	 Y2MrmfLK9xASujvGc4g5H212rhBxgj738oAVKXjcRWSChzzsnuYcro34rQgTa9d9nFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 90B30606A32E;
-	Fri, 18 Dec 2026 18:14:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90B30606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id EC33A1476;
-	Fri, 18 Dec 2026 10:14:39 -0800 (PST)
-Received: from arm.com (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 8755C3F628;
-	Fri, 18 Dec 2026 10:14:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797617682; bh=MyVD6wWbAVblpOmMCVJPUPSSzwDXi10S6Tl+LeQbAJ4=;
+	dmarc=pass header.from=alien8.de;
+	spf=pass smtp.mailfrom=alien8.de;
+	dkim=fail reason="signature verification failed" header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=k1HSVaGj;
+	arc=none smtp.remote-ip=65.109.113.108
+Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 970EB606A336;
+	Fri, 18 Dec 2026 18:46:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 970EB606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=fail reason="signature verification failed" (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=k1HSVaGj
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id BB71A40E00C2;
+	Fri, 18 Dec 2026 18:46:35 +0000 (UTC)
+X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
+Received: from mail.alien8.de ([127.0.0.1])
+	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
+	with ESMTP id kz_bqBqb6V_i; Fri, 18 Dec 2026 18:46:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
+	t=1797619592; bh=YhXQh4C3ups0WAttcX/G1osdpeoHG3FxzNZPQ1tWEng=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=Dff5z/AqloCwNAoM7tkBJKCoskWJRp1b19gnz2KXHyWVckIaA2t3ueoiUa9fsRA3f
-	 umz99GIHxjrJRmX3QRPDhg9S0LEFb04F8OXTJKcsxmXxCPkQHZcTzdTE47h2ZiDg4i
-	 zi0nIXKZNDg2S9UYprt1/7DrOx6Susf2iyrHqzus=
-Date: Fri, 18 Dec 2026 18:14:37 +0000
-From: Catalin Marinas <catalin.marinas@arm.com>
-To: Suzuki K Poulose <suzuki.poulose@arm.com>
-Cc: sashiko-reviews@lists.linux.dev, kvmarm@lists.linux.dev,
-	Oliver Upton <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	Will Deacon <will@kernel.org>, Gavin Shan <gshan@redhat.com>,
-	linux-arm-kernel@lists.infradead.org, linux-coco@lists.linux.dev,
+	b=k1HSVaGjWBI58CYBpaPs/Y21aX0qEXbBNeoCeHT5F3Lc5GfDL9YE1InTEuLRtj/Lf
+	 iuIxcFOvLvAom6HvlUqz0iXMnvp9LbCMaeK5uWxLPMs1jhTwWGpjdMrazPKGNCx2J9
+	 YvyY03snNcY9CbF1aFCGspUfqgudGj8ehPtifZkj9rjM/DqGmCBl5jK1M4Lr2AxIDU
+	 tgPiyP+Tm061LSHKh3ZToIRAHkQhGwahx4JPGX9lpFT88bO3t1sMM3NRXCX7jGwmN2
+	 sTMw6OEFEEhxuLk6eSdhiFFw3Gj5fXPaLTT+jgqOlC1EezrXHw6RodgHLfI7XJ2swW
+	 GrlIKKRQKwp6JOoQr4NQE5FhZcDHdd/dAvDm59llCJcQtaIJbfC7xAoLyWjGZUaUXw
+	 YV466U7d+EpaPo/gwCr808Fs8G9aJWj+YgArA5yzsdoWhIHOTjCYeVkTGPjb/P0kms
+	 16y88yJ1QdDW9WHKIcnHOCC45PckLnThE7wzX1gX7merXqNQndNPgCnI9ynlZ1mx45
+	 Ys/lUyoi6DVfveIdIflY7ic/ASIJy4Y/S5OqTCzy9cwv0sjXxAIprSKzg81la/XfQ7
+	 gBAsk7mvt79kXKlHPL02WnQ9TnOLWaeJrGwXqHH/rIaolB7VFJ4oEbYh3C6rviLRWk
+	 Lth1qBlTa7PUVA6H9pyTrHWs=
+Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::1b])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
+	(No client certificate requested)
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 9AA2540E01B4;
+	Fri, 18 Dec 2026 18:45:48 +0000 (UTC)
+Date: Fri, 18 Dec 2026 10:45:45 -0800
+From: Borislav Petkov <bp@alien8.de>
+To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
+Cc: Catalin Marinas <catalin.marinas@arm.com>,
+	Jason Gunthorpe <jgg@nvidia.com>, linux-coco@lists.linux.dev,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
+	Marc Zyngier <maz@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Robin Murphy <robin.murphy@arm.com>,
 	Steven Price <steven.price@arm.com>,
-	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
-	Sudeep Holla <sudeep.holla@arm.com>,
-	Mark Rutland <mark.rutland@arm.com>
-Subject: Re: [PATCH 1/1] firmware: arm_rmm: Delay RMM activation
-Message-ID: <ayV4DSrCOVzC3G-n@arm.com>
-References: <20261203190500.429721-1-suzuki.poulose@arm.com>
- <20261203190500.429721-2-suzuki.poulose@arm.com>
- <sashiko-outbox-248492@kernel.org>
- <b58dd64c-58fa-47e8-b9f5-649b806e890c@arm.com>
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Will Deacon <will@kernel.org>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+	linaro-mm-sig@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org, linux-media@vger.kernel.org,
+	linux-mm@kvack.org, kvmarm@lists.linux.dev, patches@lists.linux.dev
+Subject: Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
+ decryption transitions
+Message-ID: <20261218184545.GGayV_WW4WhTcAQoC6@fat_crate.local>
+References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
+ <20261216053807.127524-10-aneesh.kumar@kernel.org>
+ <20261216071955.GBayI7m4XXa4-E-SsL@fat_crate.local>
+ <yq5aecbhk4hk.fsf@kernel.org>
+ <20261217024238.GDayNMHjH8Um-igPVF@fat_crate.local>
+ <yq5a4iccjt8z.fsf@kernel.org>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -66,68 +115,28 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <b58dd64c-58fa-47e8-b9f5-649b806e890c@arm.com>
+In-Reply-To: <yq5a4iccjt8z.fsf@kernel.org>
+Content-Transfer-Encoding: quoted-printable
 
-(replying to sashiko is annoying because it drops linux-arm-kernel and
-other recipients, then my filters move this into different mailboxes; we
-might as well get sashiko subscribed to linux-arm-kernel since these
-messages are cross-posted to other lists anyway)
+On Thu, Dec 17, 2026 at 12:20:20PM +0530, Aneesh Kumar K.V wrote:
+> By =E2=80=9CCoCo firmware stack=E2=80=9D, I meant the entity that assis=
+ts with the
+> private-to-shared conversion.
 
-On Thu, Dec 03, 2026 at 10:51:14PM +0000, Suzuki K Poulose wrote:
-> On 03/12/2026 19:23, sashiko-bot@kernel.org wrote:
-> >> +/*
-> >> + * rmm_activate - Activate the RMM if it is usable.
-> >> + *
-> >> + * Returns 0 on success. i.e., when the RMM has been activated (or is already
-> >> + * ACTIVE).
-> >> + */
-> >> +int rmm_activate(void)
-> >> +{
-> >> +	int ret;
-> >> +
-> >> +	guard(mutex)(&rmm_mutex);
-> >> +
-> >> +	if (!READ_ONCE(rmm_ready_for_activation))
-> >> +		return -ENXIO;
-> >> +	if (READ_ONCE(arm64_rmi_is_available))
-> >> +		return 0;
-> >> +	if (READ_ONCE(arm64_rmm_active))
-> >> +		return -ENXIO;
-> >> +	ret = rmm_do_activate();
-> >> +	if (ret)
-> >> +		rmm_ready_for_activation = false;
-> >> +	return ret;
-> >> +}
-> >> +EXPORT_SYMBOL_GPL(rmm_activate);
-> >
-> > [Severity: High]
-> > Can rmm_activate() bypass the kexec and kdump guard when an image is
-> > preloaded before RMM activation?
-> 
->  We expect the users, KVM to activate at boot. On arm64,
-> KVM is always builtin. The PCI TSM IDE driver, not sure if that can
-> be built as a module and can be used without KVM. Anyways, I can
-> make this safe by using something like a refcount on RMM activation
-> "blockers"
+No entity like that on SEV. Only for some special handling.
 
-Could we instead block kexec and hibernation based on kvm-arm.mode=rmm,
-similar to what we do for pKVM via cpus_are_stuck_in_kernel()? We can
-combine it with the boot-time probe so that we don't block kexec on a
-host without an RMM and save it to a ro-after-init flag. kexec,
-hibernation and rmm_activate() would all check this flag. It is fixed
-before user space starts. Interestingly, TDX goes the other way, it
-requires "nohibernate" on the command line before activating it.
+> The connection to zeroing is that the contents seen through the shared
+> mapping need not match what the guest wrote through the private mapping=
+.
 
-For PCI TSM IDE, I guess we could refuse it without the kvm mode. When
-actually needed without kvm-arm.mode=rmm, we can make sure proper
-tear-down of delegated pages and RMM deactivation is possible. At that
-point we can also reduce the restrictions on kexec.
+I get the feeling you're making assumptions without looking at everyone e=
+lse
+and imposing some of your rules on them. Stop it already.
 
-My proposal was deferred activation thinking it's the easiest but the
-actual problem to address was blocking kexec and hibernate simply
-because the firmware advertises the RMM even if no-one was using it.
+--=20
+Regards/Gruss,
+    Boris.
 
--- 
-Catalin
+https://people.kernel.org/tglx/notes-about-netiquette
