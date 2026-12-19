@@ -1,90 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797664263;
-	b=Tco5IkMKeGwVZIIa5KlI+9TFkM1Hk7CtYcEVz65nIAUVV7jkXmVcSzD+JasxHO/OjrRH
-	 bsIyVK4cFF69JmKUcTDc4EuiVieFvV+po/qtmFtP94LYVdCVyJiEy4XcKhjPKLhugy48o
-	 RIVbkt9Aq8Kd9JJC5Xh4lF1Idv3ctxHdu9ZrBgYhXVm9P3hyfg1mWUmBMpmYW+XNfvn+r
-	 ozGr+D/Zu1QB7S208tXyi8EGHNGLlYMG9r/GfnHnE9ddC1LIXE9zP0TDTjsQVtABUEtEn
-	 F12/wLCFgHxGsb9OiiSQRAQ0OdOhNo5fCIr7oAB3XhA1+i+Rod7rJWZzCDxTraalAFQ==
+	t=1797676029;
+	b=AZLwTzHhLUXX0yK6lIK9WSZEF2KhgyIIWsaP32ipJKD0X3fydbTTKvXIqH8dSLjVsi95
+	 r+gx5cchBxfil3Hz4K39GBzI78vrgMMXb6Pqsa82ZKgMtMVgOsM3D9jhjyGmCxivWyg1O
+	 /4d09SuIWJvccmqmE17tzkXiR4VmhLgl/ZRwvMksWYL/kC13FmMgLDXN31dqHyzGHbRso
+	 64L63z01OrHsFi2D89OeRz4u/kI88qieRKPJ1jXQ1SIFBEAger2L3wD5tv1gZeYaJYeCc
+	 WL6XFXN+sBMy4uD7KqZHRo9gKKlegfLN8mcYtwyu79mX071Zn6T1I4yFewWIfogwhqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797664263;
-	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
-	 References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=m4zKRGGvYsk5Jb3q8qnsBnwTLKtPReMtdC5uDZoapQk=;
-	b=xGv7QZab5XhidoNU8Yi7Kp0ZVIeur8+EJ8KRC7o87mQqamxnCaPaPuOMkXsN6QR2bkPt
-	 2Wm9K3THX2duPNMYXlT1a7nX89HI4+tKti2Jasj/1kGWm5a4HDNlF0Q1Mb0mjtAzUuYVL
-	 khAoNji67YSyzrkZC0OI8zlhlaWO01oJ5SiPdwju0PAeSCuA1GMV80vYYx8+LiAAYCDVc
-	 KgbnEb39rfxGCQgzlJ4n5iQHp2WiXnpLho0g7mCPaRQWgLUQbROZNcPEx5s4Tb0IxYK/A
-	 1kuxBy+KKVse0H0BgFHYx7psEsOOCsPNvms6YYvNDzh6iEOdbsZIjcvlPRlJ8c0RlyA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797676029;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
+	 X-SA-Exim-Scanned;
+	bh=JEayZPW9ya4w61DVOqTgvyNJDU33v0KZzgs57BrBsjk=;
+	b=LMoeNYIZNHQWPqV9B5amFoDMz4/9zl2ADyWZAMYgmHSin1kLItRgIfjlINQBTuSWfUqt
+	 xu0uuZ2M2GxDOUMrxhombJEI2uJYw9Uo/EnCfCa5cvbcyQlKBFwmrt2b5HtXrHcaxTgfP
+	 1nNPlEEVcnt98580KMFpv1cy+nWp/1IJOTvfGYKHruXZHJevVFXVzHUYoa+5xCKpZueg9
+	 9Cdz9/sjgk5MMGqwweetwc36XCts0i/s7hQEfivJMlV0bzwZT/aHCV6cPhUZUY4R/p5JJ
+	 kBzlCn5QJccoMU9i7pGUR4SAZ6sakfB1Nsdr4eTDqtuhsrmTxYH50fuWXvtKPoFFgZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gPaGI4SF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JhwU2nxp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FFC0606A32F;
-	Sat, 19 Dec 2026 07:11:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43E3D606A32F;
+	Sat, 19 Dec 2026 10:27:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gPaGI4SF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 82C531F000D9;
-	Sat, 19 Dec 2026 07:10:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JhwU2nxp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E2E921F000D9;
+	Sat, 19 Dec 2026 10:27:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797664262;
-	bh=m4zKRGGvYsk5Jb3q8qnsBnwTLKtPReMtdC5uDZoapQk=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=gPaGI4SFhJX8+VbqOPMLkLQ2ZoU2OHAWNJz0RbuZSdAexiLiplpG8DtkDILKIX6lj
-	 ZGfFY6FUiq+C1csyxkfGCXFcxl3qxjdtO/FAsj3x+ePmt3UwtcaaIkzlr+QfQc02mA
-	 VLE+tNeI8SCwVpF7w1zMYBS0TsEfHFmKrgZada/kD5X6BVpPUh8RUG7rrbXYM3ZK7E
-	 6Alqpz2Wh3In5+5MEvkGkRl6oTvMCUnpwA2PNAIFtaiohQP0HsT3BaPiMegIhxD3t3
-	 RyHxOzi3b0R8yeq9hk2j0J939cJif5jelRZ7QN2wJclZOafGlKRyE4nYAXoAfpI4Kq
-	 EmiwMkKpuNF9w==
-X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
-From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
-To: Catalin Marinas <catalin.marinas@arm.com>,
-	sashiko-reviews@lists.linux.dev
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Christian K?nig <christian.koenig@amd.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Joerg Roedel <joro@8bytes.org>,
-	Marc Zyngier <maz@kernel.org>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Steven Price <steven.price@arm.com>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Will Deacon <will@kernel.org>,
-	"T.J. Mercier" <tjmercier@google.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>,
-	Dexuan Cui <decui@microsoft.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
-	dri-devel@lists.freedesktop.org, linux-mm@kvack.org,
-	kvmarm@lists.linux.dev, Oliver Upton <oupton@kernel.org>,
-	media-ci@linuxtv.org
-Subject: Re: [PATCH v12 20/37] irqchip/gic-v3-its: Allocate shared tables
- using CoCo shared memory allocator
-In-Reply-To: <ayVpxvxMt-yKoMfZ@arm.com>
-References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
- <20261216053807.127524-21-aneesh.kumar@kernel.org>
- <sashiko-outbox-274546@kernel.org> <ayVpxvxMt-yKoMfZ@arm.com>
-Date: Sat, 19 Dec 2026 12:40:47 +0530
-Message-ID: <yq5apkuxiw3s.fsf@kernel.org>
+	s=k20260515; t=1797676028;
+	bh=JEayZPW9ya4w61DVOqTgvyNJDU33v0KZzgs57BrBsjk=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=JhwU2nxpmUU8Xac/rQMnv9IcMv9/pv8bt+1teK3BKh33duHqzfTVaM+/v/QoYUtw9
+	 l8NWkqGxaX6kSq7bIjrh73FRBDmByDOx+s1FfMwpNqbL66JSLADPYIygk+tOJgRIBQ
+	 w8Msxz/AD1kURBBHrdASpkU/IYtntZtD2R0dGLG/IcCtVSPe0yW9KPoehzPhkVxJun
+	 DQjsf4m/7JwFdaBZzV//tibj1ukF0mxCZlBdTZq182IZbc4QLCZec1Vb+x8cVF140I
+	 Maac2qjEzLGJ/zQ1Lo7Xu0AHvUtp5NsNwgcBnOk1fxOiaT9NBYZK4rkt/L8bTXK8H/
+	 ltFYrE9v07w4w==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=lobster-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xerec-0000000DTil-2maC;
+	Sat, 19 Dec 2026 10:27:06 +0000
+Date: Sat, 19 Dec 2026 10:31:04 +0000
+Message-ID: <8733rto93r.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Oliver Upton <oupton@kernel.org>
+Cc: sashiko-reviews@lists.linux.dev,
+	kvmarm@lists.linux.dev,
+	kvm@vger.kernel.org
+Subject: Re: [PATCH 3/8] KVM: arm64: vgic-v4: Drop custom tracking of residency
+In-Reply-To: <ayWCDPihWy2Tme8U@kernel.org>
+References: <20261218145455.3631025-1-maz@kernel.org>
+	<20261218145455.3631025-4-maz@kernel.org>
+	<sashiko-outbox-277995@kernel.org>
+	<ayWCDPihWy2Tme8U@kernel.org>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -93,84 +71,130 @@ List-Subscribe: <mailto:kvmarm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: oupton@kernel.org, sashiko-reviews@lists.linux.dev, kvmarm@lists.linux.dev, kvm@vger.kernel.org
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-Catalin Marinas <catalin.marinas@arm.com> writes:
+On Fri, 18 Dec 2026 18:57:16 +0000,
+Oliver Upton <oupton@kernel.org> wrote:
+> 
+> On Fri, Dec 18, 2026 at 03:13:07PM +0000, sashiko-bot@kernel.org wrote:
+> > Thank you for your contribution! Sashiko AI review found 2 potential
+> > issues to consider:
+> > - [High] KVM: arm64: KVM_REQ_RELOAD_GICv4 runs unpaired
+> >   vgic_v4_put()/load() in L2
+> > - [High] KVM: arm64: unpaired vgic_v4_put() on concurrent
+> >   vgic_init()/vgic_its_create()
+> > --
+> > 
+> > commit a84f331ae510676fd32aec59c9b57aaa626f8950
+> > Author: Marc Zyngier <maz@kernel.org>
+> > 
+> > KVM: arm64: vgic-v4: Drop custom tracking of residency
+> > 
+> > This commit removes the resident flag from struct its_vpe and drops the
+> > residency checks in vgic_v4_put() and vgic_v4_load().
+> > 
+> > > diff --git a/arch/arm64/kvm/vgic/vgic-v4.c b/arch/arm64/kvm/vgic/vgic-v4.c
+> > > index c978aa614a65f..2ab516a10315d 100644
+> > > --- a/arch/arm64/kvm/vgic/vgic-v4.c
+> > > +++ b/arch/arm64/kvm/vgic/vgic-v4.c
+> > > @@ -359,7 +359,7 @@ int vgic_v4_put(struct kvm_vcpu *vcpu)
+> > >  {
+> > >  	struct its_vpe *vpe = &vcpu->arch.vgic_cpu.vgic_v3.its_vpe;
+> > >  
+> > > -	if (!vgic_supports_direct_irqs(vcpu->kvm) || !vpe->resident)
+> > > +	if (!vgic_supports_direct_irqs(vcpu->kvm))
+> > >  		return 0;
+> > >  
+> > >  	return its_make_vpe_non_resident(vpe, vgic_v4_want_doorbell(vcpu));
+> > 
+> > [Severity: High]
+> > Can removing the !vpe->resident guard cause vgic_v4_put() to deschedule a
+> > vPE that was never made resident?
 
-> On Thu, Dec 17, 2026 at 05:47:56AM +0000, sashiko-bot@kernel.org wrote:
->> > +static void *its_alloc_node(int node, gfp_t gfp, unsigned int order)
->> >  {
->> > -	struct page *page;
->> > -	int ret = 0;
->> > -
->> >  	if (node == NUMA_NO_NODE)
->> >  		node = numa_mem_id();
->> >  
->> > -	page = alloc_pages_node(node, gfp | gfp_flags_quirk, order);
->> > -
->> > -	if (!page)
->> > -		return NULL;
->> > -
->> > -	ret = set_memory_decrypted((unsigned long)page_address(page),
->> > -				   1 << order);
->> > -	/*
->> > -	 * If set_memory_decrypted() fails then we don't know what state the
->> > -	 * page is in, so we can't free it. Instead we leak it.
->> > -	 * set_memory_decrypted() will already have WARNed.
->> > -	 */
->> > -	if (ret)
->> > -		return NULL;
->> > -
->> > -	return page;
->> > -}
->> > -
->> > -static struct page *its_alloc_pages(gfp_t gfp, unsigned int order)
->> > -{
->> > -	return its_alloc_pages_node(NUMA_NO_NODE, gfp, order);
->> > +	return alloc_cc_shared_node(node, gfp | gfp_flags_quirk,
->> > +				    PAGE_SIZE << order);
->> >  }
->> 
->> [Severity: High]
->> Can its_alloc_node() be called from atomic context here?
->> 
->> alloc_cc_shared_node() unconditionally calls might_sleep(), but
->> allocate_vpe_l1_table() invokes its_alloc(GFP_ATOMIC | __GFP_ZERO, ...)
->> from the CPUHP_AP_IRQ_GIC_STARTING callback with interrupts disabled:
->> 
->>   gic_starting_cpu() -> its_cpu_init() -> its_cpu_init_lpis() ->
->>     allocate_vpe_l1_table()
->
-> Sashiko has a valid point here. In patch 2, adding might_sleep(), was
-> the intention to make the API sleepable even without memory encryption?
-> That means allocate_vpe_l1_table() can't use it. If not, you can move
-> the might_sleep() to cc_make_shared/private(). I don't think we can get
-> to set_memory_*() on the VPE L1 allocation path.
+[...]
+
+> Grr...
+> 
+> The right fix here seems to be preventing the creation of an ITS after
+> KVM_RUN. We already enforce this on VGIC creation for obvious reasons.
 >
 
-Yes, the intention was to require sleepable context for
-alloc_cc_shared() even without memory encryption. I would prefer to keep
-that rule so callers don't need to determine whether a particular
-configuration or conversion path might sleep.
+Yup, fixed now.
 
-The unconditional might_sleep() can warn in atomic context even when
-that invocation doesn't actually sleep, including on bare metal.
+> > > @@ -370,7 +370,7 @@ int vgic_v4_load(struct kvm_vcpu *vcpu)
+> > >  	struct its_vpe *vpe = &vcpu->arch.vgic_cpu.vgic_v3.its_vpe;
+> > >  	int err;
+> > >  
+> > > -	if (!vgic_supports_direct_irqs(vcpu->kvm) || vpe->resident)
+> > > +	if (!vgic_supports_direct_irqs(vcpu->kvm))
+> > >  		return 0;
+> > >  
+> > >  	/*
+> > 
+> > [Severity: High]
+> > Does dropping vpe->resident break nested virtualization when
+> > KVM_REQ_RELOAD_GICv4 fires while a vCPU is running L2?
 
-For this specific VPE L1 allocation, there was an earlier discussion
-where Marc suggested moving ITS probing out of the non-sleepable CPU
-hotplug path and probing the ITSs as devices, allowing the tables to use
-normal DMA allocations [1].
+[...]
 
-Steven's reply[2] also indicates that we can revert this specific
-allocation to alloc_pages(GFP_ATOMIC | __GFP_ZERO, ...). Current Realm
-guests don't expose RVPEID, so they exit before reaching this
-allocation.
+>
+> I'm pretty sure this is a pre-existing issue and one worth addressing.
+> IOW, the residency tracking does not prevent an L2 vCPU from running
+> with the L1 vPE made resident.
+> 
+> Really we should just refuse to do vgic_v4_load() when the VGIC is in
+> nested state.
 
-I can include that simpler revert in this series and keep the shared
-allocator restricted to sleepable context?
+I think the bot's suggestion (skipping the whole put/load sequence) is
+actually OK. The v4 stuff is already gated with vgic_state_is_nested()
+in the v3 helpers, and only this code path is calling the v4 backend
+unguarded. We can skip the reload entirely until L1 regain control, at
+which point normal residency will resume.
 
-[1] https://lore.kernel.org/all/87ld6x8zb7.wl-maz@kernel.org/
-[2] https://lore.kernel.org/all/f2e47b68-1aee-4d17-8b63-e67075e7a42e@arm.com/
+But it is also worth realising that if L1 is fiddling with the enable
+bits (disabling the distributor), it is toast, and won't get any
+further interrupt to take it out of the L2. It would need a
+synchronous exception from L2 to L1 to recover.
 
--aneesh
+I'll squash the stuff below in.
+
+Thanks,
+	M.
+
+diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
+index b33e9ef0e862a..b17df3ac0161d 100644
+--- a/arch/arm64/kvm/arm.c
++++ b/arch/arm64/kvm/arm.c
+@@ -1286,7 +1286,8 @@ static int check_vcpu_requests(struct kvm_vcpu *vcpu)
+ 		if (kvm_check_request(KVM_REQ_RECORD_STEAL, vcpu))
+ 			kvm_update_stolen_time(vcpu);
+ 
+-		if (kvm_check_request(KVM_REQ_RELOAD_GIC, vcpu)) {
++		if (kvm_check_request(KVM_REQ_RELOAD_GIC, vcpu) &&
++		    !vgic_state_is_nested(vcpu)) {
+ 			/* The distributor/IRS enable bits were changed */
+ 			preempt_disable();
+ 			switch (vcpu->kvm->arch.vgic.vgic_model) {
+diff --git a/arch/arm64/kvm/vgic/vgic-its.c b/arch/arm64/kvm/vgic/vgic-its.c
+index fb6be8d74f219..802413284d7a8 100644
+--- a/arch/arm64/kvm/vgic/vgic-its.c
++++ b/arch/arm64/kvm/vgic/vgic-its.c
+@@ -1940,8 +1940,10 @@ static int vgic_its_create(struct kvm_device *dev, u32 type)
+ 	 * Reject creation of a GICv3 ITS if:
+ 	 * - The VM already has a VGIC other than GICv3.
+ 	 * - An existing ITS requires a VGIC model other than GICv3.
++	 * - The VM has already started running
+ 	 */
+ 	if ((irqchip_in_kernel(dev->kvm) && !vgic_is_v3(dev->kvm)) ||
++	    kvm_vm_has_ran_once(vcpu->kvm) ||
+ 	    (dev->kvm->arch.vgic.its_model &&
+ 	     dev->kvm->arch.vgic.its_model != KVM_DEV_TYPE_ARM_VGIC_V3)) {
+ 		mutex_unlock(&dev->kvm->arch.config_lock);
+
+-- 
+Jazz isn't dead. It just smells funny.
