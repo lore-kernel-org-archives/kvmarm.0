@@ -1,71 +1,71 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797681765;
-	b=1MI851CJIk6UbbTZzsLp74ewbpk8MJ5wvwuGo7TrwJ29cxNfgLr6L+dWNxs0Buh39UpM
-	 9ka3JdQ8q0cOJlryusDbuO9ihC/zDbT2XG5qphgRV9w7M+0cnJRNlOv6nevDtpy0cxrVH
-	 KMvL/ioNRR5+GyTESsOvzCUaHZlbybK5XWaPDWE3kToMYuo7aoMIQaw02D8Vwq+qtw6oe
-	 Ixhcd48pofikeO7QR1lp5WhL2BQapeJrrQ7HEjyZLt9jDEKIwtQk/IrkMGL/P6jk7RlXh
-	 o4w7sP6keMocCXtsf1toKnK0g8C10LpESzm7R5bUlws81xsjHZ2K9/fh6bkaDIdVsTg==
+	t=1797683913;
+	b=brfHnuUjxPGe1i18LBbF1uxoxJPQ6MeedpMbo7NbnUJToBebQFb3geD7Z8vhYxD2HuhC
+	 4yGIFrJmtLZTdr7ooVfGe76lIuZJk8Zpi53NEbuPoCWj5tJd8zYicg3y5Znma4v0CtM1o
+	 6hIrsIOuc7pLvZubvsmnbI0mTOeJACHyVCqEjP8SUMEGidhSd2xDhl9ulmwVLKIo9P9en
+	 DC+M07r7TK7935z8r3SXZFNC7gjh6lVKri7aXMDZksJ3IkJd5suhir2s4HHN0I+BMF7d3
+	 Eza4aPS4EfQQQnaTjXDrAsG8b1qQcVeTkKF9OuZV5G8+D2y05Kkco7eMFb1mcgyHUVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797681765;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797683913;
 	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
 	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
 	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
 	 X-SA-Exim-Scanned;
-	bh=kp6WD9CM/mTW8g4XuTE/bJhSP2f00BSgDpLp5nU41oM=;
-	b=IrIm0wA0FT1LL/ZurnxvRyQTI4GUYR91QZzKblQ2aQmWeP6tw6pPdclfeyyZw2QnIgEX
-	 T2fcvBy4OSrkYcg/S8boJ77RXfABekg+RiPjULdYqGBzBseCgaQIA2y77Qm+WhtHf1E9O
-	 0GF1QEImqSnQoCs/MqXmWj1FVCOFM9nGB6kLr9NOdIqAQ2ier/YVN7opx8hZlRgVUafen
-	 UeSUgwbmUe2ElwBl3+JL1+tyGpBteWdnnq3UYd5wto48aEGcWVxpBG8xFL6BH4tXxsUWB
-	 6SiOXqEM00RlsF+irsz4vOpDeidB38r6yqYFyCqjdrMbKaTs3ISiandJnle+vh9BvwQ==
+	bh=MAH5FED98J+1dbSTiE3ffLKTWEgBqVr5cassdfPRO7M=;
+	b=wspEHByYSSd7x43ZXUrt5cdGkqjFTlbKNMXVPJiqy7HrVQ/8rC5QvdORO67Ipb59UxKz
+	 ZyR3nbLT5df5WtUyQc78zT83xj1w2quJizJblVNIozQbCWnI2ByASJbwcbqmtq4HLvQxL
+	 SqT6O6mQvDM3pO7RxPINFZpOkgjLEUJ0igSHF3/mPJS2pDsuN6PgE3ssVW7aVpCneaXbU
+	 Vnwfi1jw6w5+pfJGVCIuYOuztBUB+40hTL1r9tra0d1T0cYeDbPuqtjpHIdihxtKxEOqb
+	 9rUPrPVeppnK+lUXPAHeF8le6soBfmtTU9ZRfKTSBU9lHGvdjIJ7TUC4TcJGZds7zgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Wqn6ld/p";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k7Mggy3n;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F24A606A32F;
-	Sat, 19 Dec 2026 12:02:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFCF2606A32F;
+	Sat, 19 Dec 2026 12:38:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wqn6ld/p
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E68171F000D9;
-	Sat, 19 Dec 2026 12:02:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k7Mggy3n
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5969A1F000D9;
+	Sat, 19 Dec 2026 12:38:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797681764;
-	bh=kp6WD9CM/mTW8g4XuTE/bJhSP2f00BSgDpLp5nU41oM=;
+	s=k20260515; t=1797683912;
+	bh=MAH5FED98J+1dbSTiE3ffLKTWEgBqVr5cassdfPRO7M=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Wqn6ld/pTh929mnH0MkN3OmnQV1aAZPIGQhCsCNlo9WscBieqpoJGlok+l4Y4jw4m
-	 7Gl8ylmp2IoN1mtaOARXU/lwbhNTAxO00sm925i4H4l1L9d9pCWN8PvgVZdda53vNi
-	 8AVsWa/IZlqPNUEcNe5H+49vRUpgGub4Xgh+kPtbwWuk4iMR14Xh9sYVmp82az/xAK
-	 hq42X4gORTjgPt5cAaEi2yt9+tcaj08mLFUqov2CCzX4V1fVw0A+d2o4uVVFAnHdRL
-	 J2WUUQEp8SQYH1ze6jQzJT1ad9AWw1duWFwxrlWo1d62rgsB38l85gCJL/1E8kh5VJ
-	 ioddFHkwct/BQ==
+	b=k7Mggy3nK7jfF1zsKZ1r4w/MXCMwgnYZV676eceVGDrguGH+4ZqjbPKTRwch2H1N6
+	 w90yc1rqGPRNGqiIZLbIfWI7TOTle+tFpbtjT3sbSiFw1RWvmATFmCuo0nFiWJGtkt
+	 POy/jPsu9fdL8EhAFn9AjHEbLeIiObANzPxVLBj/jXC1TYtltSd9BA0yZwCmlFSuk9
+	 jWscHK8RP+qntCjf3E0s/DKwsGvYVLBMfN4sXxMvsnn4ghhrPwV75oQITW6bAsxfja
+	 9I5PmNLYqoQosWJ1amsEPFOyD3k/Mpl985slLZtDZpcU+V8m1LBM8hZ3N8NjoGuqa0
+	 8BoVgIdJxkcYg==
 Received: from sofa.misterjones.org ([185.219.108.64] helo=lobster-girl.misterjones.org)
 	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.98.2)
 	(envelope-from <maz@kernel.org>)
-	id 1xet98-0000000DUts-3F92;
-	Sat, 19 Dec 2026 12:02:42 +0000
-Date: Sat, 19 Dec 2026 12:06:40 +0000
-Message-ID: <87zeu1mq3z.wl-maz@kernel.org>
+	id 1xethm-0000000DVRS-1O3o;
+	Sat, 19 Dec 2026 12:38:30 +0000
+Date: Sat, 19 Dec 2026 12:42:27 +0000
+Message-ID: <87y09lmogc.wl-maz@kernel.org>
 From: Marc Zyngier <maz@kernel.org>
-To: Jia He <justin.he@arm.com>
-Cc: kvmarm@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	kvm@vger.kernel.org,
-	Oliver Upton <oupton@kernel.org>,
-	Sascha Bischoff <sascha.bischoff@arm.com>,
+To: Kajetan Puchalski <kajetan.puchalski@arm.com>
+Cc: Oliver Upton <oupton@kernel.org>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
 	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
 	Suzuki K Poulose <suzuki.poulose@arm.com>,
 	Zenghui Yu <yuzenghui@huawei.com>,
-	Fuad Tabba <tabba@google.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	nd@arm.com
-Subject: Re: [PATCH 0/8] KVM: arm64: vgic: Rework WFI entry/exit (and a bit more)
-In-Reply-To: <20261219040123.4181308-1-justin.he@arm.com>
-References: <20261218145455.3631025-1-maz@kernel.org>
-	<20261219040123.4181308-1-justin.he@arm.com>
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	linux-arm-kernel@lists.infradead.org,
+	kvmarm@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] KVM: arm64: nv: Sanitize CPTR_EL2
+In-Reply-To: <20261218161620.1059050-2-kajetan.puchalski@arm.com>
+References: <20261218161620.1059050-2-kajetan.puchalski@arm.com>
 User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
  FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
  (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
@@ -80,73 +80,199 @@ Precedence: list
 MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
 Content-Type: text/plain; charset=US-ASCII
 X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: justin.he@arm.com, kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org, kvm@vger.kernel.org, oupton@kernel.org, sascha.bischoff@arm.com, joey.gouly@arm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, tabba@google.com, seiden@linux.ibm.com, nd@arm.com
+X-SA-Exim-Rcpt-To: kajetan.puchalski@arm.com, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, linux-kernel@vger.kernel.org
 X-SA-Exim-Mail-From: maz@kernel.org
 X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-On Sat, 19 Dec 2026 04:01:23 +0000,
-Jia He <justin.he@arm.com> wrote:
+On Fri, 18 Dec 2026 16:16:20 +0000,
+Kajetan Puchalski <kajetan.puchalski@arm.com> wrote:
 > 
-> Hi Marc,
+> Accesses to CPTR_EL2 are not RES0/RES1 sanitised, meaning that e.g. a
+> guest writing to a field which should be RES0 due to a particular
+> feature not being exposed by the host can observe the write taking
+> effect as if the feature was exposed. Specifically, on a system with
+> FEAT_AMUv1 implemented on the host but not exposed by KVM, the guest can
+> still use CPTR_EL2.TAM and receive vEL2 traps of AMU register accesses
+> instead of receiving injected undefined register exceptions.
 > 
-> I gave this series a spin on a GICv4.1 host and the GICv5 FVP with
-> PROVE_LOCKING. The suspend signal issue and the GICv5 WFI hang from the
-> earlier branch are both gone, and the lockdep, timer, and WFI wakeup
-> tests all pass.
+> Move CPTR_EL2 to sanitised regs, apply the correct RES0 and RES1 masks
+> depending on the VHE layout, and apply the masks in the
+> vcpu_[read|write]_sys_reg fast path to ensure correct guest behaviour.
 > 
-> Tested-by: Jia He <justin.he@arm.com>
+> Fixes: e19d533126ac ("KVM: arm64: nv: Add trap description for CPTR_EL2")
+> Signed-off-by: Kajetan Puchalski <kajetan.puchalski@arm.com>
+> ---
 > 
-> Here is the reworked GICv4.1 WFI selftest.
+> Since v1: https://lore.kernel.org/kvmarm/20261217164615.1019886-2-kajetan.puchalski@arm.com/
+> 
+> * Reworked RES mask construction to use the proper FEAT_MAP machinery
+> * Included applying the mask in vcpu_read_sys_reg
+> 
+> ---
+>  arch/arm64/include/asm/kvm_arm.h  |  1 +
+>  arch/arm64/include/asm/kvm_host.h |  2 +-
+>  arch/arm64/kvm/config.c           | 35 +++++++++++++++++++++++++++++++
+>  arch/arm64/kvm/nested.c           |  4 ++++
+>  arch/arm64/kvm/sys_regs.c         |  4 +++-
+>  5 files changed, 44 insertions(+), 2 deletions(-)
+> 
+> diff --git a/arch/arm64/include/asm/kvm_arm.h b/arch/arm64/include/asm/kvm_arm.h
+> index ba0062849be9..6eea4da2ccd5 100644
+> --- a/arch/arm64/include/asm/kvm_arm.h
+> +++ b/arch/arm64/include/asm/kvm_arm.h
+> @@ -218,6 +218,7 @@
+>  				 GENMASK(19, 14) |	\
+>  				 BIT(11))
+>  
+> +#define CPTR_VHE_EL2_RES1	0
+>  #define CPTR_VHE_EL2_RES0	(GENMASK(63, 32) |	\
+>  				 GENMASK(27, 26) |	\
+>  				 GENMASK(23, 22) |	\
 
-Ah, thanks a lot for that, this looks great. One comment below.
+Ah, I should have been clearer: what needs to happen is that you
+replace all this hardcoded crap with a proper definition of the
+register in arch/arm64/tools/sysreg, and propagate all the changes
+everywhere. It would obviously be a prefix to this patch.
 
-[...]
+Again, TCR_EL2 is a reasonable model for this.
 
-> +		/* Enable direct vSGIs with Group 1 disabled */
-> +		ctlr = readl(GICD_BASE_GVA + GICD_CTLR);
-> +		val = (ctlr & ~GICD_CTLR_ENABLE_SS_G1) | GICD_CTLR_nASSGIreq;
-> +		writel(val, GICD_BASE_GVA + GICD_CTLR);
-> +		val = readl(GICD_BASE_GVA + GICD_CTLR);
-> +		GUEST_ASSERT((val & GICD_CTLR_nASSGIreq) &&
-> +			     !(val & GICD_CTLR_ENABLE_SS_G1));
+> diff --git a/arch/arm64/include/asm/kvm_host.h b/arch/arm64/include/asm/kvm_host.h
+> index 97332ffcb130..9e403a65246f 100644
+> --- a/arch/arm64/include/asm/kvm_host.h
+> +++ b/arch/arm64/include/asm/kvm_host.h
+> @@ -596,7 +596,6 @@ enum vcpu_sysreg {
+>  
+>  	/* EL2 registers */
+>  	ACTLR_EL2,	/* Auxiliary Control Register (EL2) */
+> -	CPTR_EL2,	/* Architectural Feature Trap Register (EL2) */
+>  	HACR_EL2,	/* Hypervisor Auxiliary Control Register */
+>  	TTBR0_EL2,	/* Translation Table Base Register 0 (EL2) */
+>  	TTBR1_EL2,	/* Translation Table Base Register 1 (EL2) */
+> @@ -624,6 +623,7 @@ enum vcpu_sysreg {
+>  
+>  	/* Anything from this can be RES0/RES1 sanitised */
+>  	MARKER(__SANITISED_REG_START__),
+> +	CPTR_EL2,	/* Architectural Feature Trap Register (EL2) */
+>  	SCTLR_EL2,	/* System Control Register (EL2) */
+>  	TCR2_EL2,	/* Extended Translation Control Register (EL2) */
+>  	SCTLR2_EL2,	/* System Control Register 2 (EL2) */
+> diff --git a/arch/arm64/kvm/config.c b/arch/arm64/kvm/config.c
+> index adaf26ab93b8..f7a07119e481 100644
+> --- a/arch/arm64/kvm/config.c
+> +++ b/arch/arm64/kvm/config.c
+> @@ -1295,6 +1295,33 @@ static const struct reg_bits_to_feat_map mdcr_el2_feat_map[] = {
+>  static const DECLARE_FEAT_MAP(mdcr_el2_desc, MDCR_EL2,
+>  			      mdcr_el2_feat_map, FEAT_AA64EL2);
+>  
+> +static const struct reg_bits_to_feat_map vhe_cptr_el2_feat_map[] = {
+> +	NEEDS_FEAT(CPTR_EL2_TCPAC | CPACR_EL1_FPEN, FEAT_AA64EL2),
+> +	NEEDS_FEAT(CPTR_EL2_TAM, FEAT_AMUv1),
+> +	NEEDS_FEAT(CPACR_EL1_E0POE, FEAT_S1POE),
+> +	NEEDS_FEAT(CPACR_EL1_TTA, FEAT_TRC_SR),
+> +	NEEDS_FEAT(CPACR_EL1_SMEN, FEAT_SME),
+> +	NEEDS_FEAT(CPACR_EL1_ZEN, FEAT_SVE),
+> +	FORCE_RES0(CPTR_VHE_EL2_RES0),
+> +	FORCE_RES1(CPTR_VHE_EL2_RES1),
+> +};
+> +
+> +static const DECLARE_FEAT_MAP(vhe_cptr_el2_desc, CPTR_VHE_EL2,
+> +			      vhe_cptr_el2_feat_map, FEAT_AA64EL2);
+> +
+> +static const struct reg_bits_to_feat_map cptr_el2_feat_map[] = {
+> +	NEEDS_FEAT(CPTR_EL2_TCPAC | CPTR_EL2_TFP, FEAT_AA64EL2),
+> +	NEEDS_FEAT(CPTR_EL2_TAM, FEAT_AMUv1),
+> +	NEEDS_FEAT(CPTR_EL2_TTA, FEAT_TRC_SR),
+> +	NEEDS_FEAT_FLAG(CPTR_EL2_TSM, AS_RES1, FEAT_SME),
+> +	NEEDS_FEAT_FLAG(CPTR_EL2_TZ, AS_RES1, FEAT_SVE),
+> +	FORCE_RES0(CPTR_NVHE_EL2_RES0),
+> +	FORCE_RES1(CPTR_NVHE_EL2_RES1),
+> +};
+> +
+> +static const DECLARE_FEAT_MAP(cptr_el2_desc, CPTR_NVHE_EL2,
+> +			      cptr_el2_feat_map, FEAT_AA64EL2);
+> +
+>  static const struct reg_bits_to_feat_map vtcr_el2_feat_map[] = {
+>  	NEEDS_FEAT(VTCR_EL2_HDBSS, FEAT_HDBSS),
+>  	NEEDS_FEAT(VTCR_EL2_HAFT, FEAT_HAFT),
+> @@ -1446,6 +1473,8 @@ void __init check_feature_map(void)
+>  	check_reg_desc(&sctlr_el1_desc);
+>  	check_reg_desc(&sctlr_el2_desc);
+>  	check_reg_desc(&mdcr_el2_desc);
+> +	check_reg_desc(&vhe_cptr_el2_desc);
+> +	check_reg_desc(&cptr_el2_desc);
+>  	check_reg_desc(&vtcr_el2_desc);
+>  	check_reg_desc(&ich_hfgrtr_desc);
+>  	check_reg_desc(&ich_hfgwtr_desc);
+> @@ -1713,6 +1742,12 @@ struct resx get_reg_fixed_bits(struct kvm *kvm, enum vcpu_sysreg reg)
+>  	case ICH_HFGITR_EL2:
+>  		resx = compute_reg_resx_bits(kvm, &ich_hfgitr_desc, 0, 0);
+>  		break;
+> +	case CPTR_EL2:
+> +		if (kvm_has_feat(kvm, FEAT_E2H0))
+> +			resx = compute_reg_resx_bits(kvm, &cptr_el2_desc, 0, 0);
+> +		else
+> +			resx = compute_reg_resx_bits(kvm, &vhe_cptr_el2_desc, 0, 0);
+> +		break;
+>  	default:
+>  		WARN_ON_ONCE(1);
+>  		resx = (typeof(resx)){};
+> diff --git a/arch/arm64/kvm/nested.c b/arch/arm64/kvm/nested.c
+> index 4d83281a7a28..12c8b81e3f58 100644
+> --- a/arch/arm64/kvm/nested.c
+> +++ b/arch/arm64/kvm/nested.c
+> @@ -2112,6 +2112,10 @@ int kvm_init_nv_sysregs(struct kvm_vcpu *vcpu)
+>  	resx = get_reg_fixed_bits(kvm, MDCR_EL2);
+>  	set_sysreg_masks(kvm, MDCR_EL2, resx);
+>  
+> +	/* CPTR_EL2 */
+> +	resx = get_reg_fixed_bits(kvm, CPTR_EL2);
+> +	set_sysreg_masks(kvm, CPTR_EL2, resx);
+> +
+>  	/* CNTHCTL_EL2 */
+>  	resx.res0 = GENMASK(63, 20);
+>  	resx.res1 = 0;
+> diff --git a/arch/arm64/kvm/sys_regs.c b/arch/arm64/kvm/sys_regs.c
+> index c7d91138a6d4..93cddbd8166f 100644
+> --- a/arch/arm64/kvm/sys_regs.c
+> +++ b/arch/arm64/kvm/sys_regs.c
+> @@ -345,7 +345,8 @@ u64 vcpu_read_sys_reg(const struct kvm_vcpu *vcpu, enum vcpu_sysreg reg)
+>  			return val;
+>  		case CPTR_EL2:
+>  			if (cpus_have_final_cap(ARM64_HAS_NV2P1))
+> -				return read_sysreg_el1(SYS_CPACR);
+> +				return kvm_vcpu_apply_reg_masks(
+> +					vcpu, reg, read_sysreg_el1(SYS_CPACR));
 
-This works today, but will start failing once I fix another collection
-of vgic bugs. The main issue is that the emulated distributor doesn't
-distinguish between the G0 and G1 enable bits at all. Once G1 is
-enabled, G0 is as well, and G0 cannot be enabled on its own. G0 also
-never appears to be enabled (the bit is always 0...).
+Huh. Splitting lines like this is unreadable. If you find this is too
+long, use an intermediate variable. Something like this:
 
-Since gicv3_dist_init() enables both G0 and G1 (using the G1 and G1A
-bits, which only works by accident), a "fixed" distributor would fail
-to set nASSIreq, as G0 is still enabled (I've seen this test failing
-with my current set of fixes for this issue).
+diff --git a/arch/arm64/kvm/sys_regs.c b/arch/arm64/kvm/sys_regs.c
+index 205657f4ba0e5..3a76347555897 100644
+--- a/arch/arm64/kvm/sys_regs.c
++++ b/arch/arm64/kvm/sys_regs.c
+@@ -344,10 +344,12 @@ u64 vcpu_read_sys_reg(const struct kvm_vcpu *vcpu, enum vcpu_sysreg reg)
+ 			}
+ 			return val;
+ 		case CPTR_EL2:
+-			if (cpus_have_final_cap(ARM64_HAS_NV2P1))
+-				return read_sysreg_el1(SYS_CPACR);
+-			else
+-				return __vcpu_sys_reg(vcpu, reg);
++			if (cpus_have_final_cap(ARM64_HAS_NV2P1)) {
++				val = read_sysreg_el1(SYS_CPACR);
++				return kvm_vcpu_apply_reg_masks(vcpu, reg, val);
++			}
++
++			return __vcpu_sys_reg(vcpu, reg);
+ 		default:
+ 			WARN_ON_ONCE(1);
+ 		}
 
-With the following change, this works both in the current and the
-fixed configuration. I'll apply that directly, no need to resend.
+which I find far mode readable.
 
 Thanks,
 
 	M.
-
-diff --git a/tools/testing/selftests/kvm/arm64/vgic_v4_wfi.c b/tools/testing/selftests/kvm/arm64/vgic_v4_wfi.c
-index 3b83f75af7abe..c058dab25cd50 100644
---- a/tools/testing/selftests/kvm/arm64/vgic_v4_wfi.c
-+++ b/tools/testing/selftests/kvm/arm64/vgic_v4_wfi.c
-@@ -56,11 +56,12 @@ static void guest_code(void)
- 
- 		/* Enable direct vSGIs with Group 1 disabled */
- 		ctlr = readl(GICD_BASE_GVA + GICD_CTLR);
--		val = (ctlr & ~GICD_CTLR_ENABLE_SS_G1) | GICD_CTLR_nASSGIreq;
-+		val = ctlr & ~(GICD_CTLR_ENABLE_SS_G1 | GICD_CTLR_ENABLE_SS_G0);
-+		val |= GICD_CTLR_nASSGIreq;
- 		writel(val, GICD_BASE_GVA + GICD_CTLR);
- 		val = readl(GICD_BASE_GVA + GICD_CTLR);
- 		GUEST_ASSERT((val & GICD_CTLR_nASSGIreq) &&
--			     !(val & GICD_CTLR_ENABLE_SS_G1));
-+			     !(val & (GICD_CTLR_ENABLE_SS_G1 | GICD_CTLR_ENABLE_SS_G0)));
- 
- 		WRITE_ONCE(stage, 2);
- 		GUEST_SYNC(SYNC_DIST_DISABLED);
 
 -- 
 Jazz isn't dead. It just smells funny.
