@@ -1,52 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797660752;
-	b=Yb9ne5VPosoFDY+r/XtE9rIpYmEfZbVTzFmyxdxfXsBWuBL9+/XjDb/sWJVdq98u8eyF
-	 m62CpVWudwdZxo3tF1EX8aUoOqIJ5XlE3Agwg2QKMhQVUc9I93QXsAShbshEbI+pc1wWM
-	 kepQ19/dSYwjZKb7IPT6UmFFstksLLaURRreugVm0Fzptq7EWuxZLh8e9swiJNNO9iHCn
-	 WeWQbdhmQW64lRj7Qbjnts6FLIADplllQn4eE3xBKg9ws1F4DlL6Od4HTzICi8WpXdYC5
-	 5+v7FZYfY4AhhoQByeukMGhJcL8NBf/XNfp9JTSk7h5yGGMKDRihbXVsMZFN0gul1Ag==
+	t=1797664263;
+	b=Tco5IkMKeGwVZIIa5KlI+9TFkM1Hk7CtYcEVz65nIAUVV7jkXmVcSzD+JasxHO/OjrRH
+	 bsIyVK4cFF69JmKUcTDc4EuiVieFvV+po/qtmFtP94LYVdCVyJiEy4XcKhjPKLhugy48o
+	 RIVbkt9Aq8Kd9JJC5Xh4lF1Idv3ctxHdu9ZrBgYhXVm9P3hyfg1mWUmBMpmYW+XNfvn+r
+	 ozGr+D/Zu1QB7S208tXyi8EGHNGLlYMG9r/GfnHnE9ddC1LIXE9zP0TDTjsQVtABUEtEn
+	 F12/wLCFgHxGsb9OiiSQRAQ0OdOhNo5fCIr7oAB3XhA1+i+Rod7rJWZzCDxTraalAFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797660752;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797664263;
 	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
-	 References:Date:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=D0jiM2oWvPznZyhKbml+e7HHXOhACGDSR2eT+XSxwUg=;
-	b=b1BavSJKOvYX0gCImSuDWb59poL14Vjb823Jz2O9KS7yoBv4At4QUFrc6phlQV1Qzrpg
-	 Uj++pr0xyF4vdAINl74fs49xd91Q5w7UKgAlCtlWjZj64L9RYemW8oJh0KMpRxah49EHK
-	 2QHU8La5GOAQMhntCGjUunRwXX15XTLv3Y9UGurAHLb3bLdX1zblc1APU7FCQeyENeKHu
-	 gZu8GjWHib3UVmTadadZ97a8YZm/q1fwk+1uV53+xRDMDRRMp5AczSJLc6OGAaUCgVKUO
-	 Msb1n14iwZ74luGrxlYGaMKQ9SYZIpyqb9m3A7yvlX49iAQm0eCUTbf7qhNPJ5dBsWw==
+	 References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=m4zKRGGvYsk5Jb3q8qnsBnwTLKtPReMtdC5uDZoapQk=;
+	b=xGv7QZab5XhidoNU8Yi7Kp0ZVIeur8+EJ8KRC7o87mQqamxnCaPaPuOMkXsN6QR2bkPt
+	 2Wm9K3THX2duPNMYXlT1a7nX89HI4+tKti2Jasj/1kGWm5a4HDNlF0Q1Mb0mjtAzUuYVL
+	 khAoNji67YSyzrkZC0OI8zlhlaWO01oJ5SiPdwju0PAeSCuA1GMV80vYYx8+LiAAYCDVc
+	 KgbnEb39rfxGCQgzlJ4n5iQHp2WiXnpLho0g7mCPaRQWgLUQbROZNcPEx5s4Tb0IxYK/A
+	 1kuxBy+KKVse0H0BgFHYx7psEsOOCsPNvms6YYvNDzh6iEOdbsZIjcvlPRlJ8c0RlyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="bx/vgjjB";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gPaGI4SF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EF9E606A32D;
-	Sat, 19 Dec 2026 06:12:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FFC0606A32F;
+	Sat, 19 Dec 2026 07:11:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bx/vgjjB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E2C71F000DA;
-	Sat, 19 Dec 2026 06:12:18 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gPaGI4SF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 82C531F000D9;
+	Sat, 19 Dec 2026 07:10:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797660752;
-	bh=D0jiM2oWvPznZyhKbml+e7HHXOhACGDSR2eT+XSxwUg=;
+	s=k20260515; t=1797664262;
+	bh=m4zKRGGvYsk5Jb3q8qnsBnwTLKtPReMtdC5uDZoapQk=;
 	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=bx/vgjjBjow45ALWMjBSPp3XRG1G8RMeCtiE/7X2+BOMGUaH2yDeKf28UOmM6kX0u
-	 ACzwQtC4/6wY4y6aIfqcfGlikNgIjEz6UIgNjeX+mBg6BxNDaj4d1gG8HL0gJlIBaB
-	 nyLX5QbQI6sijHMWe9Q2ZLFQqPF8rFXZk8mMXU+5badjGBDAAxCKgK3p6PFB0a8PN6
-	 HjSsoC4bXs/Gq0095PSlnkNy+LxxG3lfp7cKcgwoPl7QpH2+K3IaymVAn8ysDF8lBH
-	 E+l+//YWaPEK9JwULj0VqD7BiorGup09xV0qAWdLPUeAyGfUiS+l4h7l7tTxpH2gGy
-	 JLdQYi3VC4I9A==
+	b=gPaGI4SFhJX8+VbqOPMLkLQ2ZoU2OHAWNJz0RbuZSdAexiLiplpG8DtkDILKIX6lj
+	 ZGfFY6FUiq+C1csyxkfGCXFcxl3qxjdtO/FAsj3x+ePmt3UwtcaaIkzlr+QfQc02mA
+	 VLE+tNeI8SCwVpF7w1zMYBS0TsEfHFmKrgZada/kD5X6BVpPUh8RUG7rrbXYM3ZK7E
+	 6Alqpz2Wh3In5+5MEvkGkRl6oTvMCUnpwA2PNAIFtaiohQP0HsT3BaPiMegIhxD3t3
+	 RyHxOzi3b0R8yeq9hk2j0J939cJif5jelRZ7QN2wJclZOafGlKRyE4nYAXoAfpI4Kq
+	 EmiwMkKpuNF9w==
 X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
 From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
-To: Borislav Petkov <bp@alien8.de>
-Cc: Catalin Marinas <catalin.marinas@arm.com>,
-	Jason Gunthorpe <jgg@nvidia.com>, linux-coco@lists.linux.dev,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>,
+To: Catalin Marinas <catalin.marinas@arm.com>,
+	sashiko-reviews@lists.linux.dev
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	Christian K?nig <christian.koenig@amd.com>,
 	Jason Gunthorpe <jgg@ziepe.ca>,
 	Joerg Roedel <joro@8bytes.org>,
 	Marc Zyngier <maz@kernel.org>,
@@ -67,6 +65,7 @@ Cc: Catalin Marinas <catalin.marinas@arm.com>,
 	Paolo Bonzini <pbonzini@redhat.com>,
 	Thomas Gleixner <tglx@kernel.org>,
 	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
 	Haiyang Zhang <haiyangz@microsoft.com>,
 	Wei Liu <wei.liu@kernel.org>,
 	Dexuan Cui <decui@microsoft.com>,
@@ -75,23 +74,17 @@ Cc: Catalin Marinas <catalin.marinas@arm.com>,
 	Alexander Gordeev <agordeev@linux.ibm.com>,
 	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
 	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
-	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
-	linaro-mm-sig@lists.linaro.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-media@vger.kernel.org, linux-mm@kvack.org,
-	kvmarm@lists.linux.dev, patches@lists.linux.dev
-Subject: Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
- decryption transitions
-In-Reply-To: <20261218184545.GGayV_WW4WhTcAQoC6@fat_crate.local>
+	dri-devel@lists.freedesktop.org, linux-mm@kvack.org,
+	kvmarm@lists.linux.dev, Oliver Upton <oupton@kernel.org>,
+	media-ci@linuxtv.org
+Subject: Re: [PATCH v12 20/37] irqchip/gic-v3-its: Allocate shared tables
+ using CoCo shared memory allocator
+In-Reply-To: <ayVpxvxMt-yKoMfZ@arm.com>
 References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
- <20261216053807.127524-10-aneesh.kumar@kernel.org>
- <20261216071955.GBayI7m4XXa4-E-SsL@fat_crate.local>
- <yq5aecbhk4hk.fsf@kernel.org>
- <20261217024238.GDayNMHjH8Um-igPVF@fat_crate.local>
- <yq5a4iccjt8z.fsf@kernel.org>
- <20261218184545.GGayV_WW4WhTcAQoC6@fat_crate.local>
-Date: Sat, 19 Dec 2026 11:42:16 +0530
-Message-ID: <yq5asdztiytb.fsf@kernel.org>
+ <20261216053807.127524-21-aneesh.kumar@kernel.org>
+ <sashiko-outbox-274546@kernel.org> <ayVpxvxMt-yKoMfZ@arm.com>
+Date: Sat, 19 Dec 2026 12:40:47 +0530
+Message-ID: <yq5apkuxiw3s.fsf@kernel.org>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -101,74 +94,83 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain
 
-Borislav Petkov <bp@alien8.de> writes:
+Catalin Marinas <catalin.marinas@arm.com> writes:
 
-> On Thu, Dec 17, 2026 at 12:20:20PM +0530, Aneesh Kumar K.V wrote:
->> By =E2=80=9CCoCo firmware stack=E2=80=9D, I meant the entity that assist=
-s with the
->> private-to-shared conversion.
+> On Thu, Dec 17, 2026 at 05:47:56AM +0000, sashiko-bot@kernel.org wrote:
+>> > +static void *its_alloc_node(int node, gfp_t gfp, unsigned int order)
+>> >  {
+>> > -	struct page *page;
+>> > -	int ret = 0;
+>> > -
+>> >  	if (node == NUMA_NO_NODE)
+>> >  		node = numa_mem_id();
+>> >  
+>> > -	page = alloc_pages_node(node, gfp | gfp_flags_quirk, order);
+>> > -
+>> > -	if (!page)
+>> > -		return NULL;
+>> > -
+>> > -	ret = set_memory_decrypted((unsigned long)page_address(page),
+>> > -				   1 << order);
+>> > -	/*
+>> > -	 * If set_memory_decrypted() fails then we don't know what state the
+>> > -	 * page is in, so we can't free it. Instead we leak it.
+>> > -	 * set_memory_decrypted() will already have WARNed.
+>> > -	 */
+>> > -	if (ret)
+>> > -		return NULL;
+>> > -
+>> > -	return page;
+>> > -}
+>> > -
+>> > -static struct page *its_alloc_pages(gfp_t gfp, unsigned int order)
+>> > -{
+>> > -	return its_alloc_pages_node(NUMA_NO_NODE, gfp, order);
+>> > +	return alloc_cc_shared_node(node, gfp | gfp_flags_quirk,
+>> > +				    PAGE_SIZE << order);
+>> >  }
+>> 
+>> [Severity: High]
+>> Can its_alloc_node() be called from atomic context here?
+>> 
+>> alloc_cc_shared_node() unconditionally calls might_sleep(), but
+>> allocate_vpe_l1_table() invokes its_alloc(GFP_ATOMIC | __GFP_ZERO, ...)
+>> from the CPUHP_AP_IRQ_GIC_STARTING callback with interrupts disabled:
+>> 
+>>   gic_starting_cpu() -> its_cpu_init() -> its_cpu_init_lpis() ->
+>>     allocate_vpe_l1_table()
 >
-> No entity like that on SEV. Only for some special handling.
->
->> The connection to zeroing is that the contents seen through the shared
->> mapping need not match what the guest wrote through the private mapping.
->
-> I get the feeling you're making assumptions without looking at everyone e=
-lse
-> and imposing some of your rules on them. Stop it already.
+> Sashiko has a valid point here. In patch 2, adding might_sleep(), was
+> the intention to make the API sleepable even without memory encryption?
+> That means allocate_vpe_l1_table() can't use it. If not, you can move
+> the might_sleep() to cc_make_shared/private(). I don't think we can get
+> to set_memory_*() on the VPE L1 allocation path.
 >
 
-It is not clear to me whether you are questioning the description of a
-=E2=80=9Cfirmware entity=E2=80=9D, or saying that a zero-filled private pag=
-e remains
-zero-filled after conversion to shared on SEV.
+Yes, the intention was to require sleepable context for
+alloc_cc_shared() even without memory encryption. I would prefer to keep
+that rule so callers don't need to determine whether a particular
+configuration or conversion path might sleep.
 
-If your feedback is about the comment being too abstract, I agree it can
-be more precise. I didn't want to capture all the architecture-specific
-conversion details in that code comment. As Dave suggested, I can
-capture my understanding of those details in the cover letter.
+The unconditional might_sleep() can warn in atomic context even when
+that invocation doesn't actually sleep, including on bare metal.
 
-For SME, IIUC, setting the C-bit selects encrypted access, and clearing
-it selects unencrypted access. Reads through the encrypted mapping
-decrypt the stored data. Reads through the unencrypted mapping bypass
-that decryption.
+For this specific VPE L1 allocation, there was an earlier discussion
+where Marc suggested moving ITS probing out of the non-sleepable CPU
+hotplug path and probing the ITSs as devices, allowing the tables to use
+normal DMA allocations [1].
 
-set_memory_decrypted() clears the C-bit through
-__set_memory_enc_pgtable():
+Steven's reply[2] also indicates that we can revert this specific
+allocation to alloc_pages(GFP_ATOMIC | __GFP_ZERO, ...). Current Realm
+guests don't expose RVPEID, so they exit before reaching this
+allocation.
 
-cpa.mask_set =3D enc ? pgprot_encrypted(empty) : pgprot_decrypted(empty);
-cpa.mask_clr =3D enc ? pgprot_decrypted(empty) : pgprot_encrypted(empty);
+I can include that simpler revert in this series and keep the shared
+allocator restricted to sleepable context?
 
-I agree changing that attribute does not itself decrypt the existing
-contents in place. So if we write zeros through the encrypted mapping, I
-don't see how we can expect to read zeros through the unencrypted
-mapping afterwards. A caller requiring zero-filled memory needs to
-initialize the resulting mapping.
-
-For SEV, my understanding is that the guest C-bit similarly selects
-private or shared access(similarly vTOM also select shared or private).
-set_memory_decrypted() here first calls amd_enc_status_change_prepare().
-That calls snp_set_memory_shared(), which issues the GHCB Page State
-Change request. After that completes, __change_page_attr_set_clr()
-clears the C-bit in the guest mapping.
-
-I don't see anything in that sequence that guarantees zeros written
-through the private mapping remain zeros through the shared mapping.
-That is the reason for clearing the memory after conversion when the
-allocator is asked to return zero-filled memory.
-
-I am sure you already know all the above details. Hence it is not clear
-to me how to interpret your feedback. Are you objecting to the wording
-of the comment, or saying that SEV guarantees that zeros written before
-conversion remain zeros afterwards?
-
-If SEV provides such a guarantee, can you point me to the specification
-or code for it? Is it conditional on a particular mode or conversion
-path? That would help me understand what I am missing and how it differs
-from the sequence above.
-
+[1] https://lore.kernel.org/all/87ld6x8zb7.wl-maz@kernel.org/
+[2] https://lore.kernel.org/all/f2e47b68-1aee-4d17-8b63-e67075e7a42e@arm.com/
 
 -aneesh
