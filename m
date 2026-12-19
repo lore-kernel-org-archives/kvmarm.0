@@ -1,65 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797676029;
-	b=AZLwTzHhLUXX0yK6lIK9WSZEF2KhgyIIWsaP32ipJKD0X3fydbTTKvXIqH8dSLjVsi95
-	 r+gx5cchBxfil3Hz4K39GBzI78vrgMMXb6Pqsa82ZKgMtMVgOsM3D9jhjyGmCxivWyg1O
-	 /4d09SuIWJvccmqmE17tzkXiR4VmhLgl/ZRwvMksWYL/kC13FmMgLDXN31dqHyzGHbRso
-	 64L63z01OrHsFi2D89OeRz4u/kI88qieRKPJ1jXQ1SIFBEAger2L3wD5tv1gZeYaJYeCc
-	 WL6XFXN+sBMy4uD7KqZHRo9gKKlegfLN8mcYtwyu79mX071Zn6T1I4yFewWIfogwhqw==
+	t=1797678724;
+	b=c5xlQUsiPU4auLRsrpxf0Chsic7AVp/LU1ELtDkwOEaUloAIgkr28EgbfvMBmvIiJIwV
+	 Fr+2YaGKkI7jTyZQ83s/Os4DC0t75uQsm+P90Ln2A2FvyBG+U1BZX1XuJqSr8ulUkhlUq
+	 dBf0masGeJr3I1e2jjcmMwq8Zo4zXlFXfQMi7d3sd10tnN1PymLjYCgRBn3tPJkoRWC7H
+	 DZ6lISF0FaX76v3WOw3Y9IcnijtV+uUcFEDIjIADloP4k03loDNX6VuiFpIxUpCk2S592
+	 9/6mhQx2xbjvTOX5HG1np2/bXrf64Tsq/+sKeTdM9mAJQXAoiJVdi/MrWzGDsxatfrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797676029;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797678724;
 	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
 	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
 	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
 	 X-SA-Exim-Scanned;
-	bh=JEayZPW9ya4w61DVOqTgvyNJDU33v0KZzgs57BrBsjk=;
-	b=LMoeNYIZNHQWPqV9B5amFoDMz4/9zl2ADyWZAMYgmHSin1kLItRgIfjlINQBTuSWfUqt
-	 xu0uuZ2M2GxDOUMrxhombJEI2uJYw9Uo/EnCfCa5cvbcyQlKBFwmrt2b5HtXrHcaxTgfP
-	 1nNPlEEVcnt98580KMFpv1cy+nWp/1IJOTvfGYKHruXZHJevVFXVzHUYoa+5xCKpZueg9
-	 9Cdz9/sjgk5MMGqwweetwc36XCts0i/s7hQEfivJMlV0bzwZT/aHCV6cPhUZUY4R/p5JJ
-	 kBzlCn5QJccoMU9i7pGUR4SAZ6sakfB1Nsdr4eTDqtuhsrmTxYH50fuWXvtKPoFFgZg==
+	bh=5x9VsTLIVr1aAEFCnfZ2R3Tuz88YGrweqFe862IslPA=;
+	b=Jdeb4tkk4BFEuHvhNM8NJpPalY+58VjKH7JHunrZh4cXa/6Gk9zcO6sBmtlzGnIuAUED
+	 k20jpWpgArCn03zR9gNUNSnWMgkKEvTLm3LmpyWlN5mHgqLN9a9T88TLXa+0hXMqCULD/
+	 SiZKJE3qz76yiwmOFV5hhOrKyIx4CI6uYJOyEuqGcjhdY3q+Y+yXbC+LNO5ygvAaaV6b+
+	 lRglRF4fACGeNfaknAdwKG3WGD3wJaN0MW+koos74emMmeRzDlxUl78Z57BbMwiLWGBtN
+	 56ZLSJ63omx80WuIUUjBS9Lr44dSh8/nIeT4IMbOC9jTqoajGPkZ/0haSlPQ7xv99kw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JhwU2nxp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=esM2htUT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43E3D606A32F;
-	Sat, 19 Dec 2026 10:27:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11083606A32F;
+	Sat, 19 Dec 2026 11:12:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JhwU2nxp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E2E921F000D9;
-	Sat, 19 Dec 2026 10:27:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=esM2htUT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D39FE1F000D9;
+	Sat, 19 Dec 2026 11:12:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797676028;
-	bh=JEayZPW9ya4w61DVOqTgvyNJDU33v0KZzgs57BrBsjk=;
+	s=k20260515; t=1797678723;
+	bh=5x9VsTLIVr1aAEFCnfZ2R3Tuz88YGrweqFe862IslPA=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=JhwU2nxpmUU8Xac/rQMnv9IcMv9/pv8bt+1teK3BKh33duHqzfTVaM+/v/QoYUtw9
-	 l8NWkqGxaX6kSq7bIjrh73FRBDmByDOx+s1FfMwpNqbL66JSLADPYIygk+tOJgRIBQ
-	 w8Msxz/AD1kURBBHrdASpkU/IYtntZtD2R0dGLG/IcCtVSPe0yW9KPoehzPhkVxJun
-	 DQjsf4m/7JwFdaBZzV//tibj1ukF0mxCZlBdTZq182IZbc4QLCZec1Vb+x8cVF140I
-	 Maac2qjEzLGJ/zQ1Lo7Xu0AHvUtp5NsNwgcBnOk1fxOiaT9NBYZK4rkt/L8bTXK8H/
-	 ltFYrE9v07w4w==
+	b=esM2htUTEOBOutrr2tHnCdNJIB2wYImAyx70Y90aTl1bzV2mBRt+4zF+DbuLvXYhD
+	 f2RGokgkLs7vNlMio8ooWWVFOZfxhkf+Xp0OitxtaHLurUwuDTBFpbPIX9/IIQwZvq
+	 /B+TkgP+SzJR+YwB3DyT6BLv+mIJ4mGK6PE/AB2XwNPIgsx/+s/tZBozqLY4Wg+K9p
+	 o+0PpIqVhKxExJBf/Dn4DhWTNhgyzGk104EltgfBcTVkDteEQFffPeX3xxms0g5EYq
+	 dMs9FPrMyUsJORYD/BUknNVLGFfpHDIhQJahV6J7w4/9Gc4nsB6PSNA68Ag7iTqNvi
+	 FO+PMvFyVl6/g==
 Received: from sofa.misterjones.org ([185.219.108.64] helo=lobster-girl.misterjones.org)
 	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.98.2)
 	(envelope-from <maz@kernel.org>)
-	id 1xerec-0000000DTil-2maC;
-	Sat, 19 Dec 2026 10:27:06 +0000
-Date: Sat, 19 Dec 2026 10:31:04 +0000
-Message-ID: <8733rto93r.wl-maz@kernel.org>
+	id 1xesM5-0000000DUB1-2gbo;
+	Sat, 19 Dec 2026 11:12:01 +0000
+Date: Sat, 19 Dec 2026 11:15:59 +0000
+Message-ID: <871p7do70w.wl-maz@kernel.org>
 From: Marc Zyngier <maz@kernel.org>
-To: Oliver Upton <oupton@kernel.org>
-Cc: sashiko-reviews@lists.linux.dev,
-	kvmarm@lists.linux.dev,
-	kvm@vger.kernel.org
-Subject: Re: [PATCH 3/8] KVM: arm64: vgic-v4: Drop custom tracking of residency
-In-Reply-To: <ayWCDPihWy2Tme8U@kernel.org>
+To: sashiko-reviews@lists.linux.dev,
+    Sascha Bischoff <Sascha.Bischoff@arm.com>
+Cc: kvmarm@lists.linux.dev,
+	kvm@vger.kernel.org,
+	"Oliver Upton" <oupton@kernel.org>
+Subject: Re: [PATCH 6/8] KVM: arm64: Use KVM_REQ_UNBLOCK as WFI exit method
+In-Reply-To: <sashiko-outbox-277992@kernel.org>
 References: <20261218145455.3631025-1-maz@kernel.org>
-	<20261218145455.3631025-4-maz@kernel.org>
-	<sashiko-outbox-277995@kernel.org>
-	<ayWCDPihWy2Tme8U@kernel.org>
+	<20261218145455.3631025-7-maz@kernel.org>
+	<sashiko-outbox-277992@kernel.org>
 User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
  FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
  (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
@@ -74,127 +74,120 @@ Precedence: list
 MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
 Content-Type: text/plain; charset=US-ASCII
 X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: oupton@kernel.org, sashiko-reviews@lists.linux.dev, kvmarm@lists.linux.dev, kvm@vger.kernel.org
+X-SA-Exim-Rcpt-To: sashiko-reviews@lists.linux.dev, Sascha.Bischoff@arm.com, kvmarm@lists.linux.dev, kvm@vger.kernel.org, oupton@kernel.org
 X-SA-Exim-Mail-From: maz@kernel.org
 X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-On Fri, 18 Dec 2026 18:57:16 +0000,
-Oliver Upton <oupton@kernel.org> wrote:
+[+ Sascha]
+
+On Fri, 18 Dec 2026 15:10:56 +0000,
+sashiko-bot@kernel.org wrote:
 > 
-> On Fri, Dec 18, 2026 at 03:13:07PM +0000, sashiko-bot@kernel.org wrote:
-> > Thank you for your contribution! Sashiko AI review found 2 potential
-> > issues to consider:
-> > - [High] KVM: arm64: KVM_REQ_RELOAD_GICv4 runs unpaired
-> >   vgic_v4_put()/load() in L2
-> > - [High] KVM: arm64: unpaired vgic_v4_put() on concurrent
-> >   vgic_init()/vgic_its_create()
-> > --
-> > 
-> > commit a84f331ae510676fd32aec59c9b57aaa626f8950
-> > Author: Marc Zyngier <maz@kernel.org>
-> > 
-> > KVM: arm64: vgic-v4: Drop custom tracking of residency
-> > 
-> > This commit removes the resident flag from struct its_vpe and drops the
-> > residency checks in vgic_v4_put() and vgic_v4_load().
-> > 
-> > > diff --git a/arch/arm64/kvm/vgic/vgic-v4.c b/arch/arm64/kvm/vgic/vgic-v4.c
-> > > index c978aa614a65f..2ab516a10315d 100644
-> > > --- a/arch/arm64/kvm/vgic/vgic-v4.c
-> > > +++ b/arch/arm64/kvm/vgic/vgic-v4.c
-> > > @@ -359,7 +359,7 @@ int vgic_v4_put(struct kvm_vcpu *vcpu)
-> > >  {
-> > >  	struct its_vpe *vpe = &vcpu->arch.vgic_cpu.vgic_v3.its_vpe;
-> > >  
-> > > -	if (!vgic_supports_direct_irqs(vcpu->kvm) || !vpe->resident)
-> > > +	if (!vgic_supports_direct_irqs(vcpu->kvm))
-> > >  		return 0;
-> > >  
-> > >  	return its_make_vpe_non_resident(vpe, vgic_v4_want_doorbell(vcpu));
-> > 
-> > [Severity: High]
-> > Can removing the !vpe->resident guard cause vgic_v4_put() to deschedule a
-> > vPE that was never made resident?
-
-[...]
-
-> Grr...
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] KVM: arm64: __vgic_reload() leaves GICv5 doorbells armed on
+>   disable
+> --
 > 
-> The right fix here seems to be preventing the creation of an ITS after
-> KVM_RUN. We already enforce this on VGIC creation for obvious reasons.
->
-
-Yup, fixed now.
-
-> > > @@ -370,7 +370,7 @@ int vgic_v4_load(struct kvm_vcpu *vcpu)
-> > >  	struct its_vpe *vpe = &vcpu->arch.vgic_cpu.vgic_v3.its_vpe;
-> > >  	int err;
-> > >  
-> > > -	if (!vgic_supports_direct_irqs(vcpu->kvm) || vpe->resident)
-> > > +	if (!vgic_supports_direct_irqs(vcpu->kvm))
-> > >  		return 0;
-> > >  
-> > >  	/*
-> > 
-> > [Severity: High]
-> > Does dropping vpe->resident break nested virtualization when
-> > KVM_REQ_RELOAD_GICv4 fires while a vCPU is running L2?
-
-[...]
-
->
-> I'm pretty sure this is a pre-existing issue and one worth addressing.
-> IOW, the residency tracking does not prevent an L2 vCPU from running
-> with the L1 vPE made resident.
+> commit a8b3c3cbf025baf25f23d1ef9c2f5f75839d309a
+> Author: Sascha Bischoff <sascha.bischoff@arm.com>
 > 
-> Really we should just refuse to do vgic_v4_load() when the VGIC is in
-> nested state.
+> KVM: arm64: Use KVM_REQ_UNBLOCK as WFI exit method
+> 
+> This commit consumes KVM_REQ_UNBLOCK in check_vcpu_requests() so running
+> vCPUs do not leave it pending, and adds __vgic_reload() to reload vGIC
+> state across vCPUs, unblocking halted vCPUs when the vGIC is enabled.
+> 
+> > diff --git a/arch/arm64/kvm/vgic/vgic.c b/arch/arm64/kvm/vgic/vgic.c
+> > index 82008e1e2909b..9da77357ce604 100644
+> > --- a/arch/arm64/kvm/vgic/vgic.c
+> > +++ b/arch/arm64/kvm/vgic/vgic.c
+> > @@ -1271,6 +1271,29 @@ void __vgic_put(struct kvm_vcpu *vcpu, bool entering_wfi)
+> >  	}
+> >  }
+> >  
+> > +void __vgic_reload(struct kvm *kvm)
+> > +{
+> > +	const struct vgic_dist *vgic = &kvm->arch.vgic;
+> > +	unsigned int request = KVM_REQ_RELOAD_GIC;
+> > +
+> > +	/*
+> > +	 * On enable, queue reload without a kick, then broadcast UNBLOCK
+> > +	 * once so WFI'd vCPUs leave the halt loop before reloading.  On
+> > +	 * disable, reload alone is sufficient.
+> > +	 */
+> > +	if (vgic->enabled) {
+> > +		struct kvm_vcpu *vcpu;
+> > +		unsigned long i;
+> > +
+> > +		kvm_for_each_vcpu(i, vcpu, kvm)
+> > +			kvm_make_request(KVM_REQ_RELOAD_GIC, vcpu);
+> > +
+> > +		request = KVM_REQ_UNBLOCK;
+> > +	}
+> > +
+> > +	kvm_make_all_cpus_request(kvm, request);
+> > +}
+> 
+> [Severity: Medium]
+> Does skipping KVM_REQ_UNBLOCK on disable leave GICv5 doorbells armed for
+> blocked vCPUs?
+> 
+> When a GICv5 vCPU enters WFI via kvm_vcpu_wfi() while vgic->enabled is
+> true, vgic_v5_put() arms the hardware doorbell (ICH_CONTEXTR_EL2_DB).
+> 
+> If another vCPU later disables the virtual IRS, __vgic_reload() sends
+> only KVM_REQ_RELOAD_GIC.  Because kvm_vcpu_check_block() does not check
+> that request, a blocked vCPU stays in kvm_vcpu_halt() and never re-runs
+> vgic_v5_put() to disarm the doorbell.
+> 
+> An arriving SPI or LPI then fires the doorbell and sets db_fired while
+> the IRS is disabled.  kvm_vgic_vcpu_pending_irq() checks db_fired before
+> vgic->enabled and __vgic_load() does not clear it, causing spurious WFI
+> wakeups and false KVM_SYSTEM_EVENT_WAKEUP exits from kvm_vcpu_suspend().
 
-I think the bot's suggestion (skipping the whole put/load sequence) is
-actually OK. The v4 stuff is already gated with vgic_state_is_nested()
-in the v3 helpers, and only this code path is calling the v4 backend
-unguarded. We can skip the reload entirely until L1 regain control, at
-which point normal residency will resume.
+If I squint hard enough, I can sort of see that being a remote
+possibility. Not that it matters in the slightest, but maybe we should
+simplify the logic here, and keep the consistency when it comes to
+making the state observable on all vcpus?
 
-But it is also worth realising that if L1 is fiddling with the enable
-bits (disabling the distributor), it is toast, and won't get any
-further interrupt to take it out of the L2. It would need a
-synchronous exception from L2 to L1 to recover.
-
-I'll squash the stuff below in.
-
-Thanks,
 	M.
 
-diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
-index b33e9ef0e862a..b17df3ac0161d 100644
---- a/arch/arm64/kvm/arm.c
-+++ b/arch/arm64/kvm/arm.c
-@@ -1286,7 +1286,8 @@ static int check_vcpu_requests(struct kvm_vcpu *vcpu)
- 		if (kvm_check_request(KVM_REQ_RECORD_STEAL, vcpu))
- 			kvm_update_stolen_time(vcpu);
+diff --git a/arch/arm64/kvm/vgic/vgic.c b/arch/arm64/kvm/vgic/vgic.c
+index a234bb2fc3f23..eb455e0a97992 100644
+--- a/arch/arm64/kvm/vgic/vgic.c
++++ b/arch/arm64/kvm/vgic/vgic.c
+@@ -1276,25 +1276,13 @@ void __vgic_put(struct kvm_vcpu *vcpu, bool entering_wfi)
  
--		if (kvm_check_request(KVM_REQ_RELOAD_GIC, vcpu)) {
-+		if (kvm_check_request(KVM_REQ_RELOAD_GIC, vcpu) &&
-+		    !vgic_state_is_nested(vcpu)) {
- 			/* The distributor/IRS enable bits were changed */
- 			preempt_disable();
- 			switch (vcpu->kvm->arch.vgic.vgic_model) {
-diff --git a/arch/arm64/kvm/vgic/vgic-its.c b/arch/arm64/kvm/vgic/vgic-its.c
-index fb6be8d74f219..802413284d7a8 100644
---- a/arch/arm64/kvm/vgic/vgic-its.c
-+++ b/arch/arm64/kvm/vgic/vgic-its.c
-@@ -1940,8 +1940,10 @@ static int vgic_its_create(struct kvm_device *dev, u32 type)
- 	 * Reject creation of a GICv3 ITS if:
- 	 * - The VM already has a VGIC other than GICv3.
- 	 * - An existing ITS requires a VGIC model other than GICv3.
-+	 * - The VM has already started running
- 	 */
- 	if ((irqchip_in_kernel(dev->kvm) && !vgic_is_v3(dev->kvm)) ||
-+	    kvm_vm_has_ran_once(vcpu->kvm) ||
- 	    (dev->kvm->arch.vgic.its_model &&
- 	     dev->kvm->arch.vgic.its_model != KVM_DEV_TYPE_ARM_VGIC_V3)) {
- 		mutex_unlock(&dev->kvm->arch.config_lock);
+ void __vgic_reload(struct kvm *kvm)
+ {
+-	const struct vgic_dist *vgic = &kvm->arch.vgic;
+-	unsigned int request = KVM_REQ_RELOAD_GIC;
+-
+-	/*
+-	 * On enable, queue reload without a kick, then broadcast UNBLOCK
+-	 * once so WFI'd vCPUs leave the halt loop before reloading.  On
+-	 * disable, reload alone is sufficient.
+-	 */
+-	if (vgic->enabled) {
+-		struct kvm_vcpu *vcpu;
+-		unsigned long i;
+-
+-		kvm_for_each_vcpu(i, vcpu, kvm)
+-			kvm_make_request(KVM_REQ_RELOAD_GIC, vcpu);
++	struct kvm_vcpu *vcpu;
++	unsigned long i;
+ 
+-		request = KVM_REQ_UNBLOCK;
+-	}
++	kvm_for_each_vcpu(i, vcpu, kvm)
++		kvm_make_request(KVM_REQ_RELOAD_GIC, vcpu);
+ 
+-	kvm_make_all_cpus_request(kvm, request);
++	kvm_make_all_cpus_request(kvm, KVM_REQ_UNBLOCK);
+ }
+ 
+ int kvm_vgic_vcpu_pending_irq(struct kvm_vcpu *vcpu)
 
 -- 
 Jazz isn't dead. It just smells funny.
