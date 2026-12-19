@@ -1,74 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797683913;
-	b=brfHnuUjxPGe1i18LBbF1uxoxJPQ6MeedpMbo7NbnUJToBebQFb3geD7Z8vhYxD2HuhC
-	 4yGIFrJmtLZTdr7ooVfGe76lIuZJk8Zpi53NEbuPoCWj5tJd8zYicg3y5Znma4v0CtM1o
-	 6hIrsIOuc7pLvZubvsmnbI0mTOeJACHyVCqEjP8SUMEGidhSd2xDhl9ulmwVLKIo9P9en
-	 DC+M07r7TK7935z8r3SXZFNC7gjh6lVKri7aXMDZksJ3IkJd5suhir2s4HHN0I+BMF7d3
-	 Eza4aPS4EfQQQnaTjXDrAsG8b1qQcVeTkKF9OuZV5G8+D2y05Kkco7eMFb1mcgyHUVA==
+	t=1797718438;
+	b=1pxQSMyoCFnR67zzX+ymdftupzl/a5J/F7s9Fw5uEjCU5AAHFFoIygZ7XykWZNvxEV19
+	 Gs5Ai1d6tF9PNvMjhnhKif42fDXVXbEMF1zbxtRvZtB+mxUKADUTFf5gT95WKiz7y9HvN
+	 2A4BXasUPKrdZgy6v0iA209MX02lrRI4xK0uYldASCMnMQ9XAfo5ms62KNhuHoVfIyzMP
+	 s/LNMilNHmp58ZW7ApZU5ZNNZxzLkgOuUja3f9EZM0jZ6Z3ReNswVYUV/Cueak5kaC3mF
+	 uzgRuo9iPg9nv8SBomIS6iSqYmeEQ+WICm4ZzGsnOVbtqKKyNR+DPwJfz3DuFQ6HGUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797683913;
-	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
-	 X-SA-Exim-Scanned;
-	bh=MAH5FED98J+1dbSTiE3ffLKTWEgBqVr5cassdfPRO7M=;
-	b=wspEHByYSSd7x43ZXUrt5cdGkqjFTlbKNMXVPJiqy7HrVQ/8rC5QvdORO67Ipb59UxKz
-	 ZyR3nbLT5df5WtUyQc78zT83xj1w2quJizJblVNIozQbCWnI2ByASJbwcbqmtq4HLvQxL
-	 SqT6O6mQvDM3pO7RxPINFZpOkgjLEUJ0igSHF3/mPJS2pDsuN6PgE3ssVW7aVpCneaXbU
-	 Vnwfi1jw6w5+pfJGVCIuYOuztBUB+40hTL1r9tra0d1T0cYeDbPuqtjpHIdihxtKxEOqb
-	 9rUPrPVeppnK+lUXPAHeF8le6soBfmtTU9ZRfKTSBU9lHGvdjIJ7TUC4TcJGZds7zgg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797718438;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=YWjUjEAUx+Ncxed0xSZb0ff6FAHnbwXmU49yG/ccSh8=;
+	b=m/WibAh5QviQ/3O6/IKP6Go3p7nN3Kbi4MmxUTuQF4DpFetEQQDIgQrngNwP/22XAiy/
+	 T2ImDn12H8v3Vq7Fp9TaXjnQiMD+0Wke7TUkihuoyXtQHmRHgIzveLIbCFcfEOtMbgkWx
+	 Nkvue7oTER9jQzwIZM7jB8HX4hXoTQ7ujXcFnBckmgVyAJTcOxr8+h5JX2sssKjI3Bm/c
+	 dGAJ0tnkrEVJUaTnifAm+OXVVKfS5mDKV7jBKY+GrAJxdDAqQWNPu4wLE9iHV1B5dGor9
+	 LMxu6ZhhNYmn219sLd/OnwMzUZpROtumLRFpbsDjTqzdOKNobX3iYaPRMN8V+wWU+Uw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k7Mggy3n;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFCF2606A32F;
-	Sat, 19 Dec 2026 12:38:32 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=qsgq4uqF;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D9B48606A33B;
+	Sat, 19 Dec 2026 22:13:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9B48606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k7Mggy3n
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5969A1F000D9;
-	Sat, 19 Dec 2026 12:38:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797683912;
-	bh=MAH5FED98J+1dbSTiE3ffLKTWEgBqVr5cassdfPRO7M=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=k7Mggy3nK7jfF1zsKZ1r4w/MXCMwgnYZV676eceVGDrguGH+4ZqjbPKTRwch2H1N6
-	 w90yc1rqGPRNGqiIZLbIfWI7TOTle+tFpbtjT3sbSiFw1RWvmATFmCuo0nFiWJGtkt
-	 POy/jPsu9fdL8EhAFn9AjHEbLeIiObANzPxVLBj/jXC1TYtltSd9BA0yZwCmlFSuk9
-	 jWscHK8RP+qntCjf3E0s/DKwsGvYVLBMfN4sXxMvsnn4ghhrPwV75oQITW6bAsxfja
-	 9I5PmNLYqoQosWJ1amsEPFOyD3k/Mpl985slLZtDZpcU+V8m1LBM8hZ3N8NjoGuqa0
-	 8BoVgIdJxkcYg==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=lobster-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xethm-0000000DVRS-1O3o;
-	Sat, 19 Dec 2026 12:38:30 +0000
-Date: Sat, 19 Dec 2026 12:42:27 +0000
-Message-ID: <87y09lmogc.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Kajetan Puchalski <kajetan.puchalski@arm.com>
-Cc: Oliver Upton <oupton@kernel.org>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=qsgq4uqF
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 8EB061576;
+	Sat, 19 Dec 2026 14:13:47 -0800 (PST)
+Received: from arm.com (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id D43933F628;
+	Sat, 19 Dec 2026 14:13:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797718430; bh=WU62X4UvawajGEZGwnadQKTJ0xv1vzlqZXP7yEOyM18=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=qsgq4uqFjuTNPL8M/dTzqKotGHclq9IcOT9RDP2vI+f3e5oiWcwvnDaFMb2lvU3z8
+	 0Ezjoy82bV3nvB+jv1/CsaLYgvS9k/6UmW1Pb9P1Zj+BLllu514kGjvvybpVn/nG47
+	 G2TsIR6QVXpeRAPRyEZc5zCZs49SyjBVp8u8tjF0=
+Date: Sat, 19 Dec 2026 22:13:42 +0000
+From: Catalin Marinas <catalin.marinas@arm.com>
+To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
+Cc: sashiko-reviews@lists.linux.dev,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Christian K?nig <christian.koenig@amd.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
+	Marc Zyngier <maz@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
 	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
 	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] KVM: arm64: nv: Sanitize CPTR_EL2
-In-Reply-To: <20261218161620.1059050-2-kajetan.puchalski@arm.com>
-References: <20261218161620.1059050-2-kajetan.puchalski@arm.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+	dri-devel@lists.freedesktop.org, linux-mm@kvack.org,
+	kvmarm@lists.linux.dev, Oliver Upton <oupton@kernel.org>,
+	media-ci@linuxtv.org
+Subject: Re: [PATCH v12 20/37] irqchip/gic-v3-its: Allocate shared tables
+ using CoCo shared memory allocator
+Message-ID: <aycBlne1Bdze42UM@arm.com>
+References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
+ <20261216053807.127524-21-aneesh.kumar@kernel.org>
+ <sashiko-outbox-274546@kernel.org>
+ <ayVpxvxMt-yKoMfZ@arm.com>
+ <yq5apkuxiw3s.fsf@kernel.org>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -77,202 +93,91 @@ List-Subscribe: <mailto:kvmarm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: kajetan.puchalski@arm.com, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, linux-kernel@vger.kernel.org
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <yq5apkuxiw3s.fsf@kernel.org>
 
-On Fri, 18 Dec 2026 16:16:20 +0000,
-Kajetan Puchalski <kajetan.puchalski@arm.com> wrote:
+On Sat, Dec 19, 2026 at 12:40:47PM +0530, Aneesh Kumar K.V wrote:
+> Catalin Marinas <catalin.marinas@arm.com> writes:
 > 
-> Accesses to CPTR_EL2 are not RES0/RES1 sanitised, meaning that e.g. a
-> guest writing to a field which should be RES0 due to a particular
-> feature not being exposed by the host can observe the write taking
-> effect as if the feature was exposed. Specifically, on a system with
-> FEAT_AMUv1 implemented on the host but not exposed by KVM, the guest can
-> still use CPTR_EL2.TAM and receive vEL2 traps of AMU register accesses
-> instead of receiving injected undefined register exceptions.
+> > On Thu, Dec 17, 2026 at 05:47:56AM +0000, sashiko-bot@kernel.org wrote:
+> >> > +static void *its_alloc_node(int node, gfp_t gfp, unsigned int order)
+> >> >  {
+> >> > -	struct page *page;
+> >> > -	int ret = 0;
+> >> > -
+> >> >  	if (node == NUMA_NO_NODE)
+> >> >  		node = numa_mem_id();
+> >> >  
+> >> > -	page = alloc_pages_node(node, gfp | gfp_flags_quirk, order);
+> >> > -
+> >> > -	if (!page)
+> >> > -		return NULL;
+> >> > -
+> >> > -	ret = set_memory_decrypted((unsigned long)page_address(page),
+> >> > -				   1 << order);
+> >> > -	/*
+> >> > -	 * If set_memory_decrypted() fails then we don't know what state the
+> >> > -	 * page is in, so we can't free it. Instead we leak it.
+> >> > -	 * set_memory_decrypted() will already have WARNed.
+> >> > -	 */
+> >> > -	if (ret)
+> >> > -		return NULL;
+> >> > -
+> >> > -	return page;
+> >> > -}
+> >> > -
+> >> > -static struct page *its_alloc_pages(gfp_t gfp, unsigned int order)
+> >> > -{
+> >> > -	return its_alloc_pages_node(NUMA_NO_NODE, gfp, order);
+> >> > +	return alloc_cc_shared_node(node, gfp | gfp_flags_quirk,
+> >> > +				    PAGE_SIZE << order);
+> >> >  }
+> >> 
+> >> [Severity: High]
+> >> Can its_alloc_node() be called from atomic context here?
+> >> 
+> >> alloc_cc_shared_node() unconditionally calls might_sleep(), but
+> >> allocate_vpe_l1_table() invokes its_alloc(GFP_ATOMIC | __GFP_ZERO, ...)
+> >> from the CPUHP_AP_IRQ_GIC_STARTING callback with interrupts disabled:
+> >> 
+> >>   gic_starting_cpu() -> its_cpu_init() -> its_cpu_init_lpis() ->
+> >>     allocate_vpe_l1_table()
+> >
+> > Sashiko has a valid point here. In patch 2, adding might_sleep(), was
+> > the intention to make the API sleepable even without memory encryption?
+> > That means allocate_vpe_l1_table() can't use it. If not, you can move
+> > the might_sleep() to cc_make_shared/private(). I don't think we can get
+> > to set_memory_*() on the VPE L1 allocation path.
 > 
-> Move CPTR_EL2 to sanitised regs, apply the correct RES0 and RES1 masks
-> depending on the VHE layout, and apply the masks in the
-> vcpu_[read|write]_sys_reg fast path to ensure correct guest behaviour.
+> Yes, the intention was to require sleepable context for
+> alloc_cc_shared() even without memory encryption. I would prefer to keep
+> that rule so callers don't need to determine whether a particular
+> configuration or conversion path might sleep.
 > 
-> Fixes: e19d533126ac ("KVM: arm64: nv: Add trap description for CPTR_EL2")
-> Signed-off-by: Kajetan Puchalski <kajetan.puchalski@arm.com>
-> ---
+> The unconditional might_sleep() can warn in atomic context even when
+> that invocation doesn't actually sleep, including on bare metal.
+
+I'm fine with this.
+
+> For this specific VPE L1 allocation, there was an earlier discussion
+> where Marc suggested moving ITS probing out of the non-sleepable CPU
+> hotplug path and probing the ITSs as devices, allowing the tables to use
+> normal DMA allocations [1].
 > 
-> Since v1: https://lore.kernel.org/kvmarm/20261217164615.1019886-2-kajetan.puchalski@arm.com/
+> Steven's reply[2] also indicates that we can revert this specific
+> allocation to alloc_pages(GFP_ATOMIC | __GFP_ZERO, ...). Current Realm
+> guests don't expose RVPEID, so they exit before reaching this
+> allocation.
 > 
-> * Reworked RES mask construction to use the proper FEAT_MAP machinery
-> * Included applying the mask in vcpu_read_sys_reg
-> 
-> ---
->  arch/arm64/include/asm/kvm_arm.h  |  1 +
->  arch/arm64/include/asm/kvm_host.h |  2 +-
->  arch/arm64/kvm/config.c           | 35 +++++++++++++++++++++++++++++++
->  arch/arm64/kvm/nested.c           |  4 ++++
->  arch/arm64/kvm/sys_regs.c         |  4 +++-
->  5 files changed, 44 insertions(+), 2 deletions(-)
-> 
-> diff --git a/arch/arm64/include/asm/kvm_arm.h b/arch/arm64/include/asm/kvm_arm.h
-> index ba0062849be9..6eea4da2ccd5 100644
-> --- a/arch/arm64/include/asm/kvm_arm.h
-> +++ b/arch/arm64/include/asm/kvm_arm.h
-> @@ -218,6 +218,7 @@
->  				 GENMASK(19, 14) |	\
->  				 BIT(11))
->  
-> +#define CPTR_VHE_EL2_RES1	0
->  #define CPTR_VHE_EL2_RES0	(GENMASK(63, 32) |	\
->  				 GENMASK(27, 26) |	\
->  				 GENMASK(23, 22) |	\
+> I can include that simpler revert in this series and keep the shared
+> allocator restricted to sleepable context?
 
-Ah, I should have been clearer: what needs to happen is that you
-replace all this hardcoded crap with a proper definition of the
-register in arch/arm64/tools/sysreg, and propagate all the changes
-everywhere. It would obviously be a prefix to this patch.
-
-Again, TCR_EL2 is a reasonable model for this.
-
-> diff --git a/arch/arm64/include/asm/kvm_host.h b/arch/arm64/include/asm/kvm_host.h
-> index 97332ffcb130..9e403a65246f 100644
-> --- a/arch/arm64/include/asm/kvm_host.h
-> +++ b/arch/arm64/include/asm/kvm_host.h
-> @@ -596,7 +596,6 @@ enum vcpu_sysreg {
->  
->  	/* EL2 registers */
->  	ACTLR_EL2,	/* Auxiliary Control Register (EL2) */
-> -	CPTR_EL2,	/* Architectural Feature Trap Register (EL2) */
->  	HACR_EL2,	/* Hypervisor Auxiliary Control Register */
->  	TTBR0_EL2,	/* Translation Table Base Register 0 (EL2) */
->  	TTBR1_EL2,	/* Translation Table Base Register 1 (EL2) */
-> @@ -624,6 +623,7 @@ enum vcpu_sysreg {
->  
->  	/* Anything from this can be RES0/RES1 sanitised */
->  	MARKER(__SANITISED_REG_START__),
-> +	CPTR_EL2,	/* Architectural Feature Trap Register (EL2) */
->  	SCTLR_EL2,	/* System Control Register (EL2) */
->  	TCR2_EL2,	/* Extended Translation Control Register (EL2) */
->  	SCTLR2_EL2,	/* System Control Register 2 (EL2) */
-> diff --git a/arch/arm64/kvm/config.c b/arch/arm64/kvm/config.c
-> index adaf26ab93b8..f7a07119e481 100644
-> --- a/arch/arm64/kvm/config.c
-> +++ b/arch/arm64/kvm/config.c
-> @@ -1295,6 +1295,33 @@ static const struct reg_bits_to_feat_map mdcr_el2_feat_map[] = {
->  static const DECLARE_FEAT_MAP(mdcr_el2_desc, MDCR_EL2,
->  			      mdcr_el2_feat_map, FEAT_AA64EL2);
->  
-> +static const struct reg_bits_to_feat_map vhe_cptr_el2_feat_map[] = {
-> +	NEEDS_FEAT(CPTR_EL2_TCPAC | CPACR_EL1_FPEN, FEAT_AA64EL2),
-> +	NEEDS_FEAT(CPTR_EL2_TAM, FEAT_AMUv1),
-> +	NEEDS_FEAT(CPACR_EL1_E0POE, FEAT_S1POE),
-> +	NEEDS_FEAT(CPACR_EL1_TTA, FEAT_TRC_SR),
-> +	NEEDS_FEAT(CPACR_EL1_SMEN, FEAT_SME),
-> +	NEEDS_FEAT(CPACR_EL1_ZEN, FEAT_SVE),
-> +	FORCE_RES0(CPTR_VHE_EL2_RES0),
-> +	FORCE_RES1(CPTR_VHE_EL2_RES1),
-> +};
-> +
-> +static const DECLARE_FEAT_MAP(vhe_cptr_el2_desc, CPTR_VHE_EL2,
-> +			      vhe_cptr_el2_feat_map, FEAT_AA64EL2);
-> +
-> +static const struct reg_bits_to_feat_map cptr_el2_feat_map[] = {
-> +	NEEDS_FEAT(CPTR_EL2_TCPAC | CPTR_EL2_TFP, FEAT_AA64EL2),
-> +	NEEDS_FEAT(CPTR_EL2_TAM, FEAT_AMUv1),
-> +	NEEDS_FEAT(CPTR_EL2_TTA, FEAT_TRC_SR),
-> +	NEEDS_FEAT_FLAG(CPTR_EL2_TSM, AS_RES1, FEAT_SME),
-> +	NEEDS_FEAT_FLAG(CPTR_EL2_TZ, AS_RES1, FEAT_SVE),
-> +	FORCE_RES0(CPTR_NVHE_EL2_RES0),
-> +	FORCE_RES1(CPTR_NVHE_EL2_RES1),
-> +};
-> +
-> +static const DECLARE_FEAT_MAP(cptr_el2_desc, CPTR_NVHE_EL2,
-> +			      cptr_el2_feat_map, FEAT_AA64EL2);
-> +
->  static const struct reg_bits_to_feat_map vtcr_el2_feat_map[] = {
->  	NEEDS_FEAT(VTCR_EL2_HDBSS, FEAT_HDBSS),
->  	NEEDS_FEAT(VTCR_EL2_HAFT, FEAT_HAFT),
-> @@ -1446,6 +1473,8 @@ void __init check_feature_map(void)
->  	check_reg_desc(&sctlr_el1_desc);
->  	check_reg_desc(&sctlr_el2_desc);
->  	check_reg_desc(&mdcr_el2_desc);
-> +	check_reg_desc(&vhe_cptr_el2_desc);
-> +	check_reg_desc(&cptr_el2_desc);
->  	check_reg_desc(&vtcr_el2_desc);
->  	check_reg_desc(&ich_hfgrtr_desc);
->  	check_reg_desc(&ich_hfgwtr_desc);
-> @@ -1713,6 +1742,12 @@ struct resx get_reg_fixed_bits(struct kvm *kvm, enum vcpu_sysreg reg)
->  	case ICH_HFGITR_EL2:
->  		resx = compute_reg_resx_bits(kvm, &ich_hfgitr_desc, 0, 0);
->  		break;
-> +	case CPTR_EL2:
-> +		if (kvm_has_feat(kvm, FEAT_E2H0))
-> +			resx = compute_reg_resx_bits(kvm, &cptr_el2_desc, 0, 0);
-> +		else
-> +			resx = compute_reg_resx_bits(kvm, &vhe_cptr_el2_desc, 0, 0);
-> +		break;
->  	default:
->  		WARN_ON_ONCE(1);
->  		resx = (typeof(resx)){};
-> diff --git a/arch/arm64/kvm/nested.c b/arch/arm64/kvm/nested.c
-> index 4d83281a7a28..12c8b81e3f58 100644
-> --- a/arch/arm64/kvm/nested.c
-> +++ b/arch/arm64/kvm/nested.c
-> @@ -2112,6 +2112,10 @@ int kvm_init_nv_sysregs(struct kvm_vcpu *vcpu)
->  	resx = get_reg_fixed_bits(kvm, MDCR_EL2);
->  	set_sysreg_masks(kvm, MDCR_EL2, resx);
->  
-> +	/* CPTR_EL2 */
-> +	resx = get_reg_fixed_bits(kvm, CPTR_EL2);
-> +	set_sysreg_masks(kvm, CPTR_EL2, resx);
-> +
->  	/* CNTHCTL_EL2 */
->  	resx.res0 = GENMASK(63, 20);
->  	resx.res1 = 0;
-> diff --git a/arch/arm64/kvm/sys_regs.c b/arch/arm64/kvm/sys_regs.c
-> index c7d91138a6d4..93cddbd8166f 100644
-> --- a/arch/arm64/kvm/sys_regs.c
-> +++ b/arch/arm64/kvm/sys_regs.c
-> @@ -345,7 +345,8 @@ u64 vcpu_read_sys_reg(const struct kvm_vcpu *vcpu, enum vcpu_sysreg reg)
->  			return val;
->  		case CPTR_EL2:
->  			if (cpus_have_final_cap(ARM64_HAS_NV2P1))
-> -				return read_sysreg_el1(SYS_CPACR);
-> +				return kvm_vcpu_apply_reg_masks(
-> +					vcpu, reg, read_sysreg_el1(SYS_CPACR));
-
-Huh. Splitting lines like this is unreadable. If you find this is too
-long, use an intermediate variable. Something like this:
-
-diff --git a/arch/arm64/kvm/sys_regs.c b/arch/arm64/kvm/sys_regs.c
-index 205657f4ba0e5..3a76347555897 100644
---- a/arch/arm64/kvm/sys_regs.c
-+++ b/arch/arm64/kvm/sys_regs.c
-@@ -344,10 +344,12 @@ u64 vcpu_read_sys_reg(const struct kvm_vcpu *vcpu, enum vcpu_sysreg reg)
- 			}
- 			return val;
- 		case CPTR_EL2:
--			if (cpus_have_final_cap(ARM64_HAS_NV2P1))
--				return read_sysreg_el1(SYS_CPACR);
--			else
--				return __vcpu_sys_reg(vcpu, reg);
-+			if (cpus_have_final_cap(ARM64_HAS_NV2P1)) {
-+				val = read_sysreg_el1(SYS_CPACR);
-+				return kvm_vcpu_apply_reg_masks(vcpu, reg, val);
-+			}
-+
-+			return __vcpu_sys_reg(vcpu, reg);
- 		default:
- 			WARN_ON_ONCE(1);
- 		}
-
-which I find far mode readable.
-
-Thanks,
-
-	M.
+Yes, we can go for alloc_pages() directly for VPE L1. It's not an actual
+revert since I think only one line needs changing. You could add a
+Fixes: tag if you want but no cc stable since it only matters with this
+new series.
 
 -- 
-Jazz isn't dead. It just smells funny.
+Catalin
