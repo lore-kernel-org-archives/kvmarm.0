@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.29
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.132
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797863673;
-	b=4O2EI+Q2B029h8BVdJIA2qv6GeNCUm5MoOKPKjhXRZGHr/jCrK/MgUrxr5m/uk4zG0Br
-	 mxp+Gk0a5cYRD56AhUy/cZ0eTrWQOL2TwfFZQzSAs2ENGLI4qYiMIX8Yc1ffPR/8D8QOA
-	 OCArn3DfwJb9UgWHydh02IGh9W6Cy0dMsVrOdSN7AQFhy86GOhhhhglEbIsWfZAMvqP4H
-	 GT8J4m8I6NSaNIcluDen4fcukHNYmUrF6YZ6me2a788NVoZq0Na9xN2N4RK8KW4PElzY1
-	 2vgjkbxVI7szuIe0KEKp+p1E62TluIeVfTBb9J5vdqlyP9Wa0WU9F9MrADNzrgW3dOg==
+	t=1797864013;
+	b=2ujDINel+YwhMY8q+aTYW93T5MgZPdVTr0pOjnG4gklqJdyo6THBseIQESG6YZutiAiv
+	 uz6T+MXBs31XGndhDSxuY7ujyuseNSgiDIGVqa9uYYpNZKjRBg2c3pPNMivRQTbPoMv/T
+	 LVjvIcmY7rcdUK8l9l5d7pxoeYfpJDgmHQTKLQ9Q66Txx7QRqghHH5b6Lq7F5/w5g6uwm
+	 pbLJuCcTrDqmYeyXvqVCJBC9G2NbhJP6Op9FsOgsa9LirD0hAYwqJEeMBfenz2CtwWmrg
+	 niNFlkw3oHqasL4sfIKs84PF1iON2+LJ71p3RFpYCY1UUZ8UZaC8c9ZBpOpYSF/q8WA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797863673;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797864013;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=ngTu3qzaMkfxNktd0lVDGN5NWTlbM7PJDnyaPInN9GU=;
-	b=iM0vZQ+2KHMnfVgVzhJdBaeenMnsLXUjaJLNMsvegiUQfLNTGL73xkCJkuRcK8PtWVDE
-	 +nILuXRGFafBYqUC4D/31LwfVwUueFjpHkNQ+ra2GacWk2uYR1tnzjbRYxk6EYrEWw1+q
-	 M6C+b49hFUcOG7kRULitXC55cThsooqQp/THj4i+jDVBUU2y5HJ7gnGMffeEj1HjQBut0
-	 mao35TgcJsp9T/zdj0kKHlmDECDOmfd8DpzpbaL0BRU5r7orXcwsBGwX923fqj7tNQDRJ
-	 +9WXAalNw/dbr4STfPruUnrdyijjzhHm9LR9nJD0N9zQzBXs/+yLQNP2o1JwjQfnfjg==
+	bh=ZiWYebqKT1Ua6XnlmSeM1K5JJJAXfi0mRvpJ0DwAS+o=;
+	b=zrbDSQf4bqrzd582gqVKs6gKIXyGj/1I+1Y9Q3GoBoRT95X35G6Q00Kg6Bq7V888dkaB
+	 whhnTdlDaLoC8Ud4QA/iQac1XuS6qSEvinjvPmz772yowo9gzW7NWCkocZTZEeVkTyGA+
+	 QVb7A8s3X0y9xR/4l7gySb3GnPRQCcywIvfLj1f7KtfGsi/uZsIPPumDq0XZXDoWMXhTb
+	 V90W93WS+6ZD3pgyqq4qfvdrac01WtjKE1wJWTolBPby59pt+E8NeXQS8cY4bobgBzJnp
+	 EuD2a5l0U+agUNcI/khbyGTZP5J0pxXT9mIrlYLqsWqIf0FMivj5FNroCeLs9B3CDYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=bMd8FUbz;
-	arc=none smtp.remote-ip=95.215.58.29
-Received: from mta1.migadu.com (out-29.mta1.migadu.com [95.215.58.29])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rrbV0gp3;
+	arc=none smtp.remote-ip=91.218.175.132
+Received: from mta0.migadu.com (out-132.mta0.migadu.com [91.218.175.132])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDB98606A68C
-	for <kvmarm@lists.linux.dev>; Mon, 21 Dec 2026 14:34:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDB98606A68C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CBF2606A31A
+	for <kvmarm@lists.linux.dev>; Mon, 21 Dec 2026 14:40:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CBF2606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=bMd8FUbz
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rrbV0gp3
 X-Envelope-To: kvmarm@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=aZjfpx0HYX0Tsy0HOoZ9ZtGeVFxs66BBZ76MvkumiyU=;
+DKIM-Signature: a=rsa-sha256; bh=VtcDOosQ9dxJxDUgvEjpx9TFnMrn8xCU7eETk14WefI=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797863670; v=1; x=1798468470;
- b=bMd8FUbzkdjwfyfELXU+ONKl/eaC0tjvxWMJnPkKdLWK71zaa6fp7Yu+jsH0009kJ74m5aAn
- uvc+4iea2nl6BE3OvSpkPPfl9dfYQzSImO4IsCAfn2wLzXbBM9rV0CS2J9EDpw/GVBcJL68Z5+1
- GBvSKbi8TtAMKQCXOn1LJ6DI=
+ t=1797864010; v=1; x=1798468810;
+ b=rrbV0gp3pbELhhSGK1TnRCVTuudIyDGsbDCKmiZegAZaEbIt7ppL5IYl+hcxKtQ2uzHllMx/
+ y6Tsu7cuU2pr1N+8cS1PyqJACXs5FYERNpL7rVPNPwQplGFvOSQgAjOUkzdyGn1/f0l7Oqg9Q4d
+ +VLE6iWM1pQsv+6ViYv83hAw=
 X-Envelope-To: kvmarm@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id b0df192249c8a99a;
-	Mon, 21 Dec 2026 14:34:29 +0000
-X-Mizu-Trace-ID: b0df192249c8a99a
+Received: by smtp.migadu.com with ESMTPS id 3c76fb4fee0a9709;
+	Mon, 21 Dec 2026 14:40:07 +0000
+X-Mizu-Trace-ID: 3c76fb4fee0a9709
 X-Migadu-Flow: FLOW_OUT
-Message-ID: <7c62cdcf-3c25-4b5d-8d79-c55ff76e6567@linux.dev>
-Date: Mon, 21 Dec 2026 22:34:18 +0800
+Message-ID: <82607541-8901-41ec-8d34-f5d0f5e99d80@linux.dev>
+Date: Mon, 21 Dec 2026 22:39:54 +0800
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -59,8 +59,7 @@ List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 4/5] irqchip/gicv3: Add workaround for FUJITSU-MONAKA
- Erratum E#030003
+Subject: Re: [PATCH v4 1/5] arm64: cputype: Add FUJITSU MONAKA definition
 To: Tomohiro Misono <misono.tomohiro@fujitsu.com>
 Cc: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
  Mark Rutland <mark.rutland@arm.com>, Jonathan Corbet <corbet@lwn.net>,
@@ -75,163 +74,44 @@ Cc: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
  linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
  linux-perf-users@vger.kernel.org, kvmarm@lists.linux.dev
 References: <20261127-monaka-fix-for-upstream-v4-0-3395c415bbe4@fujitsu.com>
- <20261127-monaka-fix-for-upstream-v4-4-3395c415bbe4@fujitsu.com>
+ <20261127-monaka-fix-for-upstream-v4-1-3395c415bbe4@fujitsu.com>
 Content-Language: en-US
 From: Zenghui Yu <zenghui.yu@linux.dev>
-In-Reply-To: <20261127-monaka-fix-for-upstream-v4-4-3395c415bbe4@fujitsu.com>
+In-Reply-To: <20261127-monaka-fix-for-upstream-v4-1-3395c415bbe4@fujitsu.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 On 11/27/26 1:36 PM, Tomohiro Misono wrote:
-> From: Kohei Enju <enju.kohei@fujitsu.com>
+> Add cpu part definition for FUJITSU-MONAKA.
 > 
-> On affected FUJITSU-MONAKA CPUs, the erratum may occur when an SGI is
-> generated by writing to ICC_SGI0R_EL1, ICC_SGI1R_EL1, or ICC_ASGI1R_EL1,
-> if the operation races with CPU interface processing triggered by the
-> arrival of a higher-priority interrupt, an update to a pending
-> interrupt, or a transition of the PE to the Sleep state. When the
-> erratum occurs, the SGI is lost and the system register write does not
-> complete, causing the issuing core to hang.
-> 
-> Guest accesses to these registers are not affected by this erratum, as
-> they are trapped to EL2 and handled without issuing the affected system
-> register write.
-> 
-> Work around the erratum by writing 1 to the bit corresponding to the
-> target SGI INTID in GICR_ISPENDR0 of each target PE's GIC Redistributor,
-> instead of writing to the affected system registers.
-> 
-> Accessing a target PE's GICR_ISPENDR0 requires its Redistributor base to
-> have been discovered. Affected platforms conform to SBBR, which requires
-> PSCI for secondary CPU boot. They therefore do not use the ACPI Parking
-> protocol, which sends an IPI before the secondary CPU has initialized
-> its Redistributor. With PSCI, a secondary CPU discovers its
-> Redistributor before becoming an IPI target.
-> 
-> Signed-off-by: Kohei Enju <enju.kohei@fujitsu.com>
+> Acked-by: Mark Rutland <mark.rutland@arm.com>
 > Signed-off-by: Tomohiro Misono <misono.tomohiro@fujitsu.com>
 > ---
-> Changes in v4:
-> - Fix unused variable 'gic_fujitsu_030003_erratum' warning.
+>  arch/arm64/include/asm/cputype.h | 2 ++
+>  1 file changed, 2 insertions(+)
 > 
-> Changes in v3:
-> - Remove the unnecessary DSB after writes to GICR_ISPENDR0.
-> - Fix build issue when CONFIG_ARM=y.
-> - Add an SoB of Tomohiro.
-> 
-> Changes in v2:
-> - Clarify the erratum description and document that virtual accesses are
->   unaffected.
-> - Remove the gic_send_sgi_via_rdist() helper.
-> - Remove the write-count rationale.
-> - Use the CPU MIDR instead of the SoC ID for filtering.
-> ---
->  Documentation/arch/arm64/silicon-errata.rst |  2 ++
->  drivers/irqchip/irq-gic-v3.c                | 35 +++++++++++++++++++++++++++++
->  2 files changed, 37 insertions(+)
-> 
-> diff --git a/Documentation/arch/arm64/silicon-errata.rst b/Documentation/arch/arm64/silicon-errata.rst
-> index 01db1b906ba4..e6bbc54208b1 100644
-> --- a/Documentation/arch/arm64/silicon-errata.rst
-> +++ b/Documentation/arch/arm64/silicon-errata.rst
-> @@ -403,6 +403,8 @@ stable kernels.
->  +----------------+-----------------+-----------------+-----------------------------+
->  | Fujitsu        | MONAKA          | E#030002        | FUJITSU_ERRATUM_030002      |
->  +----------------+-----------------+-----------------+-----------------------------+
-> +| Fujitsu        | MONAKA GICv3/v4 | E#030003        | N/A                         |
-> ++----------------+-----------------+-----------------+-----------------------------+
->  +----------------+-----------------+-----------------+-----------------------------+
->  | ASR            | ASR8601         | #8601001        | N/A                         |
->  +----------------+-----------------+-----------------+-----------------------------+
-> diff --git a/drivers/irqchip/irq-gic-v3.c b/drivers/irqchip/irq-gic-v3.c
-> index 94873646d46f..c28447966158 100644
-> --- a/drivers/irqchip/irq-gic-v3.c
-> +++ b/drivers/irqchip/irq-gic-v3.c
-> @@ -80,6 +80,8 @@ static DEFINE_STATIC_KEY_FALSE(gic_nvidia_t241_erratum);
+> diff --git a/arch/arm64/include/asm/cputype.h b/arch/arm64/include/asm/cputype.h
+> index 6002d1d5f55f..fff0f460f43f 100644
+> --- a/arch/arm64/include/asm/cputype.h
+> +++ b/arch/arm64/include/asm/cputype.h
+> @@ -139,6 +139,7 @@
+>  #define NVIDIA_CPU_PART_RIGEL		0x011
 >  
->  static DEFINE_STATIC_KEY_FALSE(gic_arm64_2941627_erratum);
+>  #define FUJITSU_CPU_PART_A64FX		0x001
+> +#define FUJITSU_CPU_PART_MONAKA		0x003
 >  
-> +static __maybe_unused DEFINE_STATIC_KEY_FALSE(gic_fujitsu_030003_erratum);
-> +
->  static struct gic_chip_data gic_data __read_mostly;
->  static DEFINE_STATIC_KEY_TRUE(supports_deactivate_key);
->  
-> @@ -240,6 +242,9 @@ static DEFINE_PER_CPU(bool, has_rss);
->  #define gic_data_rdist()		(this_cpu_ptr(gic_data.rdists.rdist))
->  #define gic_data_rdist_rd_base()	(gic_data_rdist()->rd_base)
->  #define gic_data_rdist_sgi_base()	(gic_data_rdist_rd_base() + SZ_64K)
-> +#define gic_data_rdist_cpu(cpu)		(per_cpu_ptr(gic_data.rdists.rdist, cpu))
-> +#define gic_data_rdist_rd_base_cpu(cpu)	(gic_data_rdist_cpu(cpu)->rd_base)
-> +#define gic_data_rdist_sgi_base_cpu(cpu)	(gic_data_rdist_rd_base_cpu(cpu) + SZ_64K)
+>  #define HISI_CPU_PART_TSV110		0xD01
+>  #define HISI_CPU_PART_HIP09			0xD02
+> @@ -237,6 +238,7 @@
+>  #define MIDR_NVIDIA_OLYMPUS MIDR_CPU_MODEL(ARM_CPU_IMP_NVIDIA, NVIDIA_CPU_PART_OLYMPUS)
+>  #define MIDR_NVIDIA_RIGEL MIDR_CPU_MODEL(ARM_CPU_IMP_NVIDIA, NVIDIA_CPU_PART_RIGEL)
+>  #define MIDR_FUJITSU_A64FX MIDR_CPU_MODEL(ARM_CPU_IMP_FUJITSU, FUJITSU_CPU_PART_A64FX)
+> +#define MIDR_FUJITSU_MONAKA MIDR_CPU_MODEL(ARM_CPU_IMP_FUJITSU, FUJITSU_CPU_PART_MONAKA)
+>  #define MIDR_HISI_TSV110 MIDR_CPU_MODEL(ARM_CPU_IMP_HISI, HISI_CPU_PART_TSV110)
+>  #define MIDR_HISI_HIP09 MIDR_CPU_MODEL(ARM_CPU_IMP_HISI, HISI_CPU_PART_HIP09)
+>  #define MIDR_HISI_HIP12 MIDR_CPU_MODEL(ARM_CPU_IMP_HISI, HISI_CPU_PART_HIP12)
 
-Nitpick: these macros can be better aligned if you write them as:
-
-#define gic_data_rdist()		(this_cpu_ptr(gic_data.rdists.rdist))
-#define gic_data_rdist_rd_base()	(gic_data_rdist()->rd_base)
-#define gic_data_rdist_sgi_base()	(gic_data_rdist_rd_base() + SZ_64K)
-
-#define gic_data_rdist_cpu(c)		(per_cpu_ptr(gic_data.rdists.rdist, c))
-#define gic_data_rdist_rd_base_cpu(c)	(gic_data_rdist_cpu(c)->rd_base)
-#define gic_data_rdist_sgi_base_cpu(c)	(gic_data_rdist_rd_base_cpu(c) + SZ_64K)
-
->  
->  /* Our default, arbitrary priority value. Linux only uses one anyway. */
->  #define DEFAULT_PMR_VALUE	0xf0
-> @@ -1388,6 +1393,16 @@ static void gic_ipi_send_mask(struct irq_data *d, const struct cpumask *mask)
->  	 */
->  	dsb(ishst);
->  
-> +	if (static_branch_unlikely(&gic_fujitsu_030003_erratum)) {
-> +		for_each_cpu(cpu, mask) {
-> +			void __iomem *base = gic_data_rdist_sgi_base_cpu(cpu);
-> +
-> +			writel_relaxed(BIT(d->hwirq), base + GICR_ISPENDR0);
-> +		}
-> +
-> +		return;
-> +	}
-> +
->  	for_each_cpu(cpu, mask) {
->  		u64 cluster_id = MPIDR_TO_SGI_CLUSTER_ID(gic_cpu_to_affinity(cpu));
->  		u16 tlist;
-> @@ -1874,6 +1889,18 @@ static bool gic_enable_quirk_rk3399(void *data)
->  	return false;
->  }
->  
-> +#ifdef CONFIG_ARM64
-> +static bool gic_enable_quirk_fujitsu_030003(void *data)
-> +{
-> +	if (read_cpuid_implementor() != ARM_CPU_IMP_FUJITSU ||
-> +	    read_cpuid_part_number() != FUJITSU_CPU_PART_MONAKA)
-> +		return false;
-> +
-> +	static_branch_enable(&gic_fujitsu_030003_erratum);
-> +	return true;
-> +}
-> +#endif
-> +
->  static bool rd_set_non_coherent(void *data)
->  {
->  	struct gic_chip_data *d = data;
-> @@ -1954,6 +1981,14 @@ static const struct gic_quirk gic_quirks[] = {
->  		.mask	= 0xff000fff,
->  		.init	= gic_enable_quirk_rk3399,
->  	},
-> +#ifdef CONFIG_ARM64
-> +	{
-> +		.desc	= "GICv3: FUJITSU-MONAKA Erratum E#030003",
-> +		.iidr	= 0x0403043b,
-> +		.mask	= 0xffffffff,
-> +		.init	= gic_enable_quirk_fujitsu_030003,
-> +	},
-> +#endif
->  	{
->  	}
->  };
-
-Otherwise this looks good,
-
-Reviewed-by: Zenghui Yu <zenghui.yu@linux.dev>
+Acked-by: Zenghui Yu <zenghui.yu@linux.dev>
 
 Thanks,
 Zenghui
