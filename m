@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798020970;
-	b=S/BJ5QqX0WVi9P9gaoMTh1nEQDHdSOMUPumbSR1mgErlHKpjjqXqbOCxczAvLLihjE/t
-	 QAXR0rHtjeEPGJ40NhL878jsMlT2JeYVROiUUvElnSY9dyNBrYjM4CMAV8nyf8Wz1a9Dh
-	 388y2wHzV1Wx7eBIpVKXihBtVq6qpBL0sPl/Ne8xNnacTNdYCT68lKwrSsBiOOAYCOCkT
-	 ICkD9hl+Yl/PeGyGvIYD9ZgJ7nG1My9QDPMhXsH2RlaN7muUcOI+DjPJrFe2U7KmxwhL3
-	 14uuG8Iyz6U9gdM09UhQN0aiGlQhjSiuoDt3KKzb4j/3o1ruzDxbpKmjGNIkb7zDluQ==
+	t=1798021117;
+	b=iq8UIHp4tozjzdtLd7C79OAlF9dqqhIrPJifneBdTSZoRtdfdXoQnBEZjP7U2zM9QUh+
+	 he15DPy+/4mD7VdPn6sG78Dl9f748prpoYOCAABAMRLKZ6G3MiLJxbLzyeqbnP0TrarhW
+	 w9yb3485phZVJQxt0Kbt4SY9yCehwY70Efl0T5hdhAncfKRxrgSKIT2WR0yJyv74tPNeZ
+	 CU0NWvr8JhenHrpyeRf9bMKVD9l5xamUdD+n75ol/1S8QuRAzeJOOpJViKhzqgYG0Y+Q+
+	 DJTo2NraDJJenoGALfx+qvRyZELi3i023JuKL63vtbWml30AVIyfEjOFmHqHJWKTt1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798020970;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798021117;
 	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
 	 References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=0XsB/UPfXH7cH0QCxqYAI5X0XJox5pQ/lBasemNDqas=;
-	b=PVoZnY6RjPCCngpRMHmvI4YKgR1HFduGCUpZCWkLwOjkCCMZ3Too3r+ORmSXgOYwZwfu
-	 1BCFnP3wp3SiaELm6MaTuqnpmE7kAzI5EIBhECPyjYk1rCbmR6OqqIyWuZW90o4zzXcO+
-	 JoNlYGHJwf6zsFwV6VTS3HS1b4SyhUedTo7Eaoj5K+wYjQ96bfJDVHeX1kgNRRVvX41IX
-	 zCskUOuyJmc7NsuJRJSoD79XfviSAz4rkmev/eDk1j5JDYy1JpYQuZwsy4xoIGlIVV7cZ
-	 nNQ75r2zhxY94h7T39GIQ1xj2t2glx+3/NFLnHdJG1nVDYxoLquLVuMv5nmMxTUrChw==
+	bh=d8EI993Za5rXkM/U8Buq8LeZRUTSpYXy1Y20J9JABFY=;
+	b=guYWVoliHasWl40oP1ccTvH/Zp3U75TjRUHlJP8FEEg/Ji8QtjLh/eUNEPPmjOeU0xwG
+	 UlMidkQ042QzaBdS2PRQx6uArr40DykkWtT8HzSOqBMowVRJqbEfKea68CZ2YNx3HEggn
+	 HM8u51k124pYWRiPaci14GfIkANmtrO8gIl+o+qwlcOxqsguVG0CEDVQQP3wSnMCIJcN7
+	 YO1RjFjJFo7igp9X6q60LCa/MywdkKy2+smhtPpva6CsWDeYvRPvvLY6LuX5RNDeLvFbG
+	 kBlBCVn1LQYPCxkr0enoHGcD1+X5Hbg4tqecPwgUTeKw/tf6E99O3XI6qztH8BZ6m8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lOCA77Vs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V768TZZa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3755606A31A;
-	Wed, 23 Dec 2026 10:16:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B457606A31A;
+	Wed, 23 Dec 2026 10:18:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lOCA77Vs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 179DF1F000D9;
-	Wed, 23 Dec 2026 10:15:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V768TZZa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D06521F000D9;
+	Wed, 23 Dec 2026 10:18:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798020969;
-	bh=0XsB/UPfXH7cH0QCxqYAI5X0XJox5pQ/lBasemNDqas=;
+	s=k20260515; t=1798021117;
+	bh=d8EI993Za5rXkM/U8Buq8LeZRUTSpYXy1Y20J9JABFY=;
 	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=lOCA77Vs8CsNZx9ZHq1JD82rUKiEf5cnPZOuWe9w1etVDVWA6MReGtcWBtYUve5Wd
-	 RnwEa8DByt4znQk2Yg3siW/nOdAwv6FNYwBQ2mjAXxYlOZubS6yxCykGJuwRD0nTcV
-	 sBMWShV8R/OpJ7LWn7GbimzNzUzM+W7Smk0xS0FGd4RR5D9H+GuWFXzV2wZAH/X5UA
-	 7G/ZhvHDUi0DwFStakJKFKh/He1T7HFnbXZ/cL6fgK2m9CDe8IAQU6FvVZelOsjYQz
-	 DjP6QQsG2YQLTcYGApMOrDGYlP6MxKw9HTujLAU2LwXmIcxddOEueiV1lWcK4aeL5l
-	 r0eThy9KjkeFQ==
+	b=V768TZZavxgoJnvt+jye/oRD8QoNWohY2ezOFtdAxGFbn9SqyBQ5wp95YIRJQzlkM
+	 JPGYJQWwg9SD2AYMkpoNYGk8SmnyuyYqpeFXUKcjPRZSv/Rmx2HkaymU4BK+nYj3xY
+	 uc7Z82qJAiu/iSyGAWB3G/rg1/4FcA8i5sn15Nyrb8I30tRWVxtUPzy/3esbzzmCMA
+	 1Bev9ZdLnQVH7B3xxBvUdUlqIYPOmD+pMw3+9g4+ksf0ClWN4OvGPU+LO7Z4H48Bdv
+	 +4QwRe/XFEvDvDIdJDpbbo5PJEqrhMlsKHHr+dPxNh8nJA/rmEQUBVGu7V8nKHJ2jE
+	 pD5R208UKiYXw==
 X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
 From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
 To: sashiko-reviews@lists.linux.dev
@@ -77,14 +77,14 @@ Cc: Andrew Morton <akpm@linux-foundation.org>,
 	dri-devel@lists.freedesktop.org, linux-mm@kvack.org,
 	kvmarm@lists.linux.dev, Oliver Upton <oupton@kernel.org>,
 	media-ci@linuxtv.org
-Subject: Re: [PATCH v12 14/37] drivers: hv: Allocate shared VMBus chunks
- with alloc_cc_shared_node
-In-Reply-To: <sashiko-outbox-274540@kernel.org>
+Subject: Re: [PATCH v12 21/37] dma-contiguous: Prepare allocation and free
+ interfaces for shared memory
+In-Reply-To: <sashiko-outbox-274547@kernel.org>
 References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
- <20261216053807.127524-15-aneesh.kumar@kernel.org>
- <sashiko-outbox-274540@kernel.org>
-Date: Wed, 23 Dec 2026 15:45:55 +0530
-Message-ID: <yq5a33rol2uc.fsf@kernel.org>
+ <20261216053807.127524-22-aneesh.kumar@kernel.org>
+ <sashiko-outbox-274547@kernel.org>
+Date: Wed, 23 Dec 2026 15:48:22 +0530
+Message-ID: <yq5azetwjo5t.fsf@kernel.org>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -98,69 +98,41 @@ Content-Type: text/plain
 
 sashiko-bot@kernel.org writes:
 
- [ ... 80 lines skipped ... ] 
+ [ ... 15 lines skipped ... ] 
 
 >
->> +		page = virt_to_page(chunk);
->>  		chunks[chunk_cnt++] = page;
->>  
->>  		for (i = 0; i < (1U << order); i++)
+>> diff --git a/kernel/dma/contiguous.c b/kernel/dma/contiguous.c
+>> index 90937dc7c627d..70fb55392e65b 100644
+>> --- a/kernel/dma/contiguous.c
+>> +++ b/kernel/dma/contiguous.c
+>> @@ -366,7 +367,7 @@ int __init dma_contiguous_reserve_area(phys_addr_t size, phys_addr_t base,
+>>   * function.
+>>   */
+>>  struct page *dma_alloc_from_contiguous(struct device *dev, size_t count,
+>> -				       unsigned int align, bool no_warn)
+>> +		unsigned int align, unsigned long attrs, bool no_warn)
+>>  {
+>>  	if (align > CONFIG_CMA_ALIGNMENT)
+>>  		align = CONFIG_CMA_ALIGNMENT;
 >
-> [Severity: Medium]
-> Does vmbus_alloc_buffer() handle cc_shared_granule_size() larger than
-> PAGE_SIZE properly?
+> [Severity: Low]
+> As reported by Jason Gunthorpe on v11 [1], does dma_alloc_from_contiguous()
+> need the new attrs parameter at all?
 >
-> alloc_cc_shared_node() rounds len up to cc_shared_granule_size(), so its
-> minimum order is granule_order = get_order(cc_shared_granule_size()).  If
-> fragmentation drops order to 0, __GFP_NORETRY | __GFP_NOWARN is cleared on
-> a multi-page granule and order stays latched at 0 for all remaining pages.
+> Later in this series, atomic pools in kernel/dma/pool.c move to
+> dma_alloc_contiguous(), leaving no callers that pass a non-zero attrs to
+> dma_alloc_from_contiguous().  The remaining call sites in
+> arch/arm/mm/dma-mapping.c and kernel/kexec_file.c just pass 0.
 >
-> Each remaining page then allocates, zeroes, and transitions a full granule
-> just to map one page (16x memory and transition amplification on a 64 KiB
-> granule for a netvsc receive buffer), and the inflated chunk_cnt multiplies
-> free_cc_shared() transitions on teardown as well.
+> The follow-up patch also only enforces alignment and count for
+> __DMA_ATTR_ALLOC_CC_SHARED here without converting pages to shared memory,
+> and dma_release_from_contiguous() does not take attrs or convert them back.
+> This contradicts the commit message and diverges from dma_alloc_contiguous().
 >
-> Even without fragmentation, non-granule-aligned tails like the 255-page
-> netvsc transmit buffer split across every set bit in remaining and allocate
-> a separate granule for each piece.  During fallback, decrementing order from
-> granule_order - 1 to 1 also repeats the same rounded-up allocation.
->
-> Flooring the minimum order at granule_order (dropping __GFP_NORETRY |
-> __GFP_NOWARN there) and consuming min(remaining,
-> cc_shared_alloc_size(chunk) >> PAGE_SHIFT) pages per chunk would fix this.
+> Dropping attrs from dma_alloc_from_contiguous() avoids the unused parameter,
+> the API inconsistency, and the churn in unrelated callers.
 >
 
-How about the change below? It uses the actual allocation size without
-requiring VMBus to know the CoCo sharing granule. The allocator sets
-__GFP_COMP internally, so page_size() reports the full chunk capacity.
+I will drop the attrs argument in the next revision.
 
-I have also updated alloc_cc_shared_node() to return ERR_PTR(ret) on
-transition failure, while retaining NULL for allocation failure. The
-loop now aborts on IS_ERR(chunk) instead of falling back to a smaller
-order after a transition failure.
-
-
-modified    drivers/hv/channel.c
-@@ -696,6 +696,7 @@ void *vmbus_alloc_buffer(struct vmbus_channel *channel,
- 		goto err;
- 
- 	while (remaining) {
-+		unsigned long nr_chunk_pages;
- 		struct page *page;
- 		void *chunk;
- 		gfp_t gfp;
-@@ -725,10 +726,11 @@ void *vmbus_alloc_buffer(struct vmbus_channel *channel,
- 		page = virt_to_page(chunk);
- 		chunks[chunk_cnt++] = page;
- 
--		for (i = 0; i < (1U << order); i++)
-+		nr_chunk_pages = min(remaining, page_size(page) >> PAGE_SHIFT);
-+		for (i = 0; i < nr_chunk_pages; i++)
- 			pages[page_idx++] = page + i;
- 
--		remaining -= 1U << order;
-+		remaining -= nr_chunk_pages;
- 	}
- 
- 	addr = vmap(pages, nr_pages, VM_MAP, pgprot_decrypted(PAGE_KERNEL));
-
+-aneesh
