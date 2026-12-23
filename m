@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797997944;
-	b=cgOAdjsANVoRyAjOUASzmJFGBuvmm6MaSSr6F697c0OMQOWKDpIG+QH7ujARYdtjUclZ
-	 vda7Qk/I1CD0M4gY4vb6qzlNiwrplddPmr7sjLJu2r+feXHQxcbQW2EVwg7B6X0OFzqMZ
-	 3pwXFKM4xdenrnK0b0NR+YSF8O/t/1fpCv+Pe+twYktjqSg48wpit+HUFuUrzsO8cMFOZ
-	 gzhvah2f0RasoRyG8hiQL/EufsV6/lCtNP0dogPQGwQAuUMJSE84NeiUsB3EQ/WPLa3Rf
-	 aNOI9+gpdodGFFdYRjIcL8qEKWgbBBlxFPEy1xEI7Grcgq1kRGqBILO5TRvEmZ+Mlpg==
+	t=1797997964;
+	b=gXJHubmqv0LHFgJvYcKlxeepJFefU6ATs+y93plhyHulrYsio/ej8bd6lOXcqjvUulwH
+	 mn9EQ0rck2M68pfUvE0wjLBQ+Su0tzxS057I/NHjY7aXcm62saXD+PSQOUFikgLlbfMJ+
+	 RQyLJhNtjD8uubDZjpVfjO2IVHWljvH38G6f/5Z0IpZRMdi8oyLLrIHdUe9Dnq3J5NTbw
+	 YZCXi6BDKHXuwH096Kdmsbe7O4ai8tDYrKpbITFPDStMF/+xuq/6QNalvhYeHGJvE3p9e
+	 QZPcJh/gqAUJNscThj1YcPr0r+rBYFZfEy+kVzAONnlpC1xOht0kA122Bz+qXzuy2lg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797997944;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797997964;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=MCf5AhkZP7EpKEY0Jt15O5z5JR/Z0FdR53BKQfReeZQ=;
-	b=CSW1NZKukwXe5wSbHIDRxnIEWGRqIwm0VhJAcqRH4kCvXM1/oCeHNip+YiTM0EuJJ75D
-	 hSsT9dR6k0R9657QeDC/Tj4HoQHK2KaBaQgd4i76VHLMseihfeIuEAfh6JMF9UFm/grDn
-	 DQaQXYTPOHMvf5vkv5uC0r1ZuK+BmQwrMjg4/c4i14+bfMRx1OelnElRvtvgxct7btatZ
-	 cV7+EHkIWCAwwPOQ4W6F78jrRNsSSb497WNx8V7yZZVOr8TUH4HYOCB81h24wRZO2JZR4
-	 jaA6Z7xBBQdt3rLL7bHqMetNFeZld7vFSdG8YtJ+5tVOgjryaMO6yGm5uRknTbSp7EQ==
+	bh=pZ61e//5DkubFw4ibHkanLz9fcUvYhpLGUR3Q8iNB84=;
+	b=R6kkWIkZQ+trqBUlrSM5wnQB8H4DUCC9pbiPOmY09SToI4ZmgGDtvU8dNmJRIF3DyB/Z
+	 BQLixNw9k+8Jgjxak2TDYHNqZT5mDsrOSwtCcLkZ1TNr7TH9MoXEDeYz+E26i/Pu7lh9U
+	 Ui1Tt6j76OEKovYDytUzP//8BCdxg7QD3tR+yF2HrwQNmB+SlVUefbAHOgYEqZCbDvi+A
+	 I5saG+k0Mf4tM12xaddzfdn/IWdNYtpWPEoho3GMftVmIDXmK4m4EJu1NasWfVtS9Urjk
+	 V3YPR8cKYQHupE3SNvhjXFaALILzPTJhR9PX4aUZ7IJpwJbYeFkWcQzKjpKnWtfPaUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DOfO0svs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fj4WFueg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA169606A33B;
-	Wed, 23 Dec 2026 03:52:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9016B606A31A;
+	Wed, 23 Dec 2026 03:52:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DOfO0svs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 49ECD1F000D9;
-	Wed, 23 Dec 2026 03:52:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fj4WFueg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F358E1F000D9;
+	Wed, 23 Dec 2026 03:52:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797997943;
-	bh=MCf5AhkZP7EpKEY0Jt15O5z5JR/Z0FdR53BKQfReeZQ=;
+	s=k20260515; t=1797997964;
+	bh=pZ61e//5DkubFw4ibHkanLz9fcUvYhpLGUR3Q8iNB84=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=DOfO0svsUYwO9O33mNwcdp/7kLf1DoQaqOghiamUMlVlURoSvljD5LMGC/F7CCvAz
-	 dYCUoQhsW0zb1zynud3X1coouR1NDt/FrQMMeALIpHryu5eq9uDdnW1hKo2kOCVXmJ
-	 LWVax8hbfVVZDh5Z3VXytm7QijX7VtvGQ/iGe8h7pAnvW5lCQtYHqYqIDJMupTU0rD
-	 7mUYAQnjNhZeyT581ItiyfLae8cXA37mn3vDJ0LGdWi8miwUkXPnMTzWTT+7l3YvBD
-	 8950tJHyGuuuvHXNXazYdNCBHL9cDIupcOPahGfO9BmNVgXiI+3QAtam4QSch0KfG+
-	 z0xYBO3NhB6Ww==
-Message-ID: <sashiko-outbox-285408@kernel.org>
+	b=Fj4WFueg2DadnpLESAOYGZFWq7Qu9D47Z7x5DhRk9L6lmoUJSS+uzV+Gb5oZtfC3w
+	 fouNYTxjY21nqOyAKDsqK7zOtfmZPvKhxQRNkcsnBkfoJNa1PgHSygxa1r55o9QFPW
+	 uzJV5D08zQcaEkWb0JlyCZcDBsT2EFwoW5w51RgVPoQmmEwGOZ/FGw3DztXDQhpxkm
+	 S15ioxVT7XYkzVQ/0sH5BtRhusy0UfIPsdfI3S4JkbGsmmwaZov8/rSEYdsPdWR7R1
+	 JeP3vD2XvBhehdFTlAxhN1E/+U+iwG7CWFgEhVbGemltalOBvxl8MObkAw5caloZg/
+	 i7v27RQu7kgSg==
+Message-ID: <sashiko-outbox-285409@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 14/86] KVM: arm64: pvm: Save and clear the host
- generic authentication key
+Subject: Re: [RFC PATCH 09/86] KVM: arm64: pvm: Keep guest DAIF masks in the
+ vCPU context
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Kunkun Jiang" <jiangkunkun@huawei.com>
 Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, "Oliver Upton" <oupton@kernel.org>, "Marc
  Zyngier" <maz@kernel.org>
-In-Reply-To: <20261223032939.2588-15-jiangkunkun@huawei.com>
+In-Reply-To: <20261223032939.2588-10-jiangkunkun@huawei.com>
 References: <20261223032939.2588-1-jiangkunkun@huawei.com>
- <20261223032939.2588-15-jiangkunkun@huawei.com>
+ <20261223032939.2588-10-jiangkunkun@huawei.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvmarm@lists.linux.dev
@@ -62,102 +62,61 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 03:52:22 +0000
+Date: Wed, 23 Dec 2026 03:52:43 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] KVM: arm64: pvm: switch APGAKey_EL1 at vCPU load/put instead
-  of entry/exit
-- [Medium] KVM: arm64: pvm: missing __always_inline or NOKPROBE_SYMBOL
-  on switch helpers
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] KVM: arm64: pvm_to_phys_pstate() leaves ALLINT and other SPSR
+  bits unmasked
 --
 
-commit f8b8cd66ebeb8086c2c4a5d4ff1aa1613172025a
+commit 3b6f2d812553a01731bbd53708d731f86d0860c0
 Author: Kunkun Jiang <jiangkunkun@huawei.com>
 
-KVM: arm64: pvm: Save and clear the host generic authentication key
+KVM: arm64: pvm: Keep guest DAIF masks in the vCPU context
 
-This commit caches per-CPU generic pointer authentication support during
-KVM context initialization in PVM mode, then saves and clears APGAKey_EL1
-before guest entry and restores it on normal and panic exits.
+This commit adds DAIF_MASK to PVM_PSTATE_VIRT_MASK so that guest DAIF
+bits remain in the vCPU context and are cleared in hardware SPSR_EL1
+before returning to EL0t.
 
-> diff --git a/arch/arm64/kvm/hyp/vhe/switch.c b/arch/arm64/kvm/hyp/vhe/swi=
-tch.c
-> index 23c128366abd7..c60c52eac314f 100644
-> --- a/arch/arm64/kvm/hyp/vhe/switch.c
-> +++ b/arch/arm64/kvm/hyp/vhe/switch.c
-
-[ ... ]
-
-> @@ -738,6 +739,13 @@ static void __sysreg_save_host_state_pvm(struct kvm_=
-cpu_context *ctxt)
-> =20
->  	ctxt_sys_reg(ctxt, SCTLR_EL1) =3D read_sysreg_el2(SYS_SCTLR);
->  	ctxt_sys_reg(ctxt, CPACR_EL1) =3D read_sysreg_el2(SYS_CPACR);
-> +
-> +	if (host_data_test_flag(PVM_GENERIC_AUTH)) {
-> +		__ptrauth_save_key(ctxt, APGA);
-> +		/* PVM exposes no PAuth state; never run PACGA with a host key. */
-> +		write_sysreg_s(0, SYS_APGAKEYLO_EL1);
-> +		write_sysreg_s(0, SYS_APGAKEYHI_EL1);
-> +	}
+> diff --git a/arch/arm64/include/asm/kvm_emulate.h b/arch/arm64/include/as=
+m/kvm_emulate.h
+> index 4d9b4924b516c..55cde989e3c0d 100644
+> --- a/arch/arm64/include/asm/kvm_emulate.h
+> +++ b/arch/arm64/include/asm/kvm_emulate.h
+> @@ -169,8 +169,12 @@ static __always_inline __u32 *vcpu_fpcr(struct kvm_v=
+cpu *vcpu)
+>  	return &vcpu->arch.ctxt.fp_regs.fpcr;
 >  }
-
-[Severity: Medium]
-Should APGAKey_EL1 be switched in kvm_vcpu_load_pvm() and
-kvm_vcpu_put_pvm() rather than on every entry and exit?
-
-In Linux arm64, APGAKey_EL1 is exclusively host-user state (stored in
-struct ptrauth_keys_user and installed by ptrauth_keys_install_user()).
-The EL1 host kernel does not use or modify it while a vCPU stays loaded,
-and a PVM guest running at EL0 cannot change it, so its value is invariant
-for the whole vCPU load just like TPIDR_EL0 and TPIDRRO_EL0.
-
-Saving, clearing, and restoring APGAKey_EL1 in
-__sysreg_save_host_state_pvm() and __sysreg_restore_host_state_pvm()
-performs six system register accesses on every __kvm_vcpu_run_vhe() loop
-iteration.  When an outer hypervisor traps APGAKey_EL1 (for example via
-HCR_EL2.APK=3D0 or HFGRTR_EL2/HFGWTR_EL2), that can cause up to six traps
-to the outer hypervisor on every inner VM exit.
-
-Moving the save and clear to kvm_vcpu_load_pvm() and the restore to
-kvm_vcpu_put_pvm() avoids that per-exit cost and also removes the need to
-restore this user-only key on the panic path.
-
 > =20
->  static void __sysreg_restore_host_state_pvm(struct kvm_cpu_context *ctxt)
-> @@ -746,6 +754,10 @@ static void __sysreg_restore_host_state_pvm(struct k=
-vm_cpu_context *ctxt)
->  		return;
+> -/* Keep the virtual mode in memory, never in the EL0 target. */
+> -#define PVM_PSTATE_VIRT_MASK	(PSR_MODE_MASK | PSR_MODE32_BIT)
+> +/*
+> + * Both guest modes run at EL0, where DAIF can mask exceptions targeted
+> + * at the host's EL1. Keep the virtual mode and DAIF in the vCPU context
+> + * and return to EL0t with DAIF cleared.
+> + */
+> +#define PVM_PSTATE_VIRT_MASK	(PSR_MODE_MASK | PSR_MODE32_BIT | DAIF_MASK)
 > =20
->  	write_sysreg_el2(ctxt_sys_reg(ctxt, CPACR_EL1), SYS_CPACR);
-> +	if (host_data_test_flag(PVM_GENERIC_AUTH)) {
-> +		write_sysreg_s(ctxt_sys_reg(ctxt, APGAKEYLO_EL1), SYS_APGAKEYLO_EL1);
-> +		write_sysreg_s(ctxt_sys_reg(ctxt, APGAKEYHI_EL1), SYS_APGAKEYHI_EL1);
-> +	}
->  }
+>  /* A branch can set BTYPE on the host even though PVM hides FEAT_BTI. */
+>  static __always_inline u64 pvm_sanitize_pstate(u64 pstate)
 
-[Severity: Medium]
-Can a kprobe on __sysreg_restore_host_state_pvm() or
-__sysreg_save_host_state_pvm() panic the host or fire inside an RCU
-extended quiescent state?
+[Severity: Low]
+On CPUs with FEAT_NMI, FEAT_EBEP/FEAT_SEBEP, FEAT_GCS, FEAT_PAuth_LR, or
+FEAT_UINJ, can loading hardware SPSR_EL1 with ALLINT or PM set on ERET to
+EL0t mask host EL1 interrupts or PMU exceptions, or can EXLOCK, PACM,
+UINJ, PAN, UAO, or RES0 bits cause unexpected exception behavior?
 
-arch/arm64/kvm/hyp/vhe/switch.c is compiled into normal .text rather than
-.hyp.text, so arch_populate_kprobe_blacklist() does not cover it.  With
-these additions, __sysreg_restore_host_state_pvm() in particular has two
-callers (__kvm_vcpu_run_vhe() and __hyp_call_panic()) and may be emitted
-out of line without __always_inline or NOKPROBE_SYMBOL().
+This rests on an architectural detail not confirmed in the kernel source.
+If so, KVM_SET_ONE_REG on regs.pstate lets userspace pass these bits into
+SPSR_EL1, since set_core_reg() only checks the mode bits and
+pvm_to_phys_pstate() only clears PVM_PSTATE_VIRT_MASK and PSR_BTYPE_MASK.
 
-Both helpers run inside noinstr kvm_arm_vcpu_enter_exit() while DAIF is
-masked and RCU is in an extended quiescent state, and
-__sysreg_restore_host_state_pvm() runs before the synchronizing isb()
-after __deactivate_traps() restores host vbar_el1.  A kprobe BRK taken
-there can vector through __pvm_hyp_vector into hyp_panic() or trigger an
-RCU violation.
-
-Marking both helpers static __always_inline or adding NOKPROBE_SYMBOL()
-would keep them out of kprobe reach.
+For comparison, valid_native_regs() in arch/arm64/kernel/ptrace.c strips
+SPSR_EL1_AARCH64_RES0_BITS (ALLINT, PAN, UAO, bits 63:32, and RES0
+ranges) before returning to EL0.  If any of these bits can affect host
+exception handling, consider clearing them in pvm_to_phys_pstate().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223032939.2588=
--1-jiangkunkun@huawei.com?part=3D14
+-1-jiangkunkun@huawei.com?part=3D9
