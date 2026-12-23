@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.217
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.224
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797996670;
-	b=SZddeQ52siwQzgB3thRKtci4rrChrx9Fc1wLoDkdMVcyGrgSYEi4V3/1UkSK+H+TV/t0
-	 RY9mC7tDD5zlFG5DNXYQQi+NFqe/FF2THL9QaockpKvIOB37pdR4so5p7DfWUeQDfacEc
-	 qc00U9+DVL4d02yfqAk/ZvXlD1IC7g6ejGcLdSF2zyg9eD2GmibWLkXEHZaGeN7ax6Pg5
-	 sN48xS93yLk/GByGI+hWjRC9+SFr5T9m2jOkpn8S5GQrI/inpOcXRGS+sxU5LT+dt6yJ1
-	 z7t+Za2n7305Rpqew7F2MKZ9+BGkWU3V1J6vmxx0wC6dgznBo8ZU0JN0jWypAsCYemA==
+	t=1797996673;
+	b=45cJ+0UU/rW3RJifEJ8EgjcCmwmrBbLIpXZd2lnn7mI4pxPAr0yzlx6Lj+mfrWxTzp3k
+	 9E1QTNMxW41u1zLYaWSeG6+VFRqwUJ91DE4Ut5NRdBm9cvICJTkozIRO+1jCcfKYeDIns
+	 5uAlt93Qm7Kevp3ma5Q5xoOaCZYqAGVvRUAU4x/ujcAyHBTCk+xbQxdkpOktJCKfnkb3n
+	 vMYaopmB1b9djAvPG3aIkp2BS/2ssI6bHx69ggpEITbUNQAAg/pjsFcKWcDYHDwswpOcV
+	 IPbcSQhvIPVcXO58+drobG2vMMhZCJ8oxuAXYxO/Qw7soTwWLt79qqqDvqbhSzgBX4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797996670;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797996673;
 	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=s5NxGzoUCrDiEsQ6G3a6iPcFeIzz90cDK5TF0gbmw5k=;
-	b=tXhrUeNA/5Ig8UDmFazpm4mr5+jeDiK7TJUaeBjSd9NSzTjtCE7q+pDgkXBhKzp9Yp2X
-	 MRpRrZzz6VDDL5TkMaJdb5IQx7bYV66wsFAnBms2zo5KtDWo7fSvc3no3TtORquXdke4O
-	 UEEi6GtqjBWo5K2TsHcvBlDEKciWBq1S3dttUpqdA4gd6I//PCXLNKUJsvyRDxK2/IMG0
-	 Jaw9oJnLkU4tQDtSuRz6dozJ/OPgryPxTeXOt4pqV7bHrt/mTXRskd0h5JZ2ABaDpknGb
-	 oLQE7+crtkRz6pl1M6sf8/nXBMAhdSew4hjno9m9WPNtrVv6hr9PgMr1wWBmFTsKTmA==
+	bh=MRjUS7KlLb974qbg4kJwb09JLkD5cs1Hf6s2ftx0EnQ=;
+	b=jEXCWy5nQlQH8gvP41Zgg2HsMqrRf4Ut9deSsQ3vtkbrmTiddy7m6xNSKOdj3KmcppcM
+	 oYBWgfOlpK78+cPHPq4os8Aahi/f+ZJmen6zLD58jtSKncWg23lEuj2d3OpWwo7lMmAn9
+	 dNbfbu1O8wm2vz7TcxaQNTMkbE5mtzR8b9Dw4ER7W/RYraDJvO5ExT6WLYAXvDZFj7VTU
+	 1zMIusFdofx+XCxJNu4A8oEVmBP7wDrga6gdrPZU1uGXtqs1RtYdBEgfANmv0GAnMbMJa
+	 0AoljHpy/WCpUP4sKmrD/l9VzFK2BbtUdgsBpVoY8eXxESeSIb5lL082ak1DD4tAKaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=huawei.com;
 	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=UdSy9sC5;
-	arc=none smtp.remote-ip=113.46.200.217
-Received: from canpmsgout02.his.huawei.com (canpmsgout02.his.huawei.com [113.46.200.217])
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=EP7asr85;
+	arc=none smtp.remote-ip=113.46.200.224
+Received: from canpmsgout09.his.huawei.com (canpmsgout09.his.huawei.com [113.46.200.224])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D2ED606A31A
-	for <kvmarm@lists.linux.dev>; Wed, 23 Dec 2026 03:31:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D2ED606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E0E6606A33E
+	for <kvmarm@lists.linux.dev>; Wed, 23 Dec 2026 03:31:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E0E6606A33E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=UdSy9sC5
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=EP7asr85
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
 	c=relaxed/relaxed; q=dns/txt;
 	h=From;
-	bh=s5NxGzoUCrDiEsQ6G3a6iPcFeIzz90cDK5TF0gbmw5k=;
-	b=UdSy9sC5xknbtSRYMYHQLkrtYulpbFuqrqhLYuZkB33bax3BcxVjK3rBhDeMz9xiLvJ35360o
-	G4ntp/eco8+Y0LmgECfmPMDnqmfUIDyOxgXKWwrJ+llO1z9r1sj+0MpcKVWKiwuPghwwUU8r/gr
-	SUxXx2SDPR2iXZcwaKh2OVE=
-Received: from mail.maildlp.com (unknown [172.19.162.140])
-	by canpmsgout02.his.huawei.com (SkyGuard) with ESMTPS id 4jvHXl0m8czcZyX;
-	Wed, 23 Dec 2026 11:29:11 +0800 (CST)
+	bh=MRjUS7KlLb974qbg4kJwb09JLkD5cs1Hf6s2ftx0EnQ=;
+	b=EP7asr85/IH5FhJDyV7OkWiB1rF18LnD+BgOSLkEX+Pe6ImSAAhHSBoWT5RToELIiI8bt2zBw
+	7740IWWIp7bFtflnS3/aKOR3KqQf3magKMIYNZy3Dxabv58XIwRHM6byZsiUv8Z0vCq5FVC66ej
+	dt6I6aW8J5poYKWRtlFSylA=
+Received: from mail.maildlp.com (unknown [172.19.163.200])
+	by canpmsgout09.his.huawei.com (SkyGuard) with ESMTPS id 4jvHY25rbQz1cyTN;
+	Wed, 23 Dec 2026 11:29:26 +0800 (CST)
 Received: from whupemk300006.china.huawei.com (unknown [7.152.184.9])
-	by mail.maildlp.com (Postfix) with ESMTPS id CA80F202E6;
-	Wed, 23 Dec 2026 11:31:07 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTPS id BCA904056A;
+	Wed, 23 Dec 2026 11:31:09 +0800 (CST)
 Received: from DESKTOP-6NKE0BC.china.huawei.com (10.174.177.36) by
  whupemk300006.china.huawei.com (7.152.184.9) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Wed, 23 Dec 2026 11:31:05 +0800
+ 15.2.2562.56; Wed, 23 Dec 2026 11:31:07 +0800
 From: Kunkun Jiang <jiangkunkun@huawei.com>
 To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, Fuad
  Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, Steffen Eiden
@@ -62,9 +62,9 @@ CC: <kvmarm@lists.linux.dev>, <linux-arm-kernel@lists.infradead.org>,
 	<liangjiechao@huawei.com>, <huyuyi1@huawei.com>, <lutong14@huawei.com>,
 	<yangqinxiong@huawei.com>, <wanghaibin.wang@huawei.com>,
 	<wangyanan55@huawei.com>, Kunkun Jiang <jiangkunkun@huawei.com>
-Subject: [RFC PATCH 29/86] KVM: arm64: pvm: Emulate cache discovery and maintenance operations
-Date: Wed, 23 Dec 2026 11:28:37 +0800
-Message-ID: <20261223032939.2588-30-jiangkunkun@huawei.com>
+Subject: [RFC PATCH 30/86] KVM: arm64: pvm: Emulate thread and context ID registers
+Date: Wed, 23 Dec 2026 11:28:38 +0800
+Message-ID: <20261223032939.2588-31-jiangkunkun@huawei.com>
 X-Mailer: git-send-email 2.50.1.windows.1
 In-Reply-To: <20261223032939.2588-1-jiangkunkun@huawei.com>
 References: <20261223032939.2588-1-jiangkunkun@huawei.com>
@@ -82,108 +82,68 @@ Content-Type: text/plain
 X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
  whupemk300006.china.huawei.com (7.152.184.9)
 
-From: Xiaodong Xie <xiexiaodong16@huawei.com>
+At physical EL0, a write to TPIDRRO_EL0 is undefined (DDI0487M.c
+D24.2.207). Emulate writes from guest EL1 by updating the live
+register, which KVM saves and restores with the vCPU user state.
+Keep it read-only for guest EL0.
 
-The cache selected with CSSELR_EL1 determines what the guest reads
-from CCSIDR_EL1. Reuse KVM's accessors for both registers and
-CLIDR_EL1 so they describe the same cache topology.
+Use the vCPU context for CONTEXTIDR_EL1 and TPIDR_EL1.
 
-DC CISW, CSW and ISW select a physical cache line by set and way
-(DDI0487M.c C5.3.20, C5.3.24 and C5.3.36). The guest shares the host
-caches and hardware SCTLR_EL1.C stays set even when the guest disables
-caching. There is no guest-owned cache to clean or invalidate on a guest
-power transition. Retire these instructions without cache maintenance.
-
-Handle IC IALLU and IALLUIS by invalidating the shared instruction cache
-to the point of unification (DDI0487M.c C5.3.39 and C5.3.40).
-
-Signed-off-by: Xiaodong Xie <xiexiaodong16@huawei.com>
-Co-developed-by: Kunkun Jiang <jiangkunkun@huawei.com>
 Signed-off-by: Kunkun Jiang <jiangkunkun@huawei.com>
 ---
- arch/arm64/kvm/sys_regs.c | 39 ++++++++++++++++++++++++++++++++-------
- 1 file changed, 32 insertions(+), 7 deletions(-)
+ arch/arm64/kvm/sys_regs.c | 28 +++++++++++++++++++++++++---
+ 1 file changed, 25 insertions(+), 3 deletions(-)
 
 diff --git a/arch/arm64/kvm/sys_regs.c b/arch/arm64/kvm/sys_regs.c
-index f9a4d224e464..95449ebdebab 100644
+index 95449ebdebab..7d87f00f59fa 100644
 --- a/arch/arm64/kvm/sys_regs.c
 +++ b/arch/arm64/kvm/sys_regs.c
-@@ -583,6 +583,18 @@ static bool pvm_access_vbar(struct kvm_vcpu *vcpu,
+@@ -3335,6 +3335,25 @@ static bool access_sp_el0(struct kvm_vcpu *vcpu,
  	return true;
  }
  
-+/* PVM guest kernel IC IALLU and IALLUIS, on the shared instruction cache */
-+static bool pvm_access_ic_iallu(struct kvm_vcpu *vcpu,
-+				struct sys_reg_params *p,
-+				const struct sys_reg_desc *r)
++static bool access_tpidrro(struct kvm_vcpu *vcpu,
++			   struct sys_reg_params *p,
++			   const struct sys_reg_desc *r)
 +{
-+	if (!p->is_write)
-+		return read_from_write_only(vcpu, p, r);
++	if (p->is_write) {
++		/* TPIDRRO_EL0 is read-only at EL0. */
++		if (pvm_vcpu_in_user_ctxt(vcpu)) {
++			kvm_inject_undefined(vcpu);
++			return false;
++		}
 +
-+	icache_inval_all_pou();
++		write_sysreg_s(p->regval, SYS_TPIDRRO_EL0);
++	} else {
++		p->regval = read_sysreg_s(SYS_TPIDRRO_EL0);
++	}
++
 +	return true;
 +}
 +
  /*
-  * See note at ARMv7 ARM B1.14.4 (TL;DR: S/W ops are not easily virtualized).
-  */
-@@ -599,8 +611,11 @@ static bool access_dcsw(struct kvm_vcpu *vcpu,
- 	 * be done by firmware, knowing that there is only a single
- 	 * CPU left in the system, and certainly not from non-secure
- 	 * software).
-+	 *
-+	 * PVM keeps the physical caches enabled across guest cache
-+	 * state changes. Retire Set/Way without maintaining the cache.
- 	 */
--	if (!cpus_have_final_cap(ARM64_HAS_STAGE2_FWB))
-+	if (!cpus_have_final_cap(ARM64_HAS_STAGE2_FWB) && !is_pvm_mode())
- 		kvm_set_way_flush(vcpu);
+  * For historical (ahem ABI) reasons, KVM treated MIDR_EL1, REVIDR_EL1, and
+  * AIDR_EL1 as "invariant" registers, meaning userspace cannot change them.
+@@ -3797,8 +3816,10 @@ static const struct sys_reg_desc sys_reg_descs[] = {
+ 	{ SYS_DESC(SYS_ICC_IGRPEN0_EL1), undef_access },
+ 	{ SYS_DESC(SYS_ICC_IGRPEN1_EL1), undef_access },
  
- 	return true;
-@@ -3791,11 +3806,14 @@ static const struct sys_reg_desc sys_reg_descs[] = {
+-	{ SYS_DESC(SYS_CONTEXTIDR_EL1), access_vm_reg, reset_val, CONTEXTIDR_EL1, 0 },
+-	{ SYS_DESC(SYS_TPIDR_EL1), NULL, reset_unknown, TPIDR_EL1 },
++	{ SYS_DESC(SYS_CONTEXTIDR_EL1), access_vm_reg, reset_val, CONTEXTIDR_EL1, 0,
++	  .pvm_access = access_rw },
++	{ SYS_DESC(SYS_TPIDR_EL1), NULL, reset_unknown, TPIDR_EL1,
++	  .pvm_access = access_rw },
  
- 	{ SYS_DESC(SYS_CNTKCTL_EL1), NULL, reset_val, CNTKCTL_EL1, 0},
+ 	{ SYS_DESC(SYS_ACCDATA_EL1), undef_access },
  
--	{ SYS_DESC(SYS_CCSIDR_EL1), access_ccsidr },
-+	{ SYS_DESC(SYS_CCSIDR_EL1), access_ccsidr,
-+	  .pvm_access = access_ccsidr },
- 	{ SYS_DESC(SYS_CLIDR_EL1), access_clidr, reset_clidr, CLIDR_EL1,
--	  .set_user = set_clidr, .val = ~CLIDR_EL1_RES0 },
-+	  .set_user = set_clidr, .val = ~CLIDR_EL1_RES0,
-+	  .pvm_access = access_clidr },
- 	IMPLEMENTATION_ID(AIDR_EL1, GENMASK_ULL(63, 0)),
--	{ SYS_DESC(SYS_CSSELR_EL1), access_csselr, reset_unknown, CSSELR_EL1 },
-+	{ SYS_DESC(SYS_CSSELR_EL1), access_csselr, reset_unknown, CSSELR_EL1,
-+	  .pvm_access = access_csselr },
- 	ID_FILTERED(CTR_EL0, ctr_el0,
- 		    CTR_EL0_DIC_MASK |
- 		    CTR_EL0_IDC_MASK |
-@@ -4495,7 +4513,12 @@ static struct sys_reg_desc sys_insn_descs[] = {
- 	  .pvm_access = access_spsel },
- 	{ SYS_DESC(SYS_SPSel_EL1), undef_access,
- 	  .pvm_access = access_spsel },
--	{ SYS_DESC(SYS_DC_ISW), access_dcsw },
-+	{ SYS_DESC(SYS_IC_IALLUIS), undef_access,
-+	  .pvm_access = pvm_access_ic_iallu },
-+	{ SYS_DESC(SYS_IC_IALLU), undef_access,
-+	  .pvm_access = pvm_access_ic_iallu },
-+	{ SYS_DESC(SYS_DC_ISW), access_dcsw,
-+	  .pvm_access = access_dcsw },
- 	{ SYS_DESC(SYS_DC_IGSW), access_dcgsw },
- 	{ SYS_DESC(SYS_DC_IGDSW), access_dcgsw },
+@@ -3868,7 +3889,8 @@ static const struct sys_reg_desc sys_reg_descs[] = {
+ 	{ SYS_DESC(SYS_POR_EL0), NULL, reset_unknown, POR_EL0,
+ 	  .visibility = s1poe_visibility },
+ 	{ SYS_DESC(SYS_TPIDR_EL0), NULL, reset_unknown, TPIDR_EL0 },
+-	{ SYS_DESC(SYS_TPIDRRO_EL0), NULL, reset_unknown, TPIDRRO_EL0 },
++	{ SYS_DESC(SYS_TPIDRRO_EL0), NULL, reset_unknown, TPIDRRO_EL0,
++	  .pvm_access = access_tpidrro },
+ 	{ SYS_DESC(SYS_TPIDR2_EL0), undef_access },
  
-@@ -4507,10 +4530,12 @@ static struct sys_reg_desc sys_insn_descs[] = {
- 	SYS_INSN(AT_S1E1WP, handle_at_s1e01),
- 	SYS_INSN(AT_S1E1A, handle_at_s1e01),
- 
--	{ SYS_DESC(SYS_DC_CSW), access_dcsw },
-+	{ SYS_DESC(SYS_DC_CSW), access_dcsw,
-+	  .pvm_access = access_dcsw },
- 	{ SYS_DESC(SYS_DC_CGSW), access_dcgsw },
- 	{ SYS_DESC(SYS_DC_CGDSW), access_dcgsw },
--	{ SYS_DESC(SYS_DC_CISW), access_dcsw },
-+	{ SYS_DESC(SYS_DC_CISW), access_dcsw,
-+	  .pvm_access = access_dcsw },
- 	{ SYS_DESC(SYS_DC_CIGSW), access_dcgsw },
- 	{ SYS_DESC(SYS_DC_CIGDSW), access_dcgsw },
- 
+ 	{ SYS_DESC(SYS_SCXTNUM_EL0), undef_access },
