@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798001537;
-	b=dPpBmJ5jOUXu4iUk9Yw0BUYdFQ2Xq/erCegRz5LimhnqlhJpUxeeIBsMId6q35By6feD
-	 3NggiXs8hmnNEoak3G7/2YWBdzpwK1l9fOzxXz4FHj0d5o9dFdCM0wIGrQiwDKClKKUWb
-	 6/c1TSBtHGTTUGHOJRdZ/DgF3lwTW4YjjOke1Zd2Mes/vIhJ3Ty64h93UOYHbD0H5q2oT
-	 5SVErIUApOqaRbEYtPgF5AQBtdcOLVN2ZY2CnMhE6amffpSPBIaQtqInJM+pdBjshjZB8
-	 sPx12IhtzKwOj0Yi4BS3PEg2QQtk/S37bxG2mXLuKlhJHrdjlHPc+3LNSCNc4K0KnVw==
+	t=1798001543;
+	b=OdBZU090lkNEltt5cnpHAHDoglfYAhew3mZ3eHpnSH+gQb3+K3R0Xd0900YIY1eLC9rW
+	 GFAkC3WbBSpYpju1qwyJY++zg8PjjB6B/16XsKAzwsZieZs4AUejyFn/QCz9xLZ9YCk6N
+	 ubWylh6HvdIrMlk5MFVz2JCgFrKA6d07tKjh8z/Q3rt5N3tw9Clyap3iS6THL00dIZ7fQ
+	 Ce3+jwqrtfBU4pOD1uhLtervFdI0NWZ+OQgKRCF5iYC7XyCZ3xlQHOI1a/sAE5Yd0Q0QT
+	 tS6tgXb1xLDr1UcyfVL/f7gCu92y4Dyqnz/dGpdxCN6mnZgMmidbB58D9Ilox/lMWrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798001537;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798001543;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=14oTpRdBzzxPldkU6rb8/lhJbNEyIYCBXUkS25atsTw=;
-	b=YVY/E19bHVh+dUsB7vj6PU+oBkRQPdJvO+of1n7eL7ITPonSpXCENU5nXW2tU4iFK4zh
-	 w7GkKjgb2XGauP8Lv3oLBSQ0qCsP0t9Lm2uqV9ZIbQ8mAo3XCkBhxvSfFp0YYGYIDa8cL
-	 E0+mBinHE3d3e8rdvRrU4aw3RwbXby8hmN0Cxgj93e6mqWTv7drzAYYIef+RzN6PPrr+d
-	 cZnGB5SPe9DRHkexK1J9YaXvPLNUYWp+/1O23KuW9DKJ7g2sE4sKdWTqc2AuHvLpJJ+lJ
-	 +sLs7nj+J+YcwwKSGkgKy4aDsNOwMQE8S8aLM/Uz6bDB7dfb2LdQ05zDRDS5tveBbXw==
+	bh=mWAe0gPZ53utFkibhTdwoep66pmFeXY0WMRIeWtPlf8=;
+	b=zVe1l+GX28yr5DmPKgX1/iefJQFr4/PDdhrRfXdiq39LocX6UD5Q2WSXaRgGLmR/2OtQ
+	 sP+PVVvSdXjeAzaxxDfu6RDjsB0lJW8iQUXWagP0KOh925hnJzvprqcKU9E2VT79aKAb7
+	 Pax4pLacSNZAN+I3RN6kJE6RdWX13MQYNDaMD7cFh7TAwN8/C7HtlWVeWRlmv2qj8fmwt
+	 5X2gQRzDegToG90TZCWK8yqQ75TP4fJ3Xa66gYAMFTcAS3/MQXBgtS0ku/KvdZszdbrbL
+	 +7mNuZeedgEh2xa0UsY5YZQeopNpwtb6QBjC93sx7JRtzdMS1Qlmd2bdCreBrVJuqFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FsYBoRtg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NkUR3x6r;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 478F9606A31A;
-	Wed, 23 Dec 2026 04:52:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 026E5606A31A;
+	Wed, 23 Dec 2026 04:52:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FsYBoRtg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A166C1F000E4;
-	Wed, 23 Dec 2026 04:52:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NkUR3x6r
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 523601F000DA;
+	Wed, 23 Dec 2026 04:52:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798001536;
-	bh=14oTpRdBzzxPldkU6rb8/lhJbNEyIYCBXUkS25atsTw=;
+	s=k20260515; t=1798001542;
+	bh=mWAe0gPZ53utFkibhTdwoep66pmFeXY0WMRIeWtPlf8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=FsYBoRtgBawopqYNPyjPY8c4o/PzjmpQUKxh90tVEKcxYK1PvV8YIupKTcPRWrgH/
-	 ubYc/BiF/2i3dkiHIfHv4lOATAKx8xv7rOB7i1RkE7owIUJknqq4yIAmpHEN9vNM8Q
-	 XMYGniErdfxIUn4rSmZyAHuN3/eR45qfaYDV0XJXD0HV6e33AbHEDZt9WBondH2iwv
-	 4sgyLEW35U+mhp21d/NlDWuP3pGd3XdN6TwbZOIIB4f/SanGvdpzHlkzP62DnUxG/u
-	 QqMK9iBxyMrb+Evo8YGpE6Oh/9g2ozRvCUIwimz6dz8uXzM1chxzYcsXNS2REKsYGD
-	 3vZXKeqWlZWsg==
-Message-ID: <sashiko-outbox-285534@kernel.org>
+	b=NkUR3x6reebPHl6YZcTODecpRHcl1BG21PN/EBUoxkaYP+IUVbDlabXTO+GRBeh0y
+	 c6T8wbwpG+6FfS02eHWXsNsyBhkF34dyKGkaBZ90CkfSQHgIpTF4aSaKp+y317TZhx
+	 tpoSeePuS58I4ONRKaLzKdXRHQRXk3kPsflvyYjiQvrERymgX1p5OzukldyFm3p/iE
+	 qBrJjmh8x1th1igBKiT7utsoq1tg4J3/45b1F0RlrFIT9KYENBl6DowTHy9mzr4Npw
+	 bJtlOvHbKXMX1nljSYBlUJ2inhoWxyBmgeK03+eGCprVf8O20LpIvY+QFsBhphWiqY
+	 z0rHTADLHYg6Q==
+Message-ID: <sashiko-outbox-285535@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 75/86] KVM: arm64: pvm: Scope shadow TLB
- invalidation to the affected contexts
+Subject: Re: [RFC PATCH 82/86] KVM: arm64: pvm: Skip ASID walks of proven
+ global-only kernel shadows
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Kunkun Jiang" <jiangkunkun@huawei.com>
 Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, "Oliver Upton" <oupton@kernel.org>, "Marc
  Zyngier" <maz@kernel.org>
-In-Reply-To: <20261223032939.2588-76-jiangkunkun@huawei.com>
+In-Reply-To: <20261223032939.2588-83-jiangkunkun@huawei.com>
 References: <20261223032939.2588-1-jiangkunkun@huawei.com>
- <20261223032939.2588-76-jiangkunkun@huawei.com>
+ <20261223032939.2588-83-jiangkunkun@huawei.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvmarm@lists.linux.dev
@@ -62,131 +62,61 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 04:52:16 +0000
+Date: Wed, 23 Dec 2026 04:52:21 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] KVM: arm64: pvm: redundant vmalle1is flush for kernel MMUs in
-  pvm_unmap_mmu()
-- [Medium] KVM: arm64: pvm: broadcast escalation in
-  kvm_pvm_flush_shadow_tlb_ipa_nsh()
-- [Low] KVM: arm64: stale comment in pvm_wp_all() on
-  __kvm_tlb_flush_vmid()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] KVM: arm64: pvm: false sharing from unconditional
+  may_have_non_global stores
 --
 
-commit de6417c63a37bfbbf424769fa5298911237414bf
+commit 26fffa5ce6623c73d1603470cf3fac2262f29145
 Author: Kunkun Jiang <jiangkunkun@huawei.com>
 
-KVM: arm64: pvm: Scope shadow TLB invalidation to the affected contexts
+KVM: arm64: pvm: Skip ASID walks of proven global-only kernel shadows
 
-This commit scopes PVM shadow TLB invalidations by address, ASID, or
-subtree instead of issuing full vmalle1is broadcasts on every flush, and
-adds a trailing shadow TLB flush to pvm_unmap_mmu().
+This commit adds a sticky may_have_non_global flag to struct kvm_pvm_mmu
+and sets it before publishing non-global kernel shadow leaves so
+kvm_pvm_unmap_shadow_asid() can skip kernel roots whose mappings are all
+proven global.
 
-[ ... ]
-
-> diff --git a/arch/arm64/kvm/hyp/vhe/tlb.c b/arch/arm64/kvm/hyp/vhe/tlb.c
-> index d6ecc65fb54a2..1728fd4aa6b6f 100644
-> --- a/arch/arm64/kvm/hyp/vhe/tlb.c
-> +++ b/arch/arm64/kvm/hyp/vhe/tlb.c
-
-[ ... ]
-
-> @@ -212,7 +215,10 @@ void __kvm_tlb_flush_vmid(struct kvm_s2_mmu *mmu)
->  	struct tlb_inv_context cxt;
+> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
+> index fbfc3e10cddd6..e0d4b257184fa 100644
+> --- a/arch/arm64/kvm/mmu.c
+> +++ b/arch/arm64/kvm/mmu.c
+> @@ -2479,6 +2479,9 @@ static int pvm_vm_mem_abort(const struct kvm_s2_fau=
+lt_desc *s2fd)
+>  		if (s2fd->s1->level !=3D 3 || (s2fd->s1->desc & PTE_CONT))
+>  			WRITE_ONCE(container_of(s2fd->mmu, struct kvm_pvm_mmu, mmu)->tlbi_bro=
+ad,
+>  				   true);
+> +		if (kvm_pvm_is_kernel_va(addr) && !(prot & KVM_PGTABLE_PROT_PVM_GLOBAL=
+))
+> +			WRITE_ONCE(container_of(s2fd->mmu, struct kvm_pvm_mmu,
+> +						mmu)->may_have_non_global, true);
+>  	}
 > =20
->  	if (is_pvm_mode()) {
-> -		pvm_tlb_flush_all();
-> +		if (mmu =3D=3D &mmu->arch->mmu)
-> +			pvm_tlb_flush_all();
-> +		else
-> +			kvm_pvm_flush_shadow_tlb(mmu);
->  		return;
->  	}
-
-[Severity: Low]
-Should the comment in arch/arm64/kvm/mmu.c:pvm_wp_all() be updated to
-match this change?  It still says that PVM's __kvm_tlb_flush_vmid()
-performs vmalle1is regardless of the MMU passed in, whereas non-main user
-shadow MMUs now flush only their own ASID:
-
-arch/arm64/kvm/mmu.c:pvm_wp_all() {
-	...
-	/*
-	 * PVM's __kvm_tlb_flush_vmid() performs vmalle1is regardless of the
-	 * MMU passed in, so this also invalidates the user and kernel shadow
-	 * roots protected above.
-	 */
-	kvm_call_hyp(__kvm_tlb_flush_vmid, &kvm->arch.mmu);
-	...
-}
-
-pvm_wp_all() passes &kvm->arch.mmu so its runtime flush is unchanged, but
-the stale comment can mislead future callers passing a shadow MMU.
-
-> diff --git a/arch/arm64/kvm/pvm/mmu.c b/arch/arm64/kvm/pvm/mmu.c
-> index ccbcbae847665..07ba6627ff8b1 100644
-> --- a/arch/arm64/kvm/pvm/mmu.c
-> +++ b/arch/arm64/kvm/pvm/mmu.c
-> @@ -424,6 +424,7 @@ static void pvm_unmap_mmu(struct kvm_pvm_mmu *mmu, bo=
-ol may_block)
->  		kvm_stage2_unmap_range(&mmu->mmu, 0,
->  				   BIT_ULL(mmu->mmu.pgt->ia_bits), may_block);
->  	}
-> +	kvm_pvm_flush_shadow_tlb(&mmu->mmu);
->  }
+>  	ret =3D kvm_pvm_rmap_begin(s2fd->mmu, &ctx, s2fd->s1);
 
 [Severity: Medium]
-Does this trailing kvm_pvm_flush_shadow_tlb() repeat a full vmalle1is
-broadcast for kernel shadow MMUs?
+Can these unconditional WRITE_ONCE() stores to may_have_non_global cause
+false sharing between vCPUs sharing a private kernel shadow?
 
-In the mmu->kern_pgd branch just above, pvm_unmap_mmu() already detaches
-the borrowed guest subtree via kvm_pvm_set_kern_pgd(mmu, 0) and calls
-__kvm_tlb_flush_vmid(&mmu->mmu), which broadcasts vmalle1is.  Because
-stage2_unmap_defer_tlb_flush() returns false in PVM mode,
-kvm_stage2_unmap_range() also flushes synchronously, leaving no pending
-kernel invalidation.
+may_have_non_global is sticky and shares a cacheline in struct kvm_pvm_mmu
+with the read-mostly context key fields (used, global_only, ttbr1, tcr,
+sctlr, mair, asid).  Peer vCPUs sharing that skern_mmu read those fields
+on every VM entry in kvm_pvm_vcpu_select_mmu() -> pvm_context_matches().
 
-pvm_unmap() calls pvm_unmap_mmu() for every used or active entry in
-skern_mmus, doubling the system-wide vmalle1is broadcasts on VM-wide
-invalidations.  Moving kvm_pvm_flush_shadow_tlb() into the else branch
-would keep the ASID flush for user shadows without duplicating the kernel
-broadcast.
+Writing true unconditionally under read_lock(&kvm->mmu_lock) here, and
+again in kvm_pvm_note_shadow_leaf() during permission-relaxation faults,
+dirties that cacheline on every non-global kernel fault even after the
+flag is already set.
 
-> diff --git a/arch/arm64/kvm/pvm/tlbi.c b/arch/arm64/kvm/pvm/tlbi.c
-> index 64db0f0940c4d..ad2dbf1435fd1 100644
-> --- a/arch/arm64/kvm/pvm/tlbi.c
-> +++ b/arch/arm64/kvm/pvm/tlbi.c
-
-[ ... ]
-
-> +void kvm_pvm_flush_shadow_tlb_ipa_nsh(struct kvm_s2_mmu *mmu, u64 addr, =
-int level)
-> +{
-> +	/* Permission grants may leave other CPUs to fault on their old permiss=
-ions. */
-> +	if (level !=3D KVM_PGTABLE_LAST_LEVEL) {
-> +		kvm_pvm_flush_shadow_tlb_ipa(mmu, addr, level);
-> +		return;
-> +	}
-
-[Severity: Medium]
-Can this fallback escalate a local non-shareable flush into an
-inner-shareable broadcast?
-
-The sole caller of __kvm_tlb_flush_vmid_ipa_nsh() is
-kvm_pgtable_stage2_relax_perms(), which passes TLBI_TTL_UNKNOWN whenever
-stage2_update_leaf_attrs() returns -EAGAIN during a concurrent permission
-fault.  Because TLBI_TTL_UNKNOWN is not KVM_PGTABLE_LAST_LEVEL (nor 1 or
-2), kvm_pvm_flush_shadow_tlb_ipa() falls through to
-kvm_pvm_flush_shadow_tlb() and broadcasts vmalle1is or aside1is across all
-CPUs.
-
-Immediately afterward, pvm_vm_mem_abort() sees -EAGAIN and calls
-__kvm_tlb_flush_vmid(), issuing a second back-to-back broadcast.  Falling
-back to a local vmalle1 with dsb(nsh) and isb() here would preserve the
-non-shareable behavior.
+Guarding both writes with if (!READ_ONCE(shadow->may_have_non_global))
+avoids the repeated cacheline invalidations while remaining safe because
+kvm_pvm_unmap_shadow_asid() reads the flag under
+write_lock(&kvm->mmu_lock).
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223032939.2588=
--1-jiangkunkun@huawei.com?part=3D75
+-1-jiangkunkun@huawei.com?part=3D82
