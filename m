@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797998841;
-	b=WPTORdMkIK0bd3SpahjV5U8kKNn+1WGCgDo6rST+Uvc+bFUAgba0U+Oh5mIUap+YFIRH
-	 bYUPVNFTAk22NzwOyGgYSfj92X+zI5Arvv+le04/kJ5DggeK2HUczGVY7qnUeOKo/TgWx
-	 pQ7xTKtwwiR2vONj01QogS8ebMG3ZM51F0fuOpicK+Bj9Yw2xR3JrIMR8wic38JDZQBfX
-	 7NDIMjc8U/oTqLIhP5eGkTrQiWNxzVR6nT8bDsiLOin4vdSRGu8zS6L4llX7eVD6NUe4m
-	 A4rutgVMm6DPGJZfQdhlTJs66IqwHFclbwshyZ2lEywIA37SRXzLpjHC1vRqEzIS3+A==
+	t=1797998868;
+	b=gEUcrra2BfAjyS1sAgYpJIWC6pCuE5jjokQu9oRuXIEqTt1dREtrd/mGdwdV5ridsRdj
+	 PgL72xOQghcSPrN1qP1ML6DzuyqrNwJ+VE8564KvkUhw3TzUE8L4bF2Rk+7GbXsFo7d8N
+	 4OP97RVKurZNU35DIABAtm3O12IFaDvoXWYxPgRM9vIMpJEuikpseKSM+oPEpJPVG54sc
+	 ObIHaCPFyCaoyruYNh3RxHtm0xCISuKjJIM+EJVafCRJy0ZnOVn+LI4JvrsHwmO7qGYne
+	 EtYb57UmtMoBNh1RR22rKguCci58++d89s7GoKGi1/p2KWPqYwoO+OquSkzNCmrGejQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797998841;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797998868;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=SYZEwO3Bi8Yg/FeKAUG0EVoJlbWYxqE4uaJh64JiFn0=;
-	b=uqmLn+Dhbqo167PlGQcPmX2M48vgw43HPOnLrUjzk9LoojOMiFiKHRlt8PdY3ZlCMKfS
-	 J9enrpmYL//P4iaSu+vvWxlRB0E9tr5THCJRxQXX5VNzI66wd7ib2tpNRqSjwZPyui5u+
-	 XG3NaFsL7R1+nNzaegII0UKSX00YQx/0gzEuahEjsvN0fjvf/dpHZ422ktflDme+Z0etE
-	 0n5wbVgQbkVFAK/qALUTojyBp9DPAeiCi2PaDvMR8kvqwwV+uHzsv0EMf4tgqtCyCNN9o
-	 RhCk8NvRysyam2j+Hi1RB+TsmoFd4XwVMf4NNAb/+M2N78VNjk4xh4JXulUj0Khfw3A==
+	bh=bD8SxU2XI5NaYi0fWLKCM3Pr/UEuhA8KuXv7mDiGG/k=;
+	b=dpmcQL/bbC8eejwJwHhDovwuXv/rXbxdO+Vt14YvSYyJuIDiu7i9dwFSOHoaIBSkdirV
+	 1ndF9UVyx07M4M8S0iR2qLKFlWfSUN2/OSxsrSKmdrUwYleJLkxg4pSZG54FrtRZpMVDq
+	 ljwWWm9T9W8fuQhyd4y97IQFVyg9MAOcyosuIbxkhjjQUTiO/MD81Gifw3BVK4qIhpMRI
+	 pA1cEESbttDsrUelsIElitlzpLVl+Gez3lADLysXKAgIMttE00f1Dj4kEXDH7R9xGrxiH
+	 j/RrsaybY4fbFdOhIb9gxPaE297/F0gMeAEenrGs3DABpZqfwOPYvCAuRuBiWN/55hQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="LQgyI2m/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TK3JCHPd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65AD3606A333;
-	Wed, 23 Dec 2026 04:07:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE97B606A31A;
+	Wed, 23 Dec 2026 04:07:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LQgyI2m/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0DD641F000D9;
-	Wed, 23 Dec 2026 04:07:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TK3JCHPd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 573E41F000D9;
+	Wed, 23 Dec 2026 04:07:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797998841;
-	bh=SYZEwO3Bi8Yg/FeKAUG0EVoJlbWYxqE4uaJh64JiFn0=;
+	s=k20260515; t=1797998868;
+	bh=bD8SxU2XI5NaYi0fWLKCM3Pr/UEuhA8KuXv7mDiGG/k=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=LQgyI2m/kbnM83dzvn3/9kQxcmFu7XstixBCJuNghTx+WmwCmZ1PTNfhYud4SoUyA
-	 1MxFxXkA7GK0rvPnTacgSGyHH5YCdWN5g1cbrf/oDT/IuboLK/NZxxOntSEQVGiNMj
-	 LcDI097uVPVH2m20LAYkM5b9hiy12FPe31NhV/nD9p1YRdEcB0CxjJ1TunwdPFaCCE
-	 iUPlaOCI1uxqWTuKNy/9/vBRNWk7dvcLnwlglHR/pGjPYUcFp4BpJYS33ghItAZU+a
-	 VZgpfDrmVGBLSODqTDC6GWOBSzeLKZWPfkB71Wsy2kavOGDqSSde/XxoEus/sTkfvs
-	 eLX6fhe4ZVp9g==
-Message-ID: <sashiko-outbox-285440@kernel.org>
+	b=TK3JCHPdwc17t/kFNNb/kKFT3X3o6c8cJaYGBmZx5avwkXsZoKFgQt07c69Ze9aa5
+	 5vL0sDhpAyzzyEukNZWQntz7WKZeYpcyR5GG9f4U7vr1w5Z6UC10JLfarhyIgS53Yr
+	 62p9fvxzLH+h7h/+GzBEgYJHUAJ4koJdiliklPTQhECFAPi7RkAgwbugqNJvYyJ+JU
+	 U2pMWkFYGRQph16OT49uymDvDwN/CzVYkzUyM7FvAzBQWB3oLjIQbTG3vIlgsByE9g
+	 +QUX3l4AbDGmJZoftxWPQ3KbGVTpGoF94Ii0fyEoHQunGQgyiOgJAGnm1L7AWJO4ps
+	 FAgyAkGqhIJ1g==
+Message-ID: <sashiko-outbox-285442@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 23/86] KVM: arm64: pvm: Emulate EL1 exception state
- registers
+Subject: Re: [RFC PATCH 30/86] KVM: arm64: pvm: Emulate thread and context
+ ID registers
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Kunkun Jiang" <jiangkunkun@huawei.com>
 Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, "Oliver Upton" <oupton@kernel.org>, "Marc
  Zyngier" <maz@kernel.org>
-In-Reply-To: <20261223032939.2588-24-jiangkunkun@huawei.com>
+In-Reply-To: <20261223032939.2588-31-jiangkunkun@huawei.com>
 References: <20261223032939.2588-1-jiangkunkun@huawei.com>
- <20261223032939.2588-24-jiangkunkun@huawei.com>
+ <20261223032939.2588-31-jiangkunkun@huawei.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvmarm@lists.linux.dev
@@ -62,70 +62,53 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 04:07:20 +0000
+Date: Wed, 23 Dec 2026 04:07:47 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] KVM: arm64: pvm: access_spsr() only masks BTYPE on SPSR_EL1
-  writes
+- [Low] KVM: arm64: pvm: CONTEXTIDR_EL1 emulation leaves RES0 bits
+  [63:32] unmasked
 --
 
-commit 63e104c4f0a82ff7bbf218a32243881f7c1f8778
+commit fdbf656c7747a6477700912d4f91003d29332d2a
 Author: Kunkun Jiang <jiangkunkun@huawei.com>
 
-KVM: arm64: pvm: Emulate EL1 exception state registers
+KVM: arm64: pvm: Emulate thread and context ID registers
 
-This patch adds PVM sysreg emulation for SPSR_EL1, ELR_EL1, ESR_EL1,
-FAR_EL1, and VBAR_EL1, masking SPSR_EL1.BTYPE on guest writes and
-VBAR_EL1[10:0] on guest writes and userspace restores.
+This commit adds PVM emulation for TPIDRRO_EL0 using the live hardware
+register (keeping it read-only at guest EL0) and wires CONTEXTIDR_EL1 and
+TPIDR_EL1 to the in-memory vCPU context via access_rw.
 
 > diff --git a/arch/arm64/kvm/sys_regs.c b/arch/arm64/kvm/sys_regs.c
-> index 35ab7bf4a9c92..24c946149e9d7 100644
+> index 95449ebdebabb..7d87f00f59fa7 100644
 > --- a/arch/arm64/kvm/sys_regs.c
 > +++ b/arch/arm64/kvm/sys_regs.c
 
 [ ... ]
 
-> @@ -2874,10 +2896,13 @@ static bool access_spsr(struct kvm_vcpu *vcpu,
->  			struct sys_reg_params *p,
->  			const struct sys_reg_desc *r)
->  {
-> -	if (p->is_write)
-> +	if (p->is_write) {
-> +		if (is_pvm_mode())
-> +			p->regval =3D pvm_sanitize_pstate(p->regval);
->  		__vcpu_assign_sys_reg(vcpu, SPSR_EL1, p->regval);
-> -	else
-> +	} else {
->  		p->regval =3D __vcpu_sys_reg(vcpu, SPSR_EL1);
-> +	}
-> =20
->  	return true;
->  }
+> @@ -3797,8 +3816,10 @@ static const struct sys_reg_desc sys_reg_descs[] =
+=3D {
+>  	{ SYS_DESC(SYS_ICC_IGRPEN0_EL1), undef_access },
+>  	{ SYS_DESC(SYS_ICC_IGRPEN1_EL1), undef_access },
+>
+> -	{ SYS_DESC(SYS_CONTEXTIDR_EL1), access_vm_reg, reset_val, CONTEXTIDR_EL=
+1, 0 },
+> -	{ SYS_DESC(SYS_TPIDR_EL1), NULL, reset_unknown, TPIDR_EL1 },
+> +	{ SYS_DESC(SYS_CONTEXTIDR_EL1), access_vm_reg, reset_val, CONTEXTIDR_EL=
+1, 0,
+> +	  .pvm_access =3D access_rw },
 
-[Severity: Medium]
-Does pvm_sanitize_pstate() leave unsanitized RES0 and hidden-feature bits
-in SPSR_EL1 that reach physical SPSR_EL1 on guest entry?
+[Severity: Low]
+Should access to CONTEXTIDR_EL1 mask off the upper 32 bits in PVM mode?
+This rests on an ARM architecture detail that could not be confirmed from
+the kernel source: whether CONTEXTIDR_EL1 bits [63:32] (defined as Res0 in
+arch/arm64/tools/sysreg) are required to read back as zero on writes.
 
-pvm_sanitize_pstate() only clears PSR_BTYPE_MASK, and pvm_to_phys_pstate()
-only strips MODE, MODE32, and DAIF before forcing PSR_MODE_EL0t.  After a
-guest MSR SPSR_EL1 and emulated ERET, kvm_pvm_emulate_eret() copies the
-value into *vcpu_cpsr(vcpu), and guest entry loads it into physical SPSR_EL=
-1.
-
-Unlike valid_user_regs() in arch/arm64/kernel/ptrace.c, which strips
-SPSR_EL1_AARCH64_RES0_BITS and clears DBG_SPSR_SS before returning to EL0,
-fields such as ALLINT, PM, EXLOCK, PACM, UINJ, PAN, UAO, TCO, SS, and RES0
-bits remain unmasked even though PVM hides those features from guests.
-
-Whether loading fields like ALLINT, PM, EXLOCK, PACM, UINJ, or SS into
-physical SPSR_EL1 on an EL1-to-EL0t ERET affects host interrupt/PMU
-delivery or EL0 execution could not be confirmed from the kernel source;
-if so, an untrusted PVM guest could interfere with host isolation.
-
-Should pvm_sanitize_pstate() and pvm_to_phys_pstate() restrict guest writes
-to an explicit allowlist of exposed, EL0-safe PSTATE fields?
+If they are, wiring SYS_CONTEXTIDR_EL1 to access_rw leaves those bits
+unmasked.  With SYSREGS_ON_CPU clear in PVM mode, vcpu_write_sys_reg()
+stores the full 64-bit value in the vCPU context, so a guest writing
+non-zero upper bits will read them back instead of zero.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223032939.2588=
--1-jiangkunkun@huawei.com?part=3D23
+-1-jiangkunkun@huawei.com?part=3D30
