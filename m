@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798025796;
-	b=So+apBvg6Kr+mrhiq9x1aVuPDXgythqdxK6EvX6UbI4G+B6SxDUcZkWt8dy/CTHoayWL
-	 pCs5+b1Z4op07kFPxVF9T73tCj5YacZOzm/L+/w52ANKfFp43vVxsHGqRV/ZM62mvT/9i
-	 461dn+9HeK24SuFvcOwOOsdwDWFHT1NhIELF32MWFM2dwqQdL7Z3BOQ1J2EdoyMtWyKTw
-	 jCNeMi2hcOxj3TQukGFZjm/dtXNLdgXRqMdm2JUMvTz9lEVZNs1c4lTB7erOUd0KrZslK
-	 QjBjc10UoaW2NhvIqvEpaRrBhDH9ku37V7AM9zowgP7XYAfwGJp/zhFKnceomLz75Mw==
+	t=1798025897;
+	b=ihC6kn1gS5r/sDnAsUGgjmNGJUc/B9WdFEQdMds1dAKIy44AzTgdERrX/97aUKTLfoxc
+	 YJ9AQq/cA9c1G/EPgjOpoeLrEIk8aTQpcLgflSqX5fY9zprTfzdSBwJ0vSIrE+z7Ut7Gv
+	 RPvxol/fmZV2ZSGpR9JjgfpohUDpo9R4zyRK0wmZ8L3sGjpGxqTOXaHIWiKFl4WIRKwpW
+	 5lPmFPE290U3Hrf0kC3mv3AzMPLCDHeWxZltg6SDu+yyQkDZhPJEHZBB+wReZDchUUSvJ
+	 6wwovVTDieLlO78kFT1kkajYlS5a4UCBfoOCIseNY2ReKuKv7c1wzErZUL4XmGHJOHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798025796;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798025897;
 	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
 	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
 	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
 	 X-SA-Exim-Scanned;
-	bh=TzHeFHHXtSDYQJj3k1aJtQkX1kI2T0VDxp4CA2KLWa4=;
-	b=3lZyZudvajnJHti5XGgGZPB7n3BqTZSUkKCRZdc/2bwG9luZdgeRTloKUHkvq4Wf7BVD
-	 wBaqt8FDxJSCKK2ikZIaJxm0mdB2+SSedOL83UssIO9sYygQhrSDFlNzbwzeLVkQGClBs
-	 q4piBm+C5xIJamVs48mOwzIsuDdzQIW1bFQMfT0HyXjKCK10fyLs2GSQr2KivhUAhJXg7
-	 2n8pN6S7SwbhjBr8lxU8GRbIkACn6YJL3fVcD2WSIPLhkBPIfPakeu1HEi/o05X32PtvY
-	 BfLX2zsQy0r8LZLyM8OtPMQsEy2s+wjZHgrRzQD79DOuQZy5iAkjBZ4mNKgIz8m2RfQ==
+	bh=95yte2OVA5/twhaFA14zpqjGt6T/SF/cwpoxHzPETBg=;
+	b=p+h3sefrFSdEJd+/uFtbRPVfquRBwzq2mjnbaXnNz5Jtd/72tB0XTtPrwc/NaXnh4LkY
+	 qj+f2/1llXzbYcDFi7rS5z50/vbDmKZwM+luCmVxP3gZ9K5d38prqQ/EEmBZSLF8Jq/b9
+	 M4Vx/wFgqGR+vu3RsIuVzWf4iqFh5v4F2ALoxW+3SNLflJFdfSpYAXeYq/1yls82UrCO7
+	 K7V7zL4WMhWZSRAYm3T5xmIdC6E2oVgWe+TCOgzdEMX2LVDpBWNWC/8Rk7/v7hP46JKBp
+	 bBeh2wDcAc1JRi2/LZxtOoJ+ZX05wfESTNUwpHulVo5X949imQdAbyizH+asD9dJU9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lQemCg06;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XoZI3O0n;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BE05606A31A;
-	Wed, 23 Dec 2026 11:36:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 444D2606A336;
+	Wed, 23 Dec 2026 11:38:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lQemCg06
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CFFA1F000DD;
-	Wed, 23 Dec 2026 11:36:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XoZI3O0n
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3CF81F000DC;
+	Wed, 23 Dec 2026 11:38:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798025795;
-	bh=TzHeFHHXtSDYQJj3k1aJtQkX1kI2T0VDxp4CA2KLWa4=;
+	s=k20260515; t=1798025896;
+	bh=95yte2OVA5/twhaFA14zpqjGt6T/SF/cwpoxHzPETBg=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=lQemCg06nUZKIUeDfxGFQXvu7Gc/9JiV1n0240re1O50hXC90A8ur4dJmjT/W6faz
-	 XDsuN17Min3l1q0fhdiEW0p+YI37izHmxUtwChglt9tRIPzS+7yjl2CjhdaRCT/64Q
-	 5AinVA3eLMZ9h6eWAPxjpO2BtKFALnQCGtqHa6qmBQbDY86+ILuhwuUhivpLR/wqZX
-	 /rgP5rQQQth8ESIpbAcjos77ArhFrZY9wz2yEPegzjsfjQHW/hLqyNstBinFfEzzBg
-	 XKmsI9YmB0Fse2QOIcBcnt4DOsgKw07PKO08whQuyKaenroYwFMhNc2KDJMobxaCYa
-	 m7Cg/2Wj1fdRQ==
+	b=XoZI3O0n3yz/jSqgzjIEW5/Z4Dw1+Zv2u2L6ga/mzGf0Dl/n05I9J7CLq7vGdFj7Y
+	 kGv8aFfeN00RSKRV2moBovBELrzpi6IQK0A+FVgVxzzn9aX1k+IAUC0XFzTvOBIffu
+	 tI3Ba0j7N7pk7BSCNjtQMcmDA7cSh4ILD9mpBgVUPArITQEgQ8aIOSVylY9YGt7VX8
+	 UrK9SsMNfIv7IlX6AZC3aSREhQhacIB/0CJ9XSRNow7fWkxptRMb8shimY12AHmsi7
+	 tbylZFI+LklMhs6/ZW7A+vT4sYnPb0LAS8ifG7AyXI9hElqYfurRJQlwBrnlCMs3Y0
+	 korYujCHXFTcw==
 Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
 	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.98.2)
 	(envelope-from <maz@kernel.org>)
-	id 1xgKe1-0000000Et8J-1qG2;
-	Wed, 23 Dec 2026 11:36:33 +0000
-Date: Wed, 23 Dec 2026 11:36:33 +0000
-Message-ID: <86zetw2pq6.wl-maz@kernel.org>
+	id 1xgKff-0000000Et9X-052b;
+	Wed, 23 Dec 2026 11:38:15 +0000
+Date: Wed, 23 Dec 2026 11:38:14 +0000
+Message-ID: <86y09g2pnd.wl-maz@kernel.org>
 From: Marc Zyngier <maz@kernel.org>
 To: Like Xu <like.xu.linux@gmail.com>
 Cc: Oliver Upton <oupton@kernel.org>,
@@ -59,10 +59,10 @@ Cc: Oliver Upton <oupton@kernel.org>,
 	Zenghui Yu <yuzenghui@huawei.com>,
 	kvmarm@lists.linux.dev,
 	kvm@vger.kernel.org
-Subject: Re: [PATCH 1/2] KVM: arm64: Hide AArch32 ID regs for NV guests
-In-Reply-To: <20261223104442.76038-2-likexu@tencent.com>
+Subject: Re: [PATCH 2/2] KVM: arm64: selftests: Accept NV DoubleLock compatibility writes
+In-Reply-To: <20261223104442.76038-3-likexu@tencent.com>
 References: <20261223104442.76038-1-likexu@tencent.com>
-	<20261223104442.76038-2-likexu@tencent.com>
+	<20261223104442.76038-3-likexu@tencent.com>
 User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
  FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
  (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
@@ -81,24 +81,28 @@ X-SA-Exim-Rcpt-To: like.xu.linux@gmail.com, oupton@kernel.org, fuad.tabba@linux.
 X-SA-Exim-Mail-From: maz@kernel.org
 X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-On Wed, 23 Dec 2026 10:44:41 +0000,
+On Wed, 23 Dec 2026 10:44:42 +0000,
 Like Xu <like.xu.linux@gmail.com> wrote:
 > 
 > From: Like Xu <likexu@tencent.com>
 > 
-> NV guests are AArch64-only at all exception levels, so KVM advertises
-> ID_AA64PFR0_EL1.EL0 as AArch64-only even when the host supports AArch32
-> at EL0. However, AArch32 ID register visibility and reset paths still
-> follow host 32-bit EL0 support, leaving AArch32 ID registers non-zero
-> and failing the aarch32_id_regs selftest on 32-bit-EL0-capable hosts.
+> On hosts without FEAT_DoubleLock, KVM intentionally accepts a legacy
+> DoubleLock=IMP write on NV vCPUs for migration compatibility while
+> keeping the field NI. In set_id_regs, test_reg_set_fail() attempts to
+> write IMP when DoubleLock is NI and fails because KVM_SET_ONE_REG
+> returns 0 instead of -EINVAL.
+> 
+> Validate that the compatibility write succeeds without modifying
+> ID_AA64DFR0_EL1, then write a genuinely invalid value (1) and keep
+> verifying that KVM rejects it with -EINVAL.
+> 
+> Fixes: 49da9872a6a6 ("KVM: arm64: nv: Don't erroneously claim FEAT_DoubleLock for NV VMs")
+> Signed-off-by: Like Xu <likexu@tencent.com>
+> ---
+>  .../testing/selftests/kvm/arm64/set_id_regs.c | 20 +++++++++++++++++++
+>  1 file changed, 20 insertions(+)
 
-And you know why the test is failing? That's because the test is
-*wrong*. If you cared to look at the spec, you would have found that
-when AArch32 is not implemented, all the AArch32 ID registers are
-UNKNOWN.
-
-Therefore, *any* value is absolutely correct, and there is nothing to
-fix. Apart from deleting the test.
+https://lore.kernel.org/r/20261211131212.2774048-1-maz@kernel.org
 
 	M.
 
