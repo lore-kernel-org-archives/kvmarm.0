@@ -1,57 +1,174 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798002001;
-	b=DYv/ak/dvtIQv8+iRgGoKNTdbaSUp14TfIEwulORuoE3f11/25WMpTiKGmROX/F5pVLs
-	 RJS4/gmRKnnmZrLy8iTTEDJ15PWQo5292MDKXTrjIjLd+orIH70IpI4/R6I2E0cvo052D
-	 nKmMAE76WusRCGr88Dc5MSFonKxVrCvRbhDQKNx6UmtJWbNskEaETi22sEu57/Dmh8HOm
-	 9bKHv21+Rq7rzpyGcZG1gjX7h0Ra9tzUzWA0yZ853GJKec16HLvPRjR42uACgau0StRRc
-	 UVpMW9xw87zEuJ7TLWuW1ndNZhwdMI+ZR2IB01b8hHB/P/Va+k9vdFhzshyPlIjHgNw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798002001;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=dgHiqA0okR0PyTLjKJUBZnk9tCrtygtd3hhkUOg+0m4=;
-	b=2S2XdjnGTryzqgiWovH1o1wzJRIlmNgD5noV3DM8SHGYOBqiBfrTOBOLYD/+67QCF26J
-	 NAtROGwpa/QNCvCFwJdqcACSO4rFZBCXuKSK3Dy/L0ymxvnvJh/kfaKNKF+7Ruh9hv36k
-	 kNw5zM0rkPe66uTrknM9J3g4dM6rRtXZR1YPWG8NIonXDAdju0kJoYXFlcMBooQT1+kuI
-	 orLR9i5bmt6tjwJ12VSD0O11maWpSYFzwH7+Dp+TbuytejAwQ7ij2Ai+O2w1Fge+0415C
-	 GPDATXX5SI0G34y6VR+vsehGOuE7V3Yt13hOqeCh4794qW54/VpAz5wwJGV5qk+4MCA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yov69LLA;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.228.32
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798007378;
+	b=TUYNMYjT71VYIxhCimg8ZuNDChYOtvxu3idpXi4mFSiwPYlcNBoOVC2a7I7E7SUfD46d
+	 9WY4sDPXCyhw4kswgtB6lJ1W+2sVASuDfMwYJPIci2irKFaZLwQJQfTe/rrwINmQk67JA
+	 gOyFUSdGB1qT8vCWrKnq+4Pl5k2cTMUeTPOmn0qLhWlFrT53BMGnQfmYbCS2g3UT5Snuh
+	 dS7j/LRuBdOoOq9EF4WQG4fKOlQfYqQy6rxJbpvFjVSlx9cvK7uVBBb8UKNc6hf8Q0n1r
+	 3O/zbMDzP69Nt1hqy/tcHFMAchZ2UnNFFUQCFkX8Op9u7byDorezHQSBqPTjEFsQmjw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798007378;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Deferred-Delivery:Message-ID:
+	 References:In-Reply-To:Accept-Language:Content-Language:
+	 X-MS-Has-Attach:X-MS-TNEF-Correlator:msip_labels:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:
+	 X-Exchange-RoutingPolicyChecked:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=yU4bdVdjZ2/b6Mb/vpDBT8gp5cVABXkt9gHvbQNYuk0=;
+	b=12DkATfCdfwRFVBP4FbE6NHyJfhy5rpfCmbGtTZLi9T6qZbC6j1iR8tS/zOUJGbpiamS
+	 whkMvO+R3d0Hb5TaYA/cgD3InllMTIjAn9wX/iQY0Z8bfwrQT2hRdSrm2/w61d/3ueDpl
+	 Z4WePidxWp2WQiTnYdrv0IvcJRE84ye/NoMBf3N9KIQTWl09cfioEjz5I5D8ZuTMFhqlo
+	 NUZ22nVG5vKXPBQ+9JpBbnxqrYUHMm6ZTu/yhclP3Ok3YFLnJM+LmWa9RPK6yCh8iHaHZ
+	 3r/4iBGaxL19n0u+lIFcZUwRM6x6Mhs1NjxIO8/QIADCZLaBOLdXM1BQqMa1rUHd+/Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=fujitsu.com;
+	spf=pass smtp.mailfrom=fujitsu.com;
+	dkim=pass header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=selector1 header.b=kKqHRO4P;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.228.32
+Received: from OS0P286CU011.outbound.protection.outlook.com (mail-japanwestazon11010032.outbound.protection.outlook.com [52.101.228.32])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11620606A31A;
-	Wed, 23 Dec 2026 05:00:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8226A606A33E
+	for <kvmarm@lists.linux.dev>; Wed, 23 Dec 2026 06:29:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8226A606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=fujitsu.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fujitsu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yov69LLA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F25B81F000D9;
-	Wed, 23 Dec 2026 04:59:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798002000;
-	bh=dgHiqA0okR0PyTLjKJUBZnk9tCrtygtd3hhkUOg+0m4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Yov69LLA0nLBYaBGJbA1JF0O1V/7B/LNX7Hdmuw9fph65hzHTxWoQkmwmeORG7nnG
-	 F+u8AvDFpZJyn8UCFH2u33+gvG6mx+CoUCG6GLxkCBjlc7rCUxJwL+Vb+tYwc4EaPR
-	 dsA5z5n9nIX0Vwo2ALUQ++MLag+V0xpofx57KR3onbMm6ljIXPFYivMKI28Jn+1LAu
-	 pcpqxl2UXVHBKiiKRp/xDDR9fsRqE6Vso2s+CLF1D40wc1IcECsoY+JHQtD/nQi766
-	 IuIHCgco7Zni2qmvQFtBTm+Xl4zvmb+0LDHxP09sw04UMzXzJ0Zaq9sbYJJK34VHlH
-	 vztqGkhpj6kIA==
-Message-ID: <sashiko-outbox-285551@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 77/86] KVM: arm64: pvm: Index shadow leaves and
- page-table dependencies
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Kunkun Jiang" <jiangkunkun@huawei.com>
-Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, "Oliver Upton" <oupton@kernel.org>, "Marc
- Zyngier" <maz@kernel.org>
-In-Reply-To: <20261223032939.2588-78-jiangkunkun@huawei.com>
-References: <20261223032939.2588-1-jiangkunkun@huawei.com>
- <20261223032939.2588-78-jiangkunkun@huawei.com>
-Content-Type: text/plain; charset=utf-8
+	dkim=pass (2048-bit key, unprotected) header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=selector1 header.b=kKqHRO4P
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=IMBk9s9zy+v69TAnC1bnzn8r3XO+fNuPoq+BJEFVYnQIhYRQBWKjApTRIDFx2DrT9soOF77nZ1B5FD/PyfigX2y7j5wh5kb5GrhgNMbloWdCHDi6onm5ZHGC0wAycqzb4gun7BxYlm7SMtAJe5hVbP/wKDwlLnGaGmo4DQrlG3Gm7Y8k3xewBpkwZ6Zges8o3BqyKc83NkERtIGgfHvTyXE6G21E0313bZpNpZNn5APyMinn7zevTMj7xayeobBlj7TvVC98Etla7Qenp0fdyNzi5EfnvGb2uuzTXeISSIyrfzT1pbYvAlyzFQcGOFg+EpPdqvo3D4Wjhef+pt5/Bw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=yU4bdVdjZ2/b6Mb/vpDBT8gp5cVABXkt9gHvbQNYuk0=;
+ b=p0OVbLMmB/IrQiTnZp9YdWhkw3hVKROq00pBZWU54duiaL1Rtl0HQMb0mMrl67tOpWxNC+8Z9OCOPD464s1NLeE5jD4oFriW+XWa9F3Q0yTuy9XBYVKYe2QNOIqs1FRRNx5lUGIpBjF60EDDmViyO97LzZrpTtFTICcA0KR/tIW/kRs3huR9RF93Da72eQo9gPmmr1o/t8fW3sRNRaaQ+OverNeXWOK1BWQ9sdwd1KmDLwSLhUGxTcUCwK1iFHwEOKm/7SNfGt0fSkYSyFzn8qT4dDy6+8a4MwTG35r6UHPp3ONYgP0ZTnP0n/9ItMYrdc+y9mu5NJaHM/nCMhzZiQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=fujitsu.com; dmarc=pass action=none header.from=fujitsu.com;
+ dkim=pass header.d=fujitsu.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fujitsu.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=yU4bdVdjZ2/b6Mb/vpDBT8gp5cVABXkt9gHvbQNYuk0=;
+ b=kKqHRO4PtmNvJFWdEktwKSb0nqtpnEtRo437XwP70RrKiUzofKSou8SfKBDCZ+/1kygUaMwqpa4o53k7DNW9fVfnAMjgwgFHwlq1MgeyGrmebyHjBQGla0eNpbN+YIJh8twY6DAV+vCcosISUuU3A8aHu75BRWmMmC3fx5Q7zI/5m9BlMEEJE2sOhoCjQHmQzGefw8V7EBZp6zbG9wdLtkwJGE26s3JXL++e20/DB/HLlkOOGURnHYUl13QxM7pTg0TeCINzPfqmnr9YMDOXtHR3esgb8F1/TOCAjyKEE45GKHC8pM86Kqvxq73sUjiHWYDltw3YUYbOSYtp44R7Ww==
+Received: from TYKPR01MB884413.jpnprd01.prod.outlook.com
+ (2603:1096:405:3f5::24) by TY5PR01MB18393.jpnprd01.prod.outlook.com
+ (2603:1096:405:3e5::13) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.12; Wed, 23 Dec
+ 2026 06:29:33 +0000
+Received: from TYKPR01MB884413.jpnprd01.prod.outlook.com
+ ([fe80::c712:1f24:a770:a4c5]) by TYKPR01MB884413.jpnprd01.prod.outlook.com
+ ([fe80::c712:1f24:a770:a4c5%2]) with mapi id 15.21.0755.012; Wed, 23 Dec 2026
+ 06:29:32 +0000
+From: "Tomohiro Misono (Fujitsu)" <misono.tomohiro@fujitsu.com>
+To: 'Will Deacon' <will@kernel.org>
+CC: Catalin Marinas <catalin.marinas@arm.com>, Mark Rutland
+	<mark.rutland@arm.com>, Jonathan Corbet <corbet@lwn.net>, Shuah Khan
+	<skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, Marc
+ Zyngier <maz@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Radu Rendec
+	<radu@rendec.net>, Oliver Upton <oupton@kernel.org>, Fuad Tabba
+	<fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, Steffen Eiden
+	<seiden@linux.ibm.com>, Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu
+	<yuzenghui@huawei.com>, Vladimir Murzin <vladimir.murzin@arm.com>, "Kohei
+ Enju (Fujitsu)" <enju.kohei@fujitsu.com>,
+	"linux-arm-kernel@lists.infradead.org"
+	<linux-arm-kernel@lists.infradead.org>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>, "linux-doc@vger.kernel.org"
+	<linux-doc@vger.kernel.org>, "linux-perf-users@vger.kernel.org"
+	<linux-perf-users@vger.kernel.org>, "kvmarm@lists.linux.dev"
+	<kvmarm@lists.linux.dev>
+Subject: RE: [PATCH v4 2/5] arm64: tlb: Add tlbi workaround for FUJITSU-MONAKA
+ Erratum E#030001
+Thread-Topic: [PATCH v4 2/5] arm64: tlb: Add tlbi workaround for
+ FUJITSU-MONAKA Erratum E#030001
+Thread-Index: AQHdfjFkBgcZXxm2+US9wWl/mI75ebdfwh4AgAqDM5A=
+Date: Wed, 23 Dec 2026 06:29:08 +0000
+Deferred-Delivery: Wed, 23 Dec 2026 06:29:08 +0000
+Message-ID:
+ <TYKPR01MB8844137E8D4D3EE7B0AEA5BB2BE527A@TYKPR01MB884413.jpnprd01.prod.outlook.com>
+References: <20261127-monaka-fix-for-upstream-v4-0-3395c415bbe4@fujitsu.com>
+ <20261127-monaka-fix-for-upstream-v4-2-3395c415bbe4@fujitsu.com>
+ <ayKOftiBboFbiEgj@willie-the-truck>
+In-Reply-To: <ayKOftiBboFbiEgj@willie-the-truck>
+Accept-Language: ja-JP, en-US
+Content-Language: ja-JP
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+ MSIP_Label_1e92ef73-0ad1-40c5-ad55-46de3396802f_ActionId=8fbebba0-1378-43ab-97c9-d039ce2153f9;MSIP_Label_1e92ef73-0ad1-40c5-ad55-46de3396802f_ContentBits=0;MSIP_Label_1e92ef73-0ad1-40c5-ad55-46de3396802f_Enabled=true;MSIP_Label_1e92ef73-0ad1-40c5-ad55-46de3396802f_Method=Privileged;MSIP_Label_1e92ef73-0ad1-40c5-ad55-46de3396802f_Name=FUJITSU-PUBLIC?;MSIP_Label_1e92ef73-0ad1-40c5-ad55-46de3396802f_SetDate=2026-12-23T05:47:36Z;MSIP_Label_1e92ef73-0ad1-40c5-ad55-46de3396802f_SiteId=a19f121d-81e1-4858-a9d8-736e267fd4c7;MSIP_Label_1e92ef73-0ad1-40c5-ad55-46de3396802f_Tag=10,
+ 0, 1, 1;
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=fujitsu.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: TYKPR01MB884413:EE_|TY5PR01MB18393:EE_
+x-ms-office365-filtering-correlation-id: 4ce6358a-ce7f-46d8-9eee-08df60be1b3e
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|23010399003|1800799024|366016|376014|7416014|22082099003|18002099003|38070700021|10067099003|261022075727099003|261102123227099003|261021121427099003|261009223027099003|261022105027099003|261026140227099003|261028144727099003|261026121527099003|6133799003|4143699003|56012099006|11063799006|3023799007|1580799027;
+x-microsoft-antispam-message-info:
+ lA7hWbT6rhfS6eIL49nhd1SSq9JmxcXDDIMzdxxjdvl4QVWnescucf35JBf6OvZPjaZXkWhqDj9uocEBiflUMM6Vh1pBOf5hhHyApdo4K+jTDwf1e1kWt6OUeo1Yi0/i39Yu6nP3vkzI1R7PWODxYEq0to27Uy5VZsVShyNsNyWAdh7bZB8C/VeXsnVB0aJtTl0O3KJ/WHklooEbN2ftBY7idS78N4vaode2kYECLRpHIVmtGbpH9w+Sr9sN3WYv3wng2ZoMlidOe+fwonwrkmFqTGuR/jgLVYLEHX+LEP9JBI92FGAfvYpPYjwdr1fS+xGyN+NGjRO1kK+eQZmhAsvQPYyNhh9/W9VrB4V+f3/rXFzdJ2Y21/gs/I4Jsn//oEapsZY1B4lMo6fh3ibR2xkA3hB3jle43RLCD+c0924jGYAjxv7gF7JndTRDAmzCsF5YslpL2PESx5Y6SveLIAX43YCnyEXEILp94wK1nOadHrLYJTKt68DggdTzQzk4xEdHXI0s/QI0rrZ9+f062WIcF9+gNxviACsACLb6x3dCkNAmF3GOkHxY9kCbH/KPej3z5JLm/d5Yotxin31Xb4WtApaxIM6t9RSMKu+OlTs3t+dW+RgdSyKz7+W4n6PUxR9OE16UIg7WropQO5d6HsO8O3qWrKe5qXgKN1vKqaXqq4InJ/To5f1rzDa0bitvpQgcIP+wneEP5eYsmhnOiA==
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:ja;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:TYKPR01MB884413.jpnprd01.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(7416014)(22082099003)(18002099003)(38070700021)(10067099003)(261022075727099003)(261102123227099003)(261021121427099003)(261009223027099003)(261022105027099003)(261026140227099003)(261028144727099003)(261026121527099003)(6133799003)(4143699003)(56012099006)(11063799006)(3023799007)(1580799027);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?iso-2022-jp?B?OFlIYWxwL1FMUzFGdE9vK3FrYzlrNUt6NDJWUUp4SWxIM0xwZXVTS3VR?=
+ =?iso-2022-jp?B?MXBFdHZieTFXSmh6bGF4TUJpRHV5WTR4OWJLbUdOUEkzcW90ZHUrY1c4?=
+ =?iso-2022-jp?B?TXJ5RkllRXR4RmF4THFUM1lsNmJoMGh5NFljdVdFdlRETktaVXRRYlJT?=
+ =?iso-2022-jp?B?bVh1YjRlckpsd3lBRW9nejlWY09HOEk5V0JHRER1M3BMTkUvSUlHb1pK?=
+ =?iso-2022-jp?B?Zmt0bTNITHRqT0RKQXYzeGZIczRuNHhtb2tUZ2dYUEp4dFBlTWprZEND?=
+ =?iso-2022-jp?B?WFZzbXJSZnJKeGo2S3VJOEthc0N6ZFFOZmVUSHduaStoRXdyU3psREY1?=
+ =?iso-2022-jp?B?WWtOL1JOSTEyVllxZS8vSlNvdWZvNkNMZ2NCMzlXaENnZVdPb1hBZkJw?=
+ =?iso-2022-jp?B?R283dVJCS1VwTVZoR0I1LzhhdWxVMGkyTHYrQ21yUktVeHBWYTlVanRZ?=
+ =?iso-2022-jp?B?RTRRUzFVUGYxc0I4dUtPL2ZwZFVMZVhoWHhXdHVwbDhaeUV1STFLMWxL?=
+ =?iso-2022-jp?B?eS9PbkVQT05Ud1VYVGpnMm1tSGtWbVQzNVd1SzM1dzYrV2FaSStVTjBy?=
+ =?iso-2022-jp?B?QTZJZ2RQUGNudWVUMFd0VWFsQ2c4b0hSWWZXclBWNjlNUnlMWno0SEti?=
+ =?iso-2022-jp?B?VUlFZTJVRmhiTjMyb2R3TEE3R2ZuV2J2aVphZnFvOHFZVm9xR25yTmFi?=
+ =?iso-2022-jp?B?Z3NraXhiUEY0Wm83dVBzUzgwMlZkUnhQRzhudjhVMjdiSEVvVmhhWTBm?=
+ =?iso-2022-jp?B?emJiTkhrdkJRNmlIU2FkRFRuMTJSdXMrZitkRUJPRThOZkpOWEFxSVZl?=
+ =?iso-2022-jp?B?MmpPandJeUlHQXNRbEZBWE9xUy9vVW1uZHlPQlY2ZXNwZGpkb2hsL012?=
+ =?iso-2022-jp?B?bG5ycFJSSkVJaGpwMkhOaVYwZXh5WDNjZzNRNDZQV1AvUm9ubDlIeEZp?=
+ =?iso-2022-jp?B?SkRsM1VDN0FBc3NxRmYvSUFpd3Q2UDVDNUFscTgvaWl3RmNNZGNHN2ZW?=
+ =?iso-2022-jp?B?eTFxeW1ROEdwbDhiSnB2c0FvVUs5QTd3dUE2UUdvVTlWcTVRZlU5Mktp?=
+ =?iso-2022-jp?B?Rm5GcGRXOGc5cUowWUI4OHJoVEVsZDNsYlExYm1vRE1rMmZWb2MyNXVS?=
+ =?iso-2022-jp?B?aU1IdS9uSXZvY0N6OWIycTRpTzBHcENEdzJFMVRhMWpFci9MSzZEZEtB?=
+ =?iso-2022-jp?B?cWhXRy9wOS9QTnJja25QdnhkMHdiZEpScC81TzBTK1EyOGIvU1lNTHFQ?=
+ =?iso-2022-jp?B?UWxyWGtOaFBQZHZqaC9Obm01aEJPalp0UCszQTJUajJWcllKdzByalI4?=
+ =?iso-2022-jp?B?WXJVMkRGVnNYWGljLzh5bTJQeWtHZnA4VWRpdVNVOHZXdm5OaFJNbkda?=
+ =?iso-2022-jp?B?T2l0TFJFNzNNeVA1dnZ1RzJjamtjNDB5MVh1NHJIbnlieGIxQjRoRE1W?=
+ =?iso-2022-jp?B?VjdOL0lsVTJkUTd1S01jSENLRWU4YjhDeUtON0phUnF5STBveUJkbHNG?=
+ =?iso-2022-jp?B?VEVZV24rcGwvK1djTDJFVkh2NnFNMFVNeEI4S1YyMWliTVJZUWN2MnF6?=
+ =?iso-2022-jp?B?U3lmZTMxcTBFcDZQaE5NZGlRdnpQM09FQUMya0VCbkp4YUVHNG1BZ1FF?=
+ =?iso-2022-jp?B?OTNZL2dYdmRjaHRvdXE0NUQwRHNzTlZuS0t2VmdhMFBBRmNEWjQwbktH?=
+ =?iso-2022-jp?B?TkhlOFBUVnJ5NHRrcHNvWXpjTnZ6Wm4wR1R2SDdRQWxNZCtnS0xPaWtp?=
+ =?iso-2022-jp?B?M21oSW1XbnVuZ0tDZ2ZoOFZqQlErTjRBOU5XNDFlT3VsTkJQSXFCWkxo?=
+ =?iso-2022-jp?B?QXZOVWpwNzFzMXBDTGp2SFBYeTFHdTVMM1pXZUFyNDlBWDR2TndzY0kr?=
+ =?iso-2022-jp?B?UVZQZDY2Q0FVTEpxUnNkTGJYcEU3QldxN1JBbEczc2xTTDhCTTR4YVhl?=
+ =?iso-2022-jp?B?Nm43QmJaZVNyb0FPQjRmdFZaZnlja2xsRCtjOUxwU2tBc1E4ZnZQS2hx?=
+ =?iso-2022-jp?B?Rk1pYXRoSFlGaFNQejJReHB5ME9STk1idHRBcGh1eG1VcXRQVURkWFIv?=
+ =?iso-2022-jp?B?dnVyQVFMbnVDb2RLdHl1UFBySnQzUEJXdlBuaHhtdi9HWUphY0xDRE5D?=
+ =?iso-2022-jp?B?cWNNM20vWEJQcUYvdmN1WFNmMmx5K0NoYWxZR1cxc3F6dmplZ2ROUHdj?=
+ =?iso-2022-jp?B?T2p6ZGVGVW1ickY1L2szTWwwWTUyc0pZNWQ1YzI1TW1DYWk5TzllMkRs?=
+ =?iso-2022-jp?B?b0orcDg4M3paVEg2SFFXRkFsTndSUHJoUkZGazhCR05uaWFBZWg3UGcz?=
+ =?iso-2022-jp?B?TXp4UStuNUwrQWFRa1J3amluejZDSkpOaGNEZjl1SnJSSmIzREsyZ2NX?=
+ =?iso-2022-jp?B?ZFdlT2JCUmZLR1JOMTFiTGEwbG5hUVFTTEllR3ZIeVpHR0VUL20wQkpP?=
+ =?iso-2022-jp?B?aWNKakh0SWxqWE5vTTRtbVIvcmdIdFlEWER1Z0dtbGRxTnFNaHpic1lG?=
+ =?iso-2022-jp?B?Qm1KaUd0b0J1NXJLZ1cyaUtpamtOeVdncHRXNWg3ZktRN2N2YWFaN203?=
+ =?iso-2022-jp?B?WVZXMHB5MD0=?=
+Content-Type: text/plain; charset="iso-2022-jp"
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
@@ -62,303 +179,117 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 04:59:59 +0000
+X-Exchange-RoutingPolicyChecked:
+	CXvlRit49XICTJr56Ool4skiyidV9ce6cknb/UANAYZRWH/SU/kl4mGADNzOLjVRCuKiZhI6zS8N0m7XbkUrMWt/ZDYPn8GwFstxdZ24dzRL7f9rAMBUCg0j5ohMialLcONdI/sfYNa7rauYkA3JvmGo3c+6zSz4baJguPpXF+015MgvLQPwkFFFDn9SQ/4tjtS3s4c/s6OsHcom7I2HUsjlIqDQANhx4rkSU3PmXHJlPVFE7sbvNjgP1PzkHeBILVx7VMEFDYdBFjb48QuL2BtXFTxC7JlIR+s+ZGJClz+FKCQzC0xezuSBn3T1vLHtElKPfesCjQGXhbZ4opaIdA==
+X-OriginatorOrg: fujitsu.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: TYKPR01MB884413.jpnprd01.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 4ce6358a-ce7f-46d8-9eee-08df60be1b3e
+X-MS-Exchange-CrossTenant-originalarrivaltime: 23 Dec 2026 06:29:32.6771
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: a19f121d-81e1-4858-a9d8-736e267fd4c7
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: 7EujOLlFTE9ETFxMAgynmMBJ26XoWq8D5YFaeziz5yhVMkedx5sVhzb+eZijdIG5DwPO7k60WojYaSoZvv2zA4U7ZPtFxrBPB/r9ym2c2Zo=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TY5PR01MB18393
 
-Thank you for your contribution! Sashiko AI review found 7 potential
-issues to consider:
-- [Critical] KVM: arm64: pvm: relax_perms() runs on stale PFN before GFN
-  check
-- [Medium] KVM: arm64: pvm: kvm_pvm_rmap_check() runs on -EAGAIN perm
-  faults
-- [Medium] KVM: arm64: pvm: non-yielding rmap purge under lock and
-  per-leaf unmap lock
-- [Medium] KVM: arm64: pvm: false sharing between rmap locks and
-  guest-entry fields
-- [Medium] KVM: arm64: re-entrant kvm_pvm_rmap_recover() from
-  pvm_vm_mem_abort()
-- [Medium] KVM: arm64: map_lock and rmap->lock contention in
-  pvm_vm_mem_abort()
-- [Low] KVM: arm64: data races on rmap.state and invalidate_seq in PVM
-  rmap
---
+Hello Will
 
-commit 4680a7ad33cccf5ecea36c6baf5ff86f67d57836
-Author: Kunkun Jiang <jiangkunkun@huawei.com>
+> On Fri, Nov 27, 2026 at 02:36:31PM +0900, Tomohiro Misono wrote:
+> > FUJITSU-MONAKA Erratum E#030001 affects FUJITSU-MONAKA CPU
+> > when using TLBI range operations.
+> >
+> > On affected FUJITSU-MONAKA CPUs, range-based TLBI operations
+> > targeting a VA or IPA may fail to invalidate TLB entries when
+> > addr[34:29] =3D=3D all 1 && addr[28:0] =3D=3D 0 for 512MB mappings.
+> > The affected instructions are:
+> >   RVA[L]E{1,2,3}*, RVAA[L]E1*, and RIPAS2[L]E1*.
+> >
+> > Work around the erratum by dropping TLB range capability from
+> > ID_AA64ISAR0_EL1 before detecting system capability. This means
+> > TLB range operations are disabled on both host and guest.
+> >
+> > Signed-off-by: Tomohiro Misono <misono.tomohiro@fujitsu.com>
+> >
+> > ---
+> > Changes in v4:
+> >  - rework patch to drop TLB range capability from ID_AA64ISAR0_EL1
+> >    before detecting system capability so that both KVM/pKVM sees
+> >    the sanitized reg value
+> > Changes in v3:
+> >  - disable TLB range operations on both host and guest
+> >  - use ERRATA_MIDR_ALL_VERSIONS macro
+> > ---
+> >  Documentation/arch/arm64/silicon-errata.rst |  2 ++
+> >  arch/arm64/Kconfig                          | 18 ++++++++++++++++++
+> >  arch/arm64/include/asm/cpucaps.h            |  2 ++
+> >  arch/arm64/kernel/cpu_errata.c              |  7 +++++++
+> >  arch/arm64/kernel/cpufeature.c              | 17 +++++++++++++++++
+> >  arch/arm64/tools/cpucaps                    |  1 +
+> >  6 files changed, 47 insertions(+)
+>=20
+> [...]
+>=20
+> > diff --git a/arch/arm64/kernel/cpufeature.c b/arch/arm64/kernel/cpufeat=
+ure.c
+> > index a8a1a73ba1b8..caeb72935f2c 100644
+> > --- a/arch/arm64/kernel/cpufeature.c
+> > +++ b/arch/arm64/kernel/cpufeature.c
+> > @@ -3998,8 +3998,25 @@ void __init setup_boot_cpu_features(void)
+> >  	setup_boot_cpu_capabilities();
+> >  }
+> >
+> > +static void __init apply_fujitsu_030001_workaround(void)
+> > +{
+> > +	struct arm64_ftr_reg *regp;
+> > +	u64 val;
+> > +
+> > +	if (!cpus_have_cap(ARM64_WORKAROUND_FUJITSU_030001))
+> > +		return;
+> > +
+> > +	regp =3D get_arm64_ftr_reg(SYS_ID_AA64ISAR0_EL1);
+> > +	/* disable TLBI range operation */
+> > +	val =3D regp->sys_val & ~ID_AA64ISAR0_EL1_TLB_MASK;
+> > +	val |=3D SYS_FIELD_PREP_ENUM(ID_AA64ISAR0_EL1, TLB, OS);
+> > +	update_cpu_ftr_reg(regp, val);
+> > +}
+>=20
+> I think we should do this with an erratum entry that is checked when
+> probing for range invalidation support. See how has_useable_cnp() checks
+> for ARM64_WORKAROUND_DISABLE_CNP.
 
-KVM: arm64: pvm: Index shadow leaves and page-table dependencies
+Thanks for the review.
+Do you mean the approach used in v3? In v3, host capability was dropped in =
+erratum entry.
+https://lore.kernel.org/all/20261119-monaka-fix-for-upstream-v3-2-057df4d2c=
+a3c@fujitsu.com/
 
-This commit adds reverse-mapping indices for 4 KiB PVM shadow leaves keyed
-by VA, output GFN, and guest page-table walk GFNs, along with pre-allocated
-per-vCPU caches, per-root publication serialization, and full-VM recovery
-when an index becomes inconsistent.
+I also updated kvm/sys_regs.c to sanitize guest-visible register but Sashik=
+o pointed out
+that pKVM code was not handled. To handle KVM/pKVM consistently, I updated =
+code in v4.
 
-> diff --git a/arch/arm64/include/asm/kvm_host.h b/arch/arm64/include/asm/k=
-vm_host.h
-> index e528651d1516a..e164ef2f98754 100644
-> --- a/arch/arm64/include/asm/kvm_host.h
-> +++ b/arch/arm64/include/asm/kvm_host.h
+FYI, I got following comment from Marc on v2:
+ ```
+ Ideally, TLBI_RANGE would be removed from the ID_AA64ISAR0_EL1 copy
+ that the kernel has, and KVM would simply inherit this. I'm not sure
+ we have a good way to do that other than doing horrible things with
+ the override masks.
 
-[ ... ]
+ Otherwise, something as simple as forcing the ID_AA64ISAR0_EL1 reset
+ value in sys_regs.c would work.
+ https://lore.kernel.org/all/86bj8t257n.wl-maz@kernel.org/
+ ```
 
-> @@ -516,6 +544,8 @@ struct kvm_arch {
-> =20
->  	/* PVM state */
->  	u64 pvm_timer_offset;
-> +	struct kvm_pvm_rmap rmap;
-> +	struct kvm_pvm_mmu_rmap identity_rmap;
->  	u16 identity_shadow_asid;
->  	struct kvm_pvm_mmu **suser_mmus;
->  	size_t suser_mmus_size;
+My intention was to implement the latter approach in v3 and the former in v=
+4.
 
-[Severity: Medium]
-Can placing rmap and identity_rmap adjacent to pvm_timer_offset and
-identity_shadow_asid cause cacheline false sharing?
+Would you prefer the approach in v3? If so, I think we could update pKVM co=
+de as well
+or may restrict pKVM on MONAKA.
 
-pvm_timer_offset is read on guest timer accesses and identity_shadow_asid
-is read on MMU-off guest entries in __pvm_load_stage1(), while rmap.lock
-and the rmap trees are dirtied on every 4 KiB shadow fault across all
-vCPUs.  The same layout issue appears in struct kvm_pvm_mmu in
-arch/arm64/kvm/pvm/mmu.h, where rmap sits immediately after kern_pgd_phys
-and shadow_asid, both read on every guest entry in __pvm_load_stage1().
-Separating the hot-dirtied rmap structures onto their own cachelines would
-avoid cross-CPU coherence traffic.
+Regards,
+Tomohiro Misono
 
-[ ... ]
-
-> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
-> index 64c89f51e3879..5453d3691ebc7 100644
-> --- a/arch/arm64/kvm/mmu.c
-> +++ b/arch/arm64/kvm/mmu.c
-
-[ ... ]
-
-> @@ -2464,6 +2474,13 @@ static int pvm_vm_mem_abort(const struct kvm_s2_fa=
-ult_desc *s2fd)
->  			goto out_unlock;
->  	}
-> =20
-> +	ret =3D kvm_pvm_rmap_begin(s2fd->mmu, &ctx, s2fd->s1);
-> +	if (ret) {
-> +		if (ret =3D=3D -E2BIG)
-> +			reclaim =3D s2fd->mmu;
-> +		goto out_unlock;
-> +	}
-> +
->  	if (perm_fault) {
->  		ret =3D kvm_pgtable_stage2_relax_perms(pgt, addr, prot,
->  						   KVM_PGTABLE_WALK_SHARED);
-> @@ -2473,6 +2490,9 @@ static int pvm_vm_mem_abort(const struct kvm_s2_fau=
-lt_desc *s2fd)
->  					   __pfn_to_phys(s2vi.pfn), prot,
->  					   memcache, KVM_PGTABLE_WALK_SHARED);
->  	}
-> +	if (!ret || ret =3D=3D -EAGAIN)
-> +		kvm_pvm_rmap_check(s2fd->mmu, addr, gfn);
-> +	kvm_pvm_rmap_end(s2fd->mmu);
-
-[Severity: Critical]
-Can a guest use a permission fault to make a read-only host physical page
-writable in a shared shadow page table?
-
-Suppose vCPU0 maps VA to a read-only GFN1 backed by host page P1 (such as
-the host ZERO_PAGE or a read-only memslot), then updates its guest stage-1
-PTE for VA to point to a writable GFN2 without issuing a TLBI and writes
-to VA.  Hardware raises a permission fault on the stale shadow PTE.
-pvm_vm_mem_abort() resolves gfn to GFN2, but kvm_pvm_rmap_begin() does not
-verify entry->gfn =3D=3D ctx->gfn before kvm_pgtable_stage2_relax_perms()
-clears AP2 in place on the existing shadow PTE still pointing to P1:
-
-CPU0 (vCPU0)                      CPU1 (vCPU1, shared shadow root)
-pvm_vm_mem_abort(perm_fault, GFN2)
-  kvm_pvm_rmap_begin()
-  kvm_pgtable_stage2_relax_perms()
-    clears AP2 on stale VA -> P1
-  kvm_pvm_rmap_check()
-    entry->gfn !=3D GFN2 -> UNTRUSTED
-  __kvm_tlb_flush_vmid()
-  read_unlock(&kvm->mmu_lock)
-                                  writes to VA -> overwrites host P1
-                                    <-- host read-only page corrupted
-  write_lock(&kvm->mmu_lock)
-  kvm_pvm_rmap_recover()
-
-Verifying entry->gfn =3D=3D ctx->gfn before relaxing permissions (or replac=
-ing
-the mapping via kvm_pgtable_stage2_map() on mismatch) would prevent
-exposing a writable mapping to P1.
-
-[Severity: Medium]
-Should kvm_pvm_rmap_check() be skipped when
-kvm_pgtable_stage2_relax_perms() returns -EAGAIN?
-
-If another CPU unmaps the leaf before shadow_seq is sampled (or at any
-time for MMU-off identity mappings where s2fd->s1 is NULL),
-stage2_attr_walker() sees !kvm_pte_valid(ctx->old) and returns -EAGAIN
-without creating a mapping.  Calling kvm_pvm_rmap_check() then finds no
-rmap entry, sets rmap->state to PVM_RMAP_UNTRUSTED, and triggers a full-VM
-kvm_pvm_rmap_recover() under write_lock(&kvm->mmu_lock), which can cascade
-across sibling vCPUs with in-flight permission faults.
-
-Similarly, on a translation fault where two GFNs share the same host PFN
-with unchanged attributes, stage2_pte_needs_update() returns -EAGAIN
-without updating entry->gfn, causing kvm_pvm_rmap_check() to escalate to
-full-VM recovery.
-
-> @@ -2486,6 +2506,15 @@ static int pvm_vm_mem_abort(const struct kvm_s2_fa=
-ult_desc *s2fd)
->  	if (!ret && (prot & KVM_PGTABLE_PROT_W))
->  		mark_page_dirty_in_slot(kvm, s2fd->memslot, gfn);
-> =20
-> +	if (reclaim || READ_ONCE(kvm->arch.rmap.state) !=3D PVM_RMAP_COMPLETE) {
-> +		write_lock(&kvm->mmu_lock);
-> +		if (kvm->arch.rmap.state !=3D PVM_RMAP_COMPLETE)
-> +			kvm_pvm_rmap_recover(kvm, true);
-> +		else if (ret =3D=3D -E2BIG)
-> +			kvm_pvm_rmap_reclaim_leaf(reclaim, addr);
-> +		write_unlock(&kvm->mmu_lock);
-> +		return 0;
-> +	}
->  	return ret =3D=3D -EAGAIN ? 0 : ret;
->  }
-
-[Severity: Medium]
-Can concurrent faulting vCPUs re-enter kvm_pvm_rmap_recover() while an
-earlier recovery is still in progress?
-
-pvm_vm_mem_abort() tests kvm->arch.rmap.state !=3D PVM_RMAP_COMPLETE, which
-is true for both PVM_RMAP_UNTRUSTED and PVM_RMAP_RECOVERING.  Inside
-kvm_pvm_rmap_recover(), kvm_pvm_unmap_all(kvm, true) -> ... ->
-stage2_apply_range() calls cond_resched_rwlock_write(&kvm->mmu_lock) when
-other vCPUs queue on write_lock(&kvm->mmu_lock):
-
-CPU0                              CPU1
-write_lock(&kvm->mmu_lock)
-kvm_pvm_rmap_recover()
-  rmap.blocked++ (0 -> 1)
-  rmap.state =3D PVM_RMAP_RECOVERING
-  kvm_pvm_unmap_all(kvm, true)
-    cond_resched_rwlock_write()
-                                  write_lock(&kvm->mmu_lock)
-                                  state !=3D PVM_RMAP_COMPLETE -> true
-                                  kvm_pvm_rmap_recover()
-                                    rmap.blocked++ (1 -> 2)
-                                    ...
-                                    rmap.state =3D PVM_RMAP_COMPLETE
-                                    rmap.blocked-- (2 -> 1)
-                                      <-- COMPLETE while blocked > 0
-                                  write_unlock(&kvm->mmu_lock)
-
-Concurrent vCPUs stack redundant full-VM unmap and emptiness walks, and
-the first finisher transitions rmap.state to PVM_RMAP_COMPLETE while
-rmap.blocked is still non-zero, causing faulting vCPUs to busy-retry
--EAGAIN in kvm_pvm_rmap_begin() until all stacked recoveries finish.
-Checking state =3D=3D PVM_RMAP_UNTRUSTED before entering
-kvm_pvm_rmap_recover() would avoid re-entry.
-
-[Severity: Low]
-Are the unmarked stores to rmap.state and invalidate_seq data races
-against their lockless READ_ONCE() readers?
-
-pvm_vm_mem_abort() reads kvm->arch.rmap.state locklessly with READ_ONCE()
-after read_unlock(&kvm->mmu_lock), while kvm_pvm_rmap_check(),
-kvm_pvm_rmap_map(), kvm_pvm_rmap_unmap(), kvm_pvm_rmap_reclaim_leaf(),
-and kvm_pvm_rmap_recover() update rmap->state with plain stores.
-Likewise, kvm_pvm_rmap_reclaim_leaf() increments arch->invalidate_seq with
-a plain arch->invalidate_seq++ while pvm_handle_guest_abort() reads it
-locklessly with READ_ONCE().  Using WRITE_ONCE() for those writes would
-avoid KCSAN data-race reports.
-
-[ ... ]
-
-> diff --git a/arch/arm64/kvm/pvm/rmap.c b/arch/arm64/kvm/pvm/rmap.c
-> new file mode 100644
-> index 0000000000000..3c4288dd96a97
-> --- /dev/null
-> +++ b/arch/arm64/kvm/pvm/rmap.c
-
-[ ... ]
-
-> +void kvm_pvm_rmap_purge(struct kvm_s2_mmu *mmu)
-> +{
-> +	struct kvm_pvm_mmu_rmap *mrmap =3D kvm_pvm_mmu_rmap(mmu);
-> +	struct kvm_pvm_rmap *rmap =3D pvm_rmap_from_mmu(mmu);
-> +	struct rb_node *node;
-> +
-> +	lockdep_assert_held_write(&kvm_s2_mmu_to_kvm(mmu)->mmu_lock);
-> +	spin_lock(&rmap->lock);
-> +	while ((node =3D rb_first(&mrmap->vas)))
-> +		pvm_rmap_remove(rb_entry(node, struct pvm_rmap_entry, va_node));
-> +	spin_unlock(&rmap->lock);
-> +}
-
-[Severity: Medium]
-Can kvm_pvm_rmap_purge() hold write_lock(&kvm->mmu_lock) and
-spin_lock(&rmap->lock) without yielding across all 4 KiB entries of a
-root on teardown?
-
-On process exit, kvm_mmu_notifier_release() ->
-kvm_free_stage2_pgd(&kvm->arch.mmu) clears kvm->arch.mmu.pgt, so the
-subsequent kvm_pvm_destroy_mmu() -> kvm_pvm_unmap_all() returns early and
-leaves all shadow leaves to be torn down in pvm_free_mmu() ->
-kvm_free_stage2_pgd() -> kvm_pvm_rmap_purge() with preemption disabled
-across the entire rb_first() / pvm_rmap_remove() loop.  Detaching the
-entries under lock and freeing them outside the lock (as
-guest_s2_tracking_destroy() does in kvm_free_stage2_pgd()) would avoid
-scheduling stalls on large guests.
-
-In addition, on full-root unmaps through stage2_unmap_walker(),
-kvm_pvm_rmap_unmap() takes spin_lock(&rmap->lock) redundantly on every
-4 KiB leaf despite write_lock(&kvm->mmu_lock) already being held, and
-performs an O(log N) pvm_rmap_find_va() lookup per leaf.
-
-> +int kvm_pvm_rmap_begin(struct kvm_s2_mmu *mmu, struct kvm_pvm_rmap_ctx *=
-ctx,
-> +		       const struct kvm_s1_trans *trans)
-> +{
-> +	struct kvm *kvm =3D kvm_s2_mmu_to_kvm(mmu);
-> +	struct kvm_pvm_rmap *rmap =3D &kvm->arch.rmap;
-> +	struct kvm_pvm_mmu_rmap *mrmap =3D kvm_pvm_mmu_rmap(mmu);
-> +	struct kvm_pvm_rmap_cache *cache =3D ctx->cache;
-> +	struct pvm_rmap_entry *entry;
-> +	unsigned int j, entries =3D 0, deps =3D 0;
-> +	int ret =3D -EAGAIN;
-> +
-> +	lockdep_assert_held(&kvm->mmu_lock);
-> +	spin_lock(&mrmap->map_lock);
-> +	spin_lock(&rmap->lock);
-
-[ ... ]
-
-> +void kvm_pvm_rmap_check(struct kvm_s2_mmu *mmu, u64 addr, gfn_t gfn)
-> +{
-> +	struct kvm_pvm_mmu_rmap *mrmap =3D kvm_pvm_mmu_rmap(mmu);
-> +	struct kvm_pvm_rmap *rmap =3D pvm_rmap_from_mmu(mmu);
-> +	struct pvm_rmap_entry *entry;
-> +
-> +	lockdep_assert_held(&mrmap->map_lock);
-> +	spin_lock(&rmap->lock);
-> +	entry =3D pvm_rmap_find_va(mmu, addr & PAGE_MASK);
-> +	if (!entry || entry->gfn !=3D gfn)
-> +		rmap->state =3D PVM_RMAP_UNTRUSTED;
-> +	spin_unlock(&rmap->lock);
-> +}
-
-[Severity: Medium]
-Does holding mrmap->map_lock across the full stage-2 walk and cache
-maintenance, plus taking VM-global rmap->lock up to three times per 4 KiB
-fault, serialize concurrent PVM faults?
-
-Before this patch, pvm_vm_mem_abort() ran under read_lock(&kvm->mmu_lock)
-with KVM_PGTABLE_WALK_SHARED.  Now mrmap->map_lock is held from
-kvm_pvm_rmap_begin() to kvm_pvm_rmap_end() across table walks,
-allocations, and 4 KiB D-cache and I-cache maintenance in
-stage2_map_walker_try_leaf(), serializing all vCPUs sharing a skern_mmu
-or suser_mmu.  Even across independent per-vCPU roots, every 4 KiB
-translation fault bounces the single VM-wide rmap->lock three times: in
-kvm_pvm_rmap_begin(), kvm_pvm_rmap_map(), and a redundant third lookup in
-kvm_pvm_rmap_check() immediately after kvm_pvm_rmap_map() while
-mrmap->map_lock is still held.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223032939.2588=
--1-jiangkunkun@huawei.com?part=3D77
+>=20
+> Will
