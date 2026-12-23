@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798000661;
-	b=xLF9q2en3ZPCuzfkqYi8nRP1vyE03h1s3ZqEkMWoW6tWp2a25qu/lwJkfkd3EOz3cPEQ
-	 tY6n0l3GYTcyv9uvhtsjzk9ppRE1Kw8/0tLbgctQ4//bepFWwzgijAq75gUTavrCOKVzq
-	 Dzb4vuvj17YBl4j4vfKrI1IK9snc/AjXr7NOK5YNxbNcAkflMR1eG/ksMp4WO5fYYuwxZ
-	 61fxfc0FflooOMPlZLxX+1oErcWWmU76bSCgfSW3NrXXiNmHptNmC65/nmBzBeFSKTKJz
-	 LThQa5ZJTyo9wvs1mdSgHwywGExLvr/dZNqETgtkcO3dsENIJmIbXbckg5lytEuGu7w==
+	t=1798000678;
+	b=5EzoPTrbxcR2DHZ64LJ/nadKQTkThVnUG+Gdfa8IGjolBXDN1ZAQfR3XZ+ZSYm4grxQB
+	 6LXgr01DhISRuOmYNCbBi2ZNlHeSIRMNDfcyKawPPoTyZNHqMZmf5NukZbq6kIBH39PcZ
+	 VxqQAS+cwLjVoH5+WrvHM+BpTtP1V8MrH27Htdr5iPhs/cQhjIuHRh1sqPJFHoAUMQ443
+	 SO2Dys3od0IG+pEXEeEfRGRcMwLfZpqCCS38WSkVWXQXia3dxr1vP0Szw8lFejNHqHCB0
+	 YphieThB782QOM7ytd7dh+wvOgomRKTePf55/kYpjVRsXv/PlZ9oEnLjGUf4A4BETYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798000661;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798000678;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=5P2GosCBeF+LG0bOQ9VcRk+LUDRAYSPfzL846PF5/x4=;
-	b=K+wCcoA91O08Cd7j6gC/6j5ZX+EDSCdzlADyAHdWs/Ry6to0wh36VuP7viy4gt63mwKd
-	 vLc3sqo2MVUZOvUaowoTs6bdqKJ2exrFryDIQjoRD+AtCdp+aVBGRgjZddBHydY0y4Jcb
-	 uTVw4Cp8nJYDXaWGzXeE0xLLDck1FZDSEoB5xJynmTuftY8KHw74wMXZNQakttJCsCc3K
-	 DqALf07z/YSpv4eOxv6CkpfuqawZir9qZwQ2fvrHcaFpX0//S7Cs0TcVZZUmilZaZx4e4
-	 XYd2JjJXVq7Sjtvz0bQb1BjZ9lD78eM6r7dzHstwLX0+N0pUs+YMAiClJFOYc5qSGDQ==
+	bh=cljPZIBRZv9tB4wTLLmltLXOecZOrLRiWDneUGWmKnY=;
+	b=KUDVk8Wfht6oKaJ/k2NfPja2EnVHJnGzbpImdpLovjxxjPjnf4Ib7uNeEmFkFbGUy+G+
+	 jWv6mB/R/CNFuRSj4lXEXZ7CJnm2OkBHy1Zm7Dj1MCXHnBNr2606RSaJRoVJ009M/x39M
+	 cVGp29nA2cNqhNShB9m1PDcoKLiqH0KbufzlJuHL8LoGgm/I9Ro2SMX7FUzk5E7Bb5V2T
+	 h21nxQ4Yw1FdFIni42rKW6aGtEw9FuOivM1zLtoCYuzfhJH2IOc61Rqo0hjjswwIa5Vyd
+	 4T9h6SdchVqh4YEQNfQWq2pFJyzIO2eRMV/LTkun52I//rcEIAaPwM68qgue8FwJwUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e39gtrfm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oq8DxCXV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5244E606A33B;
-	Wed, 23 Dec 2026 04:37:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E394A606A31A;
+	Wed, 23 Dec 2026 04:37:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e39gtrfm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A4C321F000D9;
-	Wed, 23 Dec 2026 04:37:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oq8DxCXV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8FF851F000D9;
+	Wed, 23 Dec 2026 04:37:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798000660;
-	bh=5P2GosCBeF+LG0bOQ9VcRk+LUDRAYSPfzL846PF5/x4=;
+	s=k20260515; t=1798000677;
+	bh=cljPZIBRZv9tB4wTLLmltLXOecZOrLRiWDneUGWmKnY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=e39gtrfmF6vnnlojiyfzl0mBQwzqlPwESqhNy6K6sVLGXPmHxpfYviSHpV5QVVMl4
-	 kJs/d/sEcB355DXtu5s+Zbm7mQT1p4KBDiBBsfbsnEnB7q7FMB9g2x1hRRCSTE0tP7
-	 uAXzTVXgqUW/Abt3LoQCX/W+9HaYvj5zwB7D11ANqBj9MIY/tfFdUNYONG7IScAzEX
-	 3aOxDXI6YOtuY6VkKcVPCOsVZI4aJlZ5ZYH4hYlDuuaX/u4lC3plU07ElzjhN8Xa2j
-	 JHt+m+kvx/TdlA/Kg2yUNPzKKDtR/Fa2PC9uqiKgNKCieVKv0U0qRmNLGVWNLotYZt
-	 gO5EJShjF9O8A==
-Message-ID: <sashiko-outbox-285508@kernel.org>
+	b=oq8DxCXVqgFZVVK3Oyhy+/tBSibBQxVDM8fC6juVYTpjWJV1e5gIeDY8oSzoKaVpl
+	 Qi6jauTqtZM2+I3f3nSEcZl6ShVbes8CJSMOLP9pqnqqnIwxfGp7pOlqo6joZ4YX+w
+	 Fs2mj5Sp9vP5zGSX5CE377UHwONgYDxat7C1hClrOUXd09a2k6v16GjNkkYWsCKs4Q
+	 kWUxW2occOnUllxA3PbGSEBav6/vAaoUqDjaTtJA5NY9G4cbz66Q/zZlxtBb/z+oJx
+	 f1uI9+Jk38oKZEc6RL+RjfzCh9eOAIbmtShYaI1JXN1OG8er7KgJN1240dS+0Rj71V
+	 Um3c1xWUvkDjg==
+Message-ID: <sashiko-outbox-285509@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 52/86] KVM: arm64: pvm: Install shadow mappings on
- guest faults
+Subject: Re: [RFC PATCH 53/86] KVM: arm64: pvm: Switch shadow translation
+ state at guest entry
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Kunkun Jiang" <jiangkunkun@huawei.com>
 Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, "Oliver Upton" <oupton@kernel.org>, "Marc
  Zyngier" <maz@kernel.org>
-In-Reply-To: <20261223032939.2588-53-jiangkunkun@huawei.com>
+In-Reply-To: <20261223032939.2588-54-jiangkunkun@huawei.com>
 References: <20261223032939.2588-1-jiangkunkun@huawei.com>
- <20261223032939.2588-53-jiangkunkun@huawei.com>
+ <20261223032939.2588-54-jiangkunkun@huawei.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvmarm@lists.linux.dev
@@ -62,332 +62,201 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 04:37:40 +0000
+Date: Wed, 23 Dec 2026 04:37:57 +0000
 
-Thank you for your contribution! Sashiko AI review found 11 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Critical] KVM: arm64: pvm: pvm_vm_mem_abort() relaxes stale shadow
-  PTEs in-place
-- [High] KVM: arm64: pvm_vm_mem_abort() skips invalidating check with
-  MMU off
-- [High] KVM: arm64: pvm: pvm_vm_s2_ops causes O(N) broadcast TLBI
-  storms on unmap and range flush
-- [Medium] KVM: arm64: pvm_vm_mem_abort() omits AF bit when guest MMU is
-  disabled
-- [Medium] KVM: arm64: pvm_handle_guest_abort() leaks -ENOEXEC to
-  userspace
-- [Medium] KVM: arm64: pvm_handle_guest_abort() bypasses
-  kvm_handle_guest_sea()
-- [Medium] KVM: arm64: pvm: pvm_vm_mem_abort() dirties kern_pgd and
-  over-flushes TLB on faults
-- [Medium] KVM: arm64: pvm: redundant read_lock(&kvm->mmu_lock) on every
-  4 KiB RAM fault
-- [Medium] KVM: arm64: pvm: kvm_pvm_s1_access_denied() ignores faulting
-  privilege level
-- [Low] KVM: arm64: pvm_handle_guest_abort() rejects valid high MMIO
-  IPAs with SEA
-- [Low] KVM: arm64: pvm: data race on kvm->arch.invalidate_seq in
-  pvm_handle_guest_abort()
+- [Medium] KVM: arm64: pvm: pvm_check_tbi1() rejects TBI1=3D0 guests on
+  MTE hosts
+- [Medium] KVM: arm64: pvm: EL0 TTBR1 denial in
+  kvm_pvm_s1_access_denied() is too late
+- [Low] KVM: arm64: pvm: in-place TTBR1_EL1 switch without idmap BBM in
+  switch.c
+- [Low] KVM: arm64: pvm: __pvm_load_stage1() ignores guest FEAT_E0PD
+  gating
 --
 
-commit a1b6d464f86466fbad1b162089373ab601340317
+commit 75f2937db221c1b533660be986528e745f496052
 Author: Kunkun Jiang <jiangkunkun@huawei.com>
 
-KVM: arm64: pvm: Install shadow mappings on guest faults
+KVM: arm64: pvm: Switch shadow translation state at guest entry
 
-This patch adds guest abort handling and shadow stage-1 leaf installation
-for PVM mode, walking guest stage-1 tables when the guest MMU is enabled
-and resolving guest RAM through KVM's PFN fault path.
+This patch switches TCR_EL1, TTBR0_EL1, and TTBR1_EL1 to the PVM shadow
+translation roots on guest entry and restores the host state on normal and
+panic exits. It also rejects guests that enable the MMU with TBI1 clear on
+hosts with TBI1 set, and denies virtual EL0 access to the TTBR1 kernel
+window in both hardware and the software fault path.
 
-> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
-> index 3048b2d0516e1..ba20fc9754658 100644
-> --- a/arch/arm64/kvm/mmu.c
-> +++ b/arch/arm64/kvm/mmu.c
-
-[ ... ]
-
-> @@ -2283,6 +2304,130 @@ static int kvm_s2_fault_map(const struct kvm_s2_f=
-ault_desc *s2fd,
+> diff --git a/arch/arm64/kvm/hyp/vhe/switch.c b/arch/arm64/kvm/hyp/vhe/swi=
+tch.c
+> index ec8d08b35b142..b706d93c2c271 100644
+> --- a/arch/arm64/kvm/hyp/vhe/switch.c
+> +++ b/arch/arm64/kvm/hyp/vhe/switch.c
 
 [ ... ]
 
-> +	read_lock(&kvm->mmu_lock);
-> +	ret =3D -EAGAIN;
-> +	if (mmu_invalidate_retry(kvm, s2vi.mmu_seq))
-> +		goto out_unlock;
-> +	if (s2fd->s1 && (mmu_invalidate_retry(kvm, s2fd->walk_seq) ||
-> +			kvm->arch.invalidating ||
-> +			kvm->arch.invalidate_seq !=3D s2fd->shadow_seq))
-> +		goto out_unlock;
-
-[Severity: High]
-Can an MMU-off fault install a leaf into kvm->arch.mmu while
-kvm_pvm_unmap_all() is in progress?
-
-When kvm_pvm_unmap_all(kvm, true) sweeps kvm->arch.mmu outside a host MMU
-notifier (for example from stage2_flush_vm() or stage2_unmap_vm()),
-stage2_apply_range() can drop kvm->mmu_lock between 1 GiB chunks via
-cond_resched_rwlock_write() while kvm->arch.invalidating remains non-zero:
-
-CPU0                              CPU1 (guest MMU off, s2fd->s1 =3D=3D NULL)
-kvm_pvm_unmap_all(kvm, true)
-  write_lock(&kvm->mmu_lock)
-  arch->invalidating++
-  kvm_stage2_unmap_range(...)
-    ...
-    cond_resched_rwlock_write()
-                                  pvm_vm_mem_abort()
-                                    read_lock(&kvm->mmu_lock)
-                                    /* s2fd->s1 is NULL, skips check */
-                                    kvm_pgtable_stage2_map(...) <-- stale P=
-TE
-                                    read_unlock(&kvm->mmu_lock)
-  arch->invalidating--
-  write_unlock(&kvm->mmu_lock)
-
-Because the kvm->arch.invalidating check is gated on s2fd->s1, CPU1 can
-populate an already-swept chunk of kvm->arch.mmu, leaving stale mappings
-behind.  The ESR_ELx_FSC_ACCESS branch in pvm_handle_guest_abort() has the
-same issue when !enabled short-circuits both kvm->arch.invalidating and
-mmu_invalidate_retry() before calling kvm_pgtable_stage2_mkyoung().
-
-> +
-> +	if (s2fd->s1) {
-> +		ret =3D adjust_shadow_s1_prots(vcpu, s2fd->s1, &prot);
-> +		if (ret)
-> +			goto out_unlock;
-> +	}
-
-[Severity: Medium]
-Does skipping adjust_shadow_s1_prots() when s2fd->s1 is NULL leave
-KVM_PGTABLE_PROT_AF unset on MMU-off shadow leaves?
-
-kvm_s2_fault_compute_prot() never sets KVM_PGTABLE_PROT_AF, and
-pvm_s1_set_prot_attr() only sets the hardware Access Flag bit when that
-flag is present.  Every page mapped while the guest MMU is disabled will
-therefore be installed with AF=3D0 and immediately take a follow-up Access
-Flag fault on re-entry on hosts without hardware AF management.
-
-> +
-> +	if (perm_fault) {
-> +		ret =3D kvm_pgtable_stage2_relax_perms(pgt, addr, prot,
-> +						   KVM_PGTABLE_WALK_SHARED);
-> +		tlb_flushed =3D !ret;
-> +	} else {
-> +		ret =3D kvm_pgtable_stage2_map(pgt, addr, PAGE_SIZE,
-> +					   __pfn_to_phys(s2vi.pfn), prot,
-> +					   memcache, KVM_PGTABLE_WALK_SHARED);
-> +	}
-
-[Severity: Critical]
-Can a guest gain write access to a read-only host page by rewriting its
-stage-1 PTE without a TLBI before taking a permission fault?
-
-Guest stage-1 tables live in writable guest RAM and are not
-write-protected, so a guest can map VA to a read-only host page (such as
-empty_zero_page, a COW page, or a KVM_MEM_READONLY slot), read it to
-install an EL0_RO shadow leaf, then rewrite its stage-1 PTE to point VA at
-a writable RAM page without issuing a TLBI and write to VA.  On the
-resulting ESR_ELx_FSC_PERM fault, pvm_vm_mem_abort() pins the new writable
-page into s2vi.pfn and calls kvm_pgtable_stage2_relax_perms(), which clears
-AP2 in-place on the existing shadow leaf without checking that the leaf's
-PA or memory attributes still match.  The guest then gets hardware write
-access to the old read-only host page while kvm_release_faultin_page() and
-mark_page_dirty_in_slot() mark the new page dirty instead.
-
-Two other variants follow the same path: if the stale leaf maps a non-RAM
-VM_PFNMAP page and the guest remaps VA to executable RAM without a TLBI,
-stage2_attr_walker() invokes icache_inval_pou() on the stale non-RAM
-address; and if the guest changes a Device leaf to Normal WB executable for
-the same GPA without a TLBI, clearing UXN/PXN leaves an executable Device
-mapping.
-
-> +
-> +	if (s2fd->s1 && kvm_pvm_is_kernel_va(addr) && !ret)
-> +		kvm_pvm_set_kern_pgd(vcpu->arch.skern_mmu,
-> +				     READ_ONCE(pgt->pgd[PTRS_PER_PGD - 1]));
-> +	if ((!ret || ret =3D=3D -EAGAIN) &&
-> +	    (!tlb_flushed || (s2fd->s1 && kvm_pvm_is_kernel_va(addr))))
-> +		kvm_call_hyp(__kvm_tlb_flush_vmid, s2fd->mmu);
-
-[Severity: Medium]
-Does calling kvm_pvm_set_kern_pgd() unconditionally here dirty the shared
-skern_mmu->kern_pgd cacheline and emit dsb(ishst)/isb() barriers on every
-4 KiB guest kernel fault even when the PGD entry has not changed?
-
-Also, issuing __kvm_tlb_flush_vmid() on every invalid-to-valid translation
-fault is unnecessary when kvm_pgtable_stage2_map() already emits dsb(ishst)
-and stage2_try_break_pte() handles break-before-make on replacements.
+> @@ -712,6 +743,47 @@ static bool fixup_guest_exit(struct kvm_vcpu *vcpu, =
+u64 *exit_code)
+>  	return __fixup_guest_exit(vcpu, exit_code, hyp_exit_handlers);
+>  }
+> =20
+> +/* Keep both TCR switches within the caller's PAC frame. */
+> +static __always_inline void __pvm_load_stage1(struct kvm_vcpu *vcpu,
+> +					      struct kvm_cpu_context *host_ctxt)
+> +{
 
 [ ... ]
 
-> @@ -2445,6 +2590,131 @@ int kvm_handle_guest_sea(struct kvm_vcpu *vcpu)
-
-[ ... ]
-
-> +	idx =3D srcu_read_lock(&kvm->srcu);
-> +	if (enabled) {
-> +		s2fd.shadow_seq =3D READ_ONCE(kvm->arch.invalidate_seq);
-> +		ret =3D kvm_pvm_vcpu_select_mmu(vcpu, true);
-
-[Severity: Low]
-Is this an unmarked data race with kvm_pvm_unmap_all()?
-
-pvm_handle_guest_abort() reads kvm->arch.invalidate_seq with READ_ONCE()
-outside kvm->mmu_lock, while kvm_pvm_unmap_all() updates it with plain
-arch->invalidate_seq++.  Updating the writers to use WRITE_ONCE() (or
-sampling shadow_seq under kvm->mmu_lock) would avoid a KCSAN splat.
-
-> +		if (ret) {
-> +			if (ret =3D=3D -EAGAIN)
-> +				ret =3D 1;
-> +			goto out;
-> +		}
-> +		s2fd.walk_seq =3D READ_ONCE(kvm->mmu_invalidate_seq);
-> +		/* Sample the sequence before reading any guest table entries. */
-> +		smp_rmb();
-> +		ret =3D kvm_pvm_walk_shadow_s1(vcpu, va, &trans);
-> +		read_lock(&kvm->mmu_lock);
-> +		if (ret =3D=3D -EAGAIN || mmu_invalidate_retry(kvm, s2fd.walk_seq) ||
-> +		    kvm->arch.invalidating ||
-> +		    kvm->arch.invalidate_seq !=3D s2fd.shadow_seq) {
-> +			ret =3D 1;
-> +		} else if (ret || kvm_pvm_s1_access_denied(vcpu, &trans)) {
-> +			ret =3D kvm_pvm_inject_s1_fault(vcpu, trans.esr & ESR_ELx_FSC);
-> +		} else if (!kvm_pvm_shadow_s1_supported(va)) {
-> +			/* A legal guest translation outside the supported shadow VA. */
-> +			ret =3D -EOPNOTSUPP;
-> +		}
-> +		read_unlock(&kvm->mmu_lock);
-
-[Severity: Medium]
-Does every valid 4 KiB RAM fault need to take read_lock(&kvm->mmu_lock)
-here?
-
-On the common RAM fault path, nothing in kvm_pvm_s1_access_denied() or
-kvm_pvm_shadow_s1_supported() depends on kvm->mmu_lock, and
-pvm_vm_mem_abort() immediately re-acquires read_lock(&kvm->mmu_lock) and
-re-checks the same walk_seq, invalidating, and shadow_seq values.  Only the
-slow paths that inject a fault, return -EOPNOTSUPP, or handle MMIO/SEA need
-to validate the sequences under the lock before leaving this function.
-
-[ ... ]
-
-> +	if (ipa >=3D min_t(u64, kvm_phys_size(&kvm->arch.mmu), PVM_SHADOW_S1_KE=
-RNEL_BASE)) {
-> +		ret =3D kvm_inject_sea(vcpu, esr_trap_is_iabt(s2fd.esr), va);
-> +		goto out;
+> +	if (!vcpu_mode_priv(vcpu)) {
+> +		tcr |=3D guest_tcr & TCR_E0PD0;
+> +		tcr |=3D TCR_E0PD1;
 > +	}
 
 [Severity: Low]
-Should MMIO and VGIC accesses above PVM_SHADOW_S1_KERNEL_BASE be rejected
-with SEA when the guest MMU is enabled?
+Should TCR_E0PD0 be gated on kvm_has_feat(vcpu->kvm, ID_AA64MMFR2_EL1, E0PD,
+IMP)?
 
-On a 48-bit IPA VM, vgic_check_iorange() still accepts GIC regions up to
-kvm_phys_size(&kvm->arch.mmu), and MMIO accesses with the guest MMU enabled
-do not install an identity shadow mapping at ipa.  Either
-vgic_check_iorange() should enforce the same PVM_SHADOW_S1_KERNEL_BASE
-limit, or MMIO accesses with the guest MMU enabled should not be capped
-here.
+pvm_filter_id_reg() leaves ID_AA64MMFR2_EL1.E0PD writable, so userspace can
+hide FEAT_E0PD from the VM via KVM_SET_ONE_REG.  If such a guest sets bit 55
+in TCR_EL1, hardware (and pvm_s1_setup_walk()) still enforces E0PD0 and
+faults virtual EL0 TTBR0 accesses instead of treating the bit as disabled,
+unlike __pvm_load_sctlr() gating SCTLR_EL1_nAA on AT or __s1_translate()
+gating TCR_E0PD0 on E0PD.
+
+> +	/* Unsupported T0SZ must fault on access, not reuse MMU-off mappings. */
+> +	if (mmu_enabled && !shadow)
+> +		ttbr0 =3D empty_ttbr0;
+> +
+> +	/* Keep TTBR0 empty until the table layout is synchronized. */
+> +	cpu_set_reserved_ttbr0();
+> +	local_flush_tlb_all();
+> +	write_sysreg_el2(ttbr1, SYS_TTBR1);
+> +	isb();
+> +	write_sysreg_el2(tcr, SYS_TCR);
+> +	isb();
+> +	/* Remove host global entries before the restricted root is used. */
+> +	local_flush_tlb_all();
+> +	write_sysreg_el2(ttbr0, SYS_TTBR0);
+> +	isb();
+> +}
+
+[Severity: Low]
+This question rests on an ARM architecture detail that this review could not
+confirm: does the architecture require break-before-make through an idmap
+and reserved_pg_dir (as done in __cpu_replace_ttbr1() and
+cpu_enable_swapper_cnp()) when replacing live TTBR1_EL1 in place while
+executing from global TTBR1_EL1 mappings, where the two PGDs differ in
+PGD-level hierarchical permissions (APTable[0] and UXNTable added by
+pvm_copy_host_pgd()) and in TTBR1_EL1.CnP (1 on CnP-capable hosts vs 0 on
+kern_pgd_phys)?
+
+If the architecture does require break-before-make for that transition,
+both __pvm_load_stage1() and __pvm_restore_stage1() overwrite live TTBR1_EL1
+directly from TTBR1_EL1 kernel text, which could allow conflicting TLB
+entries or unpredictable CnP TLB behavior on PVM vCPU entry and exit.  A
+later patch in this series, commit "KVM: arm64: pvm: Reduce full TLB flushes
+around TTBR switches", reorders the TCR_EL1 and TTBR1_EL1 writes in
+__pvm_restore_stage1() and removes the full TLB flushes, but keeps the
+in-place TTBR1_EL1 switch.
 
 [ ... ]
 
-> +	ret =3D kvm->arch.vm_s2_ops->vm_mem_abort(&s2fd);
-> +	if (!ret)
-> +		ret =3D 1;
-> +out:
-> +	srcu_read_unlock(&kvm->srcu, idx);
-> +	return ret;
+> diff --git a/arch/arm64/kvm/pvm/mmu.c b/arch/arm64/kvm/pvm/mmu.c
+> index 4ca296f384c20..5e749ee109744 100644
+> --- a/arch/arm64/kvm/pvm/mmu.c
+> +++ b/arch/arm64/kvm/pvm/mmu.c
+> @@ -444,6 +444,24 @@ static struct kvm_pvm_mmu *pvm_get_mmu(struct kvm_vc=
+pu *vcpu,
+>  	return mmu;
+>  }
+> =20
+> +/*
+> + * The run TCR keeps the host's TBI1 because host code executes under it
+> + * between the guest entry and exit boundaries.  Hardware would then also
+> + * ignore the top byte of guest kernel addresses, so a non-canonical
+> + * address could hit an existing shadow mapping instead of taking the
+> + * address-size fault the guest expects.  Refuse a guest that requires
+> + * TBI1=3D0 on such a host rather than translate it with different
+> + * semantics.
+> + */
+> +static int pvm_check_tbi1(u64 guest_tcr)
+> +{
+> +	if ((guest_tcr & TCR_TBI1) ||
+> +	    !(read_sysreg(tcr_el1) & TCR_TBI1))
+> +		return 0;
+> +
+> +	return -EOPNOTSUPP;
 > +}
 
 [Severity: Medium]
-Does pvm_handle_guest_abort() leak -ENOEXEC to userspace when a guest
-fetches instructions from a non-cacheable VM_PFNMAP or VM_MIXEDMAP memslot?
+Does checking raw TCR_EL1.TBI1 reject TBI1=3D0 guests unnecessarily on defa=
+ult
+CONFIG_ARM64_MTE=3Dy hosts?
 
-kvm_s2_fault_compute_prot() returns -ENOEXEC in that case.  Unlike
-kvm_handle_guest_abort(), which converts -ENOEXEC into
-kvm_inject_sea_iabt(), pvm_handle_guest_abort() returns -ENOEXEC straight
-out of KVM_RUN.
+CONFIG_ARM64_MTE defaults to y and TCR_MTE_FLAGS in arch/arm64/mm/proc.S
+unconditionally sets TCR_EL1_TBI1 at boot for DC GZVA in
+mte_zero_clear_page_tags(), even without MTE hardware or KASAN.  Ordinary
+host kernel pointers only carry top-byte tags under CONFIG_KASAN_SW_TAGS or
+CONFIG_KASAN_HW_TAGS, so this returns -EOPNOTSUPP on KVM_RUN for guests such
+as UEFI/EDK2, non-MTE Linux, or KVM selftests on standard arm64 builds.
 
-> @@ -2459,6 +2729,9 @@ int kvm_handle_guest_abort(struct kvm_vcpu *vcpu)
->  	gfn_t gfn;
->  	int ret, idx;
-> =20
-> +	if (is_pvm_mode())
-> +		return pvm_handle_guest_abort(vcpu);
-> +
->  	if (esr_abt_is_sea(esr))
->  		return kvm_handle_guest_sea(vcpu);
+Gating host TCR_TBI1 retention in __pvm_load_stage1() and the rejection here
+on IS_ENABLED(CONFIG_KASAN_SW_TAGS) || kasan_hw_tags_enabled() would avoid
+rejecting TBI1=3D0 guests on hosts that do not tag kernel pointers.
 
-[Severity: Medium]
-Should the esr_abt_is_sea(esr) check run before dispatching to
-pvm_handle_guest_abort()?
-
-As written, a hardware Synchronous External Abort during PVM guest
-execution hits the fsc_type check in pvm_handle_guest_abort() and returns
--EFAULT, bypassing apei_claim_sea() host RAS recovery and
-KVM_CAP_ARM_SEA_TO_USER handling in kvm_handle_guest_sea().
-
-> @@ -3190,11 +3463,21 @@ static const struct kvm_vm_s2_ops kvm_default_vm_=
-s2_ops =3D {
->  	.vm_mem_abort			=3D kvm_vm_mem_abort,
->  };
-> =20
-> +static const struct kvm_vm_s2_ops pvm_vm_s2_ops =3D {
-> +	.vm_flush_remote_tlbs		=3D kvm_vm_flush_remote_tlbs,
-> +	.vm_flush_remote_tlbs_range	=3D kvm_vm_flush_remote_tlbs_range,
-> +	.vm_age_gfn			=3D kvm_vm_age_gfn,
-> +	.vm_test_age_gfn		=3D kvm_vm_test_age_gfn,
-> +	.vm_stage2_unmap_range		=3D kvm_vm_stage2_unmap_range,
-> +	.vm_mem_abort			=3D pvm_vm_mem_abort,
-> +};
-
-[Severity: High]
-Does wiring VM_PVM to kvm_vm_flush_remote_tlbs_range and
-kvm_vm_stage2_unmap_range cause O(N) broadcast TLBI storms on range flushes
-and shadow context unmaps?
-
-On FEAT_TLBIRANGE CPUs, kvm_tlb_flush_vmid_range() loops in 8 GiB chunks
-calling __kvm_tlb_flush_vmid_range(&kvm->arch.mmu, ...), which ignores the
-range and repeats a full TLBI VMALLE1IS on every iteration instead of once.
-On shadow teardown, pvm_unmap_mmu() passes up to 128 TiB user ranges and
-512 GiB kernel ranges through kvm_stage2_unmap_range(), slicing them into
-1 GiB chunks and issuing per-chunk or per-4 KiB broadcast TLBIs even after
-kern_pgd has already been unlinked and flushed.
+[ ... ]
 
 > diff --git a/arch/arm64/kvm/pvm/walk.c b/arch/arm64/kvm/pvm/walk.c
-> index c9779394b3ebb..2700cd8225d48 100644
+> index 2700cd8225d48..e4115dd9ecef0 100644
 > --- a/arch/arm64/kvm/pvm/walk.c
 > +++ b/arch/arm64/kvm/pvm/walk.c
-> @@ -415,3 +415,31 @@ int kvm_pvm_walk_shadow_s1(struct kvm_vcpu *vcpu, u6=
+> @@ -419,8 +419,20 @@ int kvm_pvm_walk_shadow_s1(struct kvm_vcpu *vcpu, u6=
 4 va,
+>  bool kvm_pvm_s1_access_denied(struct kvm_vcpu *vcpu,
+>  			      struct kvm_s1_trans *result)
+>  {
+> +	bool privileged =3D vcpu_mode_priv(vcpu);
+>  	bool denied;
 > =20
->  	return ret;
->  }
+> +	/*
+> +	 * Virtual EL0 must never reach the reserved kernel window, even
+> +	 * when the guest leaves E0PD1 clear. Report this PVM restriction
+> +	 * as a level-0 translation fault.
+> +	 */
+> +	if (!privileged && (kvm_vcpu_get_hfar(vcpu) & BIT_ULL(55))) {
+> +		result->esr =3D pvm_s1_fault_esr(vcpu,
+> +					       pvm_s1_fsc(0, ESR_ELx_FSC_FAULT));
+> +		return true;
+> +	}
 > +
-> +bool kvm_pvm_s1_access_denied(struct kvm_vcpu *vcpu,
-> +			      struct kvm_s1_trans *result)
-> +{
-> +	bool denied;
-> +
-> +	if (kvm_vcpu_trap_is_iabt(vcpu))
-> +		denied =3D !(result->px || result->ux);
-> +	else if (kvm_is_write_fault(vcpu))
-> +		denied =3D !(result->pw || result->uw);
-> +	else
-> +		denied =3D !(result->pr || result->ur);
+>  	if (kvm_vcpu_trap_is_iabt(vcpu))
+>  		denied =3D !(result->px || result->ux);
+>  	else if (kvm_is_write_fault(vcpu))
 
 [Severity: Medium]
-Should kvm_pvm_s1_access_denied() check vcpu_mode_priv(vcpu) instead of
-ORing EL1 and EL0 permissions?
+Is this bit-55 check reached when a guest leaves TCR_EL1.E0PD1 clear and the
+guest TTBR1 walk fails?
 
-Because pvm_s1_compute_permissions() sets pr on every valid leaf and sets
-pw whenever uw is set, ORing both privilege levels means trapping virtual
-EL0 accesses to EL1-only TTBR0 pages (or UXN=3D1/PXN=3D0 pages) and trapping
-virtual EL1 fetches from PXN=3D1/UXN=3D0 user pages are allowed and install=
-ed
-into the shadow tables instead of injecting a stage-1 permission fault.
+pvm_handle_guest_abort() calls kvm_pvm_walk_shadow_s1() first and only calls
+kvm_pvm_s1_access_denied() when the walk returns 0:
+
+arch/arm64/kvm/mmu.c:pvm_handle_guest_abort() {
+    ...
+		ret =3D kvm_pvm_walk_shadow_s1(vcpu, va, &trans);
+    ...
+		} else if (ret || kvm_pvm_s1_access_denied(vcpu, &trans)) {
+			ret =3D kvm_pvm_inject_s1_fault(vcpu, trans.esr & ESR_ELx_FSC);
+    ...
+}
+
+Because pvm_s1_setup_walk() only sets wi->walk_disabled when the guest sets
+TCR_E0PD1, a virtual EL0 access to bit 55 still walks the guest's TTBR1
+tables and injects the resulting level 1-3 translation or access-flag fault
+instead of a level-0 translation fault, exposing guest kernel page-table
+layout via ESR_EL1.FSC.  Setting wi->walk_disabled =3D true unconditionally
+for !vcpu_mode_priv(vcpu) && wi->ttbr1 in pvm_s1_setup_walk() would enforce
+the level-0 translation fault consistently without walking TTBR1.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223032939.2588=
--1-jiangkunkun@huawei.com?part=3D52
+-1-jiangkunkun@huawei.com?part=3D53
