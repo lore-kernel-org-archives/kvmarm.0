@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.219
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.225
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797996737;
-	b=U8cCb9k5hOJqjAyt0D4EF1Qg4I2THCJjpbZB3UTLpdixufKfs4Hc5wT7x48bwZq6EkXG
-	 yQqhim+gx7q2cwYXjic9dbyt6e0gAwz/wQ1jup0xxDd4KInZtr53Vz5dAabpqCA9JSZ5h
-	 OhmfeOe4MAM4GPx5Ya4DggdLHkStlHh1KHb7XUHgScQBC8ZcSeGOlwt3GJrrJCb2t90SB
-	 1K6Wnvi9gq07NTr9PvVZqtprCGPLawzl+wXYZ4o3jMrKAXVVUi30yZMrUqDO1ZpWeLwsS
-	 qMIDXtFSRucuAw2v6tyDIhhQyawwc93MalsQwv9ndKZlwh6A9PBlvIP8QXjDmHtK4Qg==
+	t=1797996741;
+	b=V1eWslx4cHD8URvsWtUaqLUXOxjw+lYunlgWLP2gNPkclMpBraIq/ym3dj7/MQPalsvW
+	 dzqCVXE7EEfh2JAOD6VEQNGbh6ODsMGymKKRgib0YaGCznSM8xR60zoe7MTKjruYNDe/s
+	 91ncXzBWFVBiI1hHa2skc8NqYNo0zemQWZwyN5ZeoVsMFOOujkiLf5Lo2Qr74BiPNKYUm
+	 y69kIBTnxL2YLxgEsU65DQCsG7n8zCK0UpDrOq98w5+VKryntuq5TBTT3pYcZUyVbgEyS
+	 7M/m6IKgrqGmyYlCfy+JVOj997HSMYEajGp+cpz5vtW5j+PSkl31d6nLeT9l/S1fyDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797996737;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797996741;
 	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=T3pwyBRv9ZH3D0o8tiSNcWABeXvsHeSYfbJVR54xs0M=;
-	b=Sk87ywsrEkUaVQheXiZkwgkumVNuAvoVNlSli/oRl9ewVBautPOlAbT6faW6rB/XkOYu
-	 d23aJ5wo2UPwkUXnCa5Rg4L8tmjzrKlOxhGZDhjPtyjL00Xq28m90IeZjJPx7zFZzsula
-	 WRQUZ2GKT3uUHEFGW5a7dFCjpCxW1zKjn/RvCuQ04FP7ESUMVKnzNOMm5x8iTt74qet8/
-	 DHlA7tnDc2nmm/48Erl3DHlRN14vI5CfgTMRPGbB3128dxJgGMUGayufGrpFePER0U6CW
-	 rBaUbYomK5CZDK5SMxlck+dwuyC7fijwl8sVuzMup9pWgHAl2tIN5fTTyDPXUeoN+WA==
+	bh=8LOQmtoTtP9a3SXDRPZPBSrkVlP7h+UevMHd/hUo1E4=;
+	b=DwMFWMo0IEmGvWUMSo9fjFsvYrYvabaczZ0ZCQ8LW4EtBrpmR3tKBrQlNcIe+PdJTm9c
+	 hIY1ZlgeWx+0gztF0BZp/SFg/Tx/RO9qtgmWD189ouShvchR8pyUC+9ZNthjVZ3lHrU/p
+	 CdEKvN7EbEBzxlhVRM9hg+P8LbxhQXPN2I99/SUWo4RkLcd5wUGRXoxqLhojUpOvNeXE2
+	 7vzkBOdEdlE1S5W7TbxS5cJzd5fosww0o6JJYJuAbKGiNtJLFgQM51RrMCk87iJ4OAsSo
+	 /NPvYFN1wcrmp3WfEBEsRDVmo6YCj0f81+8kS2fyKDfhVdu6HSrogVf9veq/g3I7gwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=huawei.com;
 	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=0rEG6XEO;
-	arc=none smtp.remote-ip=113.46.200.219
-Received: from canpmsgout04.his.huawei.com (canpmsgout04.his.huawei.com [113.46.200.219])
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b="m4/WmGIh";
+	arc=none smtp.remote-ip=113.46.200.225
+Received: from canpmsgout10.his.huawei.com (canpmsgout10.his.huawei.com [113.46.200.225])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD72660A2623
-	for <kvmarm@lists.linux.dev>; Wed, 23 Dec 2026 03:32:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD72660A2623
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C8EB60A3808
+	for <kvmarm@lists.linux.dev>; Wed, 23 Dec 2026 03:32:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C8EB60A3808
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=0rEG6XEO
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=m4/WmGIh
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
 	c=relaxed/relaxed; q=dns/txt;
 	h=From;
-	bh=T3pwyBRv9ZH3D0o8tiSNcWABeXvsHeSYfbJVR54xs0M=;
-	b=0rEG6XEOsoM9r8g33aFYLsUm2w6EbLTVsfavXdPBZnKhesyXNM1e+t6TYNnU2OBUe73gr7J7V
-	bFFn8K39HQ9ZSMZKkdbWKFt1Mc4vRvUCrMGCCO/5HzloZVR4KqgHzcpoKmowgK+QuO9YXty0X0h
-	Y1n1SMvniAvxX0Bgptgk64g=
-Received: from mail.maildlp.com (unknown [172.19.162.223])
-	by canpmsgout04.his.huawei.com (SkyGuard) with ESMTPS id 4jvHZQ5jjxz1prM0;
-	Wed, 23 Dec 2026 11:30:38 +0800 (CST)
+	bh=8LOQmtoTtP9a3SXDRPZPBSrkVlP7h+UevMHd/hUo1E4=;
+	b=m4/WmGIhEWNiGWk10EwmfHnirAZBwYz6D9fwtN1wrWIIQvYxW0iOJEV9/hXOaqi109u1sZ+KN
+	LbKrzJQR9BhMMLoHeK9VkUcOfTMxtZok+GR27+dyCYb1kaI0Wdh96YDdMr88t+kH+mKfiOLyTqO
+	kQxczCoIecL1U6k5UqCvxws=
+Received: from mail.maildlp.com (unknown [172.19.163.15])
+	by canpmsgout10.his.huawei.com (SkyGuard) with ESMTPS id 4jvHZS619Hz1K99M;
+	Wed, 23 Dec 2026 11:30:40 +0800 (CST)
 Received: from whupemk300006.china.huawei.com (unknown [7.152.184.9])
-	by mail.maildlp.com (Postfix) with ESMTPS id 2547E40575;
-	Wed, 23 Dec 2026 11:32:15 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTPS id 52BD140586;
+	Wed, 23 Dec 2026 11:32:17 +0800 (CST)
 Received: from DESKTOP-6NKE0BC.china.huawei.com (10.174.177.36) by
  whupemk300006.china.huawei.com (7.152.184.9) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Wed, 23 Dec 2026 11:32:12 +0800
+ 15.2.2562.56; Wed, 23 Dec 2026 11:32:15 +0800
 From: Kunkun Jiang <jiangkunkun@huawei.com>
 To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, Fuad
  Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, Steffen Eiden
@@ -62,9 +62,9 @@ CC: <kvmarm@lists.linux.dev>, <linux-arm-kernel@lists.infradead.org>,
 	<liangjiechao@huawei.com>, <huyuyi1@huawei.com>, <lutong14@huawei.com>,
 	<yangqinxiong@huawei.com>, <wanghaibin.wang@huawei.com>,
 	<wangyanan55@huawei.com>, Kunkun Jiang <jiangkunkun@huawei.com>
-Subject: [RFC PATCH 60/86] KVM: arm64: pvm: Emulate AT S1E1R with the guest walker
-Date: Wed, 23 Dec 2026 11:29:08 +0800
-Message-ID: <20261223032939.2588-61-jiangkunkun@huawei.com>
+Subject: [RFC PATCH 61/86] KVM: arm64: pvm: Emulate DC IVAC and reflect EL0 cache traps
+Date: Wed, 23 Dec 2026 11:29:09 +0800
+Message-ID: <20261223032939.2588-62-jiangkunkun@huawei.com>
 X-Mailer: git-send-email 2.50.1.windows.1
 In-Reply-To: <20261223032939.2588-1-jiangkunkun@huawei.com>
 References: <20261223032939.2588-1-jiangkunkun@huawei.com>
@@ -82,200 +82,245 @@ Content-Type: text/plain
 X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
  whupemk300006.china.huawei.com (7.152.184.9)
 
-Linux uses AT S1E1R in its fault handler. Executing it at host EL1
-would test the host's translations and permissions.
+Invalidating a cache line on behalf of the guest can discard dirty
+host data. Clean the line before invalidating it.
 
-Walk the guest tables and check guest EL1 read permission (DDI0487M.c
-C5.4.8). Record the IPA and attributes or the fault in the guest's
-PAR_EL1. Let the guest read the result and write back the value it
-saved before AT.
+DC IVAC requires write permission at the guest VA (Arm ARM, R_JYWZL).
+Check this in the guest EL1 walk. A read-only pin suffices to keep the
+host page stable during cache maintenance.
 
-PAR_EL1.NS is UNKNOWN for a result from a Non-secure translation
-regime (DDI0487M.c D24.2.141). Set NS to one on success, including for
-identity translations with the guest MMU off.
+Retire DC IVAC without cache maintenance for an in-range MMIO hole.
+Retry at the same PC if the memslot is being invalidated or if the
+pin fails after a slot change. Return -EFAULT if the pin fails on
+an unchanged slot.
+
+Reflect guest EL0 traps caused by SCTLR_EL1.UCI or DZE before the
+system instruction lookup (DDI0487M.c D24.2.174). This preserves the
+SYS64 syndrome and trapping PC even when KVM has no descriptor for
+the instruction.
 
 Signed-off-by: Kunkun Jiang <jiangkunkun@huawei.com>
 ---
  arch/arm64/include/asm/insn.h |   1 +
  arch/arm64/kvm/Makefile       |   2 +-
- arch/arm64/kvm/handle_exit.c  |   3 +
- arch/arm64/kvm/pvm/at.c       | 103 ++++++++++++++++++++++++++++++++++
+ arch/arm64/kvm/handle_exit.c  |   6 ++
+ arch/arm64/kvm/pvm/cache.c    | 109 ++++++++++++++++++++++++++++++++++
  arch/arm64/kvm/pvm/pvm.h      |   1 +
- arch/arm64/kvm/sys_regs.c     |   3 +-
- 6 files changed, 111 insertions(+), 2 deletions(-)
- create mode 100644 arch/arm64/kvm/pvm/at.c
+ arch/arm64/kvm/sys_regs.c     |  31 +++++++++-
+ 6 files changed, 148 insertions(+), 2 deletions(-)
+ create mode 100644 arch/arm64/kvm/pvm/cache.c
 
 diff --git a/arch/arm64/include/asm/insn.h b/arch/arm64/include/asm/insn.h
-index 6a9255897722..f0ce18d2f15d 100644
+index f0ce18d2f15d..393fb8c0c6f4 100644
 --- a/arch/arm64/include/asm/insn.h
 +++ b/arch/arm64/include/asm/insn.h
 @@ -453,6 +453,7 @@ __AARCH64_INSN_FUNCS(clrex,	0xFFFFF0FF, 0xD503305F)
  __AARCH64_INSN_FUNCS(ssbb,	0xFFFFFFFF, 0xD503309F)
  __AARCH64_INSN_FUNCS(pssbb,	0xFFFFFFFF, 0xD503349F)
  __AARCH64_INSN_FUNCS(bti,	0xFFFFFF3F, 0xD503241f)
-+__AARCH64_INSN_FUNCS(at_s1e1r,	0xFFFFFFE0, 0xD5087800)
++__AARCH64_INSN_FUNCS(dc_ivac,	0xFFFFFFE0, 0xD5087620)
+ __AARCH64_INSN_FUNCS(at_s1e1r,	0xFFFFFFE0, 0xD5087800)
  __AARCH64_INSN_FUNCS(tlbi,	0xFFF8E000, 0xD5088000)
  
- #undef	__AARCH64_INSN_FUNCS
 diff --git a/arch/arm64/kvm/Makefile b/arch/arm64/kvm/Makefile
-index cac942053ba4..96b05d83387f 100644
+index 96b05d83387f..bfed2e2ded77 100644
 --- a/arch/arm64/kvm/Makefile
 +++ b/arch/arm64/kvm/Makefile
 @@ -28,7 +28,7 @@ kvm-y += arm.o mmu.o mmio.o psci.o hypercalls.o pvtime.o \
  	 vgic-sys-reg-v5.o
  
  kvm-y += pvm/pvm.o pvm/exception.o pvm/vgic.o pvm/rv_timer.o \
--	 pvm/mmu.o pvm/walk.o pvm/tlbi.o
-+	 pvm/mmu.o pvm/walk.o pvm/tlbi.o pvm/at.o
+-	 pvm/mmu.o pvm/walk.o pvm/tlbi.o pvm/at.o
++	 pvm/mmu.o pvm/walk.o pvm/tlbi.o pvm/at.o pvm/cache.o
  
  kvm-$(CONFIG_HW_PERF_EVENTS)  += pmu-emul.o pmu.o
  kvm-$(CONFIG_ARM64_PTR_AUTH)  += pauth.o
 diff --git a/arch/arm64/kvm/handle_exit.c b/arch/arm64/kvm/handle_exit.c
-index 4ad8cb0c16ba..0fbdb4a606f3 100644
+index 0fbdb4a606f3..62946490706d 100644
 --- a/arch/arm64/kvm/handle_exit.c
 +++ b/arch/arm64/kvm/handle_exit.c
-@@ -297,6 +297,9 @@ static int kvm_handle_unknown(struct kvm_vcpu *vcpu)
+@@ -297,6 +297,12 @@ static int kvm_handle_unknown(struct kvm_vcpu *vcpu)
  		return 1;
  	}
  
-+	if (aarch64_insn_is_at_s1e1r(insn))
-+		return kvm_pvm_emulate_at(vcpu, insn);
++	if (aarch64_insn_is_dc_ivac(insn)) {
++		ret = kvm_pvm_emulate_dc_by_va(vcpu, insn);
++		if (ret)
++			return ret;
++	}
 +
- 	if (aarch64_insn_is_tlbi(insn)) {
- 		ret = kvm_pvm_emulate_tlbi(vcpu, insn);
- 		if (ret)
-diff --git a/arch/arm64/kvm/pvm/at.c b/arch/arm64/kvm/pvm/at.c
+ 	if (aarch64_insn_is_at_s1e1r(insn))
+ 		return kvm_pvm_emulate_at(vcpu, insn);
+ 
+diff --git a/arch/arm64/kvm/pvm/cache.c b/arch/arm64/kvm/pvm/cache.c
 new file mode 100644
-index 000000000000..17a944bbc6ee
+index 000000000000..929ef9f89be9
 --- /dev/null
-+++ b/arch/arm64/kvm/pvm/at.c
-@@ -0,0 +1,103 @@
++++ b/arch/arm64/kvm/pvm/cache.c
+@@ -0,0 +1,109 @@
 +// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Copyright (C) 2026 Huawei Technologies Co., Ltd.
-+ * Author: Kunkun Jiang <jiangkunkun@huawei.com>
-+ */
++/* Copyright (C) 2026 Huawei Technologies Co., Ltd. */
 +
++#include <linux/cacheflush.h>
 +#include <linux/kvm_host.h>
++#include <linux/mm.h>
 +
 +#include <asm/esr.h>
 +#include <asm/insn.h>
 +#include <asm/kvm_emulate.h>
 +#include <asm/kvm_mmu.h>
 +#include <asm/kvm_pvm.h>
-+#include <asm/sysreg.h>
 +
 +#include "mmu.h"
 +#include "pvm.h"
 +
-+static u64 kvm_pvm_par_fault(u32 fsc)
++static int pvm_inject_dc_abort(struct kvm_vcpu *vcpu, u64 va, u32 fsc)
 +{
-+	return SYS_PAR_EL1_F | SYS_PAR_EL1_RES1 |
-+	       ((u64)(fsc & ESR_ELx_FSC) << 1);
-+}
++	u64 esr = ((u64)ESR_ELx_EC_DABT_CUR << ESR_ELx_EC_SHIFT) |
++		  ESR_ELx_IL | ESR_ELx_CM | ESR_ELx_WNR | (fsc & ESR_ELx_FSC);
 +
-+static u64 kvm_pvm_par_success(struct kvm_vcpu *vcpu,
-+			       const struct kvm_s1_trans *trans)
-+{
-+	u64 attr_index = FIELD_GET(PTE_ATTRINDX_MASK, trans->desc);
-+	u64 mair = ctxt_sys_reg(&vcpu->arch.ctxt, MAIR_EL1);
-+	u64 attr = (mair >> (attr_index * 8)) & GENMASK_ULL(7, 0);
-+	u64 sh = FIELD_GET(GENMASK_ULL(9, 8), trans->desc);
-+
-+	if ((attr & 0xf0) && !(ctxt_sys_reg(&vcpu->arch.ctxt, SCTLR_EL1) & SCTLR_ELx_C))
-+		attr = 0x44;
-+
-+	/* Device and fully non-cacheable Normal memory are Outer Shareable. */
-+	if (!(attr & 0xf0) || attr == 0x44)
-+		sh = 2;
-+
-+	return (trans->output & SYS_PAR_EL1_PA) |
-+	       FIELD_PREP(SYS_PAR_EL1_ATTR, attr) |
-+	       FIELD_PREP(SYS_PAR_EL1_SH, sh) |
-+	       SYS_PAR_EL1_RES1 | SYS_PAR_EL1_NS;
-+}
-+
-+/*
-+ * Support the S1E1R operation used by the Linux fault path. Other AT
-+ * variants remain unsupported; this is not a complete AT implementation.
-+ */
-+int kvm_pvm_emulate_at(struct kvm_vcpu *vcpu, u32 insn)
-+{
-+	struct kvm_s1_trans trans = {};
-+	u64 par, va;
-+	u32 fsc, rt;
-+	int idx;
-+	int ret;
-+
-+	if (!is_pvm_mode() || !vcpu_mode_priv(vcpu) ||
-+	    !aarch64_insn_is_at_s1e1r(insn))
-+		return 0;
-+
-+	rt = aarch64_insn_decode_register(AARCH64_INSN_REGTYPE_RT, insn);
-+	va = vcpu_get_reg(vcpu, rt);
-+
-+	/*
-+	 * With the guest MMU off the read resolves by identity: the
-+	 * address is the output with Device-nGnRnE, Outer Shareable
-+	 * attributes.  Anything above the IPA limit reports an
-+	 * address-size fault.
-+	 */
-+	if (!kvm_pvm_vcpu_mmu_enabled(vcpu)) {
-+		if (va >= kvm_phys_size(&vcpu->kvm->arch.mmu))
-+			par = kvm_pvm_par_fault(0);
-+		else
-+			par = (va & SYS_PAR_EL1_PA) | SYS_PAR_EL1_RES1 |
-+			      SYS_PAR_EL1_NS |
-+			      FIELD_PREP(SYS_PAR_EL1_SH, 2);
-+		goto out;
-+	}
-+
-+	/* The walk reads guest page-table pages through the L1 slots. */
-+	idx = srcu_read_lock(&vcpu->kvm->srcu);
-+
-+	ret = kvm_pvm_walk_shadow_s1(vcpu, va, &trans);
-+	srcu_read_unlock(&vcpu->kvm->srcu, idx);
-+	if (ret == -EAGAIN)
-+		return 1;
-+	if (ret) {
-+		fsc = trans.esr & ESR_ELx_FSC;
-+		par = kvm_pvm_par_fault(fsc);
-+	} else if (!trans.pr) {
-+		par = kvm_pvm_par_fault(ESR_ELx_FSC_PERM |
-+					     (trans.level & ESR_ELx_FSC_LEVEL));
-+	} else {
-+		par = kvm_pvm_par_success(vcpu, &trans);
-+	}
-+
-+out:
-+	vcpu_write_sys_reg(vcpu, par, PAR_EL1);
-+	kvm_incr_pc(vcpu);
-+
++	/* Supply the data-abort syndrome and operand VA for an UNKNOWN trap. */
++	kvm_inject_sea_dabt(vcpu, va);
++	vcpu_write_sys_reg(vcpu, esr, ESR_EL1);
 +	return 1;
 +}
++
++int kvm_pvm_emulate_dc_by_va(struct kvm_vcpu *vcpu, u32 insn)
++{
++	struct kvm_s1_trans trans = {};
++	unsigned long kaddr, line;
++	struct kvm_memory_slot *slot;
++	struct kvm_host_map map = {};
++	u64 va;
++	gfn_t gfn;
++	u32 fsc;
++	bool mmu_enabled;
++	int idx, ret;
++
++	if (!is_pvm_mode() || !vcpu_mode_priv(vcpu) ||
++	    !aarch64_insn_is_dc_ivac(insn))
++		return 0;
++
++	va = vcpu_get_reg(vcpu, insn & 0x1f);
++	mmu_enabled = kvm_pvm_vcpu_mmu_enabled(vcpu);
++	idx = srcu_read_lock(&vcpu->kvm->srcu);
++	if (mmu_enabled) {
++		ret = kvm_pvm_walk_shadow_s1(vcpu, va, &trans);
++		if (ret == -EAGAIN) {
++			ret = 1;
++			goto out_error;
++		}
++		if (ret) {
++			fsc = trans.esr & ESR_ELx_FSC;
++			goto out_fault;
++		}
++		/* IVAC requires write permission to the target address. */
++		if (!trans.pw) {
++			fsc = ESR_ELx_FSC_PERM | (trans.level & ESR_ELx_FSC_LEVEL);
++			goto out_fault;
++		}
++	} else {
++		trans.output = va;
++	}
++
++	if (trans.output >= min_t(u64, kvm_phys_size(&vcpu->kvm->arch.mmu),
++				  PVM_SHADOW_S1_KERNEL_BASE)) {
++		fsc = ESR_ELx_FSC_EXTABT;
++		goto out_fault;
++	}
++
++	gfn = gpa_to_gfn(trans.output);
++	slot = kvm_vcpu_gfn_to_memslot(vcpu, gfn);
++	if (!slot)
++		goto out_retire;
++	if (slot->flags & KVM_MEMSLOT_INVALID) {
++		ret = 1;
++		goto out_error;
++	}
++
++	/* Direct CMOs need a stable read pin, rather than a shadow-mapping PFN. */
++	ret = kvm_vcpu_map_readonly(vcpu, gfn, &map);
++	if (ret) {
++		/* The pin does its own lookup and may see a new memslot. */
++		ret = kvm_vcpu_gfn_to_memslot(vcpu, gfn) != slot ? 1 : -EFAULT;
++		goto out_error;
++	}
++	if (pfn_is_map_memory(map.pfn)) {
++		kaddr = (unsigned long)map.hva;
++		line = 4UL << FIELD_GET(CTR_EL0_DminLine_MASK,
++				       read_sysreg(ctr_el0));
++		kaddr += offset_in_page(trans.output);
++		kaddr = ALIGN_DOWN(kaddr, line);
++		/* IVAC must not discard dirty cache lines belonging to the host. */
++		dcache_clean_inval_poc(kaddr, kaddr + line);
++	}
++	kvm_vcpu_unmap(vcpu, &map);
++out_retire:
++	/* There is no host cache maintenance to perform for an MMIO hole. */
++	srcu_read_unlock(&vcpu->kvm->srcu, idx);
++	kvm_incr_pc(vcpu);
++	return 1;
++out_fault:
++	srcu_read_unlock(&vcpu->kvm->srcu, idx);
++	return pvm_inject_dc_abort(vcpu, va, fsc);
++out_error:
++	srcu_read_unlock(&vcpu->kvm->srcu, idx);
++	return ret;
++}
 diff --git a/arch/arm64/kvm/pvm/pvm.h b/arch/arm64/kvm/pvm/pvm.h
-index 7862b5eb7efb..a9ef7de15c5b 100644
+index a9ef7de15c5b..26a797887080 100644
 --- a/arch/arm64/kvm/pvm/pvm.h
 +++ b/arch/arm64/kvm/pvm/pvm.h
 @@ -9,6 +9,7 @@
  #include <linux/kvm_host.h>
  
  int kvm_pvm_emulate_sysreg(struct kvm_vcpu *vcpu, u32 insn);
-+int kvm_pvm_emulate_at(struct kvm_vcpu *vcpu, u32 insn);
++int kvm_pvm_emulate_dc_by_va(struct kvm_vcpu *vcpu, u32 insn);
+ int kvm_pvm_emulate_at(struct kvm_vcpu *vcpu, u32 insn);
  int kvm_pvm_read_guest_insn(struct kvm_vcpu *vcpu, u32 *insn);
  
- void kvm_pvm_emulate_eret(struct kvm_vcpu *vcpu);
 diff --git a/arch/arm64/kvm/sys_regs.c b/arch/arm64/kvm/sys_regs.c
-index 9a73db3ae8d3..ceb10618567c 100644
+index ceb10618567c..9fc2894dc40d 100644
 --- a/arch/arm64/kvm/sys_regs.c
 +++ b/arch/arm64/kvm/sys_regs.c
-@@ -4079,7 +4079,8 @@ static const struct sys_reg_desc sys_reg_descs[] = {
+@@ -6043,10 +6043,39 @@ int kvm_handle_sys_reg(struct kvm_vcpu *vcpu)
+ 		return 1;
+ 	}
  
- 	{ SYS_DESC(SYS_FAR_EL1), access_vm_reg, reset_unknown, FAR_EL1,
- 	  .pvm_access = access_rw },
--	{ SYS_DESC(SYS_PAR_EL1), NULL, reset_unknown, PAR_EL1 },
-+	{ SYS_DESC(SYS_PAR_EL1), NULL, reset_unknown, PAR_EL1,
-+	  .pvm_access = access_rw },
++	params = esr_sys64_to_params(esr);
++	/*
++	 * Reflect EL0 traps caused by the guest's SCTLR before the
++	 * instruction lookup, which can reject an unhandled encoding.
++	 */
++	if (pvm_vcpu_in_user_ctxt(vcpu) && params.is_write) {
++		u64 sctlr = vcpu_read_sys_reg(vcpu, SCTLR_EL1);
++
++		switch (sys_reg(params.Op0, params.Op1, params.CRn,
++				params.CRm, params.Op2)) {
++		case SYS_DC_CVAC:
++		case SYS_DC_CVAU:
++		case SYS_DC_CIVAC:
++		case SYS_DC_CVAP:
++		case SYS_DC_CVADP:
++		case SYS_IC_IVAU:
++			if (!(sctlr & SCTLR_EL1_UCI)) {
++				kvm_inject_sync(vcpu, esr);
++				return 1;
++			}
++			break;
++		case SYS_DC_ZVA:
++			if (!(sctlr & SCTLR_EL1_DZE)) {
++				kvm_inject_sync(vcpu, esr);
++				return 1;
++			}
++			break;
++		}
++	}
++
+ 	if (triage_sysreg_trap(vcpu, &sr_idx))
+ 		return 1;
  
- 	{ SYS_DESC(SYS_PMSCR_EL1), undef_access },
- 	{ SYS_DESC(SYS_PMSNEVFR_EL1), undef_access },
+-	params = esr_sys64_to_params(esr);
+ 	params.regval = vcpu_get_reg(vcpu, Rt);
+ 
+ 	/* System registers have Op0=={2,3}, as per DDI487 J.a C5.1.2 */
