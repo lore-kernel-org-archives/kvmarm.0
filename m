@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798001070;
-	b=GmUhpzwmkNf/yBUUA9E69Zr5Y8a4BQegrmoRhOGQqydvgqjAhgd1XZham8b8clnKMRjB
-	 S4dVBsZMYauxjv69Yfx38DMMupu5bxarzmqBpBehqctotG4/U7gIStwVXc9RxmFHn5yAM
-	 QN/edV7vjSzrZ8ynx2DUqtZ88/5lSwM7FCxwts3la++NzUkpDjMzK79mbpX7hBa9nSiVI
-	 kMrZlI8+ruiJudMCH+r7jGskHT6sn8X1WxOfRIkgM+4cLOWPHR8BViAg7DOilmUsmpjBL
-	 haB5Ik2pcqBruPrDvz8jogBExFLW1Q3k6SvgmjssZ0ETN56mYNzdeexxMNJHnVZwdkg==
+	t=1798001229;
+	b=V8Hatx5Y7bVm9TqfWCRyx+z4YpbVMPEJ4kfdM4nAWdhXrxQmfXrkvqwDxMFg4+qYDvqE
+	 XZiWtlJp5cAhHpC8qY7iDNhSyPqWnIrON9tQN6SMigaDdE/BAOD8efmUQkgpH58sxS19U
+	 VhNgK4vStb4NhqbUNwolMqEIQxCtyC/oujkJqmaUtUlPsR7+3/atdlYWmj/TI3G4zTdr0
+	 dX6cGeSXTwkukGgD2ku4gzgRKmb1eu5NfstClgVClbgoR51e3rdBNt27a+R0fvAaD5GAS
+	 trj/gdkO4LO4UYvSHwvynteVdEA4KuHXoGoiUVgrwvu4CMYLIKYotBB4vPsTrsNc3lQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798001070;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798001229;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=crQbZsCmiY8D0DtdF76bjrEdGk99rcfbaq/IpDcXSLc=;
-	b=QSBfN2pR5N3awmlp6R1k6yIzHjhUbP7vScOC515iq9F+VolsuAI+q6UyWI1njl8ryf1A
-	 /APHVHDdsowWFmaTg3JiH/d8CizBEehhnt+PjVwAyT96PEbDbhVGki5YE258sLYEqOkNX
-	 rT3m+xF6um/7wZHAZ1rK9pz7x2Nmi+PZ8H5IySvFCBaJscrgBKaWvvw8KxHffhHYLzogb
-	 tfajNImmn39oh+6Wc38dcmdc8fA4KRzYUWWYiX2xY10PM7tSzjH4IR74VADpz/QnD088D
-	 qqO3cOYlDZMbtCOVIltDh8zHO6k3y3M1S7KujppT+asIpeR1u8ZXvLD6Ig7LD3WeT1g==
+	bh=aWNTQI4upxuaHAhe3r9sZe1Sm94w4GFocSsnmFHPoxE=;
+	b=BMg4L9XnoESUrD5GzQFJ2pJYz61Olk+rMCM3pmZ31Syw/MpozmI5X4JWvCokKz0uOVdT
+	 OhCzLk/1R7kzE3w8fg2R8yuo+Zc4mXfKaVHCz0fxQsSFhhoTwwJYY9wYWlrR+3OmCB29b
+	 y/yRAczFRsrDUcIeHTXDTgIucFqI7da6U8VVNpULVGL1NP55j63psoeCdo1G4VHj15Oxj
+	 xLDKFX2R4XZ4hsu83hCXauFhfhXljT65aqpsGGDFYmqtU2e7qTs9E+uh1VBPfZjTU5Ekz
+	 PLIpOndzIKNTgYHB9JJIX9KYXUjfKWtzPStKrn+mFSZFQtk/nMMsGIvYqlJhLx72edg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n3EcD4Yk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R17BlUrZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03A66606A31A;
-	Wed, 23 Dec 2026 04:44:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C858606A31A;
+	Wed, 23 Dec 2026 04:47:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n3EcD4Yk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 498D21F000D9;
-	Wed, 23 Dec 2026 04:44:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R17BlUrZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E25D1F000D9;
+	Wed, 23 Dec 2026 04:47:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798001069;
-	bh=crQbZsCmiY8D0DtdF76bjrEdGk99rcfbaq/IpDcXSLc=;
+	s=k20260515; t=1798001228;
+	bh=aWNTQI4upxuaHAhe3r9sZe1Sm94w4GFocSsnmFHPoxE=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=n3EcD4YkVW4OB7BcvAiJouFKuD7I+JCxp31nZMxzoniOil7y4Nbg/9TnO7/8CrdAH
-	 EdYZjZCyL3aScHSChX5uBLrtEHDEVcen+2ciUNe07V7pdhCB5nLB9BgarwOkKqxGRE
-	 3VhJ1TiT1QuagLnIIuD0oTMGX0LyJktvTwaRBVkBWlhLkkeokCWEuHMOYRWnQ/VgwR
-	 dH/qA3646VDBlT/j75KDwTI391miOQS9tR75GGVjQODUf3I3uo8QF7IWXHhfuXhWHj
-	 tvmBUDyjfisfe+qXloiNDr8R2W0zoqbRY5SD5GXT61MGlGMGpsT01zsdE2RkvKjwNo
-	 PxVCXJetioF8g==
-Message-ID: <sashiko-outbox-285524@kernel.org>
+	b=R17BlUrZE07fRruWUgdLLmqSqgUxTYqKq/IWeEFy9ufd1qa1duusSCxBZ38xXdxid
+	 dZXH4sHl8vDWnzRROFfLQ7eMy36WdgkG9k5sef/HWeyK7rl3tXCzfyUyhYtCH0Vn6F
+	 HutEIkG5mIiG5dc3fyc4qdCnlaIofSgnu7SSdh4mqCxewAEePw2PCOn5kWvmiRDniG
+	 jUEk4/mSRyzskz215YOrqxUsZqN+RyiVW+8J14qXneG2g2AaKlCyqBDpQXFEtsV/T0
+	 pp1/OMTibScrl+0JqbGzR5012ewNeW7aIcUfbYuVSb+/P4OcD6GJBpPnN9SZNHhXM9
+	 ffpjYXT2vPciQ==
+Message-ID: <sashiko-outbox-285528@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 65/86] KVM: arm64: pvm: Limit guest features to the
- EL1 execution model
+Subject: Re: [RFC PATCH 69/86] KVM: arm64: pvm: Handle common sysreg traps
+ in the vCPU run loop
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Kunkun Jiang" <jiangkunkun@huawei.com>
 Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, "Oliver Upton" <oupton@kernel.org>, "Marc
  Zyngier" <maz@kernel.org>
-In-Reply-To: <20261223032939.2588-66-jiangkunkun@huawei.com>
+In-Reply-To: <20261223032939.2588-70-jiangkunkun@huawei.com>
 References: <20261223032939.2588-1-jiangkunkun@huawei.com>
- <20261223032939.2588-66-jiangkunkun@huawei.com>
+ <20261223032939.2588-70-jiangkunkun@huawei.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvmarm@lists.linux.dev
@@ -62,103 +62,91 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 04:44:28 +0000
+Date: Wed, 23 Dec 2026 04:47:08 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] KVM: arm64: pvm: cacheable VM_PFNMAP remains enabled without
-  Stage-2 FWB
-- [Low] KVM: arm64: pvm: set_core_reg() leaves SPSR_EL1 control/RES0
-  bits unsanitized
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] KVM: arm64: pvm: instrumentable insn.c calls in
+  kvm_pvm_try_fast_sysreg()
 --
 
-commit 36cc71788f7a411ac792b1754acead208a78dad4
+commit 19ead4ba4ccf6cad69273fed7ccf22f9b0ca6bc5
 Author: Kunkun Jiang <jiangkunkun@huawei.com>
 
-KVM: arm64: pvm: Limit guest features to the EL1 execution model
+KVM: arm64: pvm: Handle common sysreg traps in the vCPU run loop
 
-This commit hides unsupported guest capabilities and vCPU features in
-PVM mode, rejects MTE and guest debug configuration, and restricts
-PSTATE restores to AArch64 EL0t and EL1h while clearing BTYPE.
+This commit emulates common PVM guest kernel system-register traps
+(CurrentEL, SP_EL0, TPIDRRO_EL0, and the EL1 exception and thread ID
+registers) directly in the hyp exit fast path instead of exiting to the
+host.
 
-> diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
-> index 89e6d0eed343d..e9e0cbc5c026a 100644
-> --- a/arch/arm64/kvm/arm.c
-> +++ b/arch/arm64/kvm/arm.c
+> diff --git a/arch/arm64/kvm/hyp/include/hyp/switch.h b/arch/arm64/kvm/hyp=
+/include/hyp/switch.h
+> index af56ea5eeb28f..d6983ce60a79c 100644
+> --- a/arch/arm64/kvm/hyp/include/hyp/switch.h
+> +++ b/arch/arm64/kvm/hyp/include/hyp/switch.h
 
 [ ... ]
 
-> @@ -535,11 +535,11 @@ int kvm_vm_ioctl_check_extension(struct kvm *kvm, l=
-ong ext)
->  		r =3D get_kvm_ipa_limit();
->  		break;
->  	case KVM_CAP_ARM_SVE:
-> -		r =3D system_supports_sve();
-> +		r =3D system_supports_sve() && !is_pvm_mode();
->  		break;
->  	case KVM_CAP_ARM_PTRAUTH_ADDRESS:
->  	case KVM_CAP_ARM_PTRAUTH_GENERIC:
-> -		r =3D kvm_has_full_ptr_auth();
-> +		r =3D kvm_has_full_ptr_auth() && !is_pvm_mode();
->  		break;
->  	case KVM_CAP_ARM_EAGER_SPLIT_CHUNK_SIZE:
->  		if (kvm)
+> @@ -1132,6 +1133,96 @@ static __always_inline int kvm_pvm_guest_insn_read=
+(u32 *insnp)
+>  	return 0;
+>  }
+> =20
+> +/*
+> + * A PVM guest kernel runs at physical EL0, so the privileged system-reg=
+ister
+> + * accesses it performs on every exception entry and exit trap as EC=3DU=
+NKNOWN.
+> + * They are plain reads and writes with no side effects, yet each one wo=
+uld
+> + * otherwise exit to the host for a full system-register table walk.  Un=
+der a
+> + * timer-tick workload these are the hottest trapped instructions, and t=
+he
+> + * exits alone can keep a vCPU from making progress, to the point where =
+the
+> + * guest never reports a quiescent state and RCU stalls.  Emulate them i=
+n the
+> + * hypervisor and resume the guest instead.
+> + *
+> + * Advance the PC here because fixup_guest_exit() resumes the guest
+> + * without processing the pending PC increment from kvm_incr_pc().
+> + */
+> +static bool kvm_pvm_try_fast_sysreg(struct kvm_vcpu *vcpu, u32 insn)
+> +{
+> +	bool is_read =3D aarch64_insn_is_mrs(insn);
+> +	enum vcpu_sysreg reg;
+> +	u32 sysreg, rt;
+> +
+> +	if (!is_read && !aarch64_insn_is_msr_reg(insn))
+> +		return false;
+> +
+> +	/* Decode the accessed system register from the instruction. */
+> +	sysreg =3D (u32)aarch64_insn_decode_immediate(AARCH64_INSN_IMM_16,
+> +						    insn) << 5;
+> +	rt =3D aarch64_insn_decode_register(AARCH64_INSN_REGTYPE_RT, insn);
 
 [Severity: Medium]
-Should KVM_CAP_ARM_CACHEABLE_PFNMAP_SUPPORTED also be disabled in PVM
-mode?
+Can calling aarch64_insn_decode_immediate() and
+aarch64_insn_decode_register() here panic the host when kprobes or
+ftrace are active?
 
-kvm_supports_cacheable_pfnmap() checks ARM64_HAS_STAGE2_FWB and
-ARM64_HAS_CACHE_DIC, which remain true at EL1 on FWB+DIC CPUs.  PVM has
-no hardware Stage-2 FWB, adjust_shadow_s1_prots() honors guest Device or
-Normal-NC attributes, and pvm_clean_dcache() skips non-map-memory PFNs.
+kvm_pvm_try_fast_sysreg() runs via kvm_arm_vcpu_enter_exit() ->
+__kvm_vcpu_run_vhe() -> fixup_guest_exit() -> kvm_hyp_handle_unknown()
+inside the noinstr RCU extended quiescent state while VBAR_EL1 is
+__pvm_hyp_vector and the PVM shadow stage-1 is active.
 
-If userspace maps a cacheable VM_PFNMAP memslot in PVM mode, this can
-leave mismatched cacheability attributes without dcache maintenance and
-corrupt data.  Gating kvm_supports_cacheable_pfnmap() on !is_pvm_mode()
-would cover both the capability check and enforcement in
-kvm_arch_prepare_memory_region() and kvm_s2_fault_pin_pfn().
+Neither arch/arm64/lib/insn.c helper is notrace, noinstr, or __kprobes,
+and kvm_pvm_try_fast_sysreg() is neither inline nor NOKPROBE_SYMBOL.  A
+kprobe on any of them traps to pvm_host_sync ->
+kvm_unexpected_el2_exception() and panics via hyp_panic().
 
-[ ... ]
-
-> diff --git a/arch/arm64/kvm/guest.c b/arch/arm64/kvm/guest.c
-> index 878ea4500c5c5..df3af91c492a1 100644
-> --- a/arch/arm64/kvm/guest.c
-> +++ b/arch/arm64/kvm/guest.c
-
-[ ... ]
-
-> @@ -273,6 +277,10 @@ static int set_core_reg(struct kvm_vcpu *vcpu, const=
- struct kvm_one_reg *reg)
->  		}
->  	}
-> =20
-> +	if (is_pvm_mode() && (off =3D=3D KVM_REG_ARM_CORE_REG(regs.pstate) ||
-> +			      off =3D=3D KVM_REG_ARM_CORE_REG(spsr[KVM_SPSR_EL1])))
-> +		*(u64 *)valp =3D pvm_sanitize_pstate(*(u64 *)valp);
-> +
->  	memcpy(addr, valp, KVM_REG_SIZE(reg->id));
-> =20
->  	if (*vcpu_cpsr(vcpu) & PSR_MODE32_BIT) {
-
-[Severity: Low]
-Does pvm_sanitize_pstate() need to clear additional SPSR_EL1 control and
-RES0 bits before they reach physical SPSR_EL1?
-
-This rests on an ARM64 architecture detail this review could not confirm:
-on CPUs with FEAT_NMI, FEAT_EBEP/SEBEP, FEAT_GCS, FEAT_PAuth_LR, or
-FEAT_UINJ, can SPSR_EL1 bits such as ALLINT, PM, EXLOCK, PACM, UINJ, or
-RES0 bits take effect on ERET from host EL1 to physical EL0t?
-
-pvm_sanitize_pstate() clears only PSR_BTYPE_MASK and pvm_to_phys_pstate()
-masks only PVM_PSTATE_VIRT_MASK before writing physical SPSR_EL1.  By
-contrast, valid_native_regs() in arch/arm64/kernel/ptrace.c strips
-SPSR_EL1_AARCH64_RES0_BITS before returning to EL0.
-
-If those bits take effect on ERET to EL0t, unprivileged /dev/kvm
-userspace via KVM_SET_ONE_REG (or a guest writing SPSR_EL1) can set them
-on guest entry instead of having them cleared.
+Tracing arch/arm64/lib/insn.c with ftrace or BPF also runs callbacks in
+the noinstr RCU extended quiescent state.  Making
+kvm_pvm_try_fast_sysreg() static __always_inline and decoding the sysreg
+and Rt fields directly from insn would avoid the instrumentable calls.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223032939.2588=
--1-jiangkunkun@huawei.com?part=3D65
+-1-jiangkunkun@huawei.com?part=3D69
