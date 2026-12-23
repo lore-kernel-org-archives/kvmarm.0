@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797999772;
-	b=CbFi3XdPkUtY5/Im8MeQ03IMA+Y0nyr8ImG7LnT8UA/stnGQKfKEN5UebAz19tF4mAzC
-	 2DVGSaIPDtzR1jIkDX+EhI9sUdvWBn2Sh29V1KSlphMpWJCFekg9wja6Am1/B1Ep4o1lO
-	 Oq/t+6BRGTVi1NmbLc0ftY7EZUKIn5egxQOO4c9/Q6xAZ2Evue6fGVoO8VR6vUtQ/QWxf
-	 9jWvX+l+D6Zob/sip9hH7tIc5fWxYSczXfy/I2Rm41seNkc/Mbzd/sa7AQkL6LoAMEza8
-	 oVYGtShvYrcBmo8DJTAHBD/a431U7FaaJJlIlVGsriLC5dG9Zr3BAzEwlpKMyNKkdmg==
+	t=1797999844;
+	b=pFVMqYplPCfET5GNkXkev8HZRYpInHpf+mnuDxYFeRupKrT3bpMRbYP8rJVSYs9pIRqy
+	 Mm0UXulCk1YsEgCZ9Fi/JL/jTmJ0vtf+8qZjMGRAXc6f671HmO+UWnDf8psp3ybg9eYLH
+	 pQL6KJOpfzqcCaCfLygdv94ApRDu64os6jzGRXH7qK1CllWm8spzSaGW+njdWZr/hfzXQ
+	 CYl/JYhUyGtbbzACI3uEEqB7tgBpagQVrafEr1G/poevdMnpuYLVuDFFWXj6IKZN4utNl
+	 JwapHrUnqh9KxjBELEOmo2C4C8aFhL/xqaE8r5z/SqOdpjDP1NIjrD5SDemJk8OSeEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797999772;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797999844;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=mrklfGrherQencOppngvqLjKe4I994VhZRL3uYZfnDc=;
-	b=QNus5aknEjPHf04a2fvwnmIcdDY/zLNDaOHsjTxhPeC0ydKi7nV6nJbHwkagLIo5GJBS
-	 e2MbVQnx2Y8eViGRmEUkjhc5zCUWLYjRs+4W7ifm94KzuL3ZTetgBfMCTGK2e7dPBVYbW
-	 HECLPY8O5YtpT8APUTxfebTsy3EIHCIGsDcYkm4DqEArJWYznqHYhip5QC9acuMkId+qF
-	 Prh7Kf/k0YjzPiDnzeyFOd0OvLoUfTKIwLh3qTu5gGPA1wrPSaGIFWuggElGp7qTXCZ9+
-	 PeN0gC2FpvlRtBx96CUtVst5cJkWfq+w90lurlJDTRCoWUiPeitFREQ2f3wJWCwjZ/w==
+	bh=7AuYKO9S/f44Dt8feiFsz+WfpiEocq5Ie00ozETD4z0=;
+	b=NDbE0ycEzDf6XgXSWU0FFvtqFgqmUQdGHNOQtlumuVWmxAx3hPaLuxZP2XvqbeXyq6M/
+	 TmPdBnF2+Ee2pt8X0odhEjWfyvrvp62Vs1be4qAYFAXEeG4bRWYvW4XUgSmHQmn+sI1nS
+	 c0k0DdSMqbMhs1TeOVEen6gCInsxe9HdrdjvXl71zHRHTatQq+/bvA/A8PexNrDUpW22N
+	 4VA0BzxjgVNfwgNypAAC5F34g6j6ylQllT4ZC4sygZVqFLryvEeaBJoAOjs3UP/x4Tvt3
+	 6zpxxIT3EK0AUz8Zv7yjICWNyxYv43kFbXD//K3GxGdEP1ZMHgF569EHmvf/KNS2L8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BikfgeAt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=coew3tZy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C43AD606A31A;
-	Wed, 23 Dec 2026 04:22:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B85E2606A333;
+	Wed, 23 Dec 2026 04:24:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BikfgeAt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5AD801F000D9;
-	Wed, 23 Dec 2026 04:22:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=coew3tZy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5602B1F000D9;
+	Wed, 23 Dec 2026 04:24:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797999772;
-	bh=mrklfGrherQencOppngvqLjKe4I994VhZRL3uYZfnDc=;
+	s=k20260515; t=1797999844;
+	bh=7AuYKO9S/f44Dt8feiFsz+WfpiEocq5Ie00ozETD4z0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=BikfgeAtKYBKEXzwmLCJ+xafcLB13Jx7Qx+gfpaM4O81IrJCVjLsgvsfysnHdBnX6
-	 a2l6SNqD085OqUVtpvjRUh4Lk2V5c0RWWsib/KS9yv9komWlCIxwfRNZH/MpH0EQTE
-	 9A+d6VEK01/xMgKKHLG3ljC/OecqktOwFnhWDlMkJ11dXW2iGo1uqXjwMrpIqx+qrc
-	 HJpu0ddeULaiLr73cv4Yns0tcUO0sWZdecXcdGn3DL9NC97Jtt7jkSSgKgUrU3sD53
-	 ezCOGegBVbbHtVoNwZdjqYEeG5SEoRoRwomsuq3n11QYIqY4zP9v3T8lYIPoB2Qsoi
-	 FUladrIttEJbg==
-Message-ID: <sashiko-outbox-285481@kernel.org>
+	b=coew3tZywX/gyRh/lS6N3oZrEjRzZfLgxO7Jt0kIxwd2TIiOFYAQZ8j/KsoPiEEk3
+	 PY9PGsK0bl57AFVxncCc2u8HyTy6FS9VYFiWeKZXWz/2ND1FgdPwo1UXd/TKuII8qe
+	 7+AE3QBh87h4xJKjkvrbKZB0N4DnzSn6/mNSJufaBA34+m0/+ScHdj3EBN/YqOc8Ze
+	 ZF0OzDbvqlbSt5GHLA6Ncj3WMUB+O2ZbIEcGjgIgcgA710Zve1EqZuQDR/OGpT/NPc
+	 IXXq9DFgD3SmIhZjYQX8gaNpyUipjtkWgjgbUMXXlh97nlcENn0WNTBuM27LGsKSGP
+	 vL65eWUJaPDMw==
+Message-ID: <sashiko-outbox-285482@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 49/86] KVM: arm64: Add CONFIG_KVM_PVM to reserve the
- last TTBR1 PGD entry
+Subject: Re: [RFC PATCH 38/86] KVM: arm64: pvm: Back the guest virtual timer
+ with an hrtimer
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Kunkun Jiang" <jiangkunkun@huawei.com>
 Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, "Oliver Upton" <oupton@kernel.org>, "Marc
  Zyngier" <maz@kernel.org>
-In-Reply-To: <20261223032939.2588-50-jiangkunkun@huawei.com>
+In-Reply-To: <20261223032939.2588-39-jiangkunkun@huawei.com>
 References: <20261223032939.2588-1-jiangkunkun@huawei.com>
- <20261223032939.2588-50-jiangkunkun@huawei.com>
+ <20261223032939.2588-39-jiangkunkun@huawei.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvmarm@lists.linux.dev
@@ -62,101 +62,151 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 04:22:51 +0000
+Date: Wed, 23 Dec 2026 04:24:03 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] KVM: arm64: missing __always_inline on
-  kvm_pvm_is_configured()
-- [Low] arm64: memory.h: KERNEL_VA_END uses C-only (0UL) instead of
-  UL(0)
+- [High] KVM: arm64: deadlock between kvm_rv_timer_vcpu_put() and remote
+  hrtimer wakeup
+- [High] KVM: arm64: overflow and zero-delta truncation in
+  kvm_counter_compute_delta()
+- [Low] KVM: arm64: redundant irq update and counter read in
+  kvm_rv_timer_vcpu_load()
 --
 
-commit 2bde9f87d38f844cf947938d93f1b7ecec0d3425
-Author: Kunkun Jiang <jiangkunkun@huawei.com>
+commit 1d35149103e2b38b0e631f2e5b550607b6bf9039
+Author: Tong Lu <lutong14@huawei.com>
 
-KVM: arm64: Add CONFIG_KVM_PVM to reserve the last TTBR1 PGD entry
+KVM: arm64: pvm: Back the guest virtual timer with an hrtimer
 
-This commit adds CONFIG_KVM_PVM to reserve the highest 512 GiB of the
-48-bit TTBR1 address space for PVM guest kernel mappings by shifting
-vmemmap, PCI I/O, and fixmap down, and gates kvm_pvm_is_available on it.
+This commit adds an hrtimer-backed virtual timer implementation for PVM
+mode using a VM-wide counter offset, and routes the arm64 arch_timer
+hooks to it when PVM mode is active.
 
-> diff --git a/arch/arm64/include/asm/memory.h b/arch/arm64/include/asm/mem=
-ory.h
-> index a2b7a33966ff1..9f76f0037c061 100644
-> --- a/arch/arm64/include/asm/memory.h
-> +++ b/arch/arm64/include/asm/memory.h
-> @@ -47,11 +47,21 @@
->  #define MODULES_END		(MODULES_VADDR + MODULES_VSIZE)
->  #define MODULES_VADDR		(_PAGE_END(VA_BITS_MIN))
->  #define MODULES_VSIZE		(SZ_2G)
-> +/*
-> + * PVM installs guest kernel mappings in the highest 512 GiB of TTBR1.
-> + * Keep host mappings out of that window, including the fixmap aliases.
-> + */
-> +#ifdef CONFIG_KVM_PVM
-> +#define KERNEL_VA_END		(-(UL(1) << 39))
-> +#else
-> +#define KERNEL_VA_END		(0UL)
-> +#endif
+> diff --git a/arch/arm64/kvm/pvm/rv_timer.c b/arch/arm64/kvm/pvm/rv_timer.c
+> new file mode 100644
+> index 0000000000000..8a29e523f8f8c
+> --- /dev/null
+> +++ b/arch/arm64/kvm/pvm/rv_timer.c
+> @@ -0,0 +1,450 @@
+
+[ ... ]
+
+> +static void soft_timer_start(struct hrtimer *hrt, u64 ns)
+> +{
+> +	hrtimer_start(hrt, ktime_add_ns(ktime_get(), ns),
+> +		      HRTIMER_MODE_ABS_HARD);
+> +}
+
+[Severity: High]
+Can arming ctx->hrtimer without HRTIMER_MODE_PINNED deadlock the host
+when a vCPU blocks?
+
+On SMP hosts with NO_HZ timer migration enabled, an unpinned hrtimer can
+migrate and expire on a remote CPU.  When the guest executes WFI and
+blocks via kvm_vcpu_block(), __schedule() holds rq->lock with interrupts
+disabled and P->on_cpu set while calling kvm_sched_out() ->
+kvm_rv_timer_vcpu_put() -> soft_timer_cancel(&ctx->hrtimer):
+
+CPU0 (vCPU task P)                 CPU1 (<hardirq>)
+------------------                 ----------------
+__schedule()
+  lock(&rq0->lock) [IRQs off]
+  deactivate_task(P) [P->on_cpu=3D1]
+  prepare_task_switch()
+    kvm_sched_out()
+      kvm_rv_timer_vcpu_put()
+        hrtimer_cancel()           kvm_hrtimer_expire()
+          [spins for callback]       kvm_rv_timer_update_irq()
+                                       kvm_vgic_inject_irq()
+                                         kvm_vcpu_kick()
+                                           try_to_wake_up(P)
+                                             smp_cond_load_acquire(
+                                               &P->on_cpu, !VAL)
+                                               <-- spins forever
+
+If CPU1 sees P->on_rq set, it spins on rq0->lock instead; otherwise,
+when CPU0 and CPU1 share cache and rq0 has runnable tasks,
+try_to_wake_up() spins on P->on_cpu.  Both CPUs then deadlock with
+rq0->lock held and IRQs disabled, triggering a hard lockup.
+
+Pinning ctx->hrtimer with HRTIMER_MODE_ABS_PINNED_HARD (or cancelling
+without spinning in sched_out) would avoid the cross-CPU wait.
+
+[ ... ]
+
+> +void kvm_rv_timer_vcpu_load(struct kvm_vcpu *vcpu)
+> +{
+> +	struct rv_timer_cpu *timer =3D vcpu_rv_timer(vcpu);
+> +	struct rv_timer_context *ctx =3D vcpu_rv_vtimer(vcpu);
 > +
->  #define VMEMMAP_START		(VMEMMAP_END - VMEMMAP_SIZE)
-> -#define VMEMMAP_END		(-UL(SZ_1G))
-> +#define VMEMMAP_END		(KERNEL_VA_END - SZ_1G)
->  #define PCI_IO_START		(VMEMMAP_END + SZ_8M)
->  #define PCI_IO_END		(PCI_IO_START + PCI_IO_SIZE)
-> -#define FIXADDR_TOP		(-UL(SZ_8M))
-> +#define FIXADDR_TOP		(KERNEL_VA_END - SZ_8M)
-> =20
->  #if VA_BITS > 48
->  #ifdef CONFIG_ARM64_16K_PAGES
+> +	if (unlikely(!timer->enabled))
+> +		return;
+> +
+> +	/*
+> +	 * Update the timer output so that it is likely to match the
+> +	 * state we're about to restore. If the timer expires between
+> +	 * this point and the register restoration, we'll take the
+> +	 * interrupt anyway.
+> +	 */
+> +	kvm_rv_timer_update_irq(vcpu,
+> +				kvm_rv_timer_should_fire(ctx),
+> +				ctx);
+> +
+> +	rv_timer_emulate(ctx);
+> +}
 
 [Severity: Low]
-Should KERNEL_VA_END use UL(0) instead of (0UL) in the #else branch?
+Is the unconditional kvm_rv_timer_update_irq() call here redundant with
+rv_timer_emulate()?
 
-This section of asm/memory.h is included by assembly files and linker
-scripts.  Using a raw C suffix makes KERNEL_VA_END and derived constants
-like VMEMMAP_END and FIXADDR_TOP invalid under __ASSEMBLER__ when
-CONFIG_KVM_PVM is disabled.
+rv_timer_emulate() immediately evaluates kvm_rv_timer_should_fire()
+again and updates the vGIC only when ctx->irq.level changes.  Calling
+kvm_rv_timer_update_irq() first adds an extra counter read and takes
+irq->irq_lock in kvm_vgic_inject_irq() on every vCPU load.
 
-> diff --git a/arch/arm64/include/asm/virt.h b/arch/arm64/include/asm/virt.h
-> index 9631fd16662c5..e439c1717e6fe 100644
-> --- a/arch/arm64/include/asm/virt.h
-> +++ b/arch/arm64/include/asm/virt.h
-> @@ -176,12 +176,18 @@ static inline bool is_hyp_nvhe(void)
->  	return is_hyp_mode_available() && !is_kernel_in_hyp_mode();
->  }
-> =20
-> +static inline bool kvm_pvm_is_configured(void)
+[ ... ]
+
+> +static u64 kvm_counter_compute_delta(struct rv_timer_context *timer_ctx,
+> +				     u64 val)
 > +{
-> +	return IS_ENABLED(CONFIG_KVM_PVM);
-> +}
+> +	u64 now =3D rv_counter_read() - rv_timer_get_offset(timer_ctx);
 > +
->  static __always_inline bool is_pvm_mode(void)
->  {
->  	if (is_nvhe_hyp_code())
->  		return false;
-> =20
-> -	return static_branch_likely(&kvm_pvm_is_available);
-> +	return kvm_pvm_is_configured() &&
-> +	       static_branch_likely(&kvm_pvm_is_available);
->  }
-> =20
->  #endif /* __ASSEMBLER__ */
+> +	if (now < val) {
+> +		u64 ns;
+> +
+> +		ns =3D cyclecounter_cyc2ns(timecounter->cc,
+> +					 val - now,
+> +					 timecounter->mask,
+> +					 &timer_ctx->ns_frac);
+> +		return ns;
+> +	}
+> +
+> +	return 0;
+> +}
 
-[Severity: Medium]
-Should kvm_pvm_is_configured() be marked __always_inline?
+[Severity: High]
+Can a large guest-controlled cycle delta overflow cyclecounter_cyc2ns()
+or truncate to 0 while now < val?
 
-kvm_arm_vcpu_enter_exit() is noinstr and reaches kvm_pvm_is_configured()
-via kvm_call_hyp_ret() -> is_pvm_mode() during an RCU extended quiescent
-state.  Under CONFIG_KASAN or CONFIG_KCOV, the compiler refuses to inline
-a plain static inline helper into a noinstr caller.
+cyclecounter_cyc2ns() multiplies (val - now) * cc->mult in 64-bit
+arithmetic, while __clocksource_update_freq_scale() only keeps
+conversion overflow-free up to 600 seconds.  A far-future CNTV_CVAL_EL0
+wraps to a small or zero delta, causing premature host hrtimer wakeups.
 
-An out-of-line call from .noinstr.text runs instrumented code during the
-RCU quiescent state and prevents dead-code elimination of
-kvm_pvm_is_available, causing a link failure when CONFIG_KVM=3Dy and
-CONFIG_KVM_PVM=3Dn.
+Zero can also be returned while now < val via wraparound or right-shift
+truncation of sub-nanosecond deltas on >1 GHz counters.  Because
+kvm_hrtimer_expire() treats ns =3D=3D 0 as expiration without checking
+cval <=3D now, it asserts the PPI while read_rv_timer_ctl() clears ISTATUS.
+
+A Linux guest timer_handler() then sees ISTATUS clear, returns IRQ_NONE,
+and EOIs the interrupt while the line remains high, causing a
+level-triggered IRQ storm until the guest disables the timer PPI.
+
+Clamping large cycle deltas before cyclecounter_cyc2ns() and checking
+cval <=3D now (or returning at least 1 ns when now < val) in
+kvm_hrtimer_expire() would avoid both issues.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223032939.2588=
--1-jiangkunkun@huawei.com?part=3D49
+-1-jiangkunkun@huawei.com?part=3D38
