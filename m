@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797999468;
-	b=qX6Vt9n0kEQk+v1rolXYykRg3eo0mbJCjCQRVo6ZmI9UfRmJYBN3Mm/uUZkxx/7N1SJo
-	 /+CA35aHTJHaGT1eLR0Rd9eoDO9aXxMBnZOQ1/WM+RWRa5EMq44BQeLGjr6QiQe3EquMz
-	 erfYZHR5GMDEENgPcJNeHoEhkvKhs4Oqc2J5OaZyi7SZYw4pgUxSI0k/5byH0y/roRnKs
-	 vHYPihfeYLcGq+gsAuTCR0OBcmSR1P6QlJLTrkFFXRKsRRgfHHVCxMelWCIVcTn2Bnp/Q
-	 JwuWSCdHZ/mfDQzoiGghbzhfvienW9pas+n30s5uQi9V+JL41ybPa+aDW54Z48ZRYbQ==
+	t=1797999474;
+	b=usO1IoopzTfnXjk0AOBnZcTQcKg5Ho6oiyE9DeTg4yFw2u2buj7fXP8EP8yqps99qAV3
+	 SPN9zVmMC6IAPn3H9Cj9MhI6Nv3CvWX7s5TyEWJYdZvuqTkL6v54qoOKCLdaG4JwFUK0j
+	 BaM2UznMeKhvmZrjeONSlQfIriZ/t9a+itdVS8sLt60Yfx9NxHHfM3Eobm/adWWGZxWPI
+	 fuF+ZjGPms1M2BlvGT5du71j4Cx2y7XhavxCtTW/hCj1hJHk6nIF3V2QI1D47U06k4K79
+	 yvkhGsbS5DUOK27KyER2Rb+cg5825JU+dfgY14Ap2oilqvE8JrDhPtdhejBQ2ahHOfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797999468;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797999474;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=zFe69Rg+sZX9tOmewDpQhZPBcPb5vAjGA5JrztaSS7o=;
-	b=ArugWDhxbTZi49yrQ2s+56PCZsPGVKTxcrbrhuipqpyXU2cN/DsNhcJE9c3Adk4zxa0k
-	 82oBjul7jraKzEEHzSasP/QtUsWftOMzJ03vSgiArdMv5tAorVCIQUMrDvPSpN68llmNZ
-	 c2jCFE+VaF4wTHu3wx8GrDtlq6ihu0bI6NmcU1GAITmwahYpRUd/+dxIi9x/AoqaxRGl3
-	 /qRLBctUs2a5PJIaKRBYnCgas5BEq7AhdW0UwZYHDTonx35fwbkMhUsABRtZF8IS2fQBo
-	 mfbOLnqBlyH3ji+yz9X2avh7e75qbxd+6pFs8CnAsPg/LVbNfpXf2RmecN8gkL9XJDA==
+	bh=BYgAEA2KiAWNJNX/DzGLMfQA7C5eD/tVsvtN9vYFB88=;
+	b=tifWFH5ECxAQbgx8/JAnwIHoi1V5G8Opr49zUwzF67pxu9Xz69Zw/HzHZ+QJOhntYgmD
+	 MVReS3GBr4VbiZJC6BEiqk1YqeU9cW6k2/E3sBxm+Fo+OBwulYT8LP9SKeb6eCgxhjdq4
+	 762F7skGcgIEwPoZllWpTjHqDbwM6qaprHCZ9l7Qb9sJakazxtsO/5EeHjax/YUj8K1fM
+	 20CyOnna9MXFf1p6FzLnV9xA9JxWCu21JqM72BGsWAJ9RbjqDhJAehmxEpxBQeCi4JtMv
+	 DaT5dwNGlph0Gwgy08qZcLGWYXqAhiJ+xKNKikUcSFu17aTgyEgiX5Si9AwcbJy4Djg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M1Vw4wqB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eYPJ5ZUh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DC30606A31A;
-	Wed, 23 Dec 2026 04:17:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2745E606A31A;
+	Wed, 23 Dec 2026 04:17:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M1Vw4wqB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8DB61F000D9;
-	Wed, 23 Dec 2026 04:17:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eYPJ5ZUh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 955001F000D9;
+	Wed, 23 Dec 2026 04:17:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797999468;
-	bh=zFe69Rg+sZX9tOmewDpQhZPBcPb5vAjGA5JrztaSS7o=;
+	s=k20260515; t=1797999473;
+	bh=BYgAEA2KiAWNJNX/DzGLMfQA7C5eD/tVsvtN9vYFB88=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=M1Vw4wqBecHC9rO4/3xg2gqtz5ITyKq7mipkk2F74nehZVA/WU9O1/DN/X5AkeBWM
-	 c8fr3wNKSBGQ7DhJxl+PHeP9WnRmc4wSnxYTxAKSJ7DEtY3bQI2AceliO0AkjtOwyJ
-	 ptGQZS26vIhKn/vaFZ5bUnAvQUErrEIbP+p4alz4SY/ELOzwIE8k4YLtN95MHp3SrB
-	 +GQfvzv3d98JVmW3BcBiRMimnDV8ZIEj7HqH6NiPURohLoaZd6aR8/93DxAn3RxVvO
-	 ZCFgswRaM+QWi2meYkcXqBTyVta+pTA47ifH6MCjaWUEbZynfPO5QTBRiDymYaN71s
-	 jGTmCykNuw37g==
-Message-ID: <sashiko-outbox-285466@kernel.org>
+	b=eYPJ5ZUh91CyC5t5GRniuhC9eCaciBaI2Y5l6/97YAr7y/LpOM+jBXKjzspRFfygp
+	 iBXdNLxakQ8t0dIIR/2kT/Tagm1u9GFynB79k0VRhVtaIhngbgLtccqDJ7J7UF3Oh4
+	 eHkvSWk7ANbYoX3fGymiC20KOkjaof66xbnrLmvgfyUm3rACWmzYhmCeODWxbe2B2m
+	 XuZYSq2OeyuN/AiU+xWvMDES9/8C+2C+mg70Q+Ge3cjWz6Ru/rrINm6Kgc5XvkQfaM
+	 JZ9UQg2FqUeUwKau3xLt0C/vOXFyiRmERVcF0ldyjIA3Uhj7p2BLc7KfALZ0+rSmkT
+	 1cKGy/w9dHXQA==
+Message-ID: <sashiko-outbox-285467@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 32/86] KVM: arm64: pvm: Filter guest ID registers
- and userspace writes
+Subject: Re: [RFC PATCH 43/86] KVM: arm64: pvm: Trace software timer expiry
+ and IRQ line updates
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Kunkun Jiang" <jiangkunkun@huawei.com>
 Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, "Oliver Upton" <oupton@kernel.org>, "Marc
  Zyngier" <maz@kernel.org>
-In-Reply-To: <20261223032939.2588-33-jiangkunkun@huawei.com>
+In-Reply-To: <20261223032939.2588-44-jiangkunkun@huawei.com>
 References: <20261223032939.2588-1-jiangkunkun@huawei.com>
- <20261223032939.2588-33-jiangkunkun@huawei.com>
+ <20261223032939.2588-44-jiangkunkun@huawei.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvmarm@lists.linux.dev
@@ -62,120 +62,146 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 04:17:47 +0000
+Date: Wed, 23 Dec 2026 04:17:53 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] KVM: arm64: pvm_filter_id_reg() forces ID_AA64MMFR2_EL1.TTL=3D1
-- [Medium] KVM: arm64: pvm_filter_id_reg() zeroes ID_AA64MMFR4_EL1
-  leaving E2H0 as IMP
-- [Low] KVM: arm64: pvm_filter_id_reg() leaves ID_AA64ISAR3_EL1.LSUI
-  unfiltered
-- [Low] KVM: arm64: duplicated pvm_filter_id_reg() check in set_id_reg()
+- [Low] KVM: arm64: pvm: duplicate TRACE_EVENT and stray spaces in
+  trace_rv.h
+- [Low] KVM: arm64: pvm: missing linux/kvm_host.h include in trace_rv.h
+- [Low] KVM: arm64: pvm: misplaced load/put timer tracepoints in
+  rv_timer.c
 --
 
-commit df6ad0157c5f3a39828227c3aea381efe589b818
-Author: Xiaodong Xie <xiexiaodong16@huawei.com>
+commit 6f9cdf1c9d14b7b2b6bc97ff85c7c11035eaae1f
+Author: Tong Lu <lutong14@huawei.com>
 
-KVM: arm64: pvm: Filter guest ID registers and userspace writes
+KVM: arm64: pvm: Trace software timer expiry and IRQ line updates
 
-This commit filters guest ID registers for PVM mode at VM initialization
-and on guest reads, adds PVM access handlers for ID registers and
-MPIDR_EL1, and restricts userspace ID register writes and writable masks.
+This commit adds tracepoints for the PVM virtual timer to record vCPU
+load/put state, timer emulation decisions, and hrtimer expiries, and
+reuses the common KVM timer IRQ tracepoint when updating the IRQ line.
 
-> diff --git a/arch/arm64/kvm/sys_regs.c b/arch/arm64/kvm/sys_regs.c
-> index 6e20b9fbcfbc9..ad1734d7b3530 100644
-> --- a/arch/arm64/kvm/sys_regs.c
-> +++ b/arch/arm64/kvm/sys_regs.c
-
-[ ... ]
-
-> @@ -2130,10 +2143,122 @@ static u64 __kvm_read_sanitised_id_reg(const str=
-uct kvm_vcpu *vcpu,
+> diff --git a/arch/arm64/kvm/pvm/rv_timer.c b/arch/arm64/kvm/pvm/rv_timer.c
+> index 23952e01dd81a..835e46f48b4d8 100644
+> --- a/arch/arm64/kvm/pvm/rv_timer.c
+> +++ b/arch/arm64/kvm/pvm/rv_timer.c
 
 [ ... ]
 
-> +	case SYS_ID_AA64ISAR2_EL1:
-> +		val &=3D ~(ID_AA64ISAR2_EL1_SYSINSTR_128 | ID_AA64ISAR2_EL1_MOPS |
-> +			 ID_AA64ISAR2_EL1_APA3 | ID_AA64ISAR2_EL1_GPA3 |
-> +			 ID_AA64ISAR2_EL1_ATS1A | ID_AA64ISAR2_EL1_WFxT);
-> +		break;
-
-[Severity: Low]
-Should pvm_filter_id_reg() also filter ID_AA64ISAR3_EL1.LSUI?
-
-This rests on an architecture detail that could not be confirmed from the
-kernel source: do FEAT_LSUI instructions raise an UNDEFINED exception at
-physical EL0 or depend on unvirtualized EL1 privilege controls?
-
-__kvm_read_sanitised_id_reg() preserves ID_AA64ISAR3_EL1_LSUI, which
-ftr_id_aa64isar3 marks FTR_HIDDEN for EL1 uaccess and futex use.  If
-FEAT_LSUI cannot execute at physical EL0, a PVM guest kernel built with
-CONFIG_ARM64_LSUI on an LSUI-capable host will see LSUI advertised and
-take unhandled UNDEFINED exceptions.
-
-[ ... ]
-
-> +	case SYS_ID_AA64MMFR2_EL1:
-> +		/* E0PD stays, to isolate the guest kernel from its EL0 */
-> +		val &=3D ~(ID_AA64MMFR2_EL1_EVT | ID_AA64MMFR2_EL1_BBM |
-> +			 ID_AA64MMFR2_EL1_ST | ID_AA64MMFR2_EL1_NV |
-> +			 ID_AA64MMFR2_EL1_FWB | ID_AA64MMFR2_EL1_CCIDX |
-> +			 ID_AA64MMFR2_EL1_VARange | ID_AA64MMFR2_EL1_IESB |
-> +			 ID_AA64MMFR2_EL1_UAO | ID_AA64MMFR2_EL1_TTL |
-> +			 ID_AA64MMFR2_EL1_IDS);
-> +		val |=3D FIELD_PREP(ID_AA64MMFR2_EL1_TTL, 0b0001);
-> +		break;
-
-[Severity: Medium]
-Is forcing ID_AA64MMFR2_EL1.TTL to 0b0001 in pvm_filter_id_reg() intended?
-
-Because pvm_filter_id_reg() drives pvm_id_reg_writable_mask() and userspace
-write validation, fixing TTL strips it from KVM_ARM_GET_REG_WRITABLE_MASKS
-and makes KVM_SET_ONE_REG reject TTL=3D0 with -EINVAL.
-
-Unlike limit_nv_id_reg(), which only sets TTL on reset while leaving it
-writable, this also unconditionally synthesizes FEAT_TTL on hosts without
-it and is not mentioned in the commit message.
-
-> +	case SYS_ID_AA64MMFR3_EL1:
-> +	case SYS_ID_AA64MMFR4_EL1:
-> +	case SYS_ID_AA64ZFR0_EL1:
-> +		val =3D 0;
-> +		break;
-
-[Severity: Medium]
-Does zeroing SYS_ID_AA64MMFR4_EL1 advertise FEAT_E2H0 as implemented?
-
-In arch/arm64/tools/sysreg, ID_AA64MMFR4_EL1.E2H0 is a signed field where
-0b0000 means IMP and 0b1111 means NI.  Zeroing the register exposes E2H0
-to guests and userspace even though EL2 is hidden, and makes
-compute_resx_bits() see kvm_has_feat(kvm, FEAT_E2H0) as true.
-
-As done for SYS_ID_AA64DFR0_EL1 above and ID_AA64MMFR4_EL1_NONZERO_NI in
-arch/arm64/kvm/hyp/nvhe/sys_regs.c, this should set
-SYS_FIELD_PREP_ENUM(ID_AA64MMFR4_EL1, E2H0, NI).
-
-[ ... ]
-
-> @@ -2644,6 +2795,9 @@ static int set_id_reg(struct kvm_vcpu *vcpu, const =
-struct sys_reg_desc *rd,
->  	u32 id =3D reg_to_encoding(rd);
->  	int ret;
+> @@ -217,6 +222,8 @@ void kvm_rv_timer_vcpu_load(struct kvm_vcpu *vcpu)
+>  				ctx);
 > =20
-> +	if (is_pvm_mode() && val !=3D pvm_filter_id_reg(id, val))
-> +		return -EINVAL;
+>  	rv_timer_emulate(ctx);
 > +
->  	mutex_lock(&vcpu->kvm->arch.config_lock);
+> +	trace_kvm_rv_timer_load_state(ctx);
+>  }
+
+[ ... ]
+
+> @@ -268,6 +276,8 @@ void kvm_rv_timer_vcpu_put(struct kvm_vcpu *vcpu)
+>  	if (unlikely(!timer->enabled))
+>  		return;
+> =20
+> +	trace_kvm_rv_timer_put_state(ctx);
+> +
+>  	/*
+>  	 * Cancel soft timer emulation, because the only case where we
+>  	 * need it after a vcpu_put is in the context of a sleeping VCPU, and
 
 [Severity: Low]
-Can this check in set_id_reg() be dropped?
+Should trace_kvm_rv_timer_load_state() and trace_kvm_rv_timer_put_state()
+bracket the timer work so trace events stay in chronological order?
 
-kvm_sys_reg_set_user() already rejects val !=3D pvm_filter_id_reg(id, val)
-for every VM feature ID register before calling r->set_user(), and all
-callers of set_id_reg() come through that path without altering a valid
-value into an invalid one.
+In kvm_rv_timer_vcpu_load(), calling load_state at the end always logs
+kvm_timer_update_irq and kvm_rv_timer_emulate before load_state, and
+because rv_timer_emulate() arms ctx->hrtimer in HRTIMER_MODE_ABS_HARD,
+kvm_hrtimer_expire() can also preempt and log before load_state.
+
+Symmetrically, calling put_state before soft_timer_cancel(&ctx->hrtimer)
+allows kvm_hrtimer_expire() to log an expiry after put_state.  Moving
+load_state right after kvm_rv_timer_unblocking() and put_state right
+after soft_timer_cancel() keeps those events inside the load..put window.
+
+[ ... ]
+
+> diff --git a/arch/arm64/kvm/pvm/trace_rv.h b/arch/arm64/kvm/pvm/trace_rv.h
+> new file mode 100644
+> index 0000000000000..3558c09407ac8
+> --- /dev/null
+> +++ b/arch/arm64/kvm/pvm/trace_rv.h
+> @@ -0,0 +1,100 @@
+> +/* SPDX-License-Identifier: GPL-2.0 */
+> +#if !defined(_TRACE_RV_ARM64_KVM_H) || defined(TRACE_HEADER_MULTI_READ)
+> +#define _TRACE_RV_ARM64_KVM_H
+> +
+> +#include <linux/tracepoint.h>
+> +
+> +#include "rv_timer.h"
+
+[Severity: Low]
+Does trace_rv.h need to include <linux/kvm_host.h>?
+
+The TP_fast_assign blocks below dereference ctx->vcpu->vcpu_id, while
+rv_timer.h only forward-declares struct kvm_vcpu.  This only compiles
+because rv_timer.c includes linux/kvm_host.h earlier; including
+trace_rv.h on its own fails on the incomplete type.
+
+[ ... ]
+
+> +TRACE_EVENT(kvm_rv_timer_put_state,
+> +	TP_PROTO(struct rv_timer_context *ctx),
+> +	TP_ARGS(ctx),
+> +
+> +	TP_STRUCT__entry(
+> +		__field(unsigned long, ctl)
+> +		__field(unsigned long long, cval)
+> +		__field(unsigned long, vcpu_id)
+> +	),
+> +
+> +	TP_fast_assign(
+> +		__entry->ctl			=3D rv_timer_get_ctl(ctx);
+> +		__entry->cval			=3D rv_timer_get_cval(ctx);
+> +		__entry->vcpu_id		=3D ctx->vcpu->vcpu_id;
+> +	),
+> +
+> +	TP_printk("   CTL: %#08lx CVAL: %#16llx vcpu: %lu",
+> +		  __entry->ctl,
+> +		  __entry->cval,
+> +		  __entry->vcpu_id)
+> +);
+> +
+> +TRACE_EVENT(kvm_rv_timer_load_state,
+> +	TP_PROTO(struct rv_timer_context *ctx),
+> +	TP_ARGS(ctx),
+> +
+> +	TP_STRUCT__entry(
+> +		__field(unsigned long, ctl)
+> +		__field(unsigned long long, cval)
+> +		__field(unsigned long, vcpu_id)
+> +	),
+> +
+> +	TP_fast_assign(
+> +		__entry->ctl			=3D rv_timer_get_ctl(ctx);
+> +		__entry->cval			=3D rv_timer_get_cval(ctx);
+> +		__entry->vcpu_id		=3D ctx->vcpu->vcpu_id;
+> +	),
+> +
+> +	TP_printk("CTL: %#08lx CVAL: %#16llx vcpu: %lu",
+> +		  __entry->ctl,
+> +		  __entry->cval,
+> +		  __entry->vcpu_id)
+> +);
+
+[Severity: Low]
+Can kvm_rv_timer_put_state and kvm_rv_timer_load_state share a
+DECLARE_EVENT_CLASS() with two DEFINE_EVENT() definitions?
+
+Both events have identical prototypes, fields, and TP_fast_assign logic,
+differing only in three stray leading spaces in kvm_rv_timer_put_state's
+TP_printk format.  Using an event class avoids duplicating the generated
+ftrace callbacks and removes the stray spaces.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223032939.2588=
--1-jiangkunkun@huawei.com?part=3D32
+-1-jiangkunkun@huawei.com?part=3D43
