@@ -1,67 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798021642;
-	b=awhAbXKMD2D/Qtpb6g2zfvJgGSIo/QS1Fb/35DJZacznMjtO+XllbCDgLdXVoUgb/Y8U
-	 MELZ2pw7nxHik9pYNmYnw1BCzK8tSTXzTOAM0pUZHiGgv5KtCEs7CadCkUto7UtQbtYuK
-	 kfG+gG8+Og4hD5LVmvU9mHRZJ5DR3Io7SrbhyJhBqXuPq79Pq9uDmTATkhG+Jn2sLlWru
-	 l9TbxTxf2D2o48PaBQpTardpeOZT0wHlNvxd0DQ89Z+HCioV0DUPJjRVdLMOwXKbWKkfm
-	 DzLyphxwIbxyi3UOD+9Z4B+KUFmAPzd9b/0q0Uae5nvVnflB22fS0/GxN0NKHTRNfpg==
+	t=1798021807;
+	b=A6HDjMgung3p2ZQWJI0gcs+5rQOqzwV2GSrLtsH5AJmACo7UUCRSjkd+y4Ebk5TjyvxX
+	 eAKSFfXF6hGZHWL0n++qfeqJapeXuicfBd83TT6jGv85EqytX7QEeRAwBSLe71I8tjpwj
+	 aWjYcuEvVtsbSPhQhBCBS8KL5T16URfPsUrUK0xUMh/tiVEQ/iyI8tBEXMux6CmrdVyT6
+	 hZJPwQ8/TiDoEI0jmrZGY3GXnp1M0rmz4sYmoagF7qsXXNzHmOy7LNCBo6RVwN9eXMgkx
+	 Qm0iSvGtYbgPIAjB6pIdwrzahlKtLy3zeKR82pqab7812l7cmM7CwkHglUOD2+LDI3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798021642;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=ycDhDeLj+asz5oGz3ji0R46WoZi69D3DXZu9yf2JZko=;
-	b=dwCj0zSsfO4hc9JyhjtmGIkckgB7SHP/YgsK8ZThJyQA9E2a9zqqPXSOmSWYVZbffOfK
-	 CWgNqqThUmmt3bzBJ0nuJVE0DsFMdn+DA4tQQrBjfMKBwWvR1+Fj8sQfnJYD22qJDPUbI
-	 zp7iCvxocjRR43g4qs7GaxvBhQNbgwpEUfQ7rgSGWHsYcuiudK3bc4cZhSQN0b6tDycYT
-	 Pg0S+7mFHY39u4cUo4OSsELgjNCWFiRypRYdKJ32yoW2tDg7nWC5+k9HtK7RDKg6BNjCf
-	 ib86VgT+C/1sRWHB8wTZXkOTvRkGYEmMJOMYuU9O5LnPEBBNlNPF8JgO6OzJeSveswg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798021807;
+	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=C7y/zd1aNBjIZGRDn/E6DvuELCr18stT9+fKStqHTuc=;
+	b=Cr6PwBVBBsLIeSHtwhWSDqh1c7E9G60N6zbWEHNtiTnFJqQukzx4d3SwttTAxHdtab5m
+	 +tj6ACjqZYII2QHjAd4Gguu4Lb/MwGoDluE8gA7AlZK6wMeOFqRvGHb1aaRbQQfne7vli
+	 OkCKgzSPMCKHm31i+ZKmzQV2wuKFgpf1PzPHdUeWNcHQKCDBFiukehOUJADIwaWe0zx+V
+	 KQWer7XsDaOU/HjrY+2NENG+lNdTLbeSxQZ6IYk8C0syBTZKtuM1JN40wQn4X4Y+TKbl8
+	 KGFiVL8f31BKRg+wtIVW+7UfdIOfcU4NtkJS1+j9//jkqlr9o0UlUKR0ZDf3ruCanvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=YTD1MH3r;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 46DC7606A31A
-	for <kvmarm@lists.linux.dev>; Wed, 23 Dec 2026 10:27:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46DC7606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WSdmrv4k;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9642F606A31A;
+	Wed, 23 Dec 2026 10:30:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=YTD1MH3r
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id B0190152B;
-	Wed, 23 Dec 2026 02:27:11 -0800 (PST)
-Received: from entos-yitian-01.Arm.com (unknown [10.168.197.87])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 8B0663FA21;
-	Wed, 23 Dec 2026 02:27:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1798021634; bh=FD5W1994zsmxDthgFLKfG3T6XGEFa9kaNUmdVLk8PE4=;
-	h=From:To:Cc:Subject:Date:From;
-	b=YTD1MH3rOi3fDFJh6/RovHWa1a6ccsop7GyFvjd2Wast0bXI9udg5oYqHvsxedbMO
-	 JDIc+m5r0oZ0DV0hVXjmuJZpd6cF1kUXlM1ZJLqErgZytXAqQjO2ROX2OVGNuOfjSN
-	 1UVVe2TWusO3SSviALs/0HgZM5Fdl1zSqZuRZirw=
-From: Jia He <justin.he@arm.com>
-To: Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>
-Cc: nd@arm.com,
-	Jia He <justin.he@arm.com>,
-	Wei-Lin Chang <weilin.chang@arm.com>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WSdmrv4k
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF2901F000DA;
+	Wed, 23 Dec 2026 10:29:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798021807;
+	bh=C7y/zd1aNBjIZGRDn/E6DvuELCr18stT9+fKStqHTuc=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=WSdmrv4kqWvY5NB7ws4GouTZ7+Opvjrhw3xSPin6WWbnco9EB6zUHEH08a/qxhOBk
+	 jmrcK92x2DVZv7BhenA1kKZllnzYELwvczubP9jS7u/0HFk2Kr4cymXIAcp2wxC6u8
+	 +GgdLRYWqKz2Q+fvUgPYK5B63WnZVrTPPlMCsd2uROLufrExE8TR54gTfPzgZTqEs5
+	 xjxu/PetgTNR5M98Ci23DMFh6tv9xrmXVzEPEamubBSL1Jre63TGxPJtBCgXUzQ4P4
+	 Kyj2HO7nTAQ+L0V2/UbUY4AQcwBYVxrW3qN1k4y6sRbxHGapSjX18ARwqbMAxV83tW
+	 mzFWbPgM/jSCQ==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: sashiko-reviews@lists.linux.dev
+Cc: Andrew Morton <akpm@linux-foundation.org>,
 	Catalin Marinas <catalin.marinas@arm.com>,
+	Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Joerg Roedel <joro@8bytes.org>,
+	Marc Zyngier <maz@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
 	Will Deacon <will@kernel.org>,
-	kvmarm@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] KVM: arm64: nv: Exclude LRs with a pending EOI from ICH_ELRSR_EL2
-Date: Wed, 23 Dec 2026 10:26:53 +0000
-Message-Id: <20261223102653.63935-1-justin.he@arm.com>
-X-Mailer: git-send-email 2.34.1
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+	dri-devel@lists.freedesktop.org, linux-mm@kvack.org,
+	kvmarm@lists.linux.dev, Oliver Upton <oupton@kernel.org>,
+	media-ci@linuxtv.org
+Subject: Re: [PATCH v12 29/37] swiotlb: Use the shared allocator for dynamic
+ pools
+In-Reply-To: <sashiko-outbox-274555@kernel.org>
+References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
+ <20261216053807.127524-30-aneesh.kumar@kernel.org>
+ <sashiko-outbox-274555@kernel.org>
+Date: Wed, 23 Dec 2026 15:59:53 +0530
+Message-ID: <yq5awlp0jnmm.fsf@kernel.org>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -71,47 +94,61 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 
-An L1 hypervisor can use ICH_ELRSR_EL2 to find a free list register.
-KVM reports every invalid LR as empty, including software LRs with
-EOI set. If L1 reuses such an LR before reading ICH_EISR_EL2, it
-loses the EOI indication for the previous interrupt.
+sashiko-bot@kernel.org writes:
 
-Arm IHI 0069G, sections 12.4.3 and 12.4.4, excludes these LRs from
-the empty list. Report each invalid LR in either EISR or ELRSR.
-Count both sets of invalid LRs when checking for underflow, which
-depends only on the number of valid LRs.
+ [ ... 89 lines skipped ... ] 
 
-Fixes: 96c2f03311de ("KVM: arm64: nv: Plumb handling of GICv3 EL2 accesses")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jia He <justin.he@arm.com>
----
+>> @@ -865,7 +883,7 @@ static struct io_tlb_pool *swiotlb_alloc_pool(struct device *dev,
+>>  
+>>  	tlb_size = nslabs << IO_TLB_SHIFT;
+>>  	while (!(tlb = swiotlb_alloc_tlb(dev, mem, tlb_size,
+>> -					 phys_limit, gfp, &tlb_vaddr))) {
+>> +					 phys_limit, gfp, &tlb_vaddr, &tlb_size))) {
+>>  		if (nslabs <= minslabs)
+>>  			goto error_tlb;
+>>  		nslabs = ALIGN(nslabs >> 1, IO_TLB_SEGSIZE);
+>> @@ -873,6 +891,8 @@ static struct io_tlb_pool *swiotlb_alloc_pool(struct device *dev,
+>>  		tlb_size = nslabs << IO_TLB_SHIFT;
+>>  	}
+>>  
+>> +	nslabs = tlb_size >> IO_TLB_SHIFT;
+>
+> [Severity: Medium]
+> Can expanding nslabs to the full allocation size cause mem->total_used to
+> underflow when a transient pool is unmapped?
+>
+> For non-cc_shared transient pools requested by swiotlb_find_slots(),
+> alloc_dma_pages() rounds *alloc_size up to PAGE_SIZE << order, making
+> pool->nslabs larger than nr_slots(alloc_size) whenever the bounce buffer is
+> not a power-of-two multiple of PAGE_SIZE (for example, a 2 KiB mapping on
+> 4 KiB pages yields pool->nslabs of 2 instead of 1).
+>
+> swiotlb_search_pool_area() only adds the requested nslots to
+> mem->total_used via inc_used_and_hiwater(), and the extra slabs in a
+> transient pool are never allocated.  On unmap, swiotlb_del_transient()
+> calls dec_used(dev->dma_io_tlb_mem, pool->nslabs), subtracting the inflated
+> pool->nslabs.
+>
+> Once mem->total_used drops below zero, inc_used_and_hiwater_real() assigns
+> the negative count to unsigned long new_used, wrapping near ULONG_MAX and
+> permanently corrupting mem->used_hiwater and io_tlb_used in debugfs.
+> Keeping the requested nslabs for transient pools, or decrementing by
+> pool->areas[0].used in swiotlb_del_transient(), would avoid the underflow.
+>
 
- arch/arm64/kvm/vgic/vgic-v3-nested.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Updated as 
 
-diff --git a/arch/arm64/kvm/vgic/vgic-v3-nested.c b/arch/arm64/kvm/vgic/vgic-v3-nested.c
-index 82bfc4d4f122..2e1fdbbad83a 100644
---- a/arch/arm64/kvm/vgic/vgic-v3-nested.c
-+++ b/arch/arm64/kvm/vgic/vgic-v3-nested.c
-@@ -150,7 +150,7 @@ static void vgic_compute_mi_state(struct kvm_vcpu *vcpu, struct mi_state *mi_sta
+modified    kernel/dma/swiotlb.c
+@@ -1778,7 +1778,8 @@ static bool swiotlb_del_transient(struct device *dev, phys_addr_t tlb_addr,
+ 	if (!pool->transient)
+ 		return false;
  
- 		if (lr_triggers_eoi(lr))
- 			eisr |= BIT(i);
--		if (!(lr & ICH_LR_STATE))
-+		else if (!(lr & ICH_LR_STATE))
- 			elrsr |= BIT(i);
- 		pend |= (lr & ICH_LR_STATE) == ICH_LR_PENDING_BIT;
- 	}
-@@ -192,7 +192,7 @@ u64 vgic_v3_get_misr(struct kvm_vcpu *vcpu)
- 	if (__vcpu_sys_reg(vcpu, ICH_HCR_EL2) & ICH_HCR_EL2_UIE) {
- 		int used_lrs = kvm_vgic_global_state.nr_lr;
- 
--		used_lrs -= hweight16(mi_state.elrsr);
-+		used_lrs -= hweight16(mi_state.elrsr | mi_state.eisr);
- 		reg |= (used_lrs <= 1) ? ICH_MISR_EL2_U : 0;
- 	}
- 
+-	dec_used(dev->dma_io_tlb_mem, pool->nslabs);
++	/* A transient pool has only one area. */
++	dec_used(dev->dma_io_tlb_mem, pool->areas[0].used);
+ 	swiotlb_del_pool(dev, pool);
+ 	dec_transient_used(dev->dma_io_tlb_mem, pool->nslabs);
+ 	return true;
 
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
