@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797999474;
-	b=usO1IoopzTfnXjk0AOBnZcTQcKg5Ho6oiyE9DeTg4yFw2u2buj7fXP8EP8yqps99qAV3
-	 SPN9zVmMC6IAPn3H9Cj9MhI6Nv3CvWX7s5TyEWJYdZvuqTkL6v54qoOKCLdaG4JwFUK0j
-	 BaM2UznMeKhvmZrjeONSlQfIriZ/t9a+itdVS8sLt60Yfx9NxHHfM3Eobm/adWWGZxWPI
-	 fuF+ZjGPms1M2BlvGT5du71j4Cx2y7XhavxCtTW/hCj1hJHk6nIF3V2QI1D47U06k4K79
-	 yvkhGsbS5DUOK27KyER2Rb+cg5825JU+dfgY14Ap2oilqvE8JrDhPtdhejBQ2ahHOfA==
+	t=1797999662;
+	b=oayYplAoprh11DANVRguxZuGrQ3KMwDuffyIgic5f1JMgDEZJQGfLPCAx+oKaojNIcAv
+	 8Nw3eJtCloMfMn5oI4lV7Lruqj4uusSeUDa/dMY8qMdhkyIJBk8a6VoTEgynWL7KFzMLQ
+	 voVr1nTKN769BPceHjia5mC8zzGiQb3Md80H5eiB+LEzHvO7SD3wY3NVl3i/UQRGoIFyW
+	 Q4XRkHEZ85KvMx7k7ReMeXLWpH7Kr6X24ifO+ZdEhbnaD1AdYXJLasydPrdjzI8y0RK7z
+	 JHEkfgOn2/BLnocxb3gdaCSsK4zLWzfdZh2xmenMIOJLyTyVLfaHoWwsIDnRnAbYzVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797999474;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797999662;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=BYgAEA2KiAWNJNX/DzGLMfQA7C5eD/tVsvtN9vYFB88=;
-	b=tifWFH5ECxAQbgx8/JAnwIHoi1V5G8Opr49zUwzF67pxu9Xz69Zw/HzHZ+QJOhntYgmD
-	 MVReS3GBr4VbiZJC6BEiqk1YqeU9cW6k2/E3sBxm+Fo+OBwulYT8LP9SKeb6eCgxhjdq4
-	 762F7skGcgIEwPoZllWpTjHqDbwM6qaprHCZ9l7Qb9sJakazxtsO/5EeHjax/YUj8K1fM
-	 20CyOnna9MXFf1p6FzLnV9xA9JxWCu21JqM72BGsWAJ9RbjqDhJAehmxEpxBQeCi4JtMv
-	 DaT5dwNGlph0Gwgy08qZcLGWYXqAhiJ+xKNKikUcSFu17aTgyEgiX5Si9AwcbJy4Djg==
+	bh=DdLxh97Rv9xSQ73gKbxG2lWiIS3q5bwE5oPWCAdkvDw=;
+	b=V+Cj3NghFrUEcb8nziPxMPBzjcEvRw4oIRg6yA52LlpAAVQnqV+ppQXc5n8N869L34Sf
+	 8PrQw23wZP76R/n4vO2L3uQv97TRPwh/Wv51vJhzzPzpHCp3doTT3h/RVPVqJ7j41xLPe
+	 XChcB9CUf6Ovvb+YIQBubPgU5Ij1ZOZm8OlKygXKMfzhlqIhrEPCiASQW0Ec6uQjcXmcV
+	 iTCXfKp1gntNCcW7icA0120JNSVw1XZ4BRugWuw/lcakCggskpeiO4hIlJz/l9x1K9oTo
+	 rJ78U+vW/c2oGjeexwbX8CbYEAzijLlVVpgBwuILcU4sLP72JtmEJmmOMY2SoDZX0ZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eYPJ5ZUh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WTk5HTBk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2745E606A31A;
-	Wed, 23 Dec 2026 04:17:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2CCB606A31A;
+	Wed, 23 Dec 2026 04:21:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eYPJ5ZUh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 955001F000D9;
-	Wed, 23 Dec 2026 04:17:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WTk5HTBk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 899C31F000D9;
+	Wed, 23 Dec 2026 04:21:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797999473;
-	bh=BYgAEA2KiAWNJNX/DzGLMfQA7C5eD/tVsvtN9vYFB88=;
+	s=k20260515; t=1797999661;
+	bh=DdLxh97Rv9xSQ73gKbxG2lWiIS3q5bwE5oPWCAdkvDw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=eYPJ5ZUh91CyC5t5GRniuhC9eCaciBaI2Y5l6/97YAr7y/LpOM+jBXKjzspRFfygp
-	 iBXdNLxakQ8t0dIIR/2kT/Tagm1u9GFynB79k0VRhVtaIhngbgLtccqDJ7J7UF3Oh4
-	 eHkvSWk7ANbYoX3fGymiC20KOkjaof66xbnrLmvgfyUm3rACWmzYhmCeODWxbe2B2m
-	 XuZYSq2OeyuN/AiU+xWvMDES9/8C+2C+mg70Q+Ge3cjWz6Ru/rrINm6Kgc5XvkQfaM
-	 JZ9UQg2FqUeUwKau3xLt0C/vOXFyiRmERVcF0ldyjIA3Uhj7p2BLc7KfALZ0+rSmkT
-	 1cKGy/w9dHXQA==
-Message-ID: <sashiko-outbox-285467@kernel.org>
+	b=WTk5HTBkB18Hza39JxzDq8K1dLLSE3Nk8rc+zYMbytV3B93ay1ZlQvHN/B6NFneEB
+	 PCaOrmwuKiIxFrzabqllTOol1+XjrB9ARGuOZ49ZeS7N8lmRAPbl9PJKToSmqQ9BBr
+	 LhqQ7bTc4xnI81CoG6GrY04WnFWG3Iyrcfdt714Xpc6S8RYBPFINoprjO5hQyP5jET
+	 d8BP3GYoZyE3DmjYZRRKQyWgENYFsi5tWQqAYT79OZyDGc9pMZyrQ0WY2Zt/ctkaKa
+	 huhhsPkp4eyM0287OZybYWenTFgb9RRlfujc/+68D36mdzfisC9/FwluASrnW6bLD5
+	 3cc/QDR8eTQeg==
+Message-ID: <sashiko-outbox-285475@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 43/86] KVM: arm64: pvm: Trace software timer expiry
- and IRQ line updates
+Subject: Re: [RFC PATCH 36/86] KVM: arm64: pvm: Deliver VGIC interrupts
+ without hardware LRs
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Kunkun Jiang" <jiangkunkun@huawei.com>
 Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, "Oliver Upton" <oupton@kernel.org>, "Marc
  Zyngier" <maz@kernel.org>
-In-Reply-To: <20261223032939.2588-44-jiangkunkun@huawei.com>
+In-Reply-To: <20261223032939.2588-37-jiangkunkun@huawei.com>
 References: <20261223032939.2588-1-jiangkunkun@huawei.com>
- <20261223032939.2588-44-jiangkunkun@huawei.com>
+ <20261223032939.2588-37-jiangkunkun@huawei.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvmarm@lists.linux.dev
@@ -62,146 +62,170 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 04:17:53 +0000
+Date: Wed, 23 Dec 2026 04:21:01 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Low] KVM: arm64: pvm: duplicate TRACE_EVENT and stray spaces in
-  trace_rv.h
-- [Low] KVM: arm64: pvm: missing linux/kvm_host.h include in trace_rv.h
-- [Low] KVM: arm64: pvm: misplaced load/put timer tracepoints in
-  rv_timer.c
+- [Medium] KVM: arm64: pvm: unlocked vgic_vmcr race in
+  pvm_vgic_peek_iar1()
+- [Medium] KVM: arm64: pvm: full AP-list scan without early break in
+  pvm_vgic_peek_iar1()
+- [Medium] KVM: arm64: pvm: unconditional ap_list_lock on every PVM
+  entry and exit
+- [Low] KVM: arm64: pvm: unconditional PSR_I_BIT check in
+  pvm_vgic_inject_irq()
 --
 
-commit 6f9cdf1c9d14b7b2b6bc97ff85c7c11035eaae1f
-Author: Tong Lu <lutong14@huawei.com>
+commit cfcdd0a2ea322808a0ea54a46709889f757a356e
+Author: Qinxiong Yang <yangqinxiong@huawei.com>
 
-KVM: arm64: pvm: Trace software timer expiry and IRQ line updates
+KVM: arm64: pvm: Deliver VGIC interrupts without hardware LRs
 
-This commit adds tracepoints for the PVM virtual timer to record vCPU
-load/put state, timer emulation decisions, and hrtimer expiries, and
-reuses the common KVM timer IRQ tracepoint when updating the IRQ line.
+This commit adds PVM VGIC interrupt delivery by peeking for a deliverable
+Group 1 interrupt before guest entry and queuing an EL1 IRQ exception when
+unmasked, and by pruning the AP list on guest exit without hardware list
+registers.
 
-> diff --git a/arch/arm64/kvm/pvm/rv_timer.c b/arch/arm64/kvm/pvm/rv_timer.c
-> index 23952e01dd81a..835e46f48b4d8 100644
-> --- a/arch/arm64/kvm/pvm/rv_timer.c
-> +++ b/arch/arm64/kvm/pvm/rv_timer.c
-
-[ ... ]
-
-> @@ -217,6 +222,8 @@ void kvm_rv_timer_vcpu_load(struct kvm_vcpu *vcpu)
->  				ctx);
-> =20
->  	rv_timer_emulate(ctx);
-> +
-> +	trace_kvm_rv_timer_load_state(ctx);
+> diff --git a/arch/arm64/kvm/pvm/vgic.c b/arch/arm64/kvm/pvm/vgic.c
+> index 7a2e8930c9931..dd04fd4286fce 100644
+> --- a/arch/arm64/kvm/pvm/vgic.c
+> +++ b/arch/arm64/kvm/pvm/vgic.c
+> @@ -151,6 +151,25 @@ static u32 pvm_vgic_peek_hppir1(struct kvm_vcpu *vcp=
+u)
+>  	return best ? best_intid : ICC_IAR1_EL1_SPURIOUS;
 >  }
-
-[ ... ]
-
-> @@ -268,6 +276,8 @@ void kvm_rv_timer_vcpu_put(struct kvm_vcpu *vcpu)
->  	if (unlikely(!timer->enabled))
->  		return;
 > =20
-> +	trace_kvm_rv_timer_put_state(ctx);
+> +static u32 pvm_vgic_peek_iar1(struct kvm_vcpu *vcpu)
+> +{
+> +	struct vgic_cpu *vgic_cpu =3D &vcpu->arch.vgic_cpu;
+> +	struct vgic_irq *irq;
+> +	struct vgic_vmcr vmcr;
+> +	unsigned long flags;
+> +	u32 intid =3D ICC_IAR1_EL1_SPURIOUS;
 > +
->  	/*
->  	 * Cancel soft timer emulation, because the only case where we
->  	 * need it after a vcpu_put is in the context of a sleeping VCPU, and
+> +	vgic_v3_get_vmcr(vcpu, &vmcr);
+> +	raw_spin_lock_irqsave(&vgic_cpu->ap_list_lock, flags);
+> +	irq =3D pvm_vgic_pick_irq(vcpu, &vmcr,
+> +				pvm_vgic_running_priority(vcpu));
+> +	if (irq)
+> +		intid =3D irq->intid;
+> +	raw_spin_unlock_irqrestore(&vgic_cpu->ap_list_lock, flags);
+> +
+> +	return intid;
+> +}
 
-[Severity: Low]
-Should trace_kvm_rv_timer_load_state() and trace_kvm_rv_timer_put_state()
-bracket the timer work so trace events stay in chronological order?
+[Severity: Medium]
+Does reading cpu_if->vgic_vmcr here outside ap_list_lock race with
+cross-vCPU callers and allow a missed kick on ARM64?
 
-In kvm_rv_timer_vcpu_load(), calling load_state at the end always logs
-kvm_timer_update_irq and kvm_rv_timer_emulate before load_state, and
-because rv_timer_emulate() arms ctx->hrtimer in HRTIMER_MODE_ABS_HARD,
-kvm_hrtimer_expire() can also preempt and log before load_state.
+vgic_kick_vcpus() and kvm_arch_dy_runnable() call
+kvm_pvm_vgic_vcpu_pending_irq() on another vCPU without holding its
+vcpu->mutex, while that vCPU writes cpu_if->vgic_vmcr via vgic_v3_set_vmcr()
+in kvm_pvm_vgic_cpuif_access() for ICC_IGRPEN1_EL1, ICC_PMR_EL1, and
+ICC_BPR1_EL1 without ap_list_lock or WRITE_ONCE().
 
-Symmetrically, calling put_state before soft_timer_cancel(&ctx->hrtimer)
-allows kvm_hrtimer_expire() to log an expiry after put_state.  Moving
-load_state right after kvm_rv_timer_unblocking() and put_state right
-after soft_timer_cancel() keeps those events inside the load..put window.
+Because PVM keeps pending IRQs on ap_list_head while dist->enabled is 0, the
+lack of a barrier between storing dist->enabled and reading vgic_vmcr also
+permits a store-buffering missed kick:
+
+CPU0 (vcpu0)                      CPU1 (vcpu1)
+vgic_mmio_write_v3_misc()         kvm_pvm_vgic_cpuif_access()
+  WRITE_ONCE(dist->enabled, 1)      vgic_v3_set_vmcr() (grpen1 =3D 1)
+  vgic_kick_vcpus()               kvm_arch_vcpu_ioctl_run()
+    pvm_vgic_peek_iar1(vcpu1)       smp_store_mb(vcpu->mode, ...)
+      vgic_v3_get_vmcr()            kvm_pvm_vgic_flush_hwstate()
+      (sees stale grpen1 =3D=3D 0)        READ_ONCE(dist->enabled)
+      <-- skips kick                  (sees stale 0, skips inject)
+
+If CPU0 observes stale grpen1 =3D=3D 0 while CPU1 observes stale
+dist->enabled =3D=3D 0, the deliverable IRQ stays stranded on vcpu1's AP li=
+st
+until an unrelated guest exit.  Synchronizing cpu_if->vgic_vmcr accesses
+(under ap_list_lock or with READ_ONCE()/WRITE_ONCE()) and ordering the
+dist->enabled store with smp_mb() before vgic_kick_vcpus() would close both
+races.
+
+[Severity: Medium]
+Can pvm_vgic_peek_iar1() break on the first deliverable interrupt and
+short-circuit on !vmcr.grpen1 before taking ap_list_lock?
+
+Its only caller, kvm_pvm_vgic_vcpu_pending_irq(), discards the returned
+INTID, yet pvm_vgic_pick_irq() walks the entire ap_list_head and acquires
+every irq->irq_lock even when vmcr.grpen1 is 0.  Unlike non-PVM
+kvm_vgic_vcpu_pending_irq(), which breaks on the first pending IRQ, this
+runs on every VM entry and kvm_vcpu_halt() halt-polling iteration, turning
+a burst of N queued interrupts into O(N^2) lock acquisitions and increasing
+contention with host IRQ injectors.
 
 [ ... ]
 
-> diff --git a/arch/arm64/kvm/pvm/trace_rv.h b/arch/arm64/kvm/pvm/trace_rv.h
-> new file mode 100644
-> index 0000000000000..3558c09407ac8
-> --- /dev/null
-> +++ b/arch/arm64/kvm/pvm/trace_rv.h
-> @@ -0,0 +1,100 @@
-> +/* SPDX-License-Identifier: GPL-2.0 */
-> +#if !defined(_TRACE_RV_ARM64_KVM_H) || defined(TRACE_HEADER_MULTI_READ)
-> +#define _TRACE_RV_ARM64_KVM_H
+> +static void pvm_vgic_inject_irq(struct kvm_vcpu *vcpu)
+> +{
+> +	__kvm_adjust_pc(vcpu);
+> +	if (*vcpu_cpsr(vcpu) & PSR_I_BIT)
+> +		return;
 > +
-> +#include <linux/tracepoint.h>
-> +
-> +#include "rv_timer.h"
+> +	kvm_pend_exception(vcpu, EXCEPT_AA64_EL1_IRQ);
+> +}
 
 [Severity: Low]
-Does trace_rv.h need to include <linux/kvm_host.h>?
+This rests on an ARM64 architectural detail that could not be confirmed from
+the kernel source: when the PE is executing at EL0, are EL1-targeted IRQs
+unmasked regardless of PSTATE.I?
 
-The TP_fast_assign blocks below dereference ctx->vcpu->vcpu_id, while
-rv_timer.h only forward-declares struct kvm_vcpu.  This only compiles
-because rv_timer.c includes linux/kvm_host.h earlier; including
-trace_rv.h on its own fails on the incomplete type.
+In PVM mode, a guest running at virtual EL0 can have PSR_I_BIT set in
+*vcpu_cpsr(vcpu) via kvm_pvm_emulate_eret() or MSR DAIFSet when
+SCTLR_EL1.UMA is enabled.  If EL1-targeted IRQs are unmasked at EL0
+regardless of PSTATE.I, testing PSR_I_BIT unconditionally without checking
+vcpu_mode_priv(vcpu) suppresses delivery of deliverable EL1 IRQs while the
+guest executes at virtual EL0 with PSTATE.I set.
+
+> +void kvm_pvm_vgic_flush_hwstate(struct kvm_vcpu *vcpu)
+> +{
+> +	if (!irqchip_in_kernel(vcpu->kvm) || !vgic_initialized(vcpu->kvm))
+> +		return;
+> +
+> +	if (kvm_pvm_vgic_vcpu_pending_irq(vcpu))
+> +		pvm_vgic_inject_irq(vcpu);
+> +}
+
+> diff --git a/arch/arm64/kvm/vgic/vgic.c b/arch/arm64/kvm/vgic/vgic.c
+> index e627ff51f54f8..16d91580b8774 100644
+> --- a/arch/arm64/kvm/vgic/vgic.c
+> +++ b/arch/arm64/kvm/vgic/vgic.c
 
 [ ... ]
 
-> +TRACE_EVENT(kvm_rv_timer_put_state,
-> +	TP_PROTO(struct rv_timer_context *ctx),
-> +	TP_ARGS(ctx),
+> @@ -1093,6 +1094,11 @@ static inline void vgic_save_state(struct kvm_vcpu=
+ *vcpu)
+>  /* Sync back the hardware VGIC state into our emulation after a guest's =
+run. */
+>  void kvm_vgic_sync_hwstate(struct kvm_vcpu *vcpu)
+>  {
+> +	if (is_pvm_mode()) {
+> +		vgic_prune_ap_list(vcpu);
+> +		return;
+> +	}
 > +
-> +	TP_STRUCT__entry(
-> +		__field(unsigned long, ctl)
-> +		__field(unsigned long long, cval)
-> +		__field(unsigned long, vcpu_id)
-> +	),
-> +
-> +	TP_fast_assign(
-> +		__entry->ctl			=3D rv_timer_get_ctl(ctx);
-> +		__entry->cval			=3D rv_timer_get_cval(ctx);
-> +		__entry->vcpu_id		=3D ctx->vcpu->vcpu_id;
-> +	),
-> +
-> +	TP_printk("   CTL: %#08lx CVAL: %#16llx vcpu: %lu",
-> +		  __entry->ctl,
-> +		  __entry->cval,
-> +		  __entry->vcpu_id)
-> +);
-> +
-> +TRACE_EVENT(kvm_rv_timer_load_state,
-> +	TP_PROTO(struct rv_timer_context *ctx),
-> +	TP_ARGS(ctx),
-> +
-> +	TP_STRUCT__entry(
-> +		__field(unsigned long, ctl)
-> +		__field(unsigned long long, cval)
-> +		__field(unsigned long, vcpu_id)
-> +	),
-> +
-> +	TP_fast_assign(
-> +		__entry->ctl			=3D rv_timer_get_ctl(ctx);
-> +		__entry->cval			=3D rv_timer_get_cval(ctx);
-> +		__entry->vcpu_id		=3D ctx->vcpu->vcpu_id;
-> +	),
-> +
-> +	TP_printk("CTL: %#08lx CVAL: %#16llx vcpu: %lu",
-> +		  __entry->ctl,
-> +		  __entry->cval,
-> +		  __entry->vcpu_id)
-> +);
 
-[Severity: Low]
-Can kvm_rv_timer_put_state and kvm_rv_timer_load_state share a
-DECLARE_EVENT_CLASS() with two DEFINE_EVENT() definitions?
+[Severity: Medium]
+Do kvm_pvm_vgic_flush_hwstate() and kvm_vgic_sync_hwstate() need to take
+ap_list_lock unconditionally on every PVM entry and exit?
 
-Both events have identical prototypes, fields, and TP_fast_assign logic,
-differing only in three stray leading spaces in kvm_rv_timer_put_state's
-TP_printk format.  Using an event class avoids duplicating the generated
-ftrace callbacks and removes the stray spaces.
+On entry, kvm_pvm_vgic_flush_hwstate() calls kvm_pvm_vgic_vcpu_pending_irq()
+(which takes ap_list_lock with a redundant irqsave while local IRQs are
+already disabled and walks ap_list_head) before checking whether an IRQ can
+be injected.  Whenever PENDING_EXCEPTION or PSR_I_BIT is already set, such
+as on every trap inside a guest IRQ handler, pvm_vgic_inject_irq() discards
+the scan result.
+
+On both entry and exit, ap_list_lock is also acquired when ap_list_head is
+empty (and on exit even when the vGIC is uninitialized), even though PVM
+never populates last_lr_irq and pvm_vcpu_irq_queued() already relies on a
+lockless list_empty() check after smp_store_mb(vcpu->mode, IN_GUEST_MODE).
+Given PVM's high VM-exit rate, these extra spinlock cycles and masked-IRQ
+scans add avoidable exit latency and lock contention.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223032939.2588=
--1-jiangkunkun@huawei.com?part=3D43
+-1-jiangkunkun@huawei.com?part=3D36
