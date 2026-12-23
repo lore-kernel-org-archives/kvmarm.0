@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797998218;
-	b=KjJkjyAoj//z+/0kvEWhErtsFkAtITPJ4wCFaxfEnRzpnxDg63Xe3IduD0lThmZxK/sR
-	 6WtvLys65c8QhJIF7LbAAG6yAiEsF1LlAbfN7vk6Ak8RpvodRdWGizuKGv1H/EWprIz1G
-	 iDGIeebjXYT1ntASR0HaqD25Lbt1Gl1k5V6Tc3CgTxz9XS2u3edkohNL/kCUjajASuwfR
-	 RX1sMLGZlvshPtulEW6F/zixrbCvF7mycQyxdPJWyB7oEcCJIyDVAPVMPUI6Fyx4hDJX/
-	 o/QjpH4Q7lKQ47Bqee6c9pMORCmYCclauaCuoJPd2CHeMTyGAoSOGSEuqyEiTuK3FLA==
+	t=1797998373;
+	b=l28Eyzcu/M6W2Hzh+qoCK1rtUyNvr0nOX+KA9xKHxt6RjrYkaMBrREVu8OLCSt7sRLc6
+	 1iCrFA9qrI9VTqFvXrGF4RS4N9LmhWUbua++p97smxruydPvVQvSfyRHCwU8+fUEb17Yf
+	 hP4Wxj2oKc1ciw+H3BVNj6z/Yfwu5c87NA9zFdcwpaosPzLp5jTogTacZGE0uY3f9m1bf
+	 SuBYn9qRp3Lu8usSskVlJ30wjjRQIlpc5rl8ZuImbVgMWaV1jRJNSFha3L27KGGy4jiwz
+	 /41ynMgnpvZy6u8sOkjq31vV51VEWkOW3vbs+h0Qs+eNYw4JFI6O1u4Sfxlu+0k0Ciw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797998218;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797998373;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=MUFA5PAYQn0Z4QKjW6H/8ZDaNVv0NGlcFt3gdSLaMt4=;
-	b=qQ0JhCCdJi1dH+irtOzaUEYHl8mjNG26Rup30R5GIF0DE4Zm4MbGaZn3zWqQBoaFVm4Y
-	 CUWceCy57HBJ1HHIFDe4HZZTIKlkRVk9ZTZ2PjOG80IZyuDjj+8NFbS5ewauL6hY/pmWK
-	 LycIt3qbr+fu/xca+pvZJ0PUWf7tYx9IkjrdiMQr34t6H5qu+r2XW6EKOkGq3/oFTr+GY
-	 qb4j9vu7nxXL/xqroOgIxcplzu/2ZbA81sRPyQQDhj55GDGfMKK5yZNivaPBy5y63ZNpe
-	 89JbQQlpXXCVh0zh+5AJW0Y7vV44jZNRr9yunuK6Q7DMK1iUBdSEx/uS/vhpXic2zOw==
+	bh=LoTwQ0ud2EFaOegJm4A/WeFUd61yDianCgAcWMyFjaY=;
+	b=A8DLZHe3ov7VhYOB2mjdQFA2bpxuryVmD2/aoGsE3zjOkCp+ZykF8obq68JvteJoxa93
+	 EVR4LZY0gFD8j6ntUFxRSajIhTGdXXa8RoxTG7W0/5lwx/p2Id9I4GxdkGX4wa8YbGQrl
+	 pvroT0C3vdvilidks1WIQ65iAc+wxGVzngLGDK13txZa6dKcrC9/LRuuH2nWlg19so+Si
+	 SO0vGHHlT3meaO+wRi02smQ837F/fE1xQX9sNpv61MuIWSk56NSiOpsz81UVYWS+nZe0Z
+	 ywIEca7ACJkktW2tqnJmlnu65yN3KeUrlYW8E2/660wdzkkk6f5FHGUIeXmjvgepyNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lJECscdC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H5sm9llS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E72C8606A31A;
-	Wed, 23 Dec 2026 03:56:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDDC7606A31A;
+	Wed, 23 Dec 2026 03:59:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lJECscdC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E8911F000D9;
-	Wed, 23 Dec 2026 03:56:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H5sm9llS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 90C941F000D9;
+	Wed, 23 Dec 2026 03:59:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797998217;
-	bh=MUFA5PAYQn0Z4QKjW6H/8ZDaNVv0NGlcFt3gdSLaMt4=;
+	s=k20260515; t=1797998372;
+	bh=LoTwQ0ud2EFaOegJm4A/WeFUd61yDianCgAcWMyFjaY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=lJECscdCSOlirbh3g1CN/1YA2HqeQj51YnSoDXB4tt5A3/77hYvfGjwLUxv5nnnYr
-	 1tYg7LCowpAsmX3uqA00/cZhNJvOLfQUXC/nvduFozN5pUdZgvGssTwsptd9LkkfZk
-	 Jy2Und1Mjlu94wpr2ZXJHqBMTNxb8tTVG5fAnnLYU7/bRvz+jNJtmZu7Gr3g0MK6sA
-	 Yu3PQ3d0v0DICQ2hLkoLhuj37E+PNhnsmhyGzkVFgI8UQWWwZM0aGzCiaAZzNlBh3w
-	 y+CO45diT9INmAHGseVSZ/lQTaZbi5+86oFq5dwlZejbJig/j+3exZXFXkWgFmqxs6
-	 9UQp0UJHp/4tA==
-Message-ID: <sashiko-outbox-285426@kernel.org>
+	b=H5sm9llSCs4V9EF4PCk9axEwOaiAeYn1IUdSdHpILsravwN7cuDk8NpQS0tiOuKoJ
+	 gt26OKZVwWs+AN8/VFVwDBaGmVNV4KsgLs5/AkqhINWrnfG/tSmYctfLgfjFz0V+iS
+	 MdTb42xYXvvYrBAjzNn/mD+q3pCRFBaQ5KeByPXl5CRBq76w/cB9tXIJZ3QZPisRV0
+	 tUKe1GMc7Zf6zbEK6zaRIQDNBzkFJ7jFGIqUtgKEgr7xfG5B1ChyvnQtDjJrg4McWL
+	 ijXhD6vVWLjChklIb/zu/orXN+GJ9rCtqqa9V7prIbwu3CvC8oK3srcJ9fgTtvROZK
+	 wAPjI7vEQ++Vg==
+Message-ID: <sashiko-outbox-285429@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 06/86] KVM: arm64: pvm: Install EL1 vectors around
- the PVM guest run
+Subject: Re: [RFC PATCH 04/86] KVM: arm64: pvm: Define EL1 exception vectors
+ for guest exits
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Kunkun Jiang" <jiangkunkun@huawei.com>
 Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, "Oliver Upton" <oupton@kernel.org>, "Marc
  Zyngier" <maz@kernel.org>
-In-Reply-To: <20261223032939.2588-7-jiangkunkun@huawei.com>
+In-Reply-To: <20261223032939.2588-5-jiangkunkun@huawei.com>
 References: <20261223032939.2588-1-jiangkunkun@huawei.com>
- <20261223032939.2588-7-jiangkunkun@huawei.com>
+ <20261223032939.2588-5-jiangkunkun@huawei.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvmarm@lists.linux.dev
@@ -62,68 +62,99 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 03:56:57 +0000
+Date: Wed, 23 Dec 2026 03:59:31 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] KVM: arm64: pvm: host kernel remains mapped at EL0 when KPTI is
-  enabled
+- [Medium] KVM: arm64: pvm: EL1 host exception vectors do not
+  save/restore x18
 --
 
-commit f0c4274970a2da1ed0a2e15545ed358e23f0d612
+commit 1f7eb8c3c0e967daf9efa7a99ab7986184de4373
 Author: Kunkun Jiang <jiangkunkun@huawei.com>
 
-KVM: arm64: pvm: Install EL1 vectors around the PVM guest run
+KVM: arm64: pvm: Define EL1 exception vectors for guest exits
 
-This commit installs the per-CPU KVM vector in VBAR_EL1 when entering a PVM
-guest in the VHE run loop, selects __pvm_guest_enter() for PVM mode, and
-restores the host vectors on exit.
+This patch adds EL1 exception vectors and Spectre mitigation trampolines
+for PVM guest exits, and wires them into KVM's vector slot setup.
 
-> diff --git a/arch/arm64/kvm/hyp/vhe/switch.c b/arch/arm64/kvm/hyp/vhe/swi=
-tch.c
-> index 2178bdd5da053..8d6c4e509cc51 100644
-> --- a/arch/arm64/kvm/hyp/vhe/switch.c
-> +++ b/arch/arm64/kvm/hyp/vhe/switch.c
-> @@ -120,6 +120,11 @@ static void __activate_traps(struct kvm_vcpu *vcpu)
->  {
->  	u64 val;
-> =20
-> +	if (is_pvm_mode()) {
-> +		write_sysreg(__this_cpu_read(kvm_hyp_vector), vbar_el1);
-> +		return;
-> +	}
+> diff --git a/arch/arm64/kvm/hyp/pvm-entry.S b/arch/arm64/kvm/hyp/pvm-entr=
+y.S
+> new file mode 100644
+> index 0000000000000..6a89539bee5ba
+> --- /dev/null
+> +++ b/arch/arm64/kvm/hyp/pvm-entry.S
+> @@ -0,0 +1,182 @@
+
+[ ... ]
+
+> +.macro pvm_save_caller_saved_regs
+> +	/* x0 and x1 were saved in the vector entry. */
+> +	stp	x2, x3,   [sp, #-16]!
+> +	stp	x4, x5,   [sp, #-16]!
+> +	stp	x6, x7,   [sp, #-16]!
+> +	stp	x8, x9,   [sp, #-16]!
+> +	stp	x10, x11, [sp, #-16]!
+> +	stp	x12, x13, [sp, #-16]!
+> +	stp	x14, x15, [sp, #-16]!
+> +	stp	x16, x17, [sp, #-16]!
+> +.endm
 > +
->  	___activate_traps(vcpu, __compute_hcr(vcpu));
-> =20
->  	if (has_cntpoff()) {
-> @@ -152,6 +157,13 @@ static void __deactivate_traps(struct kvm_vcpu *vcpu)
->  {
->  	const char *host_vectors =3D vectors;
-> =20
-> +	if (is_pvm_mode()) {
-> +		if (!arm64_kernel_unmapped_at_el0())
-> +			host_vectors =3D __this_cpu_read(this_cpu_vector);
-> +		write_sysreg(host_vectors, vbar_el1);
-> +		return;
-> +	}
+> +.macro pvm_restore_caller_saved_regs
+> +	ldp	x16, x17, [sp], #16
+> +	ldp	x14, x15, [sp], #16
+> +	ldp	x12, x13, [sp], #16
+> +	ldp	x10, x11, [sp], #16
+> +	ldp	x8, x9,   [sp], #16
+> +	ldp	x6, x7,   [sp], #16
+> +	ldp	x4, x5,   [sp], #16
+> +	ldp	x2, x3,   [sp], #16
+> +	ldp	x0, x1,   [sp], #16
+> +.endm
 > +
->  	___deactivate_traps(vcpu);
-> =20
->  	write_sysreg_hcr(HCR_HOST_VHE_FLAGS);
+> +pvm_host_sync:
+> +	/* Check for illegal exception return. */
+> +	mrs	x0, spsr_el1
+> +	tbnz	x0, #20, 1f
+> +
+> +	pvm_save_caller_saved_regs
+> +	stp	x29, x30, [sp, #-16]!
+> +	bl	kvm_unexpected_el2_exception
+> +	ldp	x29, x30, [sp], #16
+> +	pvm_restore_caller_saved_regs
+> +	eret
+> +	sb
+> +
+> +1:
+> +	get_vcpu_ptr	x1, x0
+> +	mov	x0, #ARM_EXCEPTION_IL
+> +	b	__pvm_guest_exit
+> +NOKPROBE(pvm_host_sync)
+> +
+> +pvm_host_error:
+> +	pvm_save_caller_saved_regs
+> +	stp	x29, x30, [sp, #-16]!
+> +	bl	kvm_unexpected_el2_exception
+> +	ldp	x29, x30, [sp], #16
+> +	pvm_restore_caller_saved_regs
+> +	eret
+> +	sb
+> +NOKPROBE(pvm_host_error)
 
-[Severity: Low]
-Does this bypass KPTI isolation when arm64_kernel_unmapped_at_el0() is
-active?
+[Severity: Medium]
+Can pvm_host_sync and pvm_host_error clobber x18 across an exception fixup?
 
-__activate_traps() installs full-kernel-VA kvm_hyp_vector into VBAR_EL1
-instead of a KPTI trampoline, and __deactivate_traps() handles KPTI
-hosts on exit.  Since PVM runs untrusted guests at physical EL0 with
-host kernel mappings still in TTBR1_EL1, this bypasses KPTI isolation.
+pvm_save_caller_saved_regs saves x2-x17 (with x0-x1 pushed by pvm_vect and
+x29-x30 at the call site), omitting x18 across the C call.  When
+CONFIG_SHADOW_CALL_STACK is disabled, -ffixed-x18 is not passed, so
+kvm_unexpected_el2_exception() or its ftrace/sanitizer hooks may clobber x1=
+8.
 
-Should PVM either reject KPTI hosts in kvm_arm_init_pvm() or switch
-through a KPTI trampoline that unmaps the host kernel before guest
-entry?
+Later in this series, commit "KVM: arm64: pvm: Fetch guest instructions on
+UNKNOWN exceptions" runs __pvm_load_insn() with __KVM_EXTABLE from C code
+while PVM vectors are active.  If a faulting fetch occurs with a live value
+such as vcpu in x18, eret returns with x18 corrupted and can crash the host.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223032939.2588=
--1-jiangkunkun@huawei.com?part=3D6
+-1-jiangkunkun@huawei.com?part=3D4
