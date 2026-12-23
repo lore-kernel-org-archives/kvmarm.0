@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.223
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.217
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797996613;
-	b=D4sTrxB2iqVmbGHpeNCJx8U4C91aI43nyodhXYnlav1d0FB5xg2iX/6/ASR8Ex7bRTS4
-	 7yRhA746Z87Ug5WPcY1SBBjyclC1RqXMRmEdqrdV8i78gvdYTt/rh8x6KradJCqHeKSny
-	 ZwslQWUuQQKJ9yfMwjaHS6gTkwXc+hliG5ebA8l9+9ud1ZTVIVNQ6IZ91sQYhsbKuRJUa
-	 ixyCg0UQqGCuezN9myPhesY+ZWgcGgXX140iRH2Ec6Tcw6G4z4ZznzQrbu2CE8hjVZwST
-	 rl5rOLf5VNOZUWfgJ1lysl6QRC0LzqRD7S4qMIyVU+Pa2lHW91NR6+bTWLiC3ClUvew==
+	t=1797996618;
+	b=bMwD7Ys7oLh80aAdffiN3fSwG3DzhWWIRoI9LUjLlSEPBKumpeuWlFgPC6B7Im/GwT8r
+	 TnDnVPm3RlFu1yhfy7xlnK5u3mFxbL7e3/+suN6u/1uT8/HOPLEjQ5wytIAoo44op0ww9
+	 p2OwxsxF70gE1BLjgJ9P+yjBNgdMpA6ZEpS4vqZfAJUZmy2qlcf4R5KjHLN0Cu5qYnrqK
+	 6eLe2J7YtqRAC4gMCT/iTRvMocxhmiw+2YVjnTMHPFDqWIVG8Q47pCNAKePrzbRYKgWOw
+	 WATcdg3XjJa3PWEUASZzprw4u86icJq6Y9dgIr81eEVUe8c0owsO05uSlfLi5P7zLCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797996613;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797996618;
 	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=R3OSlxB+pSY/txeLF9Wkkm3MrCglapim/UOliOKDseU=;
-	b=gbO/Ce8FUOG6vGcggGwhYyas6sn+GKPhNluzsaTEvwgVRiODYEsoKUSQ325FDGmm1Q7S
-	 VmVSOyfXfhBa+fleUr24PKTB3TCaHu+Hq9WP3Mhb1bnhWAuSXhpijme+m88jM8BpVuj3C
-	 2TkRTmo9kgpxQ6lZ7SVczvP5mvjoQvRg+quZdR4Wq3Ucniq8qcaJQ/rbsuKdjLmbYLHvJ
-	 bXinzs7N1R3wLDTVFklSdv9U7k2iM4A7qhsFD36tG2bYGQYMUK6d0mGfkaySYh3nYQnEP
-	 S4dPkVIzgw2uHaP3tJBVI1yGzeox82aHa/J9/agXMDDEA0soKqs848OZchK2LORHZoQ==
+	bh=a1I1+fCBpWIr8FdlklqRiQx9Rb8VDD5wmnzRyFyWG94=;
+	b=1rN9FgxRqS9AnsJAWLjATmcoF4uTD7Qvm2t2zTixJ4+KFZ7eFFAbtZ8QxB+xsaY4vWqh
+	 KhN0oN7CAXfW4p8enxFmr5KxvNuxaNFg6W9dT9LjC16AB66pBICGpBW1GBRhJ23iWBVb6
+	 5VMDr6pLjbnIZsNTiRVJNemXd7Uuz3xMipH6NRSvagi5ErOWuNLVjZYMp9jfbfsNuDBkR
+	 KcDr1fFWk7ko8WCEMbs3sivGvzUG+oCtQoY3YZ0zkA9p86qjnJ0o0pP43MSJyUV5iPwzx
+	 x130W0p8rFuIKS/F+zWDUOtklKGKt4JLKcRwIHHAZJRinXsY9WlYUxOGoE2DZ3IIUQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=huawei.com;
 	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=wWITznD4;
-	arc=none smtp.remote-ip=113.46.200.223
-Received: from canpmsgout08.his.huawei.com (canpmsgout08.his.huawei.com [113.46.200.223])
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=FlgV3Phz;
+	arc=none smtp.remote-ip=113.46.200.217
+Received: from canpmsgout02.his.huawei.com (canpmsgout02.his.huawei.com [113.46.200.217])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A59E7606A334
-	for <kvmarm@lists.linux.dev>; Wed, 23 Dec 2026 03:30:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A59E7606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 034EB606A333
+	for <kvmarm@lists.linux.dev>; Wed, 23 Dec 2026 03:30:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 034EB606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=wWITznD4
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=FlgV3Phz
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
 	c=relaxed/relaxed; q=dns/txt;
 	h=From;
-	bh=R3OSlxB+pSY/txeLF9Wkkm3MrCglapim/UOliOKDseU=;
-	b=wWITznD4XDW5XsVVCkeAu6faa48dO16Sso7szgNj55gB7ObLB8Pim1WRDyONpFiI9zcpNNbvf
-	vKdDwVc7sb42KG4FmHxnXQ14L3c8/0raGljEAGyEvnMHRzBUK7tZENUW4nFLhQemIyYU32ySu/h
-	iOm/nMYMmiTPU/IVI4LyWVU=
-Received: from mail.maildlp.com (unknown [172.19.163.127])
-	by canpmsgout08.his.huawei.com (SkyGuard) with ESMTPS id 4jvHWm42g6zmVCj;
-	Wed, 23 Dec 2026 11:28:20 +0800 (CST)
+	bh=a1I1+fCBpWIr8FdlklqRiQx9Rb8VDD5wmnzRyFyWG94=;
+	b=FlgV3PhzA845qnUU/ye9JoNqaoHyLgVDCf8P7AksW700X94/foggG5O5NA8JWNJMzIHNpBwfI
+	POUTPDOriCqoVHJHM+/WO2qLDE/k9O3D36aqn2ZQiuXxZ0TpI2n/jCeGqsd8mLxdLkFV4zSRsrP
+	2O9ZaGwxGLOb7VVEPVLesT0=
+Received: from mail.maildlp.com (unknown [172.19.162.140])
+	by canpmsgout02.his.huawei.com (SkyGuard) with ESMTPS id 4jvHWc3BFgzcZyR;
+	Wed, 23 Dec 2026 11:28:12 +0800 (CST)
 Received: from whupemk300006.china.huawei.com (unknown [7.152.184.9])
-	by mail.maildlp.com (Postfix) with ESMTPS id 039C140561;
-	Wed, 23 Dec 2026 11:30:04 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTPS id 29878202E6;
+	Wed, 23 Dec 2026 11:30:09 +0800 (CST)
 Received: from DESKTOP-6NKE0BC.china.huawei.com (10.174.177.36) by
  whupemk300006.china.huawei.com (7.152.184.9) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Wed, 23 Dec 2026 11:30:01 +0800
+ 15.2.2562.56; Wed, 23 Dec 2026 11:30:06 +0800
 From: Kunkun Jiang <jiangkunkun@huawei.com>
 To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, Fuad
  Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, Steffen Eiden
@@ -62,9 +62,9 @@ CC: <kvmarm@lists.linux.dev>, <linux-arm-kernel@lists.infradead.org>,
 	<liangjiechao@huawei.com>, <huyuyi1@huawei.com>, <lutong14@huawei.com>,
 	<yangqinxiong@huawei.com>, <wanghaibin.wang@huawei.com>,
 	<wangyanan55@huawei.com>, Kunkun Jiang <jiangkunkun@huawei.com>
-Subject: [RFC PATCH 01/86] KVM: arm64: pvm: Add a static key for PVM mode
-Date: Wed, 23 Dec 2026 11:28:09 +0800
-Message-ID: <20261223032939.2588-2-jiangkunkun@huawei.com>
+Subject: [RFC PATCH 02/86] KVM: arm64: pvm: Call VHE helpers directly from EL1
+Date: Wed, 23 Dec 2026 11:28:10 +0800
+Message-ID: <20261223032939.2588-3-jiangkunkun@huawei.com>
 X-Mailer: git-send-email 2.50.1.windows.1
 In-Reply-To: <20261223032939.2588-1-jiangkunkun@huawei.com>
 References: <20261223032939.2588-1-jiangkunkun@huawei.com>
@@ -82,77 +82,167 @@ Content-Type: text/plain
 X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
  whupemk300006.china.huawei.com (7.152.184.9)
 
-Pagetable-based Virtual Machine (PVM) lets an arm64 host run an
-AArch64 guest without a usable EL2. The host kernel runs at EL1.
-Both the guest kernel and its userspace execute at physical EL0.
+Without a usable EL2, KVM cannot install an nVHE hypervisor to handle
+its calls. PVM runs the hyp code in the host kernel mappings at EL1, so
+it can call the VHE helpers directly.
 
-An nVHE host kernel also runs at EL1. It can issue a hypercall to EL2,
-whereas a PVM host must call the host implementation directly. Add an
-initially disabled static key and an is_pvm_mode() helper so KVM can
-select the call path. The helper returns false in nVHE hypervisor code.
+Select the VHE symbols in PVM mode and use the kernel's per-CPU
+accessors. Skip the nVHE setup and the separate hyp mappings.
+
+The host uses the physical SPSR_EL1 for its own exceptions. Keep
+the guest's SPSR_EL1 in the vCPU context when injecting an exception
+through the VHE helpers.
 
 Signed-off-by: Kunkun Jiang <jiangkunkun@huawei.com>
 ---
- arch/arm64/include/asm/virt.h |  9 +++++++++
- arch/arm64/kvm/Makefile       |  2 ++
- arch/arm64/kvm/pvm/pvm.c      | 11 +++++++++++
- 3 files changed, 22 insertions(+)
- create mode 100644 arch/arm64/kvm/pvm/pvm.c
+ arch/arm64/include/asm/assembler.h |  2 +-
+ arch/arm64/include/asm/kvm_asm.h   | 11 +++++++----
+ arch/arm64/include/asm/kvm_hcall.h |  4 ++--
+ arch/arm64/include/asm/kvm_mmu.h   |  3 +++
+ arch/arm64/kvm/arm.c               |  4 ++--
+ arch/arm64/kvm/hyp/exception.c     |  2 +-
+ arch/arm64/kvm/mmu.c               |  5 +++--
+ 7 files changed, 19 insertions(+), 12 deletions(-)
 
-diff --git a/arch/arm64/include/asm/virt.h b/arch/arm64/include/asm/virt.h
-index b546703c3ab9..9631fd16662c 100644
---- a/arch/arm64/include/asm/virt.h
-+++ b/arch/arm64/include/asm/virt.h
-@@ -87,6 +87,7 @@ void __hyp_reset_vectors(void);
- bool is_kvm_arm_initialised(void);
+diff --git a/arch/arm64/include/asm/assembler.h b/arch/arm64/include/asm/assembler.h
+index 020670814bda..4f535aa6de88 100644
+--- a/arch/arm64/include/asm/assembler.h
++++ b/arch/arm64/include/asm/assembler.h
+@@ -173,7 +173,7 @@ lr	.req	x30		// link register
+ 	/*
+ 	 * @dst: destination register
+ 	 */
+-#if defined(__KVM_NVHE_HYPERVISOR__) || defined(__KVM_VHE_HYPERVISOR__)
++#if defined(__KVM_NVHE_HYPERVISOR__)
+ 	.macro	get_this_cpu_offset, dst
+ 	mrs	\dst, tpidr_el2
+ 	.endm
+diff --git a/arch/arm64/include/asm/kvm_asm.h b/arch/arm64/include/asm/kvm_asm.h
+index abda476e023d..5f964ae4f0d2 100644
+--- a/arch/arm64/include/asm/kvm_asm.h
++++ b/arch/arm64/include/asm/kvm_asm.h
+@@ -195,15 +195,18 @@ extern void *__vhe_undefined_symbol;
+  * - Don't let the nVHE hypervisor have access to this, as it will
+  *   pick the *wrong* symbol (yes, it runs at EL2...).
+  */
+-#define CHOOSE_HYP_SYM(sym)		(is_kernel_in_hyp_mode()	\
++#define CHOOSE_HYP_SYM(sym)		((is_kernel_in_hyp_mode() ||	\
++					  is_pvm_mode())		\
+ 					   ? CHOOSE_VHE_SYM(sym)	\
+ 					   : CHOOSE_NVHE_SYM(sym))
  
- DECLARE_STATIC_KEY_FALSE(kvm_protected_mode_initialized);
-+DECLARE_STATIC_KEY_FALSE(kvm_pvm_is_available);
+-#define this_cpu_ptr_hyp_sym(sym)	(is_kernel_in_hyp_mode()	\
++#define this_cpu_ptr_hyp_sym(sym)	((is_kernel_in_hyp_mode() ||	\
++					  is_pvm_mode())		\
+ 					   ? this_cpu_ptr(&sym)		\
+ 					   : this_cpu_ptr_nvhe_sym(sym))
  
- static inline bool is_pkvm_initialized(void)
+-#define per_cpu_ptr_hyp_sym(sym, cpu)	(is_kernel_in_hyp_mode()	\
++#define per_cpu_ptr_hyp_sym(sym, cpu)	((is_kernel_in_hyp_mode() ||	\
++					  is_pvm_mode())		\
+ 					   ? per_cpu_ptr(&sym, cpu)	\
+ 					   : per_cpu_ptr_nvhe_sym(sym, cpu))
+ 
+@@ -244,7 +247,7 @@ struct kvm_nvhe_stacktrace_info {
+ #define kvm_ksym_ref(ptr)						\
+ 	({								\
+ 		void *val = (ptr);					\
+-		if (!is_kernel_in_hyp_mode())				\
++		if (!is_kernel_in_hyp_mode() && !is_pvm_mode())	\
+ 			val = lm_alias((ptr));				\
+ 		val;							\
+ 	 })
+diff --git a/arch/arm64/include/asm/kvm_hcall.h b/arch/arm64/include/asm/kvm_hcall.h
+index 5f77a8aa2963..53a165da73bf 100644
+--- a/arch/arm64/include/asm/kvm_hcall.h
++++ b/arch/arm64/include/asm/kvm_hcall.h
+@@ -108,7 +108,7 @@ struct vgic_v5_cpu_if;
+  */
+ #define kvm_call_hyp(f, ...)						\
+ 	do {								\
+-		if (has_vhe()) {					\
++		if (has_vhe() || is_pvm_mode()) {					\
+ 			f(__VA_ARGS__);					\
+ 			isb();						\
+ 		} else {						\
+@@ -120,7 +120,7 @@ struct vgic_v5_cpu_if;
+ 	({								\
+ 		typeof(f(__VA_ARGS__)) ret;				\
+ 									\
+-		if (has_vhe()) {					\
++		if (has_vhe() || is_pvm_mode()) {					\
+ 			ret = f(__VA_ARGS__);				\
+ 		} else {						\
+ 			ret = kvm_call_hyp_nvhe(f, ##__VA_ARGS__);	\
+diff --git a/arch/arm64/include/asm/kvm_mmu.h b/arch/arm64/include/asm/kvm_mmu.h
+index 32392abf2e21..7f03e0e8a00c 100644
+--- a/arch/arm64/include/asm/kvm_mmu.h
++++ b/arch/arm64/include/asm/kvm_mmu.h
+@@ -122,6 +122,9 @@ void kvm_apply_hyp_relocations(void);
+  */
+ static __always_inline unsigned long __kern_hyp_va(unsigned long v)
  {
-@@ -175,6 +176,14 @@ static inline bool is_hyp_nvhe(void)
- 	return is_hyp_mode_available() && !is_kernel_in_hyp_mode();
++	if (is_pvm_mode())
++		return v;
++
+ /*
+  * This #ifndef is an optimisation for when this is called from VHE hyp
+  * context.  When called from a VHE non-hyp context, kvm_update_va_mask() will
+diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
+index 157bf4b81202..22cae93d6483 100644
+--- a/arch/arm64/kvm/arm.c
++++ b/arch/arm64/kvm/arm.c
+@@ -2459,7 +2459,7 @@ static void cpu_init_hyp_mode(void)
+ 
+ static void cpu_hyp_reset(void)
+ {
+-	if (!is_kernel_in_hyp_mode())
++	if (!is_kernel_in_hyp_mode() && !is_pvm_mode())
+ 		__hyp_reset_vectors();
  }
  
-+static __always_inline bool is_pvm_mode(void)
-+{
-+	if (is_nvhe_hyp_code())
-+		return false;
-+
-+	return static_branch_likely(&kvm_pvm_is_available);
-+}
-+
- #endif /* __ASSEMBLER__ */
+@@ -2499,7 +2499,7 @@ static void cpu_hyp_init_context(void)
+ 	kvm_init_host_cpu_context(host_data_ptr(host_ctxt));
+ 	kvm_init_host_debug_data();
  
- #endif /* ! __ASM__VIRT_H */
-diff --git a/arch/arm64/kvm/Makefile b/arch/arm64/kvm/Makefile
-index 7aaeeb84e788..eedee13f4bcb 100644
---- a/arch/arm64/kvm/Makefile
-+++ b/arch/arm64/kvm/Makefile
-@@ -27,6 +27,8 @@ kvm-y += arm.o mmu.o mmio.o psci.o hypercalls.o pvtime.o \
- 	 vgic/vgic-v5.o vgic/vgic-v5-tables.o vgic/vgic-irs-v5.o \
- 	 vgic-sys-reg-v5.o
+-	if (!is_kernel_in_hyp_mode())
++	if (!is_kernel_in_hyp_mode() && !is_pvm_mode())
+ 		cpu_init_hyp_mode();
+ }
  
-+kvm-y += pvm/pvm.o
-+
- kvm-$(CONFIG_HW_PERF_EVENTS)  += pmu-emul.o pmu.o
- kvm-$(CONFIG_ARM64_PTR_AUTH)  += pauth.o
- kvm-$(CONFIG_PTDUMP_STAGE2_DEBUGFS) += ptdump.o
-diff --git a/arch/arm64/kvm/pvm/pvm.c b/arch/arm64/kvm/pvm/pvm.c
-new file mode 100644
-index 000000000000..302b20b2ff58
---- /dev/null
-+++ b/arch/arm64/kvm/pvm/pvm.c
-@@ -0,0 +1,11 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Copyright (C) 2026 Huawei Technologies Co., Ltd.
-+ * Author: Kunkun Jiang <jiangkunkun@huawei.com>
-+ */
-+
-+#include <linux/kvm_host.h>
-+
-+#include <asm/virt.h>
-+
-+DEFINE_STATIC_KEY_FALSE(kvm_pvm_is_available);
+diff --git a/arch/arm64/kvm/hyp/exception.c b/arch/arm64/kvm/hyp/exception.c
+index 7521bddf73e4..8023d30579d0 100644
+--- a/arch/arm64/kvm/hyp/exception.c
++++ b/arch/arm64/kvm/hyp/exception.c
+@@ -23,7 +23,7 @@
+ static void __vcpu_write_spsr(struct kvm_vcpu *vcpu, unsigned long target_mode,
+ 			      u64 val)
+ {
+-	if (has_vhe()) {
++	if (has_vhe() && !is_pvm_mode()) {
+ 		if (target_mode == PSR_MODE_EL1h)
+ 			vcpu_write_sys_reg(vcpu, val, SPSR_EL1);
+ 		else
+diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
+index 1db10d8d6db7..0cebb55aed3c 100644
+--- a/arch/arm64/kvm/mmu.c
++++ b/arch/arm64/kvm/mmu.c
+@@ -610,7 +610,7 @@ int kvm_share_hyp(void *from, void *to)
+ 	int ret = 0;
+ 	u64 pfn;
+ 
+-	if (is_kernel_in_hyp_mode())
++	if (is_kernel_in_hyp_mode() || is_pvm_mode())
+ 		return 0;
+ 
+ 	/*
+@@ -655,7 +655,8 @@ void kvm_unshare_hyp(void *from, void *to)
+ 	phys_addr_t start, end, cur;
+ 	u64 pfn;
+ 
+-	if (is_kernel_in_hyp_mode() || kvm_host_owns_hyp_mappings() || !from)
++	if (is_kernel_in_hyp_mode() || is_pvm_mode() ||
++	    kvm_host_owns_hyp_mappings() || !from)
+ 		return;
+ 
+ 	start = ALIGN_DOWN(__pa(from), PAGE_SIZE);
