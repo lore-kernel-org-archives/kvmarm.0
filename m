@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798022688;
-	b=uZgpIN44kCFnyraMjY+QL514M8aJUS8yYs/zh06nqAQvmJS9MSGiKYnNGByYg52hBSdb
-	 uiwx6ioe4gfrBq1DCmaygj2eRhVizIzmOgUPjAk7/A6iiA5a7KfRbEH0UowNi7V/NmvNt
-	 Yc6Bkp6Mvh7i5uZzN5VbpYcnyMC4NMFdbB45IPtTJsI9KwWqSA+z+pkTOoKMpjS9Entpi
-	 NIolagYmCX2WdC65v044sIb12ptNyi2cOAXHzNNCd817ZDoJBXMgavfTqkAVljUjiDN41
-	 YzgAdUWpqUIbHX2UUkbROA4yhUY0BQaTA8PBU/B1WBe2Kbjxn2VUElotCCJx10bh8HA==
+	t=1798022691;
+	b=m5xIGALup8iV4aXvqKYSzDcFovkqB9yARWEJB1/BbWsnbfkIoEsZU16E/WVfxkvWDogz
+	 fu3EyHsXP3uKY7iNha4DQZ9lfr7XkKsz/fxNHA+3wx6qsD1BeKsTDER/9vi8FLVGtu6Yh
+	 2GIGSxbP9pPe/sGVIr4NLDHpADLNxeApzLutCKnyO4xff+VPbAySMWExusYQQxN64v2ci
+	 +tb2H32ULQdewwquZAtGeYprjQxNUAWz3libcDvJscDP+j8LwBCr5n/IEDSIrV7KvkTE6
+	 ME3R6qRCpbwyxwuWLxF3+3tToRr4UytF0qE4BlG5Wiz2X2JWA48fP4PDtsk8lK48tgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798022688;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798022691;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=mN0py+61+ZGjgyVDjXni5fcqSoq3BlUeUr/IfPTE4NM=;
-	b=O+jD0V8NN4SszYKN3g3EZR62CVQQZY09HY8GdMWN6J7iJolNrizvVNIfr8mWpDLTX8qS
-	 liHAcJft/SXovhN8LvQ5mUq7tvRIUUFW1PgR/PYdXRzthOAbFS+Xh4xMQ7myW99XKgy10
-	 m40b/SU3aBjtS7A/0eXRsVGdxg+3r9HewsVFAj13YboXLbk5PsJoOpS/KLpUbhhG3Ahya
-	 OEEsHjzmIdQnHjV3WkW1P5pvo3ErukMgYxRiNxjymKJ42PBViSCnIYvfzjSfN3OJCv8Au
-	 NIAqp8PtTdIeEncmH04CdMleig0nBy0xQKCrlK5oI71G2nJE7HXJX5kxicpBba1Nm3w==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=8utZqSPFX7nlLgmKAv6tBfrqUJ7VrHEgyyuz4SQga1U=;
+	b=4c+znupveYH0wV/4WJ81gxqfvt2XfAaIjodmHi0iZ6AUq7lwmkGkIEuBUo8qILE57biP
+	 CcCCbIDcgPLvZz/Gm5R6KPOaqEV2uQ9VT0BWCDmDxz6z3OE4jGZFz33SzvayGpi5JuTmc
+	 QfUNDc09UYwjWgqHBvR3RCLPDvR2LH3GVXavN5AC6jA2+mnp6pmgH1gv7NGm7clmAFyJV
+	 Lkgg9ES/crQaqVRYoJOxOpCYwfsztnb3ETu1vaNNTbbeIlDroPFPIq2p4hSj6KX1XRwcd
+	 nE4MqSApMZQqdZD7hwlh7RJGssyTginryAg9wlIFpBfEONjY+knDx/uG9NvtSSzC+ig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ykdd7w4S;
-	arc=none smtp.remote-ip=209.85.214.177
-Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WKWTsYaj;
+	arc=none smtp.remote-ip=209.85.214.178
+Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0EBA606A31A
-	for <kvmarm@lists.linux.dev>; Wed, 23 Dec 2026 10:44:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0EBA606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38408606A31A
+	for <kvmarm@lists.linux.dev>; Wed, 23 Dec 2026 10:44:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38408606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ykdd7w4S
-Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f79ad9e321so3180635ad.1
-        for <kvmarm@lists.linux.dev>; Wed, 23 Dec 2026 02:44:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WKWTsYaj
+Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f47a86637fso10549825ad.1
+        for <kvmarm@lists.linux.dev>; Wed, 23 Dec 2026 02:44:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798022687; x=1798627487; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=mN0py+61+ZGjgyVDjXni5fcqSoq3BlUeUr/IfPTE4NM=;
-        b=ykdd7w4Smiojs0T/bd2bi9H2ahcqJB1YBgPNHsz7iYrPXyWTSMPp7JjWmf61UdTtLm
-         mHO/IZTn0lSSZhmkfoUnUzFjb738TEFHdeOSCaHe4BswAAnlScafD4vnJ0TE6TqGHAqZ
-         /uTcVXgL48CV6jfztAs6L8d8znt2Ymf16g16UmNXMFZU2StwzKvfLD20svCV0HPxPEaX
-         7TfnXbEYyG8XL4Q0hxWGHjJ5CbWxbwyAcmLhHdiTsb4Wkl5NkotyXCTVirsK0WmcmoBE
-         FlqdnfwG/bXKnzkkhndgNwGMtn4l1OIJmug0vhIsoJGtViaEWA/J47jYJ+n3+p+uK3Ty
-         ZjnQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798022687; x=1798627487;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798022690; x=1798627490; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=mN0py+61+ZGjgyVDjXni5fcqSoq3BlUeUr/IfPTE4NM=;
-        b=jzFscA4NY/5b53yyQcizILAwJxC3i8heUkYy3/5J2pRNcZRycEiqn71pJ4cKEpZQPU
-         tXjANw9V3kM9cSX4fGmyzD7MlpnZRcqiftouGpnIny+yVaCl+QqmjceyrYt6zkmVCaWg
-         6zVg0zacLurhXDVJ0nNfBMe98wDIx+v+Hq6HVSuxfcyCTAI721nvtE4dY1jThEj89kk5
-         WTtFg4+PHTEbgfnhUjL4B3yqJ+7Sa+d8gmbAMYLVskZ+nKyBCbqzAdZJ/kM9z5f9oWJC
-         sneaFiYJouqCtohJrIE3ireRj5LQetHxcaMIp92rBKZ2Ju4Ki2sgbgEnUpTk6dYuAujW
-         p04g==
-X-Forwarded-Encrypted: i=1; AL+hErHfT6cnXW4aYKHnZ1hP1uKPF6lfoHPn/UBAvqPrmH2xMxjQ2IqPFOR4Uw7rUVJP0gavcWIHcts=@lists.linux.dev
-X-Gm-Message-State: AB4q+uHKOQvFx7yellO2U6w4HYUVpICJ15I2A1XAYlJScwBXjMPzb9hM
-	jbYNETdMbEytB0wAG+L1Iqzc6dfiU7mL61AxgQbIsIEOnzHEVB2UTQfz
-X-Gm-Gg: AZFdTZcKuuu8VNtQgRtbu7tb08iqCfOs/sn6IO/Xz5CG0Nn1RFO1eiRCgO8NzzDTpY/
-	IdoCQ3cYNjJh5JVcF47jYpxciKBu1x+1MY985eyn+7/2HpmRaqgBEd9CavgXzK0/msyYBcnUFlj
-	8eABcFFVucY2z+LvCcaIExXXQosowoDVTm4cBf7fQZRsFpEi3ZzK8VPzPzg3IgHaP1VUl89LIHV
-	jwSkqZ4UiB0BDkISeVFRjjRw6jhEW00Aof3MxjEwU0tZzYMhEps6teXvC9M8vz1/wJ2ljg5AkCr
-	z6aTCQTGUWBcKNvbA3kBL6wsER6LN5oOTfITpZgTKwVg4C3fJrfU3e9AEIYnLokf8RjtChyW/Vb
-	gFHXXZEvYvILnAR6Jv+LsVDpqMGIpWQNJifmHpD7K0ZUzZA0Ir57x0gQJjWTkDPar2I0kxnh1rP
-	097UQeJ7nFpkjOerBU3VCPGtWv5qumA6B6TaId3WoRq9ZW7cxeWYrBblaoSfjmXCfvO0oLhOt+s
-	RUluUiylXx3bpVDGS3BOyIzyCN4N0kSwyUMiKtmCgtftycLABb1m8bkIO5FKFM94vILVYcdNa27
-	Cgj/tmRZDGCZ+K/eVRYkXExBHROpLMcGzymEqCHVoG4IyRDoPdLZ5OxGzYKmuIzS7Bk75OnmORy
-	QnNWqH+VmQh9L
-X-Received: by 2002:a17:902:e804:b0:2f7:6f9b:7533 with SMTP id d9443c01a7336-2f77210e8e1mr46077555ad.12.1798022687126;
-        Wed, 23 Dec 2026 02:44:47 -0800 (PST)
+        bh=8utZqSPFX7nlLgmKAv6tBfrqUJ7VrHEgyyuz4SQga1U=;
+        b=WKWTsYajos8IRag88hkKg3gwgwTm8eYEyKAwsIO7PYsknZQP1OU+lyZbe9nafWK7fD
+         V6viTqg+pR9XbEJFneb2aGpbOx9Jow7H94vBgBBDg4xhsSPO/cACRF1K+bTeawtGjyuo
+         s0eSfUVyTlQxE8rSVjR2zfP3hq00oNTNmeih/1uZ2B8qcIkyjclUD/Oq5b1SZLt9ioaW
+         agk05xm2lnOXG8w1hHBPzl6Yuj+tOcgmtc6Q5UG0X/bRz7coQ+57DKeQTp1GL5dhaZ+n
+         sGm+A6Con/F5E6briNuXZjck7sSFrwYoIHGRcqJsS3ah3+zbh/JZCLZiXUmUcxu27W1D
+         I3hA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798022690; x=1798627490;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=8utZqSPFX7nlLgmKAv6tBfrqUJ7VrHEgyyuz4SQga1U=;
+        b=C49rcCD6m7qj71nMNuYhThs0SBCjJgjNriWKL7XZizaHVW7YCBXg/3yPr7KwX4MwAr
+         4jqaVHDVfSXMXdOkSbkbWqkybdkijl99SJc0FbZMxlTP+8u0q1YQHeS9b9gNk088uvXm
+         DB03eGO5tCEgvMyq2sMYWB6te54vTYNn//2UUX7ILCP+IiCkghLYGqteOW6kH5UzGsua
+         PpbnvrjjJy+H6togeQBVM1ya8HX8UYVamhcV851MpHrel2YHiLEnT6bGfKFiaHvfrc0Q
+         VLo0H5dgu7RPWYnJtH7c81dUN38vS8TaKLrwdqR/v6bjVfNi1Ob52G7EIw6iSAW3CmsC
+         5kSw==
+X-Forwarded-Encrypted: i=1; AL+hErHxjL7oYrGO9QMrfA6DeyFvU9mFJwJy2pHC/UBuYEtu6dWNC9tNCWyFVFLxY5cfshnSFIXNfJE=@lists.linux.dev
+X-Gm-Message-State: AB4q+uFgRoUh76tzuqwqG8b7n0jprTqlcAL8DIq4redwoYNKNaX3Pwda
+	if90AOX/2ITis8vhs60vIPeOlSuPOcz/8WGPZGO2FuRixlYRguel4bce
+X-Gm-Gg: AZFdTZfsmGbCmnvzxHiJGqX+qZ4jUnrXo9W3x1tpiW6ZTlZ1lQ4DinrHT4RNzeKkwzM
+	gHow5HWiU8c9pab8vXjPfq11Rb5aQ4C3RXRDVH0ui/WwzP7rS6zVtFhOOcJDlac91tW2d4rplvV
+	hkMYX9TowgWCqH+gONm1aTOlBDakdjdq/h6eJhAJBUMRMh4s2mdlZHWGvJAy0PfDm0G8MdHGFu2
+	YZ+C8+YFhusmCgbKPS8sHKboeNgnQkODMOBOE9tCrA2nsGjAUylmXyeykQsOuthL7s6LbOGu1Bm
+	ifuY0HTDHZ3VC/lXn88gPx74P3AyKkflUbwW8qjrbI8D4xtkcWcb0dfam+sBP97OGRLioZZjO3T
+	JLvbysngsbFEdNrelYZV3qjGAgCzgUEbsL2uxWwbxl9FRSYmr9moRObHzA5NDTIM+ubuPu6pj4s
+	UqiN9LhCZqKvxMUHuxPWZgcN+ZluQo95qBgcLtqFetc40J13NEuC53GmgUQvuTe5y3bwtxxIPD+
+	bUev9p/Zi605aKhxYgUdpkUW9jDuvGXtPAGxx//B1Xh1WyoJ5W9CjtJA97hMuFPRUSjYwceHcI1
+	I3men0CYmrFgATnOYzborvlCsAorAzIzVD0dXmTbu8Gp+25vqgJOY1VZTxJnE4RPq1sjvecZtCd
+	c6S4gKsNDfs7qxw==
+X-Received: by 2002:a17:903:32c8:b0:2f7:66ef:ed6c with SMTP id d9443c01a7336-2f7722fccafmr46246115ad.12.1798022689558;
+        Wed, 23 Dec 2026 02:44:49 -0800 (PST)
 Received: from LIKEXU-MC4 ([43.132.141.21])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a21297asm36740135ad.18.2026.12.23.02.44.44
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a21297asm36740135ad.18.2026.12.23.02.44.47
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 23 Dec 2026 02:44:46 -0800 (PST)
+        Wed, 23 Dec 2026 02:44:49 -0800 (PST)
 From: Like Xu <like.xu.linux@gmail.com>
 X-Google-Original-From: Like Xu <likexu@tencent.com>
 To: Marc Zyngier <maz@kernel.org>,
@@ -89,10 +90,12 @@ Cc: Fuad Tabba <fuad.tabba@linux.dev>,
 	Zenghui Yu <yuzenghui@huawei.com>,
 	kvmarm@lists.linux.dev,
 	kvm@vger.kernel.org
-Subject: [PATCH 0/2] KVM: arm64: Fix NV ID register handling and selftests
-Date: Wed, 23 Dec 2026 18:44:40 +0800
-Message-ID: <20261223104442.76038-1-likexu@tencent.com>
+Subject: [PATCH 1/2] KVM: arm64: Hide AArch32 ID regs for NV guests
+Date: Wed, 23 Dec 2026 18:44:41 +0800
+Message-ID: <20261223104442.76038-2-likexu@tencent.com>
 X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261223104442.76038-1-likexu@tencent.com>
+References: <20261223104442.76038-1-likexu@tencent.com>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -104,21 +107,69 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This series fixes two ID register selftest failures observed when
-running KVM/arm64 selftests with nested virtualization (NV) enabled:
+From: Like Xu <likexu@tencent.com>
 
-  not ok 12 selftests: kvm: aarch32_id_regs # exit=254
-  not ok 26 selftests: kvm: set_id_regs # exit=254
+NV guests are AArch64-only at all exception levels, so KVM advertises
+ID_AA64PFR0_EL1.EL0 as AArch64-only even when the host supports AArch32
+at EL0. However, AArch32 ID register visibility and reset paths still
+follow host 32-bit EL0 support, leaving AArch32 ID registers non-zero
+and failing the aarch32_id_regs selftest on 32-bit-EL0-capable hosts.
 
-Like Xu (2):
-  KVM: arm64: Hide AArch32 ID regs for NV guests
-  KVM: arm64: selftests: Accept NV DoubleLock compatibility writes
+Treat AArch32 ID registers as RAZ/WI for NV vCPUs in
+aa32_id_visibility(), honor sysreg_visible_as_raz() in
+read_sanitised_id_dfr0_el1(), and gate ID_PFR1_EL1.GIC finalization on
+the VM's ID_AA64PFR0_EL1.EL0 feature instead of host capability.
 
- arch/arm64/kvm/sys_regs.c                     | 12 ++++++++---
- arch/arm64/kvm/vgic/vgic-init.c               |  2 +-
- .../testing/selftests/kvm/arm64/set_id_regs.c | 20 +++++++++++++++++++
- 3 files changed, 30 insertions(+), 4 deletions(-)
+Signed-off-by: Like Xu <likexu@tencent.com>
+---
+ arch/arm64/kvm/sys_regs.c       | 12 +++++++++---
+ arch/arm64/kvm/vgic/vgic-init.c |  2 +-
+ 2 files changed, 10 insertions(+), 4 deletions(-)
 
+diff --git a/arch/arm64/kvm/sys_regs.c b/arch/arm64/kvm/sys_regs.c
+index 20a3c02a9b360..01f4f48cab963 100644
+--- a/arch/arm64/kvm/sys_regs.c
++++ b/arch/arm64/kvm/sys_regs.c
+@@ -2068,9 +2068,10 @@ static unsigned int aa32_id_visibility(const struct kvm_vcpu *vcpu,
+ 	/*
+ 	 * AArch32 ID registers are UNKNOWN if AArch32 isn't implemented at any
+ 	 * EL. Promote to RAZ/WI in order to guarantee consistency between
+-	 * systems.
++	 * systems. NV guests are AArch64-only even when the host supports
++	 * AArch32 at EL0.
+ 	 */
+-	if (!kvm_supports_32bit_el0())
++	if (!kvm_supports_32bit_el0() || vcpu_has_nv(vcpu))
+ 		return REG_RAZ | REG_USER_WI;
+ 
+ 	return id_visibility(vcpu, r);
+@@ -2291,7 +2292,12 @@ static u64 read_sanitised_id_dfr0_el1(struct kvm_vcpu *vcpu,
+ 				      const struct sys_reg_desc *rd)
+ {
+ 	u8 perfmon;
+-	u64 val = read_sanitised_ftr_reg(SYS_ID_DFR0_EL1);
++	u64 val;
++
++	if (sysreg_visible_as_raz(vcpu, rd))
++		return 0;
++
++	val = read_sanitised_ftr_reg(SYS_ID_DFR0_EL1);
+ 
+ 	val &= ~ID_DFR0_EL1_PerfMon_MASK;
+ 	if (kvm_vcpu_has_pmu(vcpu)) {
+diff --git a/arch/arm64/kvm/vgic/vgic-init.c b/arch/arm64/kvm/vgic/vgic-init.c
+index 7050e274b7420..9700141564208 100644
+--- a/arch/arm64/kvm/vgic/vgic-init.c
++++ b/arch/arm64/kvm/vgic/vgic-init.c
+@@ -791,7 +791,7 @@ void kvm_vgic_finalize_idregs(struct kvm *kvm)
+ 		break;
+ 	case KVM_DEV_TYPE_ARM_VGIC_V3:
+ 		aa64pfr0 |= SYS_FIELD_PREP_ENUM(ID_AA64PFR0_EL1, GIC, IMP);
+-		if (kvm_supports_32bit_el0())
++		if (kvm_has_feat(kvm, ID_AA64PFR0_EL1, EL0, AARCH32))
+ 			pfr1 |= SYS_FIELD_PREP_ENUM(ID_PFR1_EL1, GIC, GICv3);
+ 		break;
+ 	case KVM_DEV_TYPE_ARM_VGIC_V5:
 -- 
 2.43.7
 
