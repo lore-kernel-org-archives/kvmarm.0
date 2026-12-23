@@ -1,73 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798025408;
-	b=vyZMttwREgF5C4NJyhpxshn1NaBemKvmFRes/MW2HS5iHdJS3AbGkBufqTmmpTAOPRvs
-	 WePiVTlSKUH8IXH0Y6b8qO96axm1m5BafHJP55TzXY5QntxrR0mYFhse2RCGFaYGdy3TA
-	 QM/qUukd8ml19YFg388ydCw3XMm8frot6baRFSC+7azMgWwaoDJy0x5hVYoOUjUhB7m1R
-	 D25Whu2dsJg7P+35CkeC3yszI+R8XFKlrBtXoihe6El1iozTEK9UkLFDtajBw5j0vpjA5
-	 x2tmKnocHbjuA38tZuCZ3rpd+a97WCdgBAP4H4IVLEoi+OpR6W2dJ9nd+MY3ihXbWxQ==
+	t=1798025796;
+	b=So+apBvg6Kr+mrhiq9x1aVuPDXgythqdxK6EvX6UbI4G+B6SxDUcZkWt8dy/CTHoayWL
+	 pCs5+b1Z4op07kFPxVF9T73tCj5YacZOzm/L+/w52ANKfFp43vVxsHGqRV/ZM62mvT/9i
+	 461dn+9HeK24SuFvcOwOOsdwDWFHT1NhIELF32MWFM2dwqQdL7Z3BOQ1J2EdoyMtWyKTw
+	 jCNeMi2hcOxj3TQukGFZjm/dtXNLdgXRqMdm2JUMvTz9lEVZNs1c4lTB7erOUd0KrZslK
+	 QjBjc10UoaW2NhvIqvEpaRrBhDH9ku37V7AM9zowgP7XYAfwGJp/zhFKnceomLz75Mw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798025408;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798025796;
 	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
 	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:
-	 X-SA-Exim-Mail-From:X-SA-Exim-Scanned;
-	bh=6i9VG2chCKOHnir2R76tcAt7SW3y0cs3dyCAKtx0CoE=;
-	b=RQL+PoNCIbOdE1dM+OaKoHoYY89kXuwfjoX7csZik5OWYz0upz08M4KqDMbZGELJZS6b
-	 o1s/z2Gd5evGGBKD9XIlUZ9MvT8isencUF2lyrObntsVqZnlv+ZjIrQTSrWgYmPF2mJdr
-	 xUR3SniOBx3duygUp5EHiFQIHBMFbMei3byRKsjTAX69Z2KwtICz5r18eYQ5PetseDE1o
-	 F5WuzsAQYlCty6L//4JRHBtmdDVYHk7x0PBNQjy/GNVok+ueQQrof1fUPbBmRj3d9MMw+
-	 2NzOtByp0x3BFLQzTYA0Ub7kbYQPOCCrfxq/CBsSaltSyLNvlhPDe0sNtbbqGIeyyGg==
+	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
+	 X-SA-Exim-Scanned;
+	bh=TzHeFHHXtSDYQJj3k1aJtQkX1kI2T0VDxp4CA2KLWa4=;
+	b=3lZyZudvajnJHti5XGgGZPB7n3BqTZSUkKCRZdc/2bwG9luZdgeRTloKUHkvq4Wf7BVD
+	 wBaqt8FDxJSCKK2ikZIaJxm0mdB2+SSedOL83UssIO9sYygQhrSDFlNzbwzeLVkQGClBs
+	 q4piBm+C5xIJamVs48mOwzIsuDdzQIW1bFQMfT0HyXjKCK10fyLs2GSQr2KivhUAhJXg7
+	 2n8pN6S7SwbhjBr8lxU8GRbIkACn6YJL3fVcD2WSIPLhkBPIfPakeu1HEi/o05X32PtvY
+	 BfLX2zsQy0r8LZLyM8OtPMQsEy2s+wjZHgrRzQD79DOuQZy5iAkjBZ4mNKgIz8m2RfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JmqydHOh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lQemCg06;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B953606A31A;
-	Wed, 23 Dec 2026 11:30:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BE05606A31A;
+	Wed, 23 Dec 2026 11:36:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JmqydHOh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 051CD1F000D9;
-	Wed, 23 Dec 2026 11:30:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lQemCg06
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CFFA1F000DD;
+	Wed, 23 Dec 2026 11:36:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798025408;
-	bh=6i9VG2chCKOHnir2R76tcAt7SW3y0cs3dyCAKtx0CoE=;
+	s=k20260515; t=1798025795;
+	bh=TzHeFHHXtSDYQJj3k1aJtQkX1kI2T0VDxp4CA2KLWa4=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=JmqydHOh/6TSc7eD7QwkG4Tc8Sash+65DDXgFk4YHRfu0Da3LRIyWJ+L6IlXYbVjT
-	 gcUUG1biuDvYxsvOBY/4sn9UCUFhXl706PylXN3RdS1Eoh2QEDmV/ruRv+0Jfg1x4l
-	 DwCdmG9c2cpIXbUyrG+Wcch4NLA2nh6JR0Y2/tQIvqPLcygkRKPDKQuQUSVvRtusVa
-	 fG3Sx6j1Ww+UPrmCFcv+N78U7ThG4jucpYvpaaO/TwRDvRHmBDvMxXcHZeMgetnZmu
-	 so8RX8bUT61yBWfOa+UOepITXvrXUloNcawoI/2fuUntCgsg7pYNa0qdQhvJ59UoYR
-	 /HrAH0GXEZoAg==
+	b=lQemCg06nUZKIUeDfxGFQXvu7Gc/9JiV1n0240re1O50hXC90A8ur4dJmjT/W6faz
+	 XDsuN17Min3l1q0fhdiEW0p+YI37izHmxUtwChglt9tRIPzS+7yjl2CjhdaRCT/64Q
+	 5AinVA3eLMZ9h6eWAPxjpO2BtKFALnQCGtqHa6qmBQbDY86+ILuhwuUhivpLR/wqZX
+	 /rgP5rQQQth8ESIpbAcjos77ArhFrZY9wz2yEPegzjsfjQHW/hLqyNstBinFfEzzBg
+	 XKmsI9YmB0Fse2QOIcBcnt4DOsgKw07PKO08whQuyKaenroYwFMhNc2KDJMobxaCYa
+	 m7Cg/2Wj1fdRQ==
 Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
 	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.98.2)
 	(envelope-from <maz@kernel.org>)
-	id 1xgKXl-0000000Et46-3Rd8;
-	Wed, 23 Dec 2026 11:30:05 +0000
-Date: Wed, 23 Dec 2026 11:30:05 +0000
-Message-ID: <861p7844le.wl-maz@kernel.org>
+	id 1xgKe1-0000000Et8J-1qG2;
+	Wed, 23 Dec 2026 11:36:33 +0000
+Date: Wed, 23 Dec 2026 11:36:33 +0000
+Message-ID: <86zetw2pq6.wl-maz@kernel.org>
 From: Marc Zyngier <maz@kernel.org>
-To: Jia He <justin.he@arm.com>
+To: Like Xu <like.xu.linux@gmail.com>
 Cc: Oliver Upton <oupton@kernel.org>,
-	nd@arm.com,
-	Wei-Lin Chang <weilin.chang@arm.com>,
 	Fuad Tabba <fuad.tabba@linux.dev>,
 	Joey Gouly <joey.gouly@arm.com>,
 	Steffen Eiden <seiden@linux.ibm.com>,
 	Suzuki K Poulose <suzuki.poulose@arm.com>,
 	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
 	kvmarm@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] KVM: arm64: nv: Exclude LRs with a pending EOI from ICH_ELRSR_EL2
-In-Reply-To: <20261223102653.63935-1-justin.he@arm.com>
-References: <20261223102653.63935-1-justin.he@arm.com>
+	kvm@vger.kernel.org
+Subject: Re: [PATCH 1/2] KVM: arm64: Hide AArch32 ID regs for NV guests
+In-Reply-To: <20261223104442.76038-2-likexu@tencent.com>
+References: <20261223104442.76038-1-likexu@tencent.com>
+	<20261223104442.76038-2-likexu@tencent.com>
 User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
  FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
  (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
@@ -80,170 +75,32 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=US-ASCII
 X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: justin.he@arm.com, oupton@kernel.org, nd@arm.com, weilin.chang@arm.com, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+X-SA-Exim-Rcpt-To: like.xu.linux@gmail.com, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, kvmarm@lists.linux.dev, kvm@vger.kernel.org
 X-SA-Exim-Mail-From: maz@kernel.org
 X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-On Wed, 23 Dec 2026 10:26:53 +0000,
-Jia He <justin.he@arm.com> wrote:
->=20
-> An L1 hypervisor can use ICH_ELRSR_EL2 to find a free list register.
-> KVM reports every invalid LR as empty, including software LRs with
-> EOI set. If L1 reuses such an LR before reading ICH_EISR_EL2, it
-> loses the EOI indication for the previous interrupt.
+On Wed, 23 Dec 2026 10:44:41 +0000,
+Like Xu <like.xu.linux@gmail.com> wrote:
+> 
+> From: Like Xu <likexu@tencent.com>
+> 
+> NV guests are AArch64-only at all exception levels, so KVM advertises
+> ID_AA64PFR0_EL1.EL0 as AArch64-only even when the host supports AArch32
+> at EL0. However, AArch32 ID register visibility and reset paths still
+> follow host 32-bit EL0 support, leaving AArch32 ID registers non-zero
+> and failing the aarch32_id_regs selftest on 32-bit-EL0-capable hosts.
 
-What is a "software LR"? An LR without the HW bit set doesn't make it
-a "software" register. Consider writing:
+And you know why the test is failing? That's because the test is
+*wrong*. If you cared to look at the spec, you would have found that
+when AArch32 is not implemented, all the AArch32 ID registers are
+UNKNOWN.
 
-	KVM reports all invalid LRs as empty, including LRs that have
-	the EOI bit set.
-
->=20
-> Arm IHI 0069G, sections 12.4.3 and 12.4.4, excludes these LRs from
-
-0069G was released in 2021, is missing all the NMI fun, and is full of
-bugs. 0069H.c was released this month, and hopefully has fewer bugs.
-Please try to use current documentation.
-
-> the empty list. Report each invalid LR in either EISR or ELRSR.
-> Count both sets of invalid LRs when checking for underflow, which
-> depends only on the number of valid LRs.
->=20
-> Fixes: 96c2f03311de ("KVM: arm64: nv: Plumb handling of GICv3 EL2 accesse=
-s")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Jia He <justin.he@arm.com>
-> ---
->=20
->  arch/arm64/kvm/vgic/vgic-v3-nested.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
->=20
-> diff --git a/arch/arm64/kvm/vgic/vgic-v3-nested.c b/arch/arm64/kvm/vgic/v=
-gic-v3-nested.c
-> index 82bfc4d4f122..2e1fdbbad83a 100644
-> --- a/arch/arm64/kvm/vgic/vgic-v3-nested.c
-> +++ b/arch/arm64/kvm/vgic/vgic-v3-nested.c
-> @@ -150,7 +150,7 @@ static void vgic_compute_mi_state(struct kvm_vcpu *vc=
-pu, struct mi_state *mi_sta
-> =20
->  		if (lr_triggers_eoi(lr))
->  			eisr |=3D BIT(i);
-> -		if (!(lr & ICH_LR_STATE))
-> +		else if (!(lr & ICH_LR_STATE))
-
-This doesn't seem enough. IHI0069H.c 12.5.6 clearly says:
-
-<quote>
-	For any List register <n>, the corresponding status bit is set
-	to 1 if ICH_LR<n>_EL2.State is =E2=80=9800=E2=80=99 and either
-	ICH_LR<n>_EL2.HW is 1 or ICH_LR<n>_EL2.EOI (bit [41]) is 0.
-
-	Otherwise the status bit takes the value 0.
-</quote>
-
-Here, you'd flag as "empty" an LR that has both HW and EOI set to 0,
-which contradicts the spec. Yes, this is a bit odd, but that's what it
-says. Effectively, an invalid LR is not empty, but an empty LR has an
-invalid state.
-
->  			elrsr |=3D BIT(i);
->  		pend |=3D (lr & ICH_LR_STATE) =3D=3D ICH_LR_PENDING_BIT;
->  	}
-> @@ -192,7 +192,7 @@ u64 vgic_v3_get_misr(struct kvm_vcpu *vcpu)
->  	if (__vcpu_sys_reg(vcpu, ICH_HCR_EL2) & ICH_HCR_EL2_UIE) {
->  		int used_lrs =3D kvm_vgic_global_state.nr_lr;
-> =20
-> -		used_lrs -=3D hweight16(mi_state.elrsr);
-> +		used_lrs -=3D hweight16(mi_state.elrsr | mi_state.eisr);
-
-=46rom 12.5.13:
-
-<quote>
-	This maintenance interrupt is asserted when ICH_HCR_EL2.UIE=3D=3D1
-	and zero or one of the List register entries are marked as a
-	valid interrupt, that is, if the corresponding
-	ICH_LR<n>_EL2.State bits do not equal 0x0.
-</quote>
-
-So what you have here is not correct either, as it is missing the case
-described above (LR.{State,HW,EOI}=3D=3D{00,0,0} is neither part of EISR
-nor ELRSR).
-
-What this means is that we need separate tracking for LRs carrying an
-invalid state. It also means that contrary to what the spec says,
-ELRSR cannot be used to track "empty LRs". Yes, GICv3 is *that* good.
-
-I've hacked the following (untested) patch, which I expect does the
-trick. Can you please test it, and resubmit with a selftest that
-checks for all the possible combinations of State/HW/EOI and the
-validity of the ELRSR/EISR/MISR registers, for any given configuration
-of HCR?
-
-Thanks,
+Therefore, *any* value is absolutely correct, and there is nothing to
+fix. Apart from deleting the test.
 
 	M.
 
-diff --git a/arch/arm64/kvm/vgic/vgic-v3-nested.c b/arch/arm64/kvm/vgic/vgi=
-c-v3-nested.c
-index 82bfc4d4f122f..d0605b6cc4904 100644
---- a/arch/arm64/kvm/vgic/vgic-v3-nested.c
-+++ b/arch/arm64/kvm/vgic/vgic-v3-nested.c
-@@ -22,6 +22,7 @@
- struct mi_state {
- 	u16	eisr;
- 	u16	elrsr;
-+	u16	invlr;
- 	bool	pend;
- };
-=20
-@@ -140,9 +141,14 @@ static bool lr_triggers_eoi(u64 lr)
- 	return !(lr & (ICH_LR_STATE | ICH_LR_HW)) && (lr & ICH_LR_EOI);
- }
-=20
-+static bool lr_is_empty(u64 lr)
-+{
-+	return !(lr & ICH_LR_STATE) && ((lr | ICH_LR_HW) || !(lr & ICH_LR_EOI));
-+}
-+
- static void vgic_compute_mi_state(struct kvm_vcpu *vcpu, struct mi_state *=
-mi_state)
- {
--	u16 eisr =3D 0, elrsr =3D 0;
-+	u16 eisr =3D 0, elrsr =3D 0, invlr =3D 0;
- 	bool pend =3D false;
-=20
- 	for (int i =3D 0; i < kvm_vgic_global_state.nr_lr; i++) {
-@@ -150,13 +156,16 @@ static void vgic_compute_mi_state(struct kvm_vcpu *vc=
-pu, struct mi_state *mi_sta
-=20
- 		if (lr_triggers_eoi(lr))
- 			eisr |=3D BIT(i);
--		if (!(lr & ICH_LR_STATE))
-+		else if (lr_is_empty(lr))
- 			elrsr |=3D BIT(i);
-+		if (!(lr & ICH_LR_STATE))
-+			invlr |=3D BIT(i);
- 		pend |=3D (lr & ICH_LR_STATE) =3D=3D ICH_LR_PENDING_BIT;
- 	}
-=20
- 	mi_state->eisr	=3D eisr;
- 	mi_state->elrsr	=3D elrsr;
-+	mi_state->invlr =3D invlr;
- 	mi_state->pend	=3D pend;
- }
-=20
-@@ -192,7 +201,7 @@ u64 vgic_v3_get_misr(struct kvm_vcpu *vcpu)
- 	if (__vcpu_sys_reg(vcpu, ICH_HCR_EL2) & ICH_HCR_EL2_UIE) {
- 		int used_lrs =3D kvm_vgic_global_state.nr_lr;
-=20
--		used_lrs -=3D hweight16(mi_state.elrsr);
-+		used_lrs -=3D hweight16(mi_state.invlr);
- 		reg |=3D (used_lrs <=3D 1) ? ICH_MISR_EL2_U : 0;
- 	}
-=20
-
---=20
+-- 
 Without deviation from the norm, progress is not possible.
