@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797999248;
-	b=EDLVPcW5F3M5aO7rKr7EHJ+UolGtUedd5uGlGLNxSHWLW8/9btiiBkLcp2RPTciCE72y
-	 2rfpddYbTc2lqcAqrEbXE5zH5i5eyRgXOGIlaM7OdXG/vunapfGM4xh3FqophzMIVXP9D
-	 90MUI8bgDkkqBSRAMRKrWLuNTwbR2b8ub62/LKqHjROw5FyHrgzSHhDt6esjKIs7Pb0ri
-	 w41sXqyAeEPGdjPLvBu+F6mYmfDPZxMX9WzBHVWOd8i/E2Z79LbbjVFs6UN4889pi39aW
-	 DCSHH+59c5YZNdcXLrpEeUVqTGBtBul0ZrklqIh7mV1atSmZlNYuVyZzUF50CZo0ZsA==
+	t=1797999396;
+	b=fAD4FMl/ifRe4zTJl8tisIXgeVCNS2Ur3zLDpK5TJPkg8v8kmdQwmO7GF9bw7j22Ewya
+	 4eGQhcp7cmYJYQ/S5mbzk0ZVMfgNygI0RmeDOMdRouTHCcHFb0EixRdeM7a+Pr8EKJTgw
+	 HNa6adxAXzYzVakhCV3U1z+eShfnm1spN8GaZ9PjJrpGJocSEeyHv0GArxX+uscG59uqV
+	 SQVNeIlixVfokY3/pHk0+/JFvJef3/2qyXo/g4Tt5xPe+49FgBXiiieNbJa8y9X6+AHxM
+	 RvhO5U66SAkHdmF0FVJU2RFg35Sxuhr5YEBydq6csrnF0bSjj6G4uLE+URRLiEO709g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797999248;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797999396;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=3eJkqtaIA9pugkwX3ZD/g9Jdyd/VbG1quI3RkGkTZXg=;
-	b=sKnZqjhihtXR95sJ+p7h8KOcK1gXZcANYR8xYm1CFqnrkEmFzV0pb/BVTpfnjYpSSUre
-	 rB69EQjV2+MsZFKeXaxsMoudx4ItfXKFQEoHkavqja8JuENrj3MmhAQC8G7nhSeRd1W2Y
-	 g1+MdjKUCr/m2BtnYSLTNfdIeYs7qT7cG4jVInTAOBZZiTKLpzULGh0tkUUKxJFR73en5
-	 OdwDmQ8XEaWK+cktBVZxB2QSvUEcWMSnUdAEz+9n1wiAfxtu+hBEVcEJBDHFHwH7BWv94
-	 JJbl6AvtJzACmjE9eqWh8QpXEM4WlORPf5WFt5WjSju8f1fI90QDrr8Dks8e0/iEyzQ==
+	bh=HUAmYO3mLgV3qhZjJn85Wjj3xoZV0uoVGSrC+8RyjqA=;
+	b=1KWL+AP3Si/QuM+BEf67mIf4JY+7sdXotJ2gmlhjHD44y1haLNsvjLHaum4vvwFgxSrc
+	 DS6rdzahu5hY98xVkEzxy/NxAWuxxFkOmESwjnxckdFQdG/1uYHzgwMQu6dvDftNfKzA+
+	 1/ocU1fvDkX+OMm8GOt0Z38QDbs16zhhs4F0ybcuJqYsRgvkh09TZIwOYYQhH+UrBHv9y
+	 AiLfkcCgTPDiDrLou754UpnkK/dWXJrakqBbT7GRblXoQaQaSsOmwXWGVCXGscNpz2CdX
+	 o4qTrlbutJ7n7/QpSSENUnX3lYBCQXTkTq4AR+wdUhLENo8aeq6lVZ2s1lVwN3+XSmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UHl3vGow;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WUVCLoB9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AB12606A31A;
-	Wed, 23 Dec 2026 04:14:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91DC7606A31A;
+	Wed, 23 Dec 2026 04:16:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UHl3vGow
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 82B851F000D9;
-	Wed, 23 Dec 2026 04:14:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WUVCLoB9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A07B1F000D9;
+	Wed, 23 Dec 2026 04:16:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797999247;
-	bh=3eJkqtaIA9pugkwX3ZD/g9Jdyd/VbG1quI3RkGkTZXg=;
+	s=k20260515; t=1797999396;
+	bh=HUAmYO3mLgV3qhZjJn85Wjj3xoZV0uoVGSrC+8RyjqA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=UHl3vGowi4L2Fm32bJTlGXvUO+LJv7nTnM5NRU9bLZF0Lf5XkCDbBfn3o+GYygQbc
-	 DLYUF0YnICntwz1awNef95mnUu0tm2FT6ddO+Kxh7uqzqFIEWeZUU4G307TmiLCUDX
-	 Pys5EsuksS6WY2iv0twr7kAbM0qKC05kQBlBRrPkAL5y8Rwn6lbR7P0AoXD1gouO49
-	 QQ57YVIiiv5EyZMqmSnNcWZZUWstN/gvxWT+b9vaWZCdh3v6RJaz/R3RhJJW30C14B
-	 aNnKRZMuH8JPoSXDYwhNCRaDGlWDe3LK9dBVyuEvf5K3dAY92kuy1na8LPAQQ5RBs5
-	 eH5aQ7O5u9DBg==
-Message-ID: <sashiko-outbox-285456@kernel.org>
+	b=WUVCLoB9z/J7ecDwGN4dk9M8OePXEjcLhWfoEX7ADG55JB1iNdMYGXlgxIY82pvIL
+	 rFflGosa9n7kyVmX2elBdJiCrxGqRH9i18vEpT6nMpatmcq8R2fOlv//hD1Oil9qqz
+	 LuttfF21vemKwivDL8hkPJL3IITwDbvzFyWDP+L6Nzelx/iZ9xZL+VbSZQM1CSrNxN
+	 vkv91e7bIxylD8ic82lcfcceCELY6iw7eXwY0WtLrltueVRYgqjGz6fWsZojdyit1s
+	 MDvNKMVN6uFzAMx5L7G/dbbj87YOpDgonXRlExhEZSOufxc0VVVDnzopMPQhz045jM
+	 iz+Nomx48AUyQ==
+Message-ID: <sashiko-outbox-285463@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 28/86] KVM: arm64: pvm: Emulate CPACR_EL1
+Subject: Re: [RFC PATCH 37/86] KVM: arm64: pvm: Emulate ISR_EL1 accesses
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Kunkun Jiang" <jiangkunkun@huawei.com>
 Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, "Oliver Upton" <oupton@kernel.org>, "Marc
  Zyngier" <maz@kernel.org>
-In-Reply-To: <20261223032939.2588-29-jiangkunkun@huawei.com>
+In-Reply-To: <20261223032939.2588-38-jiangkunkun@huawei.com>
 References: <20261223032939.2588-1-jiangkunkun@huawei.com>
- <20261223032939.2588-29-jiangkunkun@huawei.com>
+ <20261223032939.2588-38-jiangkunkun@huawei.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvmarm@lists.linux.dev
@@ -61,57 +61,76 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 04:14:07 +0000
+Date: Wed, 23 Dec 2026 04:16:35 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] KVM: arm64: set_cpacr() leaves RES0 and unexposed bits writable
-  in PVM mode
+- [Medium] KVM: arm64: pvm_vgic_peek_iar1() scans full ap_list_head
+  without early exit
 --
 
-commit b863f4a6349c9d6c24878e87c0423f7f69d8c6e3
-Author: Xiaodong Xie <xiexiaodong16@huawei.com>
+commit 8f6c1dc4920ec9647dc3ef23648fe2cebb8ad6b9
+Author: Kunkun Jiang <jiangkunkun@huawei.com>
 
-KVM: arm64: pvm: Emulate CPACR_EL1
+KVM: arm64: pvm: Emulate ISR_EL1 accesses
 
-This commit adds PVM-mode emulation and userspace write handling for
-CPACR_EL1, clearing the ZEN and SMEN fields on writes.
+This commit adds a PVM access handler for ISR_EL1 that reports pending
+SErrors from HCR_EL2.VSE and pending IRQs from
+kvm_vgic_vcpu_pending_irq().
 
 > diff --git a/arch/arm64/kvm/sys_regs.c b/arch/arm64/kvm/sys_regs.c
-> index d69d7491f5790..f9a4d224e464f 100644
+> index 605a8373cbb7c..90e99ccbd97a5 100644
 > --- a/arch/arm64/kvm/sys_regs.c
 > +++ b/arch/arm64/kvm/sys_regs.c
-> @@ -664,6 +664,29 @@ static int set_sctlr(struct kvm_vcpu *vcpu, const st=
-ruct sys_reg_desc *r,
->  	return 0;
+> @@ -3238,6 +3238,25 @@ static bool access_spsr(struct kvm_vcpu *vcpu,
+>  	return true;
 >  }
 > =20
-> +static int set_cpacr(struct kvm_vcpu *vcpu, const struct sys_reg_desc *r,
-> +		     u64 val)
+> +static bool pvm_access_isr(struct kvm_vcpu *vcpu,
+> +			   struct sys_reg_params *p,
+> +			   const struct sys_reg_desc *r)
 > +{
-> +	/* ZEN and SMEN are RES0 because PVM exposes neither SVE nor SME. */
-> +	if (is_pvm_mode())
-> +		val &=3D ~(CPACR_EL1_ZEN_EL0EN | CPACR_EL1_ZEN_EL1EN |
-> +			 CPACR_EL1_SMEN_EL0EN | CPACR_EL1_SMEN_EL1EN);
+> +	u64 isr =3D 0;
 > +
-> +	__vcpu_assign_sys_reg(vcpu, r->reg, val);
-> +	return 0;
-> +}
+> +	if (p->is_write)
+> +		return write_to_read_only(vcpu, p, r);
+> +
+> +	if (*vcpu_hcr(vcpu) & HCR_EL2_VSE)
+> +		isr |=3D ISR_EL1_A;
+> +
+> +	if (kvm_vgic_vcpu_pending_irq(vcpu))
+> +		isr |=3D ISR_EL1_I;
 
-[Severity: Low]
-Should set_cpacr() mask out the remaining RES0 and unexposed bits in
-CPACR_EL1 as well?
+[Severity: Medium]
+Can kvm_pvm_vgic_vcpu_pending_irq() stop at the first deliverable IRQ
+instead of scanning the entire ap_list_head?
 
-In PVM mode, CPACR_EL1 is emulated in memory and reads return the stored
-value via access_rw().  Clearing only ZEN and SMEN lets guest writes to
-RES0 bits, TCPAC, TAM, E0POE, or TTA latch in the vCPU context and read
-back as 1 instead of 0.
+pvm_access_isr() calls kvm_vgic_vcpu_pending_irq() ->
+kvm_pvm_vgic_vcpu_pending_irq(), which discards the INTID from
+pvm_vgic_peek_iar1() and only tests against ICC_IAR1_EL1_SPURIOUS.
+pvm_vgic_peek_iar1() still runs the full scan in pvm_vgic_pick_irq():
 
-Since __pvm_load_cpacr() only honors CPACR_EL1_FPEN via
-pvm_vcpu_fp_enabled() and forces CPACR_EL1_TTA on hardware, allowlisting
-CPACR_EL1_FPEN (when system_supports_fpsimd() is true) would be simpler
-and keep all unsupported fields RES0.
+arch/arm64/kvm/pvm/vgic.c:pvm_vgic_pick_irq() {
+    ...
+	list_for_each_entry(irq, &vgic_cpu->ap_list_head, ap_list) {
+		raw_spin_lock(&irq->irq_lock);
+		if (pvm_vgic_irq_deliverable(vcpu, irq, vmcr,
+					     running_priority) &&
+		    (irq->priority < best_priority ||
+		     (irq->priority =3D=3D best_priority && irq->intid < best_intid))) {
+			best =3D irq;
+    ...
+}
+
+With multiple interrupts queued on a vCPU (or vmcr.grpen1 clear), this
+holds ap_list_lock with IRQs disabled and acquires irq->irq_lock on
+every entry, extending IRQ-off latency and lock contention against
+remote interrupt injectors.
+
+Since pvm_vgic_peek_iar1() has no other callers, it could check
+!vmcr.grpen1 up front and break on the first deliverable IRQ, matching
+the non-PVM path in kvm_vgic_vcpu_pending_irq().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223032939.2588=
--1-jiangkunkun@huawei.com?part=3D28
+-1-jiangkunkun@huawei.com?part=3D37
