@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798001902;
-	b=Nxz+PL11ZgTPdmlbJGDkHvGMSl70lWznQglAbSmARpXwEwOvebRJ31WMFwxoKq8q7S5D
-	 OylwmgVhpGYklfOnrLYf+7p/KbWP6T/Khe+SwfBWDhWnL8RfPX9xwJkeCAFWnkr9P4a12
-	 dTbGoeSZ+xgVKoe8B2uv4UB66E6fJ1sNFefvePip92B3CB8c82TR5UuVuBnhs1rPL8Szf
-	 PInnQGMeq8yQ0YjVbn/Inv32vp7JfDqGnX4rJyP2oqyfV8PEw9c0dOj7GkR5BDp2wXXR5
-	 2p4YbLpPwMjKzk0XaFvPrd7k7jRwh+aF4Tl2CB+ybCujzXaV2zS5T6BsNncdYVIQzhw==
+	t=1798001915;
+	b=Rhcz6wVkSvvdx1MUZR48Dqeq5KnvWQulJ4ocNKEnPGkOVPAVAEM3zRrqIOMJdfbhRvUm
+	 zJUMAxMr9Sd+mR0JgJKlj/ApNYQQ67v1nCFQ70S9l+WpYMa9jfJVwkgKnTdURrv5ZPPq9
+	 8WbMfPSX/BDFq+UPGXu2u2RfXQEK9inev2Smg3t8FOsrNEbUcv0Zt7dRb7SgDjt8NcSnk
+	 3OX8EtLYH68kZVvKbb5lFw7Woq7md86wB1hW69zpY62T5DSVEy8QI/jkuooY65gdXi2hX
+	 14lAU+R5YnPuDMoUH3whMZT9q8ht9KsKJ/7PVU0lyUlYdyR3axwjpj+yhkG1cktb/TA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798001902;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798001915;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=es5tuLdYEZ9BGYtc9L2+BwopC9nCmP0E3pQ8H6kp5eo=;
-	b=khKaKZPv2kaaTHJIxfHN8KvOC7d7ZEl8J0bSRHGldGXFzUCO+K26RE6qVqLGWYvOp7kj
-	 jUw7VDPGAQLFmYkSIX5TD5iZLgzkqpJ6zqdsHgxOolgP5Nd2X6ZdOn/LAMkahv7b9EjE0
-	 FMUmWnFnZ2bWMofQlizR9H95UZp/LfqacUFx3cGuvPNMRmLEBrSpUR3Q8z9z8vKAdmhaQ
-	 a2ovVS3thDm0+/xO/OgoxuHGebbRHUXjPBlvnN/H/rp0GvTJ5Z+Nol0PwLR6PzPxAEesW
-	 szB/BxpO+gJHyugE1pZq0/Z+H3j+eu2GBIpX5VYQUWO6cGn9pcqx7i0ppMCMJY/Wx5g==
+	bh=ng03y2s/8acqQBxMCjBBMZZ/YsOdddPV7EECbIUmk24=;
+	b=jLvi47445NgRDxyLMddaz+1EYAKqTsK9tqZZVz8I0Xz2+XzwkuemrwHtGDuUhWSZsdyT
+	 wsvCqJYbSwZrJCVTMs0OJQP2lv7x5YAKj3/ohpT72wlHMZzOEpBxSJI1nY7eaPDc1q7qP
+	 A/a9Wl1iD0JALtDE4YQ78sfjS4SQhZ6NMTnyd5fRGRQAD+9yOiOJTzAoUuWoOFr87Zyeo
+	 3CF+HYsjmF2wBfc4E+nw4Crlg6GdVM3e7yY+kSVeyhre9mJqEY6xoVs3l34X0Zkj2YpMX
+	 uqMZmqRKsxP4Jy3vyS+OAYHQixeqx75Iz9F8yPeJmFvtbYzYCcCx4Z/5E///yMZ0mOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UswSmayR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DkUvdDn8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35E6C606A31A;
-	Wed, 23 Dec 2026 04:58:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1E7B606A31A;
+	Wed, 23 Dec 2026 04:58:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UswSmayR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D65841F000D9;
-	Wed, 23 Dec 2026 04:58:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DkUvdDn8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DFC81F000D9;
+	Wed, 23 Dec 2026 04:58:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798001902;
-	bh=es5tuLdYEZ9BGYtc9L2+BwopC9nCmP0E3pQ8H6kp5eo=;
+	s=k20260515; t=1798001915;
+	bh=ng03y2s/8acqQBxMCjBBMZZ/YsOdddPV7EECbIUmk24=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=UswSmayRFrS9NS83a5LFr2CC11u1UBgDe9nWk9+L306TSGXfBsM5j0ikKf48Z9iZ/
-	 yzoNIBsDn0GqMPtPTmxR5lCtf8n3IzFjko4lERtKX97eqJ/oDykrPAR/wIpudzC9A7
-	 ZSr/63SMmJKNLQzLx3776W0DJ9g22IveTFleAdC8hjwSOk0vuh+ciHaW+UTvUJ9tst
-	 OAbRe3aHYY79m9ON2Utg7fcaz8gQD+obJaPBzGxswnjYCf6uXgidDH7mq1VmFt1nHz
-	 OZ9jBGKEsJ1jtQOmiMXOqVI65ssv5o8peg7tX4JoCJ9nhU1sLdgEUCYzdaiC3NwGu0
-	 ao+9pNz5njCrw==
-Message-ID: <sashiko-outbox-285548@kernel.org>
+	b=DkUvdDn8ansy0XDorMk1FWaEddWW8hfoEPTy0/Lsh4B//3INwxof2qcqugcjDv/oR
+	 jKOdWnbUNtrm9VT4a+K0KtHK9uywalxNsSsS7tvghtohgfDcRhlLSYD1f1IxhBq6eU
+	 HIEq8QJbQkatryvRJTmW6vh3B4QG+SPz/UMObvbMR/nLRKb9u8L1ju+mxFaN7mrMjx
+	 IqozK0JClpGE2y+fyw2qhPvaxlOTsHtPG+OiawYtEypiHnZAjtRlivhKgac5TvWcqq
+	 504skQnyp+QhaKsGLcCviuiBybEOCRdWybocG713hFcRSlf+441bGppyQSGX31Mrar
+	 zWbneEJP1FdMw==
+Message-ID: <sashiko-outbox-285549@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 80/86] KVM: arm64: pvm: Scope single-address guest
- TLB invalidations
+Subject: Re: [RFC PATCH 84/86] KVM: arm64: pvm: Emulate range and Outer
+ Shareable TLBIs
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Kunkun Jiang" <jiangkunkun@huawei.com>
 Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, "Oliver Upton" <oupton@kernel.org>, "Marc
  Zyngier" <maz@kernel.org>
-In-Reply-To: <20261223032939.2588-81-jiangkunkun@huawei.com>
+In-Reply-To: <20261223032939.2588-85-jiangkunkun@huawei.com>
 References: <20261223032939.2588-1-jiangkunkun@huawei.com>
- <20261223032939.2588-81-jiangkunkun@huawei.com>
+ <20261223032939.2588-85-jiangkunkun@huawei.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvmarm@lists.linux.dev
@@ -62,192 +62,196 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 04:58:21 +0000
+Date: Wed, 23 Dec 2026 04:58:34 +0000
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [High] KVM: arm64: non-preemptible full-root walks on tlbi_broad VA
-  TLBI
-- [High] KVM: arm64: pvm: targeted TLBI walks unused roots and fires
-  redundant TLBIs
-- [Medium] KVM: arm64: unconditional tlbi_broad write dirties
-  kvm_pvm_mmu cacheline
-- [Low] KVM: arm64: unmarked invalidate_seq increments race with
-  READ_ONCE()
-- [Low] KVM: arm64: pvm: arch question on TCR_EL1.AS masking in
-  pvm_asid_matches()
+- [High] KVM: arm64: unbatched non-preemptible 8 GiB range TLBI walk
+  under mmu_lock
+- [Medium] KVM: arm64: pvm: unbatched range TLBIs regress user shadow
+  flushes
+- [Low] KVM: arm64: pvm: duplicate OS TLBI switch and dead decode cases
+- [Low] KVM: arm64: pvm: open-coded TLBI range masks and DS bit in
+  pvm_tlbi_range()
 --
 
-commit 87e12b48b618bbffee366545acf2cb95aed24c14
+commit fc4d9a7c1509517c220ab7254373486d1da215eb
 Author: Kunkun Jiang <jiangkunkun@huawei.com>
 
-KVM: arm64: pvm: Scope single-address guest TLB invalidations
+KVM: arm64: pvm: Emulate range and Outer Shareable TLBIs
 
-This patch records guest global/non-global attributes in PVM shadow PTE
-software bits and scopes emulated single-address guest TLBIs to the
-affected VA and matching ASID roots, falling back to wider invalidation
-once a root has mapped a block or contiguous leaf.
+This commit caps ID_AA64ISAR0_EL1.TLB at 2 for PVM guests and adds
+emulation for Outer Shareable and range EL1 TLBI instructions, dispatching
+4 KiB range invalidations to kvm_pvm_unmap_shadow_range_asid() and
+kvm_pvm_unmap_shadow_range().
 
-> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
-> index 7d3e8d9da6dd2..fbfc3e10cddd6 100644
-> --- a/arch/arm64/kvm/mmu.c
-> +++ b/arch/arm64/kvm/mmu.c
+> diff --git a/arch/arm64/kvm/pvm/mmu.c b/arch/arm64/kvm/pvm/mmu.c
+> index 1e617834f9198..92d72cb9ccf23 100644
+> --- a/arch/arm64/kvm/pvm/mmu.c
+> +++ b/arch/arm64/kvm/pvm/mmu.c
+> @@ -905,14 +905,22 @@ void kvm_pvm_unmap_shadow_asid(struct kvm *kvm, u16=
+ asid)
+>  	kfree(batch);
+>  }
+> =20
+> -void kvm_pvm_unmap_shadow_va(struct kvm *kvm, u64 addr, u16 asid)
+> +void kvm_pvm_unmap_shadow_range_asid(struct kvm *kvm, u64 addr, u64 size,
+> +				     u16 asid)
+>  {
 
 [ ... ]
 
-> @@ -2472,6 +2476,9 @@ static int pvm_vm_mem_abort(const struct kvm_s2_fau=
-lt_desc *s2fd)
->  		ret =3D adjust_shadow_s1_prots(vcpu, s2fd->s1, &prot);
->  		if (ret)
->  			goto out_unlock;
-> +		if (s2fd->s1->level !=3D 3 || (s2fd->s1->desc & PTE_CONT))
-> +			WRITE_ONCE(container_of(s2fd->mmu, struct kvm_pvm_mmu, mmu)->tlbi_bro=
-ad,
-> +				   true);
->  	}
+> @@ -922,12 +930,17 @@ void kvm_pvm_unmap_shadow_va(struct kvm *kvm, u64 a=
+ddr, u16 asid)
+>  		enum kvm_pgtable_prot keep =3D pvm_asid_matches(user, asid) ? 0 :
+>  						 KVM_PGTABLE_PROT_PVM_NONGLOBAL;
 > =20
->  	ret =3D kvm_pvm_rmap_begin(s2fd->mmu, &ctx, s2fd->s1);
+> -		pvm_unmap_selected(user, addr, PAGE_SIZE, keep, NULL);
+> +		pvm_unmap_selected(user, addr, size, keep, NULL);
+>  	}
 
 [Severity: Medium]
-Can this unconditional WRITE_ONCE() bounce the shared struct kvm_pvm_mmu
-cacheline across vCPUs on every block or PTE_CONT shadow fault?
+Does passing batch =3D NULL here regress user range TLB invalidations
+between 2 MiB and 8 GiB?
 
-tlbi_broad sits in the same cacheline as shadow_asid, kern_pgd_phys, and
-the context-matching fields that are read-mostly on VM entry in
-__pvm_load_stage1() and on concurrent faults under read_lock(&kvm->mmu_lock=
-).
-Since tlbi_broad is sticky and never cleared, guarding the store with
-if (!READ_ONCE(pmmu->tlbi_broad)) avoids dirtying that cacheline after
-the first block or contiguous fault.
+Exposing ID_AA64ISAR0_EL1.TLB =3D 2 raises a Linux guest's
+__flush_tlb_range_limit_excess() limit from 2 MiB to 8 GiB, shifting user
+range flushes such as munmap() from batched ASIDE1IS into RVAE1IS/RVALE1IS.
+With batch =3D NULL, stage2_unmap_selected_walker() falls back to per-4 KiB
+leaf broadcast TLBIs under write_lock(&kvm->mmu_lock) instead of
+coalescing 64 leaves per flush.
 
-> diff --git a/arch/arm64/kvm/pvm/mmu.c b/arch/arm64/kvm/pvm/mmu.c
-> index 33a75e3b69a3e..febc8d859822c 100644
-> --- a/arch/arm64/kvm/pvm/mmu.c
-> +++ b/arch/arm64/kvm/pvm/mmu.c
-> @@ -801,6 +801,92 @@ void kvm_pvm_unmap_shadows(struct kvm *kvm, bool may=
-_block)
->  	pvm_unmap(kvm, false, may_block);
->  }
-> =20
-> +void kvm_pvm_unmap_shadow_range(struct kvm *kvm, u64 addr, u64 size)
+For unrelated user contexts with tlbi_broad set, pvm_unmap_selected() also
+widens the walk to the full user VA space and evicts THP/contiguous leaves
+(which lack KVM_PGTABLE_PROT_PVM_NONGLOBAL).
+
+Later commit "KVM: arm64: pvm: Batch targeted invalidation of kernel
+shadow ranges" only batches kernel ranges, leaving
+kvm_pvm_unmap_shadow_range_asid() unbatched.
+
+[ ... ]
+
+> diff --git a/arch/arm64/kvm/pvm/tlbi.c b/arch/arm64/kvm/pvm/tlbi.c
+> index e778f29172c73..4518f4ca9627d 100644
+> --- a/arch/arm64/kvm/pvm/tlbi.c
+> +++ b/arch/arm64/kvm/pvm/tlbi.c
+
+[ ... ]
+
+> @@ -242,20 +245,73 @@ static enum pvm_tlbi_op pvm_decode_tlbi(u32 insn)
+>  	case OP_TLBI_VAALE1:
+>  	case OP_TLBI_VAALE1IS:
+>  		return PVM_TLBI_VA_ALL_ASIDS;
+> +	case OP_TLBI_VMALLE1OS:
+> +		return features >=3D 1 ? PVM_TLBI_ALL :
+> +				       PVM_TLBI_UNSUPPORTED;
+> +	case OP_TLBI_ASIDE1OS:
+> +		return features >=3D 1 ? PVM_TLBI_ASID :
+> +				       PVM_TLBI_UNSUPPORTED;
+> +	case OP_TLBI_VAE1OS:
+> +	case OP_TLBI_VALE1OS:
+> +		return features >=3D 1 ? PVM_TLBI_VA_ASID :
+> +				       PVM_TLBI_UNSUPPORTED;
+> +	case OP_TLBI_VAAE1OS:
+> +	case OP_TLBI_VAALE1OS:
+> +		return features >=3D 1 ? PVM_TLBI_VA_ALL_ASIDS :
+> +				       PVM_TLBI_UNSUPPORTED;
+
+[ ... ]
+
+> +static bool pvm_tlbi_range(u64 val, u64 tcr, u64 *start, u64 *size)
 > +{
-> +	struct kvm_arch *arch =3D &kvm->arch;
-> +	bool kernel =3D addr >=3D PVM_SHADOW_S1_KERNEL_BASE;
-> +	size_t i, nr =3D kernel ? arch->skern_mmus_size : arch->suser_mmus_size;
+> +	u64 tg =3D FIELD_GET(GENMASK_ULL(47, 46), val);
+> +	u64 scale =3D FIELD_GET(GENMASK_ULL(45, 44), val);
+> +	u64 num =3D FIELD_GET(GENMASK_ULL(43, 39), val);
+> +	u64 base, last;
 > +
-> +	lockdep_assert_held_write(&kvm->mmu_lock);
-> +	/* Do not split an invalid interval or let it reach the host PGD slots.=
- */
-> +	if (!size || addr > PVM_SHADOW_S1_ADDR_MASK ||
-> +	    size - 1 > PVM_SHADOW_S1_ADDR_MASK - addr ||
-> +	    (!kernel && addr + size > PVM_SHADOW_S1_KERNEL_BASE)) {
-> +		kvm_pvm_unmap_shadows(kvm, true);
-> +		return;
-> +	}
-> +	arch->invalidating++;
-> +	arch->invalidate_seq++;
+> +	/* Fall back to a full invalidation for unsupported encodings. */
+> +	if (tg !=3D TLBI_TTL_TG_4K || (tcr & BIT_ULL(59)))
+> +		return false;
+> +	base =3D sign_extend64((val & GENMASK_ULL(36, 0)) << PAGE_SHIFT,
+> +			     36 + PAGE_SHIFT);
+> +	*size =3D (num + 1) << (5 * scale + 1 + PAGE_SHIFT);
+> +	if (check_add_overflow(base, *size - 1, &last))
+> +		return false;
+> +
+> +	/* Complex guest leaves are covered by the context tlbi_broad flag. */
+> +	*start =3D base & PVM_SHADOW_S1_ADDR_MASK;
+> +	return *size && *size - 1 <=3D PVM_SHADOW_S1_ADDR_MASK - *start;
+> +}
 
 [Severity: Low]
-Does the plain arch->invalidate_seq++ here (and at the end of
-kvm_pvm_unmap_shadow_range() and in kvm_pvm_unmap_shadow_va()) create a
-KCSAN data race with the lockless READ_ONCE(kvm->arch.invalidate_seq) in
-pvm_handle_guest_abort()?  Using WRITE_ONCE(arch->invalidate_seq,
-arch->invalidate_seq + 1) would pair with the reader.
+Can pvm_tlbi_range() reuse the existing TLBIR_*_MASK, __TLBI_RANGE_PAGES(),
+and TCR_EL1_DS definitions from asm/tlbflush.h and asm/sysreg.h instead of
+open-coding the raw bitmasks, BIT_ULL(59), and shift formula?
 
-> +	for (i =3D 0; i < nr; i++) {
-> +		struct kvm_pvm_mmu *mmu =3D kernel ? arch->skern_mmus[i] :
-> +						 arch->suser_mmus[i];
-> +		u64 limit;
-> +
-> +		if (!mmu->mmu.pgt)
-> +			continue;
+[ ... ]
 
-[Severity: High]
-Should this loop (and kvm_pvm_unmap_shadow_va()) skip unpublished,
-unpinned contexts with if (!mmu->used && !mmu->active) continue, as
-pvm_unmap() does?
+> @@ -263,6 +319,18 @@ int kvm_pvm_emulate_tlbi(struct kvm_vcpu *vcpu, u32 =
+insn)
+>  	addr =3D kvm_pvm_shadow_s1_addr(val << 12);
+>  	/* Revoke software mappings too, or hardware can refill stale translati=
+ons. */
+>  	write_lock(&vcpu->kvm->mmu_lock);
+> +	/* Ordinary Outer Shareable forms still use complete shadow invalidatio=
+n. */
+> +	switch (insn & GENMASK(20, 5)) {
+> +	case OP_TLBI_VMALLE1OS:
+> +	case OP_TLBI_ASIDE1OS:
+> +	case OP_TLBI_VAE1OS:
+> +	case OP_TLBI_VALE1OS:
+> +	case OP_TLBI_VAAE1OS:
+> +	case OP_TLBI_VAALE1OS:
+> +		kvm_pvm_unmap_shadows(vcpu->kvm, true);
+> +		goto out_unlock;
+> +	}
 
-mmu->mmu.pgt stays non-NULL for every allocated pool entry, and
-tlbi_broad is sticky even after a root is withdrawn.  Without the
-used/active check, every guest single-address TLBI walks all unused pool
-roots under write_lock(&kvm->mmu_lock) and calls pvm_unmap_mmu(mmu, false)
-on withdrawn tlbi_broad roots, issuing spurious broadcast TLBIs and
-non-preemptible full-range unmap loops.
+[Severity: Low]
+Are the fine-grained enum returns for the non-range OP_TLBI_*OS cases in
+pvm_decode_tlbi() dead code?
 
-> +		/* A 4 KiB TLBI can invalidate a larger original guest leaf. */
-> +		if (mmu->tlbi_broad) {
-> +			pvm_unmap_mmu(mmu, false);
-> +		} else {
-> +			limit =3D BIT_ULL(mmu->mmu.pgt->ia_bits);
-> +			if (addr < limit)
-> +				kvm_stage2_unmap_range(&mmu->mmu, addr,
-> +						   min(size, limit - addr), false);
+Because kvm_pvm_emulate_tlbi() intercepts all six non-range OP_TLBI_*OS
+opcodes here and jumps to out_unlock, those five enum values never reach
+switch (op).  Returning PVM_TLBI_ALL for all six opcodes in
+pvm_decode_tlbi() would remove this duplicate switch and out_unlock.
+
+[ ... ]
+
+> @@ -273,11 +341,24 @@ int kvm_pvm_emulate_tlbi(struct kvm_vcpu *vcpu, u32=
+ insn)
+>  	case PVM_TLBI_ASID:
+>  		kvm_pvm_unmap_shadow_asid(vcpu->kvm, val >> 48);
+>  		break;
+> +	case PVM_TLBI_RANGE_ASID:
+> +	case PVM_TLBI_RANGE_ALL_ASIDS:
+> +		if (pvm_tlbi_range(val, ctxt_sys_reg(&vcpu->arch.ctxt, TCR_EL1),
+> +				   &addr, &size)) {
+> +			if (op =3D=3D PVM_TLBI_RANGE_ASID)
+> +				kvm_pvm_unmap_shadow_range_asid(vcpu->kvm, addr, size,
+> +								val >> 48);
+> +			else
+> +				kvm_pvm_unmap_shadow_range(vcpu->kvm, addr, size);
+> +			break;
 > +		}
-> +	}
-> +	arch->invalidate_seq++;
-> +	arch->invalidating--;
-> +}
-> +
-> +static bool pvm_asid_matches(struct kvm_pvm_mmu *mmu, u16 asid)
-> +{
-> +	return mmu->asid =3D=3D ((mmu->tcr & TCR_ASID16) ? asid : asid & 0xff);
-> +}
-
-[Severity: Low]
-This question rests on an ARM64 architectural detail that could not be
-confirmed from the kernel source: when an issuing PE has TCR_EL1.AS =3D=3D 0
-and executes TLBI VAE1/VALE1 (or their IS variants) with non-zero bits
-in Xt[63:56], does the architecture require ignoring Xt[63:56] and
-matching the zero-extended 8-bit ASID (0x00XX) against TLB entries tagged
-with 0x00XX that were created under TCR_EL1.AS =3D=3D 1?
-
-If the answer is yes, kvm_pvm_emulate_tlbi() passes the unmasked
-val >> 48 without checking the issuing vCPU's TCR_EL1.AS, and
-pvm_asid_matches() masks only by the target root's TCR_ASID16, so a
-cached 16-bit ASID root with mmu->asid =3D=3D 0x00XX will not match and its
-non-global shadow leaves will survive the TLBI.
-
-> +
-> +static void pvm_unmap_selected(struct kvm_pvm_mmu *mmu, u64 addr, u64 si=
-ze,
-> +			       enum kvm_pgtable_prot keep)
-> +{
-> +	u64 limit;
-> +	int ret;
-> +
-> +	if (!mmu->mmu.pgt)
-> +		return;
-> +	limit =3D BIT_ULL(mmu->mmu.pgt->ia_bits);
-> +	if (mmu->tlbi_broad) {
-> +		addr =3D mmu->kern_pgd ? PVM_SHADOW_S1_KERNEL_BASE : 0;
-> +		size =3D mmu->kern_pgd ? BIT_ULL(PVM_GKERNEL_VA_BITS) : limit;
-> +	}
-> +	if (addr >=3D limit)
-> +		return;
-> +	size =3D min(size, limit - addr);
-> +	ret =3D kvm_pvm_unmap_shadow_selected(mmu->mmu.pgt, addr, size, keep);
-> +	if (ret)
-> +		pvm_unmap_mmu(mmu, false);
-> +}
+> +		fallthrough;
 
 [Severity: High]
-Can a guest trigger host soft lockups or RCU stalls by repeatedly
-executing single-address TLBIs once user roots have tlbi_broad set?
+Can a single guest range TLBI spanning up to 8 GiB hold
+write_lock(&vcpu->kvm->mmu_lock) without preemption long enough to stall
+sibling vCPUs or trigger host soft lockups?
 
-For a user VA TLBI VAE1/VALE1, kvm_pvm_unmap_shadow_va() holds
-write_lock(&kvm->mmu_lock) across all user roots, and pvm_unmap_selected()
-widens every non-matching tlbi_broad root to [0, BIT_ULL(ia_bits)) in a
-single unchunked kvm_pvm_unmap_shadow_selected() walk.  Because
-stage2_unmap_selected_walker() keeps all 4 KiB PVM_NONGLOBAL leaves,
-those peer roots stay populated, so a guest looping on TLBI VAE1 with a
-non-matching ASID repeatedly re-walks every resident leaf in every peer
-root under exclusive mmu_lock with zero re-fault cost.
+An EL1 guest can choose num and scale in pvm_tlbi_range() to request up to
+8 GiB (2,097,152 4 KiB pages).  Both kvm_pvm_unmap_shadow_range_asid() and
+kvm_pvm_unmap_shadow_range() walk every user or kernel shadow MMU with
+may_block =3D false, executing per-4 KiB-leaf broadcast TLBIs and dcache
+cleans without releasing mmu_lock.
 
-In addition, kvm_pvm_unmap_shadow_range() calls pvm_unmap_mmu(mmu, false)
-on each tlbi_broad root, dropping the may_block =3D true yielding that
-kvm_pvm_unmap_shadows() previously provided for full-root unmaps under
-write_lock(&kvm->mmu_lock).
+Even after commit "KVM: arm64: pvm: Batch targeted invalidation of kernel
+shadow ranges", user ranges, tlbi_broad full-root unmaps, and the
+continuous non-preemptible mmu_lock hold remain.  Capping the targeted
+range size to fall back to kvm_pvm_unmap_shadows(vcpu->kvm, true) would
+bound the lock hold time.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223032939.2588=
--1-jiangkunkun@huawei.com?part=3D80
+-1-jiangkunkun@huawei.com?part=3D84
