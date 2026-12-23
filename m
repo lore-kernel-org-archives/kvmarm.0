@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798015617;
-	b=N5WWkbZSJpcAtNpWjkBWOk9S7Bzlo8UvWA2NQ+/NpnLTMkrBjuN8/c7H5P+eJ+cuX9R/
-	 s2fUKZ3tIZ3qvgK0Nw31A3tu9Yo6YtC9Fk3JWGrK1D9Exkr+UMRY5wAB0bFi4r1Ra4R2d
-	 Sd1mm5g7pzXfUQ2tICQF7Y9Y7PXL/Sm1RZBWiIS1Ehebk3G5rnGKwWrT3YiXOc79QL5+C
-	 VpThe0LclfwhbEfOILilZcR+B7mOZAU7pGRZVcoh4WAhzb+E5mlxQazNYBzcZrVIWLZ8n
-	 rPmoPWD/HNsDagLFSIewbC2TKrwhn1MjHEnq9qzLnZ+sDOKTXVMNF8F/MEiHYYOY/Og==
+	t=1798020970;
+	b=S/BJ5QqX0WVi9P9gaoMTh1nEQDHdSOMUPumbSR1mgErlHKpjjqXqbOCxczAvLLihjE/t
+	 QAXR0rHtjeEPGJ40NhL878jsMlT2JeYVROiUUvElnSY9dyNBrYjM4CMAV8nyf8Wz1a9Dh
+	 388y2wHzV1Wx7eBIpVKXihBtVq6qpBL0sPl/Ne8xNnacTNdYCT68lKwrSsBiOOAYCOCkT
+	 ICkD9hl+Yl/PeGyGvIYD9ZgJ7nG1My9QDPMhXsH2RlaN7muUcOI+DjPJrFe2U7KmxwhL3
+	 14uuG8Iyz6U9gdM09UhQN0aiGlQhjSiuoDt3KKzb4j/3o1ruzDxbpKmjGNIkb7zDluQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798015617;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798020970;
 	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
 	 References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=6fYCuELcnK1+6GIwXnL8M/b6XE77oe9ZR/lWKTG26ww=;
-	b=x8uvu+UZApWSCHqmcVYbpINvy722qKxx2EOpq9ARmkIkqK7jDwI1FNsKotsWAG7q7O6S
-	 dej7zq2/O9+P/DZR8WcbRgdqFcK6v3NeUoGgfCzcU1OXpDps+pqgmNyhBpkqIhxAqwAkw
-	 cvtnYNTaK50HZ7qQ7m0qQ4UN9Cfj5bpP0q14JYHyjHLDSJSAfeXh2seG7py/WrkRZRR3v
-	 R5jS+Glw6thQhjdUILvc+u8Ej7UJ1BzVS9sSD34DEE1oh5L7UjHC5JfJ06wSYsXVRWJVY
-	 FyouvVTf3rLyYlkUJR1ZvWXREZG7yRa2WTc/MX2r0wcVmKmziQyhOa8gwMGMoP53+5A==
+	bh=0XsB/UPfXH7cH0QCxqYAI5X0XJox5pQ/lBasemNDqas=;
+	b=PVoZnY6RjPCCngpRMHmvI4YKgR1HFduGCUpZCWkLwOjkCCMZ3Too3r+ORmSXgOYwZwfu
+	 1BCFnP3wp3SiaELm6MaTuqnpmE7kAzI5EIBhECPyjYk1rCbmR6OqqIyWuZW90o4zzXcO+
+	 JoNlYGHJwf6zsFwV6VTS3HS1b4SyhUedTo7Eaoj5K+wYjQ96bfJDVHeX1kgNRRVvX41IX
+	 zCskUOuyJmc7NsuJRJSoD79XfviSAz4rkmev/eDk1j5JDYy1JpYQuZwsy4xoIGlIVV7cZ
+	 nNQ75r2zhxY94h7T39GIQ1xj2t2glx+3/NFLnHdJG1nVDYxoLquLVuMv5nmMxTUrChw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F1F2Xm2b;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lOCA77Vs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDB99606A31A;
-	Wed, 23 Dec 2026 08:46:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3755606A31A;
+	Wed, 23 Dec 2026 10:16:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F1F2Xm2b
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A32821F000D9;
-	Wed, 23 Dec 2026 08:46:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lOCA77Vs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 179DF1F000D9;
+	Wed, 23 Dec 2026 10:15:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798015617;
-	bh=6fYCuELcnK1+6GIwXnL8M/b6XE77oe9ZR/lWKTG26ww=;
+	s=k20260515; t=1798020969;
+	bh=0XsB/UPfXH7cH0QCxqYAI5X0XJox5pQ/lBasemNDqas=;
 	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=F1F2Xm2bZR6bkI7U7iYFlW2rC72W8NDGmto4i4Hy0zKnQjr0jYvYAfjxeBEasRB5z
-	 YEAbQhYBwUyS0proFB7fog9vKBDElxfG7yoO8EcniNNyyRNnebQ4XDRwqBQK11uram
-	 zvb3f9W+T2xuv2CZIduusho+ux+RfJxPjyz+3mhpCGG9j37HR5uJbMvbojbqeOQLs8
-	 LTj1cUMaVHYGwkdPhrwyagx6g+NvGcGCfF6f6eUAhMcfJ91sUU0JBwnewiP8OQM/4f
-	 MGMgjVnbhn9FxvXz+5/zbAAAHKIGVWsBcDLlA7jvsocKll9Nmd2N8U4Oe5Hyw4/kYI
-	 DQhI9XXqUaeeg==
+	b=lOCA77Vs8CsNZx9ZHq1JD82rUKiEf5cnPZOuWe9w1etVDVWA6MReGtcWBtYUve5Wd
+	 RnwEa8DByt4znQk2Yg3siW/nOdAwv6FNYwBQ2mjAXxYlOZubS6yxCykGJuwRD0nTcV
+	 sBMWShV8R/OpJ7LWn7GbimzNzUzM+W7Smk0xS0FGd4RR5D9H+GuWFXzV2wZAH/X5UA
+	 7G/ZhvHDUi0DwFStakJKFKh/He1T7HFnbXZ/cL6fgK2m9CDe8IAQU6FvVZelOsjYQz
+	 DjP6QQsG2YQLTcYGApMOrDGYlP6MxKw9HTujLAU2LwXmIcxddOEueiV1lWcK4aeL5l
+	 r0eThy9KjkeFQ==
 X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
 From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
 To: sashiko-reviews@lists.linux.dev
@@ -77,13 +77,14 @@ Cc: Andrew Morton <akpm@linux-foundation.org>,
 	dri-devel@lists.freedesktop.org, linux-mm@kvack.org,
 	kvmarm@lists.linux.dev, Oliver Upton <oupton@kernel.org>,
 	media-ci@linuxtv.org
-Subject: Re: [PATCH v12 02/37] mm: Add an allocator for CoCo shared memory
-In-Reply-To: <sashiko-outbox-274528@kernel.org>
+Subject: Re: [PATCH v12 14/37] drivers: hv: Allocate shared VMBus chunks
+ with alloc_cc_shared_node
+In-Reply-To: <sashiko-outbox-274540@kernel.org>
 References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
- <20261216053807.127524-3-aneesh.kumar@kernel.org>
- <sashiko-outbox-274528@kernel.org>
-Date: Wed, 23 Dec 2026 14:16:43 +0530
-Message-ID: <yq5a5wwkl6z0.fsf@kernel.org>
+ <20261216053807.127524-15-aneesh.kumar@kernel.org>
+ <sashiko-outbox-274540@kernel.org>
+Date: Wed, 23 Dec 2026 15:45:55 +0530
+Message-ID: <yq5a33rol2uc.fsf@kernel.org>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -97,79 +98,69 @@ Content-Type: text/plain
 
 sashiko-bot@kernel.org writes:
 
- [ ... 41 lines skipped ... ] 
+ [ ... 80 lines skipped ... ] 
 
->> +int cc_make_shared(void *addr, size_t size)
->> +{
->> +	int ret = cc_validate_transition(addr, size);
->> +
->> +	if (ret)
->> +		return ret;
->> +
->> +	return set_memory_decrypted((unsigned long)addr, size >> PAGE_SHIFT);
->> +}
+>
+>> +		page = virt_to_page(chunk);
+>>  		chunks[chunk_cnt++] = page;
+>>  
+>>  		for (i = 0; i < (1U << order); i++)
 >
 > [Severity: Medium]
-> Does passing a KASAN-tagged addr to set_memory_decrypted() and
-> set_memory_encrypted() fail and leak memory on arm64 CCA Realm guests?
+> Does vmbus_alloc_buffer() handle cc_shared_granule_size() larger than
+> PAGE_SIZE properly?
 >
-> Under CONFIG_KASAN_SW_TAGS or CONFIG_KASAN_HW_TAGS, page_address(page)
-> returns a linear-map pointer with a non-0xff top-byte tag.  On arm64,
-> cc_validate_transition() succeeds because virt_addr_valid() and
-> virt_to_page() strip the tag, but __set_memory_enc_dec() checks
-> __is_lm_address(addr) without stripping it and returns -EINVAL.
-> alloc_cc_shared_node() and free_cc_shared() then permanently leak the
-> compound allocation.
+> alloc_cc_shared_node() rounds len up to cc_shared_granule_size(), so its
+> minimum order is granule_order = get_order(cc_shared_granule_size()).  If
+> fragmentation drops order to 0, __GFP_NORETRY | __GFP_NOWARN is cleared on
+> a multi-page granule and order stays latched at 0 for all remaining pages.
 >
-> Under CONFIG_KASAN_HW_TAGS, hardware MTE tags written during alloc_pages()
-> are also not preserved across a destructive private-to-shared transition,
-> risking tag check faults on subsequent accesses.  Passing
-> (unsigned long)kasan_reset_tag(addr) in cc_make_shared() and
-> cc_make_private(), and accounting for MTE tags under CONFIG_KASAN_HW_TAGS,
-> would avoid both issues.
+> Each remaining page then allocates, zeroes, and transitions a full granule
+> just to map one page (16x memory and transition amplification on a 64 KiB
+> granule for a netvsc receive buffer), and the inflated chunk_cnt multiplies
+> free_cc_shared() transitions on teardown as well.
+>
+> Even without fragmentation, non-granule-aligned tails like the 255-page
+> netvsc transmit buffer split across every set bit in remaining and allocate
+> a separate granule for each piece.  During fallback, decrementing order from
+> granule_order - 1 to 1 also repeats the same rounded-up allocation.
+>
+> Flooring the minimum order at granule_order (dropping __GFP_NORETRY |
+> __GFP_NOWARN there) and consuming min(remaining,
+> cc_shared_alloc_size(chunk) >> PAGE_SHIFT) pages per chunk would fix this.
 >
 
-TF-RMM currently hides MTE from Realm guests, so hardware-tag KASAN is
-not enabled in that configuration. However, I have not found a statement
-in the RMM specification that rules out MTE support for Realm guests.
+How about the change below? It uses the actual allocation size without
+requiring VMBus to know the CoCo sharing granule. The allocator sets
+__GFP_COMP internally, so page_size() reports the full chunk capacity.
 
-For an implementation that supports MTE, would we need to restore
-allocation tags after a private/shared transition?
+I have also updated alloc_cc_shared_node() to return ERR_PTR(ret) on
+transition failure, while retaining NULL for allocation failure. The
+loop now aborts on IS_ERR(chunk) instead of falling back to a smaller
+order after a transition failure.
 
-@@ -284,6 +285,9 @@ int __set_memory_enc_dec(unsigned long addr, int numpages, bool encrypt)
- 	if (!is_realm_world())
- 		return 0;
+
+modified    drivers/hv/channel.c
+@@ -696,6 +696,7 @@ void *vmbus_alloc_buffer(struct vmbus_channel *channel,
+ 		goto err;
  
-+	/* Callers may supply a KASAN-tagged linear-map address. */
-+	addr = (unsigned long)kasan_reset_tag((void *)addr);
-+
- 	if (!__is_lm_address(addr))
- 		return -EINVAL;
+ 	while (remaining) {
++		unsigned long nr_chunk_pages;
+ 		struct page *page;
+ 		void *chunk;
+ 		gfp_t gfp;
+@@ -725,10 +726,11 @@ void *vmbus_alloc_buffer(struct vmbus_channel *channel,
+ 		page = virt_to_page(chunk);
+ 		chunks[chunk_cnt++] = page;
  
-@@ -314,9 +318,22 @@ int __set_memory_enc_dec(unsigned long addr, int numpages, bool encrypt)
- 	if (ret)
- 		return ret;
+-		for (i = 0; i < (1U << order); i++)
++		nr_chunk_pages = min(remaining, page_size(page) >> PAGE_SHIFT);
++		for (i = 0; i < nr_chunk_pages; i++)
+ 			pages[page_idx++] = page + i;
  
--	return __change_memory_common(addr, PAGE_SIZE * numpages,
--				      __pgprot(PTE_PRESENT_VALID_KERNEL),
--				      __pgprot(PTE_PRESENT_INVALID));
-+	ret = __change_memory_common(addr, PAGE_SIZE * numpages,
-+				     __pgprot(PTE_PRESENT_VALID_KERNEL),
-+				     __pgprot(PTE_PRESENT_INVALID));
-+	if (ret)
-+		return ret;
-+
-+	/* The transition may have destroyed the allocation tags. */
-+	if (kasan_hw_tags_enabled()) {
-+		struct page *page = virt_to_page((void *)addr);
-+		int i;
-+
-+		for (i = 0; i < numpages; i++)
-+			kasan_unpoison_range(page_address(page + i), PAGE_SIZE);
-+	}
-+
-+	return 0;
- }
+-		remaining -= 1U << order;
++		remaining -= nr_chunk_pages;
+ 	}
  
- #ifdef CONFIG_DEBUG_PAGEALLOC
+ 	addr = vmap(pages, nr_pages, VM_MAP, pgprot_decrypted(PAGE_KERNEL));
 
