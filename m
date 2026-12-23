@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798000013;
-	b=u9ztdbpNhu0eWqJ0b1y/YWNjRkHlUrmLODvP8wwi9IdDwI03mrPDLhIM9dA4YE4S66E9
-	 /sTe1s8b7HanCw26n5UDTC6wthuIPuO6q8tUeq6kT6EV3Ers/nP8/OfUvkrWd1zMBWX54
-	 l3vO4APNECBO1Nu2Rim/O6+hHjF9+oQ0nTQdo8ahQAdmSv1/4RiVzs0vL4lA6x8+FdjvA
-	 pQOGHUoVSxCmvYmn3V1JxeIUfiE7rlM6OCFANJCq4Pg6FeoCitoQ3UMqCWCV0eInFm27D
-	 AN2vlse6oSbMbpAT/PHyHS2mLt09VnXQsbfwLXPoEUp70LrCP8RVXyAfturN3OFxVjw==
+	t=1798000024;
+	b=Z5yQGyKWiw1W58bEZWnh+U1F4HGEnPAYHVf+Kn6oX4GJ1mJoXkfFmQ3NlZrzxQ5opPVt
+	 hIkE1byQamjQM4b6/KAC/FgAocbIPO2eOl0CPcgNMZAFNQB8TdC862Dzbn2Ta4Ap74BGV
+	 gS/RmVzykzICkBfcXqyjLohTfAnifsMY0sGZjlK+MlvizTV3YdDu0xTtpnjlcEqRca0Zy
+	 5hjmoQ1S/L1aZ1cexC9F7gxl602ROXI5+N9Z+JmGgy4LU/UlgGI7DrWD3ip5PWuTQGOW/
+	 678GBH3vN4FlxVPvrHRFS4EOzAi8RyPP7yhxaYdeW8gbsNkgTTT+MICgbs6K7sbhSGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798000013;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798000024;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=5BHTu07JkYwpLurBuXB0174SAywlZMtSLaH52phvTpk=;
-	b=bk8sxWptGnfrS3cxcV/RAH6/Vd3VGrEs33Csj2qcIzrmzBfxUIQtCvLixkwmvCgtQ6ee
-	 K+6zIQYtQA9mEyFwwqj/cNb9AT9IKy2m1Bhk1hiE31gNbcyqHuZfRgSv/p85u4WM4dno0
-	 m1fiNtr5pGvGNk1i8kaspRIx2qyCZ6xHmY36BgoEfwP/u6RwAiIgOc6S93KZHtYmmxJsC
-	 xAnMCdEJzVUf4+h96Icl5FLXIyf1KZOkdxMzDWYvFN0jfbMsTJ0KigHCyy1xAbSyJ8Isr
-	 DbSZKh8AIu2tWudA1RizUxEDh2yhmF6YsuycZ6Ws7O8V/dtZXsmDTD0z1w6h0unYwkw==
+	bh=9ryrXCyxHLOisTsbTTOG2EmbqeimCEuqId94XimNlF0=;
+	b=qo4WaG5znfIxIWuqZDbr84zseZoGnZPBvI2KQj01fjGbiOiHwCiBdGq37evLoCkbZkzy
+	 l8bQlX1Ii76TObEHPqjMRgNj3bKxrMdigjLrQIrZ+3oW1ftaGvExOtcwmqr/MR1mfjhgj
+	 RNssza3ASgx9V1evOBwQWAWTWWcEmLzVmxsrCaLfgLdzJp/Ozg2K6JedPgYsP9B5QyGfC
+	 tn1YniD/UpZEm/KjJIH3117lmBEBf/FWNEVBx6E0qYUJ8SsNN1pP7PNiZONO0TvUdtaTl
+	 O+K2Bt9LUc+kvMVQHlX3Qx2DiLeH6rZ/XHqfQETpcmvD0FYj1bvPtmg5ubm8YID2rxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hn5IxuKf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Puw3Eg1g;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8AF6606A31A;
-	Wed, 23 Dec 2026 04:26:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3070D606A31A;
+	Wed, 23 Dec 2026 04:27:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hn5IxuKf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B8D61F000D9;
-	Wed, 23 Dec 2026 04:26:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Puw3Eg1g
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D0A171F000D9;
+	Wed, 23 Dec 2026 04:27:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798000013;
-	bh=5BHTu07JkYwpLurBuXB0174SAywlZMtSLaH52phvTpk=;
+	s=k20260515; t=1798000024;
+	bh=9ryrXCyxHLOisTsbTTOG2EmbqeimCEuqId94XimNlF0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hn5IxuKfQ/dIfqax2++hk2tCXJEL4JmSFSHhOKM//1aBbeiH8aEc6XAz1EdL8l4bu
-	 7gfYKVQ/Dk1/TeOWuctkYVsCMGT4L3fbRezF1+srDvXivlIudI1TUQ6Fy9hU9tFHww
-	 bmsdPT44lPAiNobZ09pghZmC/BSG2aiC5ls3724y/B3+lhg9cBuR8qvPEMo4UgTdTj
-	 zuVL6kYCfKDC5wIUGtfIlaGK271SKv25p5zkuzqYsdNaYy+6Lg5TZqKFwaUte/alZT
-	 +chPmOkbs0aGb76DYrx7Yp2uEyXgv8C5N3/VZl/6/ZvzD751TSq2xUwhLcjyXnWJmD
-	 WuE/tr5KUEAEg==
-Message-ID: <sashiko-outbox-285485@kernel.org>
+	b=Puw3Eg1gVkCoubhr/Xt+vpI32FAQA3d9yBERwV56JrY7mkvxhoW+F/ituNXYb4n9R
+	 GaoXW85oHz08l/UUUUeB1vUc8TAMj1TldcAcWuEf8dUlQnjF80zfDhETSLJDzxYNf0
+	 7dBwYPwAeu58s73NjzBan/w6bLpiefGDbbgMmfq9rtoOFtSMKkzDLcWYEHsHtoGg4o
+	 COpWSYf9S0BnJ8slxM3MlHMNtWASg7HYvI6SeJ4dob3i96av5OJBepjpuAmhgOEJ/k
+	 ZaZcvaMDAvsLa1BiygaetlkqPUUU5iGncGV6lzVGZimZ1+GmN3P6HePtBG11tfLQ8T
+	 aJeu23rLLdKhw==
+Message-ID: <sashiko-outbox-285486@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 34/86] KVM: arm64: pvm: Emulate the GICv3 CPU
- interface
+Subject: Re: [RFC PATCH 45/86] KVM: arm64: pvm: Encode shadow permissions in
+ stage-1 descriptors
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Kunkun Jiang" <jiangkunkun@huawei.com>
 Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, "Oliver Upton" <oupton@kernel.org>, "Marc
  Zyngier" <maz@kernel.org>
-In-Reply-To: <20261223032939.2588-35-jiangkunkun@huawei.com>
+In-Reply-To: <20261223032939.2588-46-jiangkunkun@huawei.com>
 References: <20261223032939.2588-1-jiangkunkun@huawei.com>
- <20261223032939.2588-35-jiangkunkun@huawei.com>
+ <20261223032939.2588-46-jiangkunkun@huawei.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvmarm@lists.linux.dev
@@ -62,287 +62,119 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 04:26:52 +0000
+Date: Wed, 23 Dec 2026 04:27:03 +0000
 
-Thank you for your contribution! Sashiko AI review found 6 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] KVM: arm64: pvm_vgic_write_eoir1() prunes AP list before ack
-  notification
-- [Medium] KVM: arm64: redundant AP-list lock and rescan in
-  pvm_vgic_write_eoir1()
-- [Medium] KVM: arm64: unbounded IRQ-off retry loop in pvm_requeue_spi()
-- [Low] KVM: arm64: TOCTOU race between pvm_vgic_pick_irq() and
-  pvm_vgic_read_iar1()
-- [Low] KVM: arm64: data race on cpu_if->vgic_vmcr in
-  vgic_v3_{set,get}_vmcr()
-- [Low] KVM: arm64: pvm: verify BPR1 minimum and shift in
-  pvm_vgic_group_priority()
+- [High] KVM: arm64: pvm_s1_set_prot_attr() sets SH bits colliding with
+  LPA2 PA
+- [Medium] KVM: arm64: pvm_s1_set_prot_attr() leaves PXN clear on
+  executable leaves
+- [Medium] KVM: arm64: pvm_s1_set_prot_attr() omits AF on MMU-off shadow
+  leaves
 --
 
-commit 99c969506dfac30876c856090529224bee11e2b3
-Author: Qinxiong Yang <yangqinxiong@huawei.com>
+commit 327240d113819c842ed01ed05f81deac7d37c977
+Author: Kunkun Jiang <jiangkunkun@huawei.com>
 
-KVM: arm64: pvm: Emulate the GICv3 CPU interface
+KVM: arm64: pvm: Encode shadow permissions in stage-1 descriptors
 
-This commit adds software emulation of the Group 1 GICv3 CPU interface
-system registers for PVM guests, selecting and acknowledging interrupts
-directly from the VGIC AP list.  It also updates GICD_IROUTER handling,
-VMCR sanitisation, and VGIC target oracle behaviour for PVM mode.
+This commit adds stage-1 attribute encoding for PVM shadow page-table leaves
+and updates executable-mapping checks and permission relaxation to use
+stage-1 descriptor bits in PVM mode.
 
-> diff --git a/arch/arm64/kvm/pvm/vgic.c b/arch/arm64/kvm/pvm/vgic.c
-> new file mode 100644
-> index 0000000000000..7a2e8930c9931
-> --- /dev/null
-> +++ b/arch/arm64/kvm/pvm/vgic.c
-> @@ -0,0 +1,351 @@
+> diff --git a/arch/arm64/kvm/hyp/pgtable.c b/arch/arm64/kvm/hyp/pgtable.c
+> index 642735ad00c0a..70a4cea5b9add 100644
+> --- a/arch/arm64/kvm/hyp/pgtable.c
+> +++ b/arch/arm64/kvm/hyp/pgtable.c
 
 [ ... ]
 
-> +static u8 pvm_vgic_group_priority(u8 priority, const struct vgic_vmcr *v=
-mcr)
+> @@ -747,6 +749,65 @@ static int stage2_set_prot_attr(struct kvm_pgtable *=
+pgt, enum kvm_pgtable_prot p
+>  	return 0;
+>  }
+> =20
+> +static int pvm_s1_set_prot_attr(enum kvm_pgtable_prot prot,
+> +				kvm_pte_t *ptep)
 > +{
-> +	return priority & (u8)(0xffU << vmcr->abpr);
-> +}
-
-[Severity: Low]
-This question rests on an ARM GICv3 architecture detail that could not be
-confirmed from non-KVM kernel source: when GICD_CTLR.DS is 1 (as exposed by
-vgic_mmio_read_v3_misc()) and 5 priority bits are implemented
-(VGIC_PRI_BITS =3D=3D 5), does ICC_BPR1_EL1 require a minimum binary point =
-of
-7 - PRIbits (2) and a group-priority mask of 0xff << (bpr1 + 1), rather
-than PVM_VGIC_BPR_MIN (3) and 0xff << vmcr->abpr?
-
-If the answer is yes, pvm_vgic_sanitise_vmcr() clamps guest and userspace
-writes to ICC_BPR1_EL1 below 3 up to 3 instead of 2, and
-pvm_vgic_group_priority() shifts one bit too few.  For vmcr->abpr =3D=3D 7,
-(u8)(0xffU << 7) evaluates to 0x80 instead of 0x00, leaving bit 7 as a
-group-priority bit so an interrupt with priority below 0x80 can still
-preempt an active interrupt with priority 0x80 or higher when preemption
-should be disabled.
 
 [ ... ]
 
-> +static u32 pvm_vgic_read_iar1(struct kvm_vcpu *vcpu)
-> +{
-> +	struct vgic_cpu *vgic_cpu =3D &vcpu->arch.vgic_cpu;
-> +	struct vgic_irq *irq;
-> +	struct vgic_vmcr vmcr;
-> +	unsigned long flags;
-> +	u32 intid =3D ICC_IAR1_EL1_SPURIOUS;
-> +
-> +	vgic_v3_get_vmcr(vcpu, &vmcr);
-> +	raw_spin_lock_irqsave(&vgic_cpu->ap_list_lock, flags);
-> +
+> +	attr =3D FIELD_PREP(KVM_PTE_LEAF_ATTR_LO_S1_ATTRIDX, mtype);
+> +	attr |=3D FIELD_PREP(KVM_PTE_LEAF_ATTR_LO_S1_AP, ap);
+> +	attr |=3D FIELD_PREP(KVM_PTE_LEAF_ATTR_LO_S1_SH,
+> +			   KVM_PTE_LEAF_ATTR_LO_S1_SH_IS);
+
+[Severity: High]
+Can setting KVM_PTE_LEAF_ATTR_LO_S1_SH unconditionally here corrupt the
+decoded physical address on hosts with ARM64_HAS_LPA2?
+
+KVM_PTE_LEAF_ATTR_LO_S1_SH and KVM_PTE_ADDR_51_50_LPA2 share bits [9:8].
+When kvm_lpa2_is_enabled() is true, kvm_pte_to_phys() decodes bits [9:8]
+as PA[51:50], so kvm_pte_follow() returns phys_to_virt(pa | (3ULL << 50))
+and stage2_map_walker_try_leaf() panics in mm_ops->icache_inval_pou().
+
+ARM64_HAS_LPA2 is enabled on 4K/VA48 hosts whenever ID_AA64MMFR0_EL1
+advertises 4K LPA2, even with CONFIG_ARM64_LPA2 disabled and TCR_EL1.DS
+clear.  In PVM mode, both SH handling and kvm_pte_to_phys()/kvm_phys_to_pte=
+()
+need to follow the host stage-1 format consistently.
+
 > +	/*
-> +	 * An injector can change pending state while we scan.  Revalidate the
-> +	 * selected interrupt under its lock before performing the acknowledge.
+> +	 * A leaf executable by either guest privilege stays executable
+> +	 * at EL0: the virtual EL1 consumes the UXN bit too.
 > +	 */
-> +	irq =3D pvm_vgic_pick_irq(vcpu, &vmcr,
-> +				pvm_vgic_running_priority(vcpu));
-> +	if (irq) {
-> +		raw_spin_lock(&irq->irq_lock);
-> +		if (!pvm_vgic_irq_deliverable(vcpu, irq, &vmcr,
-> +					      pvm_vgic_running_priority(vcpu)))
-> +			goto unlock_irq;
-
-[Severity: Low]
-Can pvm_vgic_read_iar1() return ICC_IAR1_EL1_SPURIOUS when another
-deliverable interrupt is pending on ap_list_head?
-
-pvm_vgic_pick_irq() releases irq->irq_lock before returning best, leaving a
-window where a writer holding only irq->irq_lock can change its state:
-
-CPU0                              CPU1
-pvm_vgic_read_iar1()
-  lock(ap_list_lock)
-  pvm_vgic_pick_irq()
-    lock(irq->irq_lock)
-    /* picks best */
-    unlock(irq->irq_lock)
-                                  vgic_mmio_write_cpending()
-                                    lock(irq->irq_lock)
-                                    irq->pending_latch =3D false
-                                    unlock(irq->irq_lock)
-  lock(irq->irq_lock)
-  !pvm_vgic_irq_deliverable()
-    goto unlock_irq               <-- returns SPURIOUS
-
-Similarly, if vgic_mmio_write_priority() raises irq->priority numerically
-above another pending IRQ in that window, pvm_vgic_read_iar1() acknowledges
-the lower-priority IRQ and records that priority in AP1R0.  Retrying the
-scan under ap_list_lock when revalidation fails or irq->priority increased
-avoids both outcomes.
-
-[ ... ]
-
-> +	list_for_each_entry(irq, &vgic_cpu->ap_list_head, ap_list) {
-> +		if (irq->intid !=3D intid)
-> +			continue;
-> +
-> +		raw_spin_lock(&irq->irq_lock);
-> +		if (!irq->active) {
-> +			raw_spin_unlock(&irq->irq_lock);
-> +			break;
-> +		}
-> +
-> +		/* Preserve software pending state set after the acknowledge. */
-> +		irq->active =3D false;
-> +
-> +		/* No LR.HW is available to deactivate the physical interrupt. */
-> +		if (irq->hw && !vgic_irq_needs_resampling(irq))
-> +			vgic_irq_set_phys_active(irq, false);
-> +
-> +		vgic_irq_handle_resampling(irq, true, irq_is_pending(irq));
-> +		notify =3D irq->config =3D=3D VGIC_CONFIG_LEVEL &&
-> +			 vgic_valid_spi(vcpu->kvm, intid);
-> +
-> +		/* A masked pending IRQ can lose its current owner too. */
-> +		prune =3D vgic_target_oracle(irq) !=3D vcpu;
-> +		raw_spin_unlock(&irq->irq_lock);
-> +		break;
+> +	if (!(prot & KVM_PGTABLE_PROT_X)) {
+> +		attr |=3D KVM_PTE_LEAF_ATTR_HI_S1_PXN;
+> +		attr |=3D KVM_PTE_LEAF_ATTR_HI_S1_UXN;
 > +	}
-> +unlock:
-> +	raw_spin_unlock_irqrestore(&vgic_cpu->ap_list_lock, flags);
-> +
-> +	if (prune)
-> +		kvm_vgic_process_async_update(vcpu);
-> +
-> +	if (notify)
-> +		kvm_notify_acked_irq(vcpu->kvm, 0, intid - VGIC_NR_PRIVATE_IRQS);
-> +}
 
 [Severity: Medium]
-Does calling kvm_vgic_process_async_update() before kvm_notify_acked_irq()
-migrate or leave behind stale level-triggered SPIs backed by an irqfd
-resampler?
+Should KVM_PTE_LEAF_ATTR_HI_S1_PXN be set unconditionally on PVM shadow
+leaves?
 
-For a resampled level-triggered SPI, irq->line_level stays true until
-kvm_notify_acked_irq() -> irqfd_resampler_ack() lowers it.  If GICD_IROUTER
-retargeted the SPI to another vCPU while it was active, vgic_target_oracle()
-observes the stale line_level and vgic_prune_ap_list() migrates and kicks
-the new target vCPU before irqfd_resampler_ack() clears line_level,
-allowing a spurious acknowledgement.  When the target did not change, prune
-evaluates to false and the completed SPI remains stranded on ap_list_head
-after kvm_notify_acked_irq() clears line_level.
+Both guest modes run at physical EL0, while the shadow tables remain live
+in TTBR0_EL1 and TTBR1_EL1 during physical EL1 entry and exit.  For
+read-only (AP_EL0_RO) and execute-only (AP_EL0_NONE) mappings, leaving PXN
+clear makes guest-controlled pages executable at physical EL1.
 
-Calling kvm_notify_acked_irq() before pruning and running
-kvm_vgic_process_async_update(vcpu) when prune || notify matches
-kvm_vgic_sync_hwstate().
+The same issue appears in kvm_pgtable_stage2_relax_perms(), which clears
+KVM_PTE_LEAF_ATTR_HI_S1_PXN alongside KVM_PTE_LEAF_ATTR_HI_S1_UXN.  Setting
+PXN unconditionally here and clearing only UXN during relaxation would
+preserve host EL1 PXN isolation.
 
-[Severity: Medium]
-Can pvm_vgic_write_eoir1() avoid the linear AP-list lookup and second full
-AP-list scan on every completed non-LPI EOI?
-
-For non-LPIs (intid <=3D VGIC_MAX_SPI), this function scans ap_list_head
-linearly instead of using vgic_get_vcpu_irq(vcpu, intid), and in the common
-case where vgic_target_oracle(irq) is NULL after clearing irq->active, it
-drops both locks and calls kvm_vgic_process_async_update(vcpu) ->
-vgic_prune_ap_list(), which disables IRQs, reacquires ap_list_lock, and
-locks every entry on ap_list_head.  This adds interrupt latency and
-ap_list_lock contention on every SGI, timer PPI, and edge SPI EOI trap.
-
-Since LPIs are already excluded above, unlinking irq directly under the
-held ap_list_lock and irq->irq_lock when vgic_target_oracle(irq) =3D=3D NULL
-would reserve kvm_vgic_process_async_update() for cross-vCPU migration and
-post-notify resampling.
-
-> diff --git a/arch/arm64/kvm/vgic/vgic-mmio-v3.c b/arch/arm64/kvm/vgic/vgi=
-c-mmio-v3.c
-> index f9ff553bbbf16..4eef09936f8ac 100644
-> --- a/arch/arm64/kvm/vgic/vgic-mmio-v3.c
-> +++ b/arch/arm64/kvm/vgic/vgic-mmio-v3.c
-
-[ ... ]
-
-> @@ -232,6 +233,35 @@ static unsigned long vgic_mmio_read_irouter(struct k=
-vm_vcpu *vcpu,
->  	return ret;
->  }
-> =20
-> +/*
-> + * An SPI can already be queued on a vCPU that will not run again.
-> + * Update its AP list here so the new target can acknowledge it.
-> + */
-> +static void pvm_requeue_spi(struct kvm *kvm, struct vgic_irq *irq,
-> +			   unsigned long flags) __releases(&irq->irq_lock)
-> +{
-> +	while (irq->vcpu) {
-> +		struct kvm_vcpu *owner =3D irq->vcpu;
-> +
-> +		if (owner =3D=3D vgic_target_oracle(irq)) {
-> +			raw_spin_unlock_irqrestore(&irq->irq_lock, flags);
-> +			return;
-> +		}
-> +
-> +		/* Take the AP list lock first, then recheck ownership and routing. */
-> +		raw_spin_unlock(&irq->irq_lock);
-> +		raw_spin_lock(&owner->arch.vgic_cpu.ap_list_lock);
-> +		raw_spin_lock(&irq->irq_lock);
-> +		if (irq->vcpu =3D=3D owner && owner !=3D vgic_target_oracle(irq)) {
-> +			list_del(&irq->ap_list);
-> +			irq->vcpu =3D NULL;
-> +		}
-> +		raw_spin_unlock(&owner->arch.vgic_cpu.ap_list_lock);
-> +	}
-> +
-> +	vgic_queue_irq_unlock(kvm, irq, flags);
-> +}
+> +	if (prot & KVM_PGTABLE_PROT_AF)
+> +		attr |=3D KVM_PTE_LEAF_ATTR_LO_S1_AF;
 
 [Severity: Medium]
-Can a multi-vCPU guest keep host local IRQs disabled indefinitely in this
-retry loop?
+Does making KVM_PTE_LEAF_ATTR_LO_S1_AF opt-in leave MMU-off shadow leaves
+installed with AF=3D0?
 
-vgic_mmio_write_irouter() enters pvm_requeue_spi() with local IRQs disabled
-and irq->irq_lock held, and each retry drops irq->irq_lock with
-raw_spin_unlock() rather than raw_spin_unlock_irqrestore().  If other guest
-vCPUs repeatedly write GICD_IROUTER for the same pending SPI so irq->vcpu
-changes before owner->arch.vgic_cpu.ap_list_lock is acquired, the while
-(irq->vcpu) loop keeps spinning without ever re-enabling host interrupts,
-risking a hardlockup.
+In commit "KVM: arm64: pvm: Install shadow mappings on guest faults",
+pvm_vm_mem_abort() skips adjust_shadow_s1_prots() when the guest MMU is
+off, calling kvm_pgtable_stage2_map() without KVM_PGTABLE_PROT_AF.  Without
+hardware AF updates, each 4 KiB fault then takes an extra AF VM exit.
 
-Using raw_spin_unlock_irqrestore() and raw_spin_lock_irqsave() around the
-lock-order retry, as vgic_queue_irq_unlock() does, allows host interrupts
-to be serviced between attempts.
+On all hosts, a concurrent shared-walk fault on the same page also races
+once AF becomes 1, because stage2_pte_needs_update() does not mask BIT(10):
 
-> diff --git a/arch/arm64/kvm/vgic/vgic-v3.c b/arch/arm64/kvm/vgic/vgic-v3.c
-> index 7ce26e500299b..ed3430ba18fa8 100644
-> --- a/arch/arm64/kvm/vgic/vgic-v3.c
-> +++ b/arch/arm64/kvm/vgic/vgic-v3.c
+CPU0 (vCPU 0)                       CPU1 (vCPU 1)
+pvm_vm_mem_abort() (MMU off)        pvm_vm_mem_abort() (MMU off)
+  kvm_pgtable_stage2_map()            ...
+    installs leaf with AF=3D0
+  AF becomes 1 (HW or mkyoung)
+                                      kvm_pgtable_stage2_map(..., SHARED)
+                                        stage2_pte_needs_update() -> true
+                                        stage2_try_break_pte()  <-- BBM/TLBI
+                                        stage2_make_pte()       <-- AF=3D0
 
-[ ... ]
-
-> @@ -435,6 +445,8 @@ void vgic_v3_set_vmcr(struct kvm_vcpu *vcpu, struct v=
-gic_vmcr *vmcrp)
->  	vmcr |=3D FIELD_PREP(ICH_VMCR_EL2_VENG0, vmcrp->grpen0);
->  	vmcr |=3D FIELD_PREP(ICH_VMCR_EL2_VENG1, vmcrp->grpen1);
-> =20
-> +	if (is_pvm_mode())
-> +		vmcr =3D pvm_vgic_sanitise_vmcr(vmcr);
->  	cpu_if->vgic_vmcr =3D vmcr;
->  }
-> =20
-> @@ -445,6 +457,9 @@ void vgic_v3_get_vmcr(struct kvm_vcpu *vcpu, struct v=
-gic_vmcr *vmcrp)
->  	u32 vmcr;
-> =20
->  	vmcr =3D cpu_if->vgic_vmcr;
-> +	/* The zeroed reset state also has to expose the implemented BPR1. */
-> +	if (is_pvm_mode())
-> +		vmcr =3D pvm_vgic_sanitise_vmcr(vmcr);
-
-[Severity: Low]
-Does calling vgic_v3_set_vmcr() on live guest sysreg writes introduce a
-data race on cpu_if->vgic_vmcr?
-
-In PVM mode, kvm_pvm_vgic_cpuif_access() calls vgic_v3_set_vmcr() while
-holding only the running vcpu->mutex (for ICC_PMR_EL1, ICC_BPR1_EL1, and
-ICC_IGRPEN1_EL1), while another CPU can concurrently read cpu_if->vgic_vmcr
-through kvm_vgic_vcpu_pending_irq() (for example from vgic_kick_vcpus() or
-kvm_arch_dy_runnable()) without holding vcpu->mutex.  Annotating these
-accesses with WRITE_ONCE() and READ_ONCE(), matching dist->enabled in this
-patch, would prevent the unmarked data race and KCSAN warnings.
+Instead of returning -EAGAIN, CPU1 breaks the live entry, broadcasts TLBI,
+repeats cache maintenance, and rewrites the leaf with AF=3D0 (potentially
+downgrading permissions).  Setting KVM_PTE_LEAF_ATTR_LO_S1_AF unconditional=
+ly,
+like stage2_set_prot_attr(), would avoid both issues.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223032939.2588=
--1-jiangkunkun@huawei.com?part=3D34
+-1-jiangkunkun@huawei.com?part=3D45
