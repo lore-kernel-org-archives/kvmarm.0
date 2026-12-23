@@ -1,68 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798025897;
-	b=ihC6kn1gS5r/sDnAsUGgjmNGJUc/B9WdFEQdMds1dAKIy44AzTgdERrX/97aUKTLfoxc
-	 YJ9AQq/cA9c1G/EPgjOpoeLrEIk8aTQpcLgflSqX5fY9zprTfzdSBwJ0vSIrE+z7Ut7Gv
-	 RPvxol/fmZV2ZSGpR9JjgfpohUDpo9R4zyRK0wmZ8L3sGjpGxqTOXaHIWiKFl4WIRKwpW
-	 5lPmFPE290U3Hrf0kC3mv3AzMPLCDHeWxZltg6SDu+yyQkDZhPJEHZBB+wReZDchUUSvJ
-	 6wwovVTDieLlO78kFT1kkajYlS5a4UCBfoOCIseNY2ReKuKv7c1wzErZUL4XmGHJOHg==
+	t=1798027377;
+	b=NnJS2KIhGCKkeDYsaBMT55TfHa8sjRAbTg05UuNBL1nuNM9+q2QnGlg7IkBafUL/AtPR
+	 mKLVMxq2Bi8jfi8zzbPBqhGdK0bzCJyZdnr50Zq3zHf2KE5l2fPyzX/SAN+BH3i+pqS+W
+	 UX1/EWFGm/GKVBLP/V4cjJ0qmuw3c9I/qVOjawRZ8sE9dehp4LrBD9sBc256lKDjeR0zB
+	 69n2glL2K3hMg/MM8+D0W/kOd9jqbzNfmh74DusCuxjCozPiAul6/ImQ1f2RlvLHViztC
+	 qA2pnGzH2IAFWg7eDAVcM3hXzisO2Jm0E2AZx5+jjl7vXrwfYMB/EMz+q9lUDws1KKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798025897;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798027377;
 	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
 	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
 	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
 	 X-SA-Exim-Scanned;
-	bh=95yte2OVA5/twhaFA14zpqjGt6T/SF/cwpoxHzPETBg=;
-	b=p+h3sefrFSdEJd+/uFtbRPVfquRBwzq2mjnbaXnNz5Jtd/72tB0XTtPrwc/NaXnh4LkY
-	 qj+f2/1llXzbYcDFi7rS5z50/vbDmKZwM+luCmVxP3gZ9K5d38prqQ/EEmBZSLF8Jq/b9
-	 M4Vx/wFgqGR+vu3RsIuVzWf4iqFh5v4F2ALoxW+3SNLflJFdfSpYAXeYq/1yls82UrCO7
-	 K7V7zL4WMhWZSRAYm3T5xmIdC6E2oVgWe+TCOgzdEMX2LVDpBWNWC/8Rk7/v7hP46JKBp
-	 bBeh2wDcAc1JRi2/LZxtOoJ+ZX05wfESTNUwpHulVo5X949imQdAbyizH+asD9dJU9g==
+	bh=Uro2vGTCIc/mrt6TYag5txLk8luOUeuIqwJZVl89zxY=;
+	b=vrUECSh6K4gRa0KCkDiOWK3uroD8dQVm5Ir6KoLTEjkLhcQkenq6mV03dxJo71F8frmy
+	 Uog2nGaVYH3D14NuMdqSHE9CUQwSZGVs8UPifDDTispHY5FiiLWExt4V5eUJj1Gwa3CvJ
+	 avt9KnGV2OhTalGUpJpjSYvYKN0iPQN0kfXa8zygA+9sDgnA4amsKGcm60WBfa3djAALt
+	 2C6tn2k/MIrbeuhMEUQbfSm2aHXUx15or6eI2FNa3DYaCwOForp8iEinEfhtHvgVRRvCA
+	 2cZ8J4MG9mQ0agiT6/tvW6U43sNvxGHaQZXwVCek3t8JpdEBjt6C5JDD1kWCzzmnlUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XoZI3O0n;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lG5x85Rp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 444D2606A336;
-	Wed, 23 Dec 2026 11:38:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E9B7606A31A;
+	Wed, 23 Dec 2026 12:02:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XoZI3O0n
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3CF81F000DC;
-	Wed, 23 Dec 2026 11:38:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lG5x85Rp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2EFF51F000D9;
+	Wed, 23 Dec 2026 12:02:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798025896;
-	bh=95yte2OVA5/twhaFA14zpqjGt6T/SF/cwpoxHzPETBg=;
+	s=k20260515; t=1798027377;
+	bh=Uro2vGTCIc/mrt6TYag5txLk8luOUeuIqwJZVl89zxY=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=XoZI3O0n3yz/jSqgzjIEW5/Z4Dw1+Zv2u2L6ga/mzGf0Dl/n05I9J7CLq7vGdFj7Y
-	 kGv8aFfeN00RSKRV2moBovBELrzpi6IQK0A+FVgVxzzn9aX1k+IAUC0XFzTvOBIffu
-	 tI3Ba0j7N7pk7BSCNjtQMcmDA7cSh4ILD9mpBgVUPArITQEgQ8aIOSVylY9YGt7VX8
-	 UrK9SsMNfIv7IlX6AZC3aSREhQhacIB/0CJ9XSRNow7fWkxptRMb8shimY12AHmsi7
-	 tbylZFI+LklMhs6/ZW7A+vT4sYnPb0LAS8ifG7AyXI9hElqYfurRJQlwBrnlCMs3Y0
-	 korYujCHXFTcw==
+	b=lG5x85RpGjoEIh9OMH46cKIg7QiAc86MXp45vTJAQt0d0ojfvPFkhLJLle56V+rUc
+	 7LHwd2ueSAevAGnS0621xswfk09xJ7nQqqRqKyP44ziUf5eRNzIkIooUopRn3nIbhM
+	 47E+4OI5y5a+Yi1q9JBJ1rCI8qOKWX8AHyXy6Xl70OUKbY5Q32tFlcFmaqMGFYpFC1
+	 oPCNhLxSFE5zg3eGc2gsqTW0exf2ckIRpl0OHm8FGypVp2+eihCXoUMwpi7zNXj5WN
+	 QT69ygGsav8q5dfB1xj4zKnUNbZb8DNmMjyym8GPiQLHJPO84eGyfBiDB5i5yjNE+g
+	 l+djbDS3C6vSw==
 Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
 	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.98.2)
 	(envelope-from <maz@kernel.org>)
-	id 1xgKff-0000000Et9X-052b;
-	Wed, 23 Dec 2026 11:38:15 +0000
-Date: Wed, 23 Dec 2026 11:38:14 +0000
-Message-ID: <86y09g2pnd.wl-maz@kernel.org>
+	id 1xgL3W-0000000Etbe-3YeE;
+	Wed, 23 Dec 2026 12:02:54 +0000
+Date: Wed, 23 Dec 2026 12:02:54 +0000
+Message-ID: <86wlp02oi9.wl-maz@kernel.org>
 From: Marc Zyngier <maz@kernel.org>
-To: Like Xu <like.xu.linux@gmail.com>
-Cc: Oliver Upton <oupton@kernel.org>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
+To: Peng Hao <flyingpenghao@gmail.com>
+Cc: oupton@kernel.org,
+	fuad.tabba@linux.dev,
+	kvm@vger.kernel.org,
+	Sascha Bischoff <Sascha.Bischoff@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
 	Joey Gouly <joey.gouly@arm.com>,
 	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	kvmarm@lists.linux.dev,
-	kvm@vger.kernel.org
-Subject: Re: [PATCH 2/2] KVM: arm64: selftests: Accept NV DoubleLock compatibility writes
-In-Reply-To: <20261223104442.76038-3-likexu@tencent.com>
-References: <20261223104442.76038-1-likexu@tencent.com>
-	<20261223104442.76038-3-likexu@tencent.com>
+	Zenghui Yu <zenghui.yu@linux.dev>,
+	kvmarm <kvmarm@lists.linux.dev>
+Subject: Re: [PATCH] KVM: arm64: vgic-v3: Check VCBPR in VMCR, not in the guest's operand
+In-Reply-To: <20261223051019.72591-1-flyingpeng@tencent.com>
+References: <20261223051019.72591-1-flyingpeng@tencent.com>
 User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
  FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
  (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
@@ -77,32 +77,89 @@ Precedence: list
 MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
 Content-Type: text/plain; charset=US-ASCII
 X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: like.xu.linux@gmail.com, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, kvmarm@lists.linux.dev, kvm@vger.kernel.org
+X-SA-Exim-Rcpt-To: flyingpenghao@gmail.com, oupton@kernel.org, fuad.tabba@linux.dev, kvm@vger.kernel.org, Sascha.Bischoff@arm.com, suzuki.poulose@arm.com, joey.gouly@arm.com, seiden@linux.ibm.com, zenghui.yu@linux.dev, kvmarm@lists.linux.dev
 X-SA-Exim-Mail-From: maz@kernel.org
 X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-On Wed, 23 Dec 2026 10:44:42 +0000,
-Like Xu <like.xu.linux@gmail.com> wrote:
-> 
-> From: Like Xu <likexu@tencent.com>
-> 
-> On hosts without FEAT_DoubleLock, KVM intentionally accepts a legacy
-> DoubleLock=IMP write on NV vCPUs for migration compatibility while
-> keeping the field NI. In set_id_regs, test_reg_set_fail() attempts to
-> write IMP when DoubleLock is NI and fails because KVM_SET_ONE_REG
-> returns 0 instead of -EINVAL.
-> 
-> Validate that the compatibility write succeeds without modifying
-> ID_AA64DFR0_EL1, then write a genuinely invalid value (1) and keep
-> verifying that KVM rejects it with -EINVAL.
-> 
-> Fixes: 49da9872a6a6 ("KVM: arm64: nv: Don't erroneously claim FEAT_DoubleLock for NV VMs")
-> Signed-off-by: Like Xu <likexu@tencent.com>
-> ---
->  .../testing/selftests/kvm/arm64/set_id_regs.c | 20 +++++++++++++++++++
->  1 file changed, 20 insertions(+)
+Please Cc the relevant people and mailing lists. get_maintainers will
+tell you that. Including the author of the problematic commit is also
+a rather good idea. I've fixed this for you now.
 
-https://lore.kernel.org/r/20261211131212.2774048-1-maz@kernel.org
+On Wed, 23 Dec 2026 05:10:19 +0000,
+Peng Hao <flyingpenghao@gmail.com> wrote:
+> 
+> __vgic_v3_write_bpr1() is supposed to ignore the write when the guest has
+> ICC_CTLR_EL1.CBPR set, because BPR1 then aliases BPR0 and is read-only.
+> It tests ICH_VMCR_EL2_VCBPR in "val", the value the guest is writing to
+> ICC_BPR1_EL1, rather than in "vmcr", the live ICH_VMCR_EL2:
+> 
+> 	u64 val = vcpu_get_reg(vcpu, rt);
+> 	...
+> 	if (FIELD_GET(ICH_VMCR_EL2_VCBPR, val))
+> 		return;
+> 
+> ICC_BPR1_EL1 only defines bits [2:0], so bit 4 of the operand is RES0 and
+> the test is almost always false: the write is applied even when CBPR is
+> set.  A guest that does write bit 4 gets the opposite error, with the
+> write silently dropped while CBPR is clear.
+> 
+> This went in with the conversion to the generated ICH_VMCR_EL2 layout,
+> which turned
+> 
+> 	if (vmcr & ICH_VMCR_CBPR_MASK)
+> 
+> into a FIELD_GET() on the wrong variable.  The sibling accessors were
+> converted correctly and show the intended split: __vgic_v3_get_bpr1()
+> reads VCBPR from vmcr, while __vgic_v3_write_ctlr() decodes the guest's
+> value with ICC_CTLR_EL1_CBPR_MASK.
+> 
+> Only the guest's own virtual CPU interface is affected: while VCBPR is
+> set, __vgic_v3_get_bpr1() returns min(BPR0 + 1, 7) and never looks at
+> VBPR1, and the guest can reach any VBPR1 value anyway by clearing CBPR
+> first.  The 3-bit FIELD_MODIFY() keeps VBPR1 within 0..7 and
+> __vgic_v3_set_active_priority() normalizes against __vgic_v3_bpr_min(),
+> so the priority shifts and AP register index stay in range.
+
+Please trim this. 90% of the above is totally irrelevant (and most
+probably not written by you), and can be adequately explained with:
+
+<quote>
+	4a03431b742b ("KVM: arm64: gic-v3: Switch vGIC-v3 to use
+	generated ICH_VMCR_EL2") rewrote __vgic_v3_write_bpr1() and in
+	the process introduced a bug by extracting the CPBR bit from
+	the wrong variable. Just fix it.
+</quote>
+
+> 
+> Fixes: 4a03431b742b ("KVM: arm64: gic-v3: Switch vGIC-v3 to use generated ICH_VMCR_EL2")
+> Signed-off-by: Peng Hao <flyingpeng@tencent.com>
+
+Cc: stable@vger.kernel.org
+
+I also note that your sending email and the SoB tag are
+different. Please fix this.
+
+> ---
+>  arch/arm64/kvm/hyp/vgic-v3-sr.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/arch/arm64/kvm/hyp/vgic-v3-sr.c b/arch/arm64/kvm/hyp/vgic-v3-sr.c
+> index 2dfb5ff9db57..227c078c2e99 100644
+> --- a/arch/arm64/kvm/hyp/vgic-v3-sr.c
+> +++ b/arch/arm64/kvm/hyp/vgic-v3-sr.c
+> @@ -903,7 +903,7 @@ static void __vgic_v3_write_bpr1(struct kvm_vcpu *vcpu, u32 vmcr, int rt)
+>  	u64 val = vcpu_get_reg(vcpu, rt);
+>  	u8 bpr_min = __vgic_v3_bpr_min();
+>  
+> -	if (FIELD_GET(ICH_VMCR_EL2_VCBPR, val))
+> +	if (FIELD_GET(ICH_VMCR_EL2_VCBPR, vmcr))
+>  		return;
+>  
+>  	/* Enforce BPR limiting */
+
+With all the above fixed:
+
+Reviewed-by: Marc Zyngier <maz@kernel.org>
 
 	M.
 
