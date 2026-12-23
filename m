@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.225
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.218
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797996703;
-	b=08Sd2XJQSR5JRMJWsCuS+1Ck8HNngYf6Saktc83bG0H/1ur/PiGmyqJlxCSKVMSJyliQ
-	 jnJG44KBvjB/m8497D7AajZLROqdTA47c+BLFJs9dYNCT3hVz8B4k1+UfcW2/urrTos8x
-	 MR34TcQhXQes9CO0EqjC+KiQs/dZnpqRtCyKQKOL1BNcQQosdGSSCgy66siAkaWXwu1Qm
-	 ZKagcMjqaqv1hh4cEKxwcat6QBwuhanBsIyqkq71fV4XXRDc5DP5ovbdXX+qZj9MdQW8d
-	 1w1KqhvpLnPNyl6XXLF6HO09KPbLgFrjtfGtgeFxF0S2XhX+IEbZi7/cAgW7CHPkNHg==
+	t=1797996705;
+	b=dk/Ivzo8w1qz878mzG5LGMDmwQWdC+uztGUwviPwGpokFG/8amRuon5KWkTTmuo7lkW9
+	 stbDRwyshQYKZH3GELeu9lhqNYNnIFRbFODThMG5IxLQrKvdv8O/z0I7kfOn406jFJdl+
+	 DPxUs9xJZVxugOQEjvAoyQKFRcHAY98RIowEazd2HyZerO7g3BTG7LDEcHcf60ysx6Yls
+	 2Zl785XWRb/0d0TvVJdifPtwo2/miJyG3KF7fmbAtREZk/FGxmVt5oXuHDqtLIc0qUR8c
+	 DseX9phfF+/2oMxwqH/Di6QjnbR/9e7ZawuLkXzYRkwJ7E8dysiYHF7RbRIS7q6/spw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797996703;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797996705;
 	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=bmONJO5JCc5vc912d6SpN5Wfr94BOHU9ax9Rr6uOj/I=;
-	b=y5AOfolqjjkfi7xRsMNBpMSBIts5H1LHiMRTbpO6MzWZwJfiG3aBWFxEav7v3wYwsqNZ
-	 WTqnG2YGcvdm+kGUBV2HwhZxJfj/xBZe1fFAVQXoCe8r1sc90YPgqCDlWOhHml6WzZvNa
-	 +tf5HGQ1Ax+1Po/Wcpv1w0kA3N3l4zcLB8b0kH9QQUQ1mX1E3Hf14mj6tgutQU9Rn6OTw
-	 2HSpLgERIy2qZf/bC3KBF49k57aXwghbp4+73QYZIc4gOXfNk5X/WkwwsZ18VQHHvj1Df
-	 7qnjdkEpKUAp5VZENGOQbcJ+sSOtyrYHJu+agb4H1HjLhOen6C38c+hzKqivWOCFVmA==
+	bh=rfiSmfA3gqX0yhFet+UfohjQaSpKLNiomhiChnQc48o=;
+	b=ad2ozSdQwgMd+4sAwLOQyUDcoaAiW2P/UosNiIppG86nhZ8LyMASEoh7NzfWh8e/C9Ja
+	 W896FlWpltwa8DuKH2kqdLkO6nXLVIq0i8oX4GE6UyavwZUfYw3z9qKLQ+9fNitGZ8ggK
+	 5CYZj5Yom3tuywmajudUyyXW+I4sjkIPC/CdmiN6C/kVyGJuu+FxubnLVLGe4EnvIiHIi
+	 7pvNX+JrMFKwLc1ZIf1SGCTB8jy/LdBATvJgLmSSq/dDy65IzqlqF/oPJafFJw9ZuHolf
+	 YU9Fnstk/ktXqObefHlgZI3n0sRJaxczO6zlPJWyd9a+OwW5ELRTM2KC2NiJ6fmvcFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=huawei.com;
 	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=qr8J0CBr;
-	arc=none smtp.remote-ip=113.46.200.225
-Received: from canpmsgout10.his.huawei.com (canpmsgout10.his.huawei.com [113.46.200.225])
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=jmfovD6E;
+	arc=none smtp.remote-ip=113.46.200.218
+Received: from canpmsgout03.his.huawei.com (canpmsgout03.his.huawei.com [113.46.200.218])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F806606A33E
-	for <kvmarm@lists.linux.dev>; Wed, 23 Dec 2026 03:31:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F806606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BDD3606A31A
+	for <kvmarm@lists.linux.dev>; Wed, 23 Dec 2026 03:31:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BDD3606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=qr8J0CBr
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=jmfovD6E
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
 	c=relaxed/relaxed; q=dns/txt;
 	h=From;
-	bh=bmONJO5JCc5vc912d6SpN5Wfr94BOHU9ax9Rr6uOj/I=;
-	b=qr8J0CBrpB/6WZzS/Hhn9qQjaE9j9ckoEP85nWxZM4LfhiacUYVe3d6M4K2KIJ8p3ibJQD5tX
-	fDILso7bPX4Bsc4vGiURm6z6Er2BYZP4ia8AWuGUbB4lE2cC/kB1mQc7zgzwM9hWnVB53uK3KVK
-	rI6Wo/Ztar9mmhmmEd/UxD0=
-Received: from mail.maildlp.com (unknown [172.19.163.200])
-	by canpmsgout10.his.huawei.com (SkyGuard) with ESMTPS id 4jvHYl6L94z1K9gF;
-	Wed, 23 Dec 2026 11:30:03 +0800 (CST)
+	bh=rfiSmfA3gqX0yhFet+UfohjQaSpKLNiomhiChnQc48o=;
+	b=jmfovD6Eq96I/c61ZVzATtvTnWyQLS1DCyE4QHAOB4/Gj2URjgof/HTv/M24Inv4U+qY1/loB
+	PDW00tccD76S2TFnRHc2uccwBVww3+UvMBMnffEoTZ2Vm8dWoiQW8PFz+SGFhhMdBqcUwJLw8gn
+	ugUki6Kai1I8pDju2hntsSk=
+Received: from mail.maildlp.com (unknown [172.19.162.144])
+	by canpmsgout03.his.huawei.com (SkyGuard) with ESMTPS id 4jvHYV5VSZzpTJb;
+	Wed, 23 Dec 2026 11:29:50 +0800 (CST)
 Received: from whupemk300006.china.huawei.com (unknown [7.152.184.9])
-	by mail.maildlp.com (Postfix) with ESMTPS id 60A1840563;
-	Wed, 23 Dec 2026 11:31:40 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTPS id 8B69140538;
+	Wed, 23 Dec 2026 11:31:42 +0800 (CST)
 Received: from DESKTOP-6NKE0BC.china.huawei.com (10.174.177.36) by
  whupemk300006.china.huawei.com (7.152.184.9) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Wed, 23 Dec 2026 11:31:38 +0800
+ 15.2.2562.56; Wed, 23 Dec 2026 11:31:40 +0800
 From: Kunkun Jiang <jiangkunkun@huawei.com>
 To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, Fuad
  Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, Steffen Eiden
@@ -62,9 +62,9 @@ CC: <kvmarm@lists.linux.dev>, <linux-arm-kernel@lists.infradead.org>,
 	<liangjiechao@huawei.com>, <huyuyi1@huawei.com>, <lutong14@huawei.com>,
 	<yangqinxiong@huawei.com>, <wanghaibin.wang@huawei.com>,
 	<wangyanan55@huawei.com>, Kunkun Jiang <jiangkunkun@huawei.com>
-Subject: [RFC PATCH 44/86] KVM: arm64: pvm: Decouple shadow page table geometry from IPA size
-Date: Wed, 23 Dec 2026 11:28:52 +0800
-Message-ID: <20261223032939.2588-45-jiangkunkun@huawei.com>
+Subject: [RFC PATCH 45/86] KVM: arm64: pvm: Encode shadow permissions in stage-1 descriptors
+Date: Wed, 23 Dec 2026 11:28:53 +0800
+Message-ID: <20261223032939.2588-46-jiangkunkun@huawei.com>
 X-Mailer: git-send-email 2.50.1.windows.1
 In-Reply-To: <20261223032939.2588-1-jiangkunkun@huawei.com>
 References: <20261223032939.2588-1-jiangkunkun@huawei.com>
@@ -82,130 +82,207 @@ Content-Type: text/plain
 X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
  whupemk300006.china.huawei.com (7.152.184.9)
 
-A guest VA can be wider than the IPA it translates to. Stopping at
-the IPA limit from VTCR_EL2 during teardown would miss shadow
-mappings at higher VAs.
+A guest kernel page can be executable at EL1 with UXN set. Copying UXN
+to the shadow leaf would prevent the kernel from executing that page,
+as both guest modes run at physical EL0. PXN controls execution at EL1
+(Arm ARM, R_RBDFT and R_LWPVL).
 
-Start the shadow walk at level 0 for a 48-bit VA and a 4 KiB granule
-(Arm ARM, R_GWNBR). Allow only 4 KiB leaves and use the table's input
-size for both allocation and teardown.
+Encode the union of guest EL0 and EL1 permissions in the shadow leaf.
+Leave UXN clear if either mode can execute the page and test UXN when
+checking for executable mappings.
 
-Skip stage-2 register setup and the stage-2 page table dump.
+The CPU walks the shadow tables at stage 1. Use stage-1 encodings for
+data access, memory type and the access flag. When relaxing
+permissions, preserve existing write access.
 
 Signed-off-by: Kunkun Jiang <jiangkunkun@huawei.com>
 ---
- arch/arm64/include/asm/kvm_mmu.h |  3 +++
- arch/arm64/include/asm/kvm_pvm.h | 10 ++++++++++
- arch/arm64/kvm/hyp/pgtable.c     |  9 +++++++++
- arch/arm64/kvm/mmu.c             |  3 ++-
- arch/arm64/kvm/ptdump.c          |  2 +-
- 5 files changed, 25 insertions(+), 2 deletions(-)
+ arch/arm64/include/asm/kvm_pgtable.h |  10 ++-
+ arch/arm64/kvm/hyp/pgtable.c         | 105 ++++++++++++++++++++++++---
+ 2 files changed, 103 insertions(+), 12 deletions(-)
 
-diff --git a/arch/arm64/include/asm/kvm_mmu.h b/arch/arm64/include/asm/kvm_mmu.h
-index 7f03e0e8a00c..9263df863e8e 100644
---- a/arch/arm64/include/asm/kvm_mmu.h
-+++ b/arch/arm64/include/asm/kvm_mmu.h
-@@ -336,6 +336,9 @@ static __always_inline u64 kvm_get_vttbr(struct kvm_s2_mmu *mmu)
+diff --git a/arch/arm64/include/asm/kvm_pgtable.h b/arch/arm64/include/asm/kvm_pgtable.h
+index 1c9c57cd6ae4..d2ab7ee914a6 100644
+--- a/arch/arm64/include/asm/kvm_pgtable.h
++++ b/arch/arm64/include/asm/kvm_pgtable.h
+@@ -83,6 +83,11 @@ typedef u64 kvm_pte_t;
+ #define KVM_PTE_LEAF_ATTR_LO_S1_SH	GENMASK(9, 8)
+ #define KVM_PTE_LEAF_ATTR_LO_S1_SH_IS	3
+ #define KVM_PTE_LEAF_ATTR_LO_S1_AF	BIT(10)
++#define KVM_PTE_LEAF_ATTR_LO_S1_NG	BIT(11)
++#define KVM_PTE_LEAF_ATTR_LO_S1_AP_EL0_RW	1
++#define KVM_PTE_LEAF_ATTR_LO_S1_AP_EL0_RO	3
++#define KVM_PTE_LEAF_ATTR_LO_S1_AP_EL0_NONE	2
++#define KVM_PTE_LEAF_ATTR_LO_S1_AP2	BIT(7)
+ 
+ #define KVM_PTE_LEAF_ATTR_LO_S2_MEMATTR	GENMASK(5, 2)
+ #define KVM_PTE_LEAF_ATTR_LO_S2_S2AP_R	BIT(6)
+@@ -294,6 +299,9 @@ enum kvm_pgtable_prot {
+ 	KVM_PGTABLE_PROT_SW3			= BIT(58),
+ };
+ 
++/* Access flag for PVM stage-1 shadow leaves. */
++#define KVM_PGTABLE_PROT_AF	BIT(8)
++
+ #define KVM_PGTABLE_PROT_RW	(KVM_PGTABLE_PROT_R | KVM_PGTABLE_PROT_W)
+ #define KVM_PGTABLE_PROT_RWX	(KVM_PGTABLE_PROT_RW | KVM_PGTABLE_PROT_X)
+ 
+@@ -793,7 +801,7 @@ bool kvm_pgtable_stage2_test_clear_young(struct kvm_pgtable *pgt, u64 addr,
+  * relax the permissions in that entry according to the read, write and
+  * execute permissions specified by @prot. No permissions are removed, and
+  * TLB invalidation is performed after updating the entry. Software bits cannot
+- * be set or cleared using kvm_pgtable_stage2_relax_perms().
++ * be changed.
+  *
+  * Return: 0 on success, negative error code on failure.
   */
- static __always_inline void __load_stage2(struct kvm_s2_mmu *mmu)
- {
-+	if (is_pvm_mode())
-+		return;
-+
- 	write_sysreg(mmu->vtcr, vtcr_el2);
- 	write_sysreg(kvm_get_vttbr(mmu), vttbr_el2);
- 
-diff --git a/arch/arm64/include/asm/kvm_pvm.h b/arch/arm64/include/asm/kvm_pvm.h
-index 9d5117557870..bf1d21fef2fc 100644
---- a/arch/arm64/include/asm/kvm_pvm.h
-+++ b/arch/arm64/include/asm/kvm_pvm.h
-@@ -9,11 +9,21 @@
- 
- #include <linux/types.h>
- 
-+#include <asm/pgtable-hwdef.h>
-+
- struct kvm_vcpu;
- u64 kvm_rv_timer_get_reg(struct kvm_vcpu *vcpu, u64 regid);
- bool kvm_pvm_vgic_cpuif_access(struct kvm_vcpu *vcpu, u32 sysreg,
- 			       bool is_write, u64 *val);
- 
-+#define PVM_SHADOW_S1_VA_BITS 48
-+#define PVM_GKERNEL_VA_BITS 39
-+#define PVM_SHADOW_S1_T0SZ (64 - PVM_GKERNEL_VA_BITS)
-+#define PVM_PGTABLE_LEVELS(va) ARM64_HW_PGTABLE_LEVELS(va)
-+#define PVM_SHADOW_S1_ADDR_MASK (BIT_ULL(PVM_SHADOW_S1_VA_BITS) - 1)
-+#define PVM_SHADOW_S1_KERNEL_BASE \
-+	(BIT_ULL(PVM_SHADOW_S1_VA_BITS) - BIT_ULL(PVM_GKERNEL_VA_BITS))
-+
- bool kvm_pvm_vgic_vcpu_pending_irq(struct kvm_vcpu *vcpu);
- void kvm_pvm_vgic_flush_hwstate(struct kvm_vcpu *vcpu);
- 
 diff --git a/arch/arm64/kvm/hyp/pgtable.c b/arch/arm64/kvm/hyp/pgtable.c
-index 9c83837b184d..642735ad00c0 100644
+index 642735ad00c0..70a4cea5b9ad 100644
 --- a/arch/arm64/kvm/hyp/pgtable.c
 +++ b/arch/arm64/kvm/hyp/pgtable.c
-@@ -10,6 +10,7 @@
- #include <linux/bitfield.h>
+@@ -11,8 +11,10 @@
  #include <linux/kvm_host.h>
  #include <asm/kvm_pgtable.h>
-+#include <asm/kvm_pvm.h>
+ #include <asm/kvm_pvm.h>
++#include <asm/memory.h>
  #include <asm/stage2_pgtable.h>
  
++
  struct kvm_pgtable_walk_data {
-@@ -946,6 +947,9 @@ static bool stage2_leaf_mapping_allowed(const struct kvm_pgtable_visit_ctx *ctx,
- {
- 	u64 phys = stage2_map_walker_phys_addr(ctx, data);
+ 	struct kvm_pgtable_walker	*walker;
  
-+	if (is_pvm_mode() && ctx->level != KVM_PGTABLE_LAST_LEVEL)
-+		return false;
+@@ -747,6 +749,65 @@ static int stage2_set_prot_attr(struct kvm_pgtable *pgt, enum kvm_pgtable_prot p
+ 	return 0;
+ }
+ 
++static int pvm_s1_set_prot_attr(enum kvm_pgtable_prot prot,
++				kvm_pte_t *ptep)
++{
++	bool device = prot & KVM_PGTABLE_PROT_DEVICE;
++	bool write = prot & KVM_PGTABLE_PROT_W;
++	bool read = prot & KVM_PGTABLE_PROT_R;
++	u32 mtype;
++	u32 ap;
++	kvm_pte_t attr;
 +
- 	if (data->force_pte && ctx->level < KVM_PGTABLE_LAST_LEVEL)
- 		return false;
- 
-@@ -1585,6 +1589,11 @@ int __kvm_pgtable_stage2_init(struct kvm_pgtable *pgt, struct kvm_s2_mmu *mmu,
- 	u32 sl0 = FIELD_GET(VTCR_EL2_SL0_MASK, vtcr);
- 	s8 start_level = VTCR_EL2_TGRAN_SL0_BASE - sl0;
- 
-+	if (is_pvm_mode()) {
-+		ia_bits = PVM_SHADOW_S1_VA_BITS;
-+		start_level = 0;
++	if (prot & KVM_PGTABLE_PROT_NORMAL_NC)
++		mtype = MT_NORMAL_NC;
++	else if (device)
++		mtype = MT_DEVICE_nGnRnE;
++	else
++		mtype = MT_NORMAL;
++
++	if (device && (prot & KVM_PGTABLE_PROT_X))
++		return -EINVAL;
++
++	if (write && !read)
++		return -EINVAL;
++
++	/*
++	 * The caller supplies the union of the virtual EL0/EL1 permissions.
++	 * Project data access onto physical EL0, retaining no-data-access
++	 * leaves for execute-only mappings. E0PD1 isolates the kernel window.
++	 */
++	if (!read)
++		ap = KVM_PTE_LEAF_ATTR_LO_S1_AP_EL0_NONE;
++	else
++		ap = write ? KVM_PTE_LEAF_ATTR_LO_S1_AP_EL0_RW :
++			     KVM_PTE_LEAF_ATTR_LO_S1_AP_EL0_RO;
++
++	attr = FIELD_PREP(KVM_PTE_LEAF_ATTR_LO_S1_ATTRIDX, mtype);
++	attr |= FIELD_PREP(KVM_PTE_LEAF_ATTR_LO_S1_AP, ap);
++	attr |= FIELD_PREP(KVM_PTE_LEAF_ATTR_LO_S1_SH,
++			   KVM_PTE_LEAF_ATTR_LO_S1_SH_IS);
++	/*
++	 * A leaf executable by either guest privilege stays executable
++	 * at EL0: the virtual EL1 consumes the UXN bit too.
++	 */
++	if (!(prot & KVM_PGTABLE_PROT_X)) {
++		attr |= KVM_PTE_LEAF_ATTR_HI_S1_PXN;
++		attr |= KVM_PTE_LEAF_ATTR_HI_S1_UXN;
 +	}
++	if (prot & KVM_PGTABLE_PROT_AF)
++		attr |= KVM_PTE_LEAF_ATTR_LO_S1_AF;
++	attr |= prot & KVM_PTE_LEAF_ATTR_HI_SW;
 +
- 	pgd_sz = kvm_pgd_pages(ia_bits, start_level) * PAGE_SIZE;
- 	pgt->pgd = (kvm_pteref_t)mm_ops->zalloc_pages_exact(pgd_sz);
- 	if (!pgt->pgd)
-diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
-index 0cebb55aed3c..bd9f1a8968cc 100644
---- a/arch/arm64/kvm/mmu.c
-+++ b/arch/arm64/kvm/mmu.c
-@@ -18,6 +18,7 @@
- #include <asm/cacheflush.h>
- #include <asm/kvm_arm.h>
- #include <asm/kvm_mmu.h>
-+#include <asm/kvm_pvm.h>
- #include <asm/kvm_pgtable.h>
- #include <asm/kvm_pkvm.h>
- #include <asm/kvm_asm.h>
-@@ -1021,7 +1022,7 @@ static void stage2_destroy_range(struct kvm_pgtable *pgt, phys_addr_t addr,
- 
- static void kvm_stage2_destroy(struct kvm_pgtable *pgt)
++	*ptep = attr;
++	return 0;
++}
++
++/*
++ * PVM installs only 4 KiB leaves and does not reach the block-split
++ * path that uses this decoder and creates unlinked child tables.
++ * Both helpers therefore handle stage-2 attributes only.
++ */
+ enum kvm_pgtable_prot kvm_pgtable_stage2_pte_prot(kvm_pte_t pte)
  {
--	unsigned int ia_bits = VTCR_EL2_IPA(pgt->mmu->vtcr);
-+	unsigned int ia_bits = is_pvm_mode() ? pgt->ia_bits : VTCR_EL2_IPA(pgt->mmu->vtcr);
+ 	enum kvm_pgtable_prot prot = pte & KVM_PTE_LEAF_ATTR_HI_SW;
+@@ -928,7 +989,11 @@ static bool stage2_pte_cacheable(struct kvm_pgtable *pgt, kvm_pte_t pte)
  
- 	stage2_destroy_range(pgt, 0, BIT(ia_bits));
- 	KVM_PGT_FN(kvm_pgtable_stage2_destroy_pgd)(pgt);
-diff --git a/arch/arm64/kvm/ptdump.c b/arch/arm64/kvm/ptdump.c
-index 9f0aebacea5b..7021b3bcad22 100644
---- a/arch/arm64/kvm/ptdump.c
-+++ b/arch/arm64/kvm/ptdump.c
-@@ -322,7 +322,7 @@ void kvm_nested_s2_ptdump_create_debugfs(struct kvm_s2_mmu *mmu, int idx)
- void kvm_s2_ptdump_create_debugfs(struct kvm *kvm)
+ static bool stage2_pte_executable(kvm_pte_t pte)
  {
- 	/* pKVM handles the page-tables in the hypervisor */
--	if (is_protected_kvm_enabled())
-+	if (is_protected_kvm_enabled() || is_pvm_mode())
- 		return;
+-	enum kvm_pgtable_prot prot = kvm_pgtable_stage2_pte_prot(pte);
++	enum kvm_pgtable_prot prot;
++
++	if (is_pvm_mode())
++		return !(pte & KVM_PTE_LEAF_ATTR_HI_S1_UXN);
++	prot = kvm_pgtable_stage2_pte_prot(pte);
  
- 	debugfs_create_file("stage2_page_tables", 0400, kvm->debugfs_dentry,
+ 	return prot & (KVM_PGTABLE_PROT_UX | KVM_PGTABLE_PROT_PX);
+ }
+@@ -1119,7 +1184,10 @@ int kvm_pgtable_stage2_map(struct kvm_pgtable *pgt, u64 addr, u64 size,
+ 	if (WARN_ON((pgt->flags & KVM_PGTABLE_S2_IDMAP) && (addr != phys)))
+ 		return -EINVAL;
+ 
+-	ret = stage2_set_prot_attr(pgt, prot, &map_data.attr);
++	if (is_pvm_mode())
++		ret = pvm_s1_set_prot_attr(prot, &map_data.attr);
++	else
++		ret = stage2_set_prot_attr(pgt, prot, &map_data.attr);
+ 	if (ret)
+ 		return ret;
+ 
+@@ -1370,19 +1438,34 @@ int kvm_pgtable_stage2_relax_perms(struct kvm_pgtable *pgt, u64 addr,
+ 	if (prot & KVM_PTE_LEAF_ATTR_HI_SW)
+ 		return -EINVAL;
+ 
+-	if (prot & KVM_PGTABLE_PROT_R)
+-		set |= KVM_PTE_LEAF_ATTR_LO_S2_S2AP_R;
+-
+-	if (prot & KVM_PGTABLE_PROT_W)
+-		set |= KVM_PTE_LEAF_ATTR_LO_S2_S2AP_W;
++	if (is_pvm_mode()) {
++		kvm_pte_t attr;
+ 
+-	if (prot & KVM_PGTABLE_PROT_X) {
+-		ret = stage2_set_xn_attr(prot, &xn);
++		ret = pvm_s1_set_prot_attr(prot, &attr);
+ 		if (ret)
+ 			return ret;
++		/* Grants must not revoke an existing write permission. */
++		if (prot & KVM_PGTABLE_PROT_R)
++			set |= FIELD_PREP(KVM_PTE_LEAF_ATTR_LO_S1_AP, 1);
++		if (prot & KVM_PGTABLE_PROT_W)
++			clr |= KVM_PTE_LEAF_ATTR_LO_S1_AP2;
++		clr |= ~attr & (KVM_PTE_LEAF_ATTR_HI_S1_UXN |
++				KVM_PTE_LEAF_ATTR_HI_S1_PXN);
++	} else {
++		if (prot & KVM_PGTABLE_PROT_R)
++			set |= KVM_PTE_LEAF_ATTR_LO_S2_S2AP_R;
++
++		if (prot & KVM_PGTABLE_PROT_W)
++			set |= KVM_PTE_LEAF_ATTR_LO_S2_S2AP_W;
+ 
+-		set |= xn & KVM_PTE_LEAF_ATTR_HI_S2_XN;
+-		clr |= ~xn & KVM_PTE_LEAF_ATTR_HI_S2_XN;
++		if (prot & KVM_PGTABLE_PROT_X) {
++			ret = stage2_set_xn_attr(prot, &xn);
++			if (ret)
++				return ret;
++
++			set |= xn & KVM_PTE_LEAF_ATTR_HI_S2_XN;
++			clr |= ~xn & KVM_PTE_LEAF_ATTR_HI_S2_XN;
++		}
+ 	}
+ 
+ 	ret = stage2_update_leaf_attrs(pgt, addr, 1, set, clr, NULL, &level, flags);
