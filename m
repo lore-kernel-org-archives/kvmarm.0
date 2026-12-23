@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797999720;
-	b=P5sjzcQDkQRP3lY361QA3/ExkEcOibfgs61aIIVP1L+jP2RWNM7Fs0ZYImESh+O9VB2G
-	 +I98nGoNRNoIJWWeutwUHgXtUlc3hFUEh/MiCL2ypHwyPgQKYAhgNJUUXKrgTTwpyFQzP
-	 riTkwkDgBxyyEmlmwyJsyqDasd2QbwTyniI119uXMwyDQgda69FSrWIKloV1h0fs9RxSf
-	 BCfa2n1bzS/82knh6rCxFKU3K35/5IfblH8lPdWP2gehX0zPhSzYB12KP9ZhpAG3wsu6R
-	 klv9CsGGfTi/eesIroqN07mxr7cc8MuMRsqnQrUfQlMEwtSsAd9XT93oIfhdeMoAB1Q==
+	t=1797999725;
+	b=BI3I9u+ph80HkVcCdOFilh9DHNonokRYa594uihYzLdBxFrraKDdluDlw1CIhmb5nN55
+	 Tdqfmt9Kr3KdHny4F/uJ8TkOD6QDt5V9n97RJ/anuhvjsL+7vH1K97iLx/tkABKr6KHwq
+	 1Em4RxLfi0gAoXfCftA9SdYlBbAPcD+cQikaF9HbSeQONGb2ZgM+KEgwtFXZq1PO8UV9P
+	 uxqRfTQePM3OWxnJhpJWNrhbb0zn4QC/wL+XclHmwJ77Bc0GZLDGDWN3ScUy1O0+2HEEV
+	 SwXSlHH9U/jzKcsyLVg+e/+CZ+hxoQjCZRb0mHBPF6zZbLfk+GoWLBBK/KjvOH995Sw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797999720;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797999725;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=6kGDm3fzKbZJCtZ+cZo8Ea4ht8U/bJ0h4rQ/ixshAjc=;
-	b=HNscvro/l+jRa33VGsnC6j+PAM2vHVCiyO581FPjDIxowv3vn0WP5G7j1vAgsopexD6y
-	 0SRZJsDEumYVLiEB1o5ybVGIv4d3EftzaEd9AefbsCNqQ6+HXIRemdjNqD+WCmectZ4bO
-	 r0b5sU1AXu9n2MqwfUytKZoLOsW2NAAbkKFmU5nnSU88u9bU0dyA59zPVnXq8BU3bJXSO
-	 K42LOfp3WJx+hgxGqaxETrfpKlc5DeN3FhxFBsTDBJiOAXUnDYmxfIvr1AFmGhqjDQqOq
-	 6k0PTSpEMWnQuGeW+Qn+eOhutNnGClJuwhIs/spWOvb0XBNM+Gqa558AFDq56o7kHkg==
+	bh=PCMPvyOJhCJVN2apKVECIukrwC3Vgx/+0So3ymNwBs4=;
+	b=jhkMUwpLeJ7/TD1WSwIGWPSt/bIPe52Ohu8QYfo/Y8jjXzmPQAqjT1gd35tORdtln1v8
+	 51wJ/ZEwnxwxuhwYWobIwKGywEhjRnQwwE7b/mud+vYFwp8j9xmzL8JG09apENAFhthDH
+	 d3uJa/cw9hoZFTuM75SXPJ0a62+BX7IwiPtoxs89NwyoEZYob6G9z0H53eggbFIhU5/eP
+	 JHLU5jmeUsvFMQOicGLs4vilHjaIdz/Oo8uZO4OQOySIEfmsO5EUe3k2Le8S62B118cUR
+	 I2H+HrXE88XMhz7cxQIswhHdsfI02g4a1BITU/ie8J0cayjQ8tGMbp2rE5z/BplwgeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KjqfsgQ3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AX97lon9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08FE6606A334;
-	Wed, 23 Dec 2026 04:22:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4046606A31A;
+	Wed, 23 Dec 2026 04:22:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KjqfsgQ3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A4DF41F000D9;
-	Wed, 23 Dec 2026 04:21:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AX97lon9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5779F1F000D9;
+	Wed, 23 Dec 2026 04:22:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797999719;
-	bh=6kGDm3fzKbZJCtZ+cZo8Ea4ht8U/bJ0h4rQ/ixshAjc=;
+	s=k20260515; t=1797999725;
+	bh=PCMPvyOJhCJVN2apKVECIukrwC3Vgx/+0So3ymNwBs4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=KjqfsgQ3627ljQzz6XJTHsLVqopLmyjfu82iY1Y2aTwU7K+eKgk5CBQCatSk9V/MO
-	 fkAgwjB2D9F1yx9FWrIPcGOgf22rdPeBC2zrMsQvpi+DSh2iTZTGGp9ej20nsJYYZl
-	 6xadYLXCHevRSNArIXu7k8r443mmqgN1j4Np1vnhTJws36jBsFozJtGRbX0/zRHyBw
-	 aouZsfOJtRl0s/oL2Gg1ajH0lEaWwV7hmWDR1eTno4FMl9xvA9peLE6uNx4pFi0Uq7
-	 hABIQWmdfLajMwpvIMkvZ/DxEnoBJiOvF85amsYKed2GR/N5C32SvzhKD2cT1Gr9h7
-	 97FN2+6W57jiA==
-Message-ID: <sashiko-outbox-285478@kernel.org>
+	b=AX97lon9r1B1Hh3akokng1K0GYc2PGxTT4w0bunxSMnml4Duu+kSeUOZQ0eNvba5c
+	 i8TuMv971fyVQWq0LSFbTZ+pZIErQOvCh6Kadz9P1ZaJQAH10cKFuAeBluhSvCulOl
+	 pV87XZt+/cNIbz1x9PUScQ+RXwnjHQIB9McBB/8H2FHgudFf+5N4JRPAvP+3JgJJYi
+	 fDuESfVIxDO3IFDdgGPYKLi9ZYg1FyL2+vSX56lh/TnQnfmFD/7a5sZbNAfw/VsP/o
+	 0Fwnkn5WIWrbxsknnEB1OsSJwStVYLPzfeI31q31Y4xTZ+2dJIuEd6KgrUl+gEannL
+	 VlER9FQ3CqYcw==
+Message-ID: <sashiko-outbox-285479@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 39/86] KVM: arm64: pvm: Handle WFx traps and virtual
- timer wakeups
+Subject: Re: [RFC PATCH 46/86] KVM: arm64: pvm: Use EL1 TLB maintenance for
+ shadow tables
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Kunkun Jiang" <jiangkunkun@huawei.com>
 Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, "Oliver Upton" <oupton@kernel.org>, "Marc
  Zyngier" <maz@kernel.org>
-In-Reply-To: <20261223032939.2588-40-jiangkunkun@huawei.com>
+In-Reply-To: <20261223032939.2588-47-jiangkunkun@huawei.com>
 References: <20261223032939.2588-1-jiangkunkun@huawei.com>
- <20261223032939.2588-40-jiangkunkun@huawei.com>
+ <20261223032939.2588-47-jiangkunkun@huawei.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvmarm@lists.linux.dev
@@ -62,133 +62,88 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 04:21:59 +0000
+Date: Wed, 23 Dec 2026 04:22:05 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [High] KVM: arm64: pvm: deadlock cancelling ctx->hrtimer in
-  kvm_rv_timer_vcpu_put()
-- [Medium] KVM: arm64: pvm: u64 overflow in kvm_counter_compute_delta()
-  timer wrap
+- [Medium] KVM: arm64: kvm_tlb_flush_vmid_range() loops full TLB flushes
+  in PVM
+- [Low] KVM: arm64: pvm_tlb_flush_all() duplicates flush_tlb_all()
 --
 
-commit 243e82267b0407b663bc9b0c842832405bc8b414
-Author: Tong Lu <lutong14@huawei.com>
+commit 0b553ccd795fb4a2414fac422563c3cef2ebd6fb
+Author: Kunkun Jiang <jiangkunkun@huawei.com>
 
-KVM: arm64: pvm: Handle WFx traps and virtual timer wakeups
+KVM: arm64: pvm: Use EL1 TLB maintenance for shadow tables
 
-This commit handles WFx traps for PVM guests by checking for wakeup
-conditions before forwarding EL0 traps to EL1, injecting UNDEF for WFxT,
-and arming a background hrtimer when a vCPU blocks in WFI.
+This commit adds PVM early returns to the VHE TLB invalidation callbacks so
+they issue EL1 TLB invalidations instead of switching EL2 state.
 
-> diff --git a/arch/arm64/kvm/pvm/rv_timer.c b/arch/arm64/kvm/pvm/rv_timer.c
-> index 8a29e523f8f8c..5fe4fa27bcc09 100644
-> --- a/arch/arm64/kvm/pvm/rv_timer.c
-> +++ b/arch/arm64/kvm/pvm/rv_timer.c
+> diff --git a/arch/arm64/kvm/hyp/vhe/tlb.c b/arch/arm64/kvm/hyp/vhe/tlb.c
+> index 33ac9a8c954e9..d6ecc65fb54a2 100644
+> --- a/arch/arm64/kvm/hyp/vhe/tlb.c
+> +++ b/arch/arm64/kvm/hyp/vhe/tlb.c
 
 [ ... ]
 
-> @@ -161,6 +171,47 @@ void kvm_rv_timer_vcpu_load(struct kvm_vcpu *vcpu)
->  	rv_timer_emulate(ctx);
+> @@ -89,11 +90,24 @@ static void exit_vmid_context(struct tlb_inv_context =
+*cxt)
+>  	local_irq_restore(cxt->flags);
 >  }
 > =20
-> +static enum hrtimer_restart kvm_bg_timer_expire(struct hrtimer *hrt)
+> +static void pvm_tlb_flush_all(void)
 > +{
-> +	struct rv_timer_cpu *timer;
-> +	struct kvm_vcpu *vcpu;
-> +	u64 ns;
-> +
-> +	timer =3D container_of(hrt, struct rv_timer_cpu, bg_timer);
-> +	vcpu =3D timer->vtimer.vcpu;
-> +
-> +	/*
-> +	 * Check that the timer has really expired from the guest's
-> +	 * PoV (NTP on the host may have forced it to expire
-> +	 * early). If we should have slept longer, restart it.
-> +	 */
-> +	ns =3D kvm_rv_timer_compute_delta(&timer->vtimer);
-> +	if (unlikely(ns)) {
-> +		hrtimer_forward_now(hrt, ns_to_ktime(ns));
-> +		return HRTIMER_RESTART;
-> +	}
-> +
-> +	kvm_vcpu_wake_up(vcpu);
-> +	return HRTIMER_NORESTART;
+> +	dsb(ishst);
+> +	__tlbi(vmalle1is);
+> +	__tlbi_sync_s1ish_kernel();
+> +	isb();
 > +}
 
-[Severity: Medium]
-Can kvm_rv_timer_compute_delta() overflow and return 0 while the guest's
-virtual timer deadline is still in the future?
+[Severity: Low]
+Can pvm_tlb_flush_all() call flush_tlb_all() from asm/tlbflush.h directly
+instead of open-coding the same sequence?  The is_pvm_mode() branch in
+__kvm_tlb_flush_vmid_ipa_nsh() similarly duplicates local_flush_tlb_all().
 
-kvm_counter_compute_delta() passes the unbounded 64-bit cycle delta
-(val - now) directly to cyclecounter_cyc2ns(), which multiplies by
-cc->mult without overflow protection.  Because
-__clocksource_update_freq_scale() caps the overflow-free range at 600
-seconds, any delta above 2^64 / cc->mult (~18-37 minutes) wraps modulo
-2^64.
-
-When the wrapped value shifts down to 0, kvm_bg_timer_expire() wakes the
-vCPU prematurely and kvm_hrtimer_expire() spuriously asserts the virtual
-timer IRQ while now < cval.  Clamping the cycle delta (or using
-mul_u64_u32_shr()) and re-checking cval <=3D now on expiry would avoid
-this.
+Reusing the helpers from asm/tlbflush.h avoids silently missing future
+arm64 EL1 TLBI erratum workarounds or barrier updates.
 
 [ ... ]
 
-> @@ -169,7 +220,19 @@ void kvm_rv_timer_vcpu_put(struct kvm_vcpu *vcpu)
->  	if (unlikely(!timer->enabled))
->  		return;
+> @@ -157,6 +179,11 @@ void __kvm_tlb_flush_vmid_range(struct kvm_s2_mmu *m=
+mu,
+>  	struct tlb_inv_context cxt;
+>  	unsigned long stride;
 > =20
-> +	/*
-> +	 * Cancel soft timer emulation, because the only case where we
-> +	 * need it after a vcpu_put is in the context of a sleeping VCPU, and
-> +	 * in that case we already factor in the deadline for the virtual
-> +	 * timer when scheduling the bg_timer.
-> +	 *
-> +	 * In any case, we re-schedule the hrtimer for the virtual timer when
-> +	 * coming back to the VCPU thread in kvm_timer_vcpu_load().
-> +	 */
->  	soft_timer_cancel(&ctx->hrtimer);
-> +
-> +	if (kvm_vcpu_is_blocking(vcpu))
-> +		kvm_rv_timer_blocking(vcpu);
->  }
+> +	if (is_pvm_mode()) {
+> +		pvm_tlb_flush_all();
+> +		return;
+> +	}
 
-[Severity: High]
-Can cancelling ctx->hrtimer here deadlock when a blocking vCPU schedules
-out?
+[Severity: Medium]
+Can kvm_tlb_flush_vmid_range() invoke pvm_tlb_flush_all() in a tight loop
+for large ranges on CPUs with FEAT_TLBIRANGE?
 
-soft_timer_start() arms ctx->hrtimer with unpinned HRTIMER_MODE_ABS_HARD,
-so timer migration can run kvm_hrtimer_expire() on a sibling CPU sharing
-LLC while the vCPU thread is switching out on CPU0:
+arch/arm64/kvm/hyp/pgtable.c:kvm_tlb_flush_vmid_range() {
+	if (!system_supports_tlb_range()) {
+		kvm_call_hyp(__kvm_tlb_flush_vmid, mmu);
+		return;
+	}
 
-CPU0                                 CPU1 (<hardirq>)
-__schedule()
-  lock(rq0->lock) [IRQs off]
-  prev->on_rq =3D 0 (on_cpu =3D=3D 1)
-  prepare_task_switch()
-    kvm_sched_out()
-      ...
-      kvm_rv_timer_vcpu_put()
-        hrtimer_cancel(&ctx->hrtimer)
-          <-- spins for CPU1         kvm_hrtimer_expire()
-                                       kvm_rv_timer_update_irq()
-                                         kvm_vgic_inject_irq()
-                                           ...
-                                           try_to_wake_up(prev)
-                                             smp_cond_load_acquire(
-                                               &prev->on_cpu, !VAL)
-                                               <-- spins forever
+	pages =3D size >> PAGE_SHIFT;
+	while (pages > 0) {
+		inval_pages =3D min(pages, MAX_TLBI_RANGE_PAGES);
+		kvm_call_hyp(__kvm_tlb_flush_vmid_range, mmu, addr, inval_pages);
+...
+}
 
-When cpu_rq(0)->nr_running > 0 on the same LLC, ttwu_queue_wakelist()
-returns false and CPU1 spins on prev->on_cpu while holding prev->pi_lock.
-CPU0 holds rq0->lock with IRQs disabled and cannot reach finish_task()
-until kvm_hrtimer_expire() returns, resulting in a two-CPU hard lockup
-triggerable by a guest looping virtual timer programming and WFI.
+Because __kvm_tlb_flush_vmid_range() ignores start and pages in PVM mode,
+flushing a memslot larger than MAX_TLBI_RANGE_PAGES (8 GiB with 4 KiB pages)
+during dirty logging issues ceil(size / 8 GiB) broadcast TLBI VMALLE1IS
+flushes even though the first one already invalidated all translations.
 
-Pinning ctx->hrtimer with HRTIMER_MODE_ABS_PINNED_HARD or cancelling it
-before schedule() in kvm_arch_vcpu_blocking() avoids this deadlock.
+Short-circuiting kvm_tlb_flush_vmid_range() on is_pvm_mode() alongside
+!system_supports_tlb_range() would collapse this to a single flush.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223032939.2588=
--1-jiangkunkun@huawei.com?part=3D39
+-1-jiangkunkun@huawei.com?part=3D46
