@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797999026;
-	b=BFndFOvQYbit+0oLoAZbVGEG5KFLquN2K7z11tD1Eu5qMiS8yTHGKnsis/PyAuchWs3b
-	 MM54MPHjPyMGdTfRPulCQWMF8z/YWfTrZhCp08npKuama+1nqz9DTJX60snPyBMXxH4Jl
-	 K+8/bM1ruI6eZJUuQFhGKRSO85mKem5BxK3hcOK6KNgXj18QVKFCa18tp0XK3bsTISUnP
-	 1kk0K4MH7o0hQmF3FZBnpcgeHGw0FpvIIRTBiuPEvRBOstxR9sTnaZCo/wo0b9QqvHQjf
-	 MuN1ldqxo8MRdzi4TbuUrFkKJEGFAAX3NMSgajYKJof6PcSSAJWhlKMwkF2BEPxnwpQ==
+	t=1797999159;
+	b=nja1ZWZbBnWf2Svf5XqC6dzC5u/ZupbrE/jl1eccXgl8O4fLtsfGUEkDDNef8JFI+qqX
+	 FrYs9SPXCylN6BJPpzwct7baaCuxSB3dtUepKbMJ36Y/2Mro77103Mcddhi7kJ0WTuLsM
+	 1Vk82YxfxI7r3Han+bcL/kTdDQWhaIxZHLFn2Zkh/4loyaMcnHG6tz15B52faX3O1GFMQ
+	 Sm+asW3cXF55nhN61TYhnYl+xwrzMo+1Qxuhssev5mPNMkqQivMmnq/ojNlGisNzohX5e
+	 03ogAdXo2CZSWMnJwDGHIcKnnlQIVEXaLu5KWcs47afg5O6iHcFzwmUlOeKbiiDB1RQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797999026;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797999159;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=k4A1rJV+ByjXDcKnOK5e2sAWEtFkeVfLA3jjzFeRSXA=;
-	b=G/gh63fWsseOm7pRJKB5o1U/icEce1ZgKttWJabbyK7mC5YAsL9Q7rPq8QWYFlsrLQS7
-	 ZDhtORKJeoUqTowxQQAmsK1bjZhZHqn846FmHf3FGhVFEFH9clP8kQPE73y4XUTahL3tW
-	 QHYFkJQ6DtrMzRHpchhW4hGEqFGQluRUx9ND3WFw8iQsN3a222//CeRo58oi6MnPws8tV
-	 oksSfzA4h5Uvn02U9ou1BgguYyGyGZm7T76LN+Xv0xb8QoeGOipQ1V9VD5J4pNSEad1JT
-	 xF4BfF/p5D8UOJ2bR4yiregnVohpTV2+OqFCD0StEINP6ILcTWyXqQrM3ePR9rfgcfw==
+	bh=nQZAoIaUb/RuPq4Xz+TWyhpZ2MCe18vm7cBQXaNZ5+4=;
+	b=WyPlWnMjXrDPURZKBHN0j804dheY1iu3x/HL8tYLxvQdDwSeGfPEbIQKfNJ9ALd04MrT
+	 4DFuH//unzEmBj6dnH6FnRuUPdu9hXxnffEHetbt2Qq4CA30/HVmUc08XPY1EQxIVn8Kp
+	 1E6c5MQNMZR5kBUqDA+Iwl+oJZVSYyGjhrUItpkO8wZSt1+eXYbXunx4jbpLgN6UCXh28
+	 tG28tfcUVbojbygQO/GIOJ9tfltEtmTxNB2hBa0aEYcvSq3m7BelcGADtmGLl3XpShutg
+	 Q0Z+5/jpPqnoCSla/kVeMG5ZhtKlr8lMNR9/r6k5uS20bZG1shg58s2vX7EmwJsvHoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nhAfFrxt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n+VGFS0I;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60BC7606A31A;
-	Wed, 23 Dec 2026 04:10:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48D28606A31A;
+	Wed, 23 Dec 2026 04:12:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nhAfFrxt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 07AF31F000D9;
-	Wed, 23 Dec 2026 04:10:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n+VGFS0I
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E025B1F000D9;
+	Wed, 23 Dec 2026 04:12:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797999026;
-	bh=k4A1rJV+ByjXDcKnOK5e2sAWEtFkeVfLA3jjzFeRSXA=;
+	s=k20260515; t=1797999159;
+	bh=nQZAoIaUb/RuPq4Xz+TWyhpZ2MCe18vm7cBQXaNZ5+4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=nhAfFrxtYvLlJ7jR8aPj2OtsRg2fv9Rj2CNLGZnKWkhx8xGdaw+LlR7c+xh4U8s/m
-	 RssHlShHdYqaW0nRovHFcZazj/6BH4/a5WiQdpUaQeLQYepVH4QkgMJFRlkl9kH4jK
-	 R8lRL3zcY76Yd7mbICJXTrKPwbMFecUIEozhVhKZA0jGBAl7SYsgXtPdwZOJD2OtEH
-	 iY/ajoSOqhOYWN7h/nILfu+iITvXwv+2lluXE7UaMYuLokbuPTZbdmvNp3SLH6h4Ro
-	 uh+dak0gvurN5ldOJXJOlP3aHNNemzJAOThurUr4bYbkpMT3bev/jDtHnnO5k4v8u6
-	 dLPsAV9TJpaPw==
-Message-ID: <sashiko-outbox-285453@kernel.org>
+	b=n+VGFS0Iu8C8FrBIN4cDbbX6c07npUl3xpG2NCQQbjo5gOIsP33eoNsHCYKZrgPkJ
+	 NgMNvGI44CN/gULXmnShXMencbNP35UbEQN2DgMJBIPU8aXssrw4hma069vfz18jlN
+	 kb4p0FQV2xEb+U+gL/uA1LtbCWaPqE6zkMXl1ChRGXbwUWnf0rjfT86Cpijxvcre/f
+	 ubA6YKUfWPZYzU8Sx4gNefHsU3nSC0f9S7QkabnviUfLnM1eOjxrzVWZOm2lccoa60
+	 zGpJq4RKzdl9X+BpCdxDYaLvBgGBVBe5bFW+xvu51riPLjkzwo13W0+/IWQAz/xkdo
+	 1vMB5Wprx2KOA==
+Message-ID: <sashiko-outbox-285454@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 27/86] KVM: arm64: pvm: Emulate SCTLR_EL1
+Subject: Re: [RFC PATCH 20/86] KVM: arm64: pvm: Emulate ERET
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Kunkun Jiang" <jiangkunkun@huawei.com>
 Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, "Oliver Upton" <oupton@kernel.org>, "Marc
  Zyngier" <maz@kernel.org>
-In-Reply-To: <20261223032939.2588-28-jiangkunkun@huawei.com>
+In-Reply-To: <20261223032939.2588-21-jiangkunkun@huawei.com>
 References: <20261223032939.2588-1-jiangkunkun@huawei.com>
- <20261223032939.2588-28-jiangkunkun@huawei.com>
+ <20261223032939.2588-21-jiangkunkun@huawei.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvmarm@lists.linux.dev
@@ -61,85 +61,73 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 04:10:25 +0000
+Date: Wed, 23 Dec 2026 04:12:38 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] KVM: arm64: PVM_SCTLR_UNSUPPORTED omits PAuth, SME, and MTE
-  control bits
-- [Low] KVM: arm64: pvm_access_sctlr() leaves RES0 and NMI bits unmasked
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] KVM: arm64: pvm: unsanitized SPSR_EL1 bits in
+  kvm_pvm_emulate_eret()
 --
 
-commit 5eebb29b43ba66655cf3ab83bf1f0eaac7ccb07f
-Author: Xiaodong Xie <xiexiaodong16@huawei.com>
+commit 368dce0aca1ada4753d1afbbc8589fbc699a3784
+Author: Kunkun Jiang <jiangkunkun@huawei.com>
 
-KVM: arm64: pvm: Emulate SCTLR_EL1
+KVM: arm64: pvm: Emulate ERET
 
-This commit adds PVM-specific SCTLR_EL1 write masking in pvm_access_sctlr()
-and userspace restore validation in set_sctlr() to keep endianness, alignme=
-nt
-checking, and unsupported feature controls clear.
+This patch emulates ERET for PVM guests by decoding it on UNKNOWN exits,
+validating the target mode in SPSR_EL1, applying instruction TBI to ELR_EL1,
+and reusing nested KVM's illegal exception return PSTATE handling.
 
-> diff --git a/arch/arm64/kvm/sys_regs.c b/arch/arm64/kvm/sys_regs.c
-> index a2467bc59760a..d69d7491f5790 100644
-> --- a/arch/arm64/kvm/sys_regs.c
-> +++ b/arch/arm64/kvm/sys_regs.c
-> @@ -635,6 +635,35 @@ static void get_access_mask(const struct sys_reg_des=
-c *r, u64 *mask, u64 *shift)
->  	}
->  }
-> =20
-> +/* PVM requires little-endian guests with A clear and hides these featur=
-es. */
-> +#define PVM_SCTLR_UNSUPPORTED	(SCTLR_ELx_A | SCTLR_ELx_EE | SCTLR_EL1_E0=
-E | \
-> +				 SCTLR_EL1_BT0 | SCTLR_EL1_BT1 | \
-> +				 SCTLR_EL1_ATA | SCTLR_EL1_ATA0 | \
-> +				 SCTLR_EL1_TCF_MASK | SCTLR_EL1_TCF0_MASK | \
-> +				 SCTLR_EL1_EnALS | SCTLR_EL1_EnASR | \
-> +				 SCTLR_EL1_EnAS0 | SCTLR_EL1_MSCEn | \
-> +				 SCTLR_EL1_EnRCTX | SCTLR_EL1_EnFPM)
+[ ... ]
 
-[Severity: Medium]
-Should PVM_SCTLR_UNSUPPORTED also include the PAuth, SME, and remaining MTE
-control bits?
+> diff --git a/arch/arm64/kvm/pvm/exception.c b/arch/arm64/kvm/pvm/exceptio=
+n.c
+> new file mode 100644
+> index 0000000000000..17b7fc677dcfc
+> --- /dev/null
+> +++ b/arch/arm64/kvm/pvm/exception.c
 
-PVM_SCTLR_CLEAR in arch/arm64/kvm/hyp/vhe/switch.c unconditionally clears
-SCTLR_EL1_EnIA, SCTLR_EL1_EnIB, SCTLR_EL1_EnDA, SCTLR_EL1_EnDB, and
-SCTLR_ELx_ENTP2 on every guest run because PVM hides PAuth and SME.  In
-addition, sctlr_el1_feat_map in arch/arm64/kvm/config.c maps SCTLR_EL1_ITFS=
-B,
-SCTLR_EL1_TCSO, and SCTLR_EL1_TCSO0 as MTE controls alongside ATA, ATA0, TC=
-F,
-and TCF0.
+[ ... ]
 
-Because these bits are omitted from PVM_SCTLR_UNSUPPORTED, a PVM guest
-writing them reads them back as 1 instead of 0, and set_sctlr() accepts a
-userspace restore with them set rather than returning -EINVAL even though
-PVM cannot honour that state.
-
-> +
-> +static bool pvm_access_sctlr(struct kvm_vcpu *vcpu,
-> +			     struct sys_reg_params *p,
-> +			     const struct sys_reg_desc *r)
+> +void kvm_pvm_emulate_eret(struct kvm_vcpu *vcpu)
 > +{
-> +	if (p->is_write)
-> +		p->regval &=3D ~PVM_SCTLR_UNSUPPORTED;
+> +	u64 spsr =3D ctxt_sys_reg(&vcpu->arch.ctxt, SPSR_EL1);
 > +
-> +	return access_rw(vcpu, p, r);
+> +	switch (pvm_eret_target(spsr)) {
+> +	case PVM_ERET_LEGAL:
+> +		break;
+> +	case PVM_ERET_ILLEGAL:
+> +		spsr =3D kvm_illegal_eret_pstate(vcpu, spsr);
+> +		break;
+> +	case PVM_ERET_EL1T:
+> +		kvm_inject_undefined(vcpu);
+> +		return;
+> +	}
+> +
+> +	/* Let the CPU resolve PSTATE.IL and faults at the return PC. */
+> +	*vcpu_pc(vcpu) =3D pvm_eret_pc(&vcpu->arch.ctxt);
+> +	*vcpu_cpsr(vcpu) =3D spsr;
 > +}
 
 [Severity: Low]
-This rests on an ARM architecture detail that could not be confirmed from
-the kernel source: must SCTLR_EL1 RES0 bits (SCTLR_EL1_RES0) and hidden
-FEAT_NMI controls (SCTLR_EL1_NMI, SCTLR_EL1_SPINTMASK) be strictly RAZ/WI
-rather than allowing a written 1 to read back as 1?
+Can guest-controlled reserved or extension bits in SPSR_EL1 reach hardware
+SPSR_EL1 here and affect physical EL0 or host EL1 execution?
 
-If so, PVM keeps guest SCTLR_EL1 in memory (SYSREGS_ON_CPU is clear in
-kvm_vcpu_load_pvm()) and skips kvm_vcpu_apply_reg_masks() with NV disabled.
-Because pvm_access_sctlr() only masks PVM_SCTLR_UNSUPPORTED, a guest writing
-1 to those bits reads back 1 and set_sctlr() accepts them on restore.
+On PVM_ERET_LEGAL, kvm_pvm_emulate_eret() copies the guest's raw SPSR_EL1
+(writable via MSR SPSR_EL1 in access_spsr()) into *vcpu_cpsr(vcpu).  On
+entry, pvm_to_phys_pstate() only masks BTYPE, DAIF, and mode bits before
+writing hardware SPSR_EL1, unlike valid_native_regs() in ptrace.c.
+
+This rests on an architecture detail not confirmed from the kernel source:
+on CPUs with FEAT_NMI (ALLINT), FEAT_EBEP (PM), FEAT_GCS (EXLOCK),
+FEAT_PAuth_LR (PACM), or FEAT_UINJ (UINJ), or for RES0 bits, can setting
+those bits in physical SPSR_EL1 take effect on an EL1-to-EL0t ERET?
+
+If so, a PVM guest kernel could use MSR SPSR_EL1 and ERET to mask host
+EL1 exceptions or alter physical PSTATE behavior across the guest-to-host
+boundary.  Filtering pvm_to_phys_pstate() to an explicit allowlist of safe
+EL0 bits (plus PSR_IL_BIT) would keep guest-controlled bits out of hardware.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223032939.2588=
--1-jiangkunkun@huawei.com?part=3D27
+-1-jiangkunkun@huawei.com?part=3D20
