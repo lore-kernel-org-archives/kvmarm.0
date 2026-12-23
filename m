@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798001822;
-	b=Hq2CzrlqUnJ6JuzEojUsZKuTtLtLs3PRacI6XU9IvL94GtbSDnkQxbhV9Mp+IMbbjrU2
-	 oZ9kxRkvt79ULMFMCoVXJi3zx1JX9w1kzoy/Uk9XsG+knUcwEk8H0aKgFGgFeHrx8T++Q
-	 VJ9cSRfjDuB9hJ7sJEwB0gdi02pnKEP4237D2mW0vYIHsJb0EXc75sCvciMVerPGNV1gf
-	 hFh6h7rEz1E7xG7bqUcv1h7kgBl4r6FJ41XYJpqaLpN6TE8tr5EAz/4oPvzvqzVlX/uGK
-	 /yd8Fy6RLgMk+mIJnUncrOtherGwGxGewVckIZHMmIwYlOWEOUlW5hVhFSHBy1qhAMQ==
+	t=1798001849;
+	b=m2U/AgCNCDWMEGuVJVcZBSxPrPLk6aSwMZxvwqTZ+zu3HFPKcCrthDmRqsIYndoYh1NS
+	 DwuIbVI0BFYLn5x7nh5+pCzhN7FOxpAwfAfFm0RlHMHH1y21sZm//8IGFuDxJ1Vddet1F
+	 RzLlDIQsjDp3FEUv8h4PTcvdrRVKtu5QFv0IsGlM9/Xu8WVxFlr4jlAXZ7cP2jFC5B6R8
+	 qAzD/UShcge/YGcNQmvLmunP/gBVaf1dMoy0pzglwOl3ss7cmM8telqnvQ/vJXQdzRUlA
+	 qiznVpN9fa4DbsyZaBf9n187C+Igp8YebxrF1oq8vaqiSziZgQr1IlfkkZOec3esdgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798001822;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798001849;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=1DSfS72FdeMC8vKC6lKds0QKE/eoig/BqERFFx0TqX0=;
-	b=j2LDdKuKkX9V2onn2a8gA/dPbzQvn0wkERGzHDYFv7VjSpOFpuS/JHQMf2UBw33N8vUc
-	 7/G8hOVS2x9uNl12YOLstBBs125wkKk+3odrjH8JTeHKtCgw6kw6zO70WEopNQG8IGcFQ
-	 te4oEVmKoeZYJq1zGPwY4hc9vtlm3GV5SkwPbBSR/nl3nzotCvlTXJlIocxpQ2XJ5eEJ7
-	 4QgyW5uxleRbacrS/xlMPUpyYKdfWwwEtyfeNnTH+dddx1vO/d5uql6VmTrY4Z9MHe2RC
-	 M8nQ0Fq+9ucYGbGPcMElpomAbqKYF+NGtbayzyDrocybauboc2gU4qm7lO6kzLxcy5w==
+	bh=dNxUufKHeXPfXgWE57ywHJgcdgQtZAwIqJcBRDi6/as=;
+	b=GK535aPDweI0EVBMPfy+5KIZStSSYhEPMZxaGW2L9x1Wy7mIt7BxAiCLP4daasEfw4zh
+	 F9ikCnY7dGpqdxxt+Qe1FY6ZiKlj3buUmAvLA9w3EpqWuIh6xC00r4moSPcHsiK7dFGv7
+	 fpDVQCVSJwdFPA6qvGoe/4cN79zRv799OD+BFnLd9ceg9Rf2B7fKkfxRTeWgbDdjC8qH/
+	 WiheN3+sUSQZ3BQbeEbTCYmPK++2cdD6nfjk1EvqKm1vXuF5I/IE2Npvi6cYot2sIM2sa
+	 qfS8sPKJV6eycnSSI5IdZ80LatpUE6n3FK1bT4/T+H0b3ZKOShW9sVoQtzWlqCw8kAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ew+PAgVx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H4aLJAza;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4179C606A31A;
-	Wed, 23 Dec 2026 04:57:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FEDF606A31A;
+	Wed, 23 Dec 2026 04:57:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ew+PAgVx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A67441F000D9;
-	Wed, 23 Dec 2026 04:57:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H4aLJAza
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBB281F000D9;
+	Wed, 23 Dec 2026 04:57:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798001821;
-	bh=1DSfS72FdeMC8vKC6lKds0QKE/eoig/BqERFFx0TqX0=;
+	s=k20260515; t=1798001849;
+	bh=dNxUufKHeXPfXgWE57ywHJgcdgQtZAwIqJcBRDi6/as=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Ew+PAgVxHgLSKR1IdloY8khvEZTqg/uGrU++vyNV7nODbHrpXEaQUbtH6KY0rj8jc
-	 LhLd5NAwBviVH7Khjv02HbU+yXnq27W1YHYXaneneFNJ87ZoPehMbXJBD6VwRJAOQT
-	 sn3gOL8mIJP0Fmf4YLNpun9wWb5BzZzgpHZAfKeSwtLZqRAQzhS0qTugxZIOz0CFAX
-	 vn+LIe4YAyRZoLm3pVow+Mf62m8X5/o5bWvkGQt89i9VKqHkELft243lnhZqCq3LYP
-	 zl+jXV3iey4wVjJHNaFxWJJRa4cStija83W53VbnArdamAVKVAmkTBZlLml79YiDs/
-	 aMqy3KTZlhctg==
-Message-ID: <sashiko-outbox-285546@kernel.org>
+	b=H4aLJAzaYBbS+S6e3I4g7uaF/fj0f7w7PJZmACCttNDtWSqjVtEFlfzFqUx22+AL3
+	 fe5zbkBa9ehF9Ove9sCoKBg4dZjpjZnZAtz7pynsmWWjLhKVHMOB+nb/VwZUssj0Cd
+	 awkgMfAN2WulGerM0i2BYwDZUT9hIPn/hE7Ih10b/9nXNoQriJvEge1wSmD8namWgB
+	 SKIOMCW3fLGmm5UTWqesP6AQj98YBIsbSRkaZw8YHiJ8j2hXah99UaR4JdJL1ZKNDT
+	 euAiK3WnyEjpBq0t5p864JJeCVLBKOJr7AM6OgBYpKW9M3repDfJCtdtS6QrkQdCOX
+	 zFofNuOFKbJHw==
+Message-ID: <sashiko-outbox-285547@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 78/86] KVM: arm64: pvm: Invalidate shadow mappings
- through reverse indices
+Subject: Re: [RFC PATCH 85/86] KVM: arm64: pvm: Batch targeted invalidation
+ of kernel shadow ranges
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Kunkun Jiang" <jiangkunkun@huawei.com>
 Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, "Oliver Upton" <oupton@kernel.org>, "Marc
  Zyngier" <maz@kernel.org>
-In-Reply-To: <20261223032939.2588-79-jiangkunkun@huawei.com>
+In-Reply-To: <20261223032939.2588-86-jiangkunkun@huawei.com>
 References: <20261223032939.2588-1-jiangkunkun@huawei.com>
- <20261223032939.2588-79-jiangkunkun@huawei.com>
+ <20261223032939.2588-86-jiangkunkun@huawei.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvmarm@lists.linux.dev
@@ -62,216 +62,179 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 04:57:01 +0000
+Date: Wed, 23 Dec 2026 04:57:28 +0000
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Critical] KVM: arm64: pvm: pvm_vm_mem_abort() relaxes perms on stale
-  PFN
-- [High] KVM: arm64: pvm: VM exit skips shadow unmap and kernel TLB
-  flush
-- [Medium] KVM: arm64: pvm: pvm_unmap() early return breaks
-  kvm_pvm_rmap_recover()
-- [Medium] KVM: arm64: pvm: kvm_pvm_rmap_invalidate() regresses large
-  range unmaps
-- [Low] KVM: arm64: pvm: unmarked writes to invalidate_seq and
-  rmap->state
+- [Medium] KVM: arm64: stage2_unmap_selected_walker() drains TLB batch
+  on empty PTEs
+- [Medium] KVM: arm64: kvm_pvm_flush_shadow_tlb_entries() 1 KiB stack
+  copy and sort
+- [Low] KVM: arm64: unconditional batch alloc in
+  kvm_pvm_unmap_shadow_range()
+- [Low] KVM: arm64: unbatched kernel walk in kvm_pvm_unmap_shadow_asid()
 --
 
-commit 27e475ccafab659599e3aac6b4744a7e2b1563a8
+commit f5e8a3f996186bb7b99aa6b0f658d2b6d89ee617
 Author: Kunkun Jiang <jiangkunkun@huawei.com>
 
-KVM: arm64: pvm: Invalidate shadow mappings through reverse indices
+KVM: arm64: pvm: Batch targeted invalidation of kernel shadow ranges
 
-This commit replaces full shadow unmaps in kvm_unmap_gfn_range() and
-kvm_arch_flush_shadow_memslot() with reverse-index invalidation via
-kvm_pvm_rmap_invalidate(), falling back to kvm_pvm_rmap_recover() when the
-reverse index is incomplete or untrusted.
+This patch batches targeted TLB invalidation for multi-page kernel shadow
+range unmaps by collecting leaf entries with the selective walker and
+flushing them through kvm_pvm_flush_shadow_tlb_entries().
 
-> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
-> index 5453d3691ebc7..7d3e8d9da6dd2 100644
-> --- a/arch/arm64/kvm/mmu.c
-> +++ b/arch/arm64/kvm/mmu.c
-> @@ -3000,7 +3000,8 @@ bool kvm_unmap_gfn_range(struct kvm *kvm, struct kv=
-m_gfn_range *range)
->  		return false;
+> diff --git a/arch/arm64/kvm/hyp/pgtable.c b/arch/arm64/kvm/hyp/pgtable.c
+> index ad9aa951cdf14..581fd2fd91171 100644
+> --- a/arch/arm64/kvm/hyp/pgtable.c
+> +++ b/arch/arm64/kvm/hyp/pgtable.c
+> @@ -1448,7 +1448,7 @@ static void stage2_unmap_drain(struct stage2_unmap_=
+selected_data *data)
+>  		return;
 > =20
->  	if (is_pvm_mode()) {
-> -		kvm_pvm_unmap_all(kvm, may_block);
-> +		if (!kvm_pvm_rmap_invalidate(kvm, range->start, range->end, may_block))
-> +			kvm_pvm_rmap_recover(kvm, may_block);
->  		return false;
->  	}
+>  	/* Complete invalidation before cleaning memory or dropping references.=
+ */
+> -	kvm_call_hyp(__kvm_tlb_flush_vmid, data->pgt->mmu);
+> +	kvm_pvm_flush_shadow_tlb_entries(data->pgt->mmu, data->batch, data->nr);
+>  	for (i =3D 0; i < data->nr; i++)
+>  		stage2_unmap_one(&data->batch[i], KVM_PGTABLE_WALK_LEAF, true);
+>  	data->nr =3D 0;
 
-[Severity: Critical]
-Can pvm_vm_mem_abort() grant write permission on a stale read-only host PFN
-before kvm_pvm_rmap_recover() unmaps it?
+[Severity: Low]
+Now that stage2_unmap_drain() uses kvm_pvm_flush_shadow_tlb_entries()
+instead of a full VMID flush, can kvm_pvm_unmap_shadow_asid() pass its
+already-allocated batch instead of NULL for kernel roots?
 
-If a guest maps VA X to a host read-only page (GFN A), reads it to install a
-read-only shadow PTE, then updates its guest stage-1 PTE for VA X to point =
-to
-a writable guest RAM page (GFN B) without issuing a TLBI, a write fault on
-vCPU1 resolves GFN B as writable.  kvm_pvm_rmap_begin() finds the existing
-entry for VA X without checking that entry->gfn matches ctx->gfn, so
-kvm_pgtable_stage2_relax_perms() clears AP2 on the live shadow PTE while it
-still points to PFN(A):
+In arch/arm64/kvm/pvm/mmu.c:kvm_pvm_unmap_shadow_asid(), the kernel root
+loop still calls pvm_unmap_selected(..., NULL) when may_have_non_global is
+set, leaving those scans on per-leaf TLB invalidations under
+write_lock(&kvm->mmu_lock) even though batch is already allocated in the
+same function.
 
-vCPU1                             vCPU2
-write to VA X (perm fault)
-pvm_handle_guest_abort()
-  walks guest S1 -> GFN B (RW)
-pvm_vm_mem_abort()
-  read_lock(&kvm->mmu_lock)
-  kvm_pvm_rmap_begin()
-  kvm_pgtable_stage2_relax_perms()
-    makes shadow PTE writable     <-- still points to read-only PFN(A)
-  kvm_pvm_rmap_check()
-    marks rmap PVM_RMAP_UNTRUSTED
-  read_unlock(&kvm->mmu_lock)
-                                  write to VA X  <-- corrupts host PFN(A)
-  write_lock(&kvm->mmu_lock)
-  kvm_pvm_rmap_recover()
-
-Until kvm_pvm_rmap_recover() acquires the write lock and tears down the
-shadow mappings, another vCPU sharing the same suser_mmu or skern_mmu can
-write through VA X and corrupt host read-only pages such as the global zero
-page or read-only page-cache pages.  Checking entry->gfn =3D=3D ctx->gfn in
-kvm_pvm_rmap_begin() before calling kvm_pgtable_stage2_relax_perms() would
-avoid mutating a stale PTE.
-
-[Severity: High]
-Does normal VM process exit skip unmapping and TLB-flushing suser_mmus and
-skern_mmus?
-
-During do_exit(), exit_mm() runs exit_mmap() -> kvm_mmu_notifier_release() =
-->
-kvm_arch_flush_shadow_all(), which calls kvm_uninit_stage2_mmu() and clears
-kvm->arch.mmu.pgt to NULL without unmapping suser_mmus or skern_mmus.  When
-exit_files() later calls kvm_pvm_destroy_mmu() -> kvm_pvm_unmap_all() ->
-pvm_unmap(), pvm_unmap() returns early on !kvm->arch.mmu.pgt.
-
-pvm_free_mmu() then frees kern_pgd_page and the shadow page tables for
-skern_mmus.  Because skern_mmus have shadow_asid =3D=3D 0 (making
-pvm_asid_free(0) a no-op) and __pvm_restore_stage1() does not flush global
-TLB entries on guest exit, stale global EL1 TLB entries can remain pointing
-to freed page tables and host pages.
-
-> diff --git a/arch/arm64/kvm/pvm/rmap.c b/arch/arm64/kvm/pvm/rmap.c
-> index 3c4288dd96a97..ec433065690b0 100644
-> --- a/arch/arm64/kvm/pvm/rmap.c
-> +++ b/arch/arm64/kvm/pvm/rmap.c
+> diff --git a/arch/arm64/kvm/pvm/mmu.c b/arch/arm64/kvm/pvm/mmu.c
+> index 92d72cb9ccf23..dc2a82d7890f4 100644
+> --- a/arch/arm64/kvm/pvm/mmu.c
+> +++ b/arch/arm64/kvm/pvm/mmu.c
 
 [ ... ]
 
-> @@ -549,3 +569,49 @@ void kvm_pvm_rmap_reclaim_leaf(struct kvm_s2_mmu *mm=
-u, u64 addr)
+> @@ -816,6 +817,9 @@ void kvm_pvm_unmap_shadow_range(struct kvm *kvm, u64 =
+addr, u64 size)
+>  		kvm_pvm_unmap_shadows(kvm, true);
+>  		return;
 >  	}
->  	arch->rmap.blocked--;
->  }
-> +
-> +bool kvm_pvm_rmap_invalidate(struct kvm *kvm, gfn_t start, gfn_t end,
-> +			     bool may_block)
-> +{
-> +	struct kvm_pvm_rmap *rmap =3D &kvm->arch.rmap;
-> +
-> +	lockdep_assert_held_write(&kvm->mmu_lock);
-> +	if (start >=3D end)
-> +		return true;
-> +	kvm->arch.invalidate_seq++;
+> +	if (kernel && size > PAGE_SIZE)
+> +		batch =3D kmalloc_array(KVM_PVM_UNMAP_BATCH_SIZE, sizeof(*batch),
+> +				      GFP_NOWAIT);
 
 [Severity: Low]
-Should this increment of kvm->arch.invalidate_seq and the assignment to
-rmap->state below use WRITE_ONCE()?
+Should this 4 KiB batch allocation be deferred until the first kernel
+shadow MMU that can actually use it (mmu->mmu.pgt && !mmu->tlbi_broad &&
+addr < limit)?
 
-pvm_handle_guest_abort() reads READ_ONCE(kvm->arch.invalidate_seq) and
-pvm_vm_mem_abort() reads READ_ONCE(kvm->arch.rmap.state) outside
-kvm->mmu_lock, so these plain writes form a data race under KCSAN.
+pvm_vm_mem_abort() permanently sets mmu->tlbi_broad on the first block or
+contiguous kernel mapping fault, after which every multi-page kernel range
+TLBI falls back to pvm_unmap_mmu() and allocates and frees batch unused
+under write_lock(&kvm->mmu_lock).
 
-> +	if (rmap->state !=3D PVM_RMAP_COMPLETE)
-> +		return false;
-> +	for (;;) {
-> +		struct pvm_rmap_entry *entry;
-> +		struct pvm_rmap_bucket *bucket;
-> +		struct kvm_s2_mmu *mmu;
-> +		u64 addr;
-> +		int ret;
+[ ... ]
+
+> @@ -830,13 +834,22 @@ void kvm_pvm_unmap_shadow_range(struct kvm *kvm, u6=
+4 addr, u64 size)
+>  			pvm_unmap_mmu(mmu, false);
+>  		} else {
+>  			limit =3D BIT_ULL(mmu->mmu.pgt->ia_bits);
+> -			if (addr < limit)
+> +			if (addr < limit && batch) {
+> +				u64 range_size =3D min(size, limit - addr);
+> +				int ret;
 > +
-> +		entry =3D pvm_rmap_find_gfn(rmap, start, end);
-> +		if (!entry) {
-> +			bucket =3D pvm_rmap_find_bucket(rmap, start, end);
-> +			if (!bucket)
-> +				break;
-> +			entry =3D hlist_entry(bucket->deps.first, struct pvm_rmap_dep,
-> +					    bucket_link)->entry;
-> +		}
-> +		mmu =3D entry->mmu;
-> +		addr =3D entry->addr;
-> +		/* The walker must revoke borrowed kernel roots before freeing tables.=
- */
-> +		ret =3D mmu->pgt ? kvm_pgtable_stage2_unmap(mmu->pgt, addr, PAGE_SIZE)=
- :
-> +				 -EINVAL;
-> +		/* The helper can free entry and every associated dependency. */
-> +		if (ret || pvm_rmap_find_va(mmu, addr) ||
-> +		    rmap->state !=3D PVM_RMAP_COMPLETE)
-> +			rmap->state =3D PVM_RMAP_UNTRUSTED;
+> +				ret =3D kvm_pvm_unmap_shadow_selected(mmu->mmu.pgt,
+> +								    addr, range_size, 0, batch);
+> +				if (ret)
+> +					pvm_unmap_mmu(mmu, false);
+> +			} else if (addr < limit)
+>  				kvm_stage2_unmap_range(&mmu->mmu, addr,
+>  						   min(size, limit - addr), false);
+>  		}
 
 [Severity: Medium]
-Does routing large range invalidations through this per-4KB-page loop witho=
-ut
-a bulk fallback regress memslot removal and large MMU notifier unmaps?
+Does stage2_unmap_selected_walker() prematurely drain the batch on every
+empty PTE hole?
 
-Both kvm_arch_flush_shadow_memslot() and kvm_unmap_gfn_range() previously
-called kvm_pvm_unmap_all(), which walked each MMU in contiguous VA order and
-amortized upper-level descents across L3 tables.  Here every 4KB leaf repea=
-ts
-a root-to-leaf pvm_rmap_find_gfn() search (even while draining dependency
-buckets), runs a fresh 4-level page-table walk across scattered MMUs, and
-performs a second pvm_rmap_find_va() after kvm_pvm_rmap_unmap() already
-looked up the entry.
+__kvm_pgtable_visit() invokes stage2_unmap_selected_walker() with
+KVM_PGTABLE_WALK_LEAF for every zero PTE.  Because empty PTEs fail
+kvm_pte_valid(ctx->old), they fall through to stage2_unmap_drain(data)
+even though stage2_unmap_walker() is a no-op for uncounted invalid PTEs:
 
-For full memslot flushes or large ranges (especially when may_block is false
-and mmu_lock cannot be dropped), this multiplies unmap cost and write-lock
-hold time.  Note that commit "KVM: arm64: pvm: Batch TLB maintenance for
-reverse-map invalidation" later batches the RB-tree lookups, but still leav=
-es
-no bulk fallback, per-leaf 4-level walks across scattered MMUs, and the
-redundant pvm_rmap_find_va().
+arch/arm64/kvm/hyp/pgtable.c:stage2_unmap_selected_walker() {
+	...
+	if (data->batch) {
+		if (kvm_pte_valid(ctx->old) &&
+		    ctx->level =3D=3D KVM_PGTABLE_LAST_LEVEL) {
+			...
+			return 0;
+		}
 
-> +		if (rmap->state !=3D PVM_RMAP_COMPLETE)
-> +			return false;
-> +		if (may_block)
-> +			cond_resched_rwlock_write(&kvm->mmu_lock);
-> +		/* Re-query after every removal and after any MMU teardown. */
-> +		if (rmap->state !=3D PVM_RMAP_COMPLETE)
-> +			return false;
+		/* Drop leaf references before checking or freeing a child table. */
+		stage2_unmap_drain(data);
+	}
+	return stage2_unmap_walker(&unmap_ctx, visit);
+}
+
+On sparse kernel shadow ranges (such as vmalloc regions with guard pages
+or lazily populated 4 KiB shadow tables), each unmapped slot flushes the
+batch with a broadcast TLBI and barrier under write_lock(&kvm->mmu_lock),
+defeating the batching optimization.  Returning 0 early when
+!kvm_pte_valid(ctx->old) && !stage2_pte_is_counted(ctx->old) would avoid
+draining on empty PTEs.
+
+> diff --git a/arch/arm64/kvm/pvm/tlbi.c b/arch/arm64/kvm/pvm/tlbi.c
+> index 4518f4ca9627d..013dc816ae67f 100644
+> --- a/arch/arm64/kvm/pvm/tlbi.c
+> +++ b/arch/arm64/kvm/pvm/tlbi.c
+> @@ -139,6 +139,25 @@ void kvm_pvm_flush_shadow_tlb(struct kvm_s2_mmu *mmu)
+>  	}
+>  }
+> =20
+> +/* Complete leaf invalidation before the saved walk records are cleaned =
+up. */
+> +void kvm_pvm_flush_shadow_tlb_entries(struct kvm_s2_mmu *mmu,
+> +				      struct kvm_pgtable_visit_ctx *entries,
+> +				      unsigned int nr)
+> +{
+> +	struct kvm_pvm_unmap_page pages[KVM_PVM_UNMAP_BATCH_SIZE];
+> +	unsigned int i;
+> +
+> +	if (!pvm_mmu_is_kernel(mmu)) {
+> +		kvm_pvm_flush_shadow_tlb(mmu);
+> +		return;
+> +	}
+> +	for (i =3D 0; i < nr; i++) {
+> +		pages[i].pgt =3D mmu->pgt;
+> +		pages[i].addr =3D entries[i].addr;
+> +	}
+> +	kvm_pvm_flush_shadow_tlb_batch(pages, nr);
+> +}
 
 [Severity: Medium]
-Can dropping kvm->mmu_lock in cond_resched_rwlock_write() race with
-kvm_mmu_notifier_release() and break the fallback to kvm_pvm_rmap_recover()?
+Can kvm_pvm_flush_shadow_tlb_entries() coalesce and flush entries[]
+directly instead of placing a 1 KiB pages[] array on the stack and calling
+kvm_pvm_flush_shadow_tlb_batch()?
 
-CPU0                               CPU1
-kvm_unmap_gfn_range()
-  kvm_pvm_rmap_invalidate()
-    cond_resched_rwlock_write()
-      write_unlock(&kvm->mmu_lock)
-                                   exit_mmap()
-                                     kvm_mmu_notifier_release()
-                                       kvm_arch_flush_shadow_all()
-                                         kvm->arch.mmu.pgt =3D NULL
-      write_lock(&kvm->mmu_lock)
-    return false
-  kvm_pvm_rmap_recover()
-    kvm_pvm_unmap_all()
-      pvm_unmap() returns early    <-- skips suser_mmus and skern_mmus
-    pvm_empty_mmu() =3D=3D false
-    kvm_vm_bugged(kvm)             <-- WARN_ON(1), stale mappings remain
+pages[KVM_PVM_UNMAP_BATCH_SIZE] puts 1024 bytes on the kernel stack at the
+bottom of a 4-level recursive kvm_pgtable_walk() (in contrast to
+kvm_pvm_rmap_invalidate(), which heap-allocates the same buffer), risking
+excessive stack usage or -Wframe-larger-than warnings under KASAN.
 
-When kvm_arch_flush_shadow_all() clears kvm->arch.mmu.pgt while leaving
-suser_mmus and skern_mmus populated, pvm_unmap() returns early and
-kvm_pvm_rmap_recover() finds remaining valid leaves, triggering
-kvm_vm_bugged(kvm) and leaving invalidated mappings in place.
+In addition, __kvm_pgtable_walk() already visits a single pgt in strictly
+ascending address order, so copying into pages[] and running sort() in
+kvm_pvm_flush_shadow_tlb_batch() adds redundant work on every batch drain
+while holding write_lock(&kvm->mmu_lock).  Coalescing contiguous PAGE_SIZE
+runs directly over entries[] and calling
+__flush_tlb_range_op(pvm_vaae1is, pvm_rvaae1is, ...) avoids both the stack
+frame and the sort.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223032939.2588=
--1-jiangkunkun@huawei.com?part=3D78
+-1-jiangkunkun@huawei.com?part=3D85
