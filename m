@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798001043;
-	b=WvUIbQDlvywM+aGGdwaGd4Yo7529akFZKSWt8j4DZUGyvIQgDfBXIHvPrMdtTOzdQFPn
-	 1LMqQc/NHK7f0sU4r+tNxopiVEhrdyrpfJypstnJFs2ryL4Fg8P5YsUxiCzcybK6CHXUY
-	 hI5JFYarsABZ5wxnresF+1v/nniPE+kAp7ioXFs777/44WYxyTHCzHz64eVFq85YTniFv
-	 VDEEFf9sgM/ZHndvXZ7z8ZNwH2FZ4APwTlPhEF60QGflM+LrPll90quq4+Q5EGWlH+ZF2
-	 h+ji1J7f4PRzlobyS8/ORobnQNQ/fTipyrvhSmpPqC47BCaBeEC8CkGF8iqcTEGYprg==
+	t=1798001070;
+	b=GmUhpzwmkNf/yBUUA9E69Zr5Y8a4BQegrmoRhOGQqydvgqjAhgd1XZham8b8clnKMRjB
+	 S4dVBsZMYauxjv69Yfx38DMMupu5bxarzmqBpBehqctotG4/U7gIStwVXc9RxmFHn5yAM
+	 QN/edV7vjSzrZ8ynx2DUqtZ88/5lSwM7FCxwts3la++NzUkpDjMzK79mbpX7hBa9nSiVI
+	 kMrZlI8+ruiJudMCH+r7jGskHT6sn8X1WxOfRIkgM+4cLOWPHR8BViAg7DOilmUsmpjBL
+	 haB5Ik2pcqBruPrDvz8jogBExFLW1Q3k6SvgmjssZ0ETN56mYNzdeexxMNJHnVZwdkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798001043;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798001070;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=4SP4w0E7l5l2/ewSHREdxAGuNfdeqNnfKLc/yzEOBmQ=;
-	b=K2qsbCAM7kvEDF+ySY0AQh3IjKX6/Y/nNoPZ/dLobnudIi2q6obTNLd2G3MRD0q7vVGm
-	 9n1LlLCsVGMVvpxWJtxXR3nTCvGePUidb4wI1VVgguLLEgYzBlBdWfCU2VJyvaZzpGmfI
-	 QzEucsQIN2WhdY4gFKTPHTn7AInXZGcGaNFxeG3edomV8kSHLTbp1S3kkdx8lmKDWfgWb
-	 TMqAqL8LVyXANyMM7lxBwNa7nhlDoNKOGv6D2Dxiedikba6N/lvgZNRrExmr/0Tn3NdvB
-	 RK6IizrQW2JM/aU0NU1Im0TjirHwJbL6tKXYjxjqeCZNto/T+N2vO03FmhtzdbDUvDg==
+	bh=crQbZsCmiY8D0DtdF76bjrEdGk99rcfbaq/IpDcXSLc=;
+	b=QSBfN2pR5N3awmlp6R1k6yIzHjhUbP7vScOC515iq9F+VolsuAI+q6UyWI1njl8ryf1A
+	 /APHVHDdsowWFmaTg3JiH/d8CizBEehhnt+PjVwAyT96PEbDbhVGki5YE258sLYEqOkNX
+	 rT3m+xF6um/7wZHAZ1rK9pz7x2Nmi+PZ8H5IySvFCBaJscrgBKaWvvw8KxHffhHYLzogb
+	 tfajNImmn39oh+6Wc38dcmdc8fA4KRzYUWWYiX2xY10PM7tSzjH4IR74VADpz/QnD088D
+	 qqO3cOYlDZMbtCOVIltDh8zHO6k3y3M1S7KujppT+asIpeR1u8ZXvLD6Ig7LD3WeT1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nf3p0OEY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n3EcD4Yk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCDE5606A31A;
-	Wed, 23 Dec 2026 04:44:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03A66606A31A;
+	Wed, 23 Dec 2026 04:44:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nf3p0OEY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88D751F000D9;
-	Wed, 23 Dec 2026 04:44:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n3EcD4Yk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 498D21F000D9;
+	Wed, 23 Dec 2026 04:44:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798001043;
-	bh=4SP4w0E7l5l2/ewSHREdxAGuNfdeqNnfKLc/yzEOBmQ=;
+	s=k20260515; t=1798001069;
+	bh=crQbZsCmiY8D0DtdF76bjrEdGk99rcfbaq/IpDcXSLc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Nf3p0OEYg/9X0MH3Yl5z12K4+EXKry9EQpC+UsnLYtPfaaYgWHSDMqkw4C/92HcB5
-	 OA2g0nIgWveJa2ZaG5EJXRMxtXnhs0uJCGn5x8o3x+YPH2LoDMSJ412Wk9TV0c5fFt
-	 fcCoIg4DRvcg2gHZST+JSqhdhEsGSb378yODX18rks9RuNxTlbOxcvzBBMY7Bwmo5g
-	 Nx2/AcGPSklT6QXX1u8vEvw1ZieIFmFPHyT4AtSn/0JcdHeicCoXAk0RAIKrkgmD93
-	 AnEl8B/Og/1badIkEY3zaPRuxtJ3xhoEGdzo8ueddLjYQagKjdCDUI+QvOzk3zdlC8
-	 B/kV+O8nc3vWA==
-Message-ID: <sashiko-outbox-285523@kernel.org>
+	b=n3EcD4YkVW4OB7BcvAiJouFKuD7I+JCxp31nZMxzoniOil7y4Nbg/9TnO7/8CrdAH
+	 EdYZjZCyL3aScHSChX5uBLrtEHDEVcen+2ciUNe07V7pdhCB5nLB9BgarwOkKqxGRE
+	 3VhJ1TiT1QuagLnIIuD0oTMGX0LyJktvTwaRBVkBWlhLkkeokCWEuHMOYRWnQ/VgwR
+	 dH/qA3646VDBlT/j75KDwTI391miOQS9tR75GGVjQODUf3I3uo8QF7IWXHhfuXhWHj
+	 tvmBUDyjfisfe+qXloiNDr8R2W0zoqbRY5SD5GXT61MGlGMGpsT01zsdE2RkvKjwNo
+	 PxVCXJetioF8g==
+Message-ID: <sashiko-outbox-285524@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 61/86] KVM: arm64: pvm: Emulate DC IVAC and reflect
- EL0 cache traps
+Subject: Re: [RFC PATCH 65/86] KVM: arm64: pvm: Limit guest features to the
+ EL1 execution model
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Kunkun Jiang" <jiangkunkun@huawei.com>
 Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, "Oliver Upton" <oupton@kernel.org>, "Marc
  Zyngier" <maz@kernel.org>
-In-Reply-To: <20261223032939.2588-62-jiangkunkun@huawei.com>
+In-Reply-To: <20261223032939.2588-66-jiangkunkun@huawei.com>
 References: <20261223032939.2588-1-jiangkunkun@huawei.com>
- <20261223032939.2588-62-jiangkunkun@huawei.com>
+ <20261223032939.2588-66-jiangkunkun@huawei.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvmarm@lists.linux.dev
@@ -62,169 +62,103 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 04:44:03 +0000
+Date: Wed, 23 Dec 2026 04:44:28 +0000
 
-Thank you for your contribution! Sashiko AI review found 6 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] KVM: arm64: pvm: wrong fault FSC in
-  kvm_pvm_emulate_dc_by_va() with MMU off
-- [Medium] KVM: arm64: pvm: kvm_pvm_emulate_dc_by_va() fails on
-  VM_IO/VM_PFNMAP slots
-- [Medium] KVM: arm64: pvm: DC IVAC turns hwpoison and signal errors
-  into -EFAULT
-- [Medium] KVM: arm64: pvm: DC IVAC takes slow-GUP mmap_lock on every
-  cache line
-- [Medium] KVM: arm64: pvm: missing FEAT_DPB/DPB2 checks in EL0 UCI trap
-  reflection
-- [Low] KVM: arm64: pvm: DC IVAC does wasted memremap/vunmap on non-RAM
-  PFNs
+- [Medium] KVM: arm64: pvm: cacheable VM_PFNMAP remains enabled without
+  Stage-2 FWB
+- [Low] KVM: arm64: pvm: set_core_reg() leaves SPSR_EL1 control/RES0
+  bits unsanitized
 --
 
-commit bdf5eaed4728326b602dfeb584a42dc9bbbc317b
+commit 36cc71788f7a411ac792b1754acead208a78dad4
 Author: Kunkun Jiang <jiangkunkun@huawei.com>
 
-KVM: arm64: pvm: Emulate DC IVAC and reflect EL0 cache traps
+KVM: arm64: pvm: Limit guest features to the EL1 execution model
 
-This commit adds guest EL1 DC IVAC emulation for PVM by walking the
-guest stage-1 tables, pinning the backing host page read-only, and
-cleaning and invalidating the cache line. It also reflects guest EL0
-cache maintenance traps caused by SCTLR_EL1.UCI or DZE before the
-system instruction lookup.
+This commit hides unsupported guest capabilities and vCPU features in
+PVM mode, rejects MTE and guest debug configuration, and restricts
+PSTATE restores to AArch64 EL0t and EL1h while clearing BTYPE.
 
-> diff --git a/arch/arm64/kvm/pvm/cache.c b/arch/arm64/kvm/pvm/cache.c
-> new file mode 100644
-> index 0000000000000..929ef9f89be9f
-> --- /dev/null
-> +++ b/arch/arm64/kvm/pvm/cache.c
-> @@ -0,0 +1,109 @@
+> diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
+> index 89e6d0eed343d..e9e0cbc5c026a 100644
+> --- a/arch/arm64/kvm/arm.c
+> +++ b/arch/arm64/kvm/arm.c
+
 [ ... ]
-> +	} else {
-> +		trans.output =3D va;
-> +	}
+
+> @@ -535,11 +535,11 @@ int kvm_vm_ioctl_check_extension(struct kvm *kvm, l=
+ong ext)
+>  		r =3D get_kvm_ipa_limit();
+>  		break;
+>  	case KVM_CAP_ARM_SVE:
+> -		r =3D system_supports_sve();
+> +		r =3D system_supports_sve() && !is_pvm_mode();
+>  		break;
+>  	case KVM_CAP_ARM_PTRAUTH_ADDRESS:
+>  	case KVM_CAP_ARM_PTRAUTH_GENERIC:
+> -		r =3D kvm_has_full_ptr_auth();
+> +		r =3D kvm_has_full_ptr_auth() && !is_pvm_mode();
+>  		break;
+>  	case KVM_CAP_ARM_EAGER_SPLIT_CHUNK_SIZE:
+>  		if (kvm)
+
+[Severity: Medium]
+Should KVM_CAP_ARM_CACHEABLE_PFNMAP_SUPPORTED also be disabled in PVM
+mode?
+
+kvm_supports_cacheable_pfnmap() checks ARM64_HAS_STAGE2_FWB and
+ARM64_HAS_CACHE_DIC, which remain true at EL1 on FWB+DIC CPUs.  PVM has
+no hardware Stage-2 FWB, adjust_shadow_s1_prots() honors guest Device or
+Normal-NC attributes, and pvm_clean_dcache() skips non-map-memory PFNs.
+
+If userspace maps a cacheable VM_PFNMAP memslot in PVM mode, this can
+leave mismatched cacheability attributes without dcache maintenance and
+corrupt data.  Gating kvm_supports_cacheable_pfnmap() on !is_pvm_mode()
+would cover both the capability check and enforcement in
+kvm_arch_prepare_memory_region() and kvm_s2_fault_pin_pfn().
+
+[ ... ]
+
+> diff --git a/arch/arm64/kvm/guest.c b/arch/arm64/kvm/guest.c
+> index 878ea4500c5c5..df3af91c492a1 100644
+> --- a/arch/arm64/kvm/guest.c
+> +++ b/arch/arm64/kvm/guest.c
+
+[ ... ]
+
+> @@ -273,6 +277,10 @@ static int set_core_reg(struct kvm_vcpu *vcpu, const=
+ struct kvm_one_reg *reg)
+>  		}
+>  	}
+> =20
+> +	if (is_pvm_mode() && (off =3D=3D KVM_REG_ARM_CORE_REG(regs.pstate) ||
+> +			      off =3D=3D KVM_REG_ARM_CORE_REG(spsr[KVM_SPSR_EL1])))
+> +		*(u64 *)valp =3D pvm_sanitize_pstate(*(u64 *)valp);
 > +
-> +	if (trans.output >=3D min_t(u64, kvm_phys_size(&vcpu->kvm->arch.mmu),
-> +				  PVM_SHADOW_S1_KERNEL_BASE)) {
-> +		fsc =3D ESR_ELx_FSC_EXTABT;
-> +		goto out_fault;
-> +	}
-
-[Severity: Medium]
-Should the MMU-off branch check for an address-size fault before falling
-through to ESR_ELx_FSC_EXTABT?
-
-When guest EL1 runs DC IVAC with SCTLR_EL1.M clear on a VA beyond the
-PARange / PVM IPA limit, this injects a synchronous external abort
-(ESR_ELx_FSC_EXTABT) instead of a level-0 address-size fault (DFSC 0).
-Both pvm_handle_guest_abort() and kvm_pvm_emulate_at() check the IPA
-limit first and report a level-0 address-size fault.
-
-[ ... ]
-
-> +	/* Direct CMOs need a stable read pin, rather than a shadow-mapping PFN=
-. */
-> +	ret =3D kvm_vcpu_map_readonly(vcpu, gfn, &map);
-
-[Severity: Medium]
-Does calling kvm_vcpu_map_readonly() on every trapped DC IVAC force slow
-GUP and mmap_lock contention on every cache line?
-
-Because kvm_vcpu_map_readonly() passes kfp.flags =3D 0 and
-kfp.map_writable =3D NULL to __kvm_vcpu_map(), hva_to_pfn_fast() always
-returns false and falls through to hva_to_pfn_slow() ->
-pin_user_pages_unlocked(). Every 64-byte cache line in a guest DMA
-invalidation loop will therefore acquire and release
-current->mm->mmap_lock, contending across vCPUs and VMM memory
-operations.
-
-> +	if (ret) {
-> +		/* The pin does its own lookup and may see a new memslot. */
-> +		ret =3D kvm_vcpu_gfn_to_memslot(vcpu, gfn) !=3D slot ? 1 : -EFAULT;
-> +		goto out_error;
-> +	}
-
-[Severity: Medium]
-Can kvm_vcpu_map_readonly() abort KVM_RUN with -EFAULT when DC IVAC
-targets a VM_IO or VM_PFNMAP memslot such as a VFIO PCI BAR?
-
-__kvm_vcpu_map() sets kfp.pin =3D true, so hva_to_pfn_remapped() rejects
-VM_IO and VM_PFNMAP VMAs with -EINVAL under the default
-allow_unsafe_mappings =3D=3D false. Since the memslot is unchanged, this
-returns -EFAULT out of KVM_RUN instead of skipping cache maintenance and
-retiring the instruction. With allow_unsafe_mappings=3D1, non-struct-page
-PFNs are instead transiently mapped with memremap(..., MEMREMAP_WB)
-before pfn_is_map_memory() skips the CMO.
-
-[Severity: Medium]
-Does collapsing all unchanged-slot map failures into -EFAULT mishandle
-hwpoisoned pages and pending signals?
-
-__kvm_vcpu_map() turns both KVM_PFN_ERR_HWPOISON and
-KVM_PFN_ERR_SIGPENDING from hva_to_pfn() into -EINVAL. Returning -EFAULT
-here prevents KVM from delivering SIGBUS via kvm_send_hwpoison_signal()
-on a poisoned page, or returning 1 so the vCPU run loop can handle a
-pending fatal signal that interrupted slow GUP.
-
-> +	if (pfn_is_map_memory(map.pfn)) {
-> +		kaddr =3D (unsigned long)map.hva;
-> +		line =3D 4UL << FIELD_GET(CTR_EL0_DminLine_MASK,
-> +				       read_sysreg(ctr_el0));
-> +		kaddr +=3D offset_in_page(trans.output);
-> +		kaddr =3D ALIGN_DOWN(kaddr, line);
-> +		/* IVAC must not discard dirty cache lines belonging to the host. */
-> +		dcache_clean_inval_poc(kaddr, kaddr + line);
-> +	}
-> +	kvm_vcpu_unmap(vcpu, &map);
+>  	memcpy(addr, valp, KVM_REG_SIZE(reg->id));
+> =20
+>  	if (*vcpu_cpsr(vcpu) & PSR_MODE32_BIT) {
 
 [Severity: Low]
-When allow_unsafe_mappings=3D1 is set and DC IVAC hits a non-struct-page
-VM_IO or VM_PFNMAP memslot, checking pfn_is_map_memory() only after
-kvm_vcpu_map_readonly() performs a wasted memremap() and vunmap() per
-cache line.
+Does pvm_sanitize_pstate() need to clear additional SPSR_EL1 control and
+RES0 bits before they reach physical SPSR_EL1?
 
-__kvm_vcpu_map() allocates a vmalloc MEMREMAP_WB mapping via
-ioremap_cache(), pfn_is_map_memory() skips the CMO leaving map.hva
-unused, and kvm_vcpu_unmap() immediately tears it down through
-memunmap() -> generic_iounmap() -> vunmap() with a global kernel TLB
-flush on every line.
+This rests on an ARM64 architecture detail this review could not confirm:
+on CPUs with FEAT_NMI, FEAT_EBEP/SEBEP, FEAT_GCS, FEAT_PAuth_LR, or
+FEAT_UINJ, can SPSR_EL1 bits such as ALLINT, PM, EXLOCK, PACM, UINJ, or
+RES0 bits take effect on ERET from host EL1 to physical EL0t?
 
-[ ... ]
+pvm_sanitize_pstate() clears only PSR_BTYPE_MASK and pvm_to_phys_pstate()
+masks only PVM_PSTATE_VIRT_MASK before writing physical SPSR_EL1.  By
+contrast, valid_native_regs() in arch/arm64/kernel/ptrace.c strips
+SPSR_EL1_AARCH64_RES0_BITS before returning to EL0.
 
-> diff --git a/arch/arm64/kvm/sys_regs.c b/arch/arm64/kvm/sys_regs.c
-> index ceb10618567c0..9fc2894dc40dd 100644
-> --- a/arch/arm64/kvm/sys_regs.c
-> +++ b/arch/arm64/kvm/sys_regs.c
-> @@ -6043,10 +6043,39 @@ int kvm_handle_sys_reg(struct kvm_vcpu *vcpu)
-[ ... ]
-> +	if (pvm_vcpu_in_user_ctxt(vcpu) && params.is_write) {
-> +		u64 sctlr =3D vcpu_read_sys_reg(vcpu, SCTLR_EL1);
-> +
-> +		switch (sys_reg(params.Op0, params.Op1, params.CRn,
-> +				params.CRm, params.Op2)) {
-> +		case SYS_DC_CVAC:
-> +		case SYS_DC_CVAU:
-> +		case SYS_DC_CIVAC:
-> +		case SYS_DC_CVAP:
-> +		case SYS_DC_CVADP:
-> +		case SYS_IC_IVAU:
-> +			if (!(sctlr & SCTLR_EL1_UCI)) {
-> +				kvm_inject_sync(vcpu, esr);
-> +				return 1;
-> +			}
-> +			break;
-
-[Severity: Medium]
-Should SYS_DC_CVAP and SYS_DC_CVADP be gated on FEAT_DPB and FEAT_DPB2
-before reflecting the trap as EC_SYS64?
-
-ID_AA64ISAR1_EL1.DPB is writable by userspace, so a VM on a capable host
-can hide FEAT_DPB or FEAT_DPB2 from the guest. Reflecting these
-instructions before triage_sysreg_trap() bypasses KVM's
-HFGITR_EL2_DCCVADP FGU gate and delivers an EC_SYS64 trap to guest EL1
-instead of an undefined-instruction exception when SCTLR_EL1.UCI is
-clear. Checking kvm_has_feat() for ID_AA64ISAR1_EL1.DPB (IMP for
-DC CVAP, DPB2 for DC CVADP) before reflecting would match the guest's
-advertised features.
+If those bits take effect on ERET to EL0t, unprivileged /dev/kvm
+userspace via KVM_SET_ONE_REG (or a guest writing SPSR_EL1) can set them
+on guest entry instead of having them cleared.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223032939.2588=
--1-jiangkunkun@huawei.com?part=3D61
+-1-jiangkunkun@huawei.com?part=3D65
