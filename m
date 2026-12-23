@@ -1,88 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798023945;
-	b=qA8/fwmohEg0uuIyf3Hr674ahwrkZi2yW7py7DafvTlJpA2emfOb+2RUuGiLgYvI+0FD
-	 tHvru8cJs8J/TDXZbXCKDojY49cQBdWwsV5rDUhpBt9UDMoc56yiztspUiUDuLutlm0jS
-	 101Nf0m92EiRfhXnp3vYZtjxsxjokeng9HwZQkbhfkWB6WrVpyqNt/63KVA8pqYAr5slD
-	 TdYnEXkIH2yZ2d3ZRl4U3DMybajwEimZaniuq98iw1aFYGIyIoKkbYBRi92W2IJdiRU+z
-	 QLpRB8fj34YHTTTJQlQcr/UZD1QIq7x6Ecvnf386Y/pnFwl4aEFXOUV7T+tSFF4LGVg==
+	t=1798025408;
+	b=vyZMttwREgF5C4NJyhpxshn1NaBemKvmFRes/MW2HS5iHdJS3AbGkBufqTmmpTAOPRvs
+	 WePiVTlSKUH8IXH0Y6b8qO96axm1m5BafHJP55TzXY5QntxrR0mYFhse2RCGFaYGdy3TA
+	 QM/qUukd8ml19YFg388ydCw3XMm8frot6baRFSC+7azMgWwaoDJy0x5hVYoOUjUhB7m1R
+	 D25Whu2dsJg7P+35CkeC3yszI+R8XFKlrBtXoihe6El1iozTEK9UkLFDtajBw5j0vpjA5
+	 x2tmKnocHbjuA38tZuCZ3rpd+a97WCdgBAP4H4IVLEoi+OpR6W2dJ9nd+MY3ihXbWxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798023945;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=bQAWoqnhqCUbR5TbhjQJsRdsyA6OJt6jjGMeVkA428w=;
-	b=DqNp9u2bNT+q9FxsdcSroFNO5HBejT54iY+pDFncS8ILT6O1MnprI24UwdXK1MHls7gq
-	 olZc4GOGNjm3WonHt75JAMB4ls3h2yw24KlerupxMUrRP2x91/Z+n29faQlAFIGJnN5wm
-	 3EfnvPERfdVuRWKHGJcABN46ZAdHg01lqmzB6lczrpFqoacHYMZOq5yBhnaTP2xyxqSkA
-	 ii7tPLQWztQz4x98FaeVxgRHURvXrI796hog0TAoa+6G/RJiopJ0IBcII9KBCR51yvPri
-	 PEPxPuV4V+SQrfgofuOlxfof/OKLZjOjt0bYX0mN6kDtjq21XGoK4CnaFrHmC4JIokA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798025408;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:
+	 X-SA-Exim-Mail-From:X-SA-Exim-Scanned;
+	bh=6i9VG2chCKOHnir2R76tcAt7SW3y0cs3dyCAKtx0CoE=;
+	b=RQL+PoNCIbOdE1dM+OaKoHoYY89kXuwfjoX7csZik5OWYz0upz08M4KqDMbZGELJZS6b
+	 o1s/z2Gd5evGGBKD9XIlUZ9MvT8isencUF2lyrObntsVqZnlv+ZjIrQTSrWgYmPF2mJdr
+	 xUR3SniOBx3duygUp5EHiFQIHBMFbMei3byRKsjTAX69Z2KwtICz5r18eYQ5PetseDE1o
+	 F5WuzsAQYlCty6L//4JRHBtmdDVYHk7x0PBNQjy/GNVok+ueQQrof1fUPbBmRj3d9MMw+
+	 2NzOtByp0x3BFLQzTYA0Ub7kbYQPOCCrfxq/CBsSaltSyLNvlhPDe0sNtbbqGIeyyGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=OcOFXme3;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id AA1EA606A31A;
-	Wed, 23 Dec 2026 11:05:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA1EA606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JmqydHOh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B953606A31A;
+	Wed, 23 Dec 2026 11:30:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=OcOFXme3
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 3BFAA152B;
-	Wed, 23 Dec 2026 03:05:41 -0800 (PST)
-Received: from arm.com (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 76CA63F85F;
-	Wed, 23 Dec 2026 03:05:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1798023943; bh=8kSJaAgdoYEVBOzZ1bhGrczOCz48ZsSNcXDHLbEFqg0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=OcOFXme3bf4UJK5I9dEsDoZERD2FjfZ7jvsKUHmJY23hzXzeYrfIpM9v4zprwZ8mu
-	 KCvMwrOf7MOxj4Lx7pHLDscIOO6OcTaBlro5nwTrlMpHiybAdh+5TBPKRGw0yNW8RZ
-	 L9pwhKKfBLMSMRoeaC4s1ThQ+TUWhIF0uVlsgqfc=
-Date: Wed, 23 Dec 2026 11:05:37 +0000
-From: Catalin Marinas <catalin.marinas@arm.com>
-To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: sashiko-reviews@lists.linux.dev,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
-	Marc Zyngier <maz@kernel.org>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Steven Price <steven.price@arm.com>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JmqydHOh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 051CD1F000D9;
+	Wed, 23 Dec 2026 11:30:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798025408;
+	bh=6i9VG2chCKOHnir2R76tcAt7SW3y0cs3dyCAKtx0CoE=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=JmqydHOh/6TSc7eD7QwkG4Tc8Sash+65DDXgFk4YHRfu0Da3LRIyWJ+L6IlXYbVjT
+	 gcUUG1biuDvYxsvOBY/4sn9UCUFhXl706PylXN3RdS1Eoh2QEDmV/ruRv+0Jfg1x4l
+	 DwCdmG9c2cpIXbUyrG+Wcch4NLA2nh6JR0Y2/tQIvqPLcygkRKPDKQuQUSVvRtusVa
+	 fG3Sx6j1Ww+UPrmCFcv+N78U7ThG4jucpYvpaaO/TwRDvRHmBDvMxXcHZeMgetnZmu
+	 so8RX8bUT61yBWfOa+UOepITXvrXUloNcawoI/2fuUntCgsg7pYNa0qdQhvJ59UoYR
+	 /HrAH0GXEZoAg==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xgKXl-0000000Et46-3Rd8;
+	Wed, 23 Dec 2026 11:30:05 +0000
+Date: Wed, 23 Dec 2026 11:30:05 +0000
+Message-ID: <861p7844le.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Jia He <justin.he@arm.com>
+Cc: Oliver Upton <oupton@kernel.org>,
+	nd@arm.com,
+	Wei-Lin Chang <weilin.chang@arm.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
 	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
 	Will Deacon <will@kernel.org>,
-	"T.J. Mercier" <tjmercier@google.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
-	dri-devel@lists.freedesktop.org, linux-mm@kvack.org,
-	kvmarm@lists.linux.dev, Oliver Upton <oupton@kernel.org>,
-	media-ci@linuxtv.org
-Subject: Re: [PATCH v12 02/37] mm: Add an allocator for CoCo shared memory
-Message-ID: <ayurAeiHP6nowCcH@arm.com>
-References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
- <20261216053807.127524-3-aneesh.kumar@kernel.org>
- <sashiko-outbox-274528@kernel.org>
- <yq5a5wwkl6z0.fsf@kernel.org>
+	kvmarm@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] KVM: arm64: nv: Exclude LRs with a pending EOI from ICH_ELRSR_EL2
+In-Reply-To: <20261223102653.63935-1-justin.he@arm.com>
+References: <20261223102653.63935-1-justin.he@arm.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -91,116 +79,171 @@ List-Subscribe: <mailto:kvmarm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <yq5a5wwkl6z0.fsf@kernel.org>
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: justin.he@arm.com, oupton@kernel.org, nd@arm.com, weilin.chang@arm.com, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-On Wed, Dec 23, 2026 at 02:16:43PM +0530, Aneesh Kumar K.V wrote:
-> sashiko-bot@kernel.org writes:
-> 
->  [ ... 41 lines skipped ... ] 
-> 
-> >> +int cc_make_shared(void *addr, size_t size)
-> >> +{
-> >> +	int ret = cc_validate_transition(addr, size);
-> >> +
-> >> +	if (ret)
-> >> +		return ret;
-> >> +
-> >> +	return set_memory_decrypted((unsigned long)addr, size >> PAGE_SHIFT);
-> >> +}
-> >
-> > [Severity: Medium]
-> > Does passing a KASAN-tagged addr to set_memory_decrypted() and
-> > set_memory_encrypted() fail and leak memory on arm64 CCA Realm guests?
-> >
-> > Under CONFIG_KASAN_SW_TAGS or CONFIG_KASAN_HW_TAGS, page_address(page)
-> > returns a linear-map pointer with a non-0xff top-byte tag.  On arm64,
-> > cc_validate_transition() succeeds because virt_addr_valid() and
-> > virt_to_page() strip the tag, but __set_memory_enc_dec() checks
-> > __is_lm_address(addr) without stripping it and returns -EINVAL.
-> > alloc_cc_shared_node() and free_cc_shared() then permanently leak the
-> > compound allocation.
-> >
-> > Under CONFIG_KASAN_HW_TAGS, hardware MTE tags written during alloc_pages()
-> > are also not preserved across a destructive private-to-shared transition,
-> > risking tag check faults on subsequent accesses.  Passing
-> > (unsigned long)kasan_reset_tag(addr) in cc_make_shared() and
-> > cc_make_private(), and accounting for MTE tags under CONFIG_KASAN_HW_TAGS,
-> > would avoid both issues.
-> >
-> 
-> TF-RMM currently hides MTE from Realm guests, so hardware-tag KASAN is
-> not enabled in that configuration. However, I have not found a statement
-> in the RMM specification that rules out MTE support for Realm guests.
-> 
-> For an implementation that supports MTE, would we need to restore
-> allocation tags after a private/shared transition?
-> 
-> @@ -284,6 +285,9 @@ int __set_memory_enc_dec(unsigned long addr, int numpages, bool encrypt)
->  	if (!is_realm_world())
->  		return 0;
->  
-> +	/* Callers may supply a KASAN-tagged linear-map address. */
-> +	addr = (unsigned long)kasan_reset_tag((void *)addr);
-> +
->  	if (!__is_lm_address(addr))
->  		return -EINVAL;
+On Wed, 23 Dec 2026 10:26:53 +0000,
+Jia He <justin.he@arm.com> wrote:
+>=20
+> An L1 hypervisor can use ICH_ELRSR_EL2 to find a free list register.
+> KVM reports every invalid LR as empty, including software LRs with
+> EOI set. If L1 reuses such an LR before reading ICH_EISR_EL2, it
+> loses the EOI indication for the previous interrupt.
 
-Just use __tag_reset(), we do this in other places where we invoke
-__is_lm_address(). Note that this is needed even without MTE if the
-guest enabled KASAN_SW_TAGS.
+What is a "software LR"? An LR without the HW bit set doesn't make it
+a "software" register. Consider writing:
 
-> @@ -314,9 +318,22 @@ int __set_memory_enc_dec(unsigned long addr, int numpages, bool encrypt)
->  	if (ret)
->  		return ret;
->  
-> -	return __change_memory_common(addr, PAGE_SIZE * numpages,
-> -				      __pgprot(PTE_PRESENT_VALID_KERNEL),
-> -				      __pgprot(PTE_PRESENT_INVALID));
-> +	ret = __change_memory_common(addr, PAGE_SIZE * numpages,
-> +				     __pgprot(PTE_PRESENT_VALID_KERNEL),
-> +				     __pgprot(PTE_PRESENT_INVALID));
-> +	if (ret)
-> +		return ret;
-> +
-> +	/* The transition may have destroyed the allocation tags. */
-> +	if (kasan_hw_tags_enabled()) {
-> +		struct page *page = virt_to_page((void *)addr);
-> +		int i;
-> +
-> +		for (i = 0; i < numpages; i++)
-> +			kasan_unpoison_range(page_address(page + i), PAGE_SIZE);
-> +	}
+	KVM reports all invalid LRs as empty, including LRs that have
+	the EOI bit set.
 
-The RMM spec doesn't explicitly exclude MTE from guests. That's just our
-TF-RMM implementation. So, yeah, we need to handle it one way or
-another.
+>=20
+> Arm IHI 0069G, sections 12.4.3 and 12.4.4, excludes these LRs from
 
-The problem with shared pages is that the host can still change tags and
-inject unexpected faults into the realm. So for shared pages we need to
-change the memory type as well:
+0069G was released in 2021, is missing all the NMI fun, and is full of
+bugs. 0069H.c was released this month, and hopefully has fewer bugs.
+Please try to use current documentation.
 
-	if (encrypt) {
-		clear_prot = PROT_NS_SHARED | PTE_ATTRINDX_MASK;
-		set_prot = PTE_ATTRINDX(MT_NORMAL_TAGGED);
-	} else {
-		clear_prot = PTE_ATTRINDX_MASK;
-		set_prot = PROT_NS_SHARED | PTE_ATTRINDX(MT_NORMAL);
-	}
+> the empty list. Report each invalid LR in either EISR or ELRSR.
+> Count both sets of invalid LRs when checking for underflow, which
+> depends only on the number of valid LRs.
+>=20
+> Fixes: 96c2f03311de ("KVM: arm64: nv: Plumb handling of GICv3 EL2 accesse=
+s")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Jia He <justin.he@arm.com>
+> ---
+>=20
+>  arch/arm64/kvm/vgic/vgic-v3-nested.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+>=20
+> diff --git a/arch/arm64/kvm/vgic/vgic-v3-nested.c b/arch/arm64/kvm/vgic/v=
+gic-v3-nested.c
+> index 82bfc4d4f122..2e1fdbbad83a 100644
+> --- a/arch/arm64/kvm/vgic/vgic-v3-nested.c
+> +++ b/arch/arm64/kvm/vgic/vgic-v3-nested.c
+> @@ -150,7 +150,7 @@ static void vgic_compute_mi_state(struct kvm_vcpu *vc=
+pu, struct mi_state *mi_sta
+> =20
+>  		if (lr_triggers_eoi(lr))
+>  			eisr |=3D BIT(i);
+> -		if (!(lr & ICH_LR_STATE))
+> +		else if (!(lr & ICH_LR_STATE))
 
-With this, the unpoison loop you proposed is only needed if
-encrypt==true, otherwise the mapping is untagged already. I think
-pgprot_decrypted() uses are fine for now but worth checking.
+This doesn't seem enough. IHI0069H.c 12.5.6 clearly says:
 
-Alternatively, make MTE incompatible with is_realm_world() as a safety
-mechanism. If we deem them incompatible, we might as well update the RMM
-spec to make it explicit (I think pKVM doesn't expose MTE in guests
-either; not sure what the plan is longer term).
+<quote>
+	For any List register <n>, the corresponding status bit is set
+	to 1 if ICH_LR<n>_EL2.State is =E2=80=9800=E2=80=99 and either
+	ICH_LR<n>_EL2.HW is 1 or ICH_LR<n>_EL2.EOI (bit [41]) is 0.
 
-I think I prefer the latter - effectively force arm64.nomte if running
-in a realm. You still need the __tag_reset() above though.
+	Otherwise the status bit takes the value 0.
+</quote>
 
--- 
-Catalin
+Here, you'd flag as "empty" an LR that has both HW and EOI set to 0,
+which contradicts the spec. Yes, this is a bit odd, but that's what it
+says. Effectively, an invalid LR is not empty, but an empty LR has an
+invalid state.
+
+>  			elrsr |=3D BIT(i);
+>  		pend |=3D (lr & ICH_LR_STATE) =3D=3D ICH_LR_PENDING_BIT;
+>  	}
+> @@ -192,7 +192,7 @@ u64 vgic_v3_get_misr(struct kvm_vcpu *vcpu)
+>  	if (__vcpu_sys_reg(vcpu, ICH_HCR_EL2) & ICH_HCR_EL2_UIE) {
+>  		int used_lrs =3D kvm_vgic_global_state.nr_lr;
+> =20
+> -		used_lrs -=3D hweight16(mi_state.elrsr);
+> +		used_lrs -=3D hweight16(mi_state.elrsr | mi_state.eisr);
+
+=46rom 12.5.13:
+
+<quote>
+	This maintenance interrupt is asserted when ICH_HCR_EL2.UIE=3D=3D1
+	and zero or one of the List register entries are marked as a
+	valid interrupt, that is, if the corresponding
+	ICH_LR<n>_EL2.State bits do not equal 0x0.
+</quote>
+
+So what you have here is not correct either, as it is missing the case
+described above (LR.{State,HW,EOI}=3D=3D{00,0,0} is neither part of EISR
+nor ELRSR).
+
+What this means is that we need separate tracking for LRs carrying an
+invalid state. It also means that contrary to what the spec says,
+ELRSR cannot be used to track "empty LRs". Yes, GICv3 is *that* good.
+
+I've hacked the following (untested) patch, which I expect does the
+trick. Can you please test it, and resubmit with a selftest that
+checks for all the possible combinations of State/HW/EOI and the
+validity of the ELRSR/EISR/MISR registers, for any given configuration
+of HCR?
+
+Thanks,
+
+	M.
+
+diff --git a/arch/arm64/kvm/vgic/vgic-v3-nested.c b/arch/arm64/kvm/vgic/vgi=
+c-v3-nested.c
+index 82bfc4d4f122f..d0605b6cc4904 100644
+--- a/arch/arm64/kvm/vgic/vgic-v3-nested.c
++++ b/arch/arm64/kvm/vgic/vgic-v3-nested.c
+@@ -22,6 +22,7 @@
+ struct mi_state {
+ 	u16	eisr;
+ 	u16	elrsr;
++	u16	invlr;
+ 	bool	pend;
+ };
+=20
+@@ -140,9 +141,14 @@ static bool lr_triggers_eoi(u64 lr)
+ 	return !(lr & (ICH_LR_STATE | ICH_LR_HW)) && (lr & ICH_LR_EOI);
+ }
+=20
++static bool lr_is_empty(u64 lr)
++{
++	return !(lr & ICH_LR_STATE) && ((lr | ICH_LR_HW) || !(lr & ICH_LR_EOI));
++}
++
+ static void vgic_compute_mi_state(struct kvm_vcpu *vcpu, struct mi_state *=
+mi_state)
+ {
+-	u16 eisr =3D 0, elrsr =3D 0;
++	u16 eisr =3D 0, elrsr =3D 0, invlr =3D 0;
+ 	bool pend =3D false;
+=20
+ 	for (int i =3D 0; i < kvm_vgic_global_state.nr_lr; i++) {
+@@ -150,13 +156,16 @@ static void vgic_compute_mi_state(struct kvm_vcpu *vc=
+pu, struct mi_state *mi_sta
+=20
+ 		if (lr_triggers_eoi(lr))
+ 			eisr |=3D BIT(i);
+-		if (!(lr & ICH_LR_STATE))
++		else if (lr_is_empty(lr))
+ 			elrsr |=3D BIT(i);
++		if (!(lr & ICH_LR_STATE))
++			invlr |=3D BIT(i);
+ 		pend |=3D (lr & ICH_LR_STATE) =3D=3D ICH_LR_PENDING_BIT;
+ 	}
+=20
+ 	mi_state->eisr	=3D eisr;
+ 	mi_state->elrsr	=3D elrsr;
++	mi_state->invlr =3D invlr;
+ 	mi_state->pend	=3D pend;
+ }
+=20
+@@ -192,7 +201,7 @@ u64 vgic_v3_get_misr(struct kvm_vcpu *vcpu)
+ 	if (__vcpu_sys_reg(vcpu, ICH_HCR_EL2) & ICH_HCR_EL2_UIE) {
+ 		int used_lrs =3D kvm_vgic_global_state.nr_lr;
+=20
+-		used_lrs -=3D hweight16(mi_state.elrsr);
++		used_lrs -=3D hweight16(mi_state.invlr);
+ 		reg |=3D (used_lrs <=3D 1) ? ICH_MISR_EL2_U : 0;
+ 	}
+=20
+
+--=20
+Without deviation from the norm, progress is not possible.
