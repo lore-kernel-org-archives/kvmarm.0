@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797998893;
-	b=3ZGSLXItSb+IyxzlX1R4ob4DeKUNo9siaKCd5jOkkS9Z3QS8zLsvN3DUwC/2UDxZ9SQU
-	 XPdn1TgaSVvkQjHomOQtzZ+NZ/Lv7m+Zabm87k/7tUD67XnVoBy08PaxleR64gJ/0fPPF
-	 gm/NMB++P0k55aYfWufVKpKuLJq5YKfL8aabmxwVo/+NTamysINpy0bord4deXSNzmphh
-	 H3vxxm95v/jgI7xP2h+A7Op1dvNAgI+LJ84X3DqAEBeRWL2nfJz1GIJ7QOOA7DNyMbR1W
-	 LNnrH/JxDtCwP1FCjCs7s3XWCrDWUaAaD3bCGvIlRFdzUqyzY2K/WP4hZ1+BvU+X1ow==
+	t=1797998929;
+	b=uziOe39o6GzeG1cMrwY6neQbNAjM9C4x7aOD1m3IA6A6BRhAwYWmR4il6dSkJiEbVBDh
+	 tjl0TXi86fN1uC76G8JEaeLnGu5ebYhHbvt4166qMP/nTMaMF9c+I56HpCu+AO2Dd4odO
+	 MJ+C1oX6gnzumlL3m2gPclosyhCKxvpz8BYVDSxx4lIO89RF7jsLSOtRPvnB8fGqALhlX
+	 umLMHg2u98p8Z/73ZKIcuCgwq6DGlL0Hs/IbV7UoFJWNsD2Vahf9IzwS4Mc8NL94QlGbJ
+	 QeAAPscdUD/P/JchOp4VALS0d2u8eZ+ra41vcCGs2o+iUbVvTPMaiRpGGiSfwjvTX3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797998893;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797998929;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=c/yw71gLr1OhfwdMT2K4Jb8bmxEIHJHBOcxaAQk3vP4=;
-	b=03lfpDfCTPbDF98db1Rbgqo7nnu0oMPLfQD88h+kldMplyBWPswFfpinXZ4pSfGrPSYm
-	 LarJsMXDw8MU6A4Gswaz3p6dOjQdh8KDOtRR4dMB8Qo6l1UZKuYg7YRqIwq0w+fM2n5Gh
-	 imBPrtuBGF+0XkYDja06cznjgdLJZaW8nMOaWbAZjdA3m/49X/NhxJzKg0YeLUCCWHlOe
-	 g8rCjKhn/Ji6MnHrxXt6QK7y1l32jmIpIKuZoNZMjZAKpV6C1sF3U6gXHu362V/bvoWoZ
-	 iC7Y+4MiZDY3/iGv3Lsjml1n8UAAK262JkOtkvCSL6AXTSdr5sIGyaKiGlrs3H48RBg==
+	bh=Z8yTHR6TNzMGtsD87SxGWarJdHF9bpzGYnrIe8JbdEQ=;
+	b=ygPGdfqo2e8DNfO7qYoCClxHbz6w0rRw2vcbwjGWd+2QyJgJZ1HJ6ac8zXXrl4sOeUjk
+	 WieETqauZZaBP5PYXEigTdjKTMFSwQ7T61/GlaDN88lNnaSE/4w92BwsGuTIPAg3NDsaE
+	 m1cbBjst7DG5/BH7RWHDbsQ9ur+6p09jgWDvCwBJjGMP4yPbeImitEmEmeChqabL8GkKO
+	 Kw0Aad/vDbSFTVS9XhlyvMWzM9gXV0FPK3eTKtrpMsCYChV8gA9Wr7ztbb7D2n1xHo6P9
+	 duW/eFsCoVLC/TT9Ui3yzcoeL2EebEw0ATwB/D/JN46dlyotwHr/ykmnh2sOe9pJPYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DJsdanFc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y5Kc7aOP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65890606A337;
-	Wed, 23 Dec 2026 04:08:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56BBB606A31A;
+	Wed, 23 Dec 2026 04:08:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DJsdanFc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0FE621F000DA;
-	Wed, 23 Dec 2026 04:08:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y5Kc7aOP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C517D1F000DA;
+	Wed, 23 Dec 2026 04:08:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797998893;
-	bh=c/yw71gLr1OhfwdMT2K4Jb8bmxEIHJHBOcxaAQk3vP4=;
+	s=k20260515; t=1797998929;
+	bh=Z8yTHR6TNzMGtsD87SxGWarJdHF9bpzGYnrIe8JbdEQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=DJsdanFc3sQ9H+ii10MUVveFyRXbfx+i4jSi3Snvp6ordt5/TOvhI3NbL9rLXcMYP
-	 oUerPPoRm2SlZXyLAwFqobrPax7r/VvGgxavoRXWOZX5zemgHVL3XfglKB5wbeW40D
-	 u5HXhYIluei+TgDQEUt5DefvoPySDO/XVEe8DkttCScrSKy+HDy5BxR3a12GaG5ixZ
-	 rpirEZOliz9j6xCeceLvQupRT145gkLnRlPbKvaWK7mAuXa/C+wY0kmLPZt0ZULtJ+
-	 EKEpqYf1PEfRkqN+ZykJRiSuJ0EhkgATOEyDTiSeJDpqTty5V5rCGs/2SOwHFzoPLO
-	 pmj+fWT1I7OGA==
-Message-ID: <sashiko-outbox-285447@kernel.org>
+	b=Y5Kc7aOP9H2x4cP+0RTFTKrEQMPnjDhWBUHz48+8HOfj9YX6MaX7yPuoI5+b8EqoG
+	 L/IN5xa/ZHb+eg7ZKPGczc8y3Nk31vhHNOpGPQJPE6uT4cf8ksVVMo0Lq18QKroeEN
+	 aBteHgVlDEvukelQr4Y5GF8WOL47LLRGK/XU5chMVQzWR9/ekI/Uv65mlAQK1pOFeo
+	 DwBNEs+a/Tc/DdnxpvyCllahf91xQx+d7DBbt7Bwg+uQlqMPWI7vcJCRtxxvmHofHU
+	 g/Vt3IshVTmmYZJByDt2J3AnSneANjhpqBlXBnE8OxpDc8JD38Sv93YetCJWQbU41Y
+	 ijd8gHqkfSaDg==
+Message-ID: <sashiko-outbox-285449@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 22/86] KVM: arm64: pvm: Handle system register traps
- and SYS instructions
+Subject: Re: [RFC PATCH 21/86] KVM: arm64: pvm: Deliver pending virtual
+ SErrors at guest entry
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Kunkun Jiang" <jiangkunkun@huawei.com>
 Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, "Oliver Upton" <oupton@kernel.org>, "Marc
  Zyngier" <maz@kernel.org>
-In-Reply-To: <20261223032939.2588-23-jiangkunkun@huawei.com>
+In-Reply-To: <20261223032939.2588-22-jiangkunkun@huawei.com>
 References: <20261223032939.2588-1-jiangkunkun@huawei.com>
- <20261223032939.2588-23-jiangkunkun@huawei.com>
+ <20261223032939.2588-22-jiangkunkun@huawei.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvmarm@lists.linux.dev
@@ -62,49 +62,97 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 04:08:12 +0000
+Date: Wed, 23 Dec 2026 04:08:48 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] arm64: esr.h guards sysreg_to_esr_sys64_iss() with __ASSEMBLY__
-  before types.h
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] KVM: arm64: unmarked load of vcpu_hcr() in
+  kvm_arch_vcpu_ioctl_run()
+- [Low] KVM: arm64: pvm: question on PSTATE.A masking EL1 SError at EL0
 --
 
-commit 3e265d430ea418549ea619ffdd59451e02998d33
+commit 67ae9608efa71be5c217c52d982925aece1b448a
 Author: Kunkun Jiang <jiangkunkun@huawei.com>
 
-KVM: arm64: pvm: Handle system register traps and SYS instructions
+KVM: arm64: pvm: Deliver pending virtual SErrors at guest entry
 
-This commit reconstructs SYS64 syndromes from trapped MRS, MSR, and SYS
-instructions in PVM mode so they can reuse kvm_handle_sys_reg(), and adds
-a .pvm_access dispatch path in perform_access().
+This commit extracts the software SError injection helper shared with
+nested KVM and uses it in kvm_pvm_inject_serror() to deliver pending
+HCR_EL2.VSE exceptions on PVM guest entry once PSTATE.A is clear.
 
-> diff --git a/arch/arm64/include/asm/esr.h b/arch/arm64/include/asm/esr.h
-> index a584f88dbaf90..cb59698bc04f1 100644
-> --- a/arch/arm64/include/asm/esr.h
-> +++ b/arch/arm64/include/asm/esr.h
-> @@ -242,6 +242,15 @@
->  					 ((crn) << ESR_ELx_SYS64_ISS_CRN_SHIFT) | \
->  					 ((crm) << ESR_ELx_SYS64_ISS_CRM_SHIFT))
+> diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
+> index 26195955048de..1824bd4571f70 100644
+> --- a/arch/arm64/kvm/arm.c
+> +++ b/arch/arm64/kvm/arm.c
+
+[ ... ]
+
+> @@ -1498,6 +1499,9 @@ int kvm_arch_vcpu_ioctl_run(struct kvm_vcpu *vcpu)
+>  		}
 > =20
-> +#ifndef __ASSEMBLY__
-> +static inline u64 sysreg_to_esr_sys64_iss(u32 reg)
-> +{
-> +	return ESR_ELx_SYS64_ISS_SYS_VAL(sys_reg_Op0(reg), sys_reg_Op1(reg),
-> +					 sys_reg_Op2(reg), sys_reg_CRn(reg),
-> +					 sys_reg_CRm(reg));
-> +}
-> +#endif
+>  		/* From here onwards, we are commited to entering the guest */
+> +		if (is_pvm_mode() && unlikely(*vcpu_hcr(vcpu) & HCR_EL2_VSE))
+> +			kvm_pvm_inject_serror(vcpu);
+> +
+>  		kvm_vgic_flush_hwstate(vcpu);
+> =20
+>  		kvm_pmu_update_vcpu_events(vcpu);
 
 [Severity: Low]
-Should sysreg_to_esr_sys64_iss() live in the existing #ifndef __ASSEMBLER__
-section later in this header?
+Can this plain load of *vcpu_hcr(vcpu) trigger a KCSAN data race with
+vcpu_interrupt_line()?
 
-Using #ifndef __ASSEMBLY__ breaks assembly units that rely on __ASSEMBLER__
-without -D__ASSEMBLY__ (including s390 builds that share this header), and
-defining the helper here uses u64 and u32 before linux/types.h is included.
-Moving it after #include <linux/types.h> avoids both issues.
+When a guest has no in-kernel irqchip, KVM_IRQ_LINE can run concurrently
+with KVM_RUN without holding vcpu->mutex and update HCR_EL2_VI or
+HCR_EL2_VF on vcpu_hcr(vcpu) via test_and_set_bit() or
+test_and_clear_bit().
+
+kvm_pvm_inject_serror() already uses clear_bit() on vcpu_hcr(vcpu); using
+test_bit(__ffs(HCR_EL2_VSE), vcpu_hcr(vcpu)) or READ_ONCE(*vcpu_hcr(vcpu))
+here would avoid the unmarked read.
+
+[ ... ]
+
+> diff --git a/arch/arm64/kvm/pvm/exception.c b/arch/arm64/kvm/pvm/exceptio=
+n.c
+> index 17b7fc677dcfc..08c90ff126de5 100644
+> --- a/arch/arm64/kvm/pvm/exception.c
+> +++ b/arch/arm64/kvm/pvm/exception.c
+
+[ ... ]
+
+> @@ -29,3 +30,15 @@ void kvm_pvm_emulate_eret(struct kvm_vcpu *vcpu)
+>  	*vcpu_pc(vcpu) =3D pvm_eret_pc(&vcpu->arch.ctxt);
+>  	*vcpu_cpsr(vcpu) =3D spsr;
+>  }
+> +
+> +/* PVM has no hardware to deliver a pending HCR_EL2.VSE on entry. */
+> +void kvm_pvm_inject_serror(struct kvm_vcpu *vcpu)
+> +{
+> +	/* Retire the previous instruction or take its synchronous exception. */
+> +	__kvm_adjust_pc(vcpu);
+> +	if (*vcpu_cpsr(vcpu) & PSR_A_BIT)
+> +		return;
+> +
+> +	kvm_inject_serror_sw(vcpu, vcpu_get_vsesr(vcpu));
+> +	clear_bit(__ffs(HCR_EL2_VSE), vcpu_hcr(vcpu));
+> +}
+
+[Severity: Low]
+This rests on an AArch64 architectural detail that could not be confirmed
+from the kernel source: when executing at EL0, is a virtual SError
+targeted at EL1 unmasked regardless of PSTATE.A, or does PSTATE.A mask it?
+
+kvm_pvm_emulate_eret() copies SPSR_EL1 directly into *vcpu_cpsr(vcpu)
+when returning to PSR_MODE_EL0t without clearing PSR_A_BIT, and
+kvm_pvm_inject_serror() checks PSR_A_BIT unconditionally without checking
+vcpu_mode_priv(vcpu).
+
+If EL1-targeted virtual SErrors are unmasked at EL0 regardless of
+PSTATE.A, kvm_pvm_inject_serror() will return early and leave HCR_EL2.VSE
+pending instead of delivering the SError while the guest runs at EL0t with
+PSTATE.A set.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223032939.2588=
--1-jiangkunkun@huawei.com?part=3D22
+-1-jiangkunkun@huawei.com?part=3D21
