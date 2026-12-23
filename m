@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798000697;
-	b=38U0DIFtoAw8vSu3fD/BWsyUYdOHpDFW734qWFY59IhV9pV2Gsvwt9D29nOJSbAK6tX4
-	 NfUO7YllNbkCw8eVIUMO3jAigl9hljBLt8r73DH9lG8oMVhx6HnjFiwPkLe4/JrvWdEic
-	 87QFZLuN8AOYTXqst7uP3ZC65J8+tz+T6WKdR58gTL9Hai+qRV+8ZynYuYFhhe9+GnK3a
-	 BOJa2iK8mqcEH7J95XpGOdwjl+55bcwH71IjjCbT385ug8wox87Hh+cEHLfqyR6CpJZTR
-	 ZZafwcLdZsTDrbVHvxZRXJiffzeDzJM8VnafPG7gztaXNTdq0sbO2SW6SXKM5ZCvlqg==
+	t=1798000821;
+	b=UaqfgS4TruuJREgrHB/gilkQ70yr2lwYyWW0HKOZDPysiq19zpkyWQCcw+HnrOVt9e2S
+	 oYSH73kRCrhd563aBMIUZrOFdBoY+iYwCVliwkQPbw8yTo3dgXHpgtdGuBU07weQxy3sJ
+	 NTiSRghZVjv1P/Fl5gedYj7F8if08COz1GlUnr5rH/WxRAI+73fUV8hjdbqbzaefJDEaN
+	 MMxviIZUXP+g4PcCHNE4i8NchEFg46QUTgWvHK/Q8KNwE6m1un5wQHjJyoq4eDvVGIdX6
+	 YVxJH5+qGE2rexlrye9fXINWPGXtmycMQUpOL96Vb1dDiMSBQ0x8YGxJ1Yg4I6GTKVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798000697;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798000821;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=wI0WnzlGVsoN/uPbnZXOgADqPcySryx+FefldyPGBeQ=;
-	b=nOXTzFdtQ7U9hwRFhZo7Q5Wka9Wg/yRJ2ES0YA9sqF/FafqTn7WYT6nfjNcJmXeTvHsJ
-	 l9gQwzgyMbw6SXAAw3jC3Ykxk0O4uXemfXoatMhxO92TeeHoezvmADotSGZnRZ9Y9/h1v
-	 Xn1wzkyC5n2v17TLHlsHLTxfMkLcjIszoRCu4kvJWxYR72VbkRkBdd8HEzqOJlkLpr8YJ
-	 l2vUmfF9/hfMab3+S4/v+fHZHWz1ujWldAqXbA8ahnpJRUe7EF8ftJ+6VMCjuA6x5ndHK
-	 wXRmcWx5KYAAmrpYv4BsBIbNpxyYseDPjUTLfwn8pCerWAEF7hF4gbs5GtWVNP2hqfw==
+	bh=Pl0Xd/3mMYYMVrXVEE8ILLQd7FNLZ8Mgtb2Mmh7itWM=;
+	b=EsHXh7i1Ai09037B4PiA3Iagw8zeWFpINSfJ3X5vxNM23xW6Rl4PxCI21z2EJL0HxbtM
+	 yYNpQGqvR7zJk+VF/exoFZSKUbXtvfhwtDfWp7iW2LLoPqYLeli+iAq8ZCo1CnNCkVvcM
+	 yVyz/8ytWvrbfpS3YLZegqutXJXDWsvyEX7sax9X70tq3/2ET9CUoRFeJL1q5FnSoPSw4
+	 y1oLDLc1dzfzoR75Calr5Jtz+jlondcmOR+pxEw3KgcIUPs0l25nM1FmJ1IJXVmOKrCrN
+	 BIvmfHBUYu6JyLAJrz1Lt0wP0s3Uk7gcUaVLIB0jACZLEM3oe9UWB1QOgZmIIWCVPLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GrSJ+O9Y;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=glXMeIzY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2487A606A31A;
-	Wed, 23 Dec 2026 04:38:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0A05606A31A;
+	Wed, 23 Dec 2026 04:40:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GrSJ+O9Y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99FEB1F000D9;
-	Wed, 23 Dec 2026 04:38:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=glXMeIzY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C0171F000D9;
+	Wed, 23 Dec 2026 04:40:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798000696;
-	bh=wI0WnzlGVsoN/uPbnZXOgADqPcySryx+FefldyPGBeQ=;
+	s=k20260515; t=1798000821;
+	bh=Pl0Xd/3mMYYMVrXVEE8ILLQd7FNLZ8Mgtb2Mmh7itWM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=GrSJ+O9YoIEoYvbxLxww5EPEPl3rlinxwFQQUXuZ4XvUxFqu3vKAq6i5xwEMKHttx
-	 ygeLq4UVL7H8govyW9/Up2kssrvapvtIRZQuqV543rp3Rqvm8EAjskyiIw1QT08L6X
-	 Mk+ejyYlIIxO84W6qU4dcwzVCFl9XhCHo82tQCQ7tA45/D0yf5Ru4imc7AlSH+aECr
-	 m7Eqf9YKJgf/Oa+KufCwZK6hCBVoazmdlCn7bFynPtkzMrZY492y2eNV+mycjkj+pe
-	 sXAGcxHn26PeKDu+NffW+7MfTqXlf1LT4BFS1Ov24/QNZTpuFAZBvDNut48P7WkfEp
-	 /5BhSz+wwYy/A==
-Message-ID: <sashiko-outbox-285512@kernel.org>
+	b=glXMeIzYEpFXUngOBZEu9vPUvfATtbtAoxIcYMKLTbEYym1uYMlomnja+2s/bERs+
+	 MiYoVLzxOxwXTdPizYn9P7i429ffkmjD900xf7P3S7tyzTuIN4W3WcO5ft0A+Ti4e1
+	 KAtIgGOSjx8esHPN7KuduLfS4Dzptz0KkrXCKzYr6WvYDK8RLjzRNrL72TCNzNADJu
+	 ZBk67xmWdlo2pChwKPINBwCGpMgqyBPcPbeW0P65qNAJydq0iZUgpL5gmKDCJXLsTd
+	 bioaTIUBHf4HvXlN3OUK+M07S03opvvg2DPH2uCZpnpt7hfngsv827aZMRNwTcd5iH
+	 97ZcdnWNTmAvA==
+Message-ID: <sashiko-outbox-285515@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 50/86] KVM: arm64: pvm: Manage shadow roots for
- guest kernel mappings
+Subject: Re: [RFC PATCH 62/86] KVM: arm64: pvm: Recover missing MMIO abort
+ syndrome information
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Kunkun Jiang" <jiangkunkun@huawei.com>
 Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, "Oliver Upton" <oupton@kernel.org>, "Marc
  Zyngier" <maz@kernel.org>
-In-Reply-To: <20261223032939.2588-51-jiangkunkun@huawei.com>
+In-Reply-To: <20261223032939.2588-63-jiangkunkun@huawei.com>
 References: <20261223032939.2588-1-jiangkunkun@huawei.com>
- <20261223032939.2588-51-jiangkunkun@huawei.com>
+ <20261223032939.2588-63-jiangkunkun@huawei.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvmarm@lists.linux.dev
@@ -62,181 +62,207 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 04:38:13 +0000
+Date: Wed, 23 Dec 2026 04:40:20 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [Medium] KVM: arm64: pvm: redundant TLB shootdown storm in
-  pvm_unmap_mmu()
-- [Medium] KVM: arm64: pvm: O(vcpus) skern scan and cacheline bounce on
-  user switches
-- [Medium] KVM: arm64: pvm: missing dsb(ishst) after populating PGD in
-  pvm_copy_host_pgd()
-- [Medium] KVM: arm64: pvm: kasan_free_pud() frees host PUDs borrowed by
-  kern_pgd
+- [High] KVM: arm64: pvm: missing page-crossing checks in
+  kvm_pvm_handle_mmio()
+- [Medium] KVM: arm64: pvm: incomplete MMIO instruction decoding in
+  kvm_pvm_handle_mmio()
+- [Medium] KVM: arm64: pvm: TOCTOU in kvm_pvm_handle_mmio() overwrites
+  ESR_ELx_WNR
+- [Medium] KVM: arm64: pvm: PC walk fault during BBM/AF clear breaks
+  MMIO recovery
+- [Low] KVM: arm64: pvm: question on preserving ISV for PVM_FSC_ALIGN
+  injection
 --
 
-commit bb1b317622a7b0da2ff0d1eddb17feb1aa8320f1
+commit a6dab4c2afaa775c625e870e2b4fa53a8b36553b
 Author: Kunkun Jiang <jiangkunkun@huawei.com>
 
-KVM: arm64: pvm: Manage shadow roots for guest kernel mappings
+KVM: arm64: pvm: Recover missing MMIO abort syndrome information
 
-This commit allocates and manages per-VM pools of shadow TTBR1 kernel roots
-for PVM guests by copying the host PGD with EL0 access denied and leaving t=
-he
-final entry for the guest kernel subtree. It also pre-populates the host PUD
-tables and prevents memory hot-remove from freeing them while PVM is active.
+This commit adds kvm_pvm_handle_mmio() to decode single integer loads and
+stores when a PVM Data Abort lacks a valid syndrome, inject alignment
+faults for unaligned Device accesses, and synthesize ISS fields before
+calling io_mem_abort().
 
-> diff --git a/arch/arm64/kvm/pvm/mmu.c b/arch/arm64/kvm/pvm/mmu.c
-> index 85fd9614e0e66..252baae3eb2e2 100644
-> --- a/arch/arm64/kvm/pvm/mmu.c
-> +++ b/arch/arm64/kvm/pvm/mmu.c
-
-[ ... ]
-
-> +/* Keep host mappings usable by EL1 but inaccessible to the EL0 guest. */
-> +static int pvm_copy_host_pgd(pgd_t *pgd)
+> diff --git a/arch/arm64/kvm/pvm/exception.c b/arch/arm64/kvm/pvm/exceptio=
+n.c
+> index 384838be76b55..d2e1a5d336cd2 100644
+> --- a/arch/arm64/kvm/pvm/exception.c
+> +++ b/arch/arm64/kvm/pvm/exception.c
+> @@ -77,6 +77,70 @@ int kvm_pvm_emulate_sysreg(struct kvm_vcpu *vcpu, u32 =
+insn)
+>  	return kvm_handle_sys_reg(vcpu);
+>  }
+> =20
+> +static void pvm_set_mmio_iss(struct kvm_vcpu *vcpu, u32 insn, bool write)
 > +{
-> +	unsigned int i;
+> +	u32 size =3D insn >> 30;
+> +	u64 iss;
 > +
-> +	memcpy(pgd, init_mm.pgd, PAGE_SIZE);
-> +	for (i =3D 0; i < PTRS_PER_PGD - 1; i++) {
-> +		pgdval_t entry =3D pgd_val(pgd[i]);
-> +
-> +		if (!(entry & PTE_VALID))
-> +			continue;
-> +		/* With a 4K host granule and 48-bit VA, level 0 is a table. */
-> +		if ((entry & P4D_TYPE_MASK) !=3D P4D_TYPE_TABLE)
-> +			return -EOPNOTSUPP;
-> +		/* APTable[0] denies EL0 data; UXNTable denies EL0 execution. */
-> +		pgd[i] =3D __pgd(entry | BIT_ULL(61) | P4D_TABLE_UXN);
-> +	}
-> +	pgd[PTRS_PER_PGD - 1] =3D __pgd(0);
-> +	return 0;
+> +	iss =3D ESR_ELx_ISV | (size << ESR_ELx_SAS_SHIFT) |
+> +	      ((insn & 0x1f) << ESR_ELx_SRT_SHIFT);
+> +	if (write)
+> +		iss |=3D ESR_ELx_WNR;
+> +	if (size =3D=3D AARCH64_INSN_SIZE_64)
+> +		iss |=3D ESR_ELx_SF;
+> +	vcpu->arch.fault.esr_el2 &=3D ~(ESR_ELx_ISV | ESR_ELx_WNR |
+> +				       ESR_ELx_SAS | ESR_ELx_SSE |
+> +				       ESR_ELx_SRT_MASK | ESR_ELx_SF | ESR_ELx_AR);
+> +	vcpu->arch.fault.esr_el2 |=3D iss;
 > +}
 
 [Severity: Medium]
-Does pvm_copy_host_pgd() need a dsb(ishst) before returning?
+Can overwriting ESR_ELx_WNR from the re-fetched guest opcode let an SMP
+guest bypass Stage-1 read-only permissions on MMIO?
 
-Neither kvm_pvm_init_mmu() nor pvm_alloc_mmu() emits a dsb(ishst) before
-publishing kern_pgd_phys.  Without ordering these plain stores against the
-hardware table walker (compare init_clear_pgtable() in arch/arm64/mm/mmu.c
-and __kvm_pgtable_stage2_init()), a CPU installing kern_pgd_phys into
-TTBR1_EL1 can observe stale zeroed or unrestricted host PGD entries, causing
-a host EL1 fault or bypassing EL0 isolation on the first walk.
+pvm_handle_guest_abort() checks Stage-1 read/write permissions in
+kvm_pvm_s1_access_denied() and routes KVM_MEM_READONLY write faults using
+the hardware ESR_ELx_WNR bit.  Another vCPU can modify the instruction at
+PC before kvm_pvm_read_guest_insn() reads it:
 
-[ ... ]
+CPU0                              CPU1
+LDR from RO MMIO page (WNR=3D0)
+pvm_handle_guest_abort()
+  kvm_pvm_s1_access_denied() -> ok
+                                  overwrites insn at PC with STR
+  kvm_pvm_handle_mmio()
+    kvm_pvm_read_guest_insn()
+    pvm_set_mmio_iss()            <-- sets ESR_ELx_WNR
+    io_mem_abort()                <-- MMIO write bypasses S1 RO
 
-> +static void pvm_unmap_mmu(struct kvm_pvm_mmu *mmu, bool may_block)
+The inverse race can turn a write fault on a KVM_MEM_READONLY memslot into
+an MMIO read.  Should kvm_pvm_handle_mmio() verify that write matches
+kvm_vcpu_dabt_iswrite(vcpu) (and retry at the same PC on mismatch) rather
+than overwriting ESR_ELx_WNR?
+
+> +
+> +int kvm_pvm_handle_mmio(struct kvm_vcpu *vcpu, phys_addr_t ipa,
+> +			const struct kvm_s1_trans *s1)
 > +{
-> +	/* A copied host root borrows only this context's guest subtree. */
-> +	if (mmu->kern_pgd) {
-> +		kvm_pvm_set_kern_pgd(mmu, 0);
-> +		kvm_call_hyp(__kvm_tlb_flush_vmid, &mmu->mmu);
-> +		kvm_stage2_unmap_range(&mmu->mmu, PVM_SHADOW_S1_KERNEL_BASE,
-> +				   BIT_ULL(PVM_GKERNEL_VA_BITS), may_block);
+> +	unsigned int len;
+> +	bool recover =3D false, write =3D false;
+> +	u32 insn =3D 0;
+> +	int ret;
+> +
+> +	if (kvm_vcpu_dabt_isvalid(vcpu)) {
+> +		len =3D kvm_vcpu_dabt_get_as(vcpu);
 > +	} else {
-> +		kvm_stage2_unmap_range(&mmu->mmu, 0,
-> +				   BIT_ULL(mmu->mmu.pgt->ia_bits), may_block);
-> +	}
-> +}
+
+[Severity: Low]
+This rests on an ARM architecture detail that could not be confirmed from
+the kernel source: can hardware set ESR_EL1.ISV on a stage-1 Data Abort
+taken from EL0, and if so, does the architecture require ESR_EL1.ISV and
+ISS[23:14] to be zero when reporting an Alignment fault (DFSC =3D 0x21)?
+
+If the answer is yes, taking the kvm_vcpu_dabt_isvalid(vcpu) branch and
+then injecting PVM_FSC_ALIGN via kvm_pvm_inject_s1_fault() ->
+pvm_s1_fault_esr() only masks ESR_ELx_EC_MASK | ESR_ELx_FSC, leaving
+ESR_ELx_ISV and ISS[23:14] set in guest ESR_EL1.
+
+> +		ret =3D kvm_pvm_read_guest_insn(vcpu, &insn);
+> +		if (ret =3D=3D -EAGAIN)
+> +			return 1;
+> +		if (ret)
+> +			goto out;
 
 [Severity: Medium]
-Does calling kvm_stage2_unmap_range() after detaching kern_pgd trigger a
-redundant broadcast TLB shootdown storm?
+Can a concurrent PTE_AF clear or break-before-make on the PC page cause
+this to fail KVM_RUN with -ENOSYS?
 
-kvm_pvm_set_kern_pgd(mmu, 0) and kvm_call_hyp(__kvm_tlb_flush_vmid, ...)
-already disconnect the guest kernel subtree and globally flush the TLB.
-kvm_stage2_unmap_range() then walks the 512 GiB window in 1 GiB chunks and
-repeats broadcast TLB invalidations across all host CPUs on every chunk or
-freed PTE.  In kvm_pvm_unmap_all(), this repeats for up to 2 * online_vcpus
-contexts while holding write_lock(&kvm->mmu_lock), stalling all vCPUs and
-degrading host TLB performance.
+kvm_pvm_read_guest_insn() walks the guest Stage-1 tables via
+kvm_pvm_walk_shadow_s1() and collapses any walk fault (ret =3D=3D 1) into
+-EFAULT.  In arm64 Linux, ptep_test_and_clear_young() clears PTE_AF
+without a TLBI, and break-before-make transiently clears PTE_VALID before
+TLBI completes:
 
-Unmapping the already-detached subtree with a TLBI-free walk would avoid
-these redundant shootdowns.
+CPU0                              CPU1
+LDR from MMIO page (ISV=3D0)
+                                  ptep_test_and_clear_young(pc_pte)
+                                    clears PTE_AF (no TLBI)
+kvm_pvm_handle_mmio()
+  kvm_pvm_read_guest_insn()
+    pvm_s1_walk(pc) -> 1
+  returns -EFAULT -> goto out
+  io_mem_abort() (ISV=3D0)          <-- returns -ENOSYS
 
-[ ... ]
+Because kvm_pvm_handle_mmio() only retries on -EAGAIN, it falls through to
+io_mem_abort() with ISV clear, returning -ENOSYS (terminating the guest)
+or a spurious KVM_EXIT_ARM_NISV.
 
-> +	/* Prefer an existing private root to faulting on its nG leaves again. =
-*/
-> +	for (i =3D 0; i < pool_size; i++) {
-> +		struct kvm_pvm_mmu *candidate =3D pool[i];
 > +
-> +		if (candidate->used &&
-> +		    pvm_key_matches(candidate, kernel, tcr, sctlr, mair,
-> +				    ttbr0, ttbr1, asid)) {
-> +			if (candidate->global_only) {
-> +				if (request =3D=3D PVM_KERNEL)
-> +					shared =3D candidate;
-> +				continue;
-> +			}
-> +			candidate->active++;
-> +			return candidate;
+> +		write =3D aarch64_insn_is_str_imm(insn) ||
+> +			aarch64_insn_is_str_reg(insn);
+> +		if (write || aarch64_insn_is_ldr_imm(insn) ||
+> +		    aarch64_insn_is_ldr_reg(insn)) {
+> +			len =3D 1U << (insn >> 30);
+> +			recover =3D true;
+> +		} else if (aarch64_insn_is_load_pair(insn) ||
+> +			   aarch64_insn_is_store_pair(insn)) {
+> +			/* Check each element, but leave the pair to NISV. */
+> +			len =3D (insn & BIT(31)) ? 8 : 4;
+> +		} else {
+> +			goto out;
 > +		}
 > +	}
-> +	if (shared) {
-> +		shared->active++;
-> +		return shared;
-> +	}
 
 [Severity: Medium]
-Can guest user process switches cause an O(vcpus) scan under
-write_lock(&kvm->mmu_lock) and bounce the shared skern_mmu cacheline across
-all vCPUs?
+Will standard arm64 Linux guest MMIO accessors hit the else branch here
+and fail with -ENOSYS or bypass Device alignment checks?
 
-On a TTBR0_EL1 or ASID switch, pvm_cached_contexts_match() misses on
-suser_mmu and kvm_pvm_vcpu_select_mmu() unconditionally calls
-pvm_get_mmu(vcpu, PVM_KERNEL, may_block).  When matching a shared
-global_only kernel root, the loop above does not break, scanning all
-2 * online_vcpus scattered heap allocations even when no private roots
-exist.
+__raw_writeb/w/l/q in arch/arm64/include/asm/io.h use the "Qo" constraint,
+allowing the compiler to emit unscaled signed-immediate STUR for negative
+or unaligned small constant offsets, and __raw_readb/w/l/q patch loads to
+LDAR when ARM64_WORKAROUND_DEVICE_LOAD_ACQUIRE is active.
 
-kvm_pvm_vcpu_select_mmu() then increments shared->active in pvm_get_mmu()
-and immediately decrements it via pvm_put_mmu(vcpu->arch.skern_mmu) even
-when the kernel context did not change.  Because active shares a cacheline
-in struct kvm_pvm_mmu with the read-mostly key fields checked on every VM
-entry in pvm_cached_contexts_match(), every user switch on one vCPU dirties
-that cacheline for all other vCPUs.
+Other valid encodings such as LDUR, STLR, signed loads (LDRSB/LDRSH/LDRSW),
+W-register offsets, pre/post-indexed single accesses, LDPSW, and LDNP/STNP
+also jump to out:, skipping both syndrome recovery and PVM_FSC_ALIGN
+injection on unaligned Device accesses.
 
-> diff --git a/arch/arm64/mm/mmu.c b/arch/arm64/mm/mmu.c
-> index 19459a4a870a2..fb4a5d5bf02e4 100644
-> --- a/arch/arm64/mm/mmu.c
-> +++ b/arch/arm64/mm/mmu.c
-> @@ -1755,7 +1756,8 @@ static void free_empty_pud_table(p4d_t *p4dp, unsig=
-ned long addr,
->  		free_empty_pmd_table(pudp, addr, next, floor, ceiling);
->  	} while (addr =3D next, addr < end);
-> =20
-> -	if (!pgtable_l4_enabled())
-> +	/* PVM shadow TTBR1 roots borrow the host's top-level PUD tables. */
-> +	if (!pgtable_l4_enabled() || is_pvm_mode())
->  		return;
-> =20
->  	if (!pgtable_range_aligned(start, end, floor, ceiling, P4D_MASK))
+> +
+> +	/*
+> +	 * A missing shadow mapping can hide a Device alignment fault.
+> +	 * With stage 1 disabled, data accesses default to Device memory.
+> +	 */
+> +	if (!IS_ALIGNED(ipa, len) &&
+> +	    (!s1 || pvm_s1_attr_type(ctxt_sys_reg(&vcpu->arch.ctxt, MAIR_EL1),
+> +				     s1->desc) =3D=3D PVM_S1_ATTR_DEVICE))
+> +		return kvm_pvm_inject_s1_fault(vcpu, PVM_FSC_ALIGN);
+> +
+> +	if (recover)
+> +		pvm_set_mmio_iss(vcpu, insn, write);
+> +out:
+> +	return io_mem_abort(vcpu, ipa);
+> +}
 
-[Severity: Medium]
-Can kasan_free_pud() still free host PUD tables borrowed by PVM kern_pgd
-roots?
+[Severity: High]
+Can a page-crossing unaligned access bypass Stage-1 translation, IPA bounds
+checks, or Device alignment fault injection here?
 
-With CONFIG_KASAN_GENERIC or CONFIG_KASAN_SW_TAGS, pvm_populate_host_pgd()
-pre-populates empty PUD pages in KASAN shadow PGD slots, and
-pvm_copy_host_pgd() copies their descriptors into kern_pgd.  When
-ZONE_DEVICE memory is unmapped via pageunmap_range() (or hot-removed via
-mhp_deinit_memmap_on_memory()), kasan_remove_zero_shadow() ->
-kasan_remove_p4d_table() -> kasan_free_pud() frees an empty PUD via
-pud_free(&init_mm, pud_start) and clears the P4D entry without checking
-is_pvm_mode().  Live PVM kern_pgd roots are left pointing to a freed PUD
-page, causing a hardware TTBR1 page-table use-after-free once that page is
-reallocated.
+pvm_handle_guest_abort() only translates and bounds-checks the single
+faulting VA/IPA from FAR_EL1.  For a Normal-mapped MMIO page (or read-only
+memslot), an unaligned LDR/STR near the end of a page (for example offset
+0xffc with len 8) skips the Device alignment check and synthesizes a full
+len-byte io_mem_abort() spanning into ipa + PAGE_SIZE without checking
+guest Stage-1 translation or permissions for va + PAGE_SIZE, and can spill
+past kvm_phys_size() or PVM_SHADOW_S1_KERNEL_BASE on the last valid page.
 
-Separately, pvm_copy_host_pgd() copies init_mm.pgd with plain memcpy()
-without get_online_mems() or READ_ONCE(), allowing it to race with
-concurrent KASAN shadow teardown or population.  For a PGDIR_SIZE-aligned
-shadow range, zero_p4d_populate() also overwrites *p4d with
-kasan_early_shadow_pud without checking p4d_none(*p4d), leaking the
-pre-populated PUD page and diverging from existing kern_pgd copies.
+Similarly, if an unaligned LDR/STR or LDP/STP straddles a mapped Normal
+RAM page into an unmapped MMIO page (even Device-mapped or with MMU off),
+the fault lands on the second page with page-aligned FAR_EL1 and ipa.
+IS_ALIGNED(ipa, len) is then true, bypassing PVM_FSC_ALIGN injection, and
+for single LDR/STR pvm_set_mmio_iss() issues a full len-byte MMIO access
+at the second page's base address instead of the instruction's effective
+VA.
+
+Should this check offset_in_page(ipa) + len <=3D PAGE_SIZE and verify that
+the instruction's effective starting VA matches FAR_EL1 before injecting
+or recovering MMIO?
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223032939.2588=
--1-jiangkunkun@huawei.com?part=3D50
+-1-jiangkunkun@huawei.com?part=3D62
