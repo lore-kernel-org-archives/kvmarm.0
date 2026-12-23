@@ -1,90 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798021117;
-	b=iq8UIHp4tozjzdtLd7C79OAlF9dqqhIrPJifneBdTSZoRtdfdXoQnBEZjP7U2zM9QUh+
-	 he15DPy+/4mD7VdPn6sG78Dl9f748prpoYOCAABAMRLKZ6G3MiLJxbLzyeqbnP0TrarhW
-	 w9yb3485phZVJQxt0Kbt4SY9yCehwY70Efl0T5hdhAncfKRxrgSKIT2WR0yJyv74tPNeZ
-	 CU0NWvr8JhenHrpyeRf9bMKVD9l5xamUdD+n75ol/1S8QuRAzeJOOpJViKhzqgYG0Y+Q+
-	 DJTo2NraDJJenoGALfx+qvRyZELi3i023JuKL63vtbWml30AVIyfEjOFmHqHJWKTt1w==
+	t=1798021642;
+	b=awhAbXKMD2D/Qtpb6g2zfvJgGSIo/QS1Fb/35DJZacznMjtO+XllbCDgLdXVoUgb/Y8U
+	 MELZ2pw7nxHik9pYNmYnw1BCzK8tSTXzTOAM0pUZHiGgv5KtCEs7CadCkUto7UtQbtYuK
+	 kfG+gG8+Og4hD5LVmvU9mHRZJ5DR3Io7SrbhyJhBqXuPq79Pq9uDmTATkhG+Jn2sLlWru
+	 l9TbxTxf2D2o48PaBQpTardpeOZT0wHlNvxd0DQ89Z+HCioV0DUPJjRVdLMOwXKbWKkfm
+	 DzLyphxwIbxyi3UOD+9Z4B+KUFmAPzd9b/0q0Uae5nvVnflB22fS0/GxN0NKHTRNfpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798021117;
-	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
-	 References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=d8EI993Za5rXkM/U8Buq8LeZRUTSpYXy1Y20J9JABFY=;
-	b=guYWVoliHasWl40oP1ccTvH/Zp3U75TjRUHlJP8FEEg/Ji8QtjLh/eUNEPPmjOeU0xwG
-	 UlMidkQ042QzaBdS2PRQx6uArr40DykkWtT8HzSOqBMowVRJqbEfKea68CZ2YNx3HEggn
-	 HM8u51k124pYWRiPaci14GfIkANmtrO8gIl+o+qwlcOxqsguVG0CEDVQQP3wSnMCIJcN7
-	 YO1RjFjJFo7igp9X6q60LCa/MywdkKy2+smhtPpva6CsWDeYvRPvvLY6LuX5RNDeLvFbG
-	 kBlBCVn1LQYPCxkr0enoHGcD1+X5Hbg4tqecPwgUTeKw/tf6E99O3XI6qztH8BZ6m8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798021642;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=ycDhDeLj+asz5oGz3ji0R46WoZi69D3DXZu9yf2JZko=;
+	b=dwCj0zSsfO4hc9JyhjtmGIkckgB7SHP/YgsK8ZThJyQA9E2a9zqqPXSOmSWYVZbffOfK
+	 CWgNqqThUmmt3bzBJ0nuJVE0DsFMdn+DA4tQQrBjfMKBwWvR1+Fj8sQfnJYD22qJDPUbI
+	 zp7iCvxocjRR43g4qs7GaxvBhQNbgwpEUfQ7rgSGWHsYcuiudK3bc4cZhSQN0b6tDycYT
+	 Pg0S+7mFHY39u4cUo4OSsELgjNCWFiRypRYdKJ32yoW2tDg7nWC5+k9HtK7RDKg6BNjCf
+	 ib86VgT+C/1sRWHB8wTZXkOTvRkGYEmMJOMYuU9O5LnPEBBNlNPF8JgO6OzJeSveswg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V768TZZa;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B457606A31A;
-	Wed, 23 Dec 2026 10:18:37 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=YTD1MH3r;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 46DC7606A31A
+	for <kvmarm@lists.linux.dev>; Wed, 23 Dec 2026 10:27:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46DC7606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V768TZZa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D06521F000D9;
-	Wed, 23 Dec 2026 10:18:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798021117;
-	bh=d8EI993Za5rXkM/U8Buq8LeZRUTSpYXy1Y20J9JABFY=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=V768TZZavxgoJnvt+jye/oRD8QoNWohY2ezOFtdAxGFbn9SqyBQ5wp95YIRJQzlkM
-	 JPGYJQWwg9SD2AYMkpoNYGk8SmnyuyYqpeFXUKcjPRZSv/Rmx2HkaymU4BK+nYj3xY
-	 uc7Z82qJAiu/iSyGAWB3G/rg1/4FcA8i5sn15Nyrb8I30tRWVxtUPzy/3esbzzmCMA
-	 1Bev9ZdLnQVH7B3xxBvUdUlqIYPOmD+pMw3+9g4+ksf0ClWN4OvGPU+LO7Z4H48Bdv
-	 +4QwRe/XFEvDvDIdJDpbbo5PJEqrhMlsKHHr+dPxNh8nJA/rmEQUBVGu7V8nKHJ2jE
-	 pD5R208UKiYXw==
-X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
-From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Joerg Roedel <joro@8bytes.org>,
-	Marc Zyngier <maz@kernel.org>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Steven Price <steven.price@arm.com>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=YTD1MH3r
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id B0190152B;
+	Wed, 23 Dec 2026 02:27:11 -0800 (PST)
+Received: from entos-yitian-01.Arm.com (unknown [10.168.197.87])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 8B0663FA21;
+	Wed, 23 Dec 2026 02:27:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1798021634; bh=FD5W1994zsmxDthgFLKfG3T6XGEFa9kaNUmdVLk8PE4=;
+	h=From:To:Cc:Subject:Date:From;
+	b=YTD1MH3rOi3fDFJh6/RovHWa1a6ccsop7GyFvjd2Wast0bXI9udg5oYqHvsxedbMO
+	 JDIc+m5r0oZ0DV0hVXjmuJZpd6cF1kUXlM1ZJLqErgZytXAqQjO2ROX2OVGNuOfjSN
+	 1UVVe2TWusO3SSviALs/0HgZM5Fdl1zSqZuRZirw=
+From: Jia He <justin.he@arm.com>
+To: Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>
+Cc: nd@arm.com,
+	Jia He <justin.he@arm.com>,
+	Wei-Lin Chang <weilin.chang@arm.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
 	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
 	Will Deacon <will@kernel.org>,
-	"T.J. Mercier" <tjmercier@google.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>,
-	Dexuan Cui <decui@microsoft.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
-	dri-devel@lists.freedesktop.org, linux-mm@kvack.org,
-	kvmarm@lists.linux.dev, Oliver Upton <oupton@kernel.org>,
-	media-ci@linuxtv.org
-Subject: Re: [PATCH v12 21/37] dma-contiguous: Prepare allocation and free
- interfaces for shared memory
-In-Reply-To: <sashiko-outbox-274547@kernel.org>
-References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
- <20261216053807.127524-22-aneesh.kumar@kernel.org>
- <sashiko-outbox-274547@kernel.org>
-Date: Wed, 23 Dec 2026 15:48:22 +0530
-Message-ID: <yq5azetwjo5t.fsf@kernel.org>
+	kvmarm@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] KVM: arm64: nv: Exclude LRs with a pending EOI from ICH_ELRSR_EL2
+Date: Wed, 23 Dec 2026 10:26:53 +0000
+Message-Id: <20261223102653.63935-1-justin.he@arm.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -94,45 +71,47 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Transfer-Encoding: 8bit
 
-sashiko-bot@kernel.org writes:
+An L1 hypervisor can use ICH_ELRSR_EL2 to find a free list register.
+KVM reports every invalid LR as empty, including software LRs with
+EOI set. If L1 reuses such an LR before reading ICH_EISR_EL2, it
+loses the EOI indication for the previous interrupt.
 
- [ ... 15 lines skipped ... ] 
+Arm IHI 0069G, sections 12.4.3 and 12.4.4, excludes these LRs from
+the empty list. Report each invalid LR in either EISR or ELRSR.
+Count both sets of invalid LRs when checking for underflow, which
+depends only on the number of valid LRs.
 
->
->> diff --git a/kernel/dma/contiguous.c b/kernel/dma/contiguous.c
->> index 90937dc7c627d..70fb55392e65b 100644
->> --- a/kernel/dma/contiguous.c
->> +++ b/kernel/dma/contiguous.c
->> @@ -366,7 +367,7 @@ int __init dma_contiguous_reserve_area(phys_addr_t size, phys_addr_t base,
->>   * function.
->>   */
->>  struct page *dma_alloc_from_contiguous(struct device *dev, size_t count,
->> -				       unsigned int align, bool no_warn)
->> +		unsigned int align, unsigned long attrs, bool no_warn)
->>  {
->>  	if (align > CONFIG_CMA_ALIGNMENT)
->>  		align = CONFIG_CMA_ALIGNMENT;
->
-> [Severity: Low]
-> As reported by Jason Gunthorpe on v11 [1], does dma_alloc_from_contiguous()
-> need the new attrs parameter at all?
->
-> Later in this series, atomic pools in kernel/dma/pool.c move to
-> dma_alloc_contiguous(), leaving no callers that pass a non-zero attrs to
-> dma_alloc_from_contiguous().  The remaining call sites in
-> arch/arm/mm/dma-mapping.c and kernel/kexec_file.c just pass 0.
->
-> The follow-up patch also only enforces alignment and count for
-> __DMA_ATTR_ALLOC_CC_SHARED here without converting pages to shared memory,
-> and dma_release_from_contiguous() does not take attrs or convert them back.
-> This contradicts the commit message and diverges from dma_alloc_contiguous().
->
-> Dropping attrs from dma_alloc_from_contiguous() avoids the unused parameter,
-> the API inconsistency, and the churn in unrelated callers.
->
+Fixes: 96c2f03311de ("KVM: arm64: nv: Plumb handling of GICv3 EL2 accesses")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jia He <justin.he@arm.com>
+---
 
-I will drop the attrs argument in the next revision.
+ arch/arm64/kvm/vgic/vgic-v3-nested.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
--aneesh
+diff --git a/arch/arm64/kvm/vgic/vgic-v3-nested.c b/arch/arm64/kvm/vgic/vgic-v3-nested.c
+index 82bfc4d4f122..2e1fdbbad83a 100644
+--- a/arch/arm64/kvm/vgic/vgic-v3-nested.c
++++ b/arch/arm64/kvm/vgic/vgic-v3-nested.c
+@@ -150,7 +150,7 @@ static void vgic_compute_mi_state(struct kvm_vcpu *vcpu, struct mi_state *mi_sta
+ 
+ 		if (lr_triggers_eoi(lr))
+ 			eisr |= BIT(i);
+-		if (!(lr & ICH_LR_STATE))
++		else if (!(lr & ICH_LR_STATE))
+ 			elrsr |= BIT(i);
+ 		pend |= (lr & ICH_LR_STATE) == ICH_LR_PENDING_BIT;
+ 	}
+@@ -192,7 +192,7 @@ u64 vgic_v3_get_misr(struct kvm_vcpu *vcpu)
+ 	if (__vcpu_sys_reg(vcpu, ICH_HCR_EL2) & ICH_HCR_EL2_UIE) {
+ 		int used_lrs = kvm_vgic_global_state.nr_lr;
+ 
+-		used_lrs -= hweight16(mi_state.elrsr);
++		used_lrs -= hweight16(mi_state.elrsr | mi_state.eisr);
+ 		reg |= (used_lrs <= 1) ? ICH_MISR_EL2_U : 0;
+ 	}
+ 
+
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
