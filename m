@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.225
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.222
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797996623;
-	b=APa/V2ZJuUPGe08PvsWy+56/7fZ1RbWKFGJgXRQS1gAgBsDpkvwhCy9BcmGozO5R0IRd
-	 u1oNUDPQNo75Tsn9RH5LaWQdr/4m1laCXYSHUtCTXx9GGYbqFlb78+l+kEsTHfZPDB4U4
-	 0hnr5fpLuUvNOYRn3EC/ePwijGRVEDD2xsaLIVTiECY+rgPbzxVnRuRzgiGnCvMtByLGV
-	 IK1BCX70VH0zXQos8xVTophKD3hi6DBBZFIRPr3ZndUUL8EVKRcx02rsosnK1JEMNkLrU
-	 wpnRJusILP8f3GWWYwjBY8fHlcOujbuW82TJgqTJICX6UNdp2/EpLFkZ3QymZZ6/ByA==
+	t=1797996625;
+	b=XGUj9nzUDL6100qKKLIcqzG7T80UaD7ZQveOWslCq9D7FCDibmnZZelTZhaVzfTAikSA
+	 +dv43jZ7f1iVmCIo7oLen0XWhVXDRYZXT4ZQhGJSeqwwyFs8k3lg6AsAOWI5sxV5QVUDo
+	 UCMd9T9mQfb/RlcGd/+BM/NWpDoPAEHJmNlDuZ60f/Y1ZzKe3TnOKKMLA/fwWnrxvwS0J
+	 2KfiAmuNTVSZcT2E4sDQN5yTSBQ9CsFOiLjLe9BkcwkGHif9OAzBTS6uolftCqJ6cWlmJ
+	 s25BcZhpwKWfu4Ue6KIJe5SOwXVeJXedBV8ey3Gq5gsQGYqkzYcbPD9FWzy1Swd6FMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797996623;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797996625;
 	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=sVg7tL+pk0KhKvzE5jp3Y85Ya/vOkpg/sPkxznt3c+I=;
-	b=4qebywGxUfRKaTMFo7gcktMTTzNJI61wkic1VF2MyZtcRMq++rjc0Cpi+3AzlKMwz7yq
-	 6BglCMmTSPTDzkPi03vrL+Eidj4rD8M52UxFPw8XPz0PN0ZtvJplFWRBosqUYXOEOVDN0
-	 ygBdIS53hJQu/jpMS7ofvdBvo3cwfjw6vxtYxXFKNjIbnC1pmf3c4fBUAunuCDn/VtnPL
-	 KEXHOo21sBXpVr1yV+B+rv8COPPu+FiyLllNv427uyuV6L38cJbgWfhfF3LNGnV4fbg2D
-	 18ufacSmassWIH2Yb5zsjH83JFKINO+pCFDpnmyj6zmJlhQM5XhL/0dCqPJ8aWTNLog==
+	bh=D9FtXLTOR673hvR77DpNbzPiBQt7GixdfvnLoHo68Qw=;
+	b=qs3OvKangG1aZX0SBUYBOBOUIYnLx+kXDE4TDPqzI7wb4ZII6ygVZ+fa0kPEz7w9shPm
+	 ak5w54Lg8/Af2rW5JbGvp9r9+h2zs3vX9BC0vOnR4BKJH8lndAizWID2ScKqZbkyUKsET
+	 poB4ph88FobtrWEYmU0XHLwlyRDjgQAeBX+EN/zyyhuyK4D4nA1dgWSCqwN+sQO/M2R1N
+	 KAI/OWE3h/cpCoLuEXN0nl/4LFROOxnxFQ2cZtcJwX/7NmRXFJ/M5daisD4g5NWQxSqMl
+	 Xpi1AUYbMmS90kEYRyYTlm+VvIKrSyZRrQaOWYjRmncJVSv2ibshWfob6/gIYaLUBbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=huawei.com;
 	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=eb0wWdDg;
-	arc=none smtp.remote-ip=113.46.200.225
-Received: from canpmsgout10.his.huawei.com (canpmsgout10.his.huawei.com [113.46.200.225])
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=BOMbF0at;
+	arc=none smtp.remote-ip=113.46.200.222
+Received: from canpmsgout07.his.huawei.com (canpmsgout07.his.huawei.com [113.46.200.222])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E464606A337
-	for <kvmarm@lists.linux.dev>; Wed, 23 Dec 2026 03:30:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E464606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9278606A33D
+	for <kvmarm@lists.linux.dev>; Wed, 23 Dec 2026 03:30:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9278606A33D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=eb0wWdDg
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=BOMbF0at
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
 	c=relaxed/relaxed; q=dns/txt;
 	h=From;
-	bh=sVg7tL+pk0KhKvzE5jp3Y85Ya/vOkpg/sPkxznt3c+I=;
-	b=eb0wWdDgpHoqx3EOOT8w3+5NGLc3/dNJbZAxV4/MQjAJCuBBX3Wx2ydButhDceLcp0XcFbtYW
-	N9InEd+sE+erBNzVWHwUw2ef4NQyAXTikHgpVBwS3pin4c5ci5UKp3wdLDkequ0b6F7A5RKETgD
-	7wvblz29tg6oAB54nA6VljU=
-Received: from mail.maildlp.com (unknown [172.19.163.200])
-	by canpmsgout10.his.huawei.com (SkyGuard) with ESMTPS id 4jvHX50Nnjz1K99M;
-	Wed, 23 Dec 2026 11:28:37 +0800 (CST)
+	bh=D9FtXLTOR673hvR77DpNbzPiBQt7GixdfvnLoHo68Qw=;
+	b=BOMbF0atBMW8f8Omn7M9h4raNe91He1T1PdaXct0wZxzwRb2hICW3m+DYBg19/7QOecPD2Ir7
+	zhybNKzGs/d23Nf/XAiF7KzzeVlk7mV5HiGBulA9EMUT9Og3wEJMcueSaPI/uIDEZDVb4DOc2S8
+	NGCvHyowJSzI8TI0xP5kFQM=
+Received: from mail.maildlp.com (unknown [172.19.162.92])
+	by canpmsgout07.his.huawei.com (SkyGuard) with ESMTPS id 4jvHX04qSszLlYC;
+	Wed, 23 Dec 2026 11:28:32 +0800 (CST)
 Received: from whupemk300006.china.huawei.com (unknown [7.152.184.9])
-	by mail.maildlp.com (Postfix) with ESMTPS id 85AE540563;
-	Wed, 23 Dec 2026 11:30:13 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTPS id AC4C94058F;
+	Wed, 23 Dec 2026 11:30:15 +0800 (CST)
 Received: from DESKTOP-6NKE0BC.china.huawei.com (10.174.177.36) by
  whupemk300006.china.huawei.com (7.152.184.9) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Wed, 23 Dec 2026 11:30:11 +0800
+ 15.2.2562.56; Wed, 23 Dec 2026 11:30:13 +0800
 From: Kunkun Jiang <jiangkunkun@huawei.com>
 To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, Fuad
  Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, Steffen Eiden
@@ -62,9 +62,9 @@ CC: <kvmarm@lists.linux.dev>, <linux-arm-kernel@lists.infradead.org>,
 	<liangjiechao@huawei.com>, <huyuyi1@huawei.com>, <lutong14@huawei.com>,
 	<yangqinxiong@huawei.com>, <wanghaibin.wang@huawei.com>,
 	<wangyanan55@huawei.com>, Kunkun Jiang <jiangkunkun@huawei.com>
-Subject: [RFC PATCH 04/86] KVM: arm64: pvm: Define EL1 exception vectors for guest exits
-Date: Wed, 23 Dec 2026 11:28:12 +0800
-Message-ID: <20261223032939.2588-5-jiangkunkun@huawei.com>
+Subject: [RFC PATCH 05/86] KVM: arm64: pvm: Use EL1 state for exception recovery and panic
+Date: Wed, 23 Dec 2026 11:28:13 +0800
+Message-ID: <20261223032939.2588-6-jiangkunkun@huawei.com>
 X-Mailer: git-send-email 2.50.1.windows.1
 In-Reply-To: <20261223032939.2588-1-jiangkunkun@huawei.com>
 References: <20261223032939.2588-1-jiangkunkun@huawei.com>
@@ -82,294 +82,146 @@ Content-Type: text/plain
 X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
  whupemk300006.china.huawei.com (7.152.184.9)
 
-A PVM guest exits to EL1 with the kernel mapped. Populate KVM's
-existing vector slots with EL1 entry points so each CPU can use its
-usual Spectre mitigation. Keep the firmware and software BHB sequences
-in the same slots as the EL2 vectors and use the host's SMCCC conduit
-for firmware calls.
+From: Qinxiong Yang <yangqinxiong@huawei.com>
 
-Route synchronous exceptions from physical EL0 to the guest trap
-handler. Pass interrupts and SErrors to the switch code with their KVM
-exit codes. An invalid vector must discard the saved register pair
-before branching to the panic path.
+On a PVM host, ELR_EL1 holds the exception return address used for
+the KVM exception table lookup. Use the hyp register accessors to
+read that address and write the fixup address back to ELR_EL1.
 
-A breakpoint in kvm_unexpected_el2_exception() would re-enter the same
-synchronous exception handler. Keep kprobes out of the vectors and
-handlers. Inline the exception table lookup so the handler's
-NOKPROBE_SYMBOL() covers it too.
+Without a fixup, the vector unwinds its frame and executes ERET to reach
+the panic path. A legal return makes ELR_EL1 and SPSR_EL1 UNKNOWN (Arm
+ARM, R_BWCFK). The same applies to ESR_EL1 and FAR_EL1 on return from
+EL1 (DDI0487M.c D24.2.44 and D24.2.47).
 
-Follow both host exception returns with a speculation barrier to
-prevent straight-line speculation past ERET.
+Save these registers in the per-CPU hyp context before redirecting the
+return. Restore them only on that path, as an invalid vector branches
+directly to the panic handler with its exception state still live.
 
+Report the EL1 syndrome and fault address. Omit HPFAR_EL2, which an
+EL1 host cannot read.
+
+Mark the new panic entry with NOKPROBE() as it introduces another
+symbol boundary in the guest switch.
+
+Signed-off-by: Yuyi Hu <huyuyi1@huawei.com>
+Signed-off-by: Qinxiong Yang <yangqinxiong@huawei.com>
 Signed-off-by: Kunkun Jiang <jiangkunkun@huawei.com>
 ---
- arch/arm64/include/asm/kvm_asm.h        |   2 +
- arch/arm64/kvm/arm.c                    |  13 +-
- arch/arm64/kvm/hyp/include/hyp/switch.h |   2 +-
- arch/arm64/kvm/hyp/pvm-entry.S          | 182 ++++++++++++++++++++++++
- arch/arm64/kvm/hyp/vhe/Makefile         |   2 +-
- arch/arm64/kvm/hyp/vhe/switch.c         |   1 +
- 6 files changed, 197 insertions(+), 5 deletions(-)
- create mode 100644 arch/arm64/kvm/hyp/pvm-entry.S
+ arch/arm64/kernel/asm-offsets.c         |  4 ++++
+ arch/arm64/kvm/hyp/include/hyp/switch.h | 24 +++++++++++++++++++-----
+ arch/arm64/kvm/hyp/pvm-switch.S         | 12 ++++++++++++
+ arch/arm64/kvm/hyp/vhe/switch.c         |  5 +++++
+ 4 files changed, 40 insertions(+), 5 deletions(-)
 
-diff --git a/arch/arm64/include/asm/kvm_asm.h b/arch/arm64/include/asm/kvm_asm.h
-index 5f964ae4f0d2..57e6a04fd3e0 100644
---- a/arch/arm64/include/asm/kvm_asm.h
-+++ b/arch/arm64/include/asm/kvm_asm.h
-@@ -259,6 +259,8 @@ struct kvm_s2_mmu;
- 
- DECLARE_KVM_NVHE_SYM(__kvm_hyp_init);
- DECLARE_KVM_HYP_SYM(__kvm_hyp_vector);
-+DECLARE_KVM_VHE_SYM(__pvm_hyp_vector);
-+DECLARE_KVM_VHE_SYM(__bp_harden_pvm_vecs);
- #define __kvm_hyp_init		CHOOSE_NVHE_SYM(__kvm_hyp_init)
- #define __kvm_hyp_vector	CHOOSE_HYP_SYM(__kvm_hyp_vector)
- 
-diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
-index 22cae93d6483..39714c16e9f9 100644
---- a/arch/arm64/kvm/arm.c
-+++ b/arch/arm64/kvm/arm.c
-@@ -2351,13 +2351,20 @@ static int kvm_init_vector_slots(void)
- 	int err;
- 	void *base;
- 
--	base = kern_hyp_va(kvm_ksym_ref(__kvm_hyp_vector));
-+	if (is_pvm_mode())
-+		base = __pvm_hyp_vector;
-+	else
-+		base = kern_hyp_va(kvm_ksym_ref(__kvm_hyp_vector));
- 	kvm_init_vector_slot(base, HYP_VECTOR_DIRECT);
- 
--	base = kern_hyp_va(kvm_ksym_ref(__bp_harden_hyp_vecs));
-+	if (is_pvm_mode())
-+		base = __bp_harden_pvm_vecs;
-+	else
-+		base = kern_hyp_va(kvm_ksym_ref(__bp_harden_hyp_vecs));
- 	kvm_init_vector_slot(base, HYP_VECTOR_SPECTRE_DIRECT);
- 
--	if (kvm_system_needs_idmapped_vectors() &&
-+	/* PVM uses the kernel mappings, not an EL2 idmapped trampoline. */
-+	if (!is_pvm_mode() && kvm_system_needs_idmapped_vectors() &&
- 	    !is_protected_kvm_enabled()) {
- 		err = create_hyp_exec_mappings(__pa_symbol(__bp_harden_hyp_vecs),
- 					       __BP_HARDEN_HYP_VECS_SZ, &base);
+diff --git a/arch/arm64/kernel/asm-offsets.c b/arch/arm64/kernel/asm-offsets.c
+index 9d603317eeb9..953912b7ac5e 100644
+--- a/arch/arm64/kernel/asm-offsets.c
++++ b/arch/arm64/kernel/asm-offsets.c
+@@ -126,6 +126,10 @@ int main(void)
+   DEFINE(NVHE_INIT_HCR_EL2,	offsetof(struct kvm_nvhe_init_params, hcr_el2));
+   DEFINE(NVHE_INIT_VTTBR,	offsetof(struct kvm_nvhe_init_params, vttbr));
+   DEFINE(NVHE_INIT_VTCR,	offsetof(struct kvm_nvhe_init_params, vtcr));
++
++	DEFINE(CPU_SPSR_EL2,	offsetof(struct kvm_cpu_context, sys_regs[SPSR_EL2]));
++	DEFINE(CPU_ESR_EL2,	offsetof(struct kvm_cpu_context, sys_regs[ESR_EL2]));
++	DEFINE(CPU_FAR_EL2,	offsetof(struct kvm_cpu_context, sys_regs[FAR_EL2]));
+ #endif
+ #ifdef CONFIG_CPU_PM
+   DEFINE(CPU_CTX_SP,		offsetof(struct cpu_suspend_ctx, sp));
 diff --git a/arch/arm64/kvm/hyp/include/hyp/switch.h b/arch/arm64/kvm/hyp/include/hyp/switch.h
-index e0c55644224c..22c15e7fef0f 100644
+index 22c15e7fef0f..4b40c0461b37 100644
 --- a/arch/arm64/kvm/hyp/include/hyp/switch.h
 +++ b/arch/arm64/kvm/hyp/include/hyp/switch.h
-@@ -964,7 +964,7 @@ static inline bool __fixup_guest_exit(struct kvm_vcpu *vcpu, u64 *exit_code,
- 	return true;
- }
- 
--static inline void __kvm_unexpected_el2_exception(void)
-+static __always_inline void __kvm_unexpected_el2_exception(void)
+@@ -967,9 +967,10 @@ static inline bool __fixup_guest_exit(struct kvm_vcpu *vcpu, u64 *exit_code,
+ static __always_inline void __kvm_unexpected_el2_exception(void)
  {
  	extern char __guest_exit_restore_elr_and_panic[];
++	struct kvm_cpu_context *ctxt;
  	unsigned long addr, fixup;
-diff --git a/arch/arm64/kvm/hyp/pvm-entry.S b/arch/arm64/kvm/hyp/pvm-entry.S
-new file mode 100644
-index 000000000000..6a89539bee5b
---- /dev/null
-+++ b/arch/arm64/kvm/hyp/pvm-entry.S
-@@ -0,0 +1,182 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+/*
-+ * PVM exception entry at physical EL1.
-+ * Based on hyp-entry.S, Copyright (C) 2015-2018 - ARM Ltd.
-+ */
-+
-+#include <linux/arm-smccc.h>
-+#include <linux/linkage.h>
-+
-+#include <asm/alternative.h>
-+#include <asm/assembler.h>
-+#include <asm/cpufeature.h>
-+#include <asm/kvm_arm.h>
-+#include <asm/kvm_asm.h>
-+#include <asm/mmu.h>
-+#include <asm/spectre.h>
-+
-+	.text
-+
-+pvm_guest_trap:
-+	get_vcpu_ptr	x1, x0
-+	mov	x0, #ARM_EXCEPTION_TRAP
-+	b	__pvm_guest_exit
-+NOKPROBE(pvm_guest_trap)
-+
-+pvm_guest_irq:
-+	get_vcpu_ptr	x1, x0
-+	mov	x0, #ARM_EXCEPTION_IRQ
-+	b	__pvm_guest_exit
-+NOKPROBE(pvm_guest_irq)
-+
-+pvm_guest_error:
-+	get_vcpu_ptr	x1, x0
-+	mov	x0, #ARM_EXCEPTION_EL1_SERROR
-+	b	__pvm_guest_exit
-+NOKPROBE(pvm_guest_error)
-+
-+.macro pvm_save_caller_saved_regs
-+	/* x0 and x1 were saved in the vector entry. */
-+	stp	x2, x3,   [sp, #-16]!
-+	stp	x4, x5,   [sp, #-16]!
-+	stp	x6, x7,   [sp, #-16]!
-+	stp	x8, x9,   [sp, #-16]!
-+	stp	x10, x11, [sp, #-16]!
-+	stp	x12, x13, [sp, #-16]!
-+	stp	x14, x15, [sp, #-16]!
-+	stp	x16, x17, [sp, #-16]!
-+.endm
-+
-+.macro pvm_restore_caller_saved_regs
-+	ldp	x16, x17, [sp], #16
-+	ldp	x14, x15, [sp], #16
-+	ldp	x12, x13, [sp], #16
-+	ldp	x10, x11, [sp], #16
-+	ldp	x8, x9,   [sp], #16
-+	ldp	x6, x7,   [sp], #16
-+	ldp	x4, x5,   [sp], #16
-+	ldp	x2, x3,   [sp], #16
-+	ldp	x0, x1,   [sp], #16
-+.endm
-+
-+pvm_host_sync:
-+	/* Check for illegal exception return. */
-+	mrs	x0, spsr_el1
-+	tbnz	x0, #20, 1f
-+
-+	pvm_save_caller_saved_regs
-+	stp	x29, x30, [sp, #-16]!
-+	bl	kvm_unexpected_el2_exception
-+	ldp	x29, x30, [sp], #16
-+	pvm_restore_caller_saved_regs
-+	eret
-+	sb
-+
-+1:
-+	get_vcpu_ptr	x1, x0
-+	mov	x0, #ARM_EXCEPTION_IL
-+	b	__pvm_guest_exit
-+NOKPROBE(pvm_host_sync)
-+
-+pvm_host_error:
-+	pvm_save_caller_saved_regs
-+	stp	x29, x30, [sp, #-16]!
-+	bl	kvm_unexpected_el2_exception
-+	ldp	x29, x30, [sp], #16
-+	pvm_restore_caller_saved_regs
-+	eret
-+	sb
-+NOKPROBE(pvm_host_error)
-+
-+pvm_invalid:
-+	/* Discard the x0/x1 pair saved by this vector. */
-+	add	sp, sp, #16
-+	b	__pvm_guest_exit_panic
-+NOKPROBE(pvm_invalid)
-+
-+	.ltorg
-+
-+.macro pvm_vect target, valid = 1
-+	.align 7
-+661:
-+	.if \valid
-+	esb
-+	.else
-+	nop
-+	.endif
-+	stp	x0, x1, [sp, #-16]!
-+662:
-+	/* Hardened vectors branch past the preamble to this BTI. */
-+	bti j
-+	b	\target
-+	.if ((662b - 661b) != KVM_VECTOR_PREAMBLE)
-+	.error "PVM vector preamble length mismatch"
-+	.endif
-+.endm
-+
-+	.align 11
-+SYM_CODE_START(__pvm_hyp_vector)
-+	pvm_vect	pvm_invalid, 0		// Current EL, SP0
-+	pvm_vect	pvm_invalid, 0
-+	pvm_vect	pvm_invalid, 0
-+	pvm_vect	pvm_invalid, 0
-+
-+	pvm_vect	pvm_host_sync		// Current EL, SPx
-+	pvm_vect	pvm_invalid, 0
-+	pvm_vect	pvm_invalid, 0
-+	pvm_vect	pvm_host_error
-+
-+	pvm_vect	pvm_guest_trap		// Lower EL, AArch64
-+	pvm_vect	pvm_guest_irq
-+	pvm_vect	pvm_guest_irq
-+	pvm_vect	pvm_guest_error
-+
-+	pvm_vect	pvm_guest_trap		// Lower EL, AArch32
-+	pvm_vect	pvm_guest_irq
-+	pvm_vect	pvm_guest_irq
-+	pvm_vect	pvm_guest_error
-+	.org __pvm_hyp_vector + SZ_2K
-+SYM_CODE_END(__pvm_hyp_vector)
-+NOKPROBE(__pvm_hyp_vector)
-+
-+.macro pvm_smccc_workaround
-+	stp	x2, x3, [sp, #-16]!
-+	alternative_cb ARM64_ALWAYS_SYSTEM, spectre_bhb_patch_wa3
-+	mov	w0, #ARM_SMCCC_ARCH_WORKAROUND_1
-+	alternative_cb_end
-+	alternative_cb ARM64_ALWAYS_SYSTEM, smccc_patch_fw_mitigation_conduit
-+	nop				/* Patched to the host firmware conduit. */
-+	alternative_cb_end
-+	ldp	x2, x3, [sp], #16
-+.endm
-+
-+.macro pvm_ventry spectrev2
-+	.align 7
-+1:	esb
-+	stp	x0, x1, [sp, #-16]!
-+	.if \spectrev2
-+	pvm_smccc_workaround
-+	.else
-+	mitigate_spectre_bhb_loop	x0
-+	mitigate_spectre_bhb_clear_insn
-+	.endif
-+	b	__pvm_hyp_vector + (1b - 0b + KVM_VECTOR_PREAMBLE)
-+.endm
-+
-+.macro pvm_generate_vectors spectrev2
-+0:
-+	.rept 16
-+	pvm_ventry \spectrev2
-+	.endr
-+	.org 0b + SZ_2K
-+.endm
-+
-+	.align 11
-+SYM_CODE_START(__bp_harden_pvm_vecs)
-+	pvm_generate_vectors 1	// HYP_VECTOR_SPECTRE_DIRECT
-+	pvm_generate_vectors 0	// HYP_VECTOR_INDIRECT
-+	pvm_generate_vectors 1	// HYP_VECTOR_SPECTRE_INDIRECT
-+1:	.org __bp_harden_pvm_vecs + __BP_HARDEN_HYP_VECS_SZ
-+	.org 1b
-+SYM_CODE_END(__bp_harden_pvm_vecs)
-+NOKPROBE(__bp_harden_pvm_vecs)
-diff --git a/arch/arm64/kvm/hyp/vhe/Makefile b/arch/arm64/kvm/hyp/vhe/Makefile
-index 0c2790eb12c3..ab28e482f458 100644
---- a/arch/arm64/kvm/hyp/vhe/Makefile
-+++ b/arch/arm64/kvm/hyp/vhe/Makefile
-@@ -12,4 +12,4 @@ obj-y := timer-sr.o sysreg-sr.o debug-sr.o switch.o tlb.o
- obj-y += ../vgic-v3-sr.o ../aarch32.o ../vgic-v2-cpuif-proxy.o ../entry.o \
- 	 ../hyp-entry.o ../exception.o ../vgic-v5-sr.o
+ 	struct kvm_exception_table_entry *entry, *end;
+-	unsigned long elr_el2 = read_sysreg(elr_el2);
++	unsigned long elr = read_sysreg_el2(SYS_ELR);
  
--obj-y += ../pvm-switch.o
-+obj-y += ../pvm-entry.o ../pvm-switch.o
+ 	entry = &__start___kvm_ex_table;
+ 	end = &__stop___kvm_ex_table;
+@@ -978,18 +979,31 @@ static __always_inline void __kvm_unexpected_el2_exception(void)
+ 		addr = (unsigned long)&entry->insn + entry->insn;
+ 		fixup = (unsigned long)&entry->fixup + entry->fixup;
+ 
+-		if (addr != elr_el2) {
++		if (addr != elr) {
+ 			entry++;
+ 			continue;
+ 		}
+ 
+-		write_sysreg(fixup, elr_el2);
++		write_sysreg_el2(fixup, SYS_ELR);
+ 		return;
+ 	}
+ 
+ 	/* Trigger a panic after restoring the hyp context. */
+-	this_cpu_ptr(&kvm_hyp_ctxt)->sys_regs[ELR_EL2] = elr_el2;
+-	write_sysreg(__guest_exit_restore_elr_and_panic, elr_el2);
++	ctxt = this_cpu_ptr(&kvm_hyp_ctxt);
++	ctxt->sys_regs[ELR_EL2] = elr;
++
++	if (is_pvm_mode()) {
++		extern char __pvm_guest_exit_restore_elr_and_panic[];
++
++		/* ERET to the panic path makes the EL1 exception state UNKNOWN. */
++		ctxt->sys_regs[SPSR_EL2] = read_sysreg_el2(SYS_SPSR);
++		ctxt->sys_regs[ESR_EL2] = read_sysreg_el2(SYS_ESR);
++		ctxt->sys_regs[FAR_EL2] = read_sysreg_el2(SYS_FAR);
++		write_sysreg_el2(__pvm_guest_exit_restore_elr_and_panic, SYS_ELR);
++		return;
++	}
++
++	write_sysreg_el2(__guest_exit_restore_elr_and_panic, SYS_ELR);
+ }
+ 
+ #endif /* __ARM64_KVM_HYP_SWITCH_H__ */
+diff --git a/arch/arm64/kvm/hyp/pvm-switch.S b/arch/arm64/kvm/hyp/pvm-switch.S
+index 2ddcc17f3310..5671b2558ca5 100644
+--- a/arch/arm64/kvm/hyp/pvm-switch.S
++++ b/arch/arm64/kvm/hyp/pvm-switch.S
+@@ -53,6 +53,17 @@ alternative_else_nop_endif
+ 	eret
+ 	sb
+ 
++SYM_INNER_LABEL(__pvm_guest_exit_restore_elr_and_panic, SYM_L_GLOBAL)
++	adr_this_cpu x0, kvm_hyp_ctxt, x1
++	ldr	x1, [x0, #CPU_ELR_EL2]
++	msr	elr_el1, x1
++	ldr	x1, [x0, #CPU_SPSR_EL2]
++	msr	spsr_el1, x1
++	ldr	x1, [x0, #CPU_ESR_EL2]
++	msr	esr_el1, x1
++	ldr	x1, [x0, #CPU_FAR_EL2]
++	msr	far_el1, x1
++
+ SYM_INNER_LABEL(__pvm_guest_exit_panic, SYM_L_GLOBAL)
+ 	/*
+ 	 * The vector has already unwound its frame. The normal guest exit
+@@ -134,5 +145,6 @@ alternative_endif
+ 	ret
+ SYM_FUNC_END(__pvm_guest_enter)
+ NOKPROBE(__pvm_guest_enter)
++NOKPROBE(__pvm_guest_exit_restore_elr_and_panic)
+ NOKPROBE(__pvm_guest_exit_panic)
+ NOKPROBE(__pvm_guest_exit)
 diff --git a/arch/arm64/kvm/hyp/vhe/switch.c b/arch/arm64/kvm/hyp/vhe/switch.c
-index 9758c97c4bd2..537903a7ec7e 100644
+index 537903a7ec7e..2178bdd5da05 100644
 --- a/arch/arm64/kvm/hyp/vhe/switch.c
 +++ b/arch/arm64/kvm/hyp/vhe/switch.c
-@@ -725,3 +725,4 @@ asmlinkage void kvm_unexpected_el2_exception(void)
- {
- 	__kvm_unexpected_el2_exception();
- }
-+NOKPROBE_SYMBOL(kvm_unexpected_el2_exception);
+@@ -704,6 +704,11 @@ static void __noreturn __hyp_call_panic(u64 spsr, u64 elr, u64 par)
+ 		__deactivate_traps(vcpu);
+ 	sysreg_restore_host_state_vhe(host_ctxt);
+ 
++	if (is_pvm_mode())
++		panic("PVM panic at EL1:\n"
++		      "PS:%08llx PC:%016llx ESR_EL1:%08llx\nFAR_EL1:%016llx PAR_EL1:%016llx\nVCPU:%p\n",
++		      spsr, elr, read_sysreg_el2(SYS_ESR), read_sysreg_el2(SYS_FAR), par, vcpu);
++
+ 	panic("HYP panic:\nPS:%08llx PC:%016llx ESR:%08llx\nFAR:%016llx HPFAR:%016llx PAR:%016llx\nVCPU:%p\n",
+ 	      spsr, elr,
+ 	      read_sysreg_el2(SYS_ESR), read_sysreg_el2(SYS_FAR),
