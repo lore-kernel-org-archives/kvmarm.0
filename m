@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.226
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.218
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797996741;
-	b=b5SpPkrKYLwqexQtbzoJvCiyRp50GFIIcXHGEZg8DK5sFeh2dkk9v/kXEdTvGUaJwqLn
-	 8IcJnHfBf26oGol1gcqbiTNGC0wrLjgr7gvJYpz7Ft5KPN9DNt1LKDdqOPfpl0yGMCR+l
-	 mlRVcWSbVEnOMm0u/b2bEPZGHT46oGs8C1bDKyRD5kPe2E+UXYa13p3pRRfTCijUlbEuy
-	 xQ2ZOxI07ZVvt2AHGo8N3cqTjdvloCSd78/2riTaH9QMYtwa202Nj2Yy0MWItYDA/8A0l
-	 mh1HKrDkRzgmsl9S1hnmhaM13dnBjF6QcEyq0baoWL4qUOYBMz/+60QQ4hixhZaAPzw==
+	t=1797996744;
+	b=4lgHxtfAoO/PIoCrYtYZeITMZFpqd4ZZ6/4guE+kpB5K6dBhmgDzYxFtD/4RsmMqwMHF
+	 xDyWFHdIAct9BFuZlSYlkXEO4JTpKLbExS56cxNDIvnftdwWykgIJ0K63HcfApQRP5bVP
+	 wQKIlCW4LX/BCOLR1jnmTTtIWph65Rl9FKWFdNC++wdAM45oGJE3188/kpNAJ72yMDiuy
+	 fbKk/x7QDovXk4i3M4MNqSNPou2Kd6jpGG7Jnz9ncBW14n5AgEyLGKNphiwvxA9/CAJuy
+	 C2HNmjuqO+djUTN7h/sNT9smWBGrfUzBoaQwm7CTz3tcM78tToaw7IsqK/NsGfWPn9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797996741;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797996744;
 	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=bWrHgS6nQR2OP4gfJbsVIeHuoWBe/aGwr+CXCYjKoDk=;
-	b=s6lD+ljnUthBZ0q81nh8SThtooEFKWMcHSyD+2Pg9WsZ+7o1oly+Lhm2fWJUo5/iNUVc
-	 iUIsPeylEKrOOj1+aBwheHl3T1RxjE9lufyP097YXoUNsAZBnzc+x7i2sGl2rtY2FdxV7
-	 A+kU3v9fgYMZJNSbaBb/w9EdFASGbL4ynzuvLhUuTBCG5vel7HQwx4yg7UXmTfA/rXFVV
-	 m4Pvs3Li6FBRFCd8z87H426j0Trr2z8qYw2h7hjaj6Gftup88laweuym9DaFE09eymEdA
-	 Fg3Zs4mTG1BEXlB0EPN5u4p0bhQ/n21aRYnD4icIp8P4YaCtRHRQ5jdM2qUECgDt3Yg==
+	bh=il9l/Nor4SNitI9kV2bs7M5TcDnoF4jRoPlqqYdvsgw=;
+	b=f3Gj8m8vbwamYNo8trGJyk2cVg+umXhsrESLhVGTAIzNrgTZ40rO8HIEIulNN/zB/GOS
+	 7huc7GWGC7rTYV+gHlYBUtWRjM1uASRgjtTCgITTOJzzsRUpRbE1UEmRgMBswQ+0DGVFr
+	 UaHRo35G6IVkk8TT35mAE2zKo9S3JTNSgxnsAoHhJKPvbyn3CFl4rpC+HwpDr886Du1gE
+	 2cTp/gHBcyOoY3fXi1YUtscnhq/0Lzi7aeNuawvcBzbB5B3qOOga4NLXHD2kdWEGUvvFM
+	 oB8bKGu6dvBJQRJe9Wc/LC4J+onH1+BnAIyVsj06cPPTSs546EmVse5vY0zba2eu/kg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=huawei.com;
 	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=dSqfXvJw;
-	arc=none smtp.remote-ip=113.46.200.226
-Received: from canpmsgout11.his.huawei.com (canpmsgout11.his.huawei.com [113.46.200.226])
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=YD9pnXic;
+	arc=none smtp.remote-ip=113.46.200.218
+Received: from canpmsgout03.his.huawei.com (canpmsgout03.his.huawei.com [113.46.200.218])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25C4660A3825
-	for <kvmarm@lists.linux.dev>; Wed, 23 Dec 2026 03:32:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25C4660A3825
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6390260A5BE1
+	for <kvmarm@lists.linux.dev>; Wed, 23 Dec 2026 03:32:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6390260A5BE1
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=dSqfXvJw
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=YD9pnXic
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
 	c=relaxed/relaxed; q=dns/txt;
 	h=From;
-	bh=bWrHgS6nQR2OP4gfJbsVIeHuoWBe/aGwr+CXCYjKoDk=;
-	b=dSqfXvJwGeV5Yn//KRrVI5QcKQmjPPyTQHRiR81jIDxmqugQ9zspeVLLb0eLYh93wW69u1cWB
-	+AXB5z1S3iSYnFHt3V/HOgFDQupM7vpLbOKaK4zcGJHS/iF5SGOL50fqmFCmmLN2EB0UyXONj/b
-	7VaXVz9IsjZNRv0SHjYD7Vg=
-Received: from mail.maildlp.com (unknown [172.19.162.92])
-	by canpmsgout11.his.huawei.com (SkyGuard) with ESMTPS id 4jvHZT3qhTzKmSx;
-	Wed, 23 Dec 2026 11:30:41 +0800 (CST)
+	bh=il9l/Nor4SNitI9kV2bs7M5TcDnoF4jRoPlqqYdvsgw=;
+	b=YD9pnXicCxW24oQYXPuxfn/u6JykpFgfo5LDlEogo3nHoKIkRTgJ9LYYQrNq/hoKVm4eBtG4K
+	dx5+45ArW0kdZcTmxdG1bgS4sYQSPaJpgjXZKTUCtxM8TMONKO0RiXXARBdOk+WHGF9p3SinNqT
+	d4TyZXPdET8eOdUk6mSDxBI=
+Received: from mail.maildlp.com (unknown [172.19.162.140])
+	by canpmsgout03.his.huawei.com (SkyGuard) with ESMTPS id 4jvHZF5zYHzpStH;
+	Wed, 23 Dec 2026 11:30:29 +0800 (CST)
 Received: from whupemk300006.china.huawei.com (unknown [7.152.184.9])
-	by mail.maildlp.com (Postfix) with ESMTPS id 721344058F;
-	Wed, 23 Dec 2026 11:32:19 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTPS id 9A8B9202E6;
+	Wed, 23 Dec 2026 11:32:21 +0800 (CST)
 Received: from DESKTOP-6NKE0BC.china.huawei.com (10.174.177.36) by
  whupemk300006.china.huawei.com (7.152.184.9) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Wed, 23 Dec 2026 11:32:17 +0800
+ 15.2.2562.56; Wed, 23 Dec 2026 11:32:19 +0800
 From: Kunkun Jiang <jiangkunkun@huawei.com>
 To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, Fuad
  Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, Steffen Eiden
@@ -62,9 +62,9 @@ CC: <kvmarm@lists.linux.dev>, <linux-arm-kernel@lists.infradead.org>,
 	<liangjiechao@huawei.com>, <huyuyi1@huawei.com>, <lutong14@huawei.com>,
 	<yangqinxiong@huawei.com>, <wanghaibin.wang@huawei.com>,
 	<wangyanan55@huawei.com>, Kunkun Jiang <jiangkunkun@huawei.com>
-Subject: [RFC PATCH 62/86] KVM: arm64: pvm: Recover missing MMIO abort syndrome information
-Date: Wed, 23 Dec 2026 11:29:10 +0800
-Message-ID: <20261223032939.2588-63-jiangkunkun@huawei.com>
+Subject: [RFC PATCH 63/86] KVM: Allow architectures to restrict dirty logging modes
+Date: Wed, 23 Dec 2026 11:29:11 +0800
+Message-ID: <20261223032939.2588-64-jiangkunkun@huawei.com>
 X-Mailer: git-send-email 2.50.1.windows.1
 In-Reply-To: <20261223032939.2588-1-jiangkunkun@huawei.com>
 References: <20261223032939.2588-1-jiangkunkun@huawei.com>
@@ -82,126 +82,109 @@ Content-Type: text/plain
 X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
  whupemk300006.china.huawei.com (7.152.184.9)
 
-A stage-1 Data Abort from physical EL0 can leave ISV clear in ESR_EL1
-(DDI0487M.c D24.2.44). KVM has the fault address but lacks the
-transfer size and target register needed for MMIO.
+The PVM shadow MMU supports bitmap snapshots with guest memory
+writers paused. It cannot rearm shadow mappings on dirty ring reset
+or support concurrent manual write protection. Advertising these
+modes could cause userspace to miss guest writes.
 
-Recover the size, register and direction from single loads and stores
-with unsigned immediate or X-register offsets, including scaled offsets.
-The common MMIO handler can then use the reconstructed syndrome.
-
-A missing shadow mapping can mask a Device alignment fault. When the
-access size is known, inject an alignment fault for an unaligned
-Device access before calling io_mem_abort() (DDI0487M.c B2.8.2). Treat
-data accesses with the guest MMU off as Device accesses (Arm ARM,
-R_WFZPW). For integer pairs, check alignment against the element size
-and leave emulation to the existing NISV path.
+Let architectures opt out of dirty rings and manual protection in
+both capability discovery and enablement. Retain the existing defaults
+and opt out in arm64 PVM mode.
 
 Signed-off-by: Kunkun Jiang <jiangkunkun@huawei.com>
 ---
- arch/arm64/kvm/mmu.c           |  2 +-
- arch/arm64/kvm/pvm/exception.c | 64 ++++++++++++++++++++++++++++++++++
- arch/arm64/kvm/pvm/mmu.h       |  2 ++
- 3 files changed, 67 insertions(+), 1 deletion(-)
+ arch/arm64/include/asm/kvm_host.h |  2 ++
+ include/linux/kvm_host.h          |  8 ++++++++
+ virt/kvm/kvm_main.c               | 16 ++++++++++++----
+ 3 files changed, 22 insertions(+), 4 deletions(-)
 
-diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
-index 7b4eddd579e8..fc97f6d470fb 100644
---- a/arch/arm64/kvm/mmu.c
-+++ b/arch/arm64/kvm/mmu.c
-@@ -2745,7 +2745,7 @@ static int pvm_handle_guest_abort(struct kvm_vcpu *vcpu)
- 			kvm_incr_pc(vcpu);
- 			ret = 1;
- 		} else {
--			ret = io_mem_abort(vcpu, ipa);
-+			ret = kvm_pvm_handle_mmio(vcpu, ipa, s2fd.s1);
- 		}
- 		goto out;
- 	}
-diff --git a/arch/arm64/kvm/pvm/exception.c b/arch/arm64/kvm/pvm/exception.c
-index 384838be76b5..d2e1a5d336cd 100644
---- a/arch/arm64/kvm/pvm/exception.c
-+++ b/arch/arm64/kvm/pvm/exception.c
-@@ -77,6 +77,70 @@ int kvm_pvm_emulate_sysreg(struct kvm_vcpu *vcpu, u32 insn)
- 	return kvm_handle_sys_reg(vcpu);
- }
+diff --git a/arch/arm64/include/asm/kvm_host.h b/arch/arm64/include/asm/kvm_host.h
+index 06a6d639dadd..f7dd9c132191 100644
+--- a/arch/arm64/include/asm/kvm_host.h
++++ b/arch/arm64/include/asm/kvm_host.h
+@@ -1605,6 +1605,8 @@ struct kvm *kvm_arch_alloc_vm(void);
+ #define __KVM_HAVE_ARCH_FLUSH_REMOTE_TLBS_RANGE
  
-+static void pvm_set_mmio_iss(struct kvm_vcpu *vcpu, u32 insn, bool write)
-+{
-+	u32 size = insn >> 30;
-+	u64 iss;
+ #define __KVM_HAVE_ARCH_FINISH_DIRTY_LOG
++#define kvm_arch_dirty_ring_supported() (!is_pvm_mode())
++#define kvm_arch_manual_dirty_log_supported() (!is_pvm_mode())
+ struct kvm_memory_slot;
+ void kvm_arch_finish_dirty_log(struct kvm *kvm,
+ 			       struct kvm_memory_slot *memslot);
+diff --git a/include/linux/kvm_host.h b/include/linux/kvm_host.h
+index fdd1b46861a7..668ca7fdf82b 100644
+--- a/include/linux/kvm_host.h
++++ b/include/linux/kvm_host.h
+@@ -1615,6 +1615,14 @@ void kvm_arch_mmu_enable_log_dirty_pt_masked(struct kvm *kvm,
+ 					unsigned long mask);
+ void kvm_arch_sync_dirty_log(struct kvm *kvm, struct kvm_memory_slot *memslot);
+ 
++#ifndef kvm_arch_dirty_ring_supported
++#define kvm_arch_dirty_ring_supported() true
++#endif
 +
-+	iss = ESR_ELx_ISV | (size << ESR_ELx_SAS_SHIFT) |
-+	      ((insn & 0x1f) << ESR_ELx_SRT_SHIFT);
-+	if (write)
-+		iss |= ESR_ELx_WNR;
-+	if (size == AARCH64_INSN_SIZE_64)
-+		iss |= ESR_ELx_SF;
-+	vcpu->arch.fault.esr_el2 &= ~(ESR_ELx_ISV | ESR_ELx_WNR |
-+				       ESR_ELx_SAS | ESR_ELx_SSE |
-+				       ESR_ELx_SRT_MASK | ESR_ELx_SF | ESR_ELx_AR);
-+	vcpu->arch.fault.esr_el2 |= iss;
-+}
++#ifndef kvm_arch_manual_dirty_log_supported
++#define kvm_arch_manual_dirty_log_supported() true
++#endif
 +
-+int kvm_pvm_handle_mmio(struct kvm_vcpu *vcpu, phys_addr_t ipa,
-+			const struct kvm_s1_trans *s1)
-+{
-+	unsigned int len;
-+	bool recover = false, write = false;
-+	u32 insn = 0;
-+	int ret;
-+
-+	if (kvm_vcpu_dabt_isvalid(vcpu)) {
-+		len = kvm_vcpu_dabt_get_as(vcpu);
-+	} else {
-+		ret = kvm_pvm_read_guest_insn(vcpu, &insn);
-+		if (ret == -EAGAIN)
-+			return 1;
-+		if (ret)
-+			goto out;
-+
-+		write = aarch64_insn_is_str_imm(insn) ||
-+			aarch64_insn_is_str_reg(insn);
-+		if (write || aarch64_insn_is_ldr_imm(insn) ||
-+		    aarch64_insn_is_ldr_reg(insn)) {
-+			len = 1U << (insn >> 30);
-+			recover = true;
-+		} else if (aarch64_insn_is_load_pair(insn) ||
-+			   aarch64_insn_is_store_pair(insn)) {
-+			/* Check each element, but leave the pair to NISV. */
-+			len = (insn & BIT(31)) ? 8 : 4;
-+		} else {
-+			goto out;
-+		}
-+	}
-+
-+	/*
-+	 * A missing shadow mapping can hide a Device alignment fault.
-+	 * With stage 1 disabled, data accesses default to Device memory.
-+	 */
-+	if (!IS_ALIGNED(ipa, len) &&
-+	    (!s1 || pvm_s1_attr_type(ctxt_sys_reg(&vcpu->arch.ctxt, MAIR_EL1),
-+				     s1->desc) == PVM_S1_ATTR_DEVICE))
-+		return kvm_pvm_inject_s1_fault(vcpu, PVM_FSC_ALIGN);
-+
-+	if (recover)
-+		pvm_set_mmio_iss(vcpu, insn, write);
-+out:
-+	return io_mem_abort(vcpu, ipa);
-+}
-+
- void kvm_pvm_emulate_eret(struct kvm_vcpu *vcpu)
- {
- 	u64 spsr = ctxt_sys_reg(&vcpu->arch.ctxt, SPSR_EL1);
-diff --git a/arch/arm64/kvm/pvm/mmu.h b/arch/arm64/kvm/pvm/mmu.h
-index 071444104d9f..4a2b889489ca 100644
---- a/arch/arm64/kvm/pvm/mmu.h
-+++ b/arch/arm64/kvm/pvm/mmu.h
-@@ -115,6 +115,8 @@ int kvm_pvm_walk_shadow_s1(struct kvm_vcpu *vcpu, u64 va,
- bool kvm_pvm_s1_access_denied(struct kvm_vcpu *vcpu,
- 			      struct kvm_s1_trans *result);
- int kvm_pvm_inject_s1_fault(struct kvm_vcpu *vcpu, u32 fsc);
-+int kvm_pvm_handle_mmio(struct kvm_vcpu *vcpu, phys_addr_t ipa,
-+			const struct kvm_s1_trans *s1);
  /*
-  * Decode guest TTBR0 widths through 48 bits, including Linux's early idmap.
-  * The hardware TTBR0 shadow covers only the low 47 bits. CPU accesses to a
+  * Finish deferred write protection after clearing a dirty-log batch. Called
+  * with mmu_lock held, before the final TLB flush.
+diff --git a/virt/kvm/kvm_main.c b/virt/kvm/kvm_main.c
+index 8f6fa9aef2c5..7f6774c85f88 100644
+--- a/virt/kvm/kvm_main.c
++++ b/virt/kvm/kvm_main.c
+@@ -4998,7 +4998,8 @@ static int kvm_vm_ioctl_check_extension_generic(struct kvm *kvm, long arg)
+ #endif
+ #ifdef CONFIG_KVM_GENERIC_DIRTYLOG_READ_PROTECT
+ 	case KVM_CAP_MANUAL_DIRTY_LOG_PROTECT2:
+-		return KVM_DIRTY_LOG_MANUAL_CAPS;
++		return kvm_arch_manual_dirty_log_supported() ?
++			KVM_DIRTY_LOG_MANUAL_CAPS : 0;
+ #endif
+ #ifdef CONFIG_HAVE_KVM_IRQ_ROUTING
+ 	case KVM_CAP_IRQ_ROUTING:
+@@ -5014,18 +5015,21 @@ static int kvm_vm_ioctl_check_extension_generic(struct kvm *kvm, long arg)
+ 		return KVM_USER_MEM_SLOTS;
+ 	case KVM_CAP_DIRTY_LOG_RING:
+ #ifdef CONFIG_HAVE_KVM_DIRTY_RING_TSO
+-		return KVM_DIRTY_RING_MAX_ENTRIES * sizeof(struct kvm_dirty_gfn);
++		return kvm_arch_dirty_ring_supported() ?
++			KVM_DIRTY_RING_MAX_ENTRIES * sizeof(struct kvm_dirty_gfn) : 0;
+ #else
+ 		return 0;
+ #endif
+ 	case KVM_CAP_DIRTY_LOG_RING_ACQ_REL:
+ #ifdef CONFIG_HAVE_KVM_DIRTY_RING_ACQ_REL
+-		return KVM_DIRTY_RING_MAX_ENTRIES * sizeof(struct kvm_dirty_gfn);
++		return kvm_arch_dirty_ring_supported() ?
++			KVM_DIRTY_RING_MAX_ENTRIES * sizeof(struct kvm_dirty_gfn) : 0;
+ #else
+ 		return 0;
+ #endif
+ #ifdef CONFIG_NEED_KVM_DIRTY_RING_WITH_BITMAP
+ 	case KVM_CAP_DIRTY_LOG_RING_WITH_BITMAP:
++		return kvm_arch_dirty_ring_supported();
+ #endif
+ 	case KVM_CAP_BINARY_STATS_FD:
+ 	case KVM_CAP_SYSTEM_EVENT_DATA:
+@@ -5144,6 +5148,9 @@ static int kvm_vm_ioctl_enable_cap_generic(struct kvm *kvm,
+ 	case KVM_CAP_MANUAL_DIRTY_LOG_PROTECT2: {
+ 		u64 allowed_options = KVM_DIRTY_LOG_MANUAL_PROTECT_ENABLE;
+ 
++		if (!kvm_arch_manual_dirty_log_supported())
++			return -EINVAL;
++
+ 		if (cap->args[0] & KVM_DIRTY_LOG_MANUAL_PROTECT_ENABLE)
+ 			allowed_options = KVM_DIRTY_LOG_MANUAL_CAPS;
+ 
+@@ -5179,7 +5186,8 @@ static int kvm_vm_ioctl_enable_cap_generic(struct kvm *kvm,
+ 	case KVM_CAP_DIRTY_LOG_RING_WITH_BITMAP: {
+ 		int r = -EINVAL;
+ 
+-		if (!IS_ENABLED(CONFIG_NEED_KVM_DIRTY_RING_WITH_BITMAP) ||
++		if (!kvm_arch_dirty_ring_supported() ||
++		    !IS_ENABLED(CONFIG_NEED_KVM_DIRTY_RING_WITH_BITMAP) ||
+ 		    !kvm->dirty_ring_size || cap->flags)
+ 			return r;
+ 
