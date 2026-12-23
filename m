@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.216
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.226
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797996760;
-	b=IxTOc1R56ITWL8hqrN2eyVyioGGh3WBLQMZPLoHI8uoIgaNVqZRVZ/g7CST8JMv2Qncu
-	 hjxD+5YAMinFYk7B/OzAIYtQR/bvLvEjhdtLIzqVnd4r1J/VVhwzokxe2dXtvk6r2/Wt/
-	 83Mtqnd80ZXSH+T3cjXLP3GAn797OKz1D1S6m5V4JhWVqIiSrnNOHTJzu80Q4Y5AB1cqt
-	 3635ko+QLtXHlNi/F+YwreVBOj7h57lJX04DppglbrE1Nj3GtdNRHbWLaZARUU2lxxlMI
-	 7jAJx4jVg1Z8ge+qo9yZFk9mrS5SOq+hZLcaNRyeJWaURSs101rLPMmycfRhqMknm2w==
+	t=1797996761;
+	b=IsZbe+sccz6eXSBPs79etHzF2KxWmo95nUsGEbmueRfY100IFctk08QAGYlZb4fXzR3x
+	 U3hA/7B1q0O3j54LAtg9Uxm7i61h82imjGCWdXn1W7QGisYrO9obG/U+CwrMTIcoHZL+6
+	 FVp+H4SqA0Bq4FEuv7wW7ljKRWgxw+Y/oRaANtSJ6YPgaocXoSiA2OA1WQuHQ+4P40Iph
+	 /Xcxgbm0Q1V7gf82m72SnyQkjxQj8tw8dAlUHBY5y8RKrgPslYW/i7qIyAHp+9tSeoLIH
+	 7K4IhyPydbbm2i3BFETCexAoSUDWWRZogP9D841Yfz9oQW8ZkYJM0kA8iLuxOWtATfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797996760;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797996761;
 	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=iBx6xFQCOrNwCmyRiBtgHE0VWbWDQU6M8qwyKZmE4b4=;
-	b=0x3GFbZJZ5CPN4XzmS0EFe1HZx+lE39hi5IDIsDNDHTV8W4UGIqrG1R4Kr0UJm2lM0xJ
-	 4QSjxZ7G1t7JgZBulPEEYu/9/HwSdMrM7sKCJXljNXBv+FvDSxbrCT+WWVuerJa+O516w
-	 sRCs9N5814Z7ungvtKJ4joCcdNqJ241v0aWqo3Cqzj/NLK0SqU92IA9tdQTpuzxcyWNzr
-	 nQFgeO8EOy0yrV0B0LISmUmSpi3eQNBsXpxVtFkvcClUBbsl/iPFSq2+LEBGkbJQSBg9T
-	 MeIVMbvFSnqEo4wdpjy8gS0z2Ef0dtbgLLeM96Z7bMsgDU8zuFyx7cosyZE15D93K7Q==
+	bh=JHGLNUf2V1mcxgrUosUuZbSrT/4flEtqwF+QrhGT0FU=;
+	b=pHFgvkhFrGAzt7T2N6SDGyKckt/4qcikFjmb+i0JMybRQj8Lcv6m/nGYwOY0/3j7PEou
+	 tTLj7Uk+wcFMdXIJpIPawflo3j6mHYGuu29OKJrb97V+8k4WySuenaMIcVX5NCJT0oBOZ
+	 S6exENd7Nn22xT9Xox+6y8LywgRe3LrBlrvHHD03ySI+zSlZJ4fcC8CPB7vrZUlpX2ovx
+	 8ZwjnGGSOeW1z+4m9Oy+VmaIh8ZsX4naF+unLMNChQa151BqO2ZmhXZYc/RHdoHzjdybD
+	 maxNCOq9Z5pmxfmrErrb6Beq3LR1bs7+oBAtoUKKFytKV/bUbC/iCaz5JCKjFIsRlmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=huawei.com;
 	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=aMRuwSxN;
-	arc=none smtp.remote-ip=113.46.200.216
-Received: from canpmsgout01.his.huawei.com (canpmsgout01.his.huawei.com [113.46.200.216])
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=nwQx3Nsl;
+	arc=none smtp.remote-ip=113.46.200.226
+Received: from canpmsgout11.his.huawei.com (canpmsgout11.his.huawei.com [113.46.200.226])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAB3F606B9D6
-	for <kvmarm@lists.linux.dev>; Wed, 23 Dec 2026 03:32:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EAB3F606B9D6
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5FDA606F2B1
+	for <kvmarm@lists.linux.dev>; Wed, 23 Dec 2026 03:32:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5FDA606F2B1
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=aMRuwSxN
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=nwQx3Nsl
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
 	c=relaxed/relaxed; q=dns/txt;
 	h=From;
-	bh=iBx6xFQCOrNwCmyRiBtgHE0VWbWDQU6M8qwyKZmE4b4=;
-	b=aMRuwSxNzyFEBKQKNyhi2np9+y1ZBnSMqFUEKBOu0LauwKXAnwExjZzvDdLzDszX5/sThnTmt
-	nww/nVJvTI1PmyOrhOees1bQFNvtCejD7NDLrczqcMeIMBcpCJAfvQrwa0HLKNn+DgRt63alVNg
-	6mQyTlVxpnH32hAHTI44AqI=
-Received: from mail.maildlp.com (unknown [172.19.163.0])
-	by canpmsgout01.his.huawei.com (SkyGuard) with ESMTPS id 4jvHZz2Ywvz1T4Gw;
-	Wed, 23 Dec 2026 11:31:07 +0800 (CST)
+	bh=JHGLNUf2V1mcxgrUosUuZbSrT/4flEtqwF+QrhGT0FU=;
+	b=nwQx3NslfnWHqH90MSLzjrnIZIufbviQ1r/+/jQHT4yaAq6eJjxqM8dF+XzucxWspaTJNSJEg
+	hm6nXhzgmkH5JC51oropB+oeJHtdsUikkhcIvMOmNp0/bLFHYOItTRqgfLLr2CEnyY+QSzap0O8
+	dqh7juJIqW1oohjQluiy7jU=
+Received: from mail.maildlp.com (unknown [172.19.162.92])
+	by canpmsgout11.his.huawei.com (SkyGuard) with ESMTPS id 4jvHZs0jQyzKmSx;
+	Wed, 23 Dec 2026 11:31:01 +0800 (CST)
 Received: from whupemk300006.china.huawei.com (unknown [7.152.184.9])
-	by mail.maildlp.com (Postfix) with ESMTPS id D7D3940561;
-	Wed, 23 Dec 2026 11:32:36 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTPS id 041484058F;
+	Wed, 23 Dec 2026 11:32:39 +0800 (CST)
 Received: from DESKTOP-6NKE0BC.china.huawei.com (10.174.177.36) by
  whupemk300006.china.huawei.com (7.152.184.9) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Wed, 23 Dec 2026 11:32:34 +0800
+ 15.2.2562.56; Wed, 23 Dec 2026 11:32:36 +0800
 From: Kunkun Jiang <jiangkunkun@huawei.com>
 To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, Fuad
  Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, Steffen Eiden
@@ -62,9 +62,9 @@ CC: <kvmarm@lists.linux.dev>, <linux-arm-kernel@lists.infradead.org>,
 	<liangjiechao@huawei.com>, <huyuyi1@huawei.com>, <lutong14@huawei.com>,
 	<yangqinxiong@huawei.com>, <wanghaibin.wang@huawei.com>,
 	<wangyanan55@huawei.com>, Kunkun Jiang <jiangkunkun@huawei.com>
-Subject: [RFC PATCH 70/86] KVM: arm64: Share AArch64 exception entry calculations
-Date: Wed, 23 Dec 2026 11:29:18 +0800
-Message-ID: <20261223032939.2588-71-jiangkunkun@huawei.com>
+Subject: [RFC PATCH 71/86] KVM: arm64: pvm: Deliver guest SVCs in the vCPU run loop
+Date: Wed, 23 Dec 2026 11:29:19 +0800
+Message-ID: <20261223032939.2588-72-jiangkunkun@huawei.com>
 X-Mailer: git-send-email 2.50.1.windows.1
 In-Reply-To: <20261223032939.2588-1-jiangkunkun@huawei.com>
 References: <20261223032939.2588-1-jiangkunkun@huawei.com>
@@ -82,202 +82,207 @@ Content-Type: text/plain
 X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
  whupemk300006.china.huawei.com (7.152.184.9)
 
-From: Yuyi Hu <huyuyi1@huawei.com>
+On an SVC, ELR_EL1 already points past the instruction (Arm ARM,
+R_DKWPP and R_DQXFW). Queuing the exception in fixup_guest_exit()
+would resume the guest there and skip the system call. Only the outer
+host path calls __kvm_adjust_pc() to deliver pending exceptions.
 
-Delivering an SVC in the PVM run loop requires the same vector offset
-and entry PSTATE as enter_exception64(). Factor out both calculations
-so the two paths can share the exception entry rules. Leave the
-exception register reads and writes in enter_exception64().
+For PVM guests, deliver the SVC in the run loop. The vCPU's saved PC
+is stale, so copy the return address from ELR_EL1. Save it with the
+synchronized guest PSTATE and syndrome in the virtual EL1 registers.
 
-Signed-off-by: Yuyi Hu <huyuyi1@huawei.com>
+Use the common AArch64 helpers to select the vector and entry PSTATE.
+Write the handler PC and PSTATE to both the vCPU context and the
+hardware return registers so the next ERET enters the guest handler.
+
+An SVC from userspace switches the guest to EL1 while it still runs at
+physical EL0. Adjust FP/SIMD access for the new mode. Refresh E0PD on
+each entry so the guest kernel can reach its mappings. Recompute SA0,
+UCI and DZE on entry as well, leaving the common SCTLR_EL1 setup
+outside the loop.
+
 Signed-off-by: Kunkun Jiang <jiangkunkun@huawei.com>
 ---
- arch/arm64/kvm/hyp/exception.c             | 71 +---------------------
- arch/arm64/kvm/hyp/include/hyp/adjust_pc.h | 71 ++++++++++++++++++++++
- 2 files changed, 74 insertions(+), 68 deletions(-)
+ arch/arm64/kvm/hyp/include/hyp/switch.h | 57 +++++++++++++++++++++++++
+ arch/arm64/kvm/hyp/vhe/switch.c         | 49 +++++++++++++++------
+ 2 files changed, 92 insertions(+), 14 deletions(-)
 
-diff --git a/arch/arm64/kvm/hyp/exception.c b/arch/arm64/kvm/hyp/exception.c
-index f8b69fc011fd..f22c5345df85 100644
---- a/arch/arm64/kvm/hyp/exception.c
-+++ b/arch/arm64/kvm/hyp/exception.c
-@@ -54,35 +54,15 @@ static void __vcpu_write_spsr_und(struct kvm_vcpu *vcpu, u64 val)
-  * and PSTATE into ELR and SPSR respectively, and compute the new PC/PSTATE.
-  * The EL passed to this function *must* be a non-secure, privileged mode with
-  * bit 0 being set (PSTATE.SP == 1).
-- *
-- * When an exception is taken, most PSTATE fields are left unchanged in the
-- * handler. However, some are explicitly overridden (e.g. M[4:0]). Luckily all
-- * of the inherited bits have the same position in the AArch64/AArch32 SPSR_ELx
-- * layouts, so we don't need to shuffle these for exceptions from AArch32 EL0.
-- *
-- * For the SPSR_ELx layout for AArch64, see ARM DDI 0487E.a page C5-429.
-- * For the SPSR_ELx layout for AArch32, see ARM DDI 0487E.a page C5-426.
-- *
-- * Here we manipulate the fields in order of the AArch64 SPSR_ELx layout, from
-- * MSB to LSB.
-  */
- static void enter_exception64(struct kvm_vcpu *vcpu, unsigned long target_mode,
- 			      enum exception_type type)
- {
--	unsigned long sctlr, vbar, old, new, mode;
--	struct kvm *kvm;
-+	unsigned long sctlr, vbar, old, mode;
- 	u64 exc_offset;
- 
- 	mode = *vcpu_cpsr(vcpu) & (PSR_MODE_MASK | PSR_MODE32_BIT);
--
--	if      (mode == target_mode)
--		exc_offset = CURRENT_EL_SP_ELx_VECTOR;
--	else if ((mode | PSR_MODE_THREAD_BIT) == target_mode)
--		exc_offset = CURRENT_EL_SP_EL0_VECTOR;
--	else if (!(mode & PSR_MODE32_BIT))
--		exc_offset = LOWER_EL_AArch64_VECTOR;
--	else
--		exc_offset = LOWER_EL_AArch32_VECTOR;
-+	exc_offset = kvm_exception64_offset(mode, target_mode);
- 
- 	switch (target_mode) {
- 	case PSR_MODE_EL1h:
-@@ -103,52 +83,7 @@ static void enter_exception64(struct kvm_vcpu *vcpu, unsigned long target_mode,
- 	*vcpu_pc(vcpu) = vbar + exc_offset + type;
- 
- 	old = *vcpu_cpsr(vcpu);
--	new = 0;
--
--	new |= (old & PSR_N_BIT);
--	new |= (old & PSR_Z_BIT);
--	new |= (old & PSR_C_BIT);
--	new |= (old & PSR_V_BIT);
--
--	kvm = vcpu_get_kvm(vcpu);
--	if (kvm && kvm_has_mte(kvm))
--		new |= PSR_TCO_BIT;
--	vcpu_put_kvm(vcpu, kvm);
--
--	new |= (old & PSR_DIT_BIT);
--
--	// PSTATE.UAO is set to zero upon any exception to AArch64
--	// See ARM DDI 0487E.a, page D5-2579.
--
--	// PSTATE.PAN is unchanged unless SCTLR_ELx.SPAN == 0b0
--	// SCTLR_ELx.SPAN is RES1 when ARMv8.1-PAN is not implemented
--	// See ARM DDI 0487E.a, page D5-2578.
--	new |= (old & PSR_PAN_BIT);
--	if (!(sctlr & SCTLR_EL1_SPAN))
--		new |= PSR_PAN_BIT;
--
--	// PSTATE.SS is set to zero upon any exception to AArch64
--	// See ARM DDI 0487E.a, page D2-2452.
--
--	// PSTATE.IL is set to zero upon any exception to AArch64
--	// See ARM DDI 0487E.a, page D1-2306.
--
--	// PSTATE.SSBS is set to SCTLR_ELx.DSSBS upon any exception to AArch64
--	// See ARM DDI 0487E.a, page D13-3258
--	if (sctlr & SCTLR_ELx_DSSBS)
--		new |= PSR_SSBS_BIT;
--
--	// PSTATE.BTYPE is set to zero upon any exception to AArch64
--	// See ARM DDI 0487E.a, pages D1-2293 to D1-2294.
--
--	new |= PSR_D_BIT;
--	new |= PSR_A_BIT;
--	new |= PSR_I_BIT;
--	new |= PSR_F_BIT;
--
--	new |= target_mode;
--
--	*vcpu_cpsr(vcpu) = new;
-+	*vcpu_cpsr(vcpu) = kvm_exception64_pstate(vcpu, old, sctlr, target_mode);
- 	__vcpu_write_spsr(vcpu, target_mode, old);
+diff --git a/arch/arm64/kvm/hyp/include/hyp/switch.h b/arch/arm64/kvm/hyp/include/hyp/switch.h
+index d6983ce60a79..e97bb2396751 100644
+--- a/arch/arm64/kvm/hyp/include/hyp/switch.h
++++ b/arch/arm64/kvm/hyp/include/hyp/switch.h
+@@ -1223,6 +1223,29 @@ static bool kvm_pvm_try_fast_sysreg(struct kvm_vcpu *vcpu, u32 insn)
+ 	return true;
  }
  
-diff --git a/arch/arm64/kvm/hyp/include/hyp/adjust_pc.h b/arch/arm64/kvm/hyp/include/hyp/adjust_pc.h
-index 71669364911f..292dc7c53b1c 100644
---- a/arch/arm64/kvm/hyp/include/hyp/adjust_pc.h
-+++ b/arch/arm64/kvm/hyp/include/hyp/adjust_pc.h
-@@ -12,6 +12,7 @@
- 
- #include <asm/kvm_emulate.h>
- #include <asm/kvm_host.h>
-+#include <asm/kvm_mmu.h>
- 
- #ifdef __KVM_NVHE_HYPERVISOR__
- #include <nvhe/pkvm.h>
-@@ -69,6 +70,76 @@ static inline void __kvm_skip_instr(struct kvm_vcpu *vcpu)
- 	write_sysreg_el2(*vcpu_pc(vcpu), SYS_ELR);
++/* A fast return changes only the EL0 FP/SIMD enable in CPACR_EL1. */
++static inline void kvm_pvm_sync_fpen(struct kvm_vcpu *vcpu)
++{
++	sysreg_clear_set(cpacr_el1, CPACR_EL1_FPEN_EL0EN,
++			 pvm_vcpu_fp_enabled(vcpu) ? CPACR_EL1_FPEN_EL0EN : 0);
++}
++
++/*
++ * The fixup loop resumes the guest without restoring its system registers.
++ * Update the live return state as well as the virtual PC and PSTATE, then
++ * adjust FP/SIMD access for the new virtual mode.
++ */
++static inline void kvm_pvm_hyp_set_pc_pstate(struct kvm_vcpu *vcpu,
++					     u64 pc, u64 pstate)
++{
++	*vcpu_pc(vcpu) = pc;
++	*vcpu_cpsr(vcpu) = pstate;
++
++	write_sysreg_el2(pc, SYS_ELR);
++	kvm_write_guest_pstate(pstate);
++	kvm_pvm_sync_fpen(vcpu);
++}
++
+ static inline bool kvm_hyp_handle_unknown(struct kvm_vcpu *vcpu,
+ 					  u64 *exit_code)
+ {
+@@ -1255,4 +1278,38 @@ static inline bool kvm_hyp_handle_unknown(struct kvm_vcpu *vcpu,
+ 	return false;
  }
  
 +/*
-+ * Vector offset for an exception taken from @mode to @target_mode, which
-+ * must be a privileged mode with PSTATE.SP == 1.
++ * An SVC from a PVM guest, typically from its userspace, is the inverse of the
++ * emulated ERET: it moves the guest to virtual EL1 and delivers a synchronous
++ * exception to the guest kernel.  Together with ERET it accounts for most
++ * guest exits under load, so deliver it in the hypervisor as well.
++ *
++ * Deliver the exception here because __kvm_adjust_pc() runs outside the
++ * fixup_guest_exit() loop. Use the hardware return address, which already
++ * points past the SVC, because the vCPU context PC has not been updated.
++ * synchronize_vcpu_pstate() has already saved the trapped PSTATE.
 + */
-+static inline u64 kvm_exception64_offset(unsigned long mode,
-+					 unsigned long target_mode)
++static inline bool kvm_hyp_handle_svc(struct kvm_vcpu *vcpu, u64 *exit_code)
 +{
-+	if (mode == target_mode)
-+		return CURRENT_EL_SP_ELx_VECTOR;
-+	if ((mode | PSR_MODE_THREAD_BIT) == target_mode)
-+		return CURRENT_EL_SP_EL0_VECTOR;
-+	if (!(mode & PSR_MODE32_BIT))
-+		return LOWER_EL_AArch64_VECTOR;
-+	return LOWER_EL_AArch32_VECTOR;
++	struct kvm_cpu_context *ctxt = &vcpu->arch.ctxt;
++	u64 old, mode;
++
++	if (!is_pvm_mode())
++		return false;
++
++	old = *vcpu_cpsr(vcpu);
++	mode = old & (PSR_MODE_MASK | PSR_MODE32_BIT);
++
++	ctxt_sys_reg(ctxt, ELR_EL1) = read_sysreg_el2(SYS_ELR);
++	ctxt_sys_reg(ctxt, SPSR_EL1) = old;
++	ctxt_sys_reg(ctxt, ESR_EL1) = kvm_vcpu_get_esr(vcpu);
++
++	kvm_pvm_hyp_set_pc_pstate(vcpu,
++		ctxt_sys_reg(ctxt, VBAR_EL1) + except_type_sync +
++		kvm_exception64_offset(mode, PSR_MODE_EL1h),
++		kvm_exception64_pstate(vcpu, old, ctxt_sys_reg(ctxt, SCTLR_EL1),
++				       PSR_MODE_EL1h));
++	return true;
 +}
 +
-+static inline u64 kvm_exception64_pstate(struct kvm_vcpu *vcpu, u64 old,
-+					 u64 sctlr, unsigned long target_mode)
-+{
-+	u64 new;
-+	struct kvm *kvm;
-+
-+	new = 0;
-+
-+	new |= (old & PSR_N_BIT);
-+	new |= (old & PSR_Z_BIT);
-+	new |= (old & PSR_C_BIT);
-+	new |= (old & PSR_V_BIT);
-+
-+	kvm = vcpu_get_kvm(vcpu);
-+	if (kvm && kvm_has_mte(kvm))
-+		new |= PSR_TCO_BIT;
-+	vcpu_put_kvm(vcpu, kvm);
-+
-+	new |= (old & PSR_DIT_BIT);
-+
-+	// PSTATE.UAO is set to zero upon any exception to AArch64
-+	// See ARM DDI 0487E.a, page D5-2579.
-+
-+	// PSTATE.PAN is unchanged unless SCTLR_ELx.SPAN == 0b0
-+	// SCTLR_ELx.SPAN is RES1 when ARMv8.1-PAN is not implemented
-+	// See ARM DDI 0487E.a, page D5-2578.
-+	new |= (old & PSR_PAN_BIT);
-+	if (!(sctlr & SCTLR_EL1_SPAN))
-+		new |= PSR_PAN_BIT;
-+
-+	// PSTATE.SS is set to zero upon any exception to AArch64
-+	// See ARM DDI 0487E.a, page D2-2452.
-+
-+	// PSTATE.IL is set to zero upon any exception to AArch64
-+	// See ARM DDI 0487E.a, page D1-2306.
-+
-+	// PSTATE.SSBS is set to SCTLR_ELx.DSSBS upon any exception to AArch64
-+	// See ARM DDI 0487E.a, page D13-3258
-+	if (sctlr & SCTLR_ELx_DSSBS)
-+		new |= PSR_SSBS_BIT;
-+
-+	// PSTATE.BTYPE is set to zero upon any exception to AArch64
-+	// See ARM DDI 0487E.a, pages D1-2293 to D1-2294.
-+
-+	new |= PSR_D_BIT;
-+	new |= PSR_A_BIT;
-+	new |= PSR_I_BIT;
-+	new |= PSR_F_BIT;
-+
-+	new |= target_mode;
-+
-+	return new;
+ #endif /* __ARM64_KVM_HYP_SWITCH_H__ */
+diff --git a/arch/arm64/kvm/hyp/vhe/switch.c b/arch/arm64/kvm/hyp/vhe/switch.c
+index b706d93c2c27..bfbe82360ed4 100644
+--- a/arch/arm64/kvm/hyp/vhe/switch.c
++++ b/arch/arm64/kvm/hyp/vhe/switch.c
+@@ -681,6 +681,7 @@ static bool kvm_hyp_handle_impdef(struct kvm_vcpu *vcpu, u64 *exit_code)
+ static const exit_handler_fn hyp_exit_handlers[] = {
+ 	[0 ... ESR_ELx_EC_MAX]		= NULL,
+ 	[ESR_ELx_EC_UNKNOWN]		= kvm_hyp_handle_unknown,
++	[ESR_ELx_EC_SVC64]		= kvm_hyp_handle_svc,
+ 	[ESR_ELx_EC_PC_ALIGN]		= kvm_hyp_handle_pc_align,
+ 	[ESR_ELx_EC_CP15_32]		= kvm_hyp_handle_cp15_32,
+ 	[ESR_ELx_EC_SYS64]		= kvm_hyp_handle_sysreg_vhe,
+@@ -784,35 +785,53 @@ static __always_inline void __pvm_load_stage1(struct kvm_vcpu *vcpu,
+ 	isb();
+ }
+ 
+-/*
+- * Both guest modes run at EL0, so use SA0 to enforce the SP alignment
+- * check for the current virtual EL without changing the host's SA.
+- */
+-static __always_inline void __pvm_load_sctlr(struct kvm_vcpu *vcpu,
+-					     struct kvm_cpu_context *host_ctxt)
++static u64 __pvm_prepare_sctlr(struct kvm_vcpu *vcpu,
++			       struct kvm_cpu_context *host_ctxt)
+ {
+ 	u64 host = ctxt_sys_reg(host_ctxt, SCTLR_EL1);
+ 	u64 guest = ctxt_sys_reg(&vcpu->arch.ctxt, SCTLR_EL1);
+-	u64 mask = SCTLR_EL1_SA0 | SCTLR_EL1_UCI | SCTLR_EL1_DZE;
+ 	u64 sctlr;
+ 
+ 	if (!kvm_has_feat(vcpu->kvm, ID_AA64MMFR2_EL1, AT, IMP))
+ 		guest &= ~SCTLR_EL1_nAA;
+ 
+ 	sctlr = (host & ~PVM_SCTLR_GUEST_MASK) | (guest & PVM_SCTLR_GUEST_MASK);
+-	sctlr = (sctlr | PVM_SCTLR_SET) & ~PVM_SCTLR_CLEAR;
++	return (sctlr | PVM_SCTLR_SET) & ~PVM_SCTLR_CLEAR;
 +}
 +
- /*
-  * Skip an instruction while host sysregs are live.
-  * Assumes host is always 64-bit.
++/*
++ * Hyp fixups can change the virtual EL without leaving the run loop.
++ * Both guest modes run at EL0, so use SA0 to enforce the SP alignment
++ * check for the current virtual EL without changing the host's SA.
++ * E0PD only affects EL0 accesses and needs no TLB maintenance. The
++ * guest-entry ERET synchronizes the update.
++ */
++static __always_inline void __pvm_load_el0_controls(struct kvm_vcpu *vcpu,
++						    u64 sctlr)
++{
++	u64 guest_tcr = kvm_pvm_vcpu_mmu_enabled(vcpu) ?
++		ctxt_sys_reg(&vcpu->arch.ctxt, TCR_EL1) : 0;
++	u64 tcr = read_sysreg_el2(SYS_TCR);
++	u64 val = tcr & ~(TCR_E0PD0 | TCR_E0PD1);
++	u64 guest_sctlr = ctxt_sys_reg(&vcpu->arch.ctxt, SCTLR_EL1);
++	u64 mask = SCTLR_EL1_SA0 | SCTLR_EL1_UCI | SCTLR_EL1_DZE;
+ 
+ 	sctlr &= ~mask;
+ 	if (vcpu_mode_priv(vcpu)) {
+-		if (guest & SCTLR_ELx_SA)
++		if (guest_sctlr & SCTLR_ELx_SA)
+ 			sctlr |= SCTLR_EL1_SA0;
+ 
+ 		/* Allow guest EL1 to maintain caches by VA and issue DC ZVA. */
+ 		sctlr |= SCTLR_EL1_UCI | SCTLR_EL1_DZE;
+ 	} else {
+-		sctlr |= guest & mask;
++		sctlr |= guest_sctlr & mask;
++		val |= guest_tcr & TCR_E0PD0;
++		val |= TCR_E0PD1;
+ 	}
+ 
++	if (val != tcr)
++		write_sysreg_el2(val, SYS_TCR);
++
+ 	write_sysreg_el2(sctlr, SYS_SCTLR);
+ 	isb();
+ }
+@@ -880,7 +899,7 @@ static int __kvm_vcpu_run_vhe(struct kvm_vcpu *vcpu)
+ {
+ 	struct kvm_cpu_context *host_ctxt;
+ 	struct kvm_cpu_context *guest_ctxt;
+-	u64 exit_code;
++	u64 exit_code, run_sctlr = 0;
+ 
+ 	host_ctxt = host_data_ptr(host_ctxt);
+ 	guest_ctxt = &vcpu->arch.ctxt;
+@@ -908,15 +927,17 @@ static int __kvm_vcpu_run_vhe(struct kvm_vcpu *vcpu)
+ 		/* A pending exception may have changed the virtual mode. */
+ 		__pvm_load_cpacr(vcpu, ctxt_sys_reg(host_ctxt, CPACR_EL1));
+ 		__pvm_load_stage1(vcpu, host_ctxt);
+-		__pvm_load_sctlr(vcpu, host_ctxt);
++		run_sctlr = __pvm_prepare_sctlr(vcpu, host_ctxt);
+ 	}
+ 
+ 	do {
+ 		/* Jump in the fire! */
+-		if (is_pvm_mode())
++		if (is_pvm_mode()) {
++			__pvm_load_el0_controls(vcpu, run_sctlr);
+ 			exit_code = __pvm_guest_enter(vcpu);
+-		else
++		} else {
+ 			exit_code = __guest_enter(vcpu);
++		}
+ 
+ 		/* And we're baaack! */
+ 	} while (fixup_guest_exit(vcpu, &exit_code));
