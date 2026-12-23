@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.226
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.224
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797996755;
-	b=rZMfroYQ9kAQOBRC/GBA25ObuPAqBu8xZolaYdPLl8H1hYNJ5MP3bMPRRQhe3ECyFqss
-	 kVaDbKYX9rDNHRJ4OtMt4nGuBO6ezT1CM1wom1E0edFSYFa85m01v9s7FZokFiRg7rFuN
-	 McHEeypnfTnv1BeSQzuEYKl7ML0mTWR7Z0J51C2IY/bCGFEJ33UOluTCHocvv8T2EV1Ju
-	 7NuwvGfEzqmCbEEUCme6Z4FKEQuTYmq+V0w2251aAC3sg8n5UztWiSSYw0osP8JwC8ixf
-	 g6PtmeqrUbqk6CNOtYmjbknjaKbOerk4FbRxevwLOfDVQcuNnU/kUBiVdEeSEtqfgDg==
+	t=1797996757;
+	b=CHd/dpCPQisLF6ExcbUrfarJqpCibtwBt7ocTQZiCj55cxWtzMVCH6Ehu57b6JGZ3/xY
+	 sptDUFIL9Uitc4ApRRx/X7zyTuhn8tlFPewSKmnE/tzIMO830wEHe/LsSVAHjLh7kkUpO
+	 7qVCNcJllrIaWBHgDrGfq5QYKRqe5z4iXNeqBp1t2Tu8wzFgMQGFDuPZxkqM0PH33+Jql
+	 91EAEebAqxrw3XttOMRdNn8Vssqu1nHZYIGHx4drUkmy5WVIaErmR3Jphk+rDQ1Mjsgir
+	 rwq6IdOzxlgFemgLwI7c7sEwjY2Xe1zeew9QKzUl7N+KrgCOvhIei8CCodWIyNH0OtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797996755;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797996757;
 	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=QnJHiU+2SqevckZUsvEnt39QNUTZrR5JcyAL7fNWMcM=;
-	b=B4W1qO2h+uDqaETYKm0kLdZzPfpqF5+i5by0IYBnNB1k1Quc7V4mKwnoQPP5RAIWlZXZ
-	 oLi5wnBrLf1dOjjqGPclarIz46veIfsDhdfQbf3bzdB22Aznz3y5AvF10FkzL+lZl4U6n
-	 5RfrAIO6VDs0ist5gAKqByKi49eeo5Ahotf/eh+YmSn6oSjcxAfl9XjhSmfr1pwHc+zHw
-	 A6nTjT0FIxoq6iDXyVKuxYfl9R7a2LoOe0qGEjO0qIdFPKXlerz3zCQtqQ0tGlmO4G3zl
-	 kgW6ZubM1gE3lOR9YwrCzhVmNzxqyBDgw9VKxgKwywG7zD1mn2uQpLPX7FiL+lBL/Ag==
+	bh=vGKy8kZhTxt0Q/6Nv/zQtP1IKfUEFTEtrqGMbYXgm10=;
+	b=INT2YB4MqRnQelyMVzjy1yvkMk7HIZl7f+jXIFkFhb8fyfPPLIKxLUz0TE68lvfgtjod
+	 9CYIQa3/tpCBD+ur8rtfadCuO6LXCQhbO2PVXky3jP59ey4zB6eNer/KHdOWmn/lifh4f
+	 VLY0hfDTcH0tjgQj9RsHF3G8nML8fi3SLnDmGSBINfD2uQG+VEC5oDzPi17JlDZpTtwUx
+	 4bgeGlNIrPSdb13iG33FOXDqPcWpLdUzGoVif7cPcC56ZjqwW4ojlkcU0RC6gJNBE9Mze
+	 S6jLPBDuVCeZ4ZB+zwoUeirSM2QXjxFaeA8bJhOQ4RQsY/2vz6l52xTePhuf1xYzDQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=huawei.com;
 	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=sgoHtmap;
-	arc=none smtp.remote-ip=113.46.200.226
-Received: from canpmsgout11.his.huawei.com (canpmsgout11.his.huawei.com [113.46.200.226])
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=D5hKfL3v;
+	arc=none smtp.remote-ip=113.46.200.224
+Received: from canpmsgout09.his.huawei.com (canpmsgout09.his.huawei.com [113.46.200.224])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 627AA606B922
-	for <kvmarm@lists.linux.dev>; Wed, 23 Dec 2026 03:32:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 627AA606B922
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C81D4606F2B1
+	for <kvmarm@lists.linux.dev>; Wed, 23 Dec 2026 03:32:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C81D4606F2B1
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=sgoHtmap
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=D5hKfL3v
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
 	c=relaxed/relaxed; q=dns/txt;
 	h=From;
-	bh=QnJHiU+2SqevckZUsvEnt39QNUTZrR5JcyAL7fNWMcM=;
-	b=sgoHtmapwR3EJ8aLoLLzz+TOWQ+XzX4stJbE3aWU7HAVq5b2XQ3bsm83WLchiSyV3aq4AmlzQ
-	kClNwwVdiEaWPQHGPTFnGJvbPa6/+J4lNTX7xBc2dDLNa4d17bWPFXG41h/VdCLA4LVo3ocfoSY
-	KvJZIddHxygcnvA3Gk6xqgg=
-Received: from mail.maildlp.com (unknown [172.19.163.127])
-	by canpmsgout11.his.huawei.com (SkyGuard) with ESMTPS id 4jvHZk4T2TzKmYv;
-	Wed, 23 Dec 2026 11:30:54 +0800 (CST)
+	bh=vGKy8kZhTxt0Q/6Nv/zQtP1IKfUEFTEtrqGMbYXgm10=;
+	b=D5hKfL3vCC9k9eS/ZDfEPbtxdrMGakb3G/9IPs88S27qGibgT+93sXSJvvBmFf+9GdCB3gf2h
+	HCbv9VXUd13N5lIfXmnP6XJKly7qnu3uUYpEckR6ZqKE2/O3SA+mMFSYctmt2xzkhDQOcOIHde5
+	T5C5sdJEdfPZ1Vh9dFINEE8=
+Received: from mail.maildlp.com (unknown [172.19.162.92])
+	by canpmsgout09.his.huawei.com (SkyGuard) with ESMTPS id 4jvHZg5J69z1cyPd;
+	Wed, 23 Dec 2026 11:30:51 +0800 (CST)
 Received: from whupemk300006.china.huawei.com (unknown [7.152.184.9])
-	by mail.maildlp.com (Postfix) with ESMTPS id 83E5940561;
-	Wed, 23 Dec 2026 11:32:32 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTPS id A70F64058F;
+	Wed, 23 Dec 2026 11:32:34 +0800 (CST)
 Received: from DESKTOP-6NKE0BC.china.huawei.com (10.174.177.36) by
  whupemk300006.china.huawei.com (7.152.184.9) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Wed, 23 Dec 2026 11:32:30 +0800
+ 15.2.2562.56; Wed, 23 Dec 2026 11:32:32 +0800
 From: Kunkun Jiang <jiangkunkun@huawei.com>
 To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, Fuad
  Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, Steffen Eiden
@@ -62,9 +62,9 @@ CC: <kvmarm@lists.linux.dev>, <linux-arm-kernel@lists.infradead.org>,
 	<liangjiechao@huawei.com>, <huyuyi1@huawei.com>, <lutong14@huawei.com>,
 	<yangqinxiong@huawei.com>, <wanghaibin.wang@huawei.com>,
 	<wangyanan55@huawei.com>, Kunkun Jiang <jiangkunkun@huawei.com>
-Subject: [RFC PATCH 68/86] KVM: arm64: pvm: Set the user shadow pool multiplier for new VMs
-Date: Wed, 23 Dec 2026 11:29:16 +0800
-Message-ID: <20261223032939.2588-69-jiangkunkun@huawei.com>
+Subject: [RFC PATCH 69/86] KVM: arm64: pvm: Handle common sysreg traps in the vCPU run loop
+Date: Wed, 23 Dec 2026 11:29:17 +0800
+Message-ID: <20261223032939.2588-70-jiangkunkun@huawei.com>
 X-Mailer: git-send-email 2.50.1.windows.1
 In-Reply-To: <20261223032939.2588-1-jiangkunkun@huawei.com>
 References: <20261223032939.2588-1-jiangkunkun@huawei.com>
@@ -82,223 +82,140 @@ Content-Type: text/plain
 X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
  whupemk300006.china.huawei.com (7.152.184.9)
 
-A larger user shadow pool can reduce reclamation for guests with many
-active address spaces at the cost of more host memory.
+A guest kernel read of ELR_EL1 traps with EC=UNKNOWN. KVM leaves the
+run loop to look up the register even though the return address is
+already in the vCPU context.
 
-Let administrators choose 2, 4, 8 or 16 contexts per vCPU through
-mmus_per_vcpu in sysfs while PVM is active. The default remains eight.
+Emulate common guest kernel accesses to CurrentEL, SP_EL0, the
+exception state and thread ID registers in hyp. Match the descriptor
+path's privilege checks and SPSR_EL1.BTYPE mask. Leave other registers
+and unsupported access directions to that path.
 
-All vCPUs share the pool. Sample the multiplier at VM creation so later
-writes affect only new VMs, even if an existing VM adds more vCPUs.
+Advance the PC immediately on success as fixup_guest_exit() resumes
+the guest without applying a pending PC increment.
 
 Signed-off-by: Kunkun Jiang <jiangkunkun@huawei.com>
 ---
- Documentation/ABI/testing/sysfs-kernel-pvm | 18 ++++++
- MAINTAINERS                                |  1 +
- arch/arm64/include/asm/kvm_host.h          |  1 +
- arch/arm64/kvm/arm.c                       |  8 +++
- arch/arm64/kvm/pvm/mmu.c                   | 65 +++++++++++++++++++++-
- arch/arm64/kvm/pvm/mmu.h                   |  2 +
- arch/arm64/kvm/pvm/pvm.c                   |  2 +
- 7 files changed, 95 insertions(+), 2 deletions(-)
- create mode 100644 Documentation/ABI/testing/sysfs-kernel-pvm
+ arch/arm64/kvm/hyp/include/hyp/switch.h | 95 +++++++++++++++++++++++++
+ 1 file changed, 95 insertions(+)
 
-diff --git a/Documentation/ABI/testing/sysfs-kernel-pvm b/Documentation/ABI/testing/sysfs-kernel-pvm
-new file mode 100644
-index 000000000000..e8a2831e1025
---- /dev/null
-+++ b/Documentation/ABI/testing/sysfs-kernel-pvm
-@@ -0,0 +1,18 @@
-+What:		/sys/module/kvm/pvm/mmus_per_vcpu
-+Date:		October 2026
-+Contact:	Kunkun Jiang <jiangkunkun@huawei.com>
-+Description:
-+		Read or set the default number of user translation contexts per
-+		vCPU in a PVM VM's user shadow context pool. The kernel side
-+		uses one pool shared by all vCPUs, sized for two contexts per
-+		vCPU, and is not affected by this value.
-+		The code default is 8. Accepted values are 2, 4, 8 and 16.
-+		Invalid writes return an error and leave the default unchanged.
-+
-+		Each VM snapshots this default at creation and uses that value
-+		when growing its user pool. Writes affect only subsequently
-+		created VMs; existing VMs are not resized or reconfigured.
-+
-+		The file is readable by everyone and writable by root. It is
-+		present when PVM is initialized and sysfs is enabled. There is
-+		no corresponding boot command-line or module parameter.
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 44540a1eb2b8..2bfacb1d6694 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -14634,6 +14634,7 @@ L:	linux-arm-kernel@lists.infradead.org (moderated for non-subscribers)
- L:	kvmarm@lists.linux.dev
- S:	Maintained
- T:	git git://git.kernel.org/pub/scm/linux/kernel/git/kvmarm/kvmarm.git
-+F:	Documentation/ABI/testing/sysfs-kernel-pvm
- F:	Documentation/virt/kvm/arm/
- F:	Documentation/virt/kvm/devices/arm*
- F:	arch/arm64/include/asm/kvm*
-diff --git a/arch/arm64/include/asm/kvm_host.h b/arch/arm64/include/asm/kvm_host.h
-index a2a0906f8caf..ed05be6f5428 100644
---- a/arch/arm64/include/asm/kvm_host.h
-+++ b/arch/arm64/include/asm/kvm_host.h
-@@ -519,6 +519,7 @@ struct kvm_arch {
- 	struct kvm_pvm_mmu **suser_mmus;
- 	size_t suser_mmus_size;
- 	size_t suser_mmus_next;
-+	unsigned int mmus_per_vcpu;
- 	/*
- 	 * Kernel contexts form a VM-wide pool. vCPUs with matching translation
- 	 * regimes share a context; different regimes use independent roots.
-diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
-index a33218d29e08..69faf07478d7 100644
---- a/arch/arm64/kvm/arm.c
-+++ b/arch/arm64/kvm/arm.c
-@@ -3428,6 +3428,14 @@ static __init int kvm_arm_init(void)
- 	 * FIXME: Do something reasonable if kvm_init() fails after pKVM
- 	 * hypervisor protection is finalized.
- 	 */
-+	if (is_pvm_mode()) {
-+		err = kvm_pvm_sysfs_init();
-+		if (err) {
-+			kvm_err("Failed to initialize PVM sysfs: %d\n", err);
-+			goto out_subs;
-+		}
-+	}
-+
- 	err = kvm_init(sizeof(struct kvm_vcpu), 0, THIS_MODULE);
- 	if (err)
- 		goto out_subs;
-diff --git a/arch/arm64/kvm/pvm/mmu.c b/arch/arm64/kvm/pvm/mmu.c
-index d624b2c1150e..18bebb2544ec 100644
---- a/arch/arm64/kvm/pvm/mmu.c
-+++ b/arch/arm64/kvm/pvm/mmu.c
-@@ -5,8 +5,11 @@
-  */
- 
- #include <linux/kvm_host.h>
-+#include <linux/kobject.h>
- #include <linux/mm.h>
- #include <linux/memory_hotplug.h>
-+#include <linux/module.h>
-+#include <linux/sysfs.h>
- 
- #include <asm/kvm_mmu.h>
+diff --git a/arch/arm64/kvm/hyp/include/hyp/switch.h b/arch/arm64/kvm/hyp/include/hyp/switch.h
+index af56ea5eeb28..d6983ce60a79 100644
+--- a/arch/arm64/kvm/hyp/include/hyp/switch.h
++++ b/arch/arm64/kvm/hyp/include/hyp/switch.h
+@@ -23,6 +23,7 @@
+ #include <asm/cpufeature.h>
+ #include <asm/extable.h>
+ #include <asm/kprobes.h>
++#include <asm/insn.h>
+ #include <asm/kvm_asm.h>
  #include <asm/kvm_emulate.h>
-@@ -23,7 +26,64 @@
-  */
- #define PVM_SKERN_MMUS_PER_VCPU 2
- 
--#define PVM_SUSER_MMUS_PER_VCPU 8
-+static unsigned int pvm_mmus_per_vcpu = 8;
-+static struct kobject *pvm_kobj;
-+
-+static ssize_t mmus_per_vcpu_show(struct kobject *kobj,
-+				  struct kobj_attribute *attr, char *buf)
-+{
-+	return sysfs_emit(buf, "%u\n", READ_ONCE(pvm_mmus_per_vcpu));
-+}
-+
-+static ssize_t mmus_per_vcpu_store(struct kobject *kobj,
-+				   struct kobj_attribute *attr,
-+				   const char *buf, size_t count)
-+{
-+	unsigned int factor;
-+	int ret;
-+
-+	ret = kstrtouint(buf, 0, &factor);
-+	if (ret)
-+		return ret;
-+	if (factor != 2 && factor != 4 && factor != 8 && factor != 16)
-+		return -EINVAL;
-+	WRITE_ONCE(pvm_mmus_per_vcpu, factor);
-+	return count;
-+}
-+
-+static struct kobj_attribute mmus_per_vcpu_attr = __ATTR_RW(mmus_per_vcpu);
-+
-+int __init kvm_pvm_sysfs_init(void)
-+{
-+	struct module_kobject *mk;
-+	int ret;
-+
-+	if (!IS_ENABLED(CONFIG_SYSFS))
-+		return 0;
-+	/* Built-in module attributes may not have created the KVM node yet. */
-+	mk = lookup_or_create_module_kobject(KBUILD_MODNAME);
-+	if (!mk)
-+		return -ENOMEM;
-+	pvm_kobj = kobject_create_and_add("pvm", &mk->kobj);
-+	kobject_put(&mk->kobj);
-+	if (!pvm_kobj)
-+		return -ENOMEM;
-+	ret = sysfs_create_file(pvm_kobj, &mmus_per_vcpu_attr.attr);
-+	if (ret) {
-+		kobject_put(pvm_kobj);
-+		pvm_kobj = NULL;
-+	}
-+	return ret;
-+}
-+
-+void kvm_pvm_sysfs_exit(void)
-+{
-+	if (!pvm_kobj)
-+		return;
-+	sysfs_remove_file(pvm_kobj, &mmus_per_vcpu_attr.attr);
-+	kobject_put(pvm_kobj);
-+	pvm_kobj = NULL;
-+}
- 
- /*
-  * Shadow TTBR1 roots share the host's PUD tables. Populate the host
-@@ -97,6 +157,7 @@ int kvm_pvm_init_mmu(struct kvm *kvm)
- 	}
- 	kvm->arch.kern_pgd_phys = page_to_phys(page);
- 	kvm->arch.kern_pgd_page = page;
-+	kvm->arch.mmus_per_vcpu = READ_ONCE(pvm_mmus_per_vcpu);
+ #include <asm/kvm_hyp.h>
+@@ -1132,6 +1133,96 @@ static __always_inline int kvm_pvm_guest_insn_read(u32 *insnp)
  	return 0;
  }
  
-@@ -215,7 +276,7 @@ int kvm_pvm_init_vcpu_mmu(struct kvm_vcpu *vcpu)
- 	struct kvm *kvm = vcpu->kvm;
- 	struct kvm_arch *arch = &kvm->arch;
- 	size_t vcpus = atomic_read(&kvm->online_vcpus);
--	size_t user_size = vcpus * PVM_SUSER_MMUS_PER_VCPU;
-+	size_t user_size = vcpus * arch->mmus_per_vcpu;
- 	size_t kern_size;
- 	int ret;
- 
-diff --git a/arch/arm64/kvm/pvm/mmu.h b/arch/arm64/kvm/pvm/mmu.h
-index 4a2b889489ca..789d3ba8855a 100644
---- a/arch/arm64/kvm/pvm/mmu.h
-+++ b/arch/arm64/kvm/pvm/mmu.h
-@@ -100,6 +100,8 @@ struct kvm_pvm_mmu {
- };
- 
- int kvm_pvm_init_mmu(struct kvm *kvm);
-+int kvm_pvm_sysfs_init(void);
-+void kvm_pvm_sysfs_exit(void);
- int kvm_pvm_init_vcpu_mmu(struct kvm_vcpu *vcpu);
- void kvm_pvm_destroy_mmu(struct kvm *kvm);
- void kvm_pvm_unmap_all(struct kvm *kvm, bool may_block);
-diff --git a/arch/arm64/kvm/pvm/pvm.c b/arch/arm64/kvm/pvm/pvm.c
-index b89b4d14f224..cf89e25f4187 100644
---- a/arch/arm64/kvm/pvm/pvm.c
-+++ b/arch/arm64/kvm/pvm/pvm.c
-@@ -13,6 +13,7 @@
- #include <asm/sysreg.h>
- #include <asm/virt.h>
- 
-+#include "mmu.h"
- #include "rv_timer.h"
- 
- #ifdef CONFIG_KVM_PVM
-@@ -98,6 +99,7 @@ void __init kvm_arm_init_pvm(void)
- 
- void kvm_arm_destroy_pvm(void)
++/*
++ * A PVM guest kernel runs at physical EL0, so the privileged system-register
++ * accesses it performs on every exception entry and exit trap as EC=UNKNOWN.
++ * They are plain reads and writes with no side effects, yet each one would
++ * otherwise exit to the host for a full system-register table walk.  Under a
++ * timer-tick workload these are the hottest trapped instructions, and the
++ * exits alone can keep a vCPU from making progress, to the point where the
++ * guest never reports a quiescent state and RCU stalls.  Emulate them in the
++ * hypervisor and resume the guest instead.
++ *
++ * Advance the PC here because fixup_guest_exit() resumes the guest
++ * without processing the pending PC increment from kvm_incr_pc().
++ */
++static bool kvm_pvm_try_fast_sysreg(struct kvm_vcpu *vcpu, u32 insn)
++{
++	bool is_read = aarch64_insn_is_mrs(insn);
++	enum vcpu_sysreg reg;
++	u32 sysreg, rt;
++
++	if (!is_read && !aarch64_insn_is_msr_reg(insn))
++		return false;
++
++	/* Decode the accessed system register from the instruction. */
++	sysreg = (u32)aarch64_insn_decode_immediate(AARCH64_INSN_IMM_16,
++						    insn) << 5;
++	rt = aarch64_insn_decode_register(AARCH64_INSN_REGTYPE_RT, insn);
++
++	switch (sysreg) {
++	case SYS_CurrentEL:
++		if (!is_read)
++			return false;
++		vcpu_set_reg(vcpu, rt, CurrentEL_EL1);
++		__kvm_skip_instr(vcpu);
++		return true;
++	case SYS_SP_EL0:
++		/* Backed by gp_regs.sp, which the guest exit path has saved. */
++		if (is_read)
++			vcpu_set_reg(vcpu, rt, *vcpu_sp(vcpu));
++		else
++			*vcpu_sp(vcpu) = vcpu_get_reg(vcpu, rt);
++		__kvm_skip_instr(vcpu);
++		return true;
++	case SYS_TPIDRRO_EL0:
++		/*
++		 * Backed by hardware, since guest userspace reads it directly
++		 * at EL0.  Those reads do not trap, so only a guest kernel
++		 * write lands here; leave any other access to the host path.
++		 */
++		if (is_read)
++			return false;
++		write_sysreg_s(vcpu_get_reg(vcpu, rt), SYS_TPIDRRO_EL0);
++		__kvm_skip_instr(vcpu);
++		return true;
++	case SYS_TPIDR_EL1:
++		reg = TPIDR_EL1;
++		break;
++	case SYS_ELR_EL1:
++		reg = ELR_EL1;
++		break;
++	case SYS_SPSR_EL1:
++		reg = SPSR_EL1;
++		break;
++	case SYS_ESR_EL1:
++		reg = ESR_EL1;
++		break;
++	case SYS_FAR_EL1:
++		reg = FAR_EL1;
++		break;
++	default:
++		return false;
++	}
++
++	/*
++	 * These only ever live in the context, as PVM does not restore the EL1
++	 * state to hardware for the guest.
++	 */
++	if (is_read) {
++		vcpu_set_reg(vcpu, rt, ctxt_sys_reg(&vcpu->arch.ctxt, reg));
++	} else {
++		u64 val = vcpu_get_reg(vcpu, rt);
++
++		if (reg == SPSR_EL1)
++			val = pvm_sanitize_pstate(val);
++		ctxt_sys_reg(&vcpu->arch.ctxt, reg) = val;
++	}
++
++	__kvm_skip_instr(vcpu);
++	return true;
++}
++
+ static inline bool kvm_hyp_handle_unknown(struct kvm_vcpu *vcpu,
+ 					  u64 *exit_code)
  {
-+	kvm_pvm_sysfs_exit();
- 	if (kvm_pvm_is_configured())
- 		static_branch_disable(&kvm_pvm_is_available);
- }
+@@ -1153,6 +1244,10 @@ static inline bool kvm_hyp_handle_unknown(struct kvm_vcpu *vcpu,
+ 	if (kvm_pvm_guest_insn_read(&insn))
+ 		return false;
+ 
++	/* Absorb the hot exception entry and exit system registers. */
++	if (kvm_pvm_try_fast_sysreg(vcpu, insn))
++		return true;
++
+ 	/* Hand the opcode to the host without reading guest memory again. */
+ 	vcpu->arch.trapped_insn = insn;
+ 	vcpu->arch.trapped_insn_valid = true;
