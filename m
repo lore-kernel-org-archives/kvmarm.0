@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.221
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.223
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797996639;
-	b=gFu1Y6lctrA7hG/r1fIcIHWjHryuTne1MTJ+9enVXyBpqGl3IBIOGyxNtdQ0WMx+uSNa
-	 txYh+y+rMgLZzLogX9WXcsu1bSIwJT4rkm02zXAYk1YaIjfCBkaIoFa3fTnc4cZHyYrrK
-	 bSWmALUsQQwz96XFFOnjIQwzlZpIpobBhLSbfKjLOo2G1Z6vDIzqhl+x+lchPP5jD08oG
-	 qzbNJ5Pm7ISVhifTagvD9RyF3sFPJcrzbMol//PL1MJ+ixFcwg8h0oBY4GAVe0P82i50I
-	 c/SGBmE4QQEoUjn+MW8UrgLpWtHZe+9rTiAeaVYu+Yf6QM0vTbdg/5Iyz7LGXzVmJ/g==
+	t=1797996640;
+	b=r6HDuZuIyuTIHGMr/MsGuZHiodrsDF2t9MFfP9lO7Eukrpftvn5/qZWgqmGuRFB7p+F9
+	 VcJ9Np+jbog5flT93DNIaTXk0gdq3zlvT3cJzuQDh7MWRKsKPieB+QVNO7oCfCemkprkQ
+	 yCA3kwL449txwjjkxe5vUS6H62nW7FY1OUNs7MarQjEet3b42eprJDLJhokwaSB1BA5do
+	 bWh/Bfo+tKdW0LUFZG2HfTfndEuwe6BQ2Q6zlIvmO+LQ1/Rl1F6oBwVofltDvF6oeOpep
+	 QJ+EK93t842hqpzUxvgG/WLHCW2AgZ9K5uGXtOgnglCLdY3Z+ZPD2SNFSiTbF8LbtaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797996639;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797996640;
 	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=d8awzEiAHuQk2XlpPltb1v0E2otisgNQuWZsqKa+4g8=;
-	b=1qflBFArnoViOHD4GSJIr/zqIQQpCSwXkxfgSWs4QL+hULfE0NcLDVMR6j2rjLRRGZNr
-	 w8T5USVwxdofnM/2a8D0LZIEOfC6ox9h9DILJgvxoAAIpOa6E/1LQhL1doWBCu3kS+O0A
-	 CHgmb04cI/tTl/EA/OzqexRgzyUJllGBMddxsfgkrhhQK/TS/WIvMhTVoW2HPrPFUpHSz
-	 d2PFWjVXmuRmqo8qC1lvR5VtWJXd03SBmd32rrTzX/AadAtuFeDkwfH8sfGabP6eq88W7
-	 CCCMgekMYzSQ6BA4xXbNzZEvB4nakJZFKkV3zZjBvPRVZZXG7iOUyKBDwS5dry49L/Q==
+	bh=702F9ZHHLLz64ItGlvP9mRnWc+P8Xv6hFbD46HD4k/8=;
+	b=mct2QfTIoimX622zc2W+ea/8vxhPENtpsI6t4wVCBhbVooPOyiQkKwMYyzv/kgDnRWee
+	 0BbqnYE5rqrn46pgQeFnS93DK5HfrbqSliPP4/GkTk8/tk++x2r+cmelF8kjSREpn8g1M
+	 63WTdXgqL8sQY6hO8zjox5mbTz36QlqA/TFoog33EXYIqDhozM6DGx2MZgvIwtCtbCg0b
+	 +iiX0SgmtLbvmSVnSwNVq534gn00EDhDwa12Rm1NxVWtJ5EY51fx5mcFhZv4uCk2tz+Yc
+	 YT6u6mHf0oKJaqMUPylF1rNHq6LiLzk6bWC7mTL3+P5O6xkYUFwvKlowysBXjcY0Uhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=huawei.com;
 	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=D9imeBd0;
-	arc=none smtp.remote-ip=113.46.200.221
-Received: from canpmsgout06.his.huawei.com (canpmsgout06.his.huawei.com [113.46.200.221])
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=XLrtbld2;
+	arc=none smtp.remote-ip=113.46.200.223
+Received: from canpmsgout08.his.huawei.com (canpmsgout08.his.huawei.com [113.46.200.223])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AC37606A338
-	for <kvmarm@lists.linux.dev>; Wed, 23 Dec 2026 03:30:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AC37606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2842D606A33B
+	for <kvmarm@lists.linux.dev>; Wed, 23 Dec 2026 03:30:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2842D606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=D9imeBd0
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=XLrtbld2
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
 	c=relaxed/relaxed; q=dns/txt;
 	h=From;
-	bh=d8awzEiAHuQk2XlpPltb1v0E2otisgNQuWZsqKa+4g8=;
-	b=D9imeBd00HvriKj3lkAyg4afmg5IeclhtEXyRMseS5cvazg4DaXod0sHk/+xuiRoUJq4ldQCF
-	WAnAEMHeUQv/siczjroyLe/RXyx39ZIVYtogyEVfdToIeVuBaP2IVZFJpxiNpSEzOaptf2Y3FrU
-	2D8CYIbAvGuS3xGWV7y41sw=
-Received: from mail.maildlp.com (unknown [172.19.162.197])
-	by canpmsgout06.his.huawei.com (SkyGuard) with ESMTPS id 4jvHXP5jDZzRhXX;
+	bh=702F9ZHHLLz64ItGlvP9mRnWc+P8Xv6hFbD46HD4k/8=;
+	b=XLrtbld212ZW7GtqLTi2yYYw/2YSLl69HT3KwT+64ft0hhrGDbSOS0XF/ZRpsunSrCMcuL5a8
+	heDJPeDPbMaomm2yGj0kpezgPGbu0te7fFQ36VcraCVKNkLQxucLmgPGQzTMx6TrnSmtuuqr45N
+	zpaIBANrnd6/sBUH818/qXo=
+Received: from mail.maildlp.com (unknown [172.19.163.200])
+	by canpmsgout08.his.huawei.com (SkyGuard) with ESMTPS id 4jvHXP6yWTzmVCj;
 	Wed, 23 Dec 2026 11:28:53 +0800 (CST)
 Received: from whupemk300006.china.huawei.com (unknown [7.152.184.9])
-	by mail.maildlp.com (Postfix) with ESMTPS id DB1994057D;
-	Wed, 23 Dec 2026 11:30:30 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTPS id 682A440563;
+	Wed, 23 Dec 2026 11:30:37 +0800 (CST)
 Received: from DESKTOP-6NKE0BC.china.huawei.com (10.174.177.36) by
  whupemk300006.china.huawei.com (7.152.184.9) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Wed, 23 Dec 2026 11:30:28 +0800
+ 15.2.2562.56; Wed, 23 Dec 2026 11:30:35 +0800
 From: Kunkun Jiang <jiangkunkun@huawei.com>
 To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, Fuad
  Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, Steffen Eiden
@@ -62,9 +62,9 @@ CC: <kvmarm@lists.linux.dev>, <linux-arm-kernel@lists.infradead.org>,
 	<liangjiechao@huawei.com>, <huyuyi1@huawei.com>, <lutong14@huawei.com>,
 	<yangqinxiong@huawei.com>, <wanghaibin.wang@huawei.com>,
 	<wangyanan55@huawei.com>, Kunkun Jiang <jiangkunkun@huawei.com>
-Subject: [RFC PATCH 12/86] KVM: arm64: pvm: Context-switch CPACR_EL1
-Date: Wed, 23 Dec 2026 11:28:20 +0800
-Message-ID: <20261223032939.2588-13-jiangkunkun@huawei.com>
+Subject: [RFC PATCH 15/86] KVM: arm64: pvm: Disable host debug events during guest execution
+Date: Wed, 23 Dec 2026 11:28:23 +0800
+Message-ID: <20261223032939.2588-16-jiangkunkun@huawei.com>
 X-Mailer: git-send-email 2.50.1.windows.1
 In-Reply-To: <20261223032939.2588-1-jiangkunkun@huawei.com>
 References: <20261223032939.2588-1-jiangkunkun@huawei.com>
@@ -82,126 +82,88 @@ Content-Type: text/plain
 X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
  whupemk300006.china.huawei.com (7.152.184.9)
 
-With FPEN set to 0b01, FP/SIMD accesses trap at guest EL0 but are
-allowed at guest EL1 (DDI0487M.c D24.2.35). Copying FPEN into
-CPACR_EL1 would trap the guest kernel's accesses too, as it runs at
-physical EL0.
+A host breakpoint can match an instruction in a PVM guest. The
+guest runs at EL0 with the host's breakpoint and watchpoint
+registers still in place.
 
-Derive the physical EL0 permission from the guest's FPEN and mode. Do
-this after __kvm_adjust_pc(), as a pending exception may have taken
-the guest from EL0 to EL1.
+Save MDSCR_EL1 and run the guest with only TDCC set. This clears MDE
+and SS and traps debug communications channel accesses from both guest
+modes (DDI0487M.c D24.3.20). Restore the host value on exit.
 
-Build CPACR_EL1 from the saved host value to preserve the EL1 controls
-and program FPEN in one write. Trap trace register accesses and
-disable EL0 access to SVE and SME as PVM does not switch their state.
-Restore the host value on normal and panic exits.
+Skip the EL2 debug setup and the VHE debug register switch.
 
+Co-developed-by: Xiaodong Xie <xiexiaodong16@huawei.com>
+Signed-off-by: Xiaodong Xie <xiexiaodong16@huawei.com>
 Signed-off-by: Kunkun Jiang <jiangkunkun@huawei.com>
 ---
- arch/arm64/include/asm/kvm_emulate.h |  9 +++++++
- arch/arm64/kvm/hyp/vhe/switch.c      | 37 ++++++++++++++++++++++++++++
- 2 files changed, 46 insertions(+)
+ arch/arm64/kvm/debug.c                     |  3 +++
+ arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h | 13 +++++++++++++
+ arch/arm64/kvm/hyp/vhe/debug-sr.c          |  6 ++++++
+ 3 files changed, 22 insertions(+)
 
-diff --git a/arch/arm64/include/asm/kvm_emulate.h b/arch/arm64/include/asm/kvm_emulate.h
-index 55cde989e3c0..b7fa3172f89c 100644
---- a/arch/arm64/include/asm/kvm_emulate.h
-+++ b/arch/arm64/include/asm/kvm_emulate.h
-@@ -405,6 +405,15 @@ static inline bool vcpu_mode_priv(const struct kvm_vcpu *vcpu)
- 	return mode != PSR_MODE_EL0t;
- }
+diff --git a/arch/arm64/kvm/debug.c b/arch/arm64/kvm/debug.c
+index f4d7b12045e8..367e04a2bc9d 100644
+--- a/arch/arm64/kvm/debug.c
++++ b/arch/arm64/kvm/debug.c
+@@ -79,6 +79,9 @@ void kvm_init_host_debug_data(void)
+ 	unsigned int pmuver = cpuid_feature_extract_unsigned_field(dfr0,
+ 								   ID_AA64DFR0_EL1_PMUVer_SHIFT);
  
-+/* Resolve the guest's FP/SIMD permission for its current virtual EL. */
-+static __always_inline bool pvm_vcpu_fp_enabled(const struct kvm_vcpu *vcpu)
-+{
-+	u64 fpen = ctxt_sys_reg(&vcpu->arch.ctxt, CPACR_EL1) & CPACR_EL1_FPEN;
-+
-+	return fpen == CPACR_EL1_FPEN ||
-+	       (fpen == CPACR_EL1_FPEN_EL1EN && vcpu_mode_priv(vcpu));
-+}
-+
- static __always_inline u64 kvm_vcpu_get_esr(const struct kvm_vcpu *vcpu)
- {
- 	return vcpu->arch.fault.esr_el2;
-diff --git a/arch/arm64/kvm/hyp/vhe/switch.c b/arch/arm64/kvm/hyp/vhe/switch.c
-index 8f1eedaa7989..efde374bd55d 100644
---- a/arch/arm64/kvm/hyp/vhe/switch.c
-+++ b/arch/arm64/kvm/hyp/vhe/switch.c
-@@ -34,6 +34,9 @@ DEFINE_PER_CPU(struct kvm_host_data, kvm_host_data);
- DEFINE_PER_CPU(struct kvm_cpu_context, kvm_hyp_ctxt);
- DEFINE_PER_CPU(unsigned long, kvm_hyp_vector);
- 
-+/* PVM does not switch SVE or SME state. */
-+#define PVM_CPACR_FLAGS		(CPACR_EL1_ZEN_EL0EN | CPACR_EL1_SMEN_EL0EN)
-+
- /*
-  * HCR_EL2 bits that the NV guest can freely change (no RES0/RES1
-  * semantics, irrespective of the configuration), but that cannot be
-@@ -642,6 +645,33 @@ static bool fixup_guest_exit(struct kvm_vcpu *vcpu, u64 *exit_code)
- 	return __fixup_guest_exit(vcpu, exit_code, hyp_exit_handlers);
- }
- 
-+static void __sysreg_save_host_state_pvm(struct kvm_cpu_context *ctxt)
-+{
-+	if (!is_pvm_mode())
-+		return;
-+
-+	ctxt_sys_reg(ctxt, CPACR_EL1) = read_sysreg_el2(SYS_CPACR);
-+}
-+
-+static void __sysreg_restore_host_state_pvm(struct kvm_cpu_context *ctxt)
-+{
-+	if (!is_pvm_mode())
-+		return;
-+
-+	write_sysreg_el2(ctxt_sys_reg(ctxt, CPACR_EL1), SYS_CPACR);
-+}
-+
-+static void __pvm_load_cpacr(struct kvm_vcpu *vcpu, u64 cpacr)
-+{
-+	/* Keep the host's EL1 controls and trap trace register accesses. */
-+	cpacr &= ~(PVM_CPACR_FLAGS | CPACR_EL1_FPEN_EL0EN);
-+	cpacr |= CPACR_EL1_TTA;
-+	if (pvm_vcpu_fp_enabled(vcpu))
-+		cpacr |= CPACR_EL1_FPEN_EL0EN;
-+
-+	write_sysreg(cpacr, cpacr_el1);
-+}
-+
- /* Switch to the guest from EL2 with VHE or from EL1 in PVM mode. */
- static int __kvm_vcpu_run_vhe(struct kvm_vcpu *vcpu)
- {
-@@ -656,6 +686,7 @@ static int __kvm_vcpu_run_vhe(struct kvm_vcpu *vcpu)
- 		fpsimd_lazy_switch_to_guest(vcpu);
- 
- 	sysreg_save_host_state_vhe(host_ctxt);
-+	__sysreg_save_host_state_pvm(host_ctxt);
- 
- 	/*
- 	 * Note that ARM erratum 1165522 requires us to configure both stage 1
-@@ -670,6 +701,10 @@ static int __kvm_vcpu_run_vhe(struct kvm_vcpu *vcpu)
- 	sysreg_restore_guest_state_vhe(guest_ctxt);
- 	__debug_switch_to_guest(vcpu);
- 
-+	/* A pending exception may have changed the virtual mode. */
 +	if (is_pvm_mode())
-+		__pvm_load_cpacr(vcpu, ctxt_sys_reg(host_ctxt, CPACR_EL1));
++		return;
 +
- 	do {
- 		/* Jump in the fire! */
- 		if (is_pvm_mode())
-@@ -684,6 +719,7 @@ static int __kvm_vcpu_run_vhe(struct kvm_vcpu *vcpu)
+ 	if (pmuv3_implemented(pmuver))
+ 		*host_data_ptr(nr_event_counters) = FIELD_GET(ARMV8_PMU_PMCR_N,
+ 							      read_sysreg(pmcr_el0));
+diff --git a/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h b/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
+index a0fa1f475561..14764c2a6320 100644
+--- a/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
++++ b/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
+@@ -56,6 +56,12 @@ static inline u64 ctxt_midr_el1(struct kvm_cpu_context *ctxt)
  
- 	__deactivate_traps(vcpu);
+ static inline void __sysreg_save_common_state(struct kvm_cpu_context *ctxt)
+ {
++	if (is_pvm_mode()) {
++		if (!ctxt_is_guest(ctxt))
++			ctxt_sys_reg(ctxt, MDSCR_EL1) = read_sysreg(mdscr_el1);
++		return;
++	}
++
+ 	*ctxt_mdscr_el1(ctxt)	= read_sysreg(mdscr_el1);
  
-+	__sysreg_restore_host_state_pvm(host_ctxt);
- 	sysreg_restore_host_state_vhe(host_ctxt);
+ 	// POR_EL0 can affect uaccess, so must be saved/restored early.
+@@ -199,6 +205,13 @@ static inline void __sysreg_save_el2_return_state(struct kvm_cpu_context *ctxt)
  
- 	__debug_switch_to_host(vcpu);
-@@ -744,6 +780,7 @@ static void __noreturn __hyp_call_panic(u64 spsr, u64 elr, u64 par)
+ static inline void __sysreg_restore_common_state(struct kvm_cpu_context *ctxt)
+ {
++	if (is_pvm_mode()) {
++		/* Both guest modes run at EL0. Keep DCC accesses trapped. */
++		write_sysreg(ctxt_is_guest(ctxt) ? MDSCR_EL1_TDCC :
++			     ctxt_sys_reg(ctxt, MDSCR_EL1), mdscr_el1);
++		return;
++	}
++
+ 	write_sysreg(*ctxt_mdscr_el1(ctxt),  mdscr_el1);
  
- 	if (vcpu)
- 		__deactivate_traps(vcpu);
-+	__sysreg_restore_host_state_pvm(host_ctxt);
- 	sysreg_restore_host_state_vhe(host_ctxt);
+ 	// POR_EL0 can affect uaccess, so must be saved/restored early.
+diff --git a/arch/arm64/kvm/hyp/vhe/debug-sr.c b/arch/arm64/kvm/hyp/vhe/debug-sr.c
+index 0100339b09e0..c310e9ec8574 100644
+--- a/arch/arm64/kvm/hyp/vhe/debug-sr.c
++++ b/arch/arm64/kvm/hyp/vhe/debug-sr.c
+@@ -12,10 +12,16 @@
  
- 	if (is_pvm_mode())
+ void __debug_switch_to_guest(struct kvm_vcpu *vcpu)
+ {
++	if (is_pvm_mode())
++		return;
++
+ 	__debug_switch_to_guest_common(vcpu);
+ }
+ 
+ void __debug_switch_to_host(struct kvm_vcpu *vcpu)
+ {
++	if (is_pvm_mode())
++		return;
++
+ 	__debug_switch_to_host_common(vcpu);
+ }
