@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798000821;
-	b=UaqfgS4TruuJREgrHB/gilkQ70yr2lwYyWW0HKOZDPysiq19zpkyWQCcw+HnrOVt9e2S
-	 oYSH73kRCrhd563aBMIUZrOFdBoY+iYwCVliwkQPbw8yTo3dgXHpgtdGuBU07weQxy3sJ
-	 NTiSRghZVjv1P/Fl5gedYj7F8if08COz1GlUnr5rH/WxRAI+73fUV8hjdbqbzaefJDEaN
-	 MMxviIZUXP+g4PcCHNE4i8NchEFg46QUTgWvHK/Q8KNwE6m1un5wQHjJyoq4eDvVGIdX6
-	 YVxJH5+qGE2rexlrye9fXINWPGXtmycMQUpOL96Vb1dDiMSBQ0x8YGxJ1Yg4I6GTKVQ==
+	t=1798000923;
+	b=xI8ZN3AV51z1JNHd/Fy0Iv2i9JL7a+26FHBxjj1yeIRPHFAM7kCckpLuAO9B8Cn+HPAA
+	 82wSuOvpzGxLhYoHBVySl1ICeby1+u2xTE1nC+OAOz9Re7zlhFHGanIpm5V2xfLz9hexV
+	 Kw+jfZ0oCTMr6MMhmA1YmmMunKzQqv+HKpFXK+oLU4Ta6L7Jm5ugUX6eaz765pgrsZXY0
+	 nHvqz1YAbrjXoTIggYPoxtWOJM61/YVnP8A48bTg2Ow9vtgbjgCmzKw5sy8fHMtAqMgGx
+	 R/rbRw4T9d7OHUaWtSNpSyhfg3mRnYrY80C59yA2aVUl6lKx40Ky3StT3EQyJtY5Ufg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798000821;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798000923;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Pl0Xd/3mMYYMVrXVEE8ILLQd7FNLZ8Mgtb2Mmh7itWM=;
-	b=EsHXh7i1Ai09037B4PiA3Iagw8zeWFpINSfJ3X5vxNM23xW6Rl4PxCI21z2EJL0HxbtM
-	 yYNpQGqvR7zJk+VF/exoFZSKUbXtvfhwtDfWp7iW2LLoPqYLeli+iAq8ZCo1CnNCkVvcM
-	 yVyz/8ytWvrbfpS3YLZegqutXJXDWsvyEX7sax9X70tq3/2ET9CUoRFeJL1q5FnSoPSw4
-	 y1oLDLc1dzfzoR75Calr5Jtz+jlondcmOR+pxEw3KgcIUPs0l25nM1FmJ1IJXVmOKrCrN
-	 BIvmfHBUYu6JyLAJrz1Lt0wP0s3Uk7gcUaVLIB0jACZLEM3oe9UWB1QOgZmIIWCVPLA==
+	bh=Mdj6HIoi/zVy8ACfxQxd3DAZCZaJauEu21XKjYZ6amU=;
+	b=kWLkP8ykIDza6/Inb1e/eMyDpjqYY6YdLg4cOmV666COT46fUEsf7mGl1mte9bvs7p4U
+	 mf9b4OHtZhL3hb5p4jReoXeRIwy9pPNZBzr2rnHCS0rDSthjcwex4cFBJevGQfPrrKAk3
+	 5hRNVmcZPi74WCRscNqjxAQnesydT+lphOpW4652yT1Te1gwAv9uWB6NObBLW6X8b/bix
+	 QNznNph8Ahm6Pa2RL5odG/ORzPKMLQhQhZfdjLuL8UnzG7FNv1m3QYlKfXnyRHaSB7lLw
+	 7q6396htpALFQa2V5dXqPTU6IVziGP3xXBuydfYrsHKYApAGxPOkdv9FZwr746gM6Iw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=glXMeIzY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rksk05Kl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0A05606A31A;
-	Wed, 23 Dec 2026 04:40:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33094606A31A;
+	Wed, 23 Dec 2026 04:42:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=glXMeIzY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C0171F000D9;
-	Wed, 23 Dec 2026 04:40:21 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rksk05Kl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C4A231F000D9;
+	Wed, 23 Dec 2026 04:42:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798000821;
-	bh=Pl0Xd/3mMYYMVrXVEE8ILLQd7FNLZ8Mgtb2Mmh7itWM=;
+	s=k20260515; t=1798000923;
+	bh=Mdj6HIoi/zVy8ACfxQxd3DAZCZaJauEu21XKjYZ6amU=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=glXMeIzYEpFXUngOBZEu9vPUvfATtbtAoxIcYMKLTbEYym1uYMlomnja+2s/bERs+
-	 MiYoVLzxOxwXTdPizYn9P7i429ffkmjD900xf7P3S7tyzTuIN4W3WcO5ft0A+Ti4e1
-	 KAtIgGOSjx8esHPN7KuduLfS4Dzptz0KkrXCKzYr6WvYDK8RLjzRNrL72TCNzNADJu
-	 ZBk67xmWdlo2pChwKPINBwCGpMgqyBPcPbeW0P65qNAJydq0iZUgpL5gmKDCJXLsTd
-	 bioaTIUBHf4HvXlN3OUK+M07S03opvvg2DPH2uCZpnpt7hfngsv827aZMRNwTcd5iH
-	 97ZcdnWNTmAvA==
-Message-ID: <sashiko-outbox-285515@kernel.org>
+	b=Rksk05KlrQEc200AECIF1pajUkj8wfNKKPNjRRwF5RnlU4h0MvpRdkmV48Hn6QZeu
+	 Qb2j5y6i5442WNwZXGeutxcT9zOLVErePK3nN0MPIxs+rtm/VCIAuHQ/0vDOUL71ot
+	 23hBrEMuRqZD0b0Zrw9pALp4L8X8ivK9BDA6KG8sv9O3jOCmdhDPANSf/NHizGjz6c
+	 5g2KyditEoD3Kc4aXqetH4zIaIyNn+y4LRkmdARycTEVjjS9eiLzse/TLR8Ifl8toY
+	 qXioiQiGIOLSNHiPvXmktZ2k73yOcnr0ePmrb4+ntKXq/v721RfnNP5rbr1HjNsLke
+	 ERHKDIDy9/Jzg==
+Message-ID: <sashiko-outbox-285517@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 62/86] KVM: arm64: pvm: Recover missing MMIO abort
- syndrome information
+Subject: Re: [RFC PATCH 57/86] KVM: arm64: pvm: Synchronize guest caches
+ across shadow contexts
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Kunkun Jiang" <jiangkunkun@huawei.com>
 Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, "Oliver Upton" <oupton@kernel.org>, "Marc
  Zyngier" <maz@kernel.org>
-In-Reply-To: <20261223032939.2588-63-jiangkunkun@huawei.com>
+In-Reply-To: <20261223032939.2588-58-jiangkunkun@huawei.com>
 References: <20261223032939.2588-1-jiangkunkun@huawei.com>
- <20261223032939.2588-63-jiangkunkun@huawei.com>
+ <20261223032939.2588-58-jiangkunkun@huawei.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvmarm@lists.linux.dev
@@ -62,207 +62,243 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 04:40:20 +0000
+Date: Wed, 23 Dec 2026 04:42:02 +0000
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 7 potential
 issues to consider:
-- [High] KVM: arm64: pvm: missing page-crossing checks in
-  kvm_pvm_handle_mmio()
-- [Medium] KVM: arm64: pvm: incomplete MMIO instruction decoding in
-  kvm_pvm_handle_mmio()
-- [Medium] KVM: arm64: pvm: TOCTOU in kvm_pvm_handle_mmio() overwrites
-  ESR_ELx_WNR
-- [Medium] KVM: arm64: pvm: PC walk fault during BBM/AF clear breaks
-  MMIO recovery
-- [Low] KVM: arm64: pvm: question on preserving ISV for PVM_FSC_ALIGN
-  injection
+- [High] KVM: arm64: pvm allows cacheable PFNMAP, causing unmapped VA
+  CMO fault
+- [High] KVM: arm64: per-leaf broadcast TLBIs during PVM shadow unmap
+  under mmu_lock
+- [Medium] KVM: arm64: stage2_map_walker_try_leaf() skips dcache clean
+  for evicted leaf
+- [Medium] KVM: arm64: PVM teardown destroys shadow leaves without
+  pvm_clean_dcache()
+- [Medium] KVM: arm64: redundant dcache_clean_pou() on PVM executable
+  leaf faults
+- [Medium] KVM: arm64: pvm: invalidate_icache_guest_page() skips dsb
+  ishst under IDC
+- [Medium] KVM: arm64: pvm: unwired stage2_flush_vm() leaves shadow
+  caches unsynced
 --
 
-commit a6dab4c2afaa775c625e870e2b4fa53a8b36553b
+commit a27755d1cda13f5d9162136de2a6ab11e0878606
 Author: Kunkun Jiang <jiangkunkun@huawei.com>
 
-KVM: arm64: pvm: Recover missing MMIO abort syndrome information
+KVM: arm64: pvm: Synchronize guest caches across shadow contexts
 
-This commit adds kvm_pvm_handle_mmio() to decode single integer loads and
-stores when a PVM Data Abort lacks a valid syndrome, inject alignment
-faults for unaligned Device accesses, and synthesize ISS fields before
-calling io_mem_abort().
+This commit adds data and instruction cache maintenance for PVM shadow
+mappings on leaf install, unmap, and VM-wide flush paths, and disables
+S2FWB-dependent shortcuts in PVM mode.
 
-> diff --git a/arch/arm64/kvm/pvm/exception.c b/arch/arm64/kvm/pvm/exceptio=
-n.c
-> index 384838be76b55..d2e1a5d336cd2 100644
-> --- a/arch/arm64/kvm/pvm/exception.c
-> +++ b/arch/arm64/kvm/pvm/exception.c
-> @@ -77,6 +77,70 @@ int kvm_pvm_emulate_sysreg(struct kvm_vcpu *vcpu, u32 =
-insn)
->  	return kvm_handle_sys_reg(vcpu);
->  }
+> diff --git a/arch/arm64/kvm/hyp/pgtable.c b/arch/arm64/kvm/hyp/pgtable.c
+> index 87671a34ebca2..45f4d8325cc36 100644
+> --- a/arch/arm64/kvm/hyp/pgtable.c
+> +++ b/arch/arm64/kvm/hyp/pgtable.c
+
+[ ... ]
+
+> @@ -944,6 +945,10 @@ static void stage2_make_pte(const struct kvm_pgtable=
+_visit_ctx *ctx, kvm_pte_t n
 > =20
-> +static void pvm_set_mmio_iss(struct kvm_vcpu *vcpu, u32 insn, bool write)
-> +{
-> +	u32 size =3D insn >> 30;
-> +	u64 iss;
+>  static bool stage2_unmap_defer_tlb_flush(struct kvm_pgtable *pgt)
+>  {
+> +	/* PVM must complete TLBI before cleaning the backing memory. */
+> +	if (is_pvm_mode())
+> +		return false;
 > +
-> +	iss =3D ESR_ELx_ISV | (size << ESR_ELx_SAS_SHIFT) |
-> +	      ((insn & 0x1f) << ESR_ELx_SRT_SHIFT);
-> +	if (write)
-> +		iss |=3D ESR_ELx_WNR;
-> +	if (size =3D=3D AARCH64_INSN_SIZE_64)
-> +		iss |=3D ESR_ELx_SF;
-> +	vcpu->arch.fault.esr_el2 &=3D ~(ESR_ELx_ISV | ESR_ELx_WNR |
-> +				       ESR_ELx_SAS | ESR_ELx_SSE |
-> +				       ESR_ELx_SRT_MASK | ESR_ELx_SF | ESR_ELx_AR);
-> +	vcpu->arch.fault.esr_el2 |=3D iss;
-> +}
-
-[Severity: Medium]
-Can overwriting ESR_ELx_WNR from the re-fetched guest opcode let an SMP
-guest bypass Stage-1 read-only permissions on MMIO?
-
-pvm_handle_guest_abort() checks Stage-1 read/write permissions in
-kvm_pvm_s1_access_denied() and routes KVM_MEM_READONLY write faults using
-the hardware ESR_ELx_WNR bit.  Another vCPU can modify the instruction at
-PC before kvm_pvm_read_guest_insn() reads it:
-
-CPU0                              CPU1
-LDR from RO MMIO page (WNR=3D0)
-pvm_handle_guest_abort()
-  kvm_pvm_s1_access_denied() -> ok
-                                  overwrites insn at PC with STR
-  kvm_pvm_handle_mmio()
-    kvm_pvm_read_guest_insn()
-    pvm_set_mmio_iss()            <-- sets ESR_ELx_WNR
-    io_mem_abort()                <-- MMIO write bypasses S1 RO
-
-The inverse race can turn a write fault on a KVM_MEM_READONLY memslot into
-an MMIO read.  Should kvm_pvm_handle_mmio() verify that write matches
-kvm_vcpu_dabt_iswrite(vcpu) (and retry at the same PC on mismatch) rather
-than overwriting ESR_ELx_WNR?
-
-> +
-> +int kvm_pvm_handle_mmio(struct kvm_vcpu *vcpu, phys_addr_t ipa,
-> +			const struct kvm_s1_trans *s1)
-> +{
-> +	unsigned int len;
-> +	bool recover =3D false, write =3D false;
-> +	u32 insn =3D 0;
-> +	int ret;
-> +
-> +	if (kvm_vcpu_dabt_isvalid(vcpu)) {
-> +		len =3D kvm_vcpu_dabt_get_as(vcpu);
-> +	} else {
-
-[Severity: Low]
-This rests on an ARM architecture detail that could not be confirmed from
-the kernel source: can hardware set ESR_EL1.ISV on a stage-1 Data Abort
-taken from EL0, and if so, does the architecture require ESR_EL1.ISV and
-ISS[23:14] to be zero when reporting an Alignment fault (DFSC =3D 0x21)?
-
-If the answer is yes, taking the kvm_vcpu_dabt_isvalid(vcpu) branch and
-then injecting PVM_FSC_ALIGN via kvm_pvm_inject_s1_fault() ->
-pvm_s1_fault_esr() only masks ESR_ELx_EC_MASK | ESR_ELx_FSC, leaving
-ESR_ELx_ISV and ISS[23:14] set in guest ESR_EL1.
-
-> +		ret =3D kvm_pvm_read_guest_insn(vcpu, &insn);
-> +		if (ret =3D=3D -EAGAIN)
-> +			return 1;
-> +		if (ret)
-> +			goto out;
-
-[Severity: Medium]
-Can a concurrent PTE_AF clear or break-before-make on the PC page cause
-this to fail KVM_RUN with -ENOSYS?
-
-kvm_pvm_read_guest_insn() walks the guest Stage-1 tables via
-kvm_pvm_walk_shadow_s1() and collapses any walk fault (ret =3D=3D 1) into
--EFAULT.  In arm64 Linux, ptep_test_and_clear_young() clears PTE_AF
-without a TLBI, and break-before-make transiently clears PTE_VALID before
-TLBI completes:
-
-CPU0                              CPU1
-LDR from MMIO page (ISV=3D0)
-                                  ptep_test_and_clear_young(pc_pte)
-                                    clears PTE_AF (no TLBI)
-kvm_pvm_handle_mmio()
-  kvm_pvm_read_guest_insn()
-    pvm_s1_walk(pc) -> 1
-  returns -EFAULT -> goto out
-  io_mem_abort() (ISV=3D0)          <-- returns -ENOSYS
-
-Because kvm_pvm_handle_mmio() only retries on -EAGAIN, it falls through to
-io_mem_abort() with ISV clear, returning -ENOSYS (terminating the guest)
-or a spurious KVM_EXIT_ARM_NISV.
-
-> +
-> +		write =3D aarch64_insn_is_str_imm(insn) ||
-> +			aarch64_insn_is_str_reg(insn);
-> +		if (write || aarch64_insn_is_ldr_imm(insn) ||
-> +		    aarch64_insn_is_ldr_reg(insn)) {
-> +			len =3D 1U << (insn >> 30);
-> +			recover =3D true;
-> +		} else if (aarch64_insn_is_load_pair(insn) ||
-> +			   aarch64_insn_is_store_pair(insn)) {
-> +			/* Check each element, but leave the pair to NISV. */
-> +			len =3D (insn & BIT(31)) ? 8 : 4;
-> +		} else {
-> +			goto out;
-> +		}
-> +	}
-
-[Severity: Medium]
-Will standard arm64 Linux guest MMIO accessors hit the else branch here
-and fail with -ENOSYS or bypass Device alignment checks?
-
-__raw_writeb/w/l/q in arch/arm64/include/asm/io.h use the "Qo" constraint,
-allowing the compiler to emit unscaled signed-immediate STUR for negative
-or unaligned small constant offsets, and __raw_readb/w/l/q patch loads to
-LDAR when ARM64_WORKAROUND_DEVICE_LOAD_ACQUIRE is active.
-
-Other valid encodings such as LDUR, STLR, signed loads (LDRSB/LDRSH/LDRSW),
-W-register offsets, pre/post-indexed single accesses, LDPSW, and LDNP/STNP
-also jump to out:, skipping both syndrome recovery and PVM_FSC_ALIGN
-injection on unaligned Device accesses.
-
-> +
-> +	/*
-> +	 * A missing shadow mapping can hide a Device alignment fault.
-> +	 * With stage 1 disabled, data accesses default to Device memory.
-> +	 */
-> +	if (!IS_ALIGNED(ipa, len) &&
-> +	    (!s1 || pvm_s1_attr_type(ctxt_sys_reg(&vcpu->arch.ctxt, MAIR_EL1),
-> +				     s1->desc) =3D=3D PVM_S1_ATTR_DEVICE))
-> +		return kvm_pvm_inject_s1_fault(vcpu, PVM_FSC_ALIGN);
-> +
-> +	if (recover)
-> +		pvm_set_mmio_iss(vcpu, insn, write);
-> +out:
-> +	return io_mem_abort(vcpu, ipa);
-> +}
+>  	/*
+>  	 * If FEAT_TLBIRANGE is implemented, defer the individual
+>  	 * TLB invalidations until the entire walk is finished, and
 
 [Severity: High]
-Can a page-crossing unaligned access bypass Stage-1 translation, IPA bounds
-checks, or Device alignment fault injection here?
+Can returning false here cause host-wide TLB shootdown storms and soft
+lockups under write_lock(&kvm->mmu_lock)?
 
-pvm_handle_guest_abort() only translates and bounds-checks the single
-faulting VA/IPA from FAR_EL1.  For a Normal-mapped MMIO page (or read-only
-memslot), an unaligned LDR/STR near the end of a page (for example offset
-0xffc with len 8) skips the Device alignment check and synthesizes a full
-len-byte io_mem_abort() spanning into ipa + PAGE_SIZE without checking
-guest Stage-1 translation or permissions for va + PAGE_SIZE, and can spill
-past kvm_phys_size() or PVM_SHADOW_S1_KERNEL_BASE on the last valid page.
+Because PVM maps exclusively at 4 KiB granularity, disabling deferred
+TLB invalidation makes stage2_unmap_put_pte() call
+__kvm_tlb_flush_vmid_ipa() on every unmapped leaf, which emits a
+synchronous broadcast tlbi vmalle1is flushing all host and guest EL1&0
+TLBs on every CPU.
 
-Similarly, if an unaligned LDR/STR or LDP/STP straddles a mapped Normal
-RAM page into an unmapped MMIO page (even Device-mapped or with MMU off),
-the fault lands on the second page with page-aligned FAR_EL1 and ipa.
-IS_ALIGNED(ipa, len) is then true, bypassing PVM_FSC_ALIGN injection, and
-for single LDR/STR pvm_set_mmio_iss() issues a full len-byte MMIO access
-at the second page's base address instead of the instruction's effective
-VA.
+stage2_apply_range() yields only at 1 GiB boundaries (and never when
+may_block is false), so a single chunk can execute up to 262,144
+synchronous broadcast TLBIs atomically under mmu_lock, triggerable from
+unprivileged userspace via KVM_ARM_VCPU_INIT -> stage2_unmap_vm().
+In pvm_unmap_mmu() for kernel shadows, kern_pgd is already detached and
+flushed via __kvm_tlb_flush_vmid() beforehand, yet every leaf still
+emits a redundant broadcast TLBI.
 
-Should this check offset_in_page(ipa) + len <=3D PAGE_SIZE and verify that
-the instruction's effective starting VA matches FAR_EL1 before injecting
-or recovering MMIO?
+Batching PTE clears before a single context TLBI and then running
+pvm_clean_dcache() would keep the TLBI-before-CMO ordering without
+per-leaf broadcast TLBIs.
+
+[ ... ]
+
+> @@ -1069,8 +1087,10 @@ static int stage2_map_walker_try_leaf(const struct=
+ kvm_pgtable_visit_ctx *ctx,
+>  		return -EAGAIN;
+> =20
+>  	/* Perform CMOs before installation of the guest stage-2 PTE */
+> -	if (!kvm_pgtable_walk_skip_cmo(ctx) && mm_ops->dcache_clean_inval_poc &&
+> -	    stage2_pte_cacheable(pgt, new))
+> +	if (is_pvm_mode())
+> +		pvm_clean_dcache(new, mm_ops, granule);
+> +	else if (!kvm_pgtable_walk_skip_cmo(ctx) && mm_ops->dcache_clean_inval_=
+poc &&
+> +		 stage2_pte_cacheable(pgt, new))
+>  		mm_ops->dcache_clean_inval_poc(kvm_pte_follow(new, mm_ops),
+>  					       granule);
+
+[Severity: Medium]
+Does replacing an existing valid leaf here skip cleaning the evicted RAM
+page in ctx->old?
+
+If two vCPUs sharing a shadow context race in pvm_vm_mem_abort() across
+a guest stage-1 remap from RAM page A to page B, stage2_try_break_pte()
+evicts ctx->old and completes TLBI, but only new is passed to
+pvm_clean_dcache().  Page A is then removed without PoC clean and
+invalidate, leaving dirty or stale cache lines visible to conflicting
+cacheability aliases in the guest.
+
+Calling pvm_clean_dcache(ctx->old, mm_ops, granule) when
+kvm_pte_valid(ctx->old) and kvm_pte_to_phys(ctx->old) !=3D phys would
+preserve the unmap coherency invariant.
+
+[ ... ]
+
+> @@ -1259,9 +1279,14 @@ static int stage2_unmap_walker(const struct kvm_pg=
+table_visit_ctx *ctx,
+>  	 */
+>  	stage2_unmap_put_pte(ctx, mmu, mm_ops);
+> =20
+> -	if (need_flush && mm_ops->dcache_clean_inval_poc)
+> +	if (is_pvm_mode()) {
+> +		if (!childp)
+> +			pvm_clean_dcache(ctx->old, mm_ops,
+> +					 kvm_granule_size(ctx->level));
+> +	} else if (need_flush && mm_ops->dcache_clean_inval_poc) {
+>  		mm_ops->dcache_clean_inval_poc(kvm_pte_follow(ctx->old, mm_ops),
+>  					       kvm_granule_size(ctx->level));
+> +	}
+> =20
+>  	if (childp)
+>  		mm_ops->put_page(childp);
+
+[Severity: Medium]
+Are live PVM shadow leaves cleaned during VM teardown?
+
+kvm_destroy_vm() calls mmu_notifier_unregister() ->
+kvm_arch_flush_shadow_all() -> kvm_uninit_stage2_mmu(), which destroys
+kvm->arch.mmu via stage2_free_leaf() and clears kvm->arch.mmu.pgt
+without calling pvm_clean_dcache().  kvm_pvm_destroy_mmu() then frees
+suser_mmus[] and skern_mmus[] directly through kvm_free_stage2_pgd() ->
+stage2_free_leaf().
+
+If the guest wrote to backing RAM through Normal Non-Cacheable or Device
+shadow mappings, stale host D-cache lines can persist over guest writes
+after VM closure, corrupting shared or file-backed memory.  Unmapping
+all PVM shadow tables in kvm_arch_flush_shadow_all() before
+kvm_uninit_stage2_mmu() clears kvm->arch.mmu.pgt would ensure live
+leaves are cleaned.
+
+[ ... ]
+
+> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
+> index f27db40edf508..7b4eddd579e8b 100644
+> --- a/arch/arm64/kvm/mmu.c
+> +++ b/arch/arm64/kvm/mmu.c
+> @@ -318,6 +318,8 @@ static void clean_dcache_guest_page(void *va, size_t =
+size)
+> =20
+>  static void invalidate_icache_guest_page(void *va, size_t size)
+>  {
+> +	if (is_pvm_mode() && !cpus_have_final_cap(ARM64_HAS_CACHE_IDC))
+> +		dcache_clean_pou((unsigned long)va, (unsigned long)va + size);
+>  	__invalidate_icache_guest_page(va, size);
+>  }
+
+[Severity: High]
+Can dcache_clean_pou() fault on an unmapped kernel VA for a cacheable
+VM_PFNMAP or VM_MIXEDMAP memslot in PVM mode?
+
+kvm_supports_cacheable_pfnmap() still returns true in PVM mode on hosts
+with ARM64_HAS_STAGE2_FWB and ARM64_HAS_CACHE_DIC, so KVM advertises
+KVM_CAP_ARM_CACHEABLE_PFNMAP_SUPPORTED and lets non-linear-mapped
+cacheable PFNs into PVM shadow tables.  On a host that also lacks
+ARM64_HAS_CACHE_IDC, kvm_s2_fault_compute_prot() marks the leaf
+executable and stage2_map_walker_try_leaf() passes __va(phys) to
+invalidate_icache_guest_page(), where dcache_clean_pou() faults with a
+host kernel data abort.
+
+Even when ARM64_HAS_CACHE_IDC is present, pvm_clean_dcache() returns
+early on !pfn_is_map_memory(), leaving those cacheable PFNMAP leaves
+without D-cache maintenance despite S2FWB not applying.  Returning false
+from kvm_supports_cacheable_pfnmap() when is_pvm_mode() is true would
+fix both the crash and the UAPI contract.
+
+[Severity: Medium]
+Does checking !cpus_have_final_cap(ARM64_HAS_CACHE_IDC) omit the
+dsb ishst barrier needed on IDC=3D1 hosts?
+
+In arch/arm64/mm/cache.S, dcache_clean_pou() already handles
+ARM64_HAS_CACHE_IDC by replacing the dc cvau loop with dsb ishst so
+prior stores reach the Point of Unification before I-cache maintenance
+or instruction fetch.  On an execute-permission relaxation fault in
+stage2_attr_walker(), pvm_clean_dcache() does not run, so skipping
+dcache_clean_pou() on IDC=3D1 hosts leaves out that barrier and can allow
+a guest to execute stale instructions written through an alias.
+
+Calling dcache_clean_pou() unconditionally when is_pvm_mode() is true
+keeps the dsb ishst on IDC=3D1 hosts without running dc cvau.
+
+[Severity: Medium]
+Is dcache_clean_pou() redundant here when called from
+stage2_map_walker_try_leaf()?
+
+On hosts without ARM64_HAS_CACHE_IDC, every initial executable 4 KiB
+shadow leaf fault in stage2_map_walker_try_leaf() runs
+pvm_clean_dcache() (dcache_clean_inval_poc) and then immediately calls
+invalidate_icache_guest_page(), sweeping the same page again with
+dcache_clean_pou().  Since cleaning to PoC already covers PoU, the PoU
+clean is only needed on the execute-permission relaxation path in
+stage2_attr_walker() where pvm_clean_dcache() does not run.
+
+[ ... ]
+
+> @@ -441,9 +443,13 @@ static void stage2_flush_vm(struct kvm *kvm)
+>  	idx =3D srcu_read_lock(&kvm->srcu);
+>  	write_lock(&kvm->mmu_lock);
+> =20
+> -	slots =3D kvm_memslots(kvm);
+> -	kvm_for_each_memslot(memslot, bkt, slots)
+> -		stage2_flush_memslot(kvm, memslot);
+> +	if (is_pvm_mode()) {
+> +		kvm_pvm_unmap_all(kvm, true);
+> +	} else {
+> +		slots =3D kvm_memslots(kvm);
+> +		kvm_for_each_memslot(memslot, bkt, slots)
+> +			stage2_flush_memslot(kvm, memslot);
+> +	}
+> =20
+>  	kvm_nested_s2_flush(kvm);
+
+[Severity: Medium]
+Is stage2_flush_vm() reachable at all in PVM mode?
+
+Its only two callers are kvm_set_way_flush() (skipped in access_dcsw()
+when is_pvm_mode()) and kvm_toggle_cache() (called only from
+access_vm_reg(), which is bypassed because SYS_SCTLR_EL1 uses
+pvm_access_sctlr()).  This also makes the new PVM branches in
+stage2_flush_walker() and kvm_pgtable_stage2_flush() dead code.
+
+Because pvm_access_sctlr() does not flush or unmap shadow contexts on
+SCTLR_EL1.M/C transitions, a guest that disables the MMU, writes through
+an existing MT_NORMAL identity leaf, and re-enables the MMU reuses its
+pooled MT_NORMAL_NC shadow context in kvm_pvm_vcpu_select_mmu() without
+running pvm_clean_dcache(), allowing non-cacheable loads to miss dirty
+cache lines.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223032939.2588=
--1-jiangkunkun@huawei.com?part=3D62
+-1-jiangkunkun@huawei.com?part=3D57
