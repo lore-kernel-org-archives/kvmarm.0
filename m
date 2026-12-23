@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798000541;
-	b=VoreD3nPLH2ZT0zZF0buOHNwVueotvipmn0dBBCTa6M+kYqJ8uMtsxUI+LKh6zVdXDaH
-	 Tl2iJD+Go3BnxvtMzmKvm8CcL6KJIXDMQYuvXxTzorsk8pgEvBzKDjI8cLDiu4ee56E6R
-	 1VkkWQ57FQM/BrS3PIT5xojDyBte7ovB0JEwI85PiZR4YTdNIWH/hWlhIFE1xPIYeis6P
-	 n4oOTyhIubks67O9TbRr6fMpsgFwWXn9GvW5WKDEwOQSo4RVEEtouQXaCdZQ4eAMXlk/l
-	 4ChJUZYXUfe9T3Q1eXDQEQfm1T6IsO0TVQsKWK12Xsyz1k1Q0I66+yekuXdMxpRvI6Q==
+	t=1798000628;
+	b=WhQ2MSmOcQI5fFWOSGnlmxpugeP4KkW7Bv8GDsjvEDrO99VmyDP5Tkv7cVJ9UUiz0lw6
+	 Zfcs6MUFZ1k0U95OteKE2n3c5IOhjs2XLxgKtSvZRp4DmAHDMBXqcJ+QS7XMrQJ9Wh23c
+	 kfrCE3GW4EhCsY2iP7kG0e8UH1NzGJ4OWDtJZNUjgWgx9CGwAjJI5pjOgpGVQf12pgA4D
+	 VIJQ+5wB5mwKDIfbov9J2JQ6RGzu+AYAElNOvCEFyDcYuSTh+Xk0JVTHoMQYwAjGAmEwa
+	 PAqPCjqQpXpbOkh3sF2dx5yv8Rdaf5sTsnBSUQO/Rov5uCMVp/QQiBtSzpOpyGYAUnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798000541;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798000628;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=pGoCNPGjizw4vX1aE6HSBpBYE2jYq0qo8UINGxeygIU=;
-	b=ta+6o0AjD+412XN36e0tGsqLTvo9MKAT8cM69jqP2AK1PbKbOma0Kv72x1EkL4PsMRGI
-	 YYnLLXyZ9JTRlH8aWGs5XJoeWtQeoRutSVFuaD28HqXIRdsdTzopVRDYSiXOhH6WG4j9b
-	 ULBpSw4srFBhUkWnGXCiZ92wvrGQOAcyMdmk0kNu86tyCpMlUn0KKKzKA0Cnw11j778SZ
-	 I/5NkR/N4Fm8tG6Z8ol22nHE4Vy7hwQa1ggR+K0XRcdA832tu6Fv5qqzlrtZfSrbs2D1w
-	 MsCxwYvK8bAAfLSe7SKciOTObYMwRTwHiFMUd4I4ipSHeAGYfoVHoAgp56+M904vlFw==
+	bh=lXJ41XWAQaLWKdiSX+jnro1Jh5kysQapxmU/5hkm5FQ=;
+	b=rDXnl8KRFI1KFGm29KfNO1LnV86K045NQd4e261FuG+mHP/yU9gF5NP/FOndrD0Nw+BX
+	 +b8v5/bdSZkjH9gTDoUqTYm/GpillVB6CkipyZQBBxmKWtzWAlJPtVUlZUv1ZB9CnSWjO
+	 aMqEaWvlUg47DFEBFNew/JGsBZBe07UA6zJj12E02c+4MgTjJ2lfDC43p01E2oQYss7RF
+	 BAl0vjNZUgUPQLJfKWRBbJ8vaRv6MPEsaW1kUM4zYi9SPNPk2oyTivIEZud8cogvpCEPo
+	 ncWuWmnE/DcJho3QP7dx3h4aLie4R9pnD4A7FhY9Fmb3mFNfvmRRqHxyaCffvA57Cag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nadUnodc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VXFxaEB5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42A21606A333;
-	Wed, 23 Dec 2026 04:35:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AD7F606A31A;
+	Wed, 23 Dec 2026 04:37:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nadUnodc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0D5D1F000DB;
-	Wed, 23 Dec 2026 04:35:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VXFxaEB5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 608AD1F000D9;
+	Wed, 23 Dec 2026 04:37:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798000540;
-	bh=pGoCNPGjizw4vX1aE6HSBpBYE2jYq0qo8UINGxeygIU=;
+	s=k20260515; t=1798000627;
+	bh=lXJ41XWAQaLWKdiSX+jnro1Jh5kysQapxmU/5hkm5FQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=nadUnodcSojFp6DFzOTa8V/0U8AU0XcMeoaHiawYY/+D+ba2LBdx0iUBO9Z9K6FLW
-	 2s7wZ83+KrPQhuez6aRueR1iSmM/brga4YB88VPROvDBcsHiDncrX3RVYDgjSYtVzO
-	 rVu3mJIs7Ls/Obq4ZqyIF/3rocdOwDO7ldQapYWFFClxWnR+vcjgkf6+rL6QmqgRnL
-	 H+yzrvb6ToQ/+bl0aJMEdoPwDygif05D0QlS4lMUaI8FIWjkfc3n4zYfZiBqx+lKWW
-	 OyfSTZk3dXdhdLpHdmFBcIuNBE7/8cVb5/TVi7nTcNvCW0rOLOdBYYN07y0laEv93b
-	 POBY2Xlu/zSOw==
-Message-ID: <sashiko-outbox-285502@kernel.org>
+	b=VXFxaEB52l0SQB027p7ITCNtNSDZKloF3MavdMNs8lDzmE+wHxV8SBlZagKTyJlKL
+	 GKykC62Q+Dy9GHioADOgHOufkS6jy/8AgiDsIMR4ToAx//GqzeKZ+UaJWOhx4S/CR4
+	 RtfjIzITK9GFjGPsuHYXahT6bc7u1R6g5bVtTpbzsMImnY7mlqMco7VFvEdstjPvbH
+	 UzUlZxu8ESuBBDI5stJyVtpQnYDtfKHC8nmOdnTjaqEW24MHcp+A50d5cGJ/X9vc4R
+	 V6pX1xBhtgU0NaosH6x35LKVc6AdGzmCrJcvKWtkgCXPx41XDGcZZPtaxl0rLtJ4uZ
+	 dtdTgj4n8iamQ==
+Message-ID: <sashiko-outbox-285505@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 54/86] KVM: arm64: pvm: Invalidate shadow aliases on
- host mapping changes
+Subject: Re: [RFC PATCH 55/86] KVM: arm64: pvm: Write-protect shadow
+ mappings after a dirty-log batch
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Kunkun Jiang" <jiangkunkun@huawei.com>
 Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, "Oliver Upton" <oupton@kernel.org>, "Marc
  Zyngier" <maz@kernel.org>
-In-Reply-To: <20261223032939.2588-55-jiangkunkun@huawei.com>
+In-Reply-To: <20261223032939.2588-56-jiangkunkun@huawei.com>
 References: <20261223032939.2588-1-jiangkunkun@huawei.com>
- <20261223032939.2588-55-jiangkunkun@huawei.com>
+ <20261223032939.2588-56-jiangkunkun@huawei.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvmarm@lists.linux.dev
@@ -62,138 +62,147 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 04:35:40 +0000
+Date: Wed, 23 Dec 2026 04:37:07 +0000
 
 Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [High] KVM: arm64: pvm: vCPU busy-spin starves mmu_lock in
-  kvm_pvm_unmap_all()
-- [Medium] KVM: arm64: pvm: Missing kvm->arch.mmu.pgt recheck in
-  kvm_pvm_unmap_all()
-- [Medium] KVM: arm64: pvm: kvm_arch_flush_shadow_all() omits PVM shadow
-  unmap
-- [Low] KVM: arm64: pvm: Unmarked invalidate_seq writes in
-  kvm_pvm_unmap_all()
+- [High] KVM: arm64: pvm: pvm_wp_all() performs unbounded 1 GiB walks
+  over all roots
+- [Medium] KVM: arm64: pvm: repeated vmalle1is broadcasts per 8 GiB in
+  range TLBI
+- [Low] KVM: arm64: pvm: unmarked invalidate_seq writes in pvm_wp_all()
+  race with reader
+- [Low] KVM: arm64: pvm: pvm_wp_all() duplicates broadcast TLB flush
+  under mmu_lock
 --
 
-commit 6a05b3157a857337bf58bdcad35bbefaa7e1fefb
+commit 6bc92fa459c663054645f00e521fdc04f5c0ad85
 Author: Kunkun Jiang <jiangkunkun@huawei.com>
 
-KVM: arm64: pvm: Invalidate shadow aliases on host mapping changes
+KVM: arm64: pvm: Write-protect shadow mappings after a dirty-log batch
 
-This commit updates stage2_unmap_vm(), kvm_unmap_gfn_range(), and
-kvm_arch_flush_shadow_memslot() to call kvm_pvm_unmap_all() when running in
-PVM mode, discarding all PVM user, kernel, and identity shadow mappings on
-host mapping or memslot changes.
+This patch adds a kvm_arch_finish_dirty_log() hook to write-protect PVM
+identity, user, and kernel shadow mappings in one pass after clearing a
+dirty-log batch, and updates kvm_pgtable_stage2_wrprotect() and
+kvm_mmu_wp_memory_region() for PVM mode.
 
 > diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
-> index ba20fc9754658..d133b656c7691 100644
+> index d133b656c7691..c7a9cd5fc553f 100644
 > --- a/arch/arm64/kvm/mmu.c
 > +++ b/arch/arm64/kvm/mmu.c
+> @@ -1394,6 +1394,50 @@ void kvm_stage2_wp_range(struct kvm_s2_mmu *mmu, p=
+hys_addr_t addr, phys_addr_t e
+>  	stage2_apply_range_resched(mmu, addr, end, KVM_PGT_FN(kvm_pgtable_stage=
+2_wrprotect));
+>  }
+> =20
+> +static void pvm_wp_all(struct kvm *kvm)
+> +{
+> +	struct kvm_arch *arch =3D &kvm->arch;
+> +	size_t i;
+> +
+> +	lockdep_assert_held_write(&kvm->mmu_lock);
+> +	arch->invalidating++;
+> +	arch->invalidate_seq++;
+
+[Severity: Low]
+Can the plain increments of arch->invalidate_seq here (and at the end of
+pvm_wp_all()) race with pvm_handle_guest_abort()?
+
+pvm_handle_guest_abort() reads kvm->arch.invalidate_seq locklessly with
+READ_ONCE() outside kvm->mmu_lock, so unmarked updates here are a data race
+that KCSAN will flag when dirty logging is enabled on a running VM.  Using
+WRITE_ONCE(arch->invalidate_seq, arch->invalidate_seq + 1) would pair with
+the reader.
+
+> +	for (i =3D 0; i < arch->suser_mmus_size; i++) {
+> +		struct kvm_s2_mmu *mmu =3D &arch->suser_mmus[i]->mmu;
+> +
+> +		kvm_stage2_wp_range(mmu, 0, BIT_ULL(mmu->pgt->ia_bits));
+> +	}
+> +	for (i =3D 0; i < arch->skern_mmus_size; i++) {
+> +		struct kvm_s2_mmu *mmu =3D &arch->skern_mmus[i]->mmu;
+> +
+> +		kvm_stage2_wp_range(mmu, PVM_SHADOW_S1_KERNEL_BASE,
+> +				PVM_SHADOW_S1_KERNEL_BASE + BIT_ULL(PVM_GKERNEL_VA_BITS));
+> +	}
+> +	kvm_stage2_wp_range(&kvm->arch.mmu, 0,
+> +			min_t(u64, kvm_phys_size(&kvm->arch.mmu), PVM_SHADOW_S1_KERNEL_BASE));
+
+[Severity: High]
+Can these loops turn a dirty-log ioctl into an unbounded, unkillable walk
+over empty shadow roots?
+
+Unlike kvm_pvm_unmap_all(), pvm_wp_all() does not skip unused roots
+(!mmu->used && !mmu->active), walks the full 48-bit VA space for every
+allocated suser_mmus entry, and walks the entire identity root instead of
+limiting it to the target memslot.  Because stage2_apply_range() steps
+outside kvm_pgtable_walk() in 1 GiB chunks on 4 KiB pages, each unused
+user root runs 262,144 iterations.
+
+With 8 user roots per vCPU (PVM_SUSER_MMUS_PER_VCPU), an unprivileged
+/dev/kvm user on a 512-vCPU VM can trigger over a billion iterations per
+memslot via KVM_SET_USER_MEMORY_REGION or KVM_GET_DIRTY_LOG.  Neither
+pvm_wp_all() nor stage2_apply_range() checks for fatal signals, leaving
+the thread unkillable for tens of seconds while holding kvm->slots_lock
+and keeping arch->invalidating non-zero (stalling vCPU fault handling),
+and severely inflating paused-VM snapshot downtime.
+
+Skipping unused roots, restricting &kvm->arch.mmu to the memslot range,
+and avoiding 1 GiB outer-loop re-entry over empty PGD entries would avoid
+this.
+
+> +	/*
+> +	 * PVM's __kvm_tlb_flush_vmid() performs vmalle1is regardless of the
+> +	 * MMU passed in, so this also invalidates the user and kernel shadow
+> +	 * roots protected above.
+> +	 */
+> +	kvm_call_hyp(__kvm_tlb_flush_vmid, &kvm->arch.mmu);
+
+[Severity: Low]
+Is this TLB flush under kvm->mmu_lock redundant with the callers' flush?
+
+Every caller of pvm_wp_all() (kvm_mmu_wp_memory_region(),
+kvm_get_dirty_log_protect(), and kvm_clear_dirty_log_protect())
+immediately calls kvm_flush_remote_tlbs_memslot() after releasing
+kvm->mmu_lock, which in PVM mode already broadcasts pvm_tlb_flush_all().
+Dropping this flush avoids extending the mmu_lock write hold time and
+issuing a duplicate system-wide vmalle1is per memslot.
 
 [ ... ]
 
-> @@ -2903,6 +2907,11 @@ bool kvm_unmap_gfn_range(struct kvm *kvm, struct k=
-vm_gfn_range *range)
->  	if (!kvm->arch.mmu.pgt)
->  		return false;
-> =20
-> +	if (is_pvm_mode()) {
-> +		kvm_pvm_unmap_all(kvm, may_block);
-> +		return false;
-> +	}
-> +
->  	kvm_stage2_unmap_range(&kvm->arch.mmu, gpa, size, may_block);
->  	kvm_nested_unmap_cipa_range(kvm, gpa, size, may_block);
-> =20
-
-[Severity: High]
-Can calling kvm_pvm_unmap_all() with may_block set cause contending vCPUs
-to busy-spin and starve kvm->mmu_lock?
-
-kvm_pvm_unmap_all() increments arch->invalidating and leaves it non-zero
-while pvm_unmap_mmu() walks each shadow MMU in 1 GiB chunks via
-stage2_apply_range(), calling cond_resched_rwlock_write(&kvm->mmu_lock)
-between chunks.
-
-Meanwhile, another vCPU in kvm_arch_vcpu_ioctl_run() calls
-kvm_pvm_vcpu_select_mmu(), which takes read_lock() and write_lock() on
-kvm->mmu_lock, sees arch->invalidating !=3D 0, and returns -EAGAIN.
-kvm_arch_vcpu_ioctl_run() turns -EAGAIN into ret =3D 1 and retries
-immediately with no sleep or backoff.
-
-On arm64, those spinning vCPUs keep qrwlock's wait_lock contended so
-rwlock_needbreak(&kvm->mmu_lock) stays true, forcing
-__cond_resched_rwlock_write() to drop and re-acquire kvm->mmu_lock behind
-the spinning vCPUs on every chunk.  This burns 100% CPU on the contending
-vCPUs and inflates invalidation latency.
-
-[Severity: Medium]
-Can kvm_pvm_unmap_all() trigger WARN_ON(-EINVAL) in
-kvm_vm_stage2_unmap_range() if kvm_mmu_notifier_release() runs concurrently?
-
-kvm_pvm_unmap_all() checks kvm->arch.mmu.pgt once on entry, but
-pvm_unmap_mmu() can drop kvm->mmu_lock when may_block is true:
-
-CPU0                                CPU1
-kvm_unmap_gfn_range()
-  kvm_pvm_unmap_all(..., true)
-    if (!kvm->arch.mmu.pgt)
-    pvm_unmap_mmu(..., true)
-      stage2_apply_range()
-        cond_resched_rwlock_write()
-          write_unlock(&mmu_lock)
-                                    kvm_mmu_notifier_release()
-                                      kvm_arch_flush_shadow_all()
-                                        kvm_uninit_stage2_mmu()
-                                          write_lock(&mmu_lock)
-                                          kvm->arch.mmu.pgt =3D NULL
-                                          write_unlock(&mmu_lock)
-          write_lock(&mmu_lock)
-    kvm_stage2_unmap_range(&arch.mmu, ...)
-      stage2_apply_range()  <-- returns -EINVAL, fires WARN_ON()
-
-Because stage2_apply_range() starts with its local lock_dropped flag set to
-false, seeing mmu->pgt =3D=3D NULL on entry returns -EINVAL and triggers the
-WARN_ON() in kvm_vm_stage2_unmap_range().  Re-checking kvm->arch.mmu.pgt
-before calling kvm_stage2_unmap_range(&kvm->arch.mmu, ...) would avoid this.
-
-[Severity: Low]
-Is there a KCSAN data race on arch->invalidate_seq in kvm_pvm_unmap_all()?
-
-pvm_handle_guest_abort() samples kvm->arch.invalidate_seq outside
-kvm->mmu_lock using READ_ONCE(), while kvm_pvm_unmap_all() updates it with
-plain arch->invalidate_seq++ increments.  Using WRITE_ONCE() for the
-increments would pair properly with the lockless reader.
-
-> @@ -3220,8 +3229,12 @@ void kvm_arch_flush_shadow_memslot(struct kvm *kvm,
->  	phys_addr_t size =3D slot->npages << PAGE_SHIFT;
+> @@ -1420,8 +1464,12 @@ static void kvm_mmu_wp_memory_region(struct kvm *k=
+vm, int slot)
+>  	end =3D (memslot->base_gfn + memslot->npages) << PAGE_SHIFT;
 > =20
 >  	write_lock(&kvm->mmu_lock);
-> -	kvm_stage2_unmap_range(&kvm->arch.mmu, gpa, size, true);
-> -	kvm_nested_unmap_cipa_range(kvm, gpa, size, true);
-> +	if (is_pvm_mode()) {
-> +		kvm_pvm_unmap_all(kvm, true);
-> +	} else {
-> +		kvm_stage2_unmap_range(&kvm->arch.mmu, gpa, size, true);
-> +		kvm_nested_unmap_cipa_range(kvm, gpa, size, true);
+> -	kvm_stage2_wp_range(&kvm->arch.mmu, start, end);
+> -	kvm_nested_s2_wp(kvm);
+> +	if (is_pvm_mode())
+> +		pvm_wp_all(kvm);
+> +	else {
+> +		kvm_stage2_wp_range(&kvm->arch.mmu, start, end);
+> +		kvm_nested_s2_wp(kvm);
 > +	}
 >  	write_unlock(&kvm->mmu_lock);
+>  	kvm_flush_remote_tlbs_memslot(kvm, memslot);
 >  }
 
 [Severity: Medium]
-Should kvm_arch_flush_shadow_all() also unmap the PVM shadow contexts?
+On FEAT_TLBIRANGE hosts in PVM mode, does kvm_flush_remote_tlbs_memslot()
+broadcast a full vmalle1is once for every 8 GiB of the memslot?
 
-When the VM-owning process runs exit_mmap(), kvm_mmu_notifier_release()
-calls kvm_arch_flush_shadow_all() in arch/arm64/kvm/nested.c, which frees
-nested_mmus and calls kvm_uninit_stage2_mmu(kvm) without unmapping
-suser_mmus or skern_mmus.
+pvm_vm_s2_ops routes vm_flush_remote_tlbs_range through
+kvm_vm_flush_remote_tlbs_range() -> kvm_tlb_flush_vmid_range(), which
+loops in MAX_TLBI_RANGE_PAGES (8 GiB at 4 KiB pages) chunks calling
+__kvm_tlb_flush_vmid_range().  In PVM mode, __kvm_tlb_flush_vmid_range()
+ignores the range arguments and calls pvm_tlb_flush_all() on every
+iteration, so flushing a 64 GiB memslot broadcasts 8 system-wide
+vmalle1is invalidations across all host CPUs.
 
-That leaves PVM shadow page tables allocated with stale PTEs until
-kvm_destroy_vm() runs, which can be deferred indefinitely if another
-process holds a VM, vCPU, or device fd, and skips shadow-leaf unmap and
-PoC cache maintenance before exit_mmap() frees the host pages.
+Routing pvm_vm_s2_ops.vm_flush_remote_tlbs_range to a single full flush
+(as pkvm_vm_s2_ops does) would avoid this amplification.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223032939.2588=
--1-jiangkunkun@huawei.com?part=3D54
+-1-jiangkunkun@huawei.com?part=3D55
