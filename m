@@ -1,96 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798100818;
-	b=Td3/QMEdiXv2mdguer6Q77Yp1aPsx0KOTCcyD6dA3LaLidI+YD1d0ukyX+1nNQsogxN1
-	 CqhZiWEW0gBKbtdW/zQIQV/L4UwpXT48KV/phceX3g9cAzD3Wome1zcEuV+42g3yedjL5
-	 Ra9B5JoUSGiCUQOiMRnQxLUs9o+9VWyUOzPu8vJKmRFUSmlPDx6UH48/LwUUq8Zm8QeV3
-	 WgepjB6gbx9WR59SDmq42b5tpCN/4B6cXZu4PLieNS2vqRX3wsy0h+pVYgQVoND+q2u0O
-	 TlmeaBvDA/ogAHJhnDAov2IVHJ0bp7cRogU1Im0jjhKMkQuwv4Ubhm2dgJFWQc2HPDA==
+	t=1798100914;
+	b=umslzKlrs9B8CBrVkMC5BW9jIPV7MHqkDWyXXkwr7bJSBrCSn3GunxEBvpyzst58jX8O
+	 fmOR4a+iMFRhxxHkfdGPYkfSSKes9Dvp/79tLeRMsjhf3dx0KwUULZBMerwRPnw58PBl7
+	 AVo72IwawE4JqLFW/hHg2tB7F0VB0f165m07mtM8op5GuO97wEe5WnOvL5lg1HPvWH17I
+	 WhNeOxKGSuEKTJuB9JzQPCGR/k6tL5I5wrgUNzRemR4ELTq/WhsXRX24/GhVU9BvQc6XP
+	 hDirDDOO+A8xd31fCTwWALfcN6Hp5Nu6BJH012nlM6HrEIcr+LucUjl2HXVJJeU3tWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798100818;
-	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
-	 References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=REZidI2LU9Epm3ytDC3IWSZJEfopR6bRB4rDar2Hrk0=;
-	b=HNpdJg8LQ1NeE5WLXxQxEWg5Q1dQc8RliWaAMTCwzJCuEwzf6+uiG0qc0w133cdBqi+W
-	 ucAu7yAVSPxyaSXAK/GavuhfgFrnT836nYtX40vbKKR+j3W5YLMT7f2Rin2odhBSF5Dk5
-	 XhTtTpOxOT6fLOJipRFYD4+qwbZHj1rzNHeneAWpb+HFsJds7kUTM8B75rfiwExtjPDH1
-	 cTNVNKvRMqCFcQ7N4F2pyDPV7RlsKoenSs7RyEYi40m4NCUVB8fup7t2wAY/wzKantEYq
-	 mn2HCEJ67s18B0ZqbIjzo7hR0m+vMB9mpxaEGtu5noB/um0m2ylekWpHbRcwUd7a3hA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798100914;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=ep7Qy7e+MfAYLJRK7bEffY+qKsxRcP060AfULMQzPgM=;
+	b=Z1XPRKn+ALPkf64tZ+VFwLSVcYUfHq4bLZAXuglRZRUA9XP8g58r/T2N2Cn0TiEEagSg
+	 BeEiwUmEXGjAnMcbkEGV42CdMmRx7vBTN3ShmtigXv6gLzEkOcxsdcNb1dVL0/znZ4ytE
+	 7/nCgCdyGR2+xWWWtv+945uDP/ZRbotYr8VecOgu+yzhdHpZ1MuW3fFVyQMImdAtaAJkn
+	 ixL0n7KA+9+0rvWaUbqAR5n5k5ZtF0OtbEcfuyXkHSj9rWgmEB5Jq85nDgBEnG0aD6ErG
+	 N70ymkbC6L58QYn0IJkfZpbC++Da8VCGv4pryC0wlV+9QFFvB84wWKL/902tx+fovxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=abVmyLdL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VoSmjBoZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B77F606A31A;
-	Thu, 24 Dec 2026 08:26:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F64B606A31A;
+	Thu, 24 Dec 2026 08:28:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=abVmyLdL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B96261F000D9;
-	Thu, 24 Dec 2026 08:26:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VoSmjBoZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A5F81F000D9;
+	Thu, 24 Dec 2026 08:28:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798100818;
-	bh=REZidI2LU9Epm3ytDC3IWSZJEfopR6bRB4rDar2Hrk0=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=abVmyLdLwBKJHnNfRLuN7KemETvUf99WsPUFjke5EWD2f1pSHXPy7fg+ZYi+oOIaR
-	 vUl6z5khUu/zcHnHts9rtIGAgS5sALKhmpxAG+2tC0OUIm3sLDiecquBgbdXhZ+nM1
-	 b5Ak8IKYlRykN43kEEsXCfS6E0yPixv1+thqtv6RiG7UYH5Om0vciWRZUouPX5sKr5
-	 GXpnyvpV+rWgk0buRnjNYDwFaU7M+ScD24qcf9sbHirN+oOLSz8IEkNDEVp79BjbQD
-	 0qvXZTxvuUSLXS82Z2LDBBd8Jam4DGmOuSqhZc5tgBsI/H5WEGgiCAWfLGUNrMDhhY
-	 xCfnt4xF+tVsw==
-X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
-From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
-To: Alexey Kardashevskiy <aik@amd.com>, linux-coco@lists.linux.dev
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Joerg Roedel <joro@8bytes.org>,
-	Marc Zyngier <maz@kernel.org>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Steven Price <steven.price@arm.com>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Will Deacon <will@kernel.org>,
-	"T.J. Mercier" <tjmercier@google.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>,
-	Dexuan Cui <decui@microsoft.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
-	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
-	linaro-mm-sig@lists.linaro.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-media@vger.kernel.org, linux-mm@kvack.org,
-	kvmarm@lists.linux.dev, patches@lists.linux.dev
-Subject: Re: [PATCH v11 16/23] dma-pool: Align shared atomic pools to the
- CoCo sharing granule
-In-Reply-To: <2929e574-d04b-4cc4-b618-40f5f0aee83d@amd.com>
-References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
- <20261202095446.2029567-17-aneesh.kumar@kernel.org>
- <244c7754-f82a-4e9e-97b2-b00bfac28afe@amd.com>
- <yq5ao6alkazv.fsf@kernel.org> <yq5ald5pk82x.fsf@kernel.org>
- <95fc9bb4-bafc-4ef8-934e-5239eb5c0912@amd.com>
- <yq5a1p7gjsga.fsf@kernel.org>
- <2929e574-d04b-4cc4-b618-40f5f0aee83d@amd.com>
-Date: Thu, 24 Dec 2026 13:56:43 +0530
-Message-ID: <yq5ajykz3wzg.fsf@kernel.org>
+	s=k20260515; t=1798100913;
+	bh=ep7Qy7e+MfAYLJRK7bEffY+qKsxRcP060AfULMQzPgM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=VoSmjBoZRlrJKiEcZPBlynhzGN8+MSLNVl+/6+Vl/kIhvqYCDCm2DAeTEPL2vBtzl
+	 FVNtSyv1ZsNOPDmgtZRMpgwSk9XK113Kuy+C1I3H+nZVc0QYfdevyDcOIk6NOr4F31
+	 52Ahn5GbGLukc8gYDtwHD9Z98dLj8pq9UIlGHtCYhUNStPGRzoBljmV+Vmu/b+gaJg
+	 mizYyBwASWBM/G33xrovw+1lAbIA4FqwhCKWbg2uNLFpbBVKOAGO0a0dDiX4fGzf5Z
+	 O1e77TrWoa7qv8A5Vok/DjKYA8frtl8nwfIcWJMxckxt9uW5ueMpG4YirqdYWpagqW
+	 WHKErcTiczszw==
+Message-ID: <sashiko-outbox-287064@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 2/2] KVM: selftests: arm64: Test nested GICv3
+ ELRSR/EISR/MISR emulation
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jia He" <justin.he@arm.com>
+Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, "Oliver Upton" <oupton@kernel.org>, "Marc
+ Zyngier" <maz@kernel.org>
+In-Reply-To: <20261224080832.2582690-3-justin.he@arm.com>
+References: <20261224080832.2582690-1-justin.he@arm.com>
+ <20261224080832.2582690-3-justin.he@arm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -100,46 +62,75 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Date: Thu, 24 Dec 2026 08:28:33 +0000
 
-Alexey Kardashevskiy <aik@amd.com> writes:
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] KVM: selftests: arm64: hand-rolled msr daifset instead of
+  local_irq_disable()
+- [Low] KVM: selftests: main() reaches into private vm->arch GIC fields
+--
 
-> On 17/12/26 18:07, Aneesh Kumar K.V wrote:
->> Alexey Kardashevskiy <aik@amd.com> writes:
->> 
->>> On 16/12/26 18:17, Aneesh Kumar K.V wrote:
->>>> Aneesh Kumar K.V <aneesh.kumar@kernel.org> writes:
->>>>
->>>>> Alexey Kardashevskiy <aik@amd.com> writes:
->>>>>
->>>>>> On 2/12/26 20:54, Aneesh Kumar K.V (Arm) wrote:
->> 
->>   [ ... 141 lines skipped ... ]
->> 
->>>
->>> Back to my patch, I thought since we say "SWIOTLB is always shared",
->>> enforcing it right away would be easier to follow.
->>>
->> 
->> We currently use shared SWIOTLB memory in CoCo guests, but we track that
->> explicitly through io_tlb_mem::cc_shared. I think DMA addressing should
->> follow that field rather than assume that every SWIOTLB allocation is
->> shared.
->
-> sure but returning modified attrs from an allocator is just weird imho
-> - the caller asked one thing and got something else. thanks,
->
+commit 5d92332548d95ec805a0871011cff6ec53e69f41
+Author: Jia He <justin.he@arm.com>
 
-Another option is to reject allocations from a decrypted swiotlb pool
-when the device's allocation request requires private memory, instead of
-changing the requested attributes to match the pool.
+KVM: selftests: arm64: Test nested GICv3 ELRSR/EISR/MISR emulation
 
-The pool's cc_shared state would then have to match the allocation
-request; otherwise, the allocation would fail. We do this already.
+This commit adds a new arm64 KVM selftest that exercises nested GICv3
+ICH_ELRSR_EL2, ICH_EISR_EL2, and ICH_MISR_EL2 emulation across list
+register states, including invalid entries with a pending EOI and HW=3D1
+pINTID[9] encodings.
 
-struct page *swiotlb_alloc(struct device *dev, size_t size, unsigned long attrs)
-...
-	if (mem->cc_shared != !!(attrs & __DMA_ATTR_ALLOC_CC_SHARED))
-		return NULL;
+> diff --git a/tools/testing/selftests/kvm/arm64/vgic_v3_nested_mi.c b/tool=
+s/testing/selftests/kvm/arm64/vgic_v3_nested_mi.c
+> new file mode 100644
+> index 0000000000000..fa1dea8018d2a
+> --- /dev/null
+> +++ b/tools/testing/selftests/kvm/arm64/vgic_v3_nested_mi.c
+> @@ -0,0 +1,252 @@
 
--aneesh
+[ ... ]
+
+> +static void guest_code(void)
+> +{
+
+[ ... ]
+
+> +	GUEST_ASSERT_EQ(get_current_el(), 2);
+> +	asm volatile("msr daifset, #0x3" ::: "memory");
+
+[Severity: Low]
+Can this call local_irq_disable() from processor.h instead of
+open-coding the inline assembly?  processor.h is already included and
+defines local_irq_disable() with the same msr daifset instruction.
+
+[ ... ]
+
+> +int main(void)
+> +{
+
+[ ... ]
+
+> +	test_disable_default_vgic();
+> +	vm =3D vm_create(1);
+> +	vm->arch.gic_fd =3D __vgic_v3_setup(vm, 1, NR_IRQS);
+> +	TEST_ASSERT(vm->arch.gic_fd >=3D 0, "Failed to create VGICv3");
+> +	vm->arch.has_gic =3D true;
+> +	vcpu =3D vm_vcpu_add(vm, 0, guest_code);
+> +	kvm_arch_vm_finalize_vcpus(vm);
+
+[Severity: Low]
+Could main() use the public vGIC and vCPU setup helpers instead of
+calling internal __vgic_v3_setup() and mutating vm->arch.gic_fd and
+vm->arch.has_gic?
+
+Those vm->arch fields are internal default-vGIC bookkeeping managed by
+lib/arm64/processor.c, so reaching into them couples this test to
+library internals.  Configuring a vCPU via kvm_get_default_vcpu_target()
+with KVM_ARM_VCPU_HAS_EL2 and aarch64_vcpu_add(), followed by
+vgic_v3_setup() and closing the returned fd on teardown, avoids touching
+private vm->arch state.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224080832.2582=
+690-1-justin.he@arm.com?part=3D2
