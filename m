@@ -1,109 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798090654;
-	b=X2nulHZo0F3cayr8EGWLdAHJRpj8J4/KPmbsepUgoi39b3UZYDJt7siS8CauaTSalXIR
-	 Kj1jcNZPaoEABtW/Qz3ajUIR5dRKmMHz2Gsjg2vKKOihxOp6N8zZexL0J3QCuJl7oKo5e
-	 DKbMW6RX56TrLMwiLyTk9fHGokz52O2B49NUjjP62L+JOhQaHTEBhdvSNALjZePqNyl/L
-	 c+5zv+yv9VZAe0jbKS8Sa+4juYacWwIjG7k8E/jDs4rXKLSM2ZFu055+JUc6W4KgRla2D
-	 coreIeGSa81P02DaJvTsDItwm8gcn9Ypl+HT0f5KB6DVBdYG6o3ClaJloFlVyy+3UmA==
+	t=1798099729;
+	b=K+Uc9xzcwyCMXe00xoGIhbfC65+t1b77UtN2gK8DMUmqTkQ2/8s49YpkGYyAMEQ9Hpki
+	 o8TZdAlCAZSjOmzk1xzY0lzsTuAbVoe08MiEeK6O8i56fNaSjicTTWQOuNGrAIZY3CC8M
+	 0PirDq319xnwhVgjEza0HZ8+pqlW5ohgboJQB+hMX7ESw/thEBwPDKOHG+8vpZPzLFIvP
+	 pXIhYMvU71ZD4JPEjcEvzqzXyqJPVwhBD6v3PA4txWKjGj8/SH6ObdsqtbCTNEXnzg4MM
+	 xMg1ulu7AvPIPqgwgzAQd8KRPlSrVMSrfmmNklAuveWb8iSdf01WXihfXAvEz3Nuu4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798090654;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=A544WCjC2JvzLnYpJ2jISOWJfXubMjF27+oVtkmH3kg=;
-	b=OrGNeQzXRLzq2PKBNI196gTwQMA4V9fQ8HO0BlIIoHpFYEWUjAA50zeR5p+1Kppo1TJo
-	 pe0WO/CthN1rW3oAPQkoZqVQl/POC5IdvowoZurQE/YXsJXCDXdMNERkkIS/9lEDcsdpE
-	 AzX6272jjqz7qpV52anwPpKNGCWb/U0C+PwsrU0wTLUzWAChnasm6wEEtDg8UOQGt8eAO
-	 kO04Zexm1MoTZGn3dq0+fDhAjYFFjV8I0GL3s4vP9Kze3Dsszs6+1Y8GO0iRphMW1vgX2
-	 Ia592qFGMKkmi1r29PZhkFOfKGl5Rpg3oL/Uw1IE0JikjB5jDHWZXelxkpq4eb2JTkg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798099729;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=5L7X5MtRH1481dTPgcURVIrI0qHsMXCWyb0Yk/hsN64=;
+	b=RjNj6JrhhgBYnV6FeF5gAGfstLRhAFCwlozGz+Ck+TQhUK+HDZu0QhOGiK/E63Xct2AN
+	 tyV+hkVqX3pkFFHzw9pRCFHydTC2Bfzp+TrS2eL9MnFZKlL2/oap+Fjboz7Dr0WAff0nl
+	 cUlzDS/485GOVSdlRZIbrQxbekgwGYMewlhbrRpBwNJDNWbOR94dmQQWP0H7kby9tCCz/
+	 K8XJ8zjKEm1PcXDbRhRNAmVB+gtHzq4wKQ/ZNwowAGYirQPRgj2gDJBPlCQ94kpaoTqEc
+	 0p0e4C0yx10TgX2r+GSlRkzv+oTT+ugd+nW+VMz4pmYJt8e4sRnDN6rMCH+TMh9b8uw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pereq.eu;
-	spf=pass smtp.mailfrom=cryspen.com;
-	dkim=pass header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=R37S8bLQ;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77D4B606A31A
-	for <kvmarm@lists.linux.dev>; Thu, 24 Dec 2026 05:37:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77D4B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pereq.eu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cryspen.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=QxNFH+fD;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 79143606A31A
+	for <kvmarm@lists.linux.dev>; Thu, 24 Dec 2026 08:08:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79143606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=R37S8bLQ
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4a1fbd52ab6so17487745e9.0
-        for <kvmarm@lists.linux.dev>; Wed, 23 Dec 2026 21:37:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=pereq.eu; s=google; t=1798090652; x=1798695452; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=A544WCjC2JvzLnYpJ2jISOWJfXubMjF27+oVtkmH3kg=;
-        b=R37S8bLQ4KVXwf8Bgaps+Vk83Blvgt9GsfsxLPdfFcOlkQDS3FePu3Vt8mHaaymnxe
-         u5DoGPWVByqqyzKaOk0866pMtp5cc+2llD5mx8fXiMR35XrmDWYW32cWJpJYu3oeGKfQ
-         vuNsqC3Zbfhl6TJTlQ3AqiWE46L2Sv/N9XSY27nThdf5oRAVjAYSzTtC+zs9k4v6YlNM
-         APOFrtksI8n95AezykECwhUyp+cH836/5SvBJm2X2vBHlfS3qt6B3jt2YMwPE+xpPNiZ
-         oq77hFICjPwwinhce7x/kg4rTjgSVr4IPQtmpBNl7fw/NiOju16FujffK8MJlH+il6IA
-         K7EQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798090652; x=1798695452;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=A544WCjC2JvzLnYpJ2jISOWJfXubMjF27+oVtkmH3kg=;
-        b=W5QoYTc1BEOZ1I6xlAhxWBOKVYIxaOm1Z96FPSF4hbcKuiU4xChIw7rezEsvdlDxRL
-         PrRfVRBs4UOMtyLl2k1HDOnr5IsjvfNcqZ1QkBiFnni1TWvRCuPUJ+lK0c+kQhHLEKKD
-         7CeYocafow3rKmhYiX/vlG5isl9jWU5eE31oKEOFSEIgtNTyBATADc+Jc8nInW55YO4S
-         H5AHROtNoy2Un+1RjsNY/HiCcUyPM1Web6gJv1D+b7I+/8xUTUqfzdoQLHZalsgOLuak
-         ptoGYEThm25oksO85imnM4Ns+1zwqGmXHJxr00BUi9T9uVWUonK0Tln5U8VE/NPoL8TF
-         u1+Q==
-X-Forwarded-Encrypted: i=1; AL+hErHveTJzZlJ/rBfxv1NHIVss8ApwrKEHhzjLT5mOjBfr7zXXrU2naylaaYaOaz+Nv5lghwI4/OI=@lists.linux.dev
-X-Gm-Message-State: AB4q+uGcZeaNJYaTbBDfMe6CTavC87UbjaHSvt0kJG2sVYcj1Va5SrZ5
-	5gNwei2y5X5jjjjRWKdagq4gpXjv8wxbAdK0yyfbT/se8JEJNYRNIt5XHuhQ0/yKjH0=
-X-Gm-Gg: AZFdTZeAA09xp5sUBuH8tOO+l7ph7QVGGvnqtWhbvsfpVSrGILwFMOhNTZOw1gLItHK
-	wLMlnPTaod6vhSUb3xg+yYf/bQgVP4xb5YBwtBaV4nwyTrKUldNJLs8iLHYQRDftH+YwAR++FhM
-	sNrXUyS9/CW9BOxkDhI5AbGV8kdWyJYhPQFZM/hawZkt9Huz4vfTO+yhyeV9LHIlIo6i60PnWe/
-	2UrQVOd2quEvBRns/35VJpTUeYmWAPwRXXYeVduIaqmBnYoqteCuaU8O7iNVk47ZggPxxizsQJg
-	vUTgu4VLj016tgPwyooSC9S2YSHhwGdVlDZBzX+PHhcIcs4+aEvfB4bAHwETPly8FTovqCy7Sdz
-	ZGP2VVd/SOl7ZacppRwsewGa+UHLtu2155587xL68yrktldJGiYmLWWDHVvtaZvxGvSsmTvcC10
-	AG+Q+ZggkzItTrn3DkIIfpISv/nrLc4+XVU5NIAMGLzNIn1muKtz7fz0/T2SDCMzbDn3KVCI24i
-	I2ZSJudULCei/cn7xwQBPMjlkgc5Y1TxBu11LyA0AnY+pXeYKSSnE5CTb6sRdmc0nScjvYxsz+s
-	3uoaUH6Xv5rEJBtWBgP/FPMk/frnH0qpiWhAZxYZ
-X-Received: by 2002:a05:600d:650f:20b0:4bd:972f:d351 with SMTP id 5b1f17b1804b1-4bdcf891513mr87729785e9.7.1798090651206;
-        Wed, 23 Dec 2026 21:37:31 -0800 (PST)
-Received: from localhost ([2c0f:3d00:6be:8900:ce5e:9212:ea4b:f30])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb101cc59sm374397735e9.4.2026.12.23.21.37.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 21:37:30 -0800 (PST)
-Date: Thu, 24 Dec 2026 08:37:27 +0300
-From: Dan Carpenter <dan@pereq.eu>
-To: Oliver Upton <oupton@kernel.org>
-Cc: Marc Zyngier <maz@kernel.org>, Fuad Tabba <fuad.tabba@linux.dev>,
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=QxNFH+fD
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 8892A143D;
+	Thu, 24 Dec 2026 00:08:44 -0800 (PST)
+Received: from entos-yitian-01.Arm.com (unknown [10.168.197.87])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 8DE473F85F;
+	Thu, 24 Dec 2026 00:08:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1798099727; bh=HfdJrd+GReLhNCsYhXr0ISWBhwxe5malXY8xVyDjKMM=;
+	h=From:To:Cc:Subject:Date:From;
+	b=QxNFH+fDxX+NMFoOET5zC6d7ne3oE9uh7lc4m3v8SqbIdN9v7ipyCquMPdww4eOla
+	 AAHeNMYPGUw9sEVS0pljDBHzhRqyHJq/7M2Y2yL97ebs8ukCz1JWsOWx1Np4kjb9AU
+	 yohbxptIFG7f1uw2NzCNBvwhYkT+GClL9AS5Cdmc=
+From: Jia He <justin.he@arm.com>
+To: Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>
+Cc: nd@arm.com,
+	Jia He <justin.he@arm.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
 	Joey Gouly <joey.gouly@arm.com>,
 	Steffen Eiden <seiden@linux.ibm.com>,
 	Suzuki K Poulose <suzuki.poulose@arm.com>,
 	Zenghui Yu <yuzenghui@huawei.com>,
 	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-	Eric Auger <eric.auger@redhat.com>,
-	Andre Przywara <andre.przywara@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
 	Paolo Bonzini <pbonzini@redhat.com>,
 	Sean Christopherson <seanjc@google.com>,
 	Shuah Khan <shuah@kernel.org>,
-	Sascha Bischoff <Sascha.Bischoff@arm.com>,
-	Karthik Bhargavan <karthik@pereq.eu>,
-	=?iso-8859-1?Q?Cl=E9ment?= Blaudeau <clement@cryspen.com>,
-	linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev,
-	kvm@vger.kernel.org, linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH 0/5] KVM: arm64: vgic: Fix some minor vgic initialization
- bugs
-Message-ID: <ayyvl59iZePA1A_I@stanley.mountain>
-References: <20261218-vgic-setup-v1-0-b4fac7ab895f@pereq.eu>
- <aywpGSfJYpr282mA@kernel.org>
+	kvmarm@lists.linux.dev,
+	kvm@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2 0/2] KVM: arm64: nv: Fix ICH_ELRSR_EL2 and add MI status selftest
+Date: Thu, 24 Dec 2026 08:08:30 +0000
+Message-Id: <20261224080832.2582690-1-justin.he@arm.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -113,22 +75,44 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <aywpGSfJYpr282mA@kernel.org>
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 23, 2026 at 12:03:37PM -0800, Oliver Upton wrote:
-> On Fri, Dec 18, 2026 at 02:21:02PM +0300, Dan Carpenter wrote:
-> > These are minor bugs that affect vgic initialization.  They come
-> > from our formal analysis at Pereq.  I don't think any of them have any
-> > effect on real life, but they're hopefully easy to review.
-> 
-> Besides the sashiko bug and my changelog nitpick this all looks good to
-> me, care to respin?
-> 
+KVM reports every invalid list register in ICH_ELRSR_EL2, including
+LRs with HW=0 and EOI=1. Those LRs still have a pending EOI in
+ICH_EISR_EL2. An L1 that picks a free LR from ELRSR before reading
+EISR drops that EOI.
 
-Yep, I'll respin.  But I'm out of office until Jan 11.
+ICH_ELRSR_EL2 is set only when State==00 and (HW==1 or EOI==0)
+(Arm IHI 0069H.c 12.5.6). ICH_MISR_EL2.U counts LRs with State!=00,
+so the empty mask cannot be reused for underflow.
 
-regards,
-dan carpenter
+The second patch tests ELRSR, EISR and MISR from EL2.
+
+Changes since v1:
+- State the ELRSR condition from IHI 0069H.c (Marc).
+- Track invalid LRs separately for MISR.U (Marc).
+- Add vgic_v3_nested_mi (Marc).
+
+v1: https://lore.kernel.org/all/20261223102653.63935-1-justin.he@arm.com/
+
+Testing:
+Same vgic_v3_nested_mi binary on v7.4-rc7, VHE+NV2:
+- Unpatched: ICH_ELRSR_EL2, 0xf != 0xe.
+- ELRSR fixed, U still taken from elrsr: ICH_MISR_EL2, 0x1 != 0x3.
+- Patched: hello_el2 and vgic_v3_nested_mi pass.
+
+Jia He (2):
+  KVM: arm64: nv: Exclude LRs with a pending EOI from ICH_ELRSR_EL2
+  KVM: selftests: arm64: Test nested GICv3 ELRSR/EISR/MISR emulation
+
+ arch/arm64/kvm/vgic/vgic-v3-nested.c          |  15 +-
+ tools/testing/selftests/kvm/Makefile.kvm      |   1 +
+ .../selftests/kvm/arm64/vgic_v3_nested_mi.c   | 252 ++++++++++++++++++
+ 3 files changed, 265 insertions(+), 3 deletions(-)
+ create mode 100644 tools/testing/selftests/kvm/arm64/vgic_v3_nested_mi.c
+
+
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+-- 
+2.34.1
 
