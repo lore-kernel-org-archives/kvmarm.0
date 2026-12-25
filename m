@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798111269;
-	b=lHBZ/vJTPfZ0r2wL2uZkd7u05qZxDq83vVStupX8bsjrN/Xhc9u0ZufaCAmB7YVJ80ZL
-	 vZT1I6MDsc7H+NXy+cHktSVvwpFDbDhggK11L1MGKdHKlSNTeGL1eGADVm+iliL6pYyTL
-	 CMyAIt46GT5E1aepIfetqH+iwV0AkGDTWp3EYSw0UGBN7KT5ZQcUu93ROMK+UDVFj0P0Q
-	 A/pm4r8Gd9q+hnTBsulL093296iPTtLx0Grjjo/9lKhg/HZs0CVqJsvmqID4WsJSHejnm
-	 XIV0ikFEsih0JnS1yZGMZl9jDBfJp7CnMXI4WhS+S5vSR73sEIVQblp6+8txlGe7t8Q==
+	t=1798196769;
+	b=SzYcz8l79Va4RIf7exX+9KHLVrSPuJ8lRR3DIPGaCVTvXtyZGljo/dXKviJIY5NZ3ivc
+	 cat2SJ1+hY+Oz6GFpGTk/y3wtcZxEk+AnCakggAMQaMLEMswWVWCHis/kSmQd89C6CXvG
+	 Q6tee3U7kzvgIeXFS+fFvzqGcw7bIkqddW6m0dug0OJXhghB7t4MQhX0kqTL4EdLwC1C3
+	 skPk28PmKeuuaw9ReW6mB9c7QNc3Aeil/ZFfrplChsATDrxdqXntsZ45Z/1RGT14Vxj+k
+	 NkkQh1vNUBMOd92VqIFdYCUxQu5wR78go42WOHk3OfsCrdNW42mXx9ZheclXP3CxrTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798111269;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798196769;
 	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
 	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
 	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
 	 X-SA-Exim-Scanned;
-	bh=1bPvX21jAu4nZ9/JmIUNEcQkrHCSCAjSiwo8RqHWzdk=;
-	b=NW72BEu+ib0NCzNMJofyMDCTjI4leVElUkRvNwK6y8aexRI/I6orFjVKBbkVBLX4tomc
-	 FpAjN9yZvpl7Id2HLckb4FdSs/6esoc8tsPv6ScAZP5IMNoIjy9HNl08a24snM6BbEz5q
-	 DEVtpAbmUMZH5erbE49ITnjLNXT2R6jFSq6hJiNho6y7Lh2KOWARr+qu/rrC6QSikVxoV
-	 2eD4pN2Vw9ZAsFv6wDJipO2OLUWJW0oPvpJmGW3HBYf1K6yRsCgF7Kcavac0zlIvf/GOh
-	 RUurlCgZugSxGn4xIVT3/SGyJIEkMut5SDcxLxPRrNxOwTEBYDY0lfZNDT90lFOqySw==
+	bh=xWNYPtzgEE9sfNG7nwrbsnj7RvcmvCofMaSU5l0iyac=;
+	b=i9mB5/WzGhR5cYlaVqUpXPOE5OJLbTCaouWmzcBpsbAXtKb1JckUZ6diMcOMsY7v69T+
+	 h/IJhl4Scl13EWxg7pSjOBO1ye3BcFBNfEBL3lCSP5Y+IiButgTexwHmBybf2lyZvh5bv
+	 E8U35vg2ax/ZeixabroArwwEcyCGoYuqPanqzgfoisVMb7rUi1ja3XORLMA7M+xDc+/8R
+	 nh0TE9eA47jfuaoMHjYeQJc2E1b5LNji38cGMpm8HM0rYvaHa6bVAweaid/razSxKttlS
+	 dV1lRti8V1p6+0564n3/fAzCmY+LEgebb0qRltBf6phMKUWBb424PlWnphy1iHOUBTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e808F8r8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U8JghCGc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E206C606A31A;
-	Thu, 24 Dec 2026 11:21:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB305606A31A;
+	Fri, 25 Dec 2026 11:06:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e808F8r8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 70A1F1F000D9;
-	Thu, 24 Dec 2026 11:21:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U8JghCGc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 489C21F000D9;
+	Fri, 25 Dec 2026 11:06:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798111268;
-	bh=1bPvX21jAu4nZ9/JmIUNEcQkrHCSCAjSiwo8RqHWzdk=;
+	s=k20260515; t=1798196769;
+	bh=xWNYPtzgEE9sfNG7nwrbsnj7RvcmvCofMaSU5l0iyac=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=e808F8r8J41fxHxYmD41VL8rl5YQmsPjQ25uVuoDdrTYDkgL5gZohfFmcvqGlFtkw
-	 3gX6PjeCVjbaG1G22cJtiJ8NS1UtXxdo5YZ1+MctwNzTOzEzTOppEfYd+jSbiK7bX4
-	 PiwECjQDyrz1mrx9zO4rXSH/JWBQf58J5HWfBkdSKGpYjC4Ws9WYSwqeV6iDAwOp1R
-	 o8BMB2wWgPi22o2nPZOAqZQa6sjmuqFfJmFNwEHJ6Cp2w2P6ccyt3UFk88MLVZ2v06
-	 ambGt9YqhOp1TeL43ylOTEO5yHNPaJh8HhacV5BJ8/pkDvnBCsFGDQssfz4gdC71gx
-	 5eD87JcSw7tQA==
+	b=U8JghCGcB56bseNEJB9zTUB0yHFC3JYVpegGtiW+GJU9IF0DodR3LWScoc746Xpd9
+	 T3faofxQSGrARQQnM0s4ppVoYBqlfpyKXW8Wlg98J5XQUODkJ0LYi11BHqM1WZcxcs
+	 jEuskV3FkYyVZDePRFIVRoFqjQLymAE9tQF9CO8ayHva5OxbxzT4vtK2E5wQa447K7
+	 UEduJlnPs/Psl//PYFpfvvIiyu/Rq1NmwwCnlLQ6N1pyDlrAiWlySdMsZnLvA+Gxzp
+	 BRFHpp1Hv/6E9EP3NzcORBuTZ1qtlj+OCc/5rVJ20BEJQHfVejNL7wI/nfsOOZPema
+	 wFVX8gv5/CX7w==
 Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
 	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.98.2)
 	(envelope-from <maz@kernel.org>)
-	id 1xggsc-0000000FAco-0ZyX;
-	Thu, 24 Dec 2026 11:21:06 +0000
-Date: Thu, 24 Dec 2026 11:21:05 +0000
-Message-ID: <86tsk23owu.wl-maz@kernel.org>
+	id 1xh37e-0000000FNyJ-3X3Y;
+	Fri, 25 Dec 2026 11:06:06 +0000
+Date: Fri, 25 Dec 2026 11:06:06 +0000
+Message-ID: <86sdzl39i9.wl-maz@kernel.org>
 From: Marc Zyngier <maz@kernel.org>
 To: Jia He <justin.he@arm.com>
 Cc: Oliver Upton <oupton@kernel.org>,
@@ -68,12 +68,11 @@ Cc: Oliver Upton <oupton@kernel.org>,
 	kvm@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2 1/2] KVM: arm64: nv: Exclude LRs with a pending EOI from ICH_ELRSR_EL2
-In-Reply-To: <20261224080832.2582690-2-justin.he@arm.com>
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 2/2] KVM: selftests: arm64: Test nested GICv3 ELRSR/EISR/MISR emulation
+In-Reply-To: <20261224080832.2582690-3-justin.he@arm.com>
 References: <20261224080832.2582690-1-justin.he@arm.com>
-	<20261224080832.2582690-2-justin.he@arm.com>
+	<20261224080832.2582690-3-justin.he@arm.com>
 User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
  FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
  (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
@@ -88,32 +87,124 @@ Precedence: list
 MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
 Content-Type: text/plain; charset=US-ASCII
 X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: justin.he@arm.com, oupton@kernel.org, nd@arm.com, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, pbonzini@redhat.com, seanjc@google.com, shuah@kernel.org, kvmarm@lists.linux.dev, kvm@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+X-SA-Exim-Rcpt-To: justin.he@arm.com, oupton@kernel.org, nd@arm.com, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, pbonzini@redhat.com, seanjc@google.com, shuah@kernel.org, kvmarm@lists.linux.dev, kvm@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
 X-SA-Exim-Mail-From: maz@kernel.org
 X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-On Thu, 24 Dec 2026 08:08:31 +0000,
+On Thu, 24 Dec 2026 08:08:32 +0000,
 Jia He <justin.he@arm.com> wrote:
 > 
-> An L1 hypervisor can use ICH_ELRSR_EL2 to find a free list register.
-> KVM reports all invalid LRs as empty, including LRs that have the EOI
-> bit set. If L1 reuses such an LR before reading ICH_EISR_EL2, it loses
-> the EOI indication for the previous interrupt.
+> Test how KVM reports invalid LRs with a pending EOI. They must appear
+> in ICH_EISR_EL2 and stay out of ICH_ELRSR_EL2 without counting as
+> valid interrupts for underflow.
 > 
-> Arm IHI 0069H.c, section 12.5.6, sets the ICH_ELRSR_EL2 bit when
-> State == 00 and either HW == 1 or EOI == 0. Section 12.5.13 asserts
-> ICH_MISR_EL2.U when ICH_HCR_EL2.UIE is set and at most one LR has a
-> valid state (State != 00).
-> 
-> Check the empty condition explicitly for ICH_ELRSR_EL2, and track
-> invalid LRs separately in struct mi_state so underflow detection does
-> not depend on ICH_ELRSR_EL2.
-> 
-> Fixes: 96c2f03311de ("KVM: arm64: nv: Plumb handling of GICv3 EL2 accesses")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Jia He <justin.he@arm.com>
+> Give each LR a distinct vINTID. Configure 576 interrupts so that LR
+> bit 41 can also be tested as pINTID[9] when HW is set.
 
-Reviewed-by: Marc Zyngier <maz@kernel.org>
+It took me 10 minutes to work out what you meant by this. This test
+only deals with at most 32 interrupt, but because you want to make use
+of the HW bit, you need to program pINTID, and the EOI bit is part of
+that field and needs to be interpreted differently.
+
+So you effectively have two SPI ranges ([32,47], [544,559]), and
+that's rounded up to 576 because of the 32 SPI alignment requirement.
+
+Probably worth making explicit.
+
+> 
+> Signed-off-by: Jia He <justin.he@arm.com>
+> ---
+>  tools/testing/selftests/kvm/Makefile.kvm      |   1 +
+>  .../selftests/kvm/arm64/vgic_v3_nested_mi.c   | 252 ++++++++++++++++++
+>  2 files changed, 253 insertions(+)
+>  create mode 100644 tools/testing/selftests/kvm/arm64/vgic_v3_nested_mi.c
+> 
+> diff --git a/tools/testing/selftests/kvm/Makefile.kvm b/tools/testing/selftests/kvm/Makefile.kvm
+> index 283c59d7649c..194c31363cc9 100644
+> --- a/tools/testing/selftests/kvm/Makefile.kvm
+> +++ b/tools/testing/selftests/kvm/Makefile.kvm
+> @@ -198,6 +198,7 @@ TEST_GEN_PROGS_arm64 += arm64/vgic_init
+>  TEST_GEN_PROGS_arm64 += arm64/vgic_irq
+>  TEST_GEN_PROGS_arm64 += arm64/vgic_its_save
+>  TEST_GEN_PROGS_arm64 += arm64/vgic_lpi_stress
+> +TEST_GEN_PROGS_arm64 += arm64/vgic_v3_nested_mi
+>  TEST_GEN_PROGS_arm64 += arm64/vgic_v5
+>  TEST_GEN_PROGS_arm64 += arm64/vpmu_counter_access
+>  TEST_GEN_PROGS_arm64 += arm64/no-vgic
+> diff --git a/tools/testing/selftests/kvm/arm64/vgic_v3_nested_mi.c b/tools/testing/selftests/kvm/arm64/vgic_v3_nested_mi.c
+> new file mode 100644
+> index 000000000000..fa1dea8018d2
+> --- /dev/null
+> +++ b/tools/testing/selftests/kvm/arm64/vgic_v3_nested_mi.c
+> @@ -0,0 +1,252 @@
+> +// SPDX-License-Identifier: GPL-2.0-only
+> +/* Check nested GICv3 list register and maintenance interrupt status. */
+> +#include "kvm_util.h"
+> +#include "gic.h"
+> +#include "processor.h"
+> +#include "test_util.h"
+> +#include "ucall.h"
+> +#include "vgic.h"
+> +
+> +#include <asm/sysreg.h>
+> +#include <linux/bitfield.h>
+> +#include <linux/bits.h>
+> +
+> +#define MAX_LRS		16
+> +#define HCR_IE_MASK	GENMASK_ULL(7, 1)
+> +#define VMCR_GROUPS	(ICH_VMCR_EL2_VENG0 | ICH_VMCR_EL2_VENG1)
+> +#define NR_IRQS		576	/* Include pINTIDs 544 through 559. */
+> +
+> +struct lr_case {
+> +	u8 state;
+> +	bool hw;
+> +	bool bit41;
+> +};
+> +
+> +/* Bit 41 is EOI for HW=0 and pINTID[9] for HW=1. Omit HW=1, State=11. */
+> +static const struct lr_case lr_cases[] = {
+> +	{ 0, false, false },
+
+Consider writing the state as 0b00, 0b01..., visually matching the
+spec.
+
+> +	{ 0, false, true  },
+> +	{ 1, false, false },
+> +	{ 1, false, true  },
+> +	{ 2, false, false },
+> +	{ 2, false, true  },
+> +	{ 3, false, false },
+> +	{ 3, false, true  },
+> +	{ 0, true,  false },
+> +	{ 0, true,  true  },
+> +	{ 1, true,  false },
+> +	{ 1, true,  true  },
+> +	{ 2, true,  false },
+> +	{ 2, true,  true  },
+> +};
+> +
+> +static u64 make_lr(unsigned int slot, const struct lr_case *c)
+> +{
+> +	u32 intid = MIN_SPI + slot;
+> +	u64 lr = FIELD_PREP(ICH_LR_STATE, c->state) | intid;
+> +
+> +	if (c->hw) {
+> +		u32 pintid = intid | (c->bit41 ? BIT(9) : 0);
+> +
+> +		lr |= ICH_LR_HW | FIELD_PREP(ICH_LR_PHYS_ID_MASK, pintid);
+> +	} else if (c->bit41) {
+> +		lr |= ICH_LR_EOI;
+> +	}
+> +
+> +	return lr;
+> +}
+
+This really is over-complicated. Why can't you simply iterate over the
+two ranges independently, and simply drive the EOI bit as needed?
+Being able to reason about a test is important, and having to guess
+what this is doing doesn't strike me as a very good move.
+
+Thanks,
 
 	M.
 
