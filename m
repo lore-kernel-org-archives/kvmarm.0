@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798273340;
-	b=HZqGiHX/dbq793KdSgYfV96KGGro/PsORIm+oi4jtb+OqG6wN/TtyE8UhEahXWe+UEVK
-	 Bg8mog492rmDEqvInr8eu9EARF2Hi3y2Bnw/Ljy/h55UoR4nUrRZJNq61e4jZ+7jYBIPA
-	 gW3CEj66lipaxoXkhW5RlvQT5uxZpqyBlCeFJcDm8D0MHNu74eyEXoJVJpzsKfhnfvmEe
-	 Lxms4alAMjFu7m5H+H04aYd/cGrbAAtq0offGvQnlqfYUvUrbaFJGUEDQhzgCkX+vKxx3
-	 RPkl29lL7xdcgeZur0sstIcPxXuNhWCkdzPbswGUNYeC1J49GLAgevJTtzAsxx+hXkA==
+	t=1798273437;
+	b=kxbty1ftIxdFAP1s9BaDN/iuxsQeU2MWgs5CW6du2ET9pZwj//eJr2DeG3UuXEa8/e/5
+	 q87HXjcOC26x2AaFDDLaK/rDflDA2gBe+KjwPcqW3nUfSG2hpCZf8OkT9OYhMwhuQVxkk
+	 ZEIo2JkX9dhAsXqmabjE3UUFLSTXHuhci5a/vz+akUQ4P4LkSV80Nj2DEFwVTLqJeMCY+
+	 nksz+tNWXFi+5+ea8asxbKTD7TMkgN15VHlRT45JtkNqDtrW18X4xx3Xr33atNc29SFsT
+	 CRO4SRTOoJpvoz6Akxxkf18RCkKazmLVHbQ8CnOnKpGoekejXvh2a93Wc/b9DRaotEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798273340;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798273437;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=vmSTbJNbNuvm9n/qqlVsfknULCPN2p2f87uhL0rhUmk=;
-	b=XX+aNQNWRmLnPKf6aSdfQV+czK4tcjFkypBEW8islKUWEFPzVjmSded9yd66kBflnZgM
-	 iGbgeyYusVur4VqMQKT4P1KImOK9tcT5wXoJ7vhYLCvVEXiMLZyVIORU0BMnxEDaD3vCK
-	 NhOc27mVLwdatRy7MeXVdCl/tFZNDqn31/Ft76X1H4sBt0Fk1Nb/MNn6L7hpnw0wbtvxQ
-	 MvZsm9wYhVrO1PPkKfCbPFOFfLNKZdE022IS/zHMxPJMjXDfkLKBRumRjKlZCaItABsKq
-	 SJByDfOjfnpZBUBeUCNsjFn4UsfxFVtR06poLO2BJ0DwKTQtbsYU5lrELXUseBiyhKA==
+	bh=yKT4QgOnAo4Um9WsqaOJhAzGVUaQ3feHcYYuDfpC2zw=;
+	b=y7XI84S29S+k9HAlo27mdjRlo+IxQrI6HNQflJA+wRdXK0kufwN13qXD5YVyaNl9IpMS
+	 hmXTYu/q7ubhcdIfbFF2SEh2DhZ9b/kiyledtOnIqYS1ll9TK08okMx0DYBQHwkuMTfFc
+	 WvRs6AJoeYOSvI8kMdPFxzBhTUApKyCgs7kbi4hi5ihHupqelY2XSEl5WvNunZ9tKXB7V
+	 G9BYOd6SR3+sIrkH5pq25zuRQ58W/0cL5hlUJ2cpOmG/suInGH3G1j1wyImLV/Yr4VirF
+	 NmQr6/goMNJIG49U4B/XrlDW5668cshbgGeXJOwUa9/a0dRdSbfp4qO5Ps8r6WV8WPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IgOp2Ad7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ofpI9PCW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAE9D606A31A;
-	Sat, 26 Dec 2026 08:22:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7356606A31A;
+	Sat, 26 Dec 2026 08:23:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IgOp2Ad7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6CD391F000DA;
-	Sat, 26 Dec 2026 08:22:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ofpI9PCW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15B251F000D9;
+	Sat, 26 Dec 2026 08:23:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798273340;
-	bh=vmSTbJNbNuvm9n/qqlVsfknULCPN2p2f87uhL0rhUmk=;
+	s=k20260515; t=1798273437;
+	bh=yKT4QgOnAo4Um9WsqaOJhAzGVUaQ3feHcYYuDfpC2zw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=IgOp2Ad7h3nvwKHfq1ccFAcrPwEDGg/oAQ+fsL1jwGYsRqtAmY6rtcmkuIRdesQ2w
-	 aL8kHWhNnW0OcucY2ieJdD5vaGgjw4hLRW5eKRCFAI0HuK2KJnDH5aTdiJ2NRnYkR8
-	 +gAWHAAcK/xoCYEcGaO+7y62TjBFBLasak3/vxPa2NlitT+E8PHjcXfbUZs22jgz1K
-	 UyrgXRjL/mouyPGznmu4ANXjxiaWOpqNkSYEFHNou+L353FAwAt5dZftlVStfFijJQ
-	 p2HhRGY1L63b3gwI5GmxHYmHi3SW49cz2CyHpkSnXYu76cq4JB7y9WFChEXBaN/31p
-	 50qmKlcACbgsg==
-Message-ID: <sashiko-outbox-288731@kernel.org>
+	b=ofpI9PCWxMa91TS6ZXV41+EH6E09iXh5rV0+GosU8vmfuH3pv5vZMQNp+XA8uHnzS
+	 7c2CJKrWbjZgoGGdusX9oRssOYPE/7ehbzAVhJNzrcOBvK/+iI8MCmB2fmDn0w8TdM
+	 UX/n3gdDidSIbJhlrINE9Q7mYvbQ6IqXMNVs2ZJFdDW8XM3nDYMT0gP5j3KVclAwrr
+	 jxPKUOmLPrEqGbDh+mO4xVNytoGdDPYnRpG6taHJpng07TrVeQg7ixBEWEX9Ti4ARf
+	 0h82kj3wK78QKXyIrHNrYLboa8do9MsaQlNidfdUQBKUdv+dyZ2nbhsq5A4zf1/x8x
+	 1StkxPvACgeWA==
+Message-ID: <sashiko-outbox-288732@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 09/13] KVM: arm64: Derive the HDBSS buffer size from
- the dirty ring
+Subject: Re: [PATCH v6 12/13] KVM: arm64: Document HDBSS buffer size ioctl
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Tian Zheng" <zhengtian10@huawei.com>
 Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev, "Oliver Upton" <oupton@kernel.org>, "Marc
  Zyngier" <maz@kernel.org>
-In-Reply-To: <20261226080223.1666764-10-zhengtian10@huawei.com>
+In-Reply-To: <20261226080223.1666764-13-zhengtian10@huawei.com>
 References: <20261226080223.1666764-1-zhengtian10@huawei.com>
- <20261226080223.1666764-10-zhengtian10@huawei.com>
+ <20261226080223.1666764-13-zhengtian10@huawei.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvmarm@lists.linux.dev
@@ -62,286 +61,152 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 26 Dec 2026 08:22:20 +0000
+Date: Sat, 26 Dec 2026 08:23:56 +0000
 
 Thank you for your contribution! Sashiko AI review found 7 potential
 issues to consider:
-- [High] KVM: arm64: kvm_vcpu_put_vhe() saves unloaded HDBSSPROD_EL2
-  over prod offset
-- [Medium] KVM: arm64: 64x larger preempt-disabled drain in
-  kvm_flush_hdbss_buffer()
-- [Medium] KVM: arm64: Data race on hdbss_buffer_size and
-  hdbss_prod_offset
-- [Medium] KVM: arm64: High-order alloc_pages() exceeds
-  PAGE_ALLOC_COSTLY_ORDER
-- [Low] KVM: arm64: Unconfirmed HDBSSPROD_EL2.INDEX non-zero offset
-  behavior
-- [Low] KVM: arm64: Unconfirmed HDBSSBR_EL2.SZ below stage-2 granule
-  size
-- [Low] KVM: arm64: data race updating HDBSS sizing in
-  kvm_arch_vcpu_create()
+- [Medium] KVM: arm64: HDBSS capability and ring reservation ignore
+  kvm_supports_hafdbs()
+- [Medium] KVM: arm64: dirty ring silently overwrites HDBSS buffer size
+  without doc
+- [Medium] KVM: arm64: HDBSS buffer leak on error path in
+  __kvm_vcpu_set_target()
+- [Medium] KVM: arm64: HDBSS buffers retained indefinitely on idle or
+  stopped vCPUs
+- [Low] KVM: arm64: doc misstates post-disable -EBUSY duration for HDBSS
+  buffer size
+- [Low] KVM: arm64: doc misstates -EINVAL and same-size bypass for HDBSS
+  buffer size
+- [Low] KVM: arm64: KVM_CHECK_EXTENSION returns mutable HDBSS size
+  locklessly on VM fd
 --
 
-commit 1f027e15ed11e0646fef6581c30446c99ea3583e
+commit bbb9e0f6ddc90f7fa69aaa8f8343807d100dc060
 Author: Tian Zheng <zhengtian10@huawei.com>
 
-KVM: arm64: Derive the HDBSS buffer size from the dirty ring
+KVM: arm64: Document HDBSS buffer size ioctl
 
-This commit derives the per-VM HDBSS buffer size and producer start offset
-from kvm->dirty_ring_size on vCPU creation, and exposes the usable entry
-count to the dirty ring via kvm_cpu_dirty_log_size().
+This commit documents the KVM_CAP_ARM_HDBSS_BUFFER_SIZE VM capability in
+Documentation/virt/kvm/api.rst, describing its parameters, return values,
+dirty-ring interaction, and KVM_CHECK_EXTENSION behavior.
 
-Link: https://lore.kernel.org/all/axGOdB0ZfoJEZsvD@LeoBrasDK/
-
-> diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
-> index 4c35791171270..230485056b758 100644
-> --- a/arch/arm64/kvm/arm.c
-> +++ b/arch/arm64/kvm/arm.c
-> @@ -613,6 +613,13 @@ int kvm_arch_vcpu_create(struct kvm_vcpu *vcpu)
->  	if (err)
->  		kvm_vgic_vcpu_destroy(vcpu);
+> diff --git a/Documentation/virt/kvm/api.rst b/Documentation/virt/kvm/api.=
+rst
+> index 1bd73e9fad53e..fba295384e096 100644
+> --- a/Documentation/virt/kvm/api.rst
+> +++ b/Documentation/virt/kvm/api.rst
+> @@ -9221,6 +9221,31 @@ enabled, cmma can't be enabled anymore and pfmfi a=
+nd the storage key
+>  interpretation are disabled. If cmma has already been enabled or the
+>  hpage_2g module parameter is not set to 1, -EINVAL is returned.
 > =20
-> +	/*
-> +	 * Derive the HDBSS buffer size from the dirty ring size before
-> +	 * the generic ring allocation computes its soft limit from the
-> +	 * reservation.
-> +	 */
-> +	kvm_arch_update_hdbss_buffer_size(vcpu->kvm);
+> +7.48 KVM_CAP_ARM_HDBSS_BUFFER_SIZE
+> +-----------------------------------
 > +
->  	return err;
->  }
+> +:Architectures: arm64
+> +:Target: VM
+> +:Parameters: args[0] is the per-vCPU HDBSS buffer size in bytes
+> +:Returns: 0 on success; -EINVAL if the size is invalid; -EBUSY if any
+> +          vCPU still holds an allocated buffer (including briefly
+> +          after a disable).  Setting the already-configured size is
+> +          always allowed.
 
 [Severity: Low]
-Can calling kvm_arch_update_hdbss_buffer_size() unconditionally on every
-KVM_CREATE_VCPU trigger a data race on kvm->arch.hdbss_buffer_size and
-kvm->arch.hdbss_prod_offset?
+Does the :Returns: line accurately describe when -EINVAL is returned and wh=
+en
+setting the already-configured size is allowed?
 
-kvm_arch_vcpu_create() runs under kvm->lock and performs plain writes to
-both fields on every vCPU creation.  Once vCPU 0 exists, it can run
-kvm_flush_hdbss_buffer() under vcpu->mutex or kvm_arm_vcpu_alloc_hdbss()
-under kvm->arch.config_lock without holding kvm->lock, performing plain
-reads of the same fields and triggering KCSAN reports.
+In arch/arm64/kvm/arm.c, kvm_vm_ioctl_enable_cap() returns -EINVAL for
+non-zero cap->flags, unsupported HDBSS, or an active dirty ring before it
+reaches the check that allows re-setting the current size.  Calling
+KVM_ENABLE_CAP with the already-configured size in dirty-ring mode therefore
+fails with -EINVAL rather than succeeding.
 
-Computing the sizing only when creating the first vCPU and using
-WRITE_ONCE()/READ_ONCE() for lockless readers would avoid the race.
+[Severity: Medium]
+Can HDBSS buffers remain pinned indefinitely on idle or stopped vCPUs after
+a disable or allocation failure?
 
-> diff --git a/arch/arm64/kvm/dirty_bit.c b/arch/arm64/kvm/dirty_bit.c
-> index c1dee79c401bf..113dc1daa2124 100644
-> --- a/arch/arm64/kvm/dirty_bit.c
-> +++ b/arch/arm64/kvm/dirty_bit.c
-> @@ -34,7 +34,7 @@ int kvm_arm_vcpu_alloc_hdbss(struct kvm_vcpu *vcpu)
->  		return -ENOMEM;
-> =20
->  	vcpu->arch.hdbss.hdbssbr_el2 =3D HDBSSBR_EL2(page_to_phys(hdbss_pg), sz=
-_encoded);
-> -	vcpu->arch.hdbss.hdbssprod_el2 =3D 0;
-> +	vcpu->arch.hdbss.hdbssprod_el2 =3D vcpu->kvm->arch.hdbss_prod_offset;
->  	vcpu->arch.hdbss.buddy_order =3D buddy_order;
->  	/* Publish the buffer last: lockless readers gate on hdbss_pg. */
->  	WRITE_ONCE(vcpu->arch.hdbss.hdbss_pg, hdbss_pg);
+kvm_arch_update_hw_dirty_mode() allocates buffers synchronously for all
+vCPUs, but both the disable path and the mid-loop allocation-failure
+fallback rely solely on KVM_REQ_RELOAD_STAGE2 to free them in
+kvm_handle_reload_stage2().
 
-[Severity: High]
-Can kvm_vcpu_put_vhe() overwrite vcpu->arch.hdbss.hdbssprod_el2 with a
-stale hardware SYS_HDBSSPROD_EL2 value and lose hdbss_prod_offset?
+Because that request is only handled inside KVM_RUN and does not unblock a
+WFI-halted vCPU in kvm_vcpu_check_block() (or reach sleeping, suspended, or
+paused vCPUs), up to SZ_2M per vCPU stays pinned indefinitely and
+KVM_CAP_ARM_HDBSS_BUFFER_SIZE keeps failing with -EBUSY.
 
-When dirty logging is enabled on a running VM (in commit "KVM: arm64:
-Derive the VM hardware dirty mode from dirty logging"),
-kvm_arm_vcpu_alloc_hdbss() runs without vcpu->mutex while a vCPU is
-already loaded with hdbss_pg =3D=3D NULL:
+[Severity: Medium]
+Does __kvm_vcpu_set_target() leak the HDBSS buffer when kvm_setup_vcpu()
+fails?
 
-CPU0 (vCPU)                       CPU1 (KVM_SET_USER_MEMORY_REGION)
-kvm_vcpu_load_vhe()
-  __load_hdbss()
-    hdbss_pg =3D=3D NULL -> return
-                                  kvm_arm_vcpu_alloc_hdbss()
-                                    hdbssprod_el2 =3D hdbss_prod_offset
-                                    WRITE_ONCE(hdbss_pg, pg)
-kvm_vcpu_put_vhe()
-  if (READ_ONCE(hdbss_pg))
-    hdbssprod_el2 =3D read_sysreg_s(SYS_HDBSSPROD_EL2)
-                                  <-- clobbers offset with stale 0
+If kvm_hdbss_enabled(kvm) is true, __kvm_vcpu_set_target() calls
+kvm_arm_vcpu_alloc_hdbss(vcpu) before kvm_setup_vcpu(vcpu), but the error
+path jumps to out_unlock without calling kvm_arm_vcpu_free_hdbss(vcpu).
 
-On reload, __load_hdbss() programs INDEX =3D 0 into SYS_HDBSSPROD_EL2, so
-hardware writes dirty GPAs starting at index 0 while
-kvm_flush_hdbss_buffer() only scans [hdbss_prod_offset, curr_idx),
-silently dropping up to 384 dirty pages on a 4KB dirty ring during live
-migration.
-
-In addition, publishing hdbss_pg with WRITE_ONCE() rather than
-smp_store_release() paired with smp_load_acquire() does not order
-hdbssbr_el2 and hdbssprod_el2 visibility for lockless readers on arm64.
-
-Tracking whether HDBSS state was actually loaded on the CPU before saving
-SYS_HDBSSPROD_EL2 in kvm_vcpu_put_vhe(), and using release/acquire
-ordering for hdbss_pg, would prevent both issues.
+Because the vCPU is never marked initialized, kvm_vcpu_first_run_init()
+rejects KVM_RUN with -ENOEXEC, so kvm_handle_reload_stage2() can never run
+to free it.  The pages stay pinned until vCPU destruction and
+kvm_any_vcpu_hdbss_buffer() permanently forces -EBUSY on buffer size change=
+s.
 
 [ ... ]
 
-> @@ -87,14 +87,15 @@ void kvm_flush_hdbss_buffer(struct kvm_vcpu *vcpu)
->  	prod =3D read_sysreg_s(SYS_HDBSSPROD_EL2);
->  	curr_idx =3D HDBSSPROD_IDX(prod);
-> =20
-> -	if (curr_idx =3D=3D 0)
-> +	if (curr_idx =3D=3D kvm->arch.hdbss_prod_offset)
->  		return;
-> =20
->  	hdbss_buf =3D page_address(pg);
-> =20
-> +	/* Entries live at [offset, curr_idx). */
->  	/* kvm_vcpu_mark_page_dirty() resolves the memslot under SRCU. */
->  	srcu_idx =3D srcu_read_lock(&kvm->srcu);
-> -	for (idx =3D 0; idx < curr_idx; idx++) {
-> +	for (idx =3D kvm->arch.hdbss_prod_offset; idx < curr_idx; idx++) {
->  		u64 gpa;
-> =20
->  		gpa =3D hdbss_buf[idx];
-
-[Severity: Medium]
-Can draining a full HDBSS buffer here hold preemption disabled for too
-long now that the buffer scales up to 256KB?
-
-kvm_arch_vcpu_ioctl_run() calls kvm_flush_hdbss_buffer() inside its
-preempt_disable() section.  With a 1MB dirty ring, this patch grows the
-buffer from 512 entries (4KB) to 32,768 entries (256KB), so one full
-drain executes up to 32,768 memslot lookups and kvm_dirty_ring_push()
-calls into vmalloc-backed ring memory without re-enabling preemption,
-causing scheduling latency spikes on that host CPU.
-
-Since vcpu->mode is already OUTSIDE_GUEST_MODE and
-kvm_vcpu_put_vhe()/kvm_vcpu_load_vhe() save and restore SYS_HDBSSPROD_EL2
-across preemption, moving the drain out of the preempt-disabled region
-would avoid the latency regression.
-
-[ ... ]
-
-> @@ -106,7 +107,8 @@ void kvm_flush_hdbss_buffer(struct kvm_vcpu *vcpu)
->  	}
->  	srcu_read_unlock(&kvm->srcu, srcu_idx);
-> =20
-> -	prod &=3D ~HDBSSPROD_EL2_INDEX_MASK;
-> +	prod =3D (prod & ~HDBSSPROD_EL2_INDEX_MASK) |
-> +	       kvm->arch.hdbss_prod_offset;
->  	write_sysreg_s(prod, SYS_HDBSSPROD_EL2);
->  	vcpu->arch.hdbss.hdbssprod_el2 =3D prod;
->  	isb();
+> +It can be set any time HDBSS is off and takes effect at the next
+> +enable.  Dirty-ring mode rejects it, as the size there is derived
+> +from the ring size.
 
 [Severity: Low]
-Does FEAT_HDBSS impose any restriction on programming a non-zero initial
-or reset value into HDBSSPROD_EL2.INDEX, or change how hardware computes
-the buffer-full point when INDEX starts non-zero?
+Is it accurate to say the buffer size can be set any time HDBSS is off and
+that post-disable -EBUSY occurs only briefly?
 
-This rests on an architecture detail that could not be confirmed from the
-kernel source.  For 4KB and 8KB dirty rings on 4KB hosts,
-hdbss_prod_offset is 384 or 256, and kvm_flush_hdbss_buffer() drains only
-[hdbss_prod_offset, curr_idx) before resetting INDEX to hdbss_prod_offset;
-if the architecture restricts non-zero starting offsets or wraps below the
-offset, hardware could raise unexpected faults or silently drop dirty page
-entries.
-
-[ ... ]
-
-> @@ -136,3 +138,33 @@ int kvm_handle_hdbss_fault(struct kvm_vcpu *vcpu)
->  	write_sysreg_s(prod & ~HDBSSPROD_EL2_FSC_MASK, SYS_HDBSSPROD_EL2);
->  	return -EFAULT;
->  }
-> +
-> +void kvm_arch_update_hdbss_buffer_size(struct kvm *kvm)
-> +{
-> +	unsigned long usable_entries;
-> +
-> +	if (!system_supports_hdbss())
-> +		return;
-> +
-> +	if (!kvm->dirty_ring_size)
-> +		return;
-> +
-> +	/*
-> +	 * Half the ring's entries, rounded down to keep the size a
-> +	 * power of two for the HDBSSBR_EL2.SZ encoding.
-> +	 */
-> +	usable_entries =3D rounddown_pow_of_two(kvm->dirty_ring_size /
-> +					      (2 * sizeof(struct kvm_dirty_gfn)));
-> +
-> +	kvm->arch.hdbss_buffer_size =3D
-> +		clamp(usable_entries * sizeof(u64), KVM_ARM_HDBSS_MIN_SIZE,
-> +		      KVM_ARM_HDBSS_MAX_SIZE);
+Because kvm_handle_reload_stage2() only frees vcpu->arch.hdbss.hdbss_pg
+inside KVM_RUN, any vCPU halted in WFI, powered off, suspended, or paused
+outside KVM_RUN retains its buffer and causes -EBUSY indefinitely after
+HDBSS is disabled.
 
 [Severity: Medium]
-Can clamping hdbss_buffer_size only at KVM_ARM_HDBSS_MAX_SIZE (2MB) push
-kvm_arm_vcpu_alloc_hdbss() into costly high-order allocations that stall
-or fail on fragmented hosts?
+Should the dirty-ring interaction either reject enabling the ring after a
+buffer size was configured, or document that the size is silently
+overwritten?
 
-Large dirty rings up to 1MB are allocated with __vmalloc(), whereas
-kvm_arm_vcpu_alloc_hdbss() calls alloc_pages() per vCPU while holding
-kvm->arch.config_lock in __kvm_vcpu_set_target().  On 4KB hosts, 256KB to
-1MB rings request order 4 to 6 contiguous pages (order 4 on 16KB hosts),
-exceeding PAGE_ALLOC_COSTLY_ORDER, which triggers direct compaction and
-reclaim stalls or -ENOMEM failures that abort vCPU initialization.
+Enabling KVM_CAP_DIRTY_LOG_RING first causes KVM_CAP_ARM_HDBSS_BUFFER_SIZE
+to fail with -EINVAL, but enabling them in the reverse order succeeds and
+kvm_arch_vcpu_create() -> kvm_arch_update_hdbss_buffer_size() then silently
+overwrites kvm->arch.hdbss_buffer_size with the ring-derived size.
 
-Capping the auto-derived size at PAGE_SIZE << PAGE_ALLOC_COSTLY_ORDER (or
-falling back to a smaller order) would avoid fragmentation failures.
+> +
+> +KVM_CHECK_EXTENSION returns the maximum supported size (``SZ_2M``)
+> +when queried without a VM, or the per-VM buffer size when queried
+> +with a VM.  A return value of 0 means the system does not support
+> +HDBSS.
 
 [Severity: Low]
-Does FEAT_HDBSS forbid encoding an HDBSSBR_EL2.SZ buffer size smaller than
-the stage-2 translation granule configured in VTCR_EL2.TG0?
+Should KVM_CHECK_EXTENSION return the same maximum size on a VM fd as on
+/dev/kvm, and is the VM fd read missing synchronization?
 
-This rests on an architecture detail that could not be confirmed from the
-kernel source.  On 16KB hosts with a 16KB dirty ring (or 64KB hosts with a
-64KB or 128KB ring), hdbss_buffer_size is set to 4KB (or 16KB/32KB) and
-encoded directly into HDBSSBR_EL2.SZ; if the architecture disallows buffer
-sizes below the stage-2 granule, those configurations would program an
-invalid HDBSSBR_EL2.SZ and risk unpredictable behavior or HDBSS faults.
+Overloading KVM_CHECK_EXTENSION to return SZ_2M on /dev/kvm but the mutable
+per-VM kvm->arch.hdbss_buffer_size (defaulting to PAGE_SIZE) on a VM fd
+conflicts with section 4.4 of Documentation/virt/kvm/api.rst, which
+encourages querying capabilities on the VM fd.
 
-> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
-> index c1f733d7d2a41..b3edec08c42b4 100644
-> --- a/arch/arm64/kvm/mmu.c
-> +++ b/arch/arm64/kvm/mmu.c
-> @@ -3176,3 +3176,15 @@ static int kvm_vm_init_vm_s2_ops(struct kvm *kvm)
->  		return -EINVAL;
->  	return 0;
->  }
-> +
-> +int kvm_cpu_dirty_log_size(struct kvm *kvm)
-> +{
-> +	if (!kvm->dirty_ring_size)
-> +		return 0;
-> +
-> +	if (!system_supports_hdbss())
-> +		return 0;
-> +
-> +	return kvm->arch.hdbss_buffer_size / sizeof(u64) -
-> +	       kvm->arch.hdbss_prod_offset;
-> +}
+In addition, kvm_vm_ioctl_check_extension() reads
+kvm->arch.hdbss_buffer_size without kvm->lock or READ_ONCE(), creating a
+data race with concurrent KVM_ENABLE_CAP or vCPU creation writes.
 
 [Severity: Medium]
-Is there a data race on kvm->arch.hdbss_buffer_size and
-kvm->arch.hdbss_prod_offset when kvm_cpu_dirty_log_size() reads them
-without kvm->lock?
+Should HDBSS capability queries and dirty-ring reservation check
+kvm_supports_hafdbs() instead of only system_supports_hdbss()?
 
-kvm_vm_ioctl_enable_dirty_log_ring() calls kvm_dirty_ring_get_rsvd_entries()
-before taking kvm->lock, so a concurrent KVM_ENABLE_CAP(KVM_CAP_DIRTY_LOG_R=
-ING)
-races with KVM_CREATE_VCPU(0) updating both fields from their initial
-defaults:
+kvm_arch_update_hw_dirty_mode() returns early unless kvm_supports_hafdbs()
+is true (requiring CONFIG_ARM64_HW_AFDBM, ARM64_HW_DBM, and no DBM errata),
+whereas has_vhe_hdbss() only checks VHE and the CPUID feature.
 
-CPU0 (KVM_CREATE_VCPU)          CPU1 (KVM_CAP_DIRTY_LOG_RING)
-mutex_lock(&kvm->lock)
-kvm_arch_vcpu_create()
-  kvm_arch_update_hdbss_buffer_size()
-    hdbss_buffer_size =3D ...
-    hdbss_prod_offset =3D ...
-                                kvm_vm_ioctl_enable_dirty_log_ring()
-                                  kvm_dirty_ring_get_rsvd_entries()
-                                    kvm_cpu_dirty_log_size()
-                                      reads hdbss_buffer_size and
-                                      hdbss_prod_offset  <-- data race
-                                  mutex_lock(&kvm->lock)
-
-Besides triggering KCSAN reports, observing an inconsistent pair of
-hdbss_buffer_size and hdbss_prod_offset can cause the concurrent
-KVM_CAP_DIRTY_LOG_RING ioctl to return an inconsistent errno (-EINVAL vs
--E2BIG).
+On a VHE host with FEAT_HDBSS where kvm_supports_hafdbs() is false,
+KVM_CHECK_EXTENSION advertises SZ_2M instead of 0, buffer-size ioctls are
+accepted with no effect, and kvm_cpu_dirty_log_size() wastes up to half of
+every vCPU dirty ring reserving entries for HDBSS that can never be armed.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226080223.1666=
-764-1-zhengtian10@huawei.com?part=3D9
+764-1-zhengtian10@huawei.com?part=3D12
