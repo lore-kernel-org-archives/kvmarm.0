@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.226
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.221
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798272161;
-	b=YkowpJf7bMHzneRCV/cyHy0D0ihB4mjoJth/azIAZfLyxa0M5RScU/Q/cVs3Gp4eL3HT
-	 ZTofAAeLN99WbPqBNaW4bQhox7U3tbSGRLhyEWHI+N8vCihF0et9wkLa9VvFNjq3PeRZs
-	 JMFeqYxWe7E+oMkPSpQmBnKW1+n+t1vwkMm5mBOlNI5D1F/VFJpY8RJucVSxymed9UBKY
-	 0A3IoCjAF3B7KLetSvWV62aJH0NLwpIkLAsE2VWhxHeMA8gFz+5CZZ9sQeANcIJAtxzft
-	 NFXQfqk+ONjxt9yy7r27VF62q7BbJsburR/psnyWBmsDGTRLkrqXoEIgMbI/7V56cdg==
+	b=HcSANywJD/6lMMOqs1P0nyq869WRh8S9Q5JKQ5ywm1UaoWzBVJCVX4XEYYyESJqjlPu5
+	 OD0vPJSrepqb9DYq9mf58XpybIHoR4ov1GipEIwUUWKoZog0uNizNS/c2RzBW1cLP5leA
+	 vzu4V8TsqT+MUlRkPsy6IajXKPlUtBU2RBQwiTBVClY+xk+gYXpg+H0fCnGY5hcPZHivB
+	 7EQT/e589rUAWbR1y2heQk4tAlA7U5El40t4m9dthMck3z9ZDRhx35RMTG/6cp7EtRKkL
+	 R93F8m2Vjj9R+skOFKsCaEnqiadShWNo69QT6zzt3cYLNzYODB2II62EsDIyEGfPMcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798272161;
 	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=a8ZadHFV2EZo4yZsQG7anvgj+wadyV2i/yDVCPz/OPE=;
-	b=d5gcsj6ZoeiZLs/WA/wHhMnwyJJ6Sw/KflXrWly9MiSIzNNfZdZv07CxxT4FOFloQlNU
-	 B8TYuDb/rieLtVW7fYwOd/ZBHIsQ9wb+Jw1IKR7dJ0mz1TlqHyOPD5BqzXpoWtnKDFmLU
-	 MpovblKuSBmbRcgTRw+jtMip/Behl59DIwp69W2xwCICMMx8//TsE/cQoClADx0EgdJfO
-	 +A374JJLnDfcSjoHWjdp+w2yLaKOZXQPVZAc5FJ3ovynIEAqZIWeixOyIcvBxAJwJj72k
-	 MQZRo5D2C3g0lTcvX2oT3sh42KBflQfy1qYxAVd/3ZDTuMNxqWk1Z2vUmUpCpfLD4yA==
+	bh=cxt7vlAep+I3/WllmhpVYkmXDSD+qgndu/yuwMZpml4=;
+	b=GDLu0n4aqywIa768L52Vf2WN7z3FV8hmsDiO8kJbBjhN96rguJ+l6S/LkAQcU9A6TUbV
+	 Y1fgge8r99l+6oR+rqZBJr67O84UTOV6XYZD8PyNE1mS1rvbUOAkGPeDBaK4ErZrGYJWl
+	 l6iALMQcEXCpff4vypj+Z6048AhHZ3Lb82513oJgzxP+mVcWt3Z7rnDOM3BykSBJPo7mO
+	 Hu0GkeyfbjwesUyxhXmr+7Ne4t9wk3blJBzUQ1ZyFJ6XDG5JLs6fxoQu5V2cMzc2dKsXs
+	 B7QbzXcILkXNh2YtcNlmyxVoHM5pQ/Pj6rwVu9FR2aFTvvcJS9the/zHWp4a9PL/U0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=huawei.com;
 	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=QwGlOxO0;
-	arc=none smtp.remote-ip=113.46.200.226
-Received: from canpmsgout11.his.huawei.com (canpmsgout11.his.huawei.com [113.46.200.226])
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=2oDg7qN7;
+	arc=none smtp.remote-ip=113.46.200.221
+Received: from canpmsgout06.his.huawei.com (canpmsgout06.his.huawei.com [113.46.200.221])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92F8560A2605
-	for <kvmarm@lists.linux.dev>; Sat, 26 Dec 2026 08:02:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92F8560A2605
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49CD4606A32A
+	for <kvmarm@lists.linux.dev>; Sat, 26 Dec 2026 08:02:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49CD4606A32A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=QwGlOxO0
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=2oDg7qN7
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
 	c=relaxed/relaxed; q=dns/txt;
 	h=From;
-	bh=a8ZadHFV2EZo4yZsQG7anvgj+wadyV2i/yDVCPz/OPE=;
-	b=QwGlOxO0eL9WLDXElWOEdG1eQabM/1PXdLwLQMvhrUQrZjIoWhyJIjesDnvSBJfAOty4TtpWY
-	seO1LcBeFkEpuoRB2K/xGA206CvvOzHkotZRfTRqJddkh6kWlYDM1JMOmELUMn+GOi5EgmgpCoF
-	9OckNWWdfaS5DL8lCSRN5oE=
-Received: from mail.maildlp.com (unknown [172.19.163.214])
-	by canpmsgout11.his.huawei.com (SkyGuard) with ESMTPS id 4jxFQm4yxPzKm5D;
-	Sat, 26 Dec 2026 16:00:48 +0800 (CST)
+	bh=cxt7vlAep+I3/WllmhpVYkmXDSD+qgndu/yuwMZpml4=;
+	b=2oDg7qN74Ita5jNBrnis8kR0hetYEvMdnJwJufTk1KmRSs3rsY2v5xInS6ikr5x+LayYcrlMj
+	QFZl03UduLcj/R4VfqGEM8PoEg1/U7eY5K2yUzrJdA/y0LZTUppVU9T7R66vqAJ91h3hmDsxn+p
+	2Fm0/AVx14UitseRBYwVC48=
+Received: from mail.maildlp.com (unknown [172.19.162.223])
+	by canpmsgout06.his.huawei.com (SkyGuard) with ESMTPS id 4jxFQp3SnyzRhQZ;
+	Sat, 26 Dec 2026 16:00:50 +0800 (CST)
 Received: from kwepemr100010.china.huawei.com (unknown [7.202.195.125])
-	by mail.maildlp.com (Postfix) with ESMTPS id 917594056C;
-	Sat, 26 Dec 2026 16:02:28 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTPS id 70F8140561;
+	Sat, 26 Dec 2026 16:02:29 +0800 (CST)
 Received: from huawei.com (10.50.163.32) by kwepemr100010.china.huawei.com
  (7.202.195.125) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Sat, 26 Dec
- 2026 16:02:27 +0800
+ 2026 16:02:28 +0800
 From: Tian Zheng <zhengtian10@huawei.com>
 To: <pbonzini@redhat.com>, <corbet@lwn.net>, <catalin.marinas@arm.com>,
 	<will@kernel.org>, <maz@kernel.org>, <oupton@kernel.org>,
@@ -65,9 +65,9 @@ CC: <seanjc@google.com>, <skhan@linuxfoundation.org>, <rdunlap@infradead.org>,
 	<caijian18@h-partners.com>, <chenxuebin4@huawei.com>,
 	<tangchengchang@huawei.com>, <liuyonglong@huawei.com>,
 	<yezhenyu2@huawei.com>, <yubihong@huawei.com>, <leo.bras@arm.com>
-Subject: [PATCH v6 03/13] KVM: arm64: Introduce a dedicated walker for stage2 write-protect
-Date: Sat, 26 Dec 2026 16:02:13 +0800
-Message-ID: <20261226080223.1666764-4-zhengtian10@huawei.com>
+Subject: [PATCH v6 04/13] KVM: arm64: Add KVM_REQ_RELOAD_STAGE2
+Date: Sat, 26 Dec 2026 16:02:14 +0800
+Message-ID: <20261226080223.1666764-5-zhengtian10@huawei.com>
 X-Mailer: git-send-email 2.33.0
 In-Reply-To: <20261226080223.1666764-1-zhengtian10@huawei.com>
 References: <20261226080223.1666764-1-zhengtian10@huawei.com>
@@ -87,63 +87,65 @@ X-ClientProxiedBy: kwepems200001.china.huawei.com (7.221.188.67) To
 
 From: Leonardo Bras <leo.bras@arm.com>
 
-The new walker clears S2AP[1] on leaf entries.  On block entries it
-also clears DBM, so blocks still fault for lazy hugepage splitting
-when DBM is used as the stage-2 write permission.
+Add a vcpu request to exit the guest, reload stage-2, and come back
+to the guest.
 
-Without FEAT_HAFDBS, or when DBM is not used, there is no change in
-faulting behavior.
+This will be used by subsequent patches that enable S2 HAFDBS and
+HDBSS, as they may need to change VTCR bits for enabling/disabling
+the feature when the vcpus are still running.
 
-Link: https://lore.kernel.org/all/20260901171558.2674031-4-leo.bras@arm.com/
+Link: https://lore.kernel.org/all/20260901171558.2674031-5-leo.bras@arm.com/
 Signed-off-by: Leonardo Bras <leo.bras@arm.com>
+[zhengtian: reword the commit message]
 Signed-off-by: Tian Zheng <zhengtian10@huawei.com>
 ---
- arch/arm64/kvm/hyp/pgtable.c | 30 ++++++++++++++++++++++++++----
- 1 file changed, 26 insertions(+), 4 deletions(-)
+ arch/arm64/include/asm/kvm_host.h |  2 ++
+ arch/arm64/kvm/arm.c              | 12 ++++++++++++
+ 2 files changed, 14 insertions(+)
 
-diff --git a/arch/arm64/kvm/hyp/pgtable.c b/arch/arm64/kvm/hyp/pgtable.c
-index d568eba9e69c..c8b242f5e32d 100644
---- a/arch/arm64/kvm/hyp/pgtable.c
-+++ b/arch/arm64/kvm/hyp/pgtable.c
-@@ -1325,12 +1325,34 @@ static int stage2_update_leaf_attrs(struct kvm_pgtable *pgt, u64 addr,
- 	return 0;
+diff --git a/arch/arm64/include/asm/kvm_host.h b/arch/arm64/include/asm/kvm_host.h
+index 69c895caaad3..b1e3b0a16f23 100644
+--- a/arch/arm64/include/asm/kvm_host.h
++++ b/arch/arm64/include/asm/kvm_host.h
+@@ -62,6 +62,8 @@
+ #define KVM_REQ_MAP_L1_VNCR_EL2		KVM_ARCH_REQ(10)
+ #define KVM_REQ_VGIC_PROCESS_UPDATE	KVM_ARCH_REQ(11)
+ #define KVM_REQ_RELOAD_GICv5		KVM_ARCH_REQ(12)
++#define KVM_REQ_RELOAD_STAGE2 \
++	KVM_ARCH_REQ_FLAGS(13, KVM_REQUEST_WAIT)
+
+ /* Bit indices for kvm_arch::flags */
+ enum {
+diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
+index 87ba67110a85..86ed0b34ea2f 100644
+--- a/arch/arm64/kvm/arm.c
++++ b/arch/arm64/kvm/arm.c
+@@ -1257,6 +1257,15 @@ static int kvm_vcpu_suspend(struct kvm_vcpu *vcpu)
+ 	return 1;
  }
 
-+static int stage2_wrprotect_walker(const struct kvm_pgtable_visit_ctx *ctx,
-+				   enum kvm_pgtable_walk_flags visit)
++static void kvm_handle_reload_stage2(struct kvm_vcpu *vcpu)
 +{
-+	kvm_pte_t new = ctx->old & ~KVM_PTE_LEAF_ATTR_LO_S2_S2AP_W;
++	unsigned long flags;
 +
-+	/* We remove DBM on blocks so they can fault and get split */
-+	if (ctx->level < KVM_PGTABLE_LAST_LEVEL)
-+		new &= ~KVM_PTE_LEAF_ATTR_HI_S2_DBM;
-+
-+	/*
-+	 * We may race with the CPU trying to set the access flag here,
-+	 * but worst-case the access flag update gets lost and will be
-+	 * set on the next access instead.
-+	 */
-+	if (kvm_pte_valid(ctx->old) && ctx->old != new)
-+		WRITE_ONCE(*ctx->ptep, new);
-+
-+	return 0;
++	local_irq_save(flags);
++	__load_stage2(vcpu->arch.hw_mmu);
++	local_irq_restore(flags);
 +}
 +
- int kvm_pgtable_stage2_wrprotect(struct kvm_pgtable *pgt, u64 addr, u64 size)
- {
--	return stage2_update_leaf_attrs(pgt, addr, size, 0,
--					KVM_PTE_LEAF_ATTR_LO_S2_S2AP_W,
--					NULL, NULL,
--					KVM_PGTABLE_WALK_IGNORE_EAGAIN);
-+	struct kvm_pgtable_walker walker = {
-+		.cb	= stage2_wrprotect_walker,
-+		.flags	= KVM_PGTABLE_WALK_LEAF,
-+	};
-+
-+	return kvm_pgtable_walk(pgt, addr, size, &walker);
- }
+ /**
+  * check_vcpu_requests - check and handle pending vCPU requests
+  * @vcpu:	the VCPU pointer
+@@ -1319,6 +1328,9 @@ static int check_vcpu_requests(struct kvm_vcpu *vcpu)
+ 		if (kvm_dirty_ring_check_request(vcpu))
+ 			return 0;
 
- void kvm_pgtable_stage2_mkyoung(struct kvm_pgtable *pgt, u64 addr,
++		if (kvm_check_request(KVM_REQ_RELOAD_STAGE2, vcpu))
++			kvm_handle_reload_stage2(vcpu);
++
+ 		check_nested_vcpu_requests(vcpu);
+ 	}
+
 --
 2.33.0
 
