@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798273092;
-	b=Qf9so5f+qwGajupyXqDHSJLvrVAiGLA3Cyky0itDfQhAhCXTfwCnbrf4T2vYXMdbAjRn
-	 pEv6H7y09ClQbYu0sJHIgBHV2dvZ2olOFXhpukwPadzjGoW1gyfM/rcGdkHP4xz56fWtn
-	 q/BC7kz4P9Wh9nqadbkT1NyEYje/A9bOe65TGbP0zkAzwzPa7V6/BwOm06znpb40DL7uX
-	 0Bcy6U7pB1YluVy54She0Zy2YKvVCdFSYWQ9am+vVaVES6Aue/P9wJI9nGQNvkTOdWOsN
-	 VDS9/och5qTPntuLOopqAknj37R67xQsAvoeiPbkDESsiAlxdO6soDxQUlQ7skGX2Bw==
+	t=1798273103;
+	b=0Nit2fiVRLblf8KJqdPVqRLbDBxFsFgoO+HrEW1PE2xgqgsNstR1Blo5M7pnooOr5biQ
+	 ZnnNb0oiHBDjk+xg+UV1VPCbGiu4Qm9ruU8fjc3cEAu0WDxagvylpWJJsZ1rj36lhfjwq
+	 V+zjz0qnxQN8BvMYaZtR3XVqr/juNP7wFk253x7oGwpMIPbiR14NL5K5kIJs5x3jCpSlQ
+	 xDWJP1TJPCR/9EJcupEJTeTs6UPNF4kxMQypRK92gEBVgsQmKsGyQjYiMhKF8BXz2oktz
+	 9Z+C9qoC6dVzwE3FDI1wpioTK92CppqlUghcEijoHVPUiTJAZHFE0CorPbri+Ab4gnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798273092;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798273103;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=oRRuN4QeGzPeXpcxBaiYzWblmhxnT5Iu/2WPVPFm5RM=;
-	b=i4H9tBWO0rVG02gCFYfltnWrfCGdUqWIulUFgEku3eNklWeERsdtBkNkTVLBv0rkGQQ1
-	 DH60Dtm28jULBIFa6WzCLdS5mh+C64qd3YIwrpMzcXx3cqZehO+OK6jbGvCd1lL1mU1V4
-	 hdK3Cgr630RxqWDZLVfe0bBz/gM983LEJIpEVi/imaMwZZy/h29WYxnR0+AckumsNoAZ4
-	 hfM+o3mELZfp/EjsJjSuiwIaE/5P4LUoPPI68S7MPMpAgpofe3RYbjXrBS5VAPHUUuPVg
-	 807qUYx68a8RkkrcsoJudTl22oyhUaEqpdAizJx/BfNYSWhR87K86s2dqwDIsIWZIHg==
+	bh=WDCNY1TvPJ05WkBQeGqhtIFpxstIA9IFXppMevfS0qo=;
+	b=IjwEYhOJ/L19CwvYelO9TD7SyytTu18VVMX+VWJYc8EmtYXEZV2uA8UtLxx1opsuH91O
+	 QW3LmG972GVlCt856G2W9o6c6tbLpJqxLaaxzxmhDJ9qeSIOPZd6b5vnzPQ+WGgGDAfNR
+	 NcyoedP01qnQ0sio+0sSvCG2J+4+Z5PR7tOoNMYYS+WZrEzH0tinJCAyOiNTe0HqcGCBg
+	 OGGohbhsv8gXHjQXeihkhvbb/jafwn9Dt7A798Jj7lJsCKRC9t7vD+QEGY4v1lHfFlAVD
+	 QYELKoHIBuPjWLtqvgRbM3xDI6nqYKEXzoXyWbV9f8zXLZgevyNCpZzq1sZYpM7G3JA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JolAO8Tk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ccFFTyCd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6192B606A31A;
-	Sat, 26 Dec 2026 08:18:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 265DD606A31F;
+	Sat, 26 Dec 2026 08:18:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JolAO8Tk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 08C2F1F000D9;
-	Sat, 26 Dec 2026 08:18:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ccFFTyCd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE8921F000D9;
+	Sat, 26 Dec 2026 08:18:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798273092;
-	bh=oRRuN4QeGzPeXpcxBaiYzWblmhxnT5Iu/2WPVPFm5RM=;
+	s=k20260515; t=1798273103;
+	bh=WDCNY1TvPJ05WkBQeGqhtIFpxstIA9IFXppMevfS0qo=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=JolAO8TkFNjXlZBe7cPztBjwyOow9UaNBnAlHCBmiuPpH096eK5JcWFEuG13ntg2E
-	 5RhjyuMx++bdbYk4qDonqkbzfd8ZCISyaSow1+aLlb8CNTKs9vKWuWXWduZrl6k8ot
-	 4YzC5eUlrIJznJU9Yx0e53UOCEhR1BE1nxx1obRcVIAJiGLEbf5awwmlR3ki8yMmjK
-	 5RXdmbHDT0ncj6Aw2RT82PFpW/o4ilVUezmY+jQ95o1i+cW81URtms8bEd+LL+W/iT
-	 UjKKKrLLFaR5Ghsj2ZPbeNN/j7wJxzEPJXTqGkJMcDVERmsgQD+WJKYdZYuHgyEC+b
-	 yo8wp/AACgCBw==
-Message-ID: <sashiko-outbox-288727@kernel.org>
+	b=ccFFTyCd1/zOyxBflWosZpf1bj1pRj22UHhxkp7mwAcUiaNkdd8exu5xzfIsNlnIu
+	 ei6cub/UD8LpJI5jO/ipxGt5A/BOeDpNAFsJGqKRN1b3eYuWh0w8aEnazhc+BkNM8L
+	 IYa4iip19LmPtTDcb4vHJ/INQ8qghRSRK748a8ix13KEqLH1PAiAFjAOK2CQE+jB4G
+	 FM5ovYsPEChxncB9GmhRnpRpiBrmkDiQurDDnzIap7/VPGbLqkFq4LdSRwiNCR0jG6
+	 OMUPwkjL4y/g4zbn4bbvFq7XB9P/dLplCdhJtwEyN94VyV2PnTcoa4imEeFkkuiV1Q
+	 L0R8C/HMtmC3g==
+Message-ID: <sashiko-outbox-288728@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 08/13] KVM: arm64: Handle HDBSS faults
+Subject: Re: [PATCH v6 04/13] KVM: arm64: Add KVM_REQ_RELOAD_STAGE2
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Tian Zheng" <zhengtian10@huawei.com>
 Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev, "Oliver Upton" <oupton@kernel.org>, "Marc
  Zyngier" <maz@kernel.org>
-In-Reply-To: <20261226080223.1666764-9-zhengtian10@huawei.com>
+In-Reply-To: <20261226080223.1666764-5-zhengtian10@huawei.com>
 References: <20261226080223.1666764-1-zhengtian10@huawei.com>
- <20261226080223.1666764-9-zhengtian10@huawei.com>
+ <20261226080223.1666764-5-zhengtian10@huawei.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvmarm@lists.linux.dev
@@ -61,94 +61,122 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 26 Dec 2026 08:18:11 +0000
+Date: Sat, 26 Dec 2026 08:18:22 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Low] KVM: arm64: esr_iss2_is_hdbssf() checked without EC or FSC
-  gating
-- [Low] KVM: arm64: HDBSS fault interaction with EL2 AT translation and
-  SEA check
+- [Medium] KVM: arm64: KVM_REQ_RELOAD_STAGE2 omits KVM_REQUEST_NO_WAKEUP
+- [Low] KVM: arm64: missing has_vhe() guard in
+  kvm_handle_reload_stage2()
+- [Low] KVM: arm64: stale VTCR_EL2 during handle_exit() AT emulation
 --
 
-commit 74bc1d4a7457b745320139fb935b96084838834e
-Author: Eillon <yezhenyu2@huawei.com>
+commit 4d359e0234aff8b65024b379a1374c50076c6f72
+Author: Leonardo Bras <leo.bras@arm.com>
 
-KVM: arm64: Handle HDBSS faults
+KVM: arm64: Add KVM_REQ_RELOAD_STAGE2
 
-This commit adds the esr_iss2_is_hdbssf() helper and
-kvm_handle_hdbss_fault() to dispatch HDBSS faults from
-kvm_handle_guest_abort().
+This commit adds the KVM_REQ_RELOAD_STAGE2 vCPU request and handles it in
+check_vcpu_requests() by reloading stage-2 via __load_stage2().
 
-> diff --git a/arch/arm64/include/asm/esr.h b/arch/arm64/include/asm/esr.h
-> index a584f88dbaf90..1c6c323afad9d 100644
-> --- a/arch/arm64/include/asm/esr.h
-> +++ b/arch/arm64/include/asm/esr.h
-> @@ -438,6 +438,11 @@
->  #ifndef __ASSEMBLER__
->  #include <linux/types.h>
+Link: https://lore.kernel.org/all/20260901171558.2674031-5-leo.bras@arm.com/
+
+> diff --git a/arch/arm64/include/asm/kvm_host.h b/arch/arm64/include/asm/k=
+vm_host.h
+> index 69c895caaad37..b1e3b0a16f237 100644
+> --- a/arch/arm64/include/asm/kvm_host.h
+> +++ b/arch/arm64/include/asm/kvm_host.h
+> @@ -62,6 +62,8 @@
+>  #define KVM_REQ_MAP_L1_VNCR_EL2		KVM_ARCH_REQ(10)
+>  #define KVM_REQ_VGIC_PROCESS_UPDATE	KVM_ARCH_REQ(11)
+>  #define KVM_REQ_RELOAD_GICv5		KVM_ARCH_REQ(12)
+> +#define KVM_REQ_RELOAD_STAGE2 \
+> +	KVM_ARCH_REQ_FLAGS(13, KVM_REQUEST_WAIT)
+
+[Severity: Medium]
+Should KVM_REQ_RELOAD_STAGE2 include KVM_REQUEST_NO_WAKEUP?
+
+Without KVM_REQUEST_NO_WAKEUP, kvm_make_all_cpus_request() wakes every
+halted or sleeping vCPU.  Neither kvm_vcpu_check_block() nor
+kvm_vcpu_sleep() handles this request, so woken vCPUs cycle through
+kvm_arch_vcpu_load()/put() and sleep again, skewing halt_wakeup stats.
+
+Using KVM_REQUEST_WAIT | KVM_REQUEST_NO_WAKEUP (as in KVM_REQ_SLEEP and
+x86's KVM_REQ_UPDATE_CPU_DIRTY_LOGGING) avoids those spurious wakeups.
+
+[ ... ]
+
+> diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
+> index 87ba67110a85c..86ed0b34ea2fe 100644
+> --- a/arch/arm64/kvm/arm.c
+> +++ b/arch/arm64/kvm/arm.c
+> @@ -1257,6 +1257,15 @@ static int kvm_vcpu_suspend(struct kvm_vcpu *vcpu)
+>  	return 1;
+>  }
 > =20
-> +static inline bool esr_iss2_is_hdbssf(unsigned long esr)
+> +static void kvm_handle_reload_stage2(struct kvm_vcpu *vcpu)
 > +{
-> +	return !!(ESR_ELx_ISS2(esr) & ESR_ELx_HDBSSF);
+> +	unsigned long flags;
+> +
+> +	local_irq_save(flags);
+> +	__load_stage2(vcpu->arch.hw_mmu);
+> +	local_irq_restore(flags);
 > +}
 
 [Severity: Low]
-This question rests on an arm64 architectural detail that could not be
-confirmed from the kernel source: can ESR_EL2.ISS2[11] (ESR_ELx_HDBSSF)
-ever be set for a non-HDBSS reason on an instruction abort
-(ESR_ELx_EC_IABT_LOW) or a non-permission data abort (ESR_ELx_EC_DABT_LOW)?
+Should kvm_handle_reload_stage2() guard __load_stage2() with has_vhe()?
 
-kvm_handle_guest_abort() handles both instruction and data aborts and
-calls esr_iss2_is_hdbssf() before checking is_iabt or
-esr_fsc_is_permission_fault().  If ISS2[11] can be set on another abort,
-it is routed to kvm_handle_hdbss_fault().
+__load_stage2() writes vtcr_el2 and vttbr_el2 directly and must execute at
+EL2.  Calling it from EL1 under nVHE, hVHE, or pKVM will trap and panic
+the host or hypervisor, and non-VHE modes already reload stage-2 at EL2 on
+every guest entry in __kvm_vcpu_run().
 
-On hosts without HDBSS support, that hits WARN_ON_ONCE() and fails KVM_RUN
-with -EFAULT.  On HDBSS hosts when vcpu->arch.hdbss.hdbss_pg is NULL, it
-reads stale SYS_HDBSSPROD_EL2 from another vCPU and either loops forever
-returning 1 (if FSC is OK) or clears FSC on stale state and returns -EFAULT.
+Current callers in the series are gated on has_vhe() via
+kvm_supports_hafdbs(), so this is not reachable today, but checking
+has_vhe() here is a cheap hardening guard for a generic request handler.
 
 [ ... ]
 
-> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
-> index a399b24451731..c1f733d7d2a41 100644
-> --- a/arch/arm64/kvm/mmu.c
-> +++ b/arch/arm64/kvm/mmu.c
-
-[ ... ]
-
-> @@ -2431,6 +2432,9 @@ int kvm_handle_guest_abort(struct kvm_vcpu *vcpu)
->  	if (KVM_BUG_ON(ipa =3D=3D INVALID_GPA, kvm))
->  		return -EFAULT;
+> @@ -1319,6 +1328,9 @@ static int check_vcpu_requests(struct kvm_vcpu *vcp=
+u)
+>  		if (kvm_dirty_ring_check_request(vcpu))
+>  			return 0;
 > =20
-> +	if (esr_iss2_is_hdbssf(esr))
-> +		return kvm_handle_hdbss_fault(vcpu);
+> +		if (kvm_check_request(KVM_REQ_RELOAD_STAGE2, vcpu))
+> +			kvm_handle_reload_stage2(vcpu);
 
 [Severity: Low]
-These two questions rest on arm64 architectural details that could not be
-confirmed from the kernel source.
+Could handle_exit() execute hardware AT emulation with a stale VTCR_EL2
+after kvm_make_all_cpus_request(kvm, KVM_REQ_RELOAD_STAGE2) returns?
 
-First, for a non-S1PTW stage-2 permission fault with ESR_EL2.ISS2.HDBSSF
-set, can FAR_EL2 be invalid (ESR_ELx_FnV set) or can EL2 AT S1E1A/S1E1R
-fail persistently (PAR_EL1.F set) because of the full or faulted HDBSS
-state?
+This rests on ARM64 architectural details not confirmed from the kernel
+source: whether a non-nested guest can reach handle_at_s1e01() or
+handle_at_s1e2() without HCR_EL2.AT/NV (or future callers use nested VMs),
+and whether AT with HCR_EL2.VM set consults VTCR_EL2.{HA,HD,HDBSS}.
 
-Before reaching kvm_flush_hdbss_buffer() or kvm_handle_guest_abort(), EL2
-runs kvm_hyp_handle_memory_fault() -> __populate_fault_info() ->
-__get_fault_info(), which calls __translate_far_to_hpfar() on non-S1PTW
-permission faults even though kvm_handle_hdbss_fault() ignores fault_ipa.
+In kvm_arch_vcpu_ioctl_run(), a vCPU sets OUTSIDE_GUEST_MODE and re-enables
+IRQs before handle_exit(), while KVM_REQ_RELOAD_STAGE2 is only processed on
+the next loop iteration in check_vcpu_requests():
 
-If AT fails, __get_fault_info() returns false and
-kvm_hyp_handle_memory_fault() flushes TLBs and immediately re-enters the
-guest in EL2, livelocking the vCPU without draining the HDBSS buffer or
-handling the fault.
+CPU0                              CPU1
+                                  kvm_arch_vcpu_ioctl_run()
+                                    vcpu->mode =3D OUTSIDE_GUEST_MODE
+                                    local_irq_enable()
+kvm_make_all_cpus_request(
+  kvm, KVM_REQ_RELOAD_STAGE2)
+  sees OUTSIDE_GUEST_MODE,
+  returns
+                                    handle_exit()
+                                      __kvm_at_s1e01_fast()
+                                        __kvm_at()  <-- stale VTCR_EL2
+                                    check_vcpu_requests()
+                                      __load_stage2()
 
-Second, can a failed HDBSS access (such as an external abort on the HDBSS
-buffer) ever carry an SEA FSC matching esr_abt_is_sea(esr)?  If so,
-kvm_handle_guest_abort() dispatches it to kvm_handle_guest_sea() before
-this check, leaving HDBSSPROD_EL2.FSC set and reporting it as a guest SEA.
+If the answer is yes, __kvm_at_s1e01_fast() (when !mmu_cs) and
+__kvm_at_s1e2() skip __load_stage2() and run hardware __kvm_at() with
+HCR_EL2.VM enabled against the stale VTCR_EL2 after the requester has
+already returned.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226080223.1666=
-764-1-zhengtian10@huawei.com?part=3D8
+764-1-zhengtian10@huawei.com?part=3D4
