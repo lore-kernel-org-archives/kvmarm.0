@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798273103;
-	b=0Nit2fiVRLblf8KJqdPVqRLbDBxFsFgoO+HrEW1PE2xgqgsNstR1Blo5M7pnooOr5biQ
-	 ZnnNb0oiHBDjk+xg+UV1VPCbGiu4Qm9ruU8fjc3cEAu0WDxagvylpWJJsZ1rj36lhfjwq
-	 V+zjz0qnxQN8BvMYaZtR3XVqr/juNP7wFk253x7oGwpMIPbiR14NL5K5kIJs5x3jCpSlQ
-	 xDWJP1TJPCR/9EJcupEJTeTs6UPNF4kxMQypRK92gEBVgsQmKsGyQjYiMhKF8BXz2oktz
-	 9Z+C9qoC6dVzwE3FDI1wpioTK92CppqlUghcEijoHVPUiTJAZHFE0CorPbri+Ab4gnw==
+	t=1798273185;
+	b=E1vamljoz3Gp7NUIQrIISxBXmcRNwCkEKSsJUv9SFjo4gaz2qv/DokTaxP5XD+62Y0Vj
+	 +Nkn+dxVehL6ZN3tsFcw91izx0+75l9NWR8vBccG7LztYj0a+XNNlk0K6WR1jxfIgLLTb
+	 u5U1U72h6Bva5sO13pSRs3Vi8IC1fRAw+COFMEsrxoGotFe2WgHWYBuCfU/aYcvf/FdfG
+	 e+oEO8t55XBiKCuwhl3xdX7Ns+G4n3O71NJ4dxIuqTE2tU9VpNHL9sJdyY8RdQqbrlTdb
+	 dIBfe/Nn7XJltrI4wUCk7HX4WnXkU7XUvu7jNc7GnxWW1udRCt3LxEsqwGdF/aunbHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798273103;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798273185;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=WDCNY1TvPJ05WkBQeGqhtIFpxstIA9IFXppMevfS0qo=;
-	b=IjwEYhOJ/L19CwvYelO9TD7SyytTu18VVMX+VWJYc8EmtYXEZV2uA8UtLxx1opsuH91O
-	 QW3LmG972GVlCt856G2W9o6c6tbLpJqxLaaxzxmhDJ9qeSIOPZd6b5vnzPQ+WGgGDAfNR
-	 NcyoedP01qnQ0sio+0sSvCG2J+4+Z5PR7tOoNMYYS+WZrEzH0tinJCAyOiNTe0HqcGCBg
-	 OGGohbhsv8gXHjQXeihkhvbb/jafwn9Dt7A798Jj7lJsCKRC9t7vD+QEGY4v1lHfFlAVD
-	 QYELKoHIBuPjWLtqvgRbM3xDI6nqYKEXzoXyWbV9f8zXLZgevyNCpZzq1sZYpM7G3JA==
+	bh=hTJtLdMC/3TNgi+jpnTvtJVIQzpUboW+BesvaO//4gQ=;
+	b=YcEFhDKvLXMIKeq2/lq5GrOB1QI2xU//YzUYwptKnQpyXf/Kv/G9zC3tpVa6Z7Pc/Pp+
+	 KFwa1qCwWJhwGm7qA6N2X4bwaVeweWkmR91TUOe9gZZvk/aN/AO80qU/kLEG4pXn4Gw2V
+	 afmndzuY7v9fIjKFF0ue7OC6whK7CZv4GixzTPvVd1MhwiuOi+v47+T5yy+dkNJ0hSIW5
+	 FdrW2frWtTPZWuP5mMScnwuyggXVpG/uIcc/YQ+u0+LKAu+C/UxjBYuNZ8PVcZmgqXb4s
+	 MlRhqvOv2K81nMFFQFz4ehY81KKfvIOn2PHocAKiBh/kCOM/Id6MvmlYtTVmMCOVZBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ccFFTyCd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LBQ04cym;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 265DD606A31F;
-	Sat, 26 Dec 2026 08:18:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 381A4606A31A;
+	Sat, 26 Dec 2026 08:19:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ccFFTyCd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE8921F000D9;
-	Sat, 26 Dec 2026 08:18:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LBQ04cym
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D037F1F000DB;
+	Sat, 26 Dec 2026 08:19:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798273103;
-	bh=WDCNY1TvPJ05WkBQeGqhtIFpxstIA9IFXppMevfS0qo=;
+	s=k20260515; t=1798273185;
+	bh=hTJtLdMC/3TNgi+jpnTvtJVIQzpUboW+BesvaO//4gQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ccFFTyCd1/zOyxBflWosZpf1bj1pRj22UHhxkp7mwAcUiaNkdd8exu5xzfIsNlnIu
-	 ei6cub/UD8LpJI5jO/ipxGt5A/BOeDpNAFsJGqKRN1b3eYuWh0w8aEnazhc+BkNM8L
-	 IYa4iip19LmPtTDcb4vHJ/INQ8qghRSRK748a8ix13KEqLH1PAiAFjAOK2CQE+jB4G
-	 FM5ovYsPEChxncB9GmhRnpRpiBrmkDiQurDDnzIap7/VPGbLqkFq4LdSRwiNCR0jG6
-	 OMUPwkjL4y/g4zbn4bbvFq7XB9P/dLplCdhJtwEyN94VyV2PnTcoa4imEeFkkuiV1Q
-	 L0R8C/HMtmC3g==
-Message-ID: <sashiko-outbox-288728@kernel.org>
+	b=LBQ04cymZt8Hv4GlZ2mugD/7LsvKraPYROk68H23pdsuqYbAz5RZTyiC/6EjXhPPS
+	 xEuCi7wCdMHqWBi79MGY7ViChf+Pk1rzXqVQFbpVHYIZhK9mlaxBDNosHqUw+RVgDJ
+	 7SDkT4de6WfW9JwtTHpkXzBcR0MpIzEWnYOISVNcWUP5wWRnhQAt+IxohRSG7pvJUC
+	 2ZnVCjX4A2XKXigbISITcrPLlX4CnqgUGuCsgpUeg0Z+BDNC0LAkkPG6ySM6itIDBf
+	 VTNeYcXMZfyoCx/pAfxKD3xcub2XkiOBsLN6b3B+fjXl6Z8oUai9GhqARk5X7QIJbi
+	 QkqKVqhLxGrWQ==
+Message-ID: <sashiko-outbox-288729@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 04/13] KVM: arm64: Add KVM_REQ_RELOAD_STAGE2
+Subject: Re: [PATCH v6 07/13] KVM: arm64: Flush the HDBSS buffer on VM exit
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Tian Zheng" <zhengtian10@huawei.com>
 Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev, "Oliver Upton" <oupton@kernel.org>, "Marc
  Zyngier" <maz@kernel.org>
-In-Reply-To: <20261226080223.1666764-5-zhengtian10@huawei.com>
+In-Reply-To: <20261226080223.1666764-8-zhengtian10@huawei.com>
 References: <20261226080223.1666764-1-zhengtian10@huawei.com>
- <20261226080223.1666764-5-zhengtian10@huawei.com>
+ <20261226080223.1666764-8-zhengtian10@huawei.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvmarm@lists.linux.dev
@@ -61,122 +61,229 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 26 Dec 2026 08:18:22 +0000
+Date: Sat, 26 Dec 2026 08:19:44 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 6 potential
 issues to consider:
-- [Medium] KVM: arm64: KVM_REQ_RELOAD_STAGE2 omits KVM_REQUEST_NO_WAKEUP
-- [Low] KVM: arm64: missing has_vhe() guard in
-  kvm_handle_reload_stage2()
-- [Low] KVM: arm64: stale VTCR_EL2 during handle_exit() AT emulation
+- [High] KVM: arm64: unbounded stale SYS_HDBSSPROD_EL2 read in
+  kvm_flush_hdbss_buffer()
+- [High] KVM: arm64: missing release/acquire ordering on lockless
+  hdbss_pg publication
+- [Medium] KVM: arm64: kvm_flush_hdbss_buffer() runs O(N) drain loop
+  under preempt_disable()
+- [Medium] KVM: arm64: kvm_arch_sync_dirty_log() wakes idle vCPUs via
+  kvm_vcpu_kick()
+- [Low] KVM: arm64: clarify whether dsb(nsh) is needed in
+  kvm_flush_hdbss_buffer()
+- [Low] KVM: arm64: clarify if HDBSS slots must be cleared in
+  kvm_flush_hdbss_buffer()
 --
 
-commit 4d359e0234aff8b65024b379a1374c50076c6f72
-Author: Leonardo Bras <leo.bras@arm.com>
+commit eb098084300a92ef0c3266b474867885dba9f29b
+Author: Eillon <yezhenyu2@huawei.com>
 
-KVM: arm64: Add KVM_REQ_RELOAD_STAGE2
+KVM: arm64: Flush the HDBSS buffer on VM exit
 
-This commit adds the KVM_REQ_RELOAD_STAGE2 vCPU request and handles it in
-check_vcpu_requests() by reloading stage-2 via __load_stage2().
-
-Link: https://lore.kernel.org/all/20260901171558.2674031-5-leo.bras@arm.com/
-
-> diff --git a/arch/arm64/include/asm/kvm_host.h b/arch/arm64/include/asm/k=
-vm_host.h
-> index 69c895caaad37..b1e3b0a16f237 100644
-> --- a/arch/arm64/include/asm/kvm_host.h
-> +++ b/arch/arm64/include/asm/kvm_host.h
-> @@ -62,6 +62,8 @@
->  #define KVM_REQ_MAP_L1_VNCR_EL2		KVM_ARCH_REQ(10)
->  #define KVM_REQ_VGIC_PROCESS_UPDATE	KVM_ARCH_REQ(11)
->  #define KVM_REQ_RELOAD_GICv5		KVM_ARCH_REQ(12)
-> +#define KVM_REQ_RELOAD_STAGE2 \
-> +	KVM_ARCH_REQ_FLAGS(13, KVM_REQUEST_WAIT)
-
-[Severity: Medium]
-Should KVM_REQ_RELOAD_STAGE2 include KVM_REQUEST_NO_WAKEUP?
-
-Without KVM_REQUEST_NO_WAKEUP, kvm_make_all_cpus_request() wakes every
-halted or sleeping vCPU.  Neither kvm_vcpu_check_block() nor
-kvm_vcpu_sleep() handles this request, so woken vCPUs cycle through
-kvm_arch_vcpu_load()/put() and sleep again, skewing halt_wakeup stats.
-
-Using KVM_REQUEST_WAIT | KVM_REQUEST_NO_WAKEUP (as in KVM_REQ_SLEEP and
-x86's KVM_REQ_UPDATE_CPU_DIRTY_LOGGING) avoids those spurious wakeups.
-
-[ ... ]
+This commit adds kvm_flush_hdbss_buffer() to drain per-vCPU HDBSS entries
+into the dirty bitmap or dirty ring on every VM exit in
+kvm_arch_vcpu_ioctl_run().  It also implements kvm_arch_sync_dirty_log() by
+kicking all vCPUs when HDBSS is enabled.
 
 > diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
-> index 87ba67110a85c..86ed0b34ea2fe 100644
+> index 89818d3273421..4c35791171270 100644
 > --- a/arch/arm64/kvm/arm.c
 > +++ b/arch/arm64/kvm/arm.c
-> @@ -1257,6 +1257,15 @@ static int kvm_vcpu_suspend(struct kvm_vcpu *vcpu)
->  	return 1;
->  }
+> @@ -1580,6 +1580,8 @@ int kvm_arch_vcpu_ioctl_run(struct kvm_vcpu *vcpu)
 > =20
-> +static void kvm_handle_reload_stage2(struct kvm_vcpu *vcpu)
-> +{
-> +	unsigned long flags;
+>  		trace_kvm_exit(ret, kvm_vcpu_trap_get_class(vcpu), *vcpu_pc(vcpu));
+> =20
+> +		kvm_flush_hdbss_buffer(vcpu);
 > +
-> +	local_irq_save(flags);
-> +	__load_stage2(vcpu->arch.hw_mmu);
-> +	local_irq_restore(flags);
-> +}
+>  		/* Exit types that need handling before we can be preempted */
+>  		handle_exit_early(vcpu, ret);
 
-[Severity: Low]
-Should kvm_handle_reload_stage2() guard __load_stage2() with has_vhe()?
+[Severity: Medium]
+Does kvm_flush_hdbss_buffer() need to run with preemption disabled?
 
-__load_stage2() writes vtcr_el2 and vttbr_el2 directly and must execute at
-EL2.  Calling it from EL1 under nVHE, hVHE, or pKVM will trap and panic
-the host or hypervisor, and non-VHE modes already reload stage-2 at EL2 on
-every guest entry in __kvm_vcpu_run().
+kvm_arch_vcpu_ioctl_run() calls it before preempt_enable(), so the drain lo=
+op
+in kvm_flush_hdbss_buffer() performs memslot lookups and dirty-bitmap or
+dirty-ring updates for every entry in the buffer (up to 8192 entries at 64KB
+PAGE_SIZE, or 262144 entries with a 2MB buffer) with preemption disabled.
+That blocks scheduling and threaded IRQs on this CPU on VM exits during dir=
+ty
+logging.
 
-Current callers in the series are gated on has_vhe() via
-kvm_supports_hafdbs(), so this is not reachable today, but checking
-has_vhe() here is a cheap hardening guard for a generic request handler.
+Since kvm_vcpu_put_vhe() and __load_hdbss() already save and restore
+SYS_HDBSSBR_EL2 and SYS_HDBSSPROD_EL2 across preemption, moving the call
+after preempt_enable() and disabling preemption only around the
+SYS_HDBSSPROD_EL2 read and reset avoids the stall.
 
 [ ... ]
 
-> @@ -1319,6 +1328,9 @@ static int check_vcpu_requests(struct kvm_vcpu *vcp=
-u)
->  		if (kvm_dirty_ring_check_request(vcpu))
->  			return 0;
+> @@ -2217,7 +2219,19 @@ long kvm_arch_vcpu_unlocked_ioctl(struct file *fil=
+p, unsigned int ioctl,
 > =20
-> +		if (kvm_check_request(KVM_REQ_RELOAD_STAGE2, vcpu))
-> +			kvm_handle_reload_stage2(vcpu);
+>  void kvm_arch_sync_dirty_log(struct kvm *kvm, struct kvm_memory_slot *me=
+mslot)
+>  {
+> +	unsigned long i;
+> +	struct kvm_vcpu *vcpu;
+> +
+> +	if (!kvm_hdbss_enabled(kvm))
+> +		return;
+> =20
+> +	/*
+> +	 * The buffer is drained on every VM exit, so kicking running
+> +	 * vCPUs is enough to flush them; the dirty-log GET/CLEAR
+> +	 * protocol tolerates bits set concurrently with the snapshot.
+> +	 */
+> +	kvm_for_each_vcpu(i, vcpu, kvm)
+> +		kvm_vcpu_kick(vcpu);
+>  }
+
+[Severity: Medium]
+Will calling kvm_vcpu_kick() on every vCPU wake halted vCPUs unnecessarily?
+
+__kvm_vcpu_kick() calls kvm_vcpu_wake_up() before checking vcpu->mode, so
+every KVM_GET_DIRTY_LOG and chunked KVM_CLEAR_DIRTY_LOG ioctl during live
+migration wakes all WFI-halted vCPUs just to context-switch them in and put
+them back to sleep, even though they already flushed their HDBSS buffers on
+exit.
+
+Using kvm_make_all_cpus_request(kvm, KVM_REQUEST_NO_ACTION |
+KVM_REQUEST_NO_WAKEUP) would kick only vCPUs currently in guest mode.
+
+> diff --git a/arch/arm64/kvm/dirty_bit.c b/arch/arm64/kvm/dirty_bit.c
+> index 39029ae89e7c2..75dc9dfe67182 100644
+> --- a/arch/arm64/kvm/dirty_bit.c
+> +++ b/arch/arm64/kvm/dirty_bit.c
+> @@ -62,3 +62,52 @@ void kvm_arm_vcpu_free_hdbss(struct kvm_vcpu *vcpu)
+>  	__free_pages(pg, order);
+>  }
+> =20
+> +void kvm_flush_hdbss_buffer(struct kvm_vcpu *vcpu)
+> +{
+
+[ ... ]
+
+> +	pg =3D READ_ONCE(vcpu->arch.hdbss.hdbss_pg);
+> +	if (!pg)
+> +		return;
+
+[Severity: High]
+Is relaxed WRITE_ONCE()/READ_ONCE() on vcpu->arch.hdbss.hdbss_pg sufficient
+to order buffer initialization against lockless readers on ARM64?
+
+When dirty logging is enabled concurrently with running vCPUs, another CPU
+allocates and publishes hdbss_pg without holding anything that serializes
+against kvm_flush_hdbss_buffer() or __load_hdbss():
+
+CPU0                                CPU1
+kvm_arm_vcpu_alloc_hdbss()
+  alloc_pages(__GFP_ZERO)
+  hdbssbr_el2 =3D HDBSSBR_EL2(...)
+  hdbssprod_el2 =3D 0
+  WRITE_ONCE(hdbss_pg, pg)
+                                    kvm_flush_hdbss_buffer()
+                                      pg =3D READ_ONCE(hdbss_pg)
+                                      gpa =3D hdbss_buf[idx]  <-- unzeroed
+                                      hdbssprod_el2 =3D prod  <-- data race
+
+Without smp_store_release() in kvm_arm_vcpu_alloc_hdbss() paired with
+smp_load_acquire() in the lockless readers, ARM64 can reorder the __GFP_ZERO
+stores and metadata writes after hdbss_pg becomes visible.  Besides reading
+unzeroed entries and racing on hdbssprod_el2 here, __load_hdbss() has only a
+control dependency on hdbss_pg and can load stale hdbssbr_el2 =3D=3D 0,
+programming physical address 0 into SYS_HDBSSBR_EL2.
+
+> +
+> +	prod =3D read_sysreg_s(SYS_HDBSSPROD_EL2);
+> +	curr_idx =3D HDBSSPROD_IDX(prod);
+> +
+> +	if (curr_idx =3D=3D 0)
+> +		return;
 
 [Severity: Low]
-Could handle_exit() execute hardware AT emulation with a stale VTCR_EL2
-after kvm_make_all_cpus_request(kvm, KVM_REQ_RELOAD_STAGE2) returns?
+Does FEAT_HDBSS require a dsb(nsh) after exiting guest mode before reading
+SYS_HDBSSPROD_EL2 and hdbss_buf[]?
 
-This rests on ARM64 architectural details not confirmed from the kernel
-source: whether a non-nested guest can reach handle_at_s1e01() or
-handle_at_s1e2() without HCR_EL2.AT/NV (or future callers use nested VMs),
-and whether AT with HCR_EL2.VM set consults VTCR_EL2.{HA,HD,HDBSS}.
+This rests on a FEAT_HDBSS architectural detail that could not be confirmed
+from the kernel source: on CPUs with ARM64_HAS_RAS_EXTN, __guest_exit() tak=
+es
+the RAS fast path without dsb sy, and __kvm_vcpu_run_vhe() executes only
+isb() before returning to kvm_arch_vcpu_ioctl_run().  If the architecture
+requires dsb(nsh) to complete in-flight Stage-2 walks and make their HDBSS
+writes observable to EL2, omitting it here could leave stale entries in
+hdbss_buf[] or miss an in-flight INDEX update, silently dropping dirty pages
+when INDEX is reset.
 
-In kvm_arch_vcpu_ioctl_run(), a vCPU sets OUTSIDE_GUEST_MODE and re-enables
-IRQs before handle_exit(), while KVM_REQ_RELOAD_STAGE2 is only processed on
-the next loop iteration in check_vcpu_requests():
+> +
+> +	hdbss_buf =3D page_address(pg);
+> +
+> +	/* kvm_vcpu_mark_page_dirty() resolves the memslot under SRCU. */
+> +	srcu_idx =3D srcu_read_lock(&kvm->srcu);
+> +	for (idx =3D 0; idx < curr_idx; idx++) {
+> +		u64 gpa;
+> +
+> +		gpa =3D hdbss_buf[idx];
 
-CPU0                              CPU1
-                                  kvm_arch_vcpu_ioctl_run()
-                                    vcpu->mode =3D OUTSIDE_GUEST_MODE
-                                    local_irq_enable()
-kvm_make_all_cpus_request(
-  kvm, KVM_REQ_RELOAD_STAGE2)
-  sees OUTSIDE_GUEST_MODE,
-  returns
-                                    handle_exit()
-                                      __kvm_at_s1e01_fast()
-                                        __kvm_at()  <-- stale VTCR_EL2
-                                    check_vcpu_requests()
-                                      __load_stage2()
+[Severity: High]
+Can kvm_flush_hdbss_buffer() read a stale SYS_HDBSSPROD_EL2 from another VM
+and index past the end of hdbss_buf?
 
-If the answer is yes, __kvm_at_s1e01_fast() (when !mmu_cs) and
-__kvm_at_s1e2() skip __load_stage2() and run hardware __kvm_at() with
-HCR_EL2.VM enabled against the stale VTCR_EL2 after the requester has
-already returned.
+When a vCPU was loaded while hdbss_pg was NULL, __load_hdbss() returned ear=
+ly
+without programming SYS_HDBSSBR_EL2 or SYS_HDBSSPROD_EL2, and
+kvm_vcpu_put_vhe() never clears SYS_HDBSSPROD_EL2.  If another CPU then
+enables dirty logging, publishes hdbss_pg, and kicks this vCPU with
+KVM_REQ_RELOAD_STAGE2, kvm_arch_vcpu_ioctl_run() calls
+kvm_flush_hdbss_buffer() on exit before check_vcpu_requests() calls
+__load_hdbss().
+
+Because kvm_flush_hdbss_buffer() gates only on hdbss_pg !=3D NULL and does =
+not
+bound curr_idx (the 19-bit HDBSSPROD_EL2.INDEX field) against the allocated
+buffer capacity, it reads whatever SYS_HDBSSPROD_EL2 value another VM left =
+on
+this CPU, copies any stale FSC fault bits into vcpu->arch.hdbss.hdbssprod_e=
+l2
+and SYS_HDBSSPROD_EL2, and can read out of bounds past hdbss_buf (especially
+if HDBSSPROD_EL2 can reset to a non-zero value on boot, an architectural
+detail not confirmed from the kernel source).
+
+Tracking whether HDBSS registers are actually loaded for this vCPU on the
+current CPU and clamping curr_idx to (PAGE_SIZE << buddy_order) / sizeof(u6=
+4)
+would prevent both the cross-VM leak and any out-of-bounds read.
+
+> +		if (!(gpa & HDBSS_ENTRY_VALID))
+> +			continue;
+> +
+> +		gpa &=3D HDBSS_ENTRY_IPA;
+> +		kvm_vcpu_mark_page_dirty(vcpu, gpa >> PAGE_SHIFT);
+> +	}
+> +	srcu_read_unlock(&kvm->srcu, srcu_idx);
+> +
+> +	prod &=3D ~HDBSSPROD_EL2_INDEX_MASK;
+> +	write_sysreg_s(prod, SYS_HDBSSPROD_EL2);
+> +	vcpu->arch.hdbss.hdbssprod_el2 =3D prod;
+> +	isb();
+
+[Severity: Low]
+Does FEAT_HDBSS hardware guarantee that it overwrites HDBSS_ENTRY_VALID in
+every slot before advancing INDEX, or must kvm_flush_hdbss_buffer() clear
+consumed slots before resetting HDBSSPROD_EL2.INDEX?
+
+This rests on a FEAT_HDBSS architectural detail that could not be confirmed
+from the kernel source: the loop skips slots where HDBSS_ENTRY_VALID is
+clear, but INDEX is reset for buffer reuse without clearing HDBSS_ENTRY_VAL=
+ID
+in consumed slots.  If hardware is permitted to advance INDEX past an
+unwritten slot, stale valid entries from earlier flushes would be re-consum=
+ed
+and spuriously mark previously flushed pages dirty again.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226080223.1666=
-764-1-zhengtian10@huawei.com?part=3D4
+764-1-zhengtian10@huawei.com?part=3D7
