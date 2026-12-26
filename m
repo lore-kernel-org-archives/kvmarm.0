@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.221
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.222
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798272161;
-	b=HcSANywJD/6lMMOqs1P0nyq869WRh8S9Q5JKQ5ywm1UaoWzBVJCVX4XEYYyESJqjlPu5
-	 OD0vPJSrepqb9DYq9mf58XpybIHoR4ov1GipEIwUUWKoZog0uNizNS/c2RzBW1cLP5leA
-	 vzu4V8TsqT+MUlRkPsy6IajXKPlUtBU2RBQwiTBVClY+xk+gYXpg+H0fCnGY5hcPZHivB
-	 7EQT/e589rUAWbR1y2heQk4tAlA7U5El40t4m9dthMck3z9ZDRhx35RMTG/6cp7EtRKkL
-	 R93F8m2Vjj9R+skOFKsCaEnqiadShWNo69QT6zzt3cYLNzYODB2II62EsDIyEGfPMcA==
+	t=1798272162;
+	b=owzZoAD75hJuFnmyhsMwVBufZ/OgMxaIBQfZ3din2FD+nOr7FR0H8157Y2q331iLK2Y1
+	 bx/G/0mLVG8xJ47HheoDu9n5ggYr9yWQ2p0o9+bydldiV6azqVfb+pEFmqufzvTw8nAXX
+	 V5k/zjpPBgsuMvfX97o+ISvNF1dPPTkksCsOv/qak9qbiAE6TWm6BFOrvXef0Sj+8d6oN
+	 iacNBn2JgJ439WpU6rtoEm6ZvhSNgTH1XWT+v6FAvlpe4hbxs01+rdbXNP7LSYXTQmCpI
+	 15LSiP8Kt3+3y2LmZy6uaDz9cKexOjegYQ2Mj09stJni3VU36A+XuEkVgLrncgvSY6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798272161;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798272162;
 	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=cxt7vlAep+I3/WllmhpVYkmXDSD+qgndu/yuwMZpml4=;
-	b=GDLu0n4aqywIa768L52Vf2WN7z3FV8hmsDiO8kJbBjhN96rguJ+l6S/LkAQcU9A6TUbV
-	 Y1fgge8r99l+6oR+rqZBJr67O84UTOV6XYZD8PyNE1mS1rvbUOAkGPeDBaK4ErZrGYJWl
-	 l6iALMQcEXCpff4vypj+Z6048AhHZ3Lb82513oJgzxP+mVcWt3Z7rnDOM3BykSBJPo7mO
-	 Hu0GkeyfbjwesUyxhXmr+7Ne4t9wk3blJBzUQ1ZyFJ6XDG5JLs6fxoQu5V2cMzc2dKsXs
-	 B7QbzXcILkXNh2YtcNlmyxVoHM5pQ/Pj6rwVu9FR2aFTvvcJS9the/zHWp4a9PL/U0A==
+	bh=hHTWYjsDh3cmw20g/ErfFxQXKa8vqqMi456ga6RS9gA=;
+	b=YIhuO2XNGIUpqnh2150Q2QitCP5AoB/jL5dOWAqNj5I7VIAqk9u8Ffr+w/tp6bhZMLf1
+	 GFF+oZhcLFDkWWfEFI7sipKeQ6mrrgYOf67mWooki9+4XFGHLArh8qRBiH7yDkQr3onDO
+	 m2IBg4g+1DpgA7MoOytKIm/IMHhMMLZqtPzokFVQMSYtQZCZnQCA2RYQDVe0WFqnAYg17
+	 7IuY2GSKl3lN+zT2bi5of+bcg+ZZFMHTVZf3svDOdbZbfoT9BUWbjhLVAwOCSzaUAsy8+
+	 v9JVIcadKxtjOuC+hO2w2HEchYgogzvOuoIHXA22V9rVQlgbXKCSYjNNOyf/qW1zqqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=huawei.com;
 	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=2oDg7qN7;
-	arc=none smtp.remote-ip=113.46.200.221
-Received: from canpmsgout06.his.huawei.com (canpmsgout06.his.huawei.com [113.46.200.221])
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=Px3EhmiN;
+	arc=none smtp.remote-ip=113.46.200.222
+Received: from canpmsgout07.his.huawei.com (canpmsgout07.his.huawei.com [113.46.200.222])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49CD4606A32A
-	for <kvmarm@lists.linux.dev>; Sat, 26 Dec 2026 08:02:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49CD4606A32A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6390060A261A
+	for <kvmarm@lists.linux.dev>; Sat, 26 Dec 2026 08:02:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6390060A261A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=2oDg7qN7
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=Px3EhmiN
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
 	c=relaxed/relaxed; q=dns/txt;
 	h=From;
-	bh=cxt7vlAep+I3/WllmhpVYkmXDSD+qgndu/yuwMZpml4=;
-	b=2oDg7qN74Ita5jNBrnis8kR0hetYEvMdnJwJufTk1KmRSs3rsY2v5xInS6ikr5x+LayYcrlMj
-	QFZl03UduLcj/R4VfqGEM8PoEg1/U7eY5K2yUzrJdA/y0LZTUppVU9T7R66vqAJ91h3hmDsxn+p
-	2Fm0/AVx14UitseRBYwVC48=
-Received: from mail.maildlp.com (unknown [172.19.162.223])
-	by canpmsgout06.his.huawei.com (SkyGuard) with ESMTPS id 4jxFQp3SnyzRhQZ;
-	Sat, 26 Dec 2026 16:00:50 +0800 (CST)
+	bh=hHTWYjsDh3cmw20g/ErfFxQXKa8vqqMi456ga6RS9gA=;
+	b=Px3EhmiN/T2Bkyq6tb9ttpM9ZKLHs+3m4dN8j5t2y63VGZJaZkNGTpeX4RoT5xK/WtGkg/j29
+	Z0YVaXltxG5SndDBIaVI9eLYodvEfBt0yYYXi6x4EurcpYetKjPrTZTF3IJ2LCeH3KOGpqJPzRu
+	pD5H/lPo1ACG5Yls3I3rfKY=
+Received: from mail.maildlp.com (unknown [172.19.162.92])
+	by canpmsgout07.his.huawei.com (SkyGuard) with ESMTPS id 4jxFQj2lYtzLlSd;
+	Sat, 26 Dec 2026 16:00:45 +0800 (CST)
 Received: from kwepemr100010.china.huawei.com (unknown [7.202.195.125])
-	by mail.maildlp.com (Postfix) with ESMTPS id 70F8140561;
-	Sat, 26 Dec 2026 16:02:29 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTPS id 5DC8340586;
+	Sat, 26 Dec 2026 16:02:30 +0800 (CST)
 Received: from huawei.com (10.50.163.32) by kwepemr100010.china.huawei.com
  (7.202.195.125) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Sat, 26 Dec
- 2026 16:02:28 +0800
+ 2026 16:02:29 +0800
 From: Tian Zheng <zhengtian10@huawei.com>
 To: <pbonzini@redhat.com>, <corbet@lwn.net>, <catalin.marinas@arm.com>,
 	<will@kernel.org>, <maz@kernel.org>, <oupton@kernel.org>,
@@ -65,9 +65,9 @@ CC: <seanjc@google.com>, <skhan@linuxfoundation.org>, <rdunlap@infradead.org>,
 	<caijian18@h-partners.com>, <chenxuebin4@huawei.com>,
 	<tangchengchang@huawei.com>, <liuyonglong@huawei.com>,
 	<yezhenyu2@huawei.com>, <yubihong@huawei.com>, <leo.bras@arm.com>
-Subject: [PATCH v6 04/13] KVM: arm64: Add KVM_REQ_RELOAD_STAGE2
-Date: Sat, 26 Dec 2026 16:02:14 +0800
-Message-ID: <20261226080223.1666764-5-zhengtian10@huawei.com>
+Subject: [PATCH v6 05/13] KVM: arm64: Add support for FEAT_HDBSS
+Date: Sat, 26 Dec 2026 16:02:15 +0800
+Message-ID: <20261226080223.1666764-6-zhengtian10@huawei.com>
 X-Mailer: git-send-email 2.33.0
 In-Reply-To: <20261226080223.1666764-1-zhengtian10@huawei.com>
 References: <20261226080223.1666764-1-zhengtian10@huawei.com>
@@ -85,67 +85,84 @@ Content-Type: text/plain
 X-ClientProxiedBy: kwepems200001.china.huawei.com (7.221.188.67) To
  kwepemr100010.china.huawei.com (7.202.195.125)
 
-From: Leonardo Bras <leo.bras@arm.com>
+Armv9.5 introduces the Hardware dirty state tracking structure
+(HDBSS), indicated by ID_AA64MMFR1_EL1.HAFDBS == 0b0100.
 
-Add a vcpu request to exit the guest, reload stage-2, and come back
-to the guest.
+Add CPU capability detection for HDBSS. The capability is restricted
+to VHE systems, as the buffer registers HDBSSBR_EL2 and HDBSSPROD_EL2
+are EL2-only and are programmed directly from host context. A
+system_supports_hdbss() helper is provided for the rest of the
+series, as the buffer handling in later patches gates on it before
+touching the registers.
 
-This will be used by subsequent patches that enable S2 HAFDBS and
-HDBSS, as they may need to change VTCR bits for enabling/disabling
-the feature when the vcpus are still running.
-
-Link: https://lore.kernel.org/all/20260901171558.2674031-5-leo.bras@arm.com/
-Signed-off-by: Leonardo Bras <leo.bras@arm.com>
-[zhengtian: reword the commit message]
+Suggested-by: Zhou Wang <wangzhou1@hisilicon.com>
+Co-developed-by: Eillon <yezhenyu2@huawei.com>
+Signed-off-by: Eillon <yezhenyu2@huawei.com>
 Signed-off-by: Tian Zheng <zhengtian10@huawei.com>
 ---
- arch/arm64/include/asm/kvm_host.h |  2 ++
- arch/arm64/kvm/arm.c              | 12 ++++++++++++
- 2 files changed, 14 insertions(+)
+ arch/arm64/include/asm/cpufeature.h |  5 +++++
+ arch/arm64/kernel/cpufeature.c      | 12 ++++++++++++
+ arch/arm64/tools/cpucaps            |  1 +
+ 3 files changed, 18 insertions(+)
 
-diff --git a/arch/arm64/include/asm/kvm_host.h b/arch/arm64/include/asm/kvm_host.h
-index 69c895caaad3..b1e3b0a16f23 100644
---- a/arch/arm64/include/asm/kvm_host.h
-+++ b/arch/arm64/include/asm/kvm_host.h
-@@ -62,6 +62,8 @@
- #define KVM_REQ_MAP_L1_VNCR_EL2		KVM_ARCH_REQ(10)
- #define KVM_REQ_VGIC_PROCESS_UPDATE	KVM_ARCH_REQ(11)
- #define KVM_REQ_RELOAD_GICv5		KVM_ARCH_REQ(12)
-+#define KVM_REQ_RELOAD_STAGE2 \
-+	KVM_ARCH_REQ_FLAGS(13, KVM_REQUEST_WAIT)
-
- /* Bit indices for kvm_arch::flags */
- enum {
-diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
-index 87ba67110a85..86ed0b34ea2f 100644
---- a/arch/arm64/kvm/arm.c
-+++ b/arch/arm64/kvm/arm.c
-@@ -1257,6 +1257,15 @@ static int kvm_vcpu_suspend(struct kvm_vcpu *vcpu)
- 	return 1;
+diff --git a/arch/arm64/include/asm/cpufeature.h b/arch/arm64/include/asm/cpufeature.h
+index 7d7b8eb7f72f..e8d9bcc2291e 100644
+--- a/arch/arm64/include/asm/cpufeature.h
++++ b/arch/arm64/include/asm/cpufeature.h
+@@ -892,6 +892,11 @@ static inline bool system_supports_haft(void)
+ 	return cpus_have_final_cap(ARM64_HAFT);
  }
 
-+static void kvm_handle_reload_stage2(struct kvm_vcpu *vcpu)
++static inline bool system_supports_hdbss(void)
 +{
-+	unsigned long flags;
-+
-+	local_irq_save(flags);
-+	__load_stage2(vcpu->arch.hw_mmu);
-+	local_irq_restore(flags);
++	return cpus_have_final_cap(ARM64_HAS_HDBSS);
 +}
 +
- /**
-  * check_vcpu_requests - check and handle pending vCPU requests
-  * @vcpu:	the VCPU pointer
-@@ -1319,6 +1328,9 @@ static int check_vcpu_requests(struct kvm_vcpu *vcpu)
- 		if (kvm_dirty_ring_check_request(vcpu))
- 			return 0;
+ static __always_inline bool system_supports_mpam(void)
+ {
+ 	return alternative_has_cap_unlikely(ARM64_MPAM);
+diff --git a/arch/arm64/kernel/cpufeature.c b/arch/arm64/kernel/cpufeature.c
+index 64c333fc1064..c7acf76dc6c8 100644
+--- a/arch/arm64/kernel/cpufeature.c
++++ b/arch/arm64/kernel/cpufeature.c
+@@ -2001,6 +2001,11 @@ static bool hvhe_possible(const struct arm64_cpu_capabilities *entry,
+ 	return arm64_test_sw_feature_override(ARM64_SW_FEATURE_OVERRIDE_HVHE);
+ }
 
-+		if (kvm_check_request(KVM_REQ_RELOAD_STAGE2, vcpu))
-+			kvm_handle_reload_stage2(vcpu);
++static bool has_vhe_hdbss(const struct arm64_cpu_capabilities *entry, int scope)
++{
++	return is_kernel_in_hyp_mode() && has_cpuid_feature(entry, scope);
++}
 +
- 		check_nested_vcpu_requests(vcpu);
- 	}
-
+ bool cpu_supports_bbml3(void)
+ {
+ 	/*
+@@ -2694,6 +2699,13 @@ static const struct arm64_cpu_capabilities arm64_features[] = {
+ 		ARM64_CPUID_FIELDS(ID_AA64MMFR1_EL1, HAFDBS, HAFT)
+ 	},
+ #endif
++	{
++		.desc = "Hardware dirty state tracking structure (HDBSS)",
++		.type = ARM64_CPUCAP_SYSTEM_FEATURE,
++		.capability = ARM64_HAS_HDBSS,
++		.matches = has_vhe_hdbss,
++		ARM64_CPUID_FIELDS(ID_AA64MMFR1_EL1, HAFDBS, HDBSS)
++	},
+ 	{
+ 		.desc = "CRC32 instructions",
+ 		.capability = ARM64_HAS_CRC32,
+diff --git a/arch/arm64/tools/cpucaps b/arch/arm64/tools/cpucaps
+index a0a0ee33fd09..ea541d733693 100644
+--- a/arch/arm64/tools/cpucaps
++++ b/arch/arm64/tools/cpucaps
+@@ -72,6 +72,7 @@ HAS_VA52
+ HAS_VIRT_HOST_EXTN
+ HAS_WFXT
+ HAS_XNX
++HAS_HDBSS
+ HAFT
+ HW_DBM
+ KVM_HVHE
 --
 2.33.0
 
