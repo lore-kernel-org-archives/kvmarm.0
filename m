@@ -1,59 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798438989;
-	b=IB37sHx/wU19z8hrRVnbFOtvEa4f0L4ybpAYEAH+Bjm4uwxzvaimA1GMY4gdCjFhESiw
-	 Zup0C+WyvqALfh1OJ2cgCcyecJio03bGStp5tuffvWsO2MX167xRrXkJClf2z0hQhjw+q
-	 zWl2SFep/4ip79PV/qXklbw8xyUdEskr9QxbDZA+ZAaTdXlyi5pNHl6esXwND1BLwFZdO
-	 Q0yrxRzRQlIXcHAGgQ64+cXCiEFt8VmBcKas8TOZD8fQgmgRnFXpBQQv4GNMMr0SvFh0B
-	 qriShkW1ajL9LXN2EBGlLtV5adrzq9wufj18bHD3RCBHq3Kaig5HDv4mqfzPOUueSNw==
+	t=1798441471;
+	b=X5qrEuL+kRQ4W9GWXdNghs3Mly5gTIgKJJb+AnM1D6MiOQ3COzZrD9zYBUwhl0EhMSYA
+	 4p06A1kmg5rRbfTCXpgpW72RP5RwlsVLI/FdTkHz18aWNyeKrsLFP0pDmJ5Opc1/vrAdj
+	 wbVptJNvRn0rsYCU4YAKw6aK1Llq7zBp/78Pj3JE8nLXY0riY4oKZllt7ct2+XzH2k04R
+	 fVi4GGbEnAEsSn3iFLHqwOmCq70V2uel4ClDmxMyrU8obURDmAmJWGTl9b4XIHq6yZiIX
+	 N5CDrHeSRNBwmHtprSzUjCggtxKKaMMwgYxs6ys07sM9DfvQ7sIrvsdknKITOA59PpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798438989;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=9je34hA1qVJMZaJnG0jOr1EHoi/fF5SdO2q4Lh86BNY=;
-	b=I6IUyRwcAjrG1BXy9uyc2NeGhNIkaMVz3W8ylQ5GuxK+AAEff5H2uutzy1bOZyeaucMH
-	 AFWO/XLxos0duNzrUacOsjj4k+QYzkqgJMD+1n6hEsiMSLAxXl0icPFaAe2aZ9FX35OEy
-	 me2MvKez9jI20HYgYGAzj+tJApTdNI4P2mdPWmRrdSdvoGVCcVpZ5Au+X0FSEtpK8jDFl
-	 LM3G0IwKIWgzQbHs6Udop6ZiGpvNhVyc2OLQDPedBztHlDmURkWfQiOOgusz4XEixYiJM
-	 jNlgj2GlqEyfuo3Is81Mv5DvutzJWspzeszay26trwZA18owRb+Lg/2JycSCuKPy0jA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798441471;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=lirNeBgiCikOitB5KEcA26/5eXTS2Eq9HkrUFHmqk4s=;
+	b=Vy1hAdH/F5RKCJOBdFWPgp6uQFZ04HMBoSuWiokvOOCuZs0AXybI9NlgHLwLUhcfjy2r
+	 ffI24Vek5QMVVMWTJLnFsEhcybN+bOUBPn+DNZsKfoStJSuvF2BGKtFK9SmXCA4MFURYK
+	 qJeJ1UuoVCCoU+e3+PBjEvRe6BiGTY1MmiT10JBajl2/bazSBHUg8sXha6EN6h//u7Wh5
+	 dRVkZcY+zQleGlo2Vvgc1oUX912+5dzhuob1qMQ5xB9tnDDUyEnNPWZRwFfic+HlgHlAR
+	 DOnu9bJ5mGra9k9sUd+4WO0fx2a7p8xYfM7IJYK5CIP5GDBs05NgjsZKtMI8voSj5Hg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lze0tOQG;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=adc3aoJc;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03159606A31F;
-	Mon, 28 Dec 2026 06:23:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03996606A31F
+	for <kvmarm@lists.linux.dev>; Mon, 28 Dec 2026 07:04:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03996606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lze0tOQG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F6881F000DA;
-	Mon, 28 Dec 2026 06:23:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798438988;
-	bh=9je34hA1qVJMZaJnG0jOr1EHoi/fF5SdO2q4Lh86BNY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=lze0tOQGksrUN1wUgL/uT4cmRhpigGgsLs2N+vPUAcu/DHWPMV81K56dIxiYNwiiz
-	 J6g4jZDlYfvH6i+cbZ85YYYsFgVArd/h9rvLhjY+N5Wk/1ieX+iQ1l/ZR4+aVgWNN0
-	 5aSB2wyNrbV/8LfLMmdsad8Nnm3lyurD/enVNJtyfzJ1uxTQHeSdoVcNnxsB2zBCxg
-	 Nqoe+NLL0v4tanMkW/2CaQTjqBszp+LImR9vZHDVEviNHb9xohvZUpgJCSjQY9Q4Zr
-	 KK4T/xbF4WzRAxjVZMTKhD8kIbWIf1BXxbLTIlwOV3nEC3Li4aUcfhiiCyRE1z1bbU
-	 ge1/aZVUl3xlQ==
-Message-ID: <sashiko-outbox-290060@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 7/7] lkdtm/bugs & watchdog: add KUnit white-box and
- arm64 hardlockup fault-injection tests
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Hongyu Xie" <xiehongyu1@kylinos.cn>
-Cc: linux-watchdog@vger.kernel.org, kvmarm@lists.linux.dev, virtualization@lists.linux.dev, linux-perf-users@vger.kernel.org, "Oliver
- Upton" <oupton@kernel.org>, "Marc Zyngier" <maz@kernel.org>, "Michael S.
- Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <20261228055646.13626-8-xiehongyu1@kylinos.cn>
-References: <20261228055646.13626-1-xiehongyu1@kylinos.cn>
- <20261228055646.13626-8-xiehongyu1@kylinos.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=adc3aoJc
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4a2000d5fb1so25953325e9.1
+        for <kvmarm@lists.linux.dev>; Sun, 27 Dec 2026 23:04:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798441469; x=1799046269; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=lirNeBgiCikOitB5KEcA26/5eXTS2Eq9HkrUFHmqk4s=;
+        b=adc3aoJcSneXoFMz+VOvIbDsOg47RtVXHhxu8N+i96+3KEfYMqC/aKpEVSKUFhy1Ar
+         N0xaNJr9ULyIupUHZd2iKYKGgR/AwZ9VnD8ZhNOUEUn5JA/uVffgRjhmJftRKyjO9uSf
+         ga9Sc/Xbcvnra8QOXpUkJVuYXO9eK2eJrmy3DcsdkF2iirtPTuoh1Y5ebt5+4cgQasoZ
+         wY+xjX4QPUTq44zxXIzb81x4Isy7d1K0Ye+QCYuK00vczK57aRtdtrJPq1xB/Mdl4DRF
+         Ch+A6pmQR/zWKHwsfbUI1i0f8jvzysdGoQ/aEQ0WFpift+o8zLz1K4MEuQjmtB5BB/ey
+         fIsg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798441469; x=1799046269;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=lirNeBgiCikOitB5KEcA26/5eXTS2Eq9HkrUFHmqk4s=;
+        b=vlS+0KhzbRWIiUc/Pd2ny86301UbgfmPlSQ5W6Wl3RJa7fhQVUkUwf7ESMFLOrmiiq
+         UboZcRzUZeqBCY5A4Wcf1/BEp1OPjtMhgg9ubtyf+6uZkgm3ihCfi6oZ3+E+BwvBV0Ed
+         TSc3zVWTcKJaVxphh1pnWA3odK2SghIFKWKZfZ/Zvr+WezjOo/Ag6d0qDzibYL/J4AjK
+         ZeJ67sT8J8DWVX4P8vl91y2ZzM8gSVbpsJ8F0foGJ8K36iaRoBaaIGRM/zOBiXVLpWmU
+         gWKkfFf0aoQIy9knWj+mX07JUvOfZaiwB3MM9W6EvpAD+uGGKaQL6gq4HxUsP/hHIw7e
+         7jYQ==
+X-Forwarded-Encrypted: i=1; AL+hErElbBb9PUBthcyvwXTFZhOfJ/z2AmV984LUP5jmC7r/UZoPNJHxQul8tDsqXXoVr+xV9bEEigg=@lists.linux.dev
+X-Gm-Message-State: AB4q+uEtKEzU7003lfuboSwEsvqMhYLNWxqU0Wx8TDPhS7RV1UpG5JEp
+	kHTi8ffbavToFNhCku590C6MSMBGFTit61p3Jbe4ZTAyB4KKGHYh+7E/
+X-Gm-Gg: AZFdTZf2OYLJxrAX8/AYV7UiOFvTacF1Ze4o6VGhk1PMZlPnFFU/iZRfoXx9X1Q4Iau
+	GGVBhLwTg4Q11IqII5bZ24DXyChLkcWVa9WbovrZ2B5Yo/IVtZBYmw1FfZRT93NlF5+4XRuo7Zd
+	KL3guCaCcy9MHmlxXA9yYi+L6FGR6p9CLNeSw3a4+IpkCXWNzfr2wzFXXg3bUdTRbNvnaeBGpnX
+	Qd+vixwNvfalwJDwCYn+WTBo6nekSjbG+UMQsiy7RSVjStbjGbe8k6ksEjtuWyCkHSxA5kAQRR1
+	s7YV/R5WcDS+4xtMSQo0QQ0cIOLqSpxEfDVKI/mnqqxOBE2y+Jwnnut6yljwdGVGf1Dw36LhvPK
+	/4UgHMAbyqwATV0SaPa/V5uD3F20/l6pqm2dbIdoqJoXfY/a42CQtLh0uTXNLc6K+114oQ0uUb2
+	2UD/GD7t0NQl+38cz8TEaFqSwfLezRrMWm3clpzr/dRGPhHmaBF1STCnZlTAibQ7o9dtJD0cBfX
+	XTVbr1NKYn1o8qR8rTfPTwqVC2tPLUvLPSR3S1z13fzDCu9SYPNMoNh1lM/YTdU4zumwVj4VqPA
+	qlbL0O9hQ1QcxWYeRkMfxC7Fs0N4XS8Se24CHENTTGqTw6b2TUXxzA0lu+CYC1OOFbXuH498C1L
+	SLP5fqhWPNDk4WJmi+xsYNFVrsI7owxw8ERI=
+X-Received: by 2002:a05:600c:4747:b0:4bd:8348:62ab with SMTP id 5b1f17b1804b1-4bdcf8c089emr305372915e9.34.1798441469141;
+        Sun, 27 Dec 2026 23:04:29 -0800 (PST)
+Received: from PKL-HASEEBA-LT.. ([39.36.54.245])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdc9667de5sm354616215e9.3.2026.12.27.23.04.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 23:04:28 -0800 (PST)
+From: Haseeb Ashraf <haseebashraf091@gmail.com>
+To: maz@kernel.org,
+	Oliver Upton <oupton@kernel.org>,
+	kvmarm@lists.linux.dev
+Cc: Haseeb Ashraf <haseeb.ashraf@siemens.com>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Quentin Perret <qperret@google.com>,
+	Mark Rutland <mark.rutland@arm.com>,
+	D Scott Phillips <scott@os.amperecomputing.com>,
+	Zaid Alali <zaidal@os.amperecomputing.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Sean Christopherson <seanjc@google.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-doc@vger.kernel.org,
+	kvm@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH v2 0/5] KVM: arm64: Work around AmpereOne timer erratum AC04_CPU_14
+Date: Mon, 28 Dec 2026 12:04:11 +0500
+Message-ID: <cover.1798440271.git.haseeb.ashraf@siemens.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -63,344 +117,93 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 06:23:07 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 11 potential
-issues to consider:
-- [Medium] lkdtm: lkdtm_CPUHP_AP_STALL() stalls 7s (<15s timeout)
-  sequentially on all APs
-- [Medium] lkdtm: lkdtm_NOHZ_HB_STALL() skips config/sysctl checks and
-  clobbers monitor
-- [Medium] lkdtm: lkdtm_HARDLOCKUP_DAIF() masks only PSTATE.I without
-  PSTATE.F on arm64
-- [Medium] lkdtm: lkdtm_HARDLOCKUP_WFI() wakes continuously on pending
-  IRQs without PMR mask
-- [Medium] watchdog/kunit: sleep-in-atomic KUNIT_EXPECT and live state
-  clobber
-- [Medium] watchdog/kunit: 0444 debugfs watchdog_bench mutates live
-  state on read
-- [Low] lkdtm: lkdtm_NOHZ_HB_STALL() disables preemption for 5.5s via
-  get_cpu()
-- [Low] lkdtm: HARDLOCKUP_DAIF and HARDLOCKUP_WFI hang non-arm64 instead
-  of XFAIL
-- [Low] lkdtm: new pr_info()/pr_err() calls duplicate pr_fmt lkdtm:
-  prefix
-- [Low] watchdog/kunit: watchdog_bench_show() runs 800k loops without
-  yielding
-- [Low] watchdog/kunit: WATCHDOG_KUNIT_TEST builds empty suite on UP/UML
---
+From: Haseeb Ashraf <haseeb.ashraf@siemens.com>
 
-commit d0db0d416d4fdaeb64926a764dad33878d552660
-Author: Hongyu Xie <xiehongyu1@kylinos.cn>
+AmpereOne AC04 and AC04_1 r0p0 are affected by erratum AC04_CPU_14:
+when a timer compare value is at least 2^63 counts away from the
+counter, the timer condition can be inverted. An enabled virtual timer
+with CVAL set to all ones can therefore assert ISTATUS and deliver an
+interrupt that does not clear, which can leave the guest stalled. Such
+a CVAL is a valid deadline that any guest may program, and the
+architecture requires that the timer does not fire before it.
 
-lkdtm/bugs & watchdog: add KUnit white-box and arm64 hardlockup fault-injec=
-tion tests
+On affected CPUs with FEAT_ECV, KVM traps the timer-register accesses
+and retains the guest's architectural CVAL in vCPU state. It derives
+ISTATUS from the guest CVAL and counter, and programs hardware with a
+CVAL no more than 2^63 - 1 counts ahead (or the current counter for an
+expired timer). The hardware value is recalculated on vCPU load and
+timer-register access. If FEAT_ECV is missing, KVM warns and leaves
+guest timers affected.
 
-This commit adds a KUnit test suite and debugfs microbenchmark for the
-arm64 hardlockup watchdog extensions, along with six new LKDTM crash
-types for hardlockup, cpuhp AP stall, and nohz_full heartbeat testing.
+Patch 1 makes the conversion of far-away cycle deadlines to nanoseconds
+overflow-safe, including for the background timer used when a vCPU
+blocks. Patch 2 adds erratum detection and the workaround for VHE and
+nVHE. Patch 3 handles protected guests, whose timer state stays in EL2.
+Patches 4 and 5 add KUnit tests for the two helpers and a selftest for
+deadlines 2^63 counts ahead.
 
-> diff --git a/drivers/misc/lkdtm/bugs.c b/drivers/misc/lkdtm/bugs.c
-> index 7c799fef89a89..985423d631022 100644
-> --- a/drivers/misc/lkdtm/bugs.c
-> +++ b/drivers/misc/lkdtm/bugs.c
+Testing
+=======
 
-[ ... ]
+The problem was first seen on AmpereOne with QNX as an L1 guest
+hypervisor and as an L2 guest: both stalled on a timer interrupt that
+never cleared. Both stalls reproduce without this series and are
+resolved with it.
 
-> +static void lkdtm_HARDLOCKUP_DAIF(void)
-> +{
-> +#ifdef CONFIG_ARM64
-> +	asm volatile("msr daifset, #2" ::: "memory");
-> +#else
-> +	local_irq_disable();
-> +#endif
-> +	for (;;)
-> +		cpu_relax();
-> +}
+Under QEMU TCG, with a test-only CPU property that makes the generic
+timers compare signed, as the erratum does, and the AmpereOne MIDR:
 
-[Severity: Medium]
-Should this use "msr daifset, #3" instead of #2 on arm64?
+ - Without the series, the existing arch_timer_edge_cases test fails in
+   VHE and protected mode.
+ - With the series, the KUnit tests and the timer selftests pass in the
+   default VHE mode and with kvm-arm.mode=nested, nvhe and protected
+   (nVHE and hVHE). An out-of-tree test of a protected guest waiting in
+   WFI for its virtual timer passes as well.
+ - With correct timers (AmpereOne MIDR only, or a stock CPU) the same
+   tests pass, and the workaround is enabled only for the AmpereOne
+   MIDR.
 
-Arm64 requires IRQ and FIQ (PSTATE.I and PSTATE.F) to be masked together,
-as __daif_local_irq_disable() does.  Leaving PSTATE.F unmasked on
-FIQ-based platforms such as Apple Silicon (irq-apple-aic) allows timer
-and IPI FIQs to keep firing; with CONFIG_ARM64_PSEUDO_NMI enabled,
-el1_interrupt() sees regs_irqs_disabled(regs) true and misroutes normal
-FIQs into __el1_pnmi() NMI context.
+The QEMU change and the protected-guest test are available on request.
 
-> +
-> +static void lkdtm_HARDLOCKUP_WFI(void)
-> +{
-> +	local_irq_disable();
-> +	for (;;) {
-> +#ifdef CONFIG_ARM64
-> +		asm volatile("wfi" ::: "memory");
-> +#else
-> +		cpu_relax();
-> +#endif
-> +	}
-> +}
+The series is based on Linux 7.4.
 
-[Severity: Medium]
-Does lkdtm_HARDLOCKUP_WFI() actually keep the core halted in WFI when
-GICv3 priority masking is not active?
+Changes since v1:
 
-When system_uses_irq_prio_masking() is false (the default without
-irqchip.gicv3_pseudo_nmi=3D1), local_irq_disable() only masks DAIF.IF and
-leaves interrupts unmasked at the interrupt controller.  Once the next
-timer IRQ asserts at the GIC, it stays pending because PSTATE.I is set,
-waking every WFI immediately so the loop busy-spins and PMCCNTR_EL0 keeps
-counting instead of simulating a halted-clock WFI lockup.
+ - Add a Fixes tag to the cycle-to-nanosecond conversion fix.
+ - Remove the AArch32 virtual timer register additions and correct the
+   hardware CVAL translation when the CNTVOFF workaround is active.
+ - Handle the virtual timer accesses of protected guests in EL2 rather
+   than forwarding them to the host, in a separate patch.
+ - Require KUNIT=y and make the KUnit tests table-driven boundary
+   checks.
+ - Replace the far-deadline and nested selftests with one short check
+   in arch_timer_edge_cases that does not wait.
+ - Update the testing results.
 
-[Severity: Low]
-Should lkdtm_HARDLOCKUP_DAIF() and lkdtm_HARDLOCKUP_WFI() print XFAIL and
-return on non-arm64 builds instead of hanging the CPU?
+Haseeb Ashraf (5):
+  KVM: arm64: timer: Make the cycles to ns conversion overflow safe
+  KVM: arm64: Work around AmpereOne timer erratum AC04_CPU_14
+  KVM: arm64: pkvm: Handle the protected vtimer in EL2
+  KVM: arm64: timer: Add KUnit tests for timer helpers
+  KVM: selftests: arm64: Test timer deadlines 2^63 counts ahead
 
-Other arch-specific tests in this file (such as lkdtm_CORRUPT_PAC())
-report "XFAIL: this test is arm64-only\n" and return cleanly rather than
-triggering an infinite IRQ-disabled loop on unsupported architectures.
+ Documentation/arch/arm64/silicon-errata.rst   |   2 +
+ arch/arm64/Kconfig                            |  21 +++
+ arch/arm64/kernel/cpu_errata.c                |  15 ++
+ arch/arm64/kvm/Kconfig                        |  12 ++
+ arch/arm64/kvm/arch_timer.c                   | 167 ++++++++++++++++--
+ arch/arm64/kvm/hyp/nvhe/hyp-main.c            |  10 +-
+ arch/arm64/kvm/hyp/nvhe/sys_regs.c            |  62 +++++++
+ arch/arm64/kvm/hyp/nvhe/timer-sr.c            |   4 +
+ arch/arm64/kvm/hyp/vhe/switch.c               |  11 ++
+ arch/arm64/tools/cpucaps                      |   1 +
+ include/kvm/arm_arch_timer.h                  |  33 +++-
+ .../kvm/arm64/arch_timer_edge_cases.c         |  48 +++++
+ 12 files changed, 368 insertions(+), 18 deletions(-)
 
-[ ... ]
+base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+-- 
+2.43.0
 
-> +static int lkdtm_cpuhp_stall_cb(unsigned int cpu)
-> +{
-> +	unsigned long flags;
-> +
-> +	if (cpu =3D=3D 0)
-> +		return 0;
-> +
-> +	local_irq_save(flags);
-> +	pr_info("lkdtm: CPU%u stalling inside cpuhp AP callback for 7s\n", cpu);
-> +	mdelay(7000);
-> +	local_irq_restore(flags);
-> +	return 0;
-> +}
-> +
-> +static void lkdtm_CPUHP_AP_STALL(void)
-> +{
-> +	int state;
-> +
-> +	state =3D cpuhp_setup_state(CPUHP_AP_ONLINE_DYN,
-> +				  "lkdtm/cpuhp_ap_stall:online",
-> +				  lkdtm_cpuhp_stall_cb, NULL);
-> +	if (state < 0) {
-> +		pr_err("lkdtm: failed to register cpuhp stall state (%d)\n",
-> +		       state);
-> +		return;
-> +	}
-> +	cpuhp_remove_state_nocalls(state);
-> +}
-
-[Severity: Medium]
-Can lkdtm_CPUHP_AP_STALL() actually trigger the AP stall timeout under
-default kernel settings?
-
-cpuhp_ap_timeout in kernel/cpu.c defaults to 15 seconds, so a hardcoded
-7-second mdelay() finishes before wait_for_ap_thread() ever logs a stall.
-In addition, cpuhp_setup_state() invokes lkdtm_cpuhp_stall_cb()
-sequentially on every non-zero online CPU while holding cpus_read_lock
-and cpuhp_state_mutex, scaling the lock hold time to 7 * (nr_online - 1)
-seconds on large SMP machines instead of targeting a single AP.  On UP
-systems where only CPU 0 is online, it also returns silently without
-logging FAIL or XFAIL.
-
-[Severity: Low]
-This isn't a bug, but drivers/misc/lkdtm/lkdtm.h already defines pr_fmt
-with "lkdtm: ", so the new pr_info() and pr_err() calls in
-lkdtm_cpuhp_stall_cb(), lkdtm_CPUHP_AP_STALL(), and lkdtm_NOHZ_HB_STALL()
-will emit doubled "lkdtm: lkdtm: " prefixes.
-
-> +
-> +static void lkdtm_NOHZ_HB_STALL(void)
-> +{
-> +	unsigned int cpu =3D get_cpu();
-> +	int i;
-> +
-> +	pr_info("lkdtm: registering nohz_full heartbeat on CPU%u\n", cpu);
-> +	watchdog_nohz_heartbeat_register(cpu);
-> +	for (i =3D 0; i < 20; i++) {
-> +		watchdog_nohz_heartbeat_kick();
-> +		mdelay(50);
-> +	}
-> +	pr_info("lkdtm: stopping nohz_full heartbeat kicks on CPU%u for 4500ms\=
-n",
-> +		cpu);
-> +	mdelay(4500);
-> +	watchdog_nohz_heartbeat_kick();
-> +	watchdog_nohz_heartbeat_unregister(cpu);
-> +	pr_info("lkdtm: unregistered nohz_full heartbeat on CPU%u cleanly\n",
-> +		cpu);
-> +	put_cpu();
-> +}
-
-[Severity: Medium]
-What happens if lkdtm_NOHZ_HB_STALL() runs without
-CONFIG_HARDLOCKUP_DETECTOR_COUNTS_HRTIMER, with default sysctls, or on a
-CPU that already has a live heartbeat monitor?
-
-When CONFIG_HARDLOCKUP_DETECTOR_COUNTS_HRTIMER is disabled, the
-watchdog_nohz_heartbeat_*() helpers are empty inline stubs, so this test
-spins for 5.5 seconds and logs success instead of reporting XFAIL.  Even
-when enabled, sysctl_watchdog_nohz_thresh defaults to 0 so
-watchdog_nohz_check_stalls() returns immediately without detecting the
-4500ms stall.  Finally, watchdog_nohz_heartbeat_register() and
-unregister() have no refcounting, so this unconditionally overwrites and
-tears down any active monitor already registered on cpu.
-
-[Severity: Low]
-Can holding preemption disabled via get_cpu() across 5.5 seconds of
-mdelay() trigger an unintended softlockup?
-
-On watchdog test kernels configured with watchdog_thresh <=3D 2 (a 4-second
-softlockup threshold), starving the per-CPU softlockup kthread for 5.5
-seconds can fire a softlockup (or panic before unregistering if
-softlockup_panic is set).  Using migrate_disable()/migrate_enable()
-instead would keep the task pinned to cpu without blocking preemption.
-
-> diff --git a/kernel/watchdog_kunit.c b/kernel/watchdog_kunit.c
-> new file mode 100644
-> index 0000000000000..b6419a59259e4
-> --- /dev/null
-> +++ b/kernel/watchdog_kunit.c
-
-[ ... ]
-
-> +	cpu =3D get_cpu();
-> +	b0 =3D watchdog_nohz_heartbeat_read_beats(cpu);
-> +	watchdog_nohz_heartbeat_register(cpu);
-> +	KUNIT_EXPECT_TRUE(test, watchdog_nohz_heartbeat_is_registered(cpu));
-> +	watchdog_nohz_heartbeat_kick();
-> +	b1 =3D watchdog_nohz_heartbeat_read_beats(cpu);
-> +	KUNIT_EXPECT_EQ(test, b1, b0 + 1);
-> +	watchdog_nohz_heartbeat_unregister(cpu);
-> +	KUNIT_EXPECT_FALSE(test, watchdog_nohz_heartbeat_is_registered(cpu));
-> +	put_cpu();
-
-[Severity: Medium]
-Can calling KUNIT_EXPECT_*() inside get_cpu()/put_cpu() sleep in atomic
-context?
-
-On any failed expectation, KUNIT_EXPECT_*() calls kunit_fail() ->
-kunit_alloc_string_stream(test, GFP_KERNEL) -> kzalloc_obj(...,
-GFP_KERNEL), which may sleep while preemption is disabled.  As in
-lkdtm_NOHZ_HB_STALL(), this also unconditionally registers and
-unregisters the live per-CPU nohz_full heartbeat state without preserving
-an existing monitor.  Snapshotting the values inside get_cpu()/put_cpu()
-and running KUNIT_EXPECT_*() after put_cpu() avoids the sleep-in-atomic
-bug.
-
-[ ... ]
-
-> +static int watchdog_bench_show(struct seq_file *m, void *v)
-> +{
-> +	const int iters =3D 200000;
-> +	unsigned int consec =3D 0;
-> +	u64 saved =3D 0, t0, dt;
-> +	unsigned long last_j =3D jiffies;
-> +	bool warned =3D false, acc =3D false;
-> +	int i;
-> +
-> +	t0 =3D ktime_get_ns();
-> +	for (i =3D 0; i < iters; i++)
-> +		acc ^=3D watchdog_touch_budget_allow((i & 1) !=3D 0, &consec,
-> +						   3, false);
-> +	dt =3D ktime_get_ns() - t0;
-> +	seq_printf(m, "KBENCH touch_budget_allow_ns_x100=3D%llu iters=3D%d acc=
-=3D%d\n",
-> +		   div_u64(dt * 100ULL, iters), iters, (int)acc);
-> +
-> +#ifdef CONFIG_ARM64
-> +	t0 =3D ktime_get_ns();
-> +	for (i =3D 0; i < iters; i++)
-> +		acc ^=3D kvm_check_and_clear_guest_paused();
-> +	dt =3D ktime_get_ns() - t0;
-> +	seq_printf(m, "KBENCH kvm_guest_paused_ns_x100=3D%llu iters=3D%d acc=3D=
-%d\n",
-> +		   div_u64(dt * 100ULL, iters), iters, (int)acc);
-> +#endif
-> +
-> +	t0 =3D ktime_get_ns();
-> +	for (i =3D 0; i < iters; i++)
-> +		watchdog_nohz_heartbeat_kick();
-> +	dt =3D ktime_get_ns() - t0;
-> +	seq_printf(m, "KBENCH nohz_hb_kick_ns_x100=3D%llu iters=3D%d\n",
-> +		   div_u64(dt * 100ULL, iters), iters);
-> +
-> +	t0 =3D ktime_get_ns();
-> +	for (i =3D 0; i < iters; i++)
-> +		acc ^=3D watchdog_nohz_hb_check_one((u64)i, &saved, &last_j,
-> +						  &warned, last_j + 1, 5 * HZ);
-> +	dt =3D ktime_get_ns() - t0;
-> +	seq_printf(m, "KBENCH nohz_hb_check_one_ns_x100=3D%llu iters=3D%d acc=
-=3D%d\n",
-> +		   div_u64(dt * 100ULL, iters), iters, (int)acc);
-> +
-> +	return 0;
-> +}
-> +DEFINE_SHOW_ATTRIBUTE(watchdog_bench);
-
-[Severity: Low]
-Should watchdog_bench_show() yield between benchmark phases and serialize
-concurrent readers?
-
-Running up to 800,000 back-to-back iterations (including 200,000
-local_irq_save/restore + RCU cycles on arm64 and 200,000 atomic64_inc()
-calls) without cond_resched() can cause scheduling and IRQ latency spikes
-on non-preemptible kernels, especially with debug instrumentation such as
-KASAN or LOCKDEP enabled.
-
-> +
-> +static struct dentry *watchdog_bench_dentry;
-> +
-> +static int __init watchdog_bench_debugfs_init(void)
-> +{
-> +	watchdog_bench_dentry =3D debugfs_create_file("watchdog_bench", 0444,
-> +						    NULL, NULL,
-> +						    &watchdog_bench_fops);
-> +	return 0;
-> +}
-> +late_initcall(watchdog_bench_debugfs_init);
-
-[Severity: Medium]
-Should a KUnit module enabled by CONFIG_KUNIT_ALL_TESTS unconditionally
-create a permanent 0444 debugfs file that mutates live watchdog state on
-read?
-
-debugfs_locked_down() skips security_locked_down(LOCKDOWN_DEBUGFS) for
-0444 read-only seq_file entries on the assumption that reading them does
-not mutate kernel state.  Here, reading /sys/kernel/debug/watchdog_bench
-calls kvm_check_and_clear_guest_paused() 200,000 times on arm64, which
-mutates live per-CPU steal-time state and can consume real host-pause
-deltas or reset system watchdogs, and calls
-watchdog_nohz_heartbeat_kick() 200,000 times, which masks genuine
-nohz_full heartbeat stalls.
-
-> diff --git a/lib/Kconfig.debug b/lib/Kconfig.debug
-> index ad803ac4bd3a2..72bad89bef405 100644
-> --- a/lib/Kconfig.debug
-> +++ b/lib/Kconfig.debug
-> @@ -2860,6 +2860,20 @@ config SYSCTL_KUNIT_TEST
-> =20
->  	  If unsure, say N.
-> =20
-> +config WATCHDOG_KUNIT_TEST
-> +	tristate "KUnit test for hardlockup watchdog debuggability extensions" =
-if !KUNIT_ALL_TESTS
-> +	depends on KUNIT
-> +	depends on WATCHDOG_CORE || !WATCHDOG_CORE
-> +	default KUNIT_ALL_TESTS
-
-[Severity: Low]
-Does WATCHDOG_KUNIT_TEST build an empty KUnit suite on UP/UML configs
-with KUNIT_ALL_TESTS=3Dy?
-
-Every entry in watchdog_kunit_cases[] is behind feature ifdefs, so under
-default ARCH=3Dum all_tests.config (where SMP, WATCHDOG_CORE,
-HARDLOCKUP_DETECTOR_COUNTS_HRTIMER, ARM64, and ARM_PMUV3 are all off)
-the suite compiles with zero test cases and causes filtered kunit.py runs
-to report NO_TESTS.  Adding a dependency on at least one of those five
-options would prevent enabling an empty suite.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228055646.1362=
-6-1-xiehongyu1@kylinos.cn?part=3D7
