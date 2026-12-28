@@ -1,69 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798457112;
-	b=UMf/ZNN5bp0xdFgPrdVjQ8565bhHzQUIkCuyfreDWdW0BpR7WgFR/RegjsTT7M1GClhT
-	 57jeVBatMIqe2niLUMlv6Kgi6MsupC+T6FMX2mTMJr+S7BoYiAx6r7w3duS9SF/Xv8Yix
-	 b8j31JRpOspY09bgszQMACAQTbNm+0LDF5LKw6iyGTxiG2gsWrwKdj2cP3ZmzzKVVEMuM
-	 7L9vJNIXaPeBazeyIyy9WqFP91E8GmjdRD7UhoqS/Mn/9e0a1ymtPl3gx2HlzkWeEVtsW
-	 kzfM2goRnIVJhEKOZCJHNDVBDE5bfUPrOSgp0xpr61PSUyP3dVkNwH70m0FhSWef6wg==
+	t=1798457157;
+	b=HWcBUABA0cVW9KS4t05a9Ta+BcARPURU2PadIPjQWDWh9A1W/wOwJKAwYVoQX4Vlyrdc
+	 rqcTTHlKNs4J0GkivZk63Rl010mT+Yor1bmNMaPCU/Y+FF8JyleBqzD4Z/Ljk8V1uBORp
+	 UO8wGpOgvZQG1VRnMJ+Yse5RcjSl7eWHUQzQOtcUxCyod8lB4gMhHHgDKjgC66JN5KJ1X
+	 cTJ0yRsS2YcE4Qrnv8pb7Yv5sBZC2Ff1OtB0j90enIJo+hyGnDYdoh4WUIUCKGlFYOjaR
+	 RmZaTrtFrbzDfFyshGbHnUDmsQwT9Y36jktpnbWG4nbuxBYYdcvDaA/5pi2qSoWMBgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798457112;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798457157;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=gufsjpJfRvMIppQpamlJWyMtYmCBTgiLCpo09TERBmo=;
-	b=YneV21+aha9NJvTYar5PN9rIshILUYNZQH812VAiJCytDibkH74/KpIe9lT/t/0TG/6Y
-	 r4wBMiEEmh9cwHkw2WykJVDiYSqmXCtMHQOGeUeoSqzCeeI57R1CZRFtoLOsG6OkEqgiT
-	 Tvk38fc2M/yoTAY94CZC3XhgGi0pNzs/lHfrNOTvAAm7Si2XnL1rS+JLJpvZ3I6DEx3qy
-	 x8gIu9dMEC8niJ7f9iHu5S9Qw1mk9NH1mt7TylHfDOXae7y06woVoJi5nabMHmGRlPAg4
-	 jomXgAi4VcQyCopXXrn18dNyLWvi7UZxjQJEt/M+LKYc0YPoraaqIdAiItQKgcnkUmg==
+	bh=Aq/lncOHFMJZekXBqobMZrysJGNSYSlwTtPD7ZjZquQ=;
+	b=aJVDkBsvcA+Fw83jR75pTnxtGT1F0Awg9XJ8Dmv8MvGQy5hjXx0RC8c5SfAW2DAWfXkG
+	 jrJ4TgUuVE/0zWPB/NbZ3M5kLjtQm0M4ZJYkgjqEtdFhoi0ZX+wXZAU2G5sBM1OOInhQu
+	 849lQwQobiN/BjjRsQCiYstKZDEN8PTflfgVpb4NlMMDvFUCFIsyYnRuW9fplRUc/l2VD
+	 k+VOpORQtT9PBlebu5+OAmE4TGUJAxsn5+E5qel9YM22bX0L7e1Q6v+ba4lBh1tZqAlOJ
+	 Vru3ZlaPM3Xj1ONExZ7NAOg0pioWTQsdXIa2rlzQHEd7qVEauQysz4Wx0HPQ1ahIh8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=kylinos.cn;
 	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.214.177
-Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
+	arc=none smtp.remote-ip=209.85.215.174
+Received: from mail-pg1-f174.google.com (mail-pg1-f174.google.com [209.85.215.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E94B6606A696
-	for <kvmarm@lists.linux.dev>; Mon, 28 Dec 2026 11:25:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E94B6606A696
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A4F8606A686
+	for <kvmarm@lists.linux.dev>; Mon, 28 Dec 2026 11:25:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A4F8606A686
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f720af013eso32981385ad.2
-        for <kvmarm@lists.linux.dev>; Mon, 28 Dec 2026 03:25:10 -0800 (PST)
+Received: by mail-pg1-f174.google.com with SMTP id 41be03b00d2f7-ce1d97764b4so4108337a12.1
+        for <kvmarm@lists.linux.dev>; Mon, 28 Dec 2026 03:25:56 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798457110; x=1799061910;
+        d=1e100.net; s=20260707; t=1798457156; x=1799061956;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=gufsjpJfRvMIppQpamlJWyMtYmCBTgiLCpo09TERBmo=;
-        b=BfxOevt4DV6HWECfnCVFJbT371nqcJxolR8ziUErmj9YoSdJPDbhBtbN5/B5T7aUA+
-         FcB/OWqNT6bi3L4lf53ahuCrTYkk3Jxzki8SjfLGle/xKY5QQeeaPwptjfG7/9gQPOph
-         R++Q0hipKjXwXMMKE4tdsn+G7EefmEeLEzz8r1h0PkLBn7yRO/WCHozykQuEJTSQ0sgi
-         MX1z4QXv2U8XNwjNz7/sPLVKNIoerLJzwFekTmcjbUGjtISVl3hzC0OjIXH/i2mJCBaq
-         Rb+1weoAL+WYVphBpKPPzxOH9QO8c6sT8qVcDcxT5FnTWXNgBziRgIe1CUggVISndsSU
-         fcGA==
-X-Forwarded-Encrypted: i=1; AL+hErH1WMrgTFYf4/RiM+/bbc/dciyM1+d9M5pTDTsKl0duqDsrJ1gp+1RQVI/7nx5er6OmzVCrgDE=@lists.linux.dev
-X-Gm-Message-State: AB4q+uGTuLtNPkOSZQdBFusY6qN2eHQEFY2JB3ffxKwa0F+N9ZIxvn5U
-	o9f8sC0Rb4k0cMJli5/u3RCm0FqmYaWrTiP4XxiGhbJV7cR0/Xpnootr
-X-Gm-Gg: AZFdTZf37/AZ6YbzS7Nh+GR/QBKOAq9xvA8NS+d4nkXL3ZQlwtbG8tJPUUgjg1fgXPu
-	QaaajcVNftaSlvYNmIb3FaiBSF48uVG0edyPtSLP7ngPvU4Jp2AI+PVq4dkP27XS/5b8ho1VdaF
-	gUSNTyJCCPAcPm4xGhameAmzC8ASntDKw/ExoCS0QGmBHtm3jqoizZsUQx0fVHedc1lWdxGwO0T
-	zR3dad2fOdJE7khFOVD5czYk7KSBzArD2LbfVvsJ6oO5FFgiafnZhFLQYoge/LdirEofkfSbPQD
-	UYPeSfMjofMGiatFNy0aZPOIRsnZe8wYJVuTZpyj/Cusjv85NNx8Z3T+UaXAfvZEdWF3/wazMcW
-	AgqlhrXpcwXN50zkvGJsN9ZLmJ0qKlajkhytWwjTnjEIC/XP23McdmCX4lrB1fjMVr8Ic3nEEsr
-	V2gACeskWOyPG4GUpSJIvLjkJptYT96ptis5jEKG9t2QvLW3mSLJT1IrwvVhksmyBx0HWSAzLvh
-	JtDqUMcamIHqBMH8aJ2pX6PUmWoy9b8uQsOFAd7GfEmqVs+EHnzuZrnPv3cbmpT30cOmnlViyWl
-	KXGD0Ajmql1v3FuIj2mU23vHnskjv62Jc6u1qn3pl5Xqjzlw6tvjHNfzBwmfN9uhGyp8+/1xNjy
-	R
-X-Received: by 2002:a17:90b:1c09:b0:3b9:744d:1f5a with SMTP id 98e67ed59e1d1-3bbbb8dde74mr14891084a91.50.1798457109754;
-        Mon, 28 Dec 2026 03:25:09 -0800 (PST)
+        bh=Aq/lncOHFMJZekXBqobMZrysJGNSYSlwTtPD7ZjZquQ=;
+        b=tXafIgz1s0jP5/4dITkF5vhhGe0aHNDKqU2h7RDnZYrVxp0S7Ob+k/2v6xFhRayzVy
+         w0BeAQIqtgU+XEkBm0ESxUXstXtftiuDVLhV4kn+z0K3+LEVK8aUe16paq6CxDIwfs3R
+         zjnGl67r1q9IYkt1R3vnn9F/6XzjE5FlAiDqcpXgSYplILqAyIrWYiUB9jCbxNPPGY0Q
+         zSJ0NhKKVv6/lgMwbuF5aeEiAc+hcW+GSdhJF8GxQ1HyjrEhzYBOsel94yQ9ye7G2YWy
+         e3dKMpKZtbs0zhsb570+Zon8UIYXWw9tdr3kdYaMPMLTF4V/UyvOCC2DmoZLCjJ27mej
+         jKRQ==
+X-Forwarded-Encrypted: i=1; AL+hErGWEsoELZcajXtyQwnISE83Tju1VUYpAt3WWPapUHm0X/YwxC/2DtnInF5ba7rj38jcckOXKOA=@lists.linux.dev
+X-Gm-Message-State: AB4q+uExLz+u1LGkJh4rJ/Ml48hNz5syz7FEAZGKadkVqOg3EUiQXKIH
+	o17yL6Voy2K9vN5iKuS61m/8hwGFA2bAxxI3dqER0eA5/G8s7uKd7PWN
+X-Gm-Gg: AZFdTZfM2zKmKEsNBlivGfvdjgNtsLSjq6hxHvqA5rSDVXsrMxAAPLIaoSkNaBKIu6d
+	GfZjxFVQ3K8Kyg0an8+F3/mf/oEd2dBPhlUzTc71nMlU6FS4EGD4QNSWvrG5dUiwVQMHTd12cmQ
+	WZx3H8KHqPqJXGXwFPflrQY/zmRUWyuG1mdTDJ2BFNykcMkbyNp7FY4baXX5L10LdU7RHAfaNCE
+	Bu6+hkiMpsPOovq2mjf79RMSM/aZBX4bAiXqiCagSWSvTSDbCsbP2XQHV1N+BdxzIstCGwUPYiv
+	aWac8I/Ajh94KCKPb7xoJ/m2TTKK6lRz8tyqsaET8B5FdHlCk295DGxBcrZA2C1ku2aw6yJTR2v
+	SpgBKUr+eCOcZ1W+gftHBLCgbIeyd8liaeAYOktyMFExluGQtQ/qoI4S+0uFwCP6Kt+1v8LTXmv
+	5aHsTY2fwfDoC2WM1LcYUS4eydvB8F4+EaX7eY/Wq4HckWfEw2aF7HmUwHQFs1PHU42J2V8yrWD
+	5TDtkrFqHjXiG9IHY0cNvcMxU286UJr4KIchLpUa3a3FG5IqlBus6lZGHwf4FPsJuOdO9+TT64b
+	PcMdzgo9ckehbclKl/OTDI2edESIeBLHkLVH/6YgYiHc+1ZLfETfkcSJoMs9blG2XcXIlz5P90I
+	U
+X-Received: by 2002:a17:90a:e70d:b0:3b9:4926:7df2 with SMTP id 98e67ed59e1d1-3bbbb6b57ccmr18410394a91.31.1798457155220;
+        Mon, 28 Dec 2026 03:25:55 -0800 (PST)
 Received: from localhost.localdomain ([134.195.101.30])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc453f585dsm15611552a91.7.2026.12.28.03.24.41
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc453f585dsm15611552a91.7.2026.12.28.03.25.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 03:25:09 -0800 (PST)
+        Mon, 28 Dec 2026 03:25:54 -0800 (PST)
 From: Hongyu Xie <xiehongyu1@kylinos.cn>
 To: Catalin Marinas <catalin.marinas@arm.com>,
 	Will Deacon <will@kernel.org>,
@@ -96,9 +96,9 @@ Cc: Jonathan Corbet <corbet@lwn.net>,
 	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Hongyu Xie <xiehongyu1@kylinos.cn>
-Subject: [PATCH v2 3/7] watchdog: add WDOG_STOP_ON_PANIC support and wire up sbsa_gwdt
-Date: Mon, 28 Dec 2026 19:23:05 +0800
-Message-Id: <20261228112309.71726-4-xiehongyu1@kylinos.cn>
+Subject: [PATCH v2 4/7] cpu/hotplug: add AP state transition stall timeout and backtrace diagnostics
+Date: Mon, 28 Dec 2026 19:23:06 +0800
+Message-Id: <20261228112309.71726-5-xiehongyu1@kylinos.cn>
 X-Mailer: git-send-email 2.32.0
 In-Reply-To: <20261228112309.71726-1-xiehongyu1@kylinos.cn>
 References: <20261228055646.13626-1-xiehongyu1@kylinos.cn>
@@ -114,340 +114,341 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-During a kernel panic on arm64 servers, an active short-timeout
-hardware watchdog such as ARM SBSA GWDT can assert a WS1 reset before
-pstore/ramoops flushes, panic console output, panic_timeout delay, or
-crash_kexec_post_notifiers kdump transitions complete.
+During CPU hotplug bringup or teardown, the lockup detector on the
+target AP is offline or not yet active. Because wait_for_ap_thread()
+waits indefinitely with wait_for_completion(), an AP wedged in a
+CPUHP_AP_* callback causes a silent hang on the control CPU without
+identifying the stuck state or capturing the AP's stack.
 
-Introduce WDOG_ATOMIC_PANIC_STOP (marking lockless, atomic-safe
-ops->stop() callbacks), WDOG_STOP_ON_PANIC, watchdog_stop_on_panic(),
-and a high-priority (INT_MAX) atomic panic_notifier_list hook (plus
-the global watchdog.stop_on_panic override parameter) in watchdog_core
-so opted-in or atomic-safe hardware watchdogs are stopped early on
-panic without risking deadlocks or sleeping calls from non-atomic
-drivers. Expose sbsa_gwdt.stop_on_panic to opt into stopping SBSA GWDT
-on panic, and document both parameters along with the
-crash_kexec_post_notifiers requirement for kdump.
+Add a configurable core parameter cpuhp_ap_timeout (default 15 seconds,
+0 disables) and poll completion in wait_for_ap_thread() using
+wait_for_completion_timeout() with overflow-safe clamping. Upon
+timeout, log the exact CPU number, state ID, step name, direction, and
+elapsed seconds, dump st->thread via sched_show_task() (covering
+sleepable callbacks), and invoke trigger_single_cpu_backtrace(cpu)
+when cpu_online(cpu) is true (capped to 3 attempts so an unresponsive
+AP does not stall the control CPU indefinitely), while preserving state
+machine integrity until the AP completes.
 
 Signed-off-by: Hongyu Xie <xiehongyu1@kylinos.cn>
 ---
- .../admin-guide/kernel-parameters.txt         | 20 +++++
- .../watchdog/watchdog-parameters.rst          | 11 +++
- drivers/watchdog/sbsa_gwdt.c                  | 12 ++-
- drivers/watchdog/watchdog_core.c              | 75 +++++++++++++++++++
- drivers/watchdog/watchdog_dev.c               |  4 +-
- include/linux/watchdog.h                      | 30 ++++++++
- 6 files changed, 150 insertions(+), 2 deletions(-)
+ .../admin-guide/kernel-parameters.txt         |   8 ++
+ include/linux/cpuhotplug.h                    |   7 ++
+ kernel/cpu.c                                  | 118 +++++++++++++++---
+ 3 files changed, 117 insertions(+), 16 deletions(-)
 
 diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-index a8a29f046812..e2aa90614d71 100644
+index e2aa90614d71..a6869aca7697 100644
 --- a/Documentation/admin-guide/kernel-parameters.txt
 +++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -6882,6 +6882,15 @@ Kernel parameters
- 			cost of significant additional memory use for tables.
+@@ -1050,6 +1050,14 @@ Kernel parameters
+ 				  keep the firmware configuration (default)
+ 			An unrecognized value is ignored with a warning.
  
- 
-+	sbsa_gwdt.stop_on_panic=
-+			[HW,WDT,ARM64]
-+			Format: <bool>
-+			Opt in to WDOG_STOP_ON_PANIC so ARM SBSA Generic
-+			Watchdog is stopped atomically on kernel panic
-+			(default: N). When using kdump, also specify
-+			crash_kexec_post_notifiers so panic_notifier_list
-+			runs before __crash_kexec().
++	cpuhp_ap_timeout=
++			[KNL,SMP]
++			Format: <uint>
++			Timeout interval in seconds for waiting on a target
++			AP thread to complete a CPU hotplug state transition
++			before logging the stuck cpuhp step and triggering a
++			single-CPU backtrace (default: 15, 0 disables).
 +
- 	sched_proxy_exec= [KNL]
- 			Enables or disables "proxy execution" style
- 			solution to mutex-based priority inversion.
-@@ -8607,6 +8616,17 @@ Kernel parameters
- 			or other driver-specific files in the
- 			Documentation/watchdog/ directory.
+ 	cpuidle.off=1	[CPU_IDLE]
+ 			disable the cpuidle sub-system
  
-+	watchdog.stop_on_panic=
-+			[HW,WDT]
-+			Format: <-1|0|1>
-+			Override WDOG_STOP_ON_PANIC policy across registered
-+			watchdog devices (-1 = honour per-driver opt-in
-+			[default], 0 = never stop on panic, 1 = force stop
-+			on panic for drivers marked atomic-safe via
-+			WDOG_ATOMIC_PANIC_STOP). Non-atomic drivers are
-+			skipped to avoid deadlocks in atomic panic context.
-+			Combine with crash_kexec_post_notifiers for kdump.
-+
- 	watchdog_thresh=
- 			[KNL]
- 			Set the hard lockup detector stall duration
-diff --git a/Documentation/watchdog/watchdog-parameters.rst b/Documentation/watchdog/watchdog-parameters.rst
-index f648be2b77e2..8fd5a4368521 100644
---- a/Documentation/watchdog/watchdog-parameters.rst
-+++ b/Documentation/watchdog/watchdog-parameters.rst
-@@ -31,6 +31,14 @@ watchdog core:
-     stop_on_reboot:
- 	Stops watchdogs on reboot (0 = keep watching, 1 = stop).
+diff --git a/include/linux/cpuhotplug.h b/include/linux/cpuhotplug.h
+index 1b6dba159bb2..3906a79ae967 100644
+--- a/include/linux/cpuhotplug.h
++++ b/include/linux/cpuhotplug.h
+@@ -496,6 +496,13 @@ static inline int cpuhp_state_remove_instance_nocalls(enum cpuhp_state state,
  
-+    stop_on_panic:
-+	Controls stopping running watchdogs via panic_notifier_list
-+	(-1 = follow driver WDOG_STOP_ON_PANIC opt-in [default],
-+	0 = keep watching, 1 = force stop on panic for drivers marked
-+	atomic-safe via WDOG_ATOMIC_PANIC_STOP). Non-atomic drivers are
-+	left untouched; pass crash_kexec_post_notifiers if kdump should
-+	run after panic notifiers.
-+
- -------------------------------------------------
- 
- aaeon_mcu_wdt:
-@@ -518,6 +526,9 @@ sbsa_gwdt:
- 	(default=kernel config parameter)
-     early_enable:
- 	Watchdog is started on module insertion (default=0)
-+    stop_on_panic:
-+	Stop SBSA GWDT on kernel panic via WDOG_STOP_ON_PANIC to
-+	preserve crash logs or post-notifier kdump (default=0)
- 
- -------------------------------------------------
- 
-diff --git a/drivers/watchdog/sbsa_gwdt.c b/drivers/watchdog/sbsa_gwdt.c
-index b91f4c372783..b1b4aab9c4fb 100644
---- a/drivers/watchdog/sbsa_gwdt.c
-+++ b/drivers/watchdog/sbsa_gwdt.c
-@@ -132,6 +132,11 @@ module_param(early_enable, bool, 0);
- MODULE_PARM_DESC(early_enable,
- 		 "Watchdog is started on module insertion (default=0)");
- 
-+static bool stop_on_panic;
-+module_param(stop_on_panic, bool, 0444);
-+MODULE_PARM_DESC(stop_on_panic,
-+		 "Stop watchdog on kernel panic to preserve kdump/crash logs");
-+
- /*
-  * Arm Base System Architecture 1.0 introduces watchdog v1 which
-  * increases the length watchdog offset register to 48 bits.
-@@ -408,6 +413,9 @@ static int sbsa_gwdt_probe(struct platform_device *pdev)
- 	}
- 
- 	watchdog_stop_on_reboot(wdd);
-+	watchdog_set_atomic_panic_stop(wdd);
-+	if (stop_on_panic)
-+		watchdog_stop_on_panic(wdd);
- 	ret = devm_watchdog_register_device(dev, wdd);
- 	if (ret) {
- 		if (early_action)
-@@ -415,8 +423,10 @@ static int sbsa_gwdt_probe(struct platform_device *pdev)
- 		return ret;
- 	}
- 
--	dev_info(dev, "Initialized with %ds timeout @ %u Hz, action=%d.%s\n",
-+	dev_info(dev, "Initialized with %ds timeout @ %u Hz, action=%d%s.%s\n",
- 		 wdd->timeout, gwdt->clk, action,
-+		 test_bit(WDOG_STOP_ON_PANIC, &wdd->status) ?
-+		 ", stop_on_panic=1" : "",
- 		 watchdog_hw_running(wdd) ? " [enabled]" : "");
- 
- 	return 0;
-diff --git a/drivers/watchdog/watchdog_core.c b/drivers/watchdog/watchdog_core.c
-index 2948fe52e093..8ebaa8f931f2 100644
---- a/drivers/watchdog/watchdog_core.c
-+++ b/drivers/watchdog/watchdog_core.c
-@@ -35,6 +35,8 @@
- #include <linux/err.h>		/* For IS_ERR macros */
- #include <linux/of.h>		/* For of_alias_get_id */
- #include <linux/property.h>	/* For device_property_read_u32 */
+ #ifdef CONFIG_SMP
+ void cpuhp_online_idle(enum cpuhp_state state);
++#if IS_ENABLED(CONFIG_KUNIT)
++enum cpuhp_state cpuhp_ap_stall_state(bool single,
++				      enum cpuhp_state active_state,
++				      enum cpuhp_state cb_state,
++				      enum cpuhp_state cur_state);
++const char *cpuhp_ap_stall_step_name(enum cpuhp_state state);
++#endif
+ #else
+ static inline void cpuhp_online_idle(enum cpuhp_state state) { }
+ #endif
+diff --git a/kernel/cpu.c b/kernel/cpu.c
+index cb08b1784f54..f2aa690411fc 100644
+--- a/kernel/cpu.c
++++ b/kernel/cpu.c
+@@ -8,6 +8,7 @@
+ #include <linux/init.h>
+ #include <linux/notifier.h>
+ #include <linux/sched/signal.h>
++#include <linux/sched/debug.h>
+ #include <linux/sched/hotplug.h>
+ #include <linux/sched/isolation.h>
+ #include <linux/sched/task.h>
+@@ -27,6 +28,8 @@
+ #include <linux/lockdep.h>
+ #include <linux/tick.h>
+ #include <linux/irq.h>
 +#include <kunit/visibility.h>
-+#include <linux/panic_notifier.h>
- #include <linux/suspend.h>
++#include <linux/moduleparam.h>
+ #include <linux/nmi.h>
+ #include <linux/smpboot.h>
+ #include <linux/relay.h>
+@@ -58,6 +61,7 @@
+  *		single entry callback for install/remove
+  * @last:	For multi-instance rollback, remember how far we got
+  * @cb_state:	The state for a single callback (install/uninstall)
++ * @active_state: Currently executing callback state, or CPUHP_INVALID
+  * @result:	Result of the operation
+  * @ap_sync_state:	State for AP synchronization
+  * @done_up:	Signal completion to the issuer of the task for cpu-up
+@@ -76,6 +80,7 @@ struct cpuhp_cpu_state {
+ 	struct hlist_node	*node;
+ 	struct hlist_node	*last;
+ 	enum cpuhp_state	cb_state;
++	enum cpuhp_state	active_state;
+ 	int			result;
+ 	atomic_t		ap_sync_state;
+ 	struct completion	done_up;
+@@ -85,6 +90,9 @@ struct cpuhp_cpu_state {
  
- #include "watchdog_core.h"	/* For watchdog_dev_register/... */
-@@ -48,6 +50,11 @@ static int stop_on_reboot = -1;
- module_param(stop_on_reboot, int, 0444);
- MODULE_PARM_DESC(stop_on_reboot, "Stop watchdogs on reboot (0=keep watching, 1=stop)");
- 
-+static int stop_on_panic = -1;
-+module_param(stop_on_panic, int, 0444);
-+MODULE_PARM_DESC(stop_on_panic,
-+		 "Stop watchdogs on panic (-1=driver default, 0=keep watching, 1=stop atomic-safe watchdogs)");
-+
- /*
-  * Deferred Registration infrastructure.
-  *
-@@ -176,6 +183,50 @@ static int watchdog_reboot_notifier(struct notifier_block *nb,
- 	return NOTIFY_DONE;
- }
- 
-+VISIBLE_IF_KUNIT void
-+watchdog_apply_stop_on_panic_policy(struct watchdog_device *wdd,
-+				    int param_override)
-+{
-+	if (param_override == 0) {
-+		clear_bit(WDOG_STOP_ON_PANIC, &wdd->status);
-+	} else if (param_override == 1) {
-+		if (test_bit(WDOG_ATOMIC_PANIC_STOP, &wdd->status))
-+			set_bit(WDOG_STOP_ON_PANIC, &wdd->status);
-+	} else if (param_override != -1) {
-+		pr_warn_once("watchdog: ignoring invalid stop_on_panic=%d\n",
-+			     param_override);
-+	}
-+}
-+EXPORT_SYMBOL_IF_KUNIT(watchdog_apply_stop_on_panic_policy);
-+
-+VISIBLE_IF_KUNIT int watchdog_handle_panic_device(struct watchdog_device *wdd)
-+{
-+	if ((watchdog_hw_running(wdd) || watchdog_active(wdd)) &&
-+	    wdd->ops && wdd->ops->stop) {
-+		int ret;
-+
-+		clear_bit(WDOG_HW_RUNNING, &wdd->status);
-+		ret = wdd->ops->stop(wdd);
-+		if (ret < 0)
-+			set_bit(WDOG_HW_RUNNING, &wdd->status);
-+		trace_watchdog_stop(wdd, ret);
-+		return ret;
-+	}
-+
-+	return 0;
-+}
-+EXPORT_SYMBOL_IF_KUNIT(watchdog_handle_panic_device);
-+
-+static int watchdog_panic_notifier(struct notifier_block *nb,
-+				   unsigned long code, void *data)
-+{
-+	struct watchdog_device *wdd;
-+
-+	wdd = container_of(nb, struct watchdog_device, panic_nb);
-+	watchdog_handle_panic_device(wdd);
-+	return NOTIFY_DONE;
-+}
-+
- static int watchdog_restart_notifier(struct notifier_block *nb,
- 				     unsigned long action, void *data)
- {
-@@ -352,6 +403,26 @@ static int ___watchdog_register_device(struct watchdog_device *wdd)
- 				wdd->id, ret);
- 	}
- 
-+	/* Module parameter to force watchdog policy on panic. */
-+	watchdog_apply_stop_on_panic_policy(wdd, stop_on_panic);
-+
-+	if (test_bit(WDOG_STOP_ON_PANIC, &wdd->status)) {
-+		if (!wdd->ops->stop) {
-+			pr_warn("watchdog%d: stop_on_panic not supported\n", wdd->id);
-+		} else {
-+			wdd->panic_nb.notifier_call = watchdog_panic_notifier;
-+			wdd->panic_nb.priority = INT_MAX;
-+
-+			ret = atomic_notifier_chain_register(&panic_notifier_list,
-+							     &wdd->panic_nb);
-+			if (ret) {
-+				clear_bit(WDOG_STOP_ON_PANIC, &wdd->status);
-+				pr_warn("watchdog%d: Cannot register panic notifier (%d)\n",
-+					wdd->id, ret);
-+			}
-+		}
-+	}
-+
- 	return 0;
- }
- 
-@@ -411,6 +482,10 @@ static void __watchdog_unregister_device(struct watchdog_device *wdd)
- 	if (test_bit(WDOG_NO_PING_ON_SUSPEND, &wdd->status))
- 		unregister_pm_notifier(&wdd->pm_nb);
- 
-+	if (test_bit(WDOG_STOP_ON_PANIC, &wdd->status) && wdd->ops->stop)
-+		atomic_notifier_chain_unregister(&panic_notifier_list,
-+						 &wdd->panic_nb);
-+
- 	watchdog_dev_unregister(wdd);
- 	ida_free(&watchdog_ida, wdd->id);
- }
-diff --git a/drivers/watchdog/watchdog_dev.c b/drivers/watchdog/watchdog_dev.c
-index 9b175730fa98..605f5c2a2d70 100644
---- a/drivers/watchdog/watchdog_dev.c
-+++ b/drivers/watchdog/watchdog_dev.c
-@@ -274,15 +274,17 @@ static int watchdog_start(struct watchdog_device *wdd)
- 			watchdog_update_worker(wdd);
- 		}
- 	} else {
-+		set_bit(WDOG_HW_RUNNING, &wdd->status);
- 		err = wdd->ops->start(wdd);
- 		trace_watchdog_start(wdd, err);
- 		if (err == 0) {
- 			set_bit(WDOG_ACTIVE, &wdd->status);
--			set_bit(WDOG_HW_RUNNING, &wdd->status);
- 			wd_data->last_keepalive = started_at;
- 			wd_data->last_hw_keepalive = started_at;
- 			watchdog_update_worker(wdd);
- 			watchdog_hrtimer_pretimeout_start(wdd);
-+		} else {
-+			clear_bit(WDOG_HW_RUNNING, &wdd->status);
- 		}
- 	}
- 
-diff --git a/include/linux/watchdog.h b/include/linux/watchdog.h
-index 5a3c35968cc8..d8692993b12b 100644
---- a/include/linux/watchdog.h
-+++ b/include/linux/watchdog.h
-@@ -87,6 +87,7 @@ struct watchdog_ops {
-  * @restart_nb:	The notifier block to register a restart function.
-  * @pm_nb:	The notifier block to stop watchdog on suspend and restart it
-  *		on resume.
-+ * @panic_nb:	The notifier block to stop watchdog on panic.
-  * @driver_data:Pointer to the drivers private data.
-  * @wd_data:	Pointer to watchdog core internal data.
-  * @status:	Field that contains the devices internal status bits.
-@@ -116,6 +117,7 @@ struct watchdog_device {
- 	struct notifier_block reboot_nb;
- 	struct notifier_block restart_nb;
- 	struct notifier_block pm_nb;
-+	struct notifier_block panic_nb;
- 	void *driver_data;
- 	struct watchdog_core_data *wd_data;
- 	unsigned long status;
-@@ -126,6 +128,8 @@ struct watchdog_device {
- #define WDOG_HW_RUNNING		3	/* True if HW watchdog running */
- #define WDOG_STOP_ON_UNREGISTER	4	/* Should be stopped on unregister */
- #define WDOG_NO_PING_ON_SUSPEND	5	/* Ping worker should be stopped on suspend */
-+#define WDOG_STOP_ON_PANIC	6	/* Should be stopped on panic */
-+#define WDOG_ATOMIC_PANIC_STOP	7	/* ops->stop is lockless & atomic-safe */
- 	struct list_head deferred;
+ static DEFINE_PER_CPU(struct cpuhp_cpu_state, cpuhp_state) = {
+ 	.fail = CPUHP_INVALID,
++#ifdef CONFIG_SMP
++	.active_state = CPUHP_INVALID,
++#endif
  };
  
-@@ -172,6 +176,26 @@ static inline void watchdog_stop_ping_on_suspend(struct watchdog_device *wdd)
- 	set_bit(WDOG_NO_PING_ON_SUSPEND, &wdd->status);
+ #ifdef CONFIG_SMP
+@@ -154,6 +162,19 @@ static bool cpuhp_step_empty(bool bringup, struct cpuhp_step *step)
+ 	return bringup ? !step->startup.single : !step->teardown.single;
  }
  
-+/*
-+ * Mark ops->stop() as lockless and safe to invoke in atomic panic context
-+ * (IRQs disabled, other CPUs halted, without holding wd_data->lock).
-+ */
-+static inline void watchdog_set_atomic_panic_stop(struct watchdog_device *wdd)
++#ifdef CONFIG_SMP
++static inline void cpuhp_set_active_state(struct cpuhp_cpu_state *st,
++					  enum cpuhp_state state)
 +{
-+	set_bit(WDOG_ATOMIC_PANIC_STOP, &wdd->status);
++	WRITE_ONCE(st->active_state, state);
 +}
-+
-+/*
-+ * Opt in to stopping the watchdog on kernel panic. Drivers calling this
-+ * helper must provide a lockless, non-sleeping ops->stop() implementation
-+ * safe in atomic panic context without wd_data->lock.
-+ */
-+static inline void watchdog_stop_on_panic(struct watchdog_device *wdd)
++#else
++static inline void cpuhp_set_active_state(struct cpuhp_cpu_state *st,
++					  enum cpuhp_state state)
 +{
-+	set_bit(WDOG_ATOMIC_PANIC_STOP, &wdd->status);
-+	set_bit(WDOG_STOP_ON_PANIC, &wdd->status);
 +}
-+
- /* Use the following function to check if a timeout value is invalid */
- static inline bool watchdog_timeout_invalid(const struct watchdog_device *wdd,
- 					    unsigned int t)
-@@ -235,4 +259,10 @@ int watchdog_set_last_hw_keepalive(struct watchdog_device *, unsigned int);
- /* devres register variant */
- int devm_watchdog_register_device(struct device *dev, struct watchdog_device *);
- 
-+#if IS_ENABLED(CONFIG_KUNIT)
-+void watchdog_apply_stop_on_panic_policy(struct watchdog_device *wdd,
-+					 int param_override);
-+int watchdog_handle_panic_device(struct watchdog_device *wdd);
 +#endif
 +
- #endif  /* ifndef _LINUX_WATCHDOG_H */
+ /**
+  * cpuhp_invoke_callback - Invoke the callbacks for a given state
+  * @cpu:	The cpu for which the callback should be invoked
+@@ -186,6 +207,8 @@ static int cpuhp_invoke_callback(unsigned int cpu, enum cpuhp_state state,
+ 		return 0;
+ 	}
+ 
++	cpuhp_set_active_state(st, state);
++
+ 	if (!step->multi_instance) {
+ 		WARN_ON_ONCE(lastp && *lastp);
+ 		cb = bringup ? step->startup.single : step->teardown.single;
+@@ -193,7 +216,7 @@ static int cpuhp_invoke_callback(unsigned int cpu, enum cpuhp_state state,
+ 		trace_cpuhp_enter(cpu, st->target, state, cb);
+ 		ret = cb(cpu);
+ 		trace_cpuhp_exit(cpu, st->state, state, ret);
+-		return ret;
++		goto out;
+ 	}
+ 	cbm = bringup ? step->startup.multi : step->teardown.multi;
+ 
+@@ -203,7 +226,7 @@ static int cpuhp_invoke_callback(unsigned int cpu, enum cpuhp_state state,
+ 		trace_cpuhp_multi_enter(cpu, st->target, state, cbm, node);
+ 		ret = cbm(cpu, node);
+ 		trace_cpuhp_exit(cpu, st->state, state, ret);
+-		return ret;
++		goto out;
+ 	}
+ 
+ 	/* State transition. Invoke on all instances */
+@@ -220,18 +243,19 @@ static int cpuhp_invoke_callback(unsigned int cpu, enum cpuhp_state state,
+ 				goto err;
+ 
+ 			*lastp = node;
+-			return ret;
++			goto out;
+ 		}
+ 		cnt++;
+ 	}
+ 	if (lastp)
+ 		*lastp = NULL;
+-	return 0;
++	ret = 0;
++	goto out;
+ err:
+ 	/* Rollback the instances if one failed */
+ 	cbm = !bringup ? step->startup.multi : step->teardown.multi;
+ 	if (!cbm)
+-		return ret;
++		goto out;
+ 
+ 	hlist_for_each(node, &step->list) {
+ 		if (!cnt--)
+@@ -245,6 +269,8 @@ static int cpuhp_invoke_callback(unsigned int cpu, enum cpuhp_state state,
+ 		 */
+ 		WARN_ON_ONCE(rollback_ret);
+ 	}
++out:
++	cpuhp_set_active_state(st, CPUHP_INVALID);
+ 	return ret;
+ }
+ 
+@@ -266,10 +292,70 @@ static bool cpuhp_is_ap_state(enum cpuhp_state state)
+ 	return state > CPUHP_BRINGUP_CPU && state != CPUHP_TEARDOWN_CPU;
+ }
+ 
+-static inline void wait_for_ap_thread(struct cpuhp_cpu_state *st, bool bringup)
++static unsigned int cpuhp_ap_timeout = 15;
++core_param(cpuhp_ap_timeout, cpuhp_ap_timeout, uint, 0644);
++
++VISIBLE_IF_KUNIT enum cpuhp_state
++cpuhp_ap_stall_state(bool single, enum cpuhp_state active_state,
++		     enum cpuhp_state cb_state, enum cpuhp_state cur_state)
++{
++	if (active_state != CPUHP_INVALID)
++		return active_state;
++	return single ? cb_state : cur_state;
++}
++EXPORT_SYMBOL_IF_KUNIT(cpuhp_ap_stall_state);
++
++VISIBLE_IF_KUNIT const char *cpuhp_ap_stall_step_name(enum cpuhp_state state)
++{
++	struct cpuhp_step *step;
++
++	if (state < CPUHP_OFFLINE || state > CPUHP_ONLINE)
++		return "unnamed";
++	step = cpuhp_get_step(state);
++	return (step && step->name) ? step->name : "unnamed";
++}
++EXPORT_SYMBOL_IF_KUNIT(cpuhp_ap_stall_step_name);
++
++static inline void wait_for_ap_thread(unsigned int cpu,
++				      struct cpuhp_cpu_state *st, bool bringup)
+ {
+ 	struct completion *done = bringup ? &st->done_up : &st->done_down;
+-	wait_for_completion(done);
++	unsigned int bt_count = 0;
++	u64 elapsed = 0;
++
++	for (;;) {
++		unsigned int timeout_sec = READ_ONCE(cpuhp_ap_timeout);
++		enum cpuhp_state state;
++
++		if (!timeout_sec) {
++			wait_for_completion(done);
++			return;
++		}
++
++		timeout_sec = min_t(unsigned int, timeout_sec,
++				    INT_MAX / HZ - 1);
++		if (wait_for_completion_timeout(done,
++						secs_to_jiffies(timeout_sec)))
++			return;
++
++		elapsed += timeout_sec;
++		state = cpuhp_ap_stall_state(READ_ONCE(st->single),
++					     READ_ONCE(st->active_state),
++					     READ_ONCE(st->cb_state),
++					     /* AP updates st->state with plain writes */
++					     data_race(READ_ONCE(st->state)));
++
++		pr_emerg("cpuhp: CPU%u stuck in state %d (%s) during %s for %llus\n",
++			 cpu, state, cpuhp_ap_stall_step_name(state),
++			 bringup ? "bringup" : "teardown", elapsed);
++		if (bt_count < 3) {
++			bt_count++;
++			if (st->thread)
++				sched_show_task(st->thread);
++			if (cpu_online(cpu))
++				trigger_single_cpu_backtrace(cpu);
++		}
++	}
+ }
+ 
+ static inline void complete_ap_thread(struct cpuhp_cpu_state *st, bool bringup)
+@@ -763,7 +849,7 @@ cpuhp_reset_state(int cpu, struct cpuhp_cpu_state *st,
+ }
+ 
+ /* Regular hotplug invocation of the AP hotplug thread */
+-static void __cpuhp_kick_ap(struct cpuhp_cpu_state *st)
++static void __cpuhp_kick_ap(unsigned int cpu, struct cpuhp_cpu_state *st)
+ {
+ 	if (!st->single && st->state == st->target)
+ 		return;
+@@ -776,7 +862,7 @@ static void __cpuhp_kick_ap(struct cpuhp_cpu_state *st)
+ 	smp_mb();
+ 	st->should_run = true;
+ 	wake_up_process(st->thread);
+-	wait_for_ap_thread(st, st->bringup);
++	wait_for_ap_thread(cpu, st, st->bringup);
+ }
+ 
+ static int cpuhp_kick_ap(int cpu, struct cpuhp_cpu_state *st,
+@@ -786,10 +872,10 @@ static int cpuhp_kick_ap(int cpu, struct cpuhp_cpu_state *st,
+ 	int ret;
+ 
+ 	prev_state = cpuhp_set_state(cpu, st, target);
+-	__cpuhp_kick_ap(st);
++	__cpuhp_kick_ap(cpu, st);
+ 	if ((ret = st->result)) {
+ 		cpuhp_reset_state(cpu, st, prev_state);
+-		__cpuhp_kick_ap(st);
++		__cpuhp_kick_ap(cpu, st);
+ 	}
+ 
+ 	return ret;
+@@ -800,7 +886,7 @@ static int bringup_wait_for_ap_online(unsigned int cpu)
+ 	struct cpuhp_cpu_state *st = per_cpu_ptr(&cpuhp_state, cpu);
+ 
+ 	/* Wait for the CPU to reach CPUHP_AP_ONLINE_IDLE */
+-	wait_for_ap_thread(st, true);
++	wait_for_ap_thread(cpu, st, true);
+ 	if (WARN_ON_ONCE((!cpu_online(cpu))))
+ 		return -ECANCELED;
+ 
+@@ -1159,7 +1245,7 @@ cpuhp_invoke_ap_callback(int cpu, enum cpuhp_state state, bool bringup,
+ 	st->cb_state = state;
+ 	st->single = true;
+ 
+-	__cpuhp_kick_ap(st);
++	__cpuhp_kick_ap(cpu, st);
+ 
+ 	/*
+ 	 * If we failed and did a partial, do a rollback.
+@@ -1168,7 +1254,7 @@ cpuhp_invoke_ap_callback(int cpu, enum cpuhp_state state, bool bringup,
+ 		st->rollback = true;
+ 		st->bringup = !bringup;
+ 
+-		__cpuhp_kick_ap(st);
++		__cpuhp_kick_ap(cpu, st);
+ 	}
+ 
+ 	/*
+@@ -1330,7 +1416,7 @@ static int takedown_cpu(unsigned int cpu)
+ 	 *
+ 	 * Wait for the stop thread to go away.
+ 	 */
+-	wait_for_ap_thread(st, false);
++	wait_for_ap_thread(cpu, st, false);
+ 	BUG_ON(st->state != CPUHP_AP_IDLE_DEAD);
+ 
+ 	/* Interrupts are moved away from the dying cpu, reenable alloc/free */
+@@ -1457,7 +1543,7 @@ static int __ref _cpu_down(unsigned int cpu, int tasks_frozen,
+ 	if (ret && st->state < prev_state) {
+ 		if (st->state == CPUHP_TEARDOWN_CPU) {
+ 			cpuhp_reset_state(cpu, st, prev_state);
+-			__cpuhp_kick_ap(st);
++			__cpuhp_kick_ap(cpu, st);
+ 		} else {
+ 			WARN(1, "DEAD callback error for CPU%d", cpu);
+ 		}
 -- 
 2.32.0
 
