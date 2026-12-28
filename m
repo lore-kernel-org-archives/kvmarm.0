@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798442085;
-	b=Arzbqy/zLwDOanuUJCyQiCuBzRKXVVjTtiRsBm+tG6hVpS+P99EUp6iyD97q0XnzBxGH
-	 s326ofzaNT5N3/rHGu4y+u52oCSiISuRWXNaBy8SQl5ATtohHYwmg2kWYe4zrl0oSAgnx
-	 eW+8Vln/ceGtmdfFM29U4nvGzT1na6ggDi0j3BWYGrOFVhmmEX7hijKsQe3xvIeM0PQNu
-	 lVNlKIJp1ZarvF5bmMOtgAIjknwfi8FB9ztR39JRpaWwSbGa9Sz2rXzYcuMzrImGHOFFI
-	 ZZFJYMnSN/f6Lv8aAMGofwMarQw6lvVreuNgSvtR0ZIC+OBFSU24MQalFHyNL7oAGZA==
+	t=1798442219;
+	b=lbyuD7+AfqQDBg8FqLVEa8IxlTqxRHmz32H0ryIkns0LBw+/MjjPzPxJrOPONOQdcP2Q
+	 cAh9AufFZEyIL4LpzN4TO2zW3rHTztJYMVLaLOEZCjdR0C2CPd6aEuzh89n0IDqOKfTZj
+	 isUtirrleKAavsc/UhOSlNr2bYXu+Ux3kgwnB59Y5GJMnJEMDWHqEqu8L4MtHcCyGOaVc
+	 m6Aqt/rYmf+2XZBPaGGwrg+3IXtEoxgb9tlXlfc4IenfEpsZX+I4qVvSW+ncfLsv0RpnG
+	 vIcZt4PfXFniWhjbQ0nm5IcR4aOWGvFDXuGrdhzD303h3Z8EP0HI9ejcQUt5X/pjU0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798442085;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798442219;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=tbZ1UoVDeiEYcPRt6/nT/ykefkiIuJ9gTU3hlnvS4AA=;
-	b=J3hkss9ObNxnimWk390m7zfkWaC1g5vPOXMjGmrqqrYjxfdSC+fcXo1xLVIdOG9hyCt1
-	 owAFN2YoQooITT9jk58M8Pl++GsBprcce4dx/bJJuGAQdWKhbaBioFRvvRAvN+jGavv5p
-	 NtGrMov/i5srK6PLU8lqdAORVgbNX0TSh7JxUuSz6jcnUeCTh4cdtKKkc5Tz/0/VSrHkK
-	 KCneqYHGy6V3MFnjJmgfjwK6K/qV/CVc4HaIN3ECNx6vrd1fZ3nLcp/Je3E75G/Ksb9eG
-	 lV0brinmbfeCcY95DxCz4w8vclkYodcIYbWc6H4UsyFLlH3RSNvJ4bThAQuNH4xXe1A==
+	bh=GvoBuZAiUiApNWNpzYwG8FK6SCKS+RqTTuvqM5Jh/ms=;
+	b=g175SOrB60VjJO8AHKQHVU9IHWr5ogvNjCTVB+W99FynGfDwYZbNYH1BWxXQAjBcZuuT
+	 SaPV30Ewoo1xwNM+fKqvuxB3yTQjnkDUM/Wu3Yl9G89FIEcJox2oTcv6+hurO6DLsf3zc
+	 ZkpmLrSo+cymlxIks+kiFUhEe7IE7GYdqwLM7cULvbSBghFoNx56kkDHQvBya2dfdiWnm
+	 +WWwZj5tL8H8CUls8cRtGyXsos+Xjx7CQ6GPas01XFhO+kwCLUlBaiadmc05IdYSedTqP
+	 23JyzF11EDlqfumggX5HYMwCuO/9bY6QsBSQno9ZWaK6tjcbRpKhP4+sVqqf8rnSfJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YT+Uc4MD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nCcD+GM5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E296606A31F;
-	Mon, 28 Dec 2026 07:14:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD47B606A31F;
+	Mon, 28 Dec 2026 07:16:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YT+Uc4MD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE0A81F000D9;
-	Mon, 28 Dec 2026 07:14:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nCcD+GM5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65EA91F000DA;
+	Mon, 28 Dec 2026 07:16:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798442084;
-	bh=tbZ1UoVDeiEYcPRt6/nT/ykefkiIuJ9gTU3hlnvS4AA=;
+	s=k20260515; t=1798442219;
+	bh=GvoBuZAiUiApNWNpzYwG8FK6SCKS+RqTTuvqM5Jh/ms=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=YT+Uc4MDZQ5WmPaNnggNsGZZl0j8c/VtMnXJNtjXojGHRtiib2TzM3llGRpV6F1qQ
-	 di4IhkOdh08M8Aq6kzX0u+8lL9gBonkjgl4+edBEymZcbf53Qzzs6LC5Y+u7FyJPyW
-	 ZZCPpVDZZXIMFLHY+f02bD9ZRaNM8/ogjy2ig4pxOxq7xLKAc+QjFKDd/+bWrpiAud
-	 SCsd7/ZrYEo7d9c5NBgnWvSPeGGScKWkpcyUmfu2+jsYB69D9LYvD89akoZoHhT/0I
-	 UB5VTyUlLJRJiHPxBzQA8jtLlEHvFz0UbpfW/GkZCgjAXGi0kYzMiUeubdOrIOGKT8
-	 tRK53aGtYWdkQ==
-Message-ID: <sashiko-outbox-290100@kernel.org>
+	b=nCcD+GM5ihdI2t5uc5Kv7/3tgd9mR8UkaJe4XGIMVIajvTgJvYAw3iNZNrbwTax79
+	 dakvOxqmomB5U30jqfBHsROSNGlkRg8/EIJHD7nlkevsxTIJowSxh19zE/McO1mT5M
+	 CLgwoXDuRw7yB5kj3381FwZBLsp2+3JNll3KI9RSBVvdaaMEdybQCQFd+c+gAI1uAh
+	 9jVMuNheDwFxbnNK64aeMWcZfyYzShOMSFUA5k3sLTaHIMAsPdgNrk/UqEB0iOZc4q
+	 bc9EwIIuFXy8qZZ12tSrhpZUPqYNlGKbFYkRztkXRh3puBPMmf1pv1vQ7iOJmoxNSW
+	 B0L6GrrKBvSIQ==
+Message-ID: <sashiko-outbox-290104@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 5/5] KVM: selftests: arm64: Test timer deadlines 2^63
- counts ahead
+Subject: Re: [PATCH v2 3/5] KVM: arm64: pkvm: Handle the protected vtimer in
+ EL2
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Haseeb Ashraf" <haseebashraf091@gmail.com>, kvmarm@lists.linux.dev
 Cc: kvm@vger.kernel.org, "Oliver Upton" <oupton@kernel.org>, "Marc Zyngier" <maz@kernel.org>
-In-Reply-To: <cbf854461bd85937e08233dee065b9264fad9732.1798440271.git.haseeb.ashraf@siemens.com>
+In-Reply-To: <ae4d37f2a5f479bcb71fd74b45c52216b4ca27d6.1798440271.git.haseeb.ashraf@siemens.com>
 References: <cover.1798440271.git.haseeb.ashraf@siemens.com>
- <cbf854461bd85937e08233dee065b9264fad9732.1798440271.git.haseeb.ashraf@siemens.com>
+ <ae4d37f2a5f479bcb71fd74b45c52216b4ca27d6.1798440271.git.haseeb.ashraf@siemens.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvmarm@lists.linux.dev
@@ -61,94 +61,68 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 07:14:44 +0000
+Date: Mon, 28 Dec 2026 07:16:58 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] selftests/kvm: misplaced comment above test_timers_far_ahead()
-- [Low] selftests/kvm: unconfirmed 64-bit CVAL assumption in
-  test_timers_far_ahead()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] KVM: arm64: pkvm: pvm_access_vtimer() lacks EL0
+  CNTKCTL_EL1.EL0VTEN check
 --
 
-commit 9ba13de6924aecd7415fb53737a851137be4a82b
+commit 8a82ea835274da06667a635fd6ac5c2e0f984ee7
 Author: Haseeb Ashraf <haseeb.ashraf@siemens.com>
 
-KVM: selftests: arm64: Test timer deadlines 2^63 counts ahead
+KVM: arm64: pkvm: Handle the protected vtimer in EL2
 
-This commit adds test_timers_far_ahead() to the arm64 arch_timer_edge_cases
-KVM selftest to verify that enabled, unmasked timers programmed around 2^63
-counts ahead or to UINT64_MAX retain CVAL, keep ISTATUS clear, and do not
-fire across vCPU migration.
+This commit handles trapped virtual timer register accesses for protected
+VMs in EL2 under the AmpereOne AC04_CPU_14 workaround and enables the
+workaround in pKVM mode.
 
-> diff --git a/tools/testing/selftests/kvm/arm64/arch_timer_edge_cases.c b/=
-tools/testing/selftests/kvm/arm64/arch_timer_edge_cases.c
-> index d46799ff91dc1..d55b94f366e77 100644
-> --- a/tools/testing/selftests/kvm/arm64/arch_timer_edge_cases.c
-> +++ b/tools/testing/selftests/kvm/arm64/arch_timer_edge_cases.c
-> @@ -606,6 +606,53 @@ static void test_set_cnt_after_tval_max(enum arch_ti=
-mer timer, irq_wait_method_t
->  }
-> =20
->  /* Test timers set for: cval =3D now + TVAL_MAX + wait_ms / 2 */
-> +/*
-> + * CVAL is compared with the counter as an unsigned 64-bit value, so a
-> + * deadline is not met before the counter reaches it, however far away it
-> + * is. Some HW (AmpereOne AC04_CPU_14) inverts the condition when CVAL is
-> + * 2^63 or more counts ahead. That is visible as soon as the timer is
-> + * enabled, so nothing needs to wait here.
-> + */
-> +static void test_timers_far_ahead(enum arch_timer timer)
-
-[Severity: Low]
-This comment describes test_timers_above_tval_max() below rather than
-test_timers_far_ahead().  Should test_timers_far_ahead() be placed above
-that comment so it stays attached to test_timers_above_tval_max()?
+> diff --git a/arch/arm64/kvm/hyp/nvhe/sys_regs.c b/arch/arm64/kvm/hyp/nvhe=
+/sys_regs.c
+> index e5502d5651b05..92ea8f78e710e 100644
+> --- a/arch/arm64/kvm/hyp/nvhe/sys_regs.c
+> +++ b/arch/arm64/kvm/hyp/nvhe/sys_regs.c
 
 [ ... ]
 
-> +		/* Counts ahead of the counter as read before writing CVAL */
-> +		u64 deltas[] =3D { BIT_ULL(63) - margin, BIT_ULL(63) + margin, 0 };
+> @@ -372,6 +374,63 @@ static bool pvm_idst_access(struct kvm_vcpu *vcpu,
+>  	return false;
+>  }
+> =20
+> +static bool pvm_access_vtimer(struct kvm_vcpu *vcpu,
+> +			      struct sys_reg_params *p,
+> +			      const struct sys_reg_desc *r)
+> +{
+> +	u64 now, cval, ctl;
 > +
-> +		for (j =3D 0; j < ARRAY_SIZE(deltas); j++) {
-> +			u64 cval;
+> +	/*
+> +	 * Without AC04_CPU_14, the Oryon CNTVOFF workaround may trap these
+> +	 * accesses. pKVM does not support that path, so preserve the old UNDEF.
+> +	 */
+> +	if (!has_broken_timer_cval()) {
+> +		inject_undef64(vcpu);
+> +		return false;
+> +	}
 > +
-> +			local_irq_disable();
-> +			reset_timer_state(timer, cnts[i]);
-> +			/* 0 stands for an all-ones CVAL */
-> +			cval =3D UINT64_MAX;
-> +			if (deltas[j])
-> +				cval =3D timer_get_cntct(timer) + deltas[j];
-> +			set_cval_irq(timer, cval, CTL_ENABLE);
-> +			isb();
-> +			GUEST_ASSERT_EQ(timer_get_cval(timer), cval);
-> +			GUEST_ASSERT(!(timer_get_ctl(timer) & CTL_ISTATUS));
-> +
-> +			/*
-> +			 * Exit and reload the timer on another physical CPU. A
-> +			 * HW timer that wrongly fired is injected on the way
-> +			 * back, and taken as soon as IRQs are unmasked.
-> +			 */
-> +			local_irq_enable();
-> +			userspace_migrate_vcpu();
-> +			isb();
-> +			assert_irqs_handled(0);
+> +	/* Order the counter sample with respect to the trapped access. */
+> +	now =3D arch_timer_read_cntpct_el0();
+> +	cval =3D __vcpu_sys_reg(vcpu, CNTV_CVAL_EL0);
+> +	ctl =3D __vcpu_sys_reg(vcpu, CNTV_CTL_EL0);
 
 [Severity: Low]
-This rests on an arm64 architecture detail not confirmed from the kernel
-source: on hardware with a system counter narrower than 64 bits (at least
-56 bits), can CVAL or the timer comparator truncate, ignore, or wrap bits
-above the implemented counter width?
+When CNTHCTL_EL2.EL1TVT is set by __timer_enable_traps() and the guest has
+CNTKCTL_EL1.EL0VTEN cleared, can an EL0 access to CNTV_TVAL_EL0,
+CNTV_CTL_EL0, or CNTV_CVAL_EL0 trap to EL2 ahead of trapping to guest EL1?
 
-Commit fad4cf944839 ("KVM: arm64: selftests: Determine effective counter
-width in arch_timer_edge_cases") introduced CVAL_MAX and DEF_CNT via
-set_counter_defaults() rather than assuming a full 64-bit range, whereas
-test_timers_far_ahead() hardcodes BIT_ULL(63) +/- margin and UINT64_MAX.
+This rests on an ARM64 trap-priority detail that could not be confirmed
+during review.  If hardware does route such an EL0 access to EL2,
+pvm_access_vtimer() emulates it without checking vcpu_mode_priv(vcpu) or
+CNTKCTL_EL1.EL0VTEN.
 
-If upper CVAL bits are masked, GUEST_ASSERT_EQ(timer_get_cval(timer), cval)
-fails.  If the comparator wraps above 63 or fewer bits, DEF_CNT +
-BIT_ULL(63) - margin evaluates as DEF_CNT - margin in the past, asserting
-CTL_ISTATUS and firing an unexpected IRQ across userspace_migrate_vcpu().
+Unprivileged guest EL0 code could then read, reprogram, or disable the guest
+kernel's virtual timer instead of taking an UNDEF at guest EL1.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1798440271.gi=
-t.haseeb.ashraf@siemens.com?part=3D5
+t.haseeb.ashraf@siemens.com?part=3D3
