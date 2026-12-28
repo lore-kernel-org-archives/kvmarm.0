@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798500093;
-	b=ZQ5FUMpS3Z+9C56BcK5uiumzaCale+49RoXlQOhRTCe2F+/NEr3HfXgh2j0q/46MHsR3
-	 UWmkilobqDsnmBlfr1nNCshS8Y5rtAclMcUn2pSnWaB1iYbsTFfkdEnRef8o/MRV3+Aaq
-	 TbhTgeveNPvme9o43rNrXwWlGvoz4g5coBSZ6DtW5O9A2b/EvSW/tmIWPpyVnj8wHBs+T
-	 XKxZWq9DALfogdD1xf4Lvr2U9p34ZlxAqyUGXxUSLksWk0nTPDWQR0ExoN/kAACs5NGVt
-	 949GNWhUe/ZxuuMVkzBF+K9LXNwTQKzouJiP+yyEkezsj27RZUu+VRt3a03kDrjp89w==
+	t=1798500104;
+	b=a1lGrFRk5WDW8tJ0OhSyIX/vG6QTOCtyxVNxBo8sKkBApFfFI237Ttlwo1/xqPdFBiPA
+	 Z83+8JsbRjt8wmhTTwFPJ6TY8WVmW2vwxY8lPw/CoyMuoBvTJMO3XRd57jU/1nRwX033w
+	 yDfr2iZNueuAWu3fKz7mamqcoCVhWUWPmOFfz6/gnQ+rixIgaiH6e45XNU/lw3kgTDWWY
+	 IF2sLnKd+cP+APooOw5ZHEwpoUUe2LYE0XMyBtVocJWHii5G9oCPf/k5DLtCX99dwVG5k
+	 O1/iK927H6meiTbZ3t5pRrx9R9g5FqD+SjuUxBPoXfFHYjZqx/dHJYjuLFlDlwAcHVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798500093;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798500104;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=CIcIARcSi2SIT1NC/QnOzYTPnwLbIoq7K2VyHGFc1hw=;
-	b=TtUra+0Cn2XZdGAAnpl8N0t/m6FxDLHkft1Ay78x6z8ajUPoZmOSjFu9UeQ8ZjMqyspy
-	 m0fwwgpzzNVs+19ogWXg6ZENTJQZMoaGYf4+BRH/NF2FNMuWnPYl/laLDXbrW7tjvHnZf
-	 b9U9LuHgCFboFLZoHDxVIfn7VpdnMQ/AZ7Nu7m7bOZP7C1uieXybYZkJeGJw5kddSKzpl
-	 DHK49dZAQMpM3CZRfKWl6goIhZEapAjuyqkzTOvYztXwdwTVvzX0rit6NkT3/MXjRadQ9
-	 XYoXthJ9hE/tZlwYUr9egE703JNc6U6PDWPzAEOown6okLeE2bb8Iva7AIfO3NMWWLg==
+	bh=9cyGRxcUNSFXevU4ipwnMgVD6khIepmQy4kHvDVU7OM=;
+	b=OMFcptVvltd0ujEgmTYbBEs5AZGBEj6YnHSl8SkekMFJ+OjbBgt2VwWYsVaX9mx1uuCC
+	 22iDcEf+XtyAahfWldifeTPBE+/aov9FI5Zzbe2sHgYDBS6aL+ybvkAvM65KMrdaYwTXi
+	 NsxFACIeDntYy37UzzUwsZWNK2NoBkDvNz8N9YZxN7nYE4GmZ8NDMTwWSugjM7jPCmA7R
+	 dzk6z2qI28hD6bCaF1irTQlniyVevMxSaQRumrwHQWYbwTUJtwASour393aE3V+JaXE3L
+	 OaFwChQItro6c0xBxHRrn9LKBU6l4RRFOWaDUoa+4OXqNnfLp6xZF8MBaiMFqn7dMjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HhsFDGfu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UMEbd4LO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF21C606A31F;
-	Mon, 28 Dec 2026 23:21:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9ED3B606A31F;
+	Mon, 28 Dec 2026 23:21:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HhsFDGfu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0494C1F000D9;
-	Mon, 28 Dec 2026 23:21:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UMEbd4LO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CEDC11F000D9;
+	Mon, 28 Dec 2026 23:21:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798500093;
-	bh=CIcIARcSi2SIT1NC/QnOzYTPnwLbIoq7K2VyHGFc1hw=;
+	s=k20260515; t=1798500104;
+	bh=9cyGRxcUNSFXevU4ipwnMgVD6khIepmQy4kHvDVU7OM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=HhsFDGfu0f5siZjP6kbGeFBr0++gxyqI3F9VcSWHSNyXr5rhO06H/mUfjUeBhzjjG
-	 CUUF2m2PP0UUzRbRY7M7pYr/8JJ5IY6S/0PbAIQbx5Yt2pHCOiasySLC9vDmaLS5Jz
-	 CyQ2KCgubptt8sH84tS/a6+MaCGRrbMOhX+63avuLIQUm2jEGuWR9McKtIKpLB9v3E
-	 U1dlz47HMmmypRU2uPlsT/BSvNXyJjQBgSxSQD14sIHZb/MILTbS7Q3+5Lxt2gW/l+
-	 jmrb5SvtZc7geQNsJho9sTmVV7sPqixfJ9g76GYPaKfbRtX0f6Ba0RYlamIPTZSG8Q
-	 /WyNlexzvezNA==
-Message-ID: <sashiko-outbox-290990@kernel.org>
+	b=UMEbd4LO73EQg9udvLw7jh4ilyPiWPc2o1QMhHBJKI0LROQ/mALaUpUEwqqBTD8Mf
+	 VqLBAULcq9wX829gVQ4bHIcKTV50dwFMl7nvB1ia/kE/4ejVszCAUi/uvQoHZH90PZ
+	 Wa1+hj/tTsYOFzJvti7Sqbg7aIdTWFLgaOicEeZZyyNxLWV1EZ/sEkFOeqFOOc6pVV
+	 rtzovv9j+UMOdxSotfdVQ/+LgisspiIc0VHRB0OY87pSYnS8FJXtGfHhBKaGlPyJfE
+	 fzCgpBMabx2WW2Hgec8M3YoSRoaDK2/qQUa1wh9WG7W0zJharov5VKfNw/k0E1mGm1
+	 YR9sky4GgIpiQ==
+Message-ID: <sashiko-outbox-290991@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 1/7] watchdog: add touch budget limit to detect
- touch_nmi_watchdog() livelocks
+Subject: Re: [PATCH v3 7/7] lkdtm/bugs & watchdog: add KUnit white-box and
+ arm64 hardlockup fault-injection tests
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Hongyu Xie" <xiehongyu1@kylinos.cn>
 Cc: linux-watchdog@vger.kernel.org, kvmarm@lists.linux.dev, virtualization@lists.linux.dev, linux-perf-users@vger.kernel.org, "Oliver
  Upton" <oupton@kernel.org>, "Marc Zyngier" <maz@kernel.org>, "Michael S.
  Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <20261228225512.92926-2-xiehongyu1@kylinos.cn>
+In-Reply-To: <20261228225512.92926-8-xiehongyu1@kylinos.cn>
 References: <20261228225512.92926-1-xiehongyu1@kylinos.cn>
- <20261228225512.92926-2-xiehongyu1@kylinos.cn>
+ <20261228225512.92926-8-xiehongyu1@kylinos.cn>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvmarm@lists.linux.dev
@@ -63,258 +63,223 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 23:21:32 +0000
+Date: Mon, 28 Dec 2026 23:21:43 +0000
 
-Thank you for your contribution! Sashiko AI review found 6 potential
+Thank you for your contribution! Sashiko AI review found 7 potential
 issues to consider:
-- [Medium] watchdog: buddy grace path swallows hrtimer progress and
-  leaks touch state
-- [Medium] watchdog: fast-forwarding missed count breaks buddy touch
-  budget semantics
-- [Medium] watchdog: buddy hotplug race on buddy_grace and touch budget
-  state RMWs
-- [Low] watchdog: unconditional hrtimer_interrupts_missed rewind on
-  touch exhaustion
-- [Low] watchdog: missed-check charging in consume_touch() breaks budget
-  updates
-- [Low] watchdog: watchdog_hardlockup_reset_touch_state() leaves missed
-  count stale
+- [Medium] lkdtm: unpinned lkdtm_NOHZ_HB_STALL() kicks wrong CPU
+  heartbeat counter
+- [Medium] lkdtm: unpinned lkdtm_CPUHP_AP_STALL() can starve timeout or
+  miss target
+- [Medium] lkdtm: lkdtm_HARDLOCKUP_WFI() wakes immediately on pending
+  GIC IRQs
+- [Low] lkdtm: lkdtm_NOHZ_HB_STALL() msleep() can exceed hung-task
+  timeout
+- [Low] watchdog: unpinned p6_s4_nohz_heartbeat_stall_and_api_test()
+  kicks wrong CPU
+- [Low] lkdtm: missing mutex and TOCTOU registration race in
+  lkdtm_NOHZ_HB_STALL()
+- [Low] watchdog: unpinned kick/TOCTOU in
+  p6_s4_nohz_heartbeat_stall_and_api_test()
 --
 
-commit 5c60b359afd8ad5e1b9a2538abbd053b5df813d4
+commit 3d0f22e620440a3724141a49781067f8779468a4
 Author: Hongyu Xie <xiehongyu1@kylinos.cn>
 
-watchdog: add touch budget limit to detect touch_nmi_watchdog() livelocks
+lkdtm/bugs & watchdog: add KUnit white-box and arm64 hardlockup fault-injec=
+tion tests
 
-This commit adds a per-CPU consecutive touch exemption counter
-(watchdog_hardlockup_touch_consec), bounded by a new watchdog_touch_budget
-sysctl and boot parameter, to detect IRQ-disabled loops that repeatedly call
-touch_nmi_watchdog() without hrtimer progress.
+This commit adds KUnit tests for the hardlockup watchdog extensions in
+kernel/watchdog_kunit.c and new hardlockup, cpuhp stall, and nohz_full
+heartbeat fault-injection crash types in drivers/misc/lkdtm/bugs.c.
 
-> diff --git a/kernel/watchdog.c b/kernel/watchdog.c
-> index b755642605624..f9fb8223b7e49 100644
-> --- a/kernel/watchdog.c
-> +++ b/kernel/watchdog.c
-
-[ ... ]
-
-> @@ -164,38 +195,142 @@ EXPORT_SYMBOL(arch_touch_nmi_watchdog);
-> =20
->  void watchdog_hardlockup_touch_cpu(unsigned int cpu)
->  {
-> -	per_cpu(watchdog_hardlockup_touched, cpu) =3D true;
-> +	/*
-> +	 * Internal buddy-ring hotplug handoff grace touch: grant a baseline
-> +	 * reset on the next buddy check without consuming the target CPU's
-> +	 * touch_nmi_watchdog() livelock budget.
-> +	 */
-> +	WRITE_ONCE(per_cpu(watchdog_hardlockup_buddy_grace, cpu), true);
->  }
-> =20
-> -static void watchdog_hardlockup_update_reset(unsigned int cpu)
-> +static void watchdog_hardlockup_reset_touch_state(unsigned int cpu)
->  {
-> -	int hrint =3D atomic_read(&per_cpu(hrtimer_interrupts, cpu));
-> +	WRITE_ONCE(per_cpu(watchdog_hardlockup_touched, cpu), false);
-> +	WRITE_ONCE(per_cpu(watchdog_hardlockup_buddy_grace, cpu), false);
-> +	WRITE_ONCE(per_cpu(watchdog_hardlockup_touch_consec, cpu), 0);
-> +	WRITE_ONCE(per_cpu(watchdog_hardlockup_touch_exhausted, cpu), false);
-> +	WRITE_ONCE(per_cpu(watchdog_hardlockup_warned, cpu), false);
-> +}
-
-[Severity: Low]
-Should watchdog_hardlockup_reset_touch_state() also reset
-hrtimer_interrupts_missed?
-
-In perf mode, watchdog_hardlockup_enable() does not set
-watchdog_hardlockup_buddy_grace or clear hrtimer_interrupts_missed.  On
-architectures without CONFIG_HARDLOCKUP_CHECK_TIMESTAMP, an early perf NMI
-can increment hrtimer_interrupts_missed before watchdog_hrtimer expires.
-
-If watchdog_disable() then cancels the timer before it fires, that stale
-missed count survives across watchdog_enable().  watchdog_hardlockup_consum=
-e_touch()
-will charge it against the freshly reset watchdog_hardlockup_touch_consec on
-the first touch check, prematurely exhausting the budget.
+> diff --git a/drivers/misc/lkdtm/bugs.c b/drivers/misc/lkdtm/bugs.c
+> index 7c799fef89a89..d6dfec937d9cc 100644
+> --- a/drivers/misc/lkdtm/bugs.c
+> +++ b/drivers/misc/lkdtm/bugs.c
 
 [ ... ]
 
-> +	/*
-> +	 * Charge any elapsed missed checks accumulated prior to this touch
-> +	 * so intermittent touches in buddy mode cannot reset
-> +	 * hrtimer_interrupts_missed for free and inflate the budget up to
-> +	 * miss_thresh times.
-> +	 */
-> +	if (!advanced && limit && !in_debugger && missed) {
-> +		if (consec >=3D limit || missed >=3D limit - consec)
-> +			consec =3D limit;
-> +		else
-> +			consec +=3D missed;
-> +	}
-> +
-> +	if (watchdog_touch_budget_allow(advanced, &consec, limit,
-> +					in_debugger)) {
-> +		WRITE_ONCE(per_cpu(watchdog_hardlockup_touch_consec, cpu),
-> +			   consec);
-> +		WRITE_ONCE(per_cpu(watchdog_hardlockup_touch_exhausted, cpu),
-> +			   false);
-> +		if (advanced)
-> +			WRITE_ONCE(per_cpu(watchdog_hardlockup_warned, cpu),
-> +				   false);
-> +		watchdog_hardlockup_update_reset_hrint(cpu, hrint);
-> +		return true;
-> +	}
-> +
-> +	WRITE_ONCE(per_cpu(watchdog_hardlockup_touch_consec, cpu), consec);
-
-[Severity: Low]
-Can persisting the missed-adjusted consec on the rejection path double-count
-hrtimer_interrupts_missed if watchdog_touch_budget is raised at runtime?
-
-On the rejection path, hrtimer_interrupts_missed is not cleared (and on fir=
-st
-exhaustion it is pre-loaded with watchdog_hardlockup_miss_thresh - 1), yet
-the updated consec is written back to watchdog_hardlockup_touch_consec.
-
-If watchdog_touch_budget is raised during an active touch livelock, the next
-check adds the same cumulative missed count again, granting zero additional
-exemptions on successive budget increases.  Lowering the budget while
-consec > limit and missed > 0 also shrinks consec down to limit.
-
-> +	*budget_exhausted =3D true;
-> +	*exhausted_budget =3D budget;
-> +	/*
-> +	 * Force immediate lockup reporting on the first check where the budget
-> +	 * is exhausted; subsequent checks advance at the normal miss_thresh
-> +	 * cadence so hardlockup_count is not inflated.
-> +	 */
-> +	if (!READ_ONCE(per_cpu(watchdog_hardlockup_touch_exhausted, cpu))) {
-> +		WRITE_ONCE(per_cpu(watchdog_hardlockup_touch_exhausted, cpu),
-> +			   true);
-> +		WRITE_ONCE(per_cpu(hrtimer_interrupts_missed, cpu),
-> +			   watchdog_hardlockup_miss_thresh - 1);
-> +	}
-> +	return false;
+> +static void lkdtm_HARDLOCKUP_WFI(void)
+> +{
+> +#ifdef CONFIG_ARM64
+> +	asm volatile("msr daifset, #3" ::: "memory");
+> +	for (;;)
+> +		asm volatile("wfi" ::: "memory");
+> +#else
+> +	pr_info("XFAIL: this test is arm64-only\n");
+> +#endif
 > +}
 
 [Severity: Medium]
-Does fast-forwarding hrtimer_interrupts_missed to miss_thresh - 1 break bud=
-dy
-mode budget semantics?
+Won't pending GIC interrupts keep waking WFI here instead of parking the
+core in clock-halted standby?
 
-In buddy mode (watchdog_hardlockup_miss_thresh =3D=3D 3, 4s period), normal
-no-touch detection fires at check 3.  With budget =3D=3D 1 (limit =3D=3D 3)=
-, checks
-1..3 consume consec; on check 4, writing miss_thresh - 1 makes is_hardlocku=
-p()
-fire immediately, adding only one 4s period instead of a full watchdog_thre=
-sh.
+Setting PSTATE.I and PSTATE.F with msr daifset, #3 leaves SYS_ICC_PMR_EL1
+unmasked.  The next timer tick wakes WFI without being acknowledged and
+remains pending, turning the loop into a busy spin where PMCCNTR_EL0 keeps
+advancing just like HARDLOCKUP_DAIF.
 
-This is also non-monotonic: if the CPU stops calling touch_nmi_watchdog()
-after check 3, is_hardlockup() counts missed 1, 2, 3 and fires at check 6.
-Calling touch_nmi_watchdog() on check 4 therefore triggers a hardlockup
-warning or panic 8s earlier than not touching at all.
-
-[Severity: Low]
-Can this unconditionally rewind hrtimer_interrupts_missed backwards when a
-hardlocked CPU has already passed watchdog_hardlockup_miss_thresh?
-
-If a CPU stalls without touching for 3 checks (missed =3D=3D 3, firing the =
-first
-report) and then calls touch_nmi_watchdog() before check 4 or 5,
-watchdog_hardlockup_touch_exhausted is still false.  Overwriting
-hrtimer_interrupts_missed with miss_thresh - 1 rewinds it to 2.
-
-is_hardlockup() then fires off-cadence, inflating hardlockup_count and, on
-check 5, logging a spurious budget-exhausted message despite zero exemptions
-being granted.  Only raising hrtimer_interrupts_missed when
-raw_missed < watchdog_hardlockup_miss_thresh - 1 would avoid rewinding it.
+On CONFIG_ARM64_PSEUDO_NMI kernels, raw daifset #3 also blocks pseudo-NMIs
+directly instead of masking normal IRQs via PMR while leaving pseudo-NMIs
+unmasked.
 
 [ ... ]
 
-> @@ -207,15 +342,34 @@ static void watchdog_hardlockup_kick(void)
->  void watchdog_hardlockup_check(unsigned int cpu, struct pt_regs *regs)
->  {
->  	int hardlockup_all_cpu_backtrace;
-> +	bool budget_exhausted =3D false;
-> +	unsigned int exhausted_budget =3D 0;
->  	unsigned int this_cpu;
->  	unsigned long flags;
-> =20
-> -	if (per_cpu(watchdog_hardlockup_touched, cpu)) {
-> +	/*
-> +	 * Pair with smp_store_release() below so a concurrent buddy check
-> +	 * observing false during hotplug handoff sees the reset baseline.
-> +	 */
-> +	if (smp_load_acquire(&per_cpu(watchdog_hardlockup_buddy_grace, cpu))) {
-> +		/*
-> +		 * Do not reset touch_consec or warned so neighbor hotplug
-> +		 * cannot grant a livelocked CPU a fresh touch budget.
-> +		 */
->  		watchdog_hardlockup_update_reset(cpu);
-> -		per_cpu(watchdog_hardlockup_touched, cpu) =3D false;
-> +		WRITE_ONCE(per_cpu(watchdog_hardlockup_touched, cpu), false);
-> +		/* Order baseline reset before clearing the grace flag. */
-> +		smp_store_release(&per_cpu(watchdog_hardlockup_buddy_grace, cpu),
-> +				  false);
->  		return;
->  	}
+> +static void lkdtm_CPUHP_AP_STALL(void)
+> +{
+> +	unsigned int target;
+> +	int state;
+> +
+> +	mutex_lock(&lkdtm_cpuhp_stall_lock);
+> +	cpus_read_lock();
+> +	target =3D cpumask_any_but(cpu_online_mask, raw_smp_processor_id());
+> +	cpus_read_unlock();
+> +	if (target >=3D nr_cpu_ids) {
+> +		pr_info("XFAIL: requires at least 2 online CPUs\n");
+> +		mutex_unlock(&lkdtm_cpuhp_stall_lock);
+> +		return;
+> +	}
+> +
+> +	WRITE_ONCE(lkdtm_cpuhp_stall_target, target);
+> +	state =3D cpuhp_setup_state(CPUHP_AP_ONLINE_DYN,
+> +				  "lkdtm/cpuhp_ap_stall:online",
+> +				  lkdtm_cpuhp_stall_cb, NULL);
+> +	WRITE_ONCE(lkdtm_cpuhp_stall_target, UINT_MAX);
 
 [Severity: Medium]
-Does the watchdog_hardlockup_buddy_grace branch swallow real hrtimer progre=
-ss
-and leave touch_consec, touch_exhausted, and warned stale?
+Can the unpinned caller migrate onto target and starve the 15-second
+wait_for_ap_thread() timeout timer?
 
-Suppose a CPU reaches touch_consec =3D=3D limit on a legitimate slow path,
-re-enables IRQs so hrtimer_interrupts advances, and a neighbor CPU hotplugs
-before the next buddy check.  watchdog_hardlockup_update_reset() overwrites
-hrtimer_interrupts_saved without checking if hrtimer_interrupts changed.
+Because migration is not disabled and cpus_read_lock() is dropped before
+cpuhp_setup_state(), waiting for earlier CPUs in
+__cpuhp_setup_state_cpuslocked() can wake the caller on target right before
+the target iteration:
 
-If that CPU enters another touch_nmi_watchdog() section before the next tic=
-k,
-the buddy check sees advanced =3D=3D false with stale touch_consec =3D=3D l=
-imit and
-immediately triggers a false-positive hardlockup warning or panic.
+caller (migrated to target)       cpuhp/target
+__cpuhp_kick_ap(target, ...)
+  wake_up_process(st->thread)
+  wait_for_ap_thread()
+    add_timer() on target base
+                                  lkdtm_cpuhp_stall_cb(target)
+                                    local_irq_save()
+                                    mdelay(17000)  <-- starves 15s timer
 
-Comparing hrint against hrtimer_interrupts_saved here and resetting
-touch_consec, touch_exhausted, and warned when they differ would avoid
-discarding the progress event.
+With target's IRQs disabled for 17 seconds, the 15-second timeout cannot
+fire before mdelay() finishes, silently defeating the AP stall diagnostic.
+Dropping cpus_read_lock() early also lets target go offline before
+cpuhp_setup_state() runs, skipping the stall altogether.
+
+Pinning the caller with migrate_disable() and holding cpus_read_lock()
+across cpuhp_setup_state_cpuslocked() would prevent both.
+
+[ ... ]
+
+> +	cpu =3D raw_smp_processor_id();
+> +	if (watchdog_nohz_heartbeat_is_registered(cpu)) {
+> +		pr_info("XFAIL: CPU%u already has a live nohz heartbeat monitor\n",
+> +			cpu);
+> +		return;
+> +	}
+> +
+> +	pr_info("registering nohz_full heartbeat on CPU%u (thresh=3D%us)\n",
+> +		cpu, thresh);
+> +	watchdog_nohz_heartbeat_register(cpu);
+
+[Severity: Low]
+Is there a TOCTOU race if two NOHZ_HB_STALL calls or a live registrant
+target the same CPU concurrently?
+
+Unlike lkdtm_CPUHP_AP_STALL(), lkdtm_NOHZ_HB_STALL() holds no mutex, and
+watchdog_nohz_heartbeat_register() unconditionally overwrites active
+per-CPU monitor state.  When the first caller finishes, its
+watchdog_nohz_heartbeat_unregister(cpu) tears down the other registration.
+
+> +	for (i =3D 0; i < 20; i++) {
+> +		get_cpu();
+> +		watchdog_nohz_heartbeat_kick();
+> +		put_cpu();
+> +		msleep(50);
+> +	}
 
 [Severity: Medium]
-Can a departing buddy CPU consume watchdog_hardlockup_buddy_grace before
-hrtimer_cancel(), leaving the incoming buddy without the grace reset and
-racing on the touch-budget state?
+Can task migration across watchdog_nohz_heartbeat_register() or msleep(50)
+cause watchdog_nohz_heartbeat_kick() to increment the wrong CPU's counter?
 
-In watchdog_disable(), watchdog_hardlockup_disable() sets buddy_grace on
-next_cpu and clears cpu from watchdog_cpus before hrtimer_cancel() runs.
-Because watchdog_buddy_check_hardlockup() does not check watchdog_cpus, the
-departing CPU's timer can still fire and clear buddy_grace first:
+watchdog_nohz_heartbeat_kick() updates the current CPU's per-CPU beats
+counter non-atomically under a single-writer contract.  If the task
+migrates off cpu, the registered CPU goes unkicked while an unchecked CPU
+receives spurious non-atomic beat increments.
 
-CPU0 (departing buddy)            CPU1 (incoming buddy)
-watchdog_disable(0)
-  watchdog_hardlockup_disable(0)
-    watchdog_hardlockup_touch_cpu(next)
-    cpumask_clear_cpu(0, &watchdog_cpus)
-  <hardirq>
-    watchdog_buddy_check_hardlockup()
-      watchdog_hardlockup_check(next)
-        buddy_grace -> false      <-- clears grace before hrtimer_cancel()
-                                  <hardirq>
-                                    watchdog_buddy_check_hardlockup()
-                                      watchdog_hardlockup_check(next)
-                                        sees buddy_grace =3D=3D false
-                                        consumes touch / exhausts budget
-  hrtimer_cancel(hrtimer)
+Holding migrate_disable()/migrate_enable() across the check, registration,
+and kick loop would keep the caller pinned to cpu.
 
-If next_cpu is in a legitimate touch_nmi_watchdog() loop, CPU1 charges
-touch_consec with no elapsed sample period and can prematurely exhaust the
-budget and report a hardlockup or panic.
+> +	pr_info("stopping nohz_full heartbeat kicks on CPU%u for %us\n",
+> +		cpu, thresh + 2);
+> +	msleep((thresh + 2) * 1000);
+> +	watchdog_nohz_heartbeat_unregister(cpu);
 
-In addition, acquire/release on buddy_grace and READ_ONCE()/WRITE_ONCE() do
-not serialize overlapping buddy checks once buddy_grace is false; both CPUs
-can perform concurrent multi-variable read-modify-writes on touch_consec,
-touch_exhausted, hrtimer_interrupts_missed, and hrtimer_interrupts_saved.
+[Severity: Low]
+Can this msleep() trip the hung-task detector when watchdog_nohz_thresh is
+set to 118 seconds or higher?
+
+kernel.watchdog_nohz_thresh allows up to 600 seconds, so msleep() can keep
+the task in TASK_UNINTERRUPTIBLE for 602 seconds, exceeding the default
+120s hung-task timeout and blocking signals.  Using msleep_interruptible()
+while still unregistering cpu on wakeup avoids false hung-task reports.
+
+[ ... ]
+
+> diff --git a/kernel/watchdog_kunit.c b/kernel/watchdog_kunit.c
+> new file mode 100644
+> index 0000000000000..13bef4a243eba
+> --- /dev/null
+> +++ b/kernel/watchdog_kunit.c
+
+[ ... ]
+
+> +	/* Do not clobber an active live nohz heartbeat monitor */
+> +	cpu =3D raw_smp_processor_id();
+> +	if (watchdog_nohz_heartbeat_is_registered(cpu))
+> +		kunit_skip(test, "CPU%u already has a live heartbeat monitor",
+> +			   cpu);
+> +
+> +	watchdog_nohz_heartbeat_register(cpu);
+> +	KUNIT_EXPECT_TRUE(test, watchdog_nohz_heartbeat_is_registered(cpu));
+> +
+> +	/* Capture beats inside get_cpu()/put_cpu(), assert outside atomic ctx =
+*/
+> +	kcpu =3D get_cpu();
+> +	b0 =3D watchdog_nohz_heartbeat_read_beats(kcpu);
+> +	watchdog_nohz_heartbeat_kick();
+> +	b1 =3D watchdog_nohz_heartbeat_read_beats(kcpu);
+> +	put_cpu();
+
+[Severity: Low]
+Could the KUnit thread migrate between raw_smp_processor_id() and
+get_cpu(), kicking an unchecked CPU?
+
+watchdog_nohz_heartbeat_register() sleeps on cpus_read_lock(), so kcpu can
+differ from cpu, letting watchdog_nohz_heartbeat_kick() issue a non-atomic
+increment on an unchecked CPU with a live monitor.  Wrapping this section
+in migrate_disable()/migrate_enable() ensures kcpu =3D=3D cpu.
+
+> +	KUNIT_EXPECT_EQ(test, b1, b0 + 1);
+> +
+> +	watchdog_nohz_heartbeat_unregister(cpu);
+
+[Severity: Low]
+Can the unlocked check-then-register sequence overwrite and silently tear
+down a concurrent nohz_full heartbeat monitor on cpu?
+
+Because watchdog_nohz_heartbeat_register() and
+watchdog_nohz_heartbeat_unregister() unconditionally set and clear
+mon->registered, a concurrent registrant entering after
+watchdog_nohz_heartbeat_is_registered(cpu) is overwritten and torn down.
+
+Without migrate_disable() across registration and kick, the thread can
+also migrate to a different CPU kcpu and perturb an unchecked monitor.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228225512.9292=
-6-1-xiehongyu1@kylinos.cn?part=3D1
+6-1-xiehongyu1@kylinos.cn?part=3D7
