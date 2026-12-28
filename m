@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798438465;
-	b=X83FmNa0pxIMUu+BgNwmyoDIAL8SdJicjWfgiPVHD3J8x4Tw5CoexhlJSlhJCGdZLofC
-	 CW7ikpKC7I5YsYuyl/nej13pQYdWLged8QlPt8d3RLPOum0RfrJ5Fm+6lbvlDqy7aNru4
-	 FfvrgW70gsyCb2Pp8SwEzAQtPhcU7YNUzGkiTc7J1xSeCYnnquPSUWdV7f4KvYKIHkk21
-	 sZtV14gFiK1ydBzIuLozRUV/LCLcoo45BdHsQ0TIDnHk9NekcxZraVIt3H/Gak7MCz3D5
-	 Q6VaBBn691etp1OwCEgEhK6Vdiy1Wxgj1ChfDNX6F/V3D6On9H0dcR/WQtc8+GH8COA==
+	t=1798438496;
+	b=FbFNQTxZ1QpIOOfW8V+8izLb4MpR0ObnwzQl7gIG/R/KtP5scgYsTYrsUk2JhdhUq1In
+	 S2OK4DUhTaiix2f5p4mi1P4jFPGQGH84TB+kNWyA/C847fV+NweO7tqe+Wo/0xfu0mYno
+	 4PQBYSrmOtyZAlaQ8T7daYdFQmNpeOgo7w97aiE1Igs6qfYywbntFA9wugn6folmtPfYL
+	 dq+0xCAzarbPjGBXt0qr6iX1pRJsaCpAJjZ1gRI+MDEB+ItKsDL/no5JyrawDLoAmpupj
+	 PIwULMzBIvBcD6ZyvvkmftRjIhz5kd4tGhTW6PgCysjWI2wQMyUTH/+8hl6Lfg/o4+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798438465;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798438496;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=9XGl47EOMdQVmVi0ytVQL3pXndPfLTraIXsPq3axmSs=;
-	b=ZrJyvFHmilTcEk7LIwE4SsZGS2IE/JDp6QalMpdKYNvwNYkyShyCh/boc8Yyj0kBqi69
-	 I9Shx2ZLQAcwVYKA3S+hcFLknaY1V1pBpC3kovqpD5UDaTCr/z3x3LGOh5uoV5JEaVyCd
-	 G4mz82c1ilDy6sRnUeGOjcURWbIRsV3OWnzRw1lrR7AD/jIRTW54TwBlIG4Utn6fD1oZa
-	 MG3jkYZbVhCmOsCnKqpg1PSa2ofv7x29+wEoQFbBFmz08FG4u1C1XjV9+Usf8HrWjkmtv
-	 XBT/Y0GRuhHZ5vMcvSg3/cLPmUpagb8NJHpvynBdLRE5tSmighp4IfUkxMeWhHQlUiA==
+	bh=GY5lmO8CQPWGFvXFQSUE6X5hhrKoRaJ06CyOedSxhW0=;
+	b=2amzUolVvIeOT3iQQsl5yDghUWo0FtgEw+ZR9LMrRxAyTBeiT9EUBd/xRTgn17I6jdfl
+	 uvUZNkXJF3fshz/JrYbkGvZKEudbqeoSWqjyAVHWXeTBXagweBFG54vZj/l2fAgKSMFRj
+	 gS4tZRzC08CIUyds5iFwL2XbbkiVyI8NAnqOIYtdUpo/f9pizdXl4B3421tiSsVb+AgQM
+	 JlgBTTfvydnYLNLsh5Sb1x2/Yex/ic3NBwV7FMiMteiP/reVhJxdX2CC4p8qlXJaS9wnu
+	 4ffuu7n13IfbeBv2Vv5d4MDm6/MiJAFmMpKKdq7u+ww9PEqpYS3vCw87PIoAEX0lMig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DGFTdkyd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NiK4YU+8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C12CC606A31F;
-	Mon, 28 Dec 2026 06:14:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65716606A31F;
+	Mon, 28 Dec 2026 06:14:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DGFTdkyd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD7291F000D9;
-	Mon, 28 Dec 2026 06:14:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NiK4YU+8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D086D1F000DA;
+	Mon, 28 Dec 2026 06:14:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798438465;
-	bh=9XGl47EOMdQVmVi0ytVQL3pXndPfLTraIXsPq3axmSs=;
+	s=k20260515; t=1798438496;
+	bh=GY5lmO8CQPWGFvXFQSUE6X5hhrKoRaJ06CyOedSxhW0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=DGFTdkydYv7uNDRehoAUjmUxP4+Dnh8F4SC0AQ1RlcwZuwEeTAw0RpuEquqycg9CO
-	 PsEoKank+pZSg5VSs5ccZJuB3i7I/VRHXPvkDvRVO6pWfOd98ZcrTiGx4GDTs9nuCu
-	 ToHSbq/rh7QFdIxwqeMcODslgLPCN/AwpTEN8wSGxqyLm/8WAs0Vj87O0okx9ddHhs
-	 wxnHnRbGySX/3KfX45g0FjybUOwv765DtdPccxzvxyfFEeqLPLGEO2qPZSTLbXezXh
-	 iwy1wYhoJBvaPNNboEpghk4dvmiezfO8wmOKHrGCBTmxDuVVK564fdqUNNmhYCnp44
-	 oK6dDXfufjwkg==
-Message-ID: <sashiko-outbox-290054@kernel.org>
+	b=NiK4YU+8yr9n77zaKuqD8W5mmjJwyaivXmaIg+BvBnmDYhxeGXlU9/6F0VqwtiC3M
+	 9vJPQxtBfjY6iEyckBYEo35jyjjg0g3HY5Lp+nzYbWKkrsTj4WbBWIONZIlfYskVUh
+	 cBPB5lP/B8Sup54l8Ufcay2Wnf7rYcfL109IGm/MxkURoh5+TzGUnaE0aKx2P3fljw
+	 Q7pLyFXVJ7MWy5qjsecgO7SZEzipwd1mUN0iRkamCeEJSBirspmRYKppa2GKBXrVcd
+	 Zwb7SqhGYsva15Nm8Yeq64CtxfWaGjnc6/csZHRK+RWIlmu1cyyrIESKt9He2LTUPj
+	 YzU7LkCx1IhUw==
+Message-ID: <sashiko-outbox-290055@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/7] arm64: paravirt: implement
- kvm_check_and_clear_guest_paused() via PV_TIME_ST
+Subject: Re: [PATCH 5/7] perf: arm_pmuv3: reserve cycle counter for kernel
+ hardlockup watchdog
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Hongyu Xie" <xiehongyu1@kylinos.cn>
 Cc: linux-watchdog@vger.kernel.org, kvmarm@lists.linux.dev, virtualization@lists.linux.dev, linux-perf-users@vger.kernel.org, "Oliver
  Upton" <oupton@kernel.org>, "Marc Zyngier" <maz@kernel.org>, "Michael S.
  Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <20261228055646.13626-3-xiehongyu1@kylinos.cn>
+In-Reply-To: <20261228055646.13626-6-xiehongyu1@kylinos.cn>
 References: <20261228055646.13626-1-xiehongyu1@kylinos.cn>
- <20261228055646.13626-3-xiehongyu1@kylinos.cn>
+ <20261228055646.13626-6-xiehongyu1@kylinos.cn>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvmarm@lists.linux.dev
@@ -63,334 +63,227 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 06:14:23 +0000
+Date: Mon, 28 Dec 2026 06:14:55 +0000
 
-Thank you for your contribution! Sashiko AI review found 11 potential
+Thank you for your contribution! Sashiko AI review found 7 potential
 issues to consider:
-- [High] arm64: paravirt: PV_TIME_ST misses QMP stop, SIGSTOP, and
-  migration pauses
-- [High] arm64: paravirt: sustained >50% steal repeatedly resets all-CPU
-  watchdogs
-- [Medium] arm64: uapi: generic-y kvm_para.h wrapper breaks reversed
-  header include order
-- [Medium] arm64: paravirt: wrong CONFIG_PARAVIRT_TIME_ACCOUNTING guard
-  disables feature
-- [Medium] arm64: paravirt: direct para_steal_clock() call breaks Xen
-  arm64 guests
-- [Medium] arm64: paravirt: lazy pv_steal_inited misses first host pause
-  on unpolled CPUs
-- [Medium] arm64: paravirt: wq_watchdog_touch() records stale jiffies
-  before tick update
-- [Medium] arm64: paravirt: hotplug ordering and IRQ race poison pause
-  tracking state
-- [Medium] arm64: paravirt: unchecked signed watchdog_thresh breaks 0
-  and negative values
-- [Medium] arm64: paravirt: redundant all-CPU watchdog loops cause
-  O(N^2) resume storm
-- [Low] arm64: paravirt: missing linux/types.h include in kvm_para.h and
-  paravirt.h
+- [High] perf/arm_pmuv3: armv8pmu_is_watchdog_cycle_event()
+  misclassifies events
+- [High] perf/arm_pmuv3: reserves PMCCNTR_EL0 when hardlockup watchdog
+  is inactive
+- [Medium] perf/arm_pmuv3: cycle reservation ignores PMCR_EL0.N and KVM
+  vPMU counters
+- [Medium] perf/arm_pmuv3: writable reserve_cycle_for_watchdog breaks
+  perf invariants
+- [Medium] perf: arm_pmuv3: unsynchronized hw.idx read in
+  validate_group() after toggle
+- [Low] perf/arm_pmuv3: KCSAN data race on writable
+  reserve_cycle_for_watchdog param
+- [Low] perf/arm_pmuv3: commit message misstates counter exhaustion as
+  -ENOSPC
 --
 
-commit 56bf184b14ecad8e15aafd3ac237615a26f64d7c
+commit 0152d21561f9e15f247fb6767ed404047c3f18ff
 Author: Hongyu Xie <xiehongyu1@kylinos.cn>
 
-arm64: paravirt: implement kvm_check_and_clear_guest_paused() via PV_TIME_ST
+perf: arm_pmuv3: reserve cycle counter for kernel hardlockup watchdog
 
-This commit adds an arm64 asm/kvm_para.h and implements
-kvm_check_and_clear_guest_paused() using the SMCCC PV_TIME_ST stolen-time
-clock to reset guest stall detectors after host pauses.
+This commit adds a reserve_cycle_for_watchdog module parameter to arm_pmuv3
+(enabled by default when CONFIG_HARDLOCKUP_DETECTOR_PERF is set) so
+non-watchdog CPU_CYCLES events decline PMCCNTR_EL0 and fall back to
+general-purpose counters instead.
 
-> diff --git a/arch/arm64/include/asm/kvm_para.h b/arch/arm64/include/asm/k=
-vm_para.h
-> new file mode 100644
-> index 0000000000000..68c6c2ec341ae
-> --- /dev/null
-> +++ b/arch/arm64/include/asm/kvm_para.h
-> @@ -0,0 +1,32 @@
-> +/* SPDX-License-Identifier: GPL-2.0 */
-> +#ifndef _ASM_ARM64_KVM_PARA_H
-> +#define _ASM_ARM64_KVM_PARA_H
-> +#define _ASM_GENERIC_KVM_PARA_H
-> +
-> +#include <uapi/asm-generic/kvm_para.h>
-
-[Severity: Medium]
-Does defining _ASM_GENERIC_KVM_PARA_H break compilation when a file includes
-uapi/asm/kvm_para.h before asm/kvm_para.h or linux/kvm_para.h?
-
-arch/arm64/include/uapi/asm/Kbuild still has generic-y +=3D kvm_para.h, whi=
-ch
-generates a wrapper containing #include <asm-generic/kvm_para.h>.  Because
--I$(srctree)/include precedes $(USERINCLUDE) in LINUXINCLUDE, including
-uapi/asm/kvm_para.h first pulls in kernel-private include/asm-generic/kvm_p=
-ara.h
-and defines the four static inline stubs, causing redefinition errors when
-arch/arm64/include/asm/kvm_para.h is included afterward.  Providing
-arch/arm64/include/uapi/asm/kvm_para.h instead of generic-y +=3D kvm_para.h
-(as x86, powerpc, s390, and loongarch do) avoids this.
-
-> +
-> +#ifdef CONFIG_PARAVIRT_TIME_ACCOUNTING
-> +bool kvm_check_and_clear_guest_paused(void);
-> +#else
-> +static inline bool kvm_check_and_clear_guest_paused(void)
-> +{
-> +	return false;
-> +}
-> +#endif
-
-[Severity: Medium]
-Should this (and the matching guards in arch/arm64/include/asm/paravirt.h
-and arch/arm64/kernel/paravirt.c) check CONFIG_PARAVIRT instead of
-CONFIG_PARAVIRT_TIME_ACCOUNTING?
-
-paravirt.c, pv_time_init(), and para_steal_clock() are all compiled and
-active under CONFIG_PARAVIRT alone.  arch/arm64/configs/defconfig selects
-CONFIG_PARAVIRT via CONFIG_XEN=3Dy without enabling
-CONFIG_PARAVIRT_TIME_ACCOUNTING, so default arm64 kernels silently compile
-kvm_check_and_clear_guest_paused() out to the false stub even while
-PV_TIME_ST is active.
-
-> diff --git a/arch/arm64/include/asm/paravirt.h b/arch/arm64/include/asm/p=
-aravirt.h
-> index cb037e742372a..331dc61f8214b 100644
-> --- a/arch/arm64/include/asm/paravirt.h
-> +++ b/arch/arm64/include/asm/paravirt.h
-> @@ -6,6 +6,13 @@
-> =20
->  int __init pv_time_init(void);
-> =20
-> +#if IS_ENABLED(CONFIG_KUNIT) && defined(CONFIG_PARAVIRT_TIME_ACCOUNTING)
-> +u64 arm64_pv_steal_thresh_ns(unsigned int thresh_sec);
-> +bool arm64_pv_steal_check_pause(u64 now_steal, u64 now_mono,
-> +				u64 *last_steal, u64 *last_mono,
-> +				u64 *accum_ns, bool *inited, u64 thresh_ns);
-> +#endif
+> On arm64 platforms using CONFIG_HARDLOCKUP_DETECTOR_PERF, pinned
+> userspace or profiling CPU_CYCLES events can occupy PMCCNTR_EL0 and
+> exhaust hardware counters, causing hardlockup watchdog registration or
+> hotplug re-enablement to fail with -ENOSPC (Scenario S5).
 
 [Severity: Low]
-Should arch/arm64/include/asm/paravirt.h and
-arch/arm64/include/asm/kvm_para.h include linux/types.h?
+Is the commit message accurate in saying that counter exhaustion causes
+hardlockup watchdog registration to fail with -ENOSPC?
 
-Both headers now use bool (and paravirt.h uses u64), while kvm_para.h only
-includes uapi/asm-generic/kvm_para.h, so a translation unit that includes
-either header before linux/types.h will fail to compile.
+validate_group() validates against a zeroed fake_pmu rather than currently
+occupied counters, so perf_event_create_kernel_counter() succeeds.  When
+perf_event_enable() later tries to schedule the event onto a full PMU,
+armv8pmu_get_single_idx() returns -EAGAIN and merge_sched_in() moves the
+pinned event to PERF_EVENT_STATE_ERROR.
 
-> diff --git a/arch/arm64/kernel/paravirt.c b/arch/arm64/kernel/paravirt.c
-> index ef77fcab7f61a..7fec876b9c37a 100644
-> --- a/arch/arm64/kernel/paravirt.c
-> +++ b/arch/arm64/kernel/paravirt.c
+> diff --git a/drivers/perf/arm_pmuv3.c b/drivers/perf/arm_pmuv3.c
+> index 6dff978deca3b..75f0d4fc700cd 100644
+> --- a/drivers/perf/arm_pmuv3.c
+> +++ b/drivers/perf/arm_pmuv3.c
 
 [ ... ]
 
-> @@ -78,6 +93,10 @@ static int stolen_time_cpu_down_prepare(unsigned int c=
-pu)
->  	kaddr =3D rcu_replace_pointer(reg->kaddr, NULL, true);
->  	synchronize_rcu();
->  	memunmap(kaddr);
-> +#ifdef CONFIG_PARAVIRT_TIME_ACCOUNTING
-> +	this_cpu_write(pv_pause_accum_ns, 0);
-> +	this_cpu_write(pv_steal_inited, false);
-> +#endif
+> @@ -31,6 +33,12 @@
+>  /* ARMv8 Cortex-A53 specific event types. */
+>  #define ARMV8_A53_PERFCTR_PREF_LINEFILL				0xC2
 > =20
->  	return 0;
+> +static bool reserve_cycle_for_watchdog =3D
+> +	IS_ENABLED(CONFIG_HARDLOCKUP_DETECTOR_PERF);
+
+[Severity: High]
+Should PMCCNTR_EL0 be reserved based only on compile-time
+CONFIG_HARDLOCKUP_DETECTOR_PERF when the hardlockup watchdog is not active
+at runtime?
+
+On arm64, irqchip.gicv3_pseudo_nmi defaults to off, so
+arch_perf_nmi_is_available() returns false and the perf hardlockup watchdog
+never runs; it is also inactive with nmi_watchdog=3D0 or on nohz_full CPUs.
+Reserving PMCCNTR_EL0 anyway causes __armv8_pmuv3_map_event() to reject
+64-bit userspace rdpmc CPU_CYCLES events on pre-ARMv8.5 CPUs with
+-EOPNOTSUPP and reduces available hardware counters from N+1 to N while
+PMCCNTR_EL0 sits idle.
+
+> +module_param(reserve_cycle_for_watchdog, bool, 0644);
+> +MODULE_PARM_DESC(reserve_cycle_for_watchdog,
+> +		 "Reserve PMCCNTR_EL0 for kernel hardlockup watchdog cycle event");
+
+[Severity: Medium]
+Can toggling reserve_cycle_for_watchdog from 0 to 1 at runtime break
+already-opened perf events and leave PMCCNTR_EL0 occupied?
+
+Because the parameter uses default param_ops_bool without stopping or
+rescheduling active PMU events, already-opened 64-bit rdpmc CPU_CYCLES
+events on pre-ARMv8.5 PMUs (and N+1-event groups) begin returning -EAGAIN
+on every armpmu_add(), moving pinned events permanently into
+PERF_EVENT_STATE_ERROR.  Non-watchdog events already holding PMCCNTR_EL0
+are also never evicted, and a toggle during validate_group() can evaluate a
+leader and its siblings under conflicting policies.
+
+Making the parameter read-only (0444) avoids these state inconsistencies.
+
+[ ... ]
+
+> @@ -983,6 +991,24 @@ static int armv8pmu_get_chain_idx(struct pmu_hw_even=
+ts *cpuc,
+>  	return -EAGAIN;
 >  }
+> =20
+> +VISIBLE_IF_KUNIT bool
+> +armv8pmu_is_watchdog_cycle_event(const struct perf_event *event)
+> +{
+> +	return !(event->attach_state & PERF_ATTACH_TASK) &&
+> +	       event->attr.pinned &&
+> +	       event->overflow_handler &&
+> +	       event->attr.type =3D=3D PERF_TYPE_HARDWARE &&
+> +	       event->attr.config =3D=3D PERF_COUNT_HW_CPU_CYCLES;
+> +}
+> +EXPORT_SYMBOL_IF_KUNIT(armv8pmu_is_watchdog_cycle_event);
+
+[Severity: High]
+Does armv8pmu_is_watchdog_cycle_event() misclassify both userspace
+CPU_CYCLES events and raw watchdog events?
+
+perf_event_alloc() assigns perf_event_output_forward or
+perf_event_output_backward whenever no custom handler is passed, so
+event->overflow_handler is always non-NULL.  Any pinned per-CPU or cgroup
+hardware CPU_CYCLES event opened via perf_event_open(2) by a CAP_PERFMON
+process (or an unprivileged user when kernel.perf_event_paranoid <=3D 0)
+satisfies all five checks and can still occupy PMCCNTR_EL0.
+
+Conversely, booting with nmi_watchdog=3Dr11 sets wd_hw_attr.type to
+PERF_TYPE_RAW in hardlockup_config_perf_event(), so the actual hardlockup
+watchdog fails the PERF_TYPE_HARDWARE check and is denied PMCCNTR_EL0.
+Checking !is_default_overflow_handler(event) distinguishes kernel handlers
+from default userspace events.
+
+> +static bool armv8pmu_cycle_reserved_for_watchdog(const struct perf_event=
+ *event)
+> +{
+> +	return IS_ENABLED(CONFIG_HARDLOCKUP_DETECTOR_PERF) &&
+> +	       READ_ONCE(reserve_cycle_for_watchdog) &&
+> +	       !armv8pmu_is_watchdog_cycle_event(event);
+> +}
+
+[Severity: Low]
+Does reading reserve_cycle_for_watchdog with READ_ONCE() here race with
+sysfs writes under KCSAN?
+
+param_set_bool() passes &reserve_cycle_for_watchdog directly to
+kstrtobool(), which performs a plain unmarked store under
+kernel_param_lock() while armpmu_event_init() and armpmu_add() read it
+without that lock.  Making the parameter read-only (0444) or using a custom
+setter with WRITE_ONCE() prevents the data race.
+
+>  static bool armv8pmu_can_use_pmccntr(struct pmu_hw_events *cpuc,
+>  				     struct perf_event *event)
+>  {
+> @@ -993,6 +1019,9 @@ static bool armv8pmu_can_use_pmccntr(struct pmu_hw_e=
+vents *cpuc,
+>  	if (evtype !=3D ARMV8_PMUV3_PERFCTR_CPU_CYCLES)
+>  		return false;
+> =20
+> +	if (armv8pmu_cycle_reserved_for_watchdog(event))
+> +		return false;
 
 [Severity: Medium]
-Can CPU hotplug ordering and the unlocked reset here poison the per-CPU
-pause tracking state with a synthetic zero baseline?
+What happens here on PMUs with PMCR_EL0.N =3D=3D 0 (or PMCR_EL0.N =3D=3D 1 =
+for
+64-bit events on pre-ARMv8.5 hardware) and on KVM hosts running vPMU
+workloads?
 
-pv_time_init_stolen_time() registers at CPUHP_AP_ONLINE_DYN, which comes
-online after CPUHP_AP_WATCHDOG_ONLINE, CPUHP_AP_WORKQUEUE_ONLINE, and
-CPUHP_AP_RCUTREE_ONLINE (and tears down before them).  During secondary CPU
-bringup or CPU offline, reg->kaddr is NULL while stall detectors are already
-active on that CPU:
+When PMCR_EL0.N is 0, cpu_pmu->cntr_mask contains only ARMV8_PMU_CYCLE_IDX,
+so denying PMCCNTR_EL0 makes armv8pmu_get_single_idx() return -EAGAIN and
+causes validate_group() to reject all non-watchdog CPU_CYCLES events with
+-EINVAL.  Similarly, on pre-ARMv8.5 PMUs with PMCR_EL0.N =3D=3D 1, 64-bit
+CPU_CYCLES events cannot chain two general-purpose counters and fail with
+-EINVAL.
 
-  CPU bringup / offline (reg->kaddr =3D=3D NULL)
-    <hardirq: watchdog_timer_fn()>
-      kvm_check_and_clear_guest_paused()
-        para_steal_clock() -> 0
-        arm64_pv_steal_check_pause()  <-- sets pv_last_steal_ns =3D 0,
-                                          pv_steal_inited =3D true
-  stolen_time_cpu_online()
-    rcu_assign_pointer(reg->kaddr, kaddr)
-    <hardirq: watchdog_timer_fn()>
-      para_steal_clock() -> cumulative stolen_time
-      arm64_pv_steal_check_pause()  <-- dt_steal =3D cumulative stolen_time
-
-Because stolen_time_cpu_online() does not reset pv_steal_inited, the first
-check after reg->kaddr is mapped treats the vCPU's full cumulative stolen
-time since boot as a single delta and triggers a spurious system-wide
-watchdog reset.
-
-In addition, stolen_time_cpu_down_prepare() writes pv_pause_accum_ns and
-pv_steal_inited with IRQs enabled, so an interrupt between the two writes
-sees torn state, and the early return when !reg->kaddr skips resetting them.
+On KVM hosts, kvm_pmu_create_perf_event() backs guest PMCCNTR_EL0 with a
+task-bound host CPU_CYCLES event that is denied host PMCCNTR_EL0 and
+consumes 1-2 host general-purpose counters, while
+kvm_arm_pmu_get_max_counters() still advertises all host general-purpose
+counters to the guest.
 
 [ ... ]
 
-> +VISIBLE_IF_KUNIT bool arm64_pv_steal_check_pause(u64 now_steal, u64 now_=
-mono,
-> +						 u64 *last_steal,
-> +						 u64 *last_mono,
-> +						 u64 *accum_ns,
-> +						 bool *inited, u64 thresh_ns)
-> +{
-> +	u64 dt_steal, dt_mono, dt_run, accum;
-> +
-> +	if (!*inited || now_steal < *last_steal || now_mono < *last_mono) {
-> +		*last_steal =3D now_steal;
-> +		*last_mono =3D now_mono;
-> +		*accum_ns =3D 0;
-> +		*inited =3D true;
-> +		return false;
-> +	}
+> @@ -1024,12 +1053,13 @@ static int armv8pmu_get_event_idx(struct pmu_hw_e=
+vents *cpuc,
+>  	if (armv8pmu_can_use_pmccntr(cpuc, event)) {
+>  		if (!test_and_set_bit(ARMV8_PMU_CYCLE_IDX, cpuc->used_mask))
+>  			return ARMV8_PMU_CYCLE_IDX;
+> -		else if (armv8pmu_event_is_64bit(event) &&
+> -			   armv8pmu_event_want_user_access(event) &&
+> -			   !armv8pmu_has_long_event(cpu_pmu))
+> -				return -EAGAIN;
+>  	}
+> =20
+> +	if (armv8pmu_event_is_64bit(event) &&
+> +	    armv8pmu_event_want_user_access(event) &&
+> +	    !armv8pmu_has_long_event(cpu_pmu))
+> +		return -EAGAIN;
 
 [Severity: Medium]
-Does lazy initialization of pv_steal_inited miss the first host pause on
-CPUs that are not polled by the softlockup watchdog?
+Can falling through to armv8pmu_event_is_chained() during validate_group()
+read a stale event->hw.idx and undercount chained counters after a runtime
+toggle?
 
-stolen_time_cpu_online() does not capture an initial baseline, so on
-nohz_full CPUs (excluded from watchdog_cpumask) or kernels with softlockup
-detection disabled, the first call to kvm_check_and_clear_guest_paused()
-comes from check_cpu_stall() or wq_watchdog_timer_fn() after a pause has
-already exceeded the stall timeout.  Because !*inited unconditionally retur=
-ns
-false, that first false-positive stall warning still fires.
+On a pre-ARMv8.5 PMU with reserve_cycle_for_watchdog set to 0, a 64-bit
+non-rdpmc CPU_CYCLES group leader L can be actively scheduled on
+PMCCNTR_EL0 (L->hw.idx =3D=3D 31).  After toggling the parameter to 1, addi=
+ng a
+sibling S runs validate_group() holding only ctx->mutex, not ctx->lock:
 
-> +
-> +	dt_steal =3D now_steal - *last_steal;
-> +	dt_mono =3D now_mono - *last_mono;
-> +	dt_run =3D (dt_mono > dt_steal) ? (dt_mono - dt_steal) : 0;
-> +	*last_steal =3D now_steal;
-> +	*last_mono =3D now_mono;
-> +
-> +	accum =3D (*accum_ns > dt_run) ? (*accum_ns - dt_run) : 0;
-> +	accum +=3D dt_steal;
-> +	if (accum >=3D thresh_ns) {
-> +		*accum_ns =3D 0;
-> +		return true;
-> +	}
+CPU0                                  CPU1
+                                      armpmu_add(L)
+                                        L->hw.idx =3D 31 (ARMV8_PMU_CYCLE_I=
+DX)
+perf_try_init_event(S)
+  validate_group(S)
+    armv8pmu_get_event_idx(..., L)
+      armv8pmu_can_use_pmccntr() -> false
+      armv8pmu_event_is_chained(L)
+        reads L->hw.idx =3D=3D 31         <-- unsynchronized read; 31 < 31 =
+false
+      armv8pmu_get_single_idx()       <-- reserves 1 counter instead of 2
 
-[Severity: High]
-Can sustained steal above 50% on a single vCPU repeatedly trip
-accum >=3D thresh_ns and mask genuine stalls across the entire guest?
-
-Whenever steal exceeds 50% of wall time (for example under 2.5x host
-overcommit), dt_steal > dt_run on every watchdog polling interval, so accum
-grows monotonically and crosses thresh_ns repeatedly even though the guest
-is continuously running.  Each trigger calls touch_all_softlockup_watchdogs=
-(),
-wq_watchdog_touch() for every online CPU, rcu_cpu_stall_reset(),
-reset_hung_task_detector(), and clocksource_touch_watchdog(), permanently
-suppressing real softlockup, workqueue, RCU, and hung-task warnings even on
-healthy vCPUs.
-
-[ ... ]
-
-> +bool kvm_check_and_clear_guest_paused(void)
-> +{
-> +	u64 now_steal, now_mono, thresh_ns;
-> +	unsigned int thresh_sec =3D 10;
-> +	unsigned long flags;
-> +	bool paused;
-> +	int cpu;
-> +
-> +	if (!static_branch_unlikely(&paravirt_steal_enabled))
-> +		return false;
-> +
-> +#ifdef CONFIG_LOCKUP_DETECTOR
-> +	thresh_sec =3D READ_ONCE(watchdog_thresh);
-> +#endif
-> +	thresh_ns =3D arm64_pv_steal_thresh_ns(thresh_sec);
-
-[Severity: Medium]
-Does assigning signed watchdog_thresh directly to unsigned int thresh_sec
-misbehave when watchdog_thresh is 0 or negative?
-
-Setting kernel.watchdog_thresh to 0 via sysctl (the supported way to suspend
-lockup detectors while RCU and workqueue stall detectors stay active) drops
-the pause threshold from 4s to the 1s floor.  A negative watchdog_thresh=3D
-boot parameter, which watchdog_thresh_setup() accepts without clamping,
-wraps to near UINT_MAX (~54 years) and disables pause detection.  Reading
-watchdog_thresh into a signed int and only overriding thresh_sec when it is
-greater than 0 avoids both.
-
-> +
-> +	local_irq_save(flags);
-> +	cpu =3D smp_processor_id();
-> +	now_mono =3D ktime_get_mono_fast_ns();
-> +	now_steal =3D para_steal_clock(cpu);
-
-[Severity: Medium]
-Should this call paravirt_steal_clock(cpu) instead of para_steal_clock(cpu)?
-
-On Xen arm64 guests, xen_time_setup_guest() enables paravirt_steal_enabled
-and wires pv_steal_clock to xen_steal_clock() without mapping
-stolen_time_region.  Calling the SMCCC-specific para_steal_clock() directly
-always reads 0 from the unmapped region, so Xen guests take the slow path on
-every stall check and never detect pauses.
-
-> +	paused =3D arm64_pv_steal_check_pause(now_steal, now_mono,
-> +					    this_cpu_ptr(&pv_last_steal_ns),
-> +					    this_cpu_ptr(&pv_last_mono_ns),
-> +					    this_cpu_ptr(&pv_pause_accum_ns),
-> +					    this_cpu_ptr(&pv_steal_inited),
-> +					    thresh_ns);
-
-[Severity: High]
-Can PV_TIME_ST detect QMP stop, SIGSTOP, or live migration pauses?
-
-KVM/arm64 populates PV_TIME_ST exclusively from deltas of the host vCPU
-thread's current->sched_info.run_delay in kvm_update_stolen_time().  Because
-sched_info_depart() only accounts run_delay while task_is_running(t) is
-true, stolen_time does not advance while host vCPU threads are stopped
-(SIGSTOP, cgroup freeze) or blocked in userspace (QMP stop, live migration).
-On resume, dt_steal is near zero while dt_mono jumps by the pause duration,
-so arm64_pv_steal_check_pause() decays accum to 0 and returns false, leaving
-false-positive stall warnings unmitigated.
-
-> +	if (paused) {
-> +		int c;
-> +
-> +		touch_softlockup_watchdog_sync();
-> +		touch_all_softlockup_watchdogs();
-> +		for_each_online_cpu(c)
-> +			wq_watchdog_touch(c);
-
-[Severity: Medium]
-Can wq_watchdog_touch() record stale pre-pause jiffies on resume and still
-let a false-positive workqueue lockup fire?
-
-After a pause longer than wq_watchdog_thresh (default 30s),
-ktime_get_mono_fast_ns() and para_steal_clock() reflect the jump
-immediately, whereas jiffies keeps its pre-pause value until
-tick_do_update_jiffies64() runs on tick_do_timer_cpu.  If watchdog_timer_fn=
-()
-runs first, it consumes the steal delta while wq_watchdog_touch() writes the
-stale jiffies directly into wq_watchdog_touched_cpu; once jiffies advances,
-wq_watchdog_timer_fn() sees no steal delta left and reports a workqueue
-lockup.
-
-> +		clocksource_touch_watchdog();
-> +		rcu_cpu_stall_reset();
-> +		reset_hung_task_detector();
-> +		touch_nmi_watchdog();
-> +	}
-
-[Severity: Medium]
-Do the all-CPU loops inside if (paused) cause O(N^2) remote per-CPU
-cacheline writes under local_irq_save() when a multi-vCPU guest resumes?
-
-watchdog_timer_fn() calls kvm_check_and_clear_guest_paused() independently
-on every online vCPU, so all N vCPUs enter this block concurrently on resume
-or overcommit.  Each vCPU calls touch_all_softlockup_watchdogs(), which
-already iterates watchdog_allowed_mask and calls wq_watchdog_touch(cpu), and
-then runs a second for_each_online_cpu() loop calling wq_watchdog_touch()
-again, dirtying every other CPU's watchdog_report_ts and
-wq_watchdog_touched_cpu cachelines while IRQs are disabled.  By comparison,
-x86 pvclock_touch_watchdogs() only touches local softlockup state via
-touch_softlockup_watchdog_sync().
+Because ARMV8_PMU_CYCLE_IDX equals ARMV8_PMU_MAX_GENERAL_COUNTERS (31),
+armv8pmu_event_is_chained() returns false and validate_group() reserves
+only 1 general-purpose counter instead of 2 consecutive chained counters.
+Once L is descheduled and armpmu_del() resets L->hw.idx to -1, the admitted
+group can never be scheduled together.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228055646.1362=
-6-1-xiehongyu1@kylinos.cn?part=3D2
+6-1-xiehongyu1@kylinos.cn?part=3D5
