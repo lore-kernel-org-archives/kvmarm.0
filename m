@@ -1,101 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798471532;
-	b=4WJwXwQPdUW4V+gLKwn4KBx8Tzo3R06WfO7oV9lKu3f2bUl13CnfDIADzpV+EJ9JCAeX
-	 moDONsmutF46U9vhEwSJcI6JdpUxte148Yime29XyqaFQDbbzFehmopoTn+Jf3tv5ypkD
-	 M4h1o7E1w9rzSxP0Vnw6VrfJCw3rziDvPdzzhm5UnRexE3QIxZG6+jhiLmTXKu8z89loE
-	 yRFRbwjeS30h38IiwLpVT1NHmNVty+h+MvFNZo3/OIwNjweQhRk5o1KP2tU2PZ2yz9KR6
-	 wCdn3H7FbW+WyIVb1WzJ+N6jYBtAMsN9Zorl2ibnks13xMhA9txsI4hK5uVEJWE1v9Q==
+	t=1798474121;
+	b=bb9BZwez5CIqJYN1u5/rvg7v/lhV0DDuZeNYrCYwkhLcgtCYMlzqImtye4K2zSPqzE/v
+	 Q3cwzCF0nCKqmTxMVljMK8PgLd1PIVFZg4O3Ob/zkgraSS6zTSGUPr4x3TBzN1Y3dztm6
+	 4cZLyQqwnUXh8STx+IucB0xDPN3f30P0TWaQRqBT1rBmTeYInq/WzDx4MHy4JiSaMcCzA
+	 Z8ZnCq7+1mt3VRaUG0AZmiCK+B3Jz4Xy6uyOtTyvvA5B+a9KVzp3+tePvtnyZJ4z/7X7u
+	 /BQQ8Dg/rup0jc6+tpwQ/Uf0zwKveH3jnigIdlcPfwc31DjHBx2l/o5FQZ10UDqQgiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798471532;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=cx3DAKyUTxST5iOeIXsUk7es7yDzx8Yo4bNJwDZIqe8=;
-	b=FQ11mV1I60IIxiACpSpPltuEZYPeFskxeCalQere1Efg7Afa8Ek65oPrSPN3zJeJLkHE
-	 oyU9ECo6iArmxlEF5RL+W18dtcZdNy4lTpmzEPa3XaW13jj3H9ZDOqb/CcgtxBT8m/5bV
-	 so1edVN1T279EQbDYOpRGPn1Ws9uY+B2Uhs4AADEm7g3MvUC3sujF+UOgMMRI3lsa/Sav
-	 MKdm9k6uXFuYh7S5Hu8GOW0WZODsXQ7hrFhN4milcTjEMSX1O+hxS5KbbufGQRdb3A8d5
-	 2g+i8WMnJZ3vUUgFZopHmOfnkGlXL0Ee1KfDc5ftereYV/tarqC+VGy3IOgumFwXSPA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798474121;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
+	 X-SA-Exim-Scanned;
+	bh=RCRU33y8EVklyX8RSdw2tXrfwakopmVADqWrV9hXZ5I=;
+	b=GsZPVZJtXbKwcH8W4mtcsp/JvlO+jmqh4tktcjsBX4mK5TB2RSuCXbAlX+c+SUMmVJeI
+	 ZUA8L0bKh5nFr4gFnx6/mpGylshEfWFJ18d9aDG/7ls3uFLSig4lim2WW9DPSTLHS3R04
+	 3z/+aYlD/hZqSD9R+UNOEkZi3yIVqPKAmSV8HCXcklHJgUePeAM7k3j6JckM1n+HDJTst
+	 aataVwhOiUT9DAjG3dH3DvzefsDMYG6gvuSmM/XUzkUXL02+zTbjvbCOwcxPzPcx8uAJt
+	 MHZv+klAvAinaB7lnIN3DuUlg/cMeSmYG1dQEQIz3TtX6K+xlr+zHTRAjiuK7w5vhdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=A9ZvadDY;
-	arc=none smtp.remote-ip=198.175.65.21
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dvueAoCV;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EBB5606A682;
-	Mon, 28 Dec 2026 15:25:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EBB5606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A689B606A31F;
+	Mon, 28 Dec 2026 16:08:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=A9ZvadDY
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798471532; x=1830007532;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=cx3DAKyUTxST5iOeIXsUk7es7yDzx8Yo4bNJwDZIqe8=;
-  b=A9ZvadDY3Td8ALbl1rVRXqhV6eg/ab9ymEapjipNqkar82KvC1aKOISk
-   1EEfSYkHWby3VUP/a84g8gRUzNLA+UyF93mBI+6PM8tD6d+kQmq/7nvgY
-   2fgjxTPevR25HeKOyHsUwXGeRPkVfrgV6u3UaW5OYzC2gGue9tNACFxYK
-   5bNNITp9dSBmCfwd3fJ0hFWmXiGOHL9A3N5upDe2MiYqfbvKaLlIoWWLl
-   +q7Lph8Ii2OR41XS4PnrJ0s1SzhkbzcVQ3OvUQX5zM7ZLjiMzC3X6dPu+
-   f9RlbekN19FzkrK638z7arZNBm7Wl9HWDThxX8v45G0dYxJbIh/J1AqxZ
-   w==;
-X-CSE-ConnectionGUID: rzQTvwN1RuqZGKV/WNrwRg==
-X-CSE-MsgGUID: X2kBukbfSPWKMJ0Q1TOjHw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7546611"
-X-IronPort-AV: E=Sophos;i="6.29,132,1794902400"; 
-   d="scan'208";a="7546611"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 07:25:31 -0800
-X-CSE-ConnectionGUID: uRpkOcHqT1yovAbVOquLfg==
-X-CSE-MsgGUID: AYHUdhCQR02HoJBoUcoVuA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,132,1794902400"; 
-   d="scan'208";a="22206351"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa013.fm.intel.com with ESMTP; 28 Dec 2026 07:25:25 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xiCbC-000000003l5-2yFD;
-	Mon, 28 Dec 2026 15:25:22 +0000
-Date: Mon, 28 Dec 2026 16:25:04 +0100
-From: kernel test robot <lkp@intel.com>
-To: Hongyu Xie <xiehongyu1@kylinos.cn>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dvueAoCV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A2471F000D9;
+	Mon, 28 Dec 2026 16:08:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798474121;
+	bh=RCRU33y8EVklyX8RSdw2tXrfwakopmVADqWrV9hXZ5I=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=dvueAoCV61o+EaX2smXrb3LfYwmbL3ZMXBMoDm9yPGPP6Su2A9EAaRb7eLsRwEVUJ
+	 TaqlIYshOK0vWeM7+0J+oaIGUJhWzpt1d19WG7Jnrh1IlI5O/hfNuzVXrhKK9n99pP
+	 T4tcqwpYWCc/K+r4bKlDSm4fqLdzsy9gm1tsiBadQh5IuFhMTIQAg5lXn3uRwVCTh+
+	 N5WA0O1xzXveSxg097xfaafi03w9g45gjUaOSdAIYoBB+JK5Dkjky31Es5pXL0kxx1
+	 yAh0+H8aQ91rvq2uS5cHNFTJUtWZZTfL9EOMTaJIQGjoOmNFMa4ey1vhgG/MW9M1ky
+	 MIwutVtKy0kQg==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=lobster-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xiDH4-0000000Fy0m-2RO9;
+	Mon, 28 Dec 2026 16:08:38 +0000
+Date: Mon, 28 Dec 2026 16:10:54 +0000
+Message-ID: <87pkulmlm9.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Haseeb Ashraf <haseebashraf091@gmail.com>
+Cc: Oliver Upton <oupton@kernel.org>,
+	kvmarm@lists.linux.dev,
+	Haseeb Ashraf <haseeb.ashraf@siemens.com>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
 	Catalin Marinas <catalin.marinas@arm.com>,
 	Will Deacon <will@kernel.org>,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Guenter Roeck <linux@roeck-us.net>, Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Quentin Perret <qperret@google.com>,
 	Mark Rutland <mark.rutland@arm.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>
-Cc: oe-kbuild-all@lists.linux.dev,
-	Linux Memory Management List <linux-mm@kvack.org>,
+	D Scott Phillips <scott@os.amperecomputing.com>,
+	Zaid Alali <zaidal@os.amperecomputing.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
 	Jonathan Corbet <corbet@lwn.net>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Shuah Khan <shuah@kernel.org>,
 	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>, Juergen Gross <jgross@suse.com>,
-	Tony Luck <tony.luck@intel.com>,
-	"Guilherme G . Piccoli" <gpiccoli@igalia.com>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Sean Christopherson <seanjc@google.com>,
 	linux-arm-kernel@lists.infradead.org,
-	linux-watchdog@vger.kernel.org, kvmarm@lists.linux.dev,
-	virtualization@lists.linux.dev, linux-perf-users@vger.kernel.org,
-	linux-doc@vger.kernel.org
-Subject: Re: [PATCH 6/7] watchdog: add cross-CPU idle diagnostics and
- nohz_full heartbeat monitor
-Message-ID: <20261228162355.WOG1AQKF-lkp@intel.com>
-References: <20261228055646.13626-7-xiehongyu1@kylinos.cn>
+	linux-doc@vger.kernel.org,
+	kvm@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH v2 1/5] KVM: arm64: timer: Make the cycles to ns conversion overflow safe
+In-Reply-To: <f60ab2d6a468d10204b439ff84b0dd77f9079914.1798440271.git.haseeb.ashraf@siemens.com>
+References: <cover.1798440271.git.haseeb.ashraf@siemens.com>
+	<f60ab2d6a468d10204b439ff84b0dd77f9079914.1798440271.git.haseeb.ashraf@siemens.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -104,65 +90,127 @@ List-Subscribe: <mailto:kvmarm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261228055646.13626-7-xiehongyu1@kylinos.cn>
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: haseebashraf091@gmail.com, oupton@kernel.org, kvmarm@lists.linux.dev, haseeb.ashraf@siemens.com, joey.gouly@arm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, fuad.tabba@linux.dev, qperret@google.com, mark.rutland@arm.com, scott@os.amperecomputing.com, zaidal@os.amperecomputing.com, seiden@linux.ibm.com, corbet@lwn.net, pbonzini@redhat.com, shuah@kernel.org, skhan@linuxfoundation.org, rdunlap@infradead.org, seanjc@google.com, linux-arm-kernel@lists.infradead.org, linux-doc@vger.kernel.org, kvm@vger.kernel.org, linux-kselftest@vger.kernel.org
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-Hi Hongyu,
+On Mon, 28 Dec 2026 07:04:12 +0000,
+Haseeb Ashraf <haseebashraf091@gmail.com> wrote:
+> 
+> From: Haseeb Ashraf <haseeb.ashraf@siemens.com>
+> 
+> kvm_counter_compute_delta() converts the distance to a guest deadline
+> from counter cycles to nanoseconds with cyclecounter_cyc2ns(), whose
+> 64-bit multiplication can wrap for a far-away deadline, such as an
+> all-ones CVAL. This can produce a short timeout or zero for an unexpired
+> timer. The nanoseconds may also not fit in a ktime_t.
 
-kernel test robot noticed the following build warnings:
+Why does it matter that this does not fit ktime_t? Don't you think it
+is valuable to explain it?
 
-[auto build test WARNING on linus/master]
-[also build test WARNING on next-20261221]
-[cannot apply to groeck-staging/hwmon groeck-staging/hwmon-next groeck-staging/watchdog groeck-staging/watchdog-next arm64/for-next/core v7.4]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+> 
+> Fall back to a wide multiplication when cyc2ns() would overflow, and
+> bound the result so that it is nonzero for an unexpired timer and can
+> be added to the current time. Preserve the existing conversion for
+> ordinary deadlines.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Hongyu-Xie/watchdog-add-touch-budget-limit-to-detect-touch_nmi_watchdog-livelocks/20261228-135640
-base:   linus/master
-patch link:    https://lore.kernel.org/r/20261228055646.13626-7-xiehongyu1%40kylinos.cn
-patch subject: [PATCH 6/7] watchdog: add cross-CPU idle diagnostics and nohz_full heartbeat monitor
-config: i386-randconfig-2002-20261228 (https://download.01.org/0day-ci/archive/20261228/20261228162355.WOG1AQKF-lkp@intel.com/config)
-compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261228/20261228162355.WOG1AQKF-lkp@intel.com/reproduce)
+What is ordinary? Do you mean non-overflowing?
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261228162355.WOG1AQKF-lkp@intel.com/
+> 
+> Fixes: 53e724067a4e ("ARM: KVM: arch_timers: Add guest timer core support")
+> Signed-off-by: Haseeb Ashraf <haseeb.ashraf@siemens.com>
+> ---
+>  arch/arm64/kvm/arch_timer.c | 43 +++++++++++++++++++++++++++++--------
+>  1 file changed, 34 insertions(+), 9 deletions(-)
+> 
+> diff --git a/arch/arm64/kvm/arch_timer.c b/arch/arm64/kvm/arch_timer.c
+> index b2c5ba4..da5546f 100644
+> --- a/arch/arm64/kvm/arch_timer.c
+> +++ b/arch/arm64/kvm/arch_timer.c
+> @@ -28,6 +28,7 @@ static unsigned int host_vtimer_irq;
+>  static unsigned int host_ptimer_irq;
+>  static u32 host_vtimer_irq_flags;
+>  static u32 host_ptimer_irq_flags;
+> +static u64 cyc2ns_max_cycles;
 
-All warnings (new ones prefixed by >>):
+So here's a nice global variable...
 
->> kernel/watchdog.c:509:22: warning: 'watchdog_nohz_heartbeat_read_beats' defined but not used [-Wunused-function]
-     509 | VISIBLE_IF_KUNIT u64 watchdog_nohz_heartbeat_read_beats(unsigned int cpu)
-         |                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
->> kernel/watchdog.c:501:23: warning: 'watchdog_nohz_heartbeat_is_registered' defined but not used [-Wunused-function]
-     501 | VISIBLE_IF_KUNIT bool watchdog_nohz_heartbeat_is_registered(unsigned int cpu)
-         |                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+>  
+>  static DEFINE_STATIC_KEY_FALSE(has_gic_active_state);
+>  DEFINE_STATIC_KEY_FALSE(broken_cntvoff_key);
+> @@ -239,20 +240,40 @@ static irqreturn_t kvm_arch_timer_handler(int irq, void *dev_id)
+>  	return IRQ_HANDLED;
+>  }
+>  
+> +static u64 kvm_counter_cycles_to_ns(struct arch_timer_context *timer_ctx,
+> +				    u64 cycles, const struct timecounter *tc,
+> +				    u64 max_cycles)
 
+... and here's a seemingly unrelated parameter...
 
-vim +/watchdog_nohz_heartbeat_read_beats +509 kernel/watchdog.c
+> +{
+> +	const struct cyclecounter *cc = tc->cc;
+> +	u64 ns;
+> +
+> +	if (cycles <= max_cycles) {
+> +		ns = cyclecounter_cyc2ns(cc, cycles, tc->mask,
+> +					 &timer_ctx->ns_frac);
+> +	} else {
+> +		u64 ns_per_cycle = (cc->mult + BIT_ULL(cc->shift) - 1) >> cc->shift;
+> +
+> +		/*
+> +		 * A far away deadline, for which cyc2ns() would overflow. Do
+> +		 * the multiplication wide instead, once the cycles have been
+> +		 * limited so that the result fits in 64 bits.
+> +		 */
+> +		cycles = min(cycles, div64_u64(U64_MAX, ns_per_cycle));
+> +		ns = mul_u64_u32_shr(cycles, cc->mult, cc->shift);
+> +	}
+> +
+> +	/* An unexpired timer must not look expired, nor overflow a ktime_t */
+> +	return clamp_t(u64, ns, 1, KTIME_MAX / 2);
+> +}
+> +
+>  static u64 kvm_counter_compute_delta(struct arch_timer_context *timer_ctx,
+>  				     u64 val)
+>  {
+>  	u64 now = kvm_phys_timer_read() - timer_get_offset(timer_ctx);
+>  
+> -	if (now < val) {
+> -		u64 ns;
+> -
+> -		ns = cyclecounter_cyc2ns(timecounter->cc,
+> -					 val - now,
+> -					 timecounter->mask,
+> -					 &timer_ctx->ns_frac);
+> -		return ns;
+> -	}
+> +	if (now < val)
+> +		return kvm_counter_cycles_to_ns(timer_ctx, val - now,
+> +						timecounter, cyc2ns_max_cycles);
 
-   500	
- > 501	VISIBLE_IF_KUNIT bool watchdog_nohz_heartbeat_is_registered(unsigned int cpu)
-   502	{
-   503		if (cpu >= nr_cpu_ids)
-   504			return false;
-   505		return READ_ONCE(per_cpu_ptr(&watchdog_nohz_hb_mons, cpu)->registered);
-   506	}
-   507	EXPORT_SYMBOL_IF_KUNIT(watchdog_nohz_heartbeat_is_registered);
-   508	
- > 509	VISIBLE_IF_KUNIT u64 watchdog_nohz_heartbeat_read_beats(unsigned int cpu)
-   510	{
-   511		if (cpu >= nr_cpu_ids)
-   512			return 0;
-   513		return atomic64_read(&per_cpu_ptr(&watchdog_nohz_hb_cnts, cpu)->beats);
-   514	}
-   515	EXPORT_SYMBOL_IF_KUNIT(watchdog_nohz_heartbeat_read_beats);
-   516	
+... and the parameter can only take the global variable...
+
+>
+>  	return 0;
+>  }
+> @@ -1454,6 +1475,10 @@ int __init kvm_timer_hyp_init(bool has_gic)
+>  		return -ENODEV;
+>  	}
+>  
+> +	/* The most cycles that cyc2ns() converts without overflowing */
+> +	cyc2ns_max_cycles = div_u64(U64_MAX - timecounter->mask,
+> +				    timecounter->cc->mult);
+> +
+
+... which takes a single possible value.
+
+This is all in great taste.
+
+	M.
 
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Jazz isn't dead. It just smells funny.
