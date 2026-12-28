@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798474404;
-	b=sOKkANOQwsFJ+YDAktvK/priqihHFB38j7tEmJj/hQH7crFPfX//HtInbAYukYzzro/p
-	 5c5rVgESNSRe6nxhyb8swWF+m3ewn5/0qhRKbqlava6MXFlVhUhPnbgKDTiZ+nDxxyyxu
-	 Cc0ZyfDGLUMmbE/q9hbbJFBhq+DNOT5up9JADTbQa8HXjQQ6urnPGkDUsUh9qF55RgywU
-	 NjChiiAadqCodbjf+YHPETSjNLAk1CHOt4WfVNZG9e7jbwTUd5piA3bUT0kDB3EXmkCiG
-	 Le/+phMbrZO0Vd94U7jpekEgD++dBfBFRcPbXtbEOPdPun4cSavDp3AGV9Ql89i80QA==
+	t=1798476367;
+	b=L+uQexuNFt+pe2FxOAE1b5HWFkK0jkB5sFA0pPIK5Gq9zEKkyOG7uWD9y4mFRwAXKbAV
+	 WACLEosmXx/AQorKKzty4FOwS7DhlOPmrigPM4+AvxWLOx5j4F5VC026xPxDQafio29S3
+	 Jqc9E9IwxH4zSzR7FLbGQx/EaIi9I4Of2X0Dk9lCOz9JBDJyWeSNEJLySMIKqmS0AGxiQ
+	 f37lmrRR35UHXSYoTzPkWMGqDFvODfC0uGQe66go2QctuIjfFw6ju1kVik6Aa2f3U6fbj
+	 FqYM4b5tVozJlZ7DRapOUPLGPR3hCTkuGjK8cq4f8E5KLFxBccyjnE1JZLWBCNNlS5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798474404;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798476367;
 	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
 	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
 	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
 	 X-SA-Exim-Scanned;
-	bh=0cIqO/8plDOLkbJyZpDfOQkrCFmRNX8Yjw3A8X9r/iE=;
-	b=2CO41vZ+ovL+thpCbGo1TWY5Oo3C06c70SrWpvrvjS8/gxBBOl5DRYI3ExWrUNecNCQ5
-	 wQVnidR2wLP5HUrmTecsrmGlZIrsHkWFdZj9nPQ08v3UFL68B/g4+8BQLkN8G8cwedIMY
-	 FD28HT5tbZwef5xS40DmF0gjFy/NZpb4/jImE/SE/Sv7++yFvHSUG6n+TuNudzrwW/Qn6
-	 oOHV6TcASzu8MwvvlMLMfl9mlRq/NrbQSxnxkqjQDu2ccaog4e2uoT6wLtTRKOGUsEqxN
-	 sJIZdY3a/ooob6UzGy18gQOhOPr84oo4AVQkaZeJbLL8bIUV4t9SVVAxP34cLoN/RWQ==
+	bh=b9lHCqc1oxJgPyPFJuYwAecAodKkaEXn5KzM5p5w6T0=;
+	b=y8Nlvi61FITjumJiE83Pwi/PEtXS6VNgSQUWvTDOMFJF3GzG8ZixSF5SZmWL+hgB6k8L
+	 +kNkk0eiwxJJPJrJ1nDcpJRwLu1gGtNp0ZaOmiRoGKB+d59SWQb6dIGXi2vh5OdUg/4NU
+	 FtH/qeQN6X5vbinTqYAdKFM61ySmEcpZ0e43Jm2djhjqK1iyYS71iYRWSKiYxbLbVDvR8
+	 BabEugidHddPmV9m6+xvAdt7pYia2Z5yv3MdMaTjiSnTMsOI/i1p9hFDHiCTDthLs1olD
+	 wkmJ2AtdN3OklA1JReE8Drh4HDWA7QyI1DtYlvWY519rXCLkgg3wJnWer2wlzlsy6RA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PTk70IYv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JFPk8OCB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E93D1606A682;
-	Mon, 28 Dec 2026 16:13:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79A98606A31F;
+	Mon, 28 Dec 2026 16:46:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PTk70IYv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CAEC1F000D9;
-	Mon, 28 Dec 2026 16:13:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JFPk8OCB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4CC1E1F000DA;
+	Mon, 28 Dec 2026 16:46:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798474403;
-	bh=0cIqO/8plDOLkbJyZpDfOQkrCFmRNX8Yjw3A8X9r/iE=;
+	s=k20260515; t=1798476367;
+	bh=b9lHCqc1oxJgPyPFJuYwAecAodKkaEXn5KzM5p5w6T0=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=PTk70IYvmD6eBRe7/YJGvTGmSCUvpR3mS8XTyBnG+c4SxIcwYzBDMK3E0ChU9Uwho
-	 WKNTKNeMC5Q+AeHXBP7l/c1Z0pUD/U3qXpu1ocTgVI4KHaaqXcpV7isr/aoWImFVln
-	 SO6IN4DYzDjlLkb2r5HoC0em2bfomErWYbRu+4ZRp29KTJlU1rFY79e61luBDDuN1E
-	 9L4dgelmZR/PzaZOGdNzs5XoH1yP4dF7LHNgMyVjh3x2JN/sJ5dskD6nAt4ysT4Xnh
-	 Jx+uwThK7EkX9cK3KB2VPMK/Ke/qNNQal0cMVbubwpaHlGO/WCPVb7JBwhsR4FsEZA
-	 3tfBpVQYl8e9g==
+	b=JFPk8OCB1QXrK4YQYwIyiLWxo3oZdIE87Yz+ezK64p+NZKvmyZHIicA0Mhwy9sG0D
+	 fxeZdFXvhqO/dUetXCsybnIpBQxyu6Vc9wKSb1ql/wy7PDsKutBxs/5QqON+ycW5/x
+	 AA5cCGSoVYFEg5xlAdgqRP7hGDXRm0BSlr78630QjEEU/KWjVkrqJd9mggOne6WvAT
+	 kHVkoKyjXIMgI+RQSy/6XETu17Xzrxqscl7wQ5jJNBqoMlAOkF7XFDDU47QrvMeDkV
+	 t5+VtJqK0k+kmQ5Bi+ScYjLKlTDy8hK2kZMCh32CL++Xx6XFfyPvh8EVKxPdI8fNXG
+	 0WpVdDFT9iiwA==
 Received: from sofa.misterjones.org ([185.219.108.64] helo=lobster-girl.misterjones.org)
 	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.98.2)
 	(envelope-from <maz@kernel.org>)
-	id 1xiDLd-0000000Fy5O-1nSI;
-	Mon, 28 Dec 2026 16:13:21 +0000
-Date: Mon, 28 Dec 2026 16:15:38 +0000
-Message-ID: <87o6a5mled.wl-maz@kernel.org>
+	id 1xiDrI-0000000FyZh-45Wa;
+	Mon, 28 Dec 2026 16:46:05 +0000
+Date: Mon, 28 Dec 2026 16:48:21 +0000
+Message-ID: <87mrppmjvu.wl-maz@kernel.org>
 From: Marc Zyngier <maz@kernel.org>
 To: Haseeb Ashraf <haseebashraf091@gmail.com>
 Cc: Oliver Upton <oupton@kernel.org>,
@@ -75,9 +75,10 @@ Cc: Oliver Upton <oupton@kernel.org>,
 	linux-doc@vger.kernel.org,
 	kvm@vger.kernel.org,
 	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH v2 0/5] KVM: arm64: Work around AmpereOne timer erratum AC04_CPU_14
-In-Reply-To: <cover.1798440271.git.haseeb.ashraf@siemens.com>
+Subject: Re: [PATCH v2 1/5] KVM: arm64: timer: Make the cycles to ns conversion overflow safe
+In-Reply-To: <f60ab2d6a468d10204b439ff84b0dd77f9079914.1798440271.git.haseeb.ashraf@siemens.com>
 References: <cover.1798440271.git.haseeb.ashraf@siemens.com>
+	<f60ab2d6a468d10204b439ff84b0dd77f9079914.1798440271.git.haseeb.ashraf@siemens.com>
 User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
  FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
  (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
@@ -96,36 +97,79 @@ X-SA-Exim-Rcpt-To: haseebashraf091@gmail.com, oupton@kernel.org, kvmarm@lists.li
 X-SA-Exim-Mail-From: maz@kernel.org
 X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-On Mon, 28 Dec 2026 07:04:11 +0000,
+On Mon, 28 Dec 2026 07:04:12 +0000,
 Haseeb Ashraf <haseebashraf091@gmail.com> wrote:
 > 
 > From: Haseeb Ashraf <haseeb.ashraf@siemens.com>
 > 
-> AmpereOne AC04 and AC04_1 r0p0 are affected by erratum AC04_CPU_14:
-> when a timer compare value is at least 2^63 counts away from the
-> counter, the timer condition can be inverted. An enabled virtual timer
-> with CVAL set to all ones can therefore assert ISTATUS and deliver an
-> interrupt that does not clear, which can leave the guest stalled. Such
-> a CVAL is a valid deadline that any guest may program, and the
-> architecture requires that the timer does not fire before it.
+> kvm_counter_compute_delta() converts the distance to a guest deadline
+> from counter cycles to nanoseconds with cyclecounter_cyc2ns(), whose
+> 64-bit multiplication can wrap for a far-away deadline, such as an
+> all-ones CVAL. This can produce a short timeout or zero for an unexpired
+> timer. The nanoseconds may also not fit in a ktime_t.
 > 
-> On affected CPUs with FEAT_ECV, KVM traps the timer-register accesses
-> and retains the guest's architectural CVAL in vCPU state. It derives
-> ISTATUS from the guest CVAL and counter, and programs hardware with a
-> CVAL no more than 2^63 - 1 counts ahead (or the current counter for an
-> expired timer). The hardware value is recalculated on vCPU load and
-> timer-register access. If FEAT_ECV is missing, KVM warns and leaves
-> guest timers affected.
+> Fall back to a wide multiplication when cyc2ns() would overflow, and
+> bound the result so that it is nonzero for an unexpired timer and can
+> be added to the current time. Preserve the existing conversion for
+> ordinary deadlines.
 
-AmpereOne always have ECV, doesn't it? So why do we need to care about
-non-ECV boxes for the purpose of this workaround?
+This stuff kept nagging me, because in the end it is not just poor
+taste. It feels like a particular sort of wrong, see below.
 
-More importantly, we already have full timer emulation for the purpose
-of both QC's braindead virtual counter, and the lack of CNTPOFF on
-most machines. Why can't these workarounds be forced on A1? Why do we
-need something new?
+> 
+> Fixes: 53e724067a4e ("ARM: KVM: arch_timers: Add guest timer core support")
+> Signed-off-by: Haseeb Ashraf <haseeb.ashraf@siemens.com>
+> ---
+>  arch/arm64/kvm/arch_timer.c | 43 +++++++++++++++++++++++++++++--------
+>  1 file changed, 34 insertions(+), 9 deletions(-)
+> 
+> diff --git a/arch/arm64/kvm/arch_timer.c b/arch/arm64/kvm/arch_timer.c
+> index b2c5ba4..da5546f 100644
+> --- a/arch/arm64/kvm/arch_timer.c
+> +++ b/arch/arm64/kvm/arch_timer.c
+> @@ -28,6 +28,7 @@ static unsigned int host_vtimer_irq;
+>  static unsigned int host_ptimer_irq;
+>  static u32 host_vtimer_irq_flags;
+>  static u32 host_ptimer_irq_flags;
+> +static u64 cyc2ns_max_cycles;
+>  
+>  static DEFINE_STATIC_KEY_FALSE(has_gic_active_state);
+>  DEFINE_STATIC_KEY_FALSE(broken_cntvoff_key);
+> @@ -239,20 +240,40 @@ static irqreturn_t kvm_arch_timer_handler(int irq, void *dev_id)
+>  	return IRQ_HANDLED;
+>  }
+>  
+> +static u64 kvm_counter_cycles_to_ns(struct arch_timer_context *timer_ctx,
+> +				    u64 cycles, const struct timecounter *tc,
+> +				    u64 max_cycles)
+> +{
+> +	const struct cyclecounter *cc = tc->cc;
+> +	u64 ns;
+> +
+> +	if (cycles <= max_cycles) {
+> +		ns = cyclecounter_cyc2ns(cc, cycles, tc->mask,
+> +					 &timer_ctx->ns_frac);
+> +	} else {
+> +		u64 ns_per_cycle = (cc->mult + BIT_ULL(cc->shift) - 1) >> cc->shift;
 
-Also, why isn't this coming from the Ampere folks themselves?
+Why does this need to be recomputed on each use? Is it expected to
+change? What happens if the counter frequency is more than 1GHz, so
+that the number of ns per cycle is less than one?
+
+> +
+> +		/*
+> +		 * A far away deadline, for which cyc2ns() would overflow. Do
+> +		 * the multiplication wide instead, once the cycles have been
+> +		 * limited so that the result fits in 64 bits.
+> +		 */
+> +		cycles = min(cycles, div64_u64(U64_MAX, ns_per_cycle));
+> +		ns = mul_u64_u32_shr(cycles, cc->mult, cc->shift);
+
+Why do you think it is OK to get rid of the fractional ns that we
+carefully preserve in the non-overflowing case? What of the value left
+in the previous round?
+
+This feels pretty broken to me.
 
 	M.
 
