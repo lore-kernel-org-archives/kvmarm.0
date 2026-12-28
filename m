@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798499310;
-	b=V8X2I5L+8x541flWZ04IUnAF5ur7GtFLi35G76qgKf+rDKRvok2xKX+UB7fEuryJgYFU
-	 3twDl6srFQXoaVH6s7u//fmjRr9AvGW0IOX+ZEEHEdwJXljyGCVdW58JZ/f4BFMC5hPWK
-	 N+QkMXfjbhdvloU3jx72N/V+SGDHp8z9i+9xFdbkoJdkZTao8nSRoCqZrshIWx1vw2X0U
-	 K1uGtKd3oPI21jDQxX3Z2nBsaN7HlLZlQ7g3e+nJ3zXL64RQBGu2zzmMYTnrwhzD+q1O2
-	 G5kIKfSCVg9w7t+8iiH8pnQZb6HiceEUPn3vu5XqoWa4CO/a+HfXauR0TSGNMZgjWqw==
+	t=1798499433;
+	b=oeRGA4402a3GUkUbpSFtxQb+ynuxpw8kehEUuBBQq/EDoLbICm4a31ZSdkDzqJTrj6ef
+	 a8YeZFTbD3eoIlCX5gEjbxzRmUFGVSB/8XMruJOasxl+BCUQmM0OPdme4ztGVkp5+42D3
+	 24fRKE/+kyeZbtiCrS0eW0IHZw7TQbTJzUTy9ARFowS+QVuM9IY6nBgSv9DiZBizTe6oe
+	 TUYIiQrBAIpVu5xgP6Fl97hMMWx1JiATNOF8QCJ3WatISGbOcedjFZU8DjUtWd4lO4U9m
+	 6xLPm0rkZuExuXeQX8tKFplMLm+oCydmLB7zyk0fUw7VmxB+ugn4mM9T0rtiUD/d/Ew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798499310;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798499433;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=j7oocua5HoK0LeKnQrm313RE2uvLvA0BAc5Tj7uCObE=;
-	b=DpLzoo7Qjt4eJAY5rVjGIB8nC3mjgprkp0HX4YgyinWocrN+/U5lntVsw/qrbjCbCCkM
-	 hOsuxK2o8AaGraoSKlBVDNYPHOQt4Ab+9aArZMP0sEEqxlcPCwrkRBC/CTx5EVvoVOzaL
-	 N8/MVid5Ym5JDsmPgS9+wqUuE5ug+qpfFFQ1DL27JVOc4KAYlneBEKiezL3zw5CAXeskg
-	 LA9JOwl0L8Pei8P3GL8N/Ww2Q8W7NwZEkpv6Jtx0Bzf+i/d2CPjbMdtPQEYzeH+mQqoxM
-	 UoNl4N0210YyE/AmnX8su9yEGWtZpJg73/dvNHanp+Z+5Rfhds2nv3PEaeXdxTbJSIw==
+	bh=+osTK1svjYRmdKXR/yxiDmm2NRdZ94j003PkFuZ2Q6A=;
+	b=aZfnCvzYAQDFfV8qpAfVQGGEwZH5Je112NN92FCrNGUBb5o/Rkeq/T029f3vvFL1O63R
+	 TjkScQEu3KiDFFYPZO5OMKBdr4d40HSZrg+yGw2lHjImVYt0jYzD1G8Yh6BBJ8ipAJ92r
+	 YxX0QuAtzrC/68YaQFRmoMkDtz5c2kdaCuhTD5yvnk6ycbl1W7Qa70RtKYMjOPxvfieh8
+	 kQTq1ArwprL1N6vuAnk3UwPxsfZctoboQ0RSThIDLmcZSNkIslUzfMbtv1m0C3lYOF3aD
+	 7NNhzhv5wexmn/DRU5IlbhK4XCEwXWAka1FE6HQTs19YIeQgB/wc0z79r1SvhPu8u/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="i3CQ1QY/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W2aECm57;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B19D606A31F;
-	Mon, 28 Dec 2026 23:08:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B365606A31F;
+	Mon, 28 Dec 2026 23:10:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i3CQ1QY/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0BD951F000D9;
-	Mon, 28 Dec 2026 23:08:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W2aECm57
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F9AE1F000D9;
+	Mon, 28 Dec 2026 23:10:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798499310;
-	bh=j7oocua5HoK0LeKnQrm313RE2uvLvA0BAc5Tj7uCObE=;
+	s=k20260515; t=1798499433;
+	bh=+osTK1svjYRmdKXR/yxiDmm2NRdZ94j003PkFuZ2Q6A=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=i3CQ1QY/Qr/3GwEdurBx6SwYbFAmdCqkogt/JGCPPiivmCCAbYiJQKHuofWInpCaP
-	 8h6SMhzVnh6MrfTd6wnzii1NlbQtcHTgzjFumZLiKjzrvllhYmjfmY8NZfFydRcplU
-	 eTt3vyM5ZocQtylArmkvc3C9Uk+44uNkpnDn+1IVk2PNOt52wuX+igpE01y+QJjhVQ
-	 YIG8c8Gqw7/GILfi/91OShGcyuWRXYgYQo7XxEYx33/et3d8M0m4yj35nGosSXdrNa
-	 Udq5Ivn4dDYT45lUTmMiIOw1+u3lm27gdCdYEMKn/uGNwFExrAPW/09RReRGJ3UQCN
-	 4Ou5e97DeHoEw==
-Message-ID: <sashiko-outbox-290979@kernel.org>
+	b=W2aECm57aykLW5OgCt58WnIzxCBFz2FDucWHKZI8W5NS+Bp1mUSml6RBnvqkC6bMG
+	 rFsunRcCeeI47qQfwFDw88NC+7a56eNvLghjLwRjMZ3f2WPJOe1af3AZbW19Lk0Lqg
+	 9xjoTopaEykBxuvJAv3bqICjEYRY9ePookOBysoOnGQBDGiV0p7swFQkMz0gu+VlpJ
+	 5Ty4Bs5hLWUbkaPOWUaLxWZfBFPr4RKdpuf8WQ69a+CLJex4aIXLnZR3gl4CuVtGYG
+	 Eu6rUcZIAo8x7RhB7NA/I0X9TltiwSqTbwz8Q8mGeY35kDJMvLL1bP2IdkQe7QydYV
+	 2r0JzgprOp9MQ==
+Message-ID: <sashiko-outbox-290981@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 4/7] cpu/hotplug: add AP state transition stall
- timeout and backtrace diagnostics
+Subject: Re: [PATCH v3 3/7] watchdog: add WDOG_STOP_ON_PANIC support and
+ wire up sbsa_gwdt
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Hongyu Xie" <xiehongyu1@kylinos.cn>
 Cc: linux-watchdog@vger.kernel.org, kvmarm@lists.linux.dev, virtualization@lists.linux.dev, linux-perf-users@vger.kernel.org, "Oliver
  Upton" <oupton@kernel.org>, "Marc Zyngier" <maz@kernel.org>, "Michael S.
  Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <20261228225512.92926-5-xiehongyu1@kylinos.cn>
+In-Reply-To: <20261228225512.92926-4-xiehongyu1@kylinos.cn>
 References: <20261228225512.92926-1-xiehongyu1@kylinos.cn>
- <20261228225512.92926-5-xiehongyu1@kylinos.cn>
+ <20261228225512.92926-4-xiehongyu1@kylinos.cn>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvmarm@lists.linux.dev
@@ -63,75 +63,82 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 23:08:29 +0000
+Date: Mon, 28 Dec 2026 23:10:32 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] cpu/hotplug: wait_for_ap_thread() dumps parked thread instead of
-  AP idle task
+- [Medium] watchdog: watchdog_handle_panic_device() races with
+  watchdog_start()
 --
 
-commit fa0e9de5e75e152dade85dfd53fb9f9699b0a702
+commit 4a3761965e04472bc7e9a4f7e6b776b94e1f3acd
 Author: Hongyu Xie <xiehongyu1@kylinos.cn>
 
-cpu/hotplug: add AP state transition stall timeout and backtrace diagnostics
+watchdog: add WDOG_STOP_ON_PANIC support and wire up sbsa_gwdt
 
-This commit adds a cpuhp_ap_timeout parameter and updates
-wait_for_ap_thread() to periodically log the stuck cpuhp state and dump
-task stacks or trigger a single-CPU backtrace when an AP stalls during
-hotplug bringup or teardown.
+This commit adds WDOG_STOP_ON_PANIC and WDOG_ATOMIC_PANIC_STOP flags with a
+high-priority panic notifier in watchdog_core to stop opted-in atomic-safe
+watchdogs on panic, and wires up the sbsa_gwdt driver.
 
-> diff --git a/kernel/cpu.c b/kernel/cpu.c
-> index cb08b1784f544..4a62856decc3d 100644
-> --- a/kernel/cpu.c
-> +++ b/kernel/cpu.c
-
-[ ... ]
-
-> @@ -266,10 +292,81 @@ static bool cpuhp_is_ap_state(enum cpuhp_state stat=
-e)
+> diff --git a/drivers/watchdog/watchdog_core.c b/drivers/watchdog/watchdog=
+_core.c
+> index 2948fe52e0936..e9ead5922a449 100644
+> --- a/drivers/watchdog/watchdog_core.c
+> +++ b/drivers/watchdog/watchdog_core.c
 
 [ ... ]
 
-> +static inline void wait_for_ap_thread(unsigned int cpu,
-> +				      struct cpuhp_cpu_state *st, bool bringup)
-
-[ ... ]
-
-> +		if (cpu_online(cpu)) {
-> +			if (bt_count < 3) {
-> +				bt_count++;
-> +				if (st->thread)
-> +					sched_show_task(st->thread);
-> +				trigger_single_cpu_backtrace(cpu);
-> +			}
-> +		} else if (task_dump_count < 3) {
-> +			struct task_struct *idle =3D idle_thread_get(cpu);
+> +VISIBLE_IF_KUNIT int watchdog_handle_panic_device(struct watchdog_device=
+ *wdd)
+> +{
+> +	if ((watchdog_hw_running(wdd) || watchdog_active(wdd)) &&
+> +	    wdd->ops && wdd->ops->stop) {
+> +		int ret;
 > +
-> +			task_dump_count++;
-> +			if (idle && !IS_ERR(idle))
-> +				sched_show_task(idle);
-> +			else if (st->thread)
-> +				sched_show_task(st->thread);
-> +		}
+> +		clear_bit(WDOG_HW_RUNNING, &wdd->status);
+> +		ret =3D wdd->ops->stop(wdd);
+> +		if (ret < 0)
+> +			set_bit(WDOG_HW_RUNNING, &wdd->status);
+> +		else
+> +			clear_bit(WDOG_ACTIVE, &wdd->status);
+> +		return ret;
+> +	}
+> +
+> +	return 0;
+> +}
 
-[Severity: Low]
-Can this dump the parked cpuhp thread instead of the stalled AP idle task?
+[Severity: Medium]
+Can watchdog_handle_panic_device() miss a running watchdog that is being
+cold-started in watchdog_start()?
 
-During bringup_wait_for_ap_online(), st->thread stays parked until after
-wait_for_ap_thread() returns, while the AP runs on its idle task.  Startup
-code such as arm64 secondary_start_kernel() calls set_cpu_online(cpu, true)
-before unmasking interrupts and reaching cpuhp_online_idle().
+In drivers/watchdog/watchdog_dev.c, watchdog_start() runs in preemptible,
+IRQ-enabled context and calls wdd->ops->start(wdd) and trace_watchdog_start=
+()
+before setting WDOG_ACTIVE and WDOG_HW_RUNNING.  Because
+watchdog_handle_panic_device() runs in atomic panic context without
+wd_data->lock, a panic in that window sees both status bits clear and skips
+wdd->ops->stop():
 
-If the AP stalls in that window, cpu_online(cpu) is already true, so this
-dumps the parked st->thread rather than idle_thread_get(cpu).  Without
-NMI backtrace support, trigger_single_cpu_backtrace(cpu) also fails to
-capture the AP stack, leaving the stuck idle task undumped.
+CPU0                              CPU1
+watchdog_start()
+  wdd->ops->start(wdd)
+  /* hardware watchdog armed */
+  trace_watchdog_start(wdd, 0)
+                                  panic()
+                                    panic_other_cpus_shutdown()
+                                    /* halts CPU0 */
+                                    watchdog_handle_panic_device()
+                                      watchdog_hw_running() =3D=3D false
+                                      watchdog_active() =3D=3D false
+                                      return 0;  <-- still running
 
-Choosing between st->thread and idle_thread_get(cpu) based on
-st->state < CPUHP_AP_ONLINE_IDLE (or a caller flag) instead of
-cpu_online(cpu) would dump the active task.
+This leaves the armed hardware watchdog running during panic, allowing it to
+reset the machine before console output, pstore flushing, or kdump complete=
+s.
+Setting WDOG_HW_RUNNING before wdd->ops->start() (and clearing it on error),
+or calling wdd->ops->stop() unconditionally on panic, would close the windo=
+w.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228225512.9292=
-6-1-xiehongyu1@kylinos.cn?part=3D4
+6-1-xiehongyu1@kylinos.cn?part=3D3
