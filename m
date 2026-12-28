@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798458017;
-	b=KTdzotaeOjciqNXzRsLPyQOmkFI0lKgSiMlkQB8JKAllldDPTpL7yg01yOKTacsWx1gF
-	 UOyLOssanIw/k+It6pQrTzAIRfLW31OKKA8hQYC8vUZmD2PQxhGGfsBSNkfJ2GxEJjziH
-	 Qr99tg+DHBWv6w2VsFAUYE6FdthLsKwf7GejkfLjC5STZrOwT2B65PdQU0fgcfJHEo+kB
-	 vKA3snrBRAf7mZ8evs281G3MWP633IeRN3hgicutvIqbYHxwbpHUSjS138j5JECWrKaxF
-	 J9eIRvxjkXaa9Hhc2jDmZB2R7qBPyo3GXFye9nTe6LvFbBW7v6IO6OOv3KlGxFhxzRQ==
+	t=1798458078;
+	b=mzpQozZCzBO7hoBjUjuWGq+mu9IlgIwWI7geJd4esxZDrClTJ1JRf5C/2wHTXEnHcuVZ
+	 sHovVl5J/woQ7WKB6+GgOovGoq2ux8/peZBPRjWFX9TsB+oKnHcWmvHdb+QnP4+S20+WX
+	 CcwWy1dBCprn0os3YUKMZrujghSwRMbQf7nv9jyt4jAmo+X8zExSvUmTe8AhGrCv7A9Hc
+	 f+h8GnxQ/efPKxsxhYSQJy+THgDynFsLYbsbOJvuL0nrmSjNcex7/HxWeUlry2NuQsQ4a
+	 PGhIm2HxTzDONXsSxXX19t7bb6q8qEVx4UxU+UfEUK2Spdw+gBWpmliRzj4xbvui+Fg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798458017;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798458078;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=mnR14F9ZMli9MUeBTBRFjJEaoHad2itdNaPLL3xTVaM=;
-	b=VQuZw9K/xpIZRBrFf46iBtTbtB1lANSy4o3kw182rcOOq1aGmb+imh9GzXXV0nW3giu2
-	 qPAAp0bqpD/b/0tKyfd+NvFy7PytXY9RHRsCF9xWFjV3cq5bDtOv9idN8+ORZxmPHp1fM
-	 Kw1vSO7jJmvBnH2HFl/RWE0C9W526IpT3zkyR/fo31lTf69sUQlvpUWL1Ms1LCd3MbSxV
-	 uO2uKi2sI+PtMex9CufuFVRcsgr6zzhydvt3ka5xT8zAj9F9YI8q3sKYqefibvPlJoOmr
-	 wzh7nffYDmoUtRP46wJrUAY3E+NaDIUR+LDO7JouhI+UvuzASWRNCA+Ljlaq5hiDtdA==
+	bh=gF6YLm9T5TTl1ilVCuL+Gm/ub7unoX4E75gRrMHRusI=;
+	b=ZArAgASY1Oa7EvUTor335SAnveSdFayCEbUfek81mTeKxYbfjkQiYECJf92e/7a8lw79
+	 5KpTOIzRfIQ5XMxJCMLKnLr3ygxGSFw+sv9LQiCozOV96RaJPVTKDAG1o1Z0lZhfMiNhM
+	 xPHE9JS63cB1yOuPneOWQPsptngK8w7EmMXsr32QluRlgDiRfeCExNsSAE3jlUN6sMMZi
+	 K02Upo6dBuEM+L7zZJaDwUZ0Wih/tZhqAC6XKvYnkJRwM1l/rJoDyar95onCmFRTMqX/X
+	 OTQLNsQnFg8ro3bX4AL6xrjejQv7OEdmAd11Kd2xXeNfcmkDArnfGn7Z7+XVInzlvaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="EX98p1/M";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zogv2s3m;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 289FF606A31F;
-	Mon, 28 Dec 2026 11:40:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59CE6606A31F;
+	Mon, 28 Dec 2026 11:41:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EX98p1/M
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A14E21F000D9;
-	Mon, 28 Dec 2026 11:40:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zogv2s3m
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 87CC21F000D9;
+	Mon, 28 Dec 2026 11:41:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798458017;
-	bh=mnR14F9ZMli9MUeBTBRFjJEaoHad2itdNaPLL3xTVaM=;
+	s=k20260515; t=1798458077;
+	bh=gF6YLm9T5TTl1ilVCuL+Gm/ub7unoX4E75gRrMHRusI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=EX98p1/MQ9t1EYch24UyxCqKLpDlG4XuCW3ji/CsWMg/1lVGZ6cI+iubQfaG/A4se
-	 j+81lKRSssfQLEs8L0OXjZkDlg9lY6CIa+XRMTMP00NwzaH4WDIU/nvC355LJUotN7
-	 R1kzVKSeVfrpzxWVyTXAFK+YYyo5+w/iCEM+PiZOSJxRinH8lH6RElWD6f6qrqK+jF
-	 YSHmC4zqi0U0XK2nnw2Ft36ehuPUkmUSVSeQ13JEgTxm6WEreMGwtcxkEWZs8bzDZf
-	 RrSzAr94OLropRN+NhHLKSwbIamBLBrtjobqitCLoiqUE581UoNqCwpMxPF82074nE
-	 X8AQmTph7jNOg==
-Message-ID: <sashiko-outbox-290321@kernel.org>
+	b=Zogv2s3mDj2+4K4rAdwOS8YSY12+KpxiKM1SxVYkdu8AU+uL0E/7Lr6cBLe8Z47gn
+	 VJFT1oYBaH3qZoCFE1xidA21NpQkZwnpDahKyzYpQkX4b3XgrCkstGROO3TB4osEvR
+	 BVRGap9jhiSmwN6qSMn3L3oqrvMBw4xO3RNA7zGiIkUcGNuigm4WR9cJmDJySk2pXX
+	 qYhVmYyB0GCHdY+Tjlkr9sqU7h3zk3ocd76FtRFFMbhdZIfJFNkACuq1CNWG5TNtsX
+	 hRD60GK0yZ+3wocfLkqWd6WUbunSFHR5jqZPKAB2h0RwF+RPa+jiYMW7vvYZr5jxPv
+	 Zc8tGuUZff2tA==
+Message-ID: <sashiko-outbox-290322@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 3/7] watchdog: add WDOG_STOP_ON_PANIC support and
- wire up sbsa_gwdt
+Subject: Re: [PATCH v2 1/7] watchdog: add touch budget limit to detect
+ touch_nmi_watchdog() livelocks
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Hongyu Xie" <xiehongyu1@kylinos.cn>
 Cc: linux-watchdog@vger.kernel.org, kvmarm@lists.linux.dev, virtualization@lists.linux.dev, linux-perf-users@vger.kernel.org, "Oliver
  Upton" <oupton@kernel.org>, "Marc Zyngier" <maz@kernel.org>, "Michael S.
  Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <20261228112309.71726-4-xiehongyu1@kylinos.cn>
+In-Reply-To: <20261228112309.71726-2-xiehongyu1@kylinos.cn>
 References: <20261228055646.13626-1-xiehongyu1@kylinos.cn>
  <20261228112309.71726-1-xiehongyu1@kylinos.cn>
- <20261228112309.71726-4-xiehongyu1@kylinos.cn>
+ <20261228112309.71726-2-xiehongyu1@kylinos.cn>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvmarm@lists.linux.dev
@@ -64,185 +64,239 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 11:40:16 +0000
+Date: Mon, 28 Dec 2026 11:41:17 +0000
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 7 potential
 issues to consider:
-- [Medium] watchdog: watchdog_start() clears pre-existing
-  WDOG_HW_RUNNING on start error
-- [Medium] watchdog: early WDOG_HW_RUNNING set in watchdog_start() races
-  reboot notifier
-- [Medium] watchdog: trace_watchdog_stop() in panic notifier can
-  deadlock or send IPI
-- [Low] watchdog: duplicated watchdog prefix in pr_warn_once()
-- [Low] watchdog: WDOG_ACTIVE not cleared on stop in
-  watchdog_handle_panic_device()
+- [Medium] watchdog: intermittent touches bypass touch budget in buddy
+  mode
+- [Medium] watchdog: buddy_grace resets neighbor touch_consec and warned
+  on hotplug
+- [Medium] watchdog: buddy_grace clear-before-reset races with
+  concurrent buddy checks
+- [Low] watchdog: runtime budget decrease breaks first_exhaust check in
+  buddy mode
+- [Low] watchdog: double read of sysctl_watchdog_touch_budget logs stale
+  budget
+- [Low] watchdog: budget_exhausted pr_emerg() precedes warn gate and
+  console_verbose()
+- [Low] watchdog: budget + 1 sentinel breaks runtime
+  watchdog_touch_budget updates
 --
 
-commit 6f3eb06e24212199c59e2965690f7c7023534122
+commit 599202e3bb304c53fe3ad0870841a278cb371245
 Author: Hongyu Xie <xiehongyu1@kylinos.cn>
 
-watchdog: add WDOG_STOP_ON_PANIC support and wire up sbsa_gwdt
+watchdog: add touch budget limit to detect touch_nmi_watchdog() livelocks
 
-This commit adds WDOG_STOP_ON_PANIC and WDOG_ATOMIC_PANIC_STOP support to
-the watchdog core via a panic notifier and global module parameter, and
-wires up opt-in panic stop support in sbsa_gwdt.
+This commit adds a per-CPU touch_nmi_watchdog() exemption budget
+controlled by the watchdog_touch_budget sysctl and boot parameter so
+IRQ-disabled loops that repeatedly touch the watchdog can still trigger
+hardlockup detection.
 
-[ ... ]
-
-> diff --git a/drivers/watchdog/watchdog_core.c b/drivers/watchdog/watchdog=
-_core.c
-> index 2948fe52e0936..8ebaa8f931f23 100644
-> --- a/drivers/watchdog/watchdog_core.c
-> +++ b/drivers/watchdog/watchdog_core.c
+> diff --git a/kernel/watchdog.c b/kernel/watchdog.c
+> index b755642605624..a323597bae136 100644
+> --- a/kernel/watchdog.c
+> +++ b/kernel/watchdog.c
 
 [ ... ]
 
-> @@ -176,6 +183,50 @@ static int watchdog_reboot_notifier(struct notifier_=
-block *nb,
->  	return NOTIFY_DONE;
+> @@ -196,6 +245,61 @@ static bool is_hardlockup(unsigned int cpu)
+>  	return true;
 >  }
 > =20
-> +VISIBLE_IF_KUNIT void
-> +watchdog_apply_stop_on_panic_policy(struct watchdog_device *wdd,
-> +				    int param_override)
+> +VISIBLE_IF_KUNIT bool watchdog_touch_budget_allow(bool hrint_advanced,
+> +						  unsigned int *consec,
+> +						  unsigned int budget,
+> +						  bool in_debugger)
 > +{
-> +	if (param_override =3D=3D 0) {
-> +		clear_bit(WDOG_STOP_ON_PANIC, &wdd->status);
-> +	} else if (param_override =3D=3D 1) {
-> +		if (test_bit(WDOG_ATOMIC_PANIC_STOP, &wdd->status))
-> +			set_bit(WDOG_STOP_ON_PANIC, &wdd->status);
-> +	} else if (param_override !=3D -1) {
-> +		pr_warn_once("watchdog: ignoring invalid stop_on_panic=3D%d\n",
-> +			     param_override);
+> +	if (hrint_advanced) {
+> +		*consec =3D 0;
+> +		return true;
 > +	}
+> +
+> +	if (!budget || in_debugger)
+> +		return true;
+> +
+> +	if (*consec < budget) {
+> +		(*consec)++;
+> +		return true;
+> +	}
+> +
+> +	*consec =3D budget + 1;
+> +	return false;
+> +}
+> +EXPORT_SYMBOL_IF_KUNIT(watchdog_touch_budget_allow);
+
+[Severity: Low]
+Does setting *consec =3D budget + 1 break runtime increases of
+watchdog_touch_budget?
+
+In perf mode with budget 3, three granted exemptions and one rejected
+touch leave *consec at 4.  Raising watchdog_touch_budget from 3 to 4
+then fails *consec < limit and grants zero additional exemptions (and
+larger increases grant one fewer check than configured).  Using
+*consec =3D=3D limit for first_exhaust also breaks when the budget is
+lowered below *consec.  Tracking first exhaustion in a separate per-CPU
+boolean and saturating *consec at budget avoids both problems.
+
+> +
+> +static bool watchdog_hardlockup_consume_touch(unsigned int cpu,
+> +					      bool *budget_exhausted)
+> +{
+> +	int hrint =3D atomic_read(&per_cpu(hrtimer_interrupts, cpu));
+> +	unsigned int budget =3D READ_ONCE(sysctl_watchdog_touch_budget);
+> +	unsigned int limit =3D budget * watchdog_hardlockup_miss_thresh;
+> +	unsigned int *consec =3D per_cpu_ptr(&watchdog_hardlockup_touch_consec,=
+ cpu);
+> +	bool advanced =3D (per_cpu(hrtimer_interrupts_saved, cpu) !=3D hrint);
+> +	bool first_exhaust =3D (*consec =3D=3D limit);
+> +
+> +	WRITE_ONCE(per_cpu(watchdog_hardlockup_touched, cpu), false);
+> +
+> +	if (watchdog_touch_budget_allow(advanced, consec, limit,
+> +					watchdog_kgdb_active())) {
+> +		if (advanced)
+> +			per_cpu(watchdog_hardlockup_warned, cpu) =3D false;
+> +		watchdog_hardlockup_update_reset_hrint(cpu, hrint);
+> +		return true;
+> +	}
+> +
+> +	*budget_exhausted =3D true;
+> +	/*
+> +	 * Force immediate lockup reporting on the first check where the budget
+> +	 * is exhausted; subsequent checks advance at the normal miss_thresh
+> +	 * cadence so hardlockup_count is not inflated.
+> +	 */
+> +	if (first_exhaust)
+> +		per_cpu(hrtimer_interrupts_missed, cpu) =3D
+> +			watchdog_hardlockup_miss_thresh - 1;
+> +	return false;
 > +}
 
-[Severity: Low]
-Does this duplicate the "watchdog: " prefix in dmesg?
+[Severity: Medium]
+Can intermittent touch_nmi_watchdog() calls inflate the effective budget
+up to 3x in buddy mode?
 
-watchdog_core.c already defines pr_fmt(fmt) as KBUILD_MODNAME ": " fmt,
-so this emits "watchdog: watchdog: ignoring invalid stop_on_panic=3D...".
-
-> +EXPORT_SYMBOL_IF_KUNIT(watchdog_apply_stop_on_panic_policy);
-> +
-> +VISIBLE_IF_KUNIT int watchdog_handle_panic_device(struct watchdog_device=
- *wdd)
-> +{
-> +	if ((watchdog_hw_running(wdd) || watchdog_active(wdd)) &&
-> +	    wdd->ops && wdd->ops->stop) {
-> +		int ret;
-> +
-> +		clear_bit(WDOG_HW_RUNNING, &wdd->status);
-> +		ret =3D wdd->ops->stop(wdd);
-> +		if (ret < 0)
-> +			set_bit(WDOG_HW_RUNNING, &wdd->status);
+Buddy mode sets watchdog_hardlockup_miss_thresh to 3, so limit is
+3 * budget.  If a stuck CPU does not touch during checks 1 and 2,
+is_hardlockup() increments hrtimer_interrupts_missed to 2 without
+advancing watchdog_hardlockup_touch_consec.  A single touch before check
+3 then increments *consec by only 1 while
+watchdog_hardlockup_update_reset_hrint() zeroes
+hrtimer_interrupts_missed, discarding those two elapsed checks and
+letting the loop run up to 3x the configured budget before detection.
 
 [Severity: Low]
-Should WDOG_ACTIVE also be cleared when ops->stop() succeeds?
+Can lowering watchdog_touch_budget at runtime skip the first_exhaust
+priming in buddy mode?
 
-Because the guard checks watchdog_active(wdd), a nested panic on the
-panicking CPU re-runs panic_notifier_list in vpanic() and calls
-wdd->ops->stop() again on an already-stopped device.  If that second
-stop returns an error, WDOG_HW_RUNNING would even be re-set.
+If a stalling CPU has already accumulated *consec greater than the new
+limit (or if the budget was temporarily set to 0, where
+watchdog_touch_budget_allow() leaves *consec unchanged, and later
+restored to a smaller value), *consec =3D=3D limit is false.
+hrtimer_interrupts_missed then stays 0 instead of being primed to
+watchdog_hardlockup_miss_thresh - 1, delaying hardlockup reporting by
+extra buddy sample periods.
 
-> +		trace_watchdog_stop(wdd, ret);
-
-[Severity: Medium]
-Can calling trace_watchdog_stop() from the panic notifier deadlock the
-panicking CPU?
-
-watchdog_panic_notifier() runs at priority INT_MAX (before
-trace_panic_notifier) after panic_other_cpus_shutdown() has halted all
-other CPUs.  With tp_printk enabled, a halted CPU can still hold
-tracepoint_iter_lock:
-
-CPU0                              CPU1
-----                              ----
-                                  output_printk()
-                                    raw_spin_lock_irqsave(
-                                      &tracepoint_iter_lock)
-vpanic()
-  panic_other_cpus_shutdown()     <-- CPU1 halted holding lock
-  atomic_notifier_call_chain(...)
-    watchdog_handle_panic_device()
-      wdd->ops->stop(wdd)
-      trace_watchdog_stop(...)
-        output_printk()
-          raw_spin_lock_irqsave(
-            &tracepoint_iter_lock)  <-- spins forever
-
-With the hardware watchdog already stopped, the machine hangs before
-kmsg_dump or post-notifier kdump can run.  On nohz_full systems with
-trace_pipe waiters, rb_irq_work_queue() can also call irq_work_queue_on()
-for a stopped housekeeping CPU, triggering WARN_ON_ONCE(cpu_is_offline()).
-
-[ ... ]
-
-> diff --git a/drivers/watchdog/watchdog_dev.c b/drivers/watchdog/watchdog_=
-dev.c
-> index 9b175730fa989..605f5c2a2d706 100644
-> --- a/drivers/watchdog/watchdog_dev.c
-> +++ b/drivers/watchdog/watchdog_dev.c
-> @@ -274,15 +274,17 @@ static int watchdog_start(struct watchdog_device *w=
-dd)
->  			watchdog_update_worker(wdd);
->  		}
->  	} else {
-> +		set_bit(WDOG_HW_RUNNING, &wdd->status);
->  		err =3D wdd->ops->start(wdd);
-
-[Severity: Medium]
-Can setting WDOG_HW_RUNNING before ops->start() race with
-watchdog_reboot_notifier()?
-
-watchdog_reboot_notifier() runs during kernel_restart_prepare() while
-other CPUs are still active, and checks watchdog_hw_running(wdd) without
-holding wd_data->lock.  For drivers whose ops->start() sleeps on clocks
-or runtime PM (such as msc313e_wdt or starfive-wdt):
-
-CPU0                              CPU1
-----                              ----
-watchdog_start()
-  set_bit(WDOG_HW_RUNNING, ...)
-  msc313e_wdt_start()
-    clk_prepare_enable(...)       kernel_restart_prepare()
-                                    watchdog_reboot_notifier()
-                                      watchdog_hw_running(wdd) =3D=3D true
-                                      msc313e_wdt_stop()
-                                        writel(...)  <-- unclocked MMIO
-                                        clk_disable_unprepare(...)
-
-This can access unclocked or suspended MMIO registers and underflow
-clock or runtime PM counts, or leave the watchdog armed across reboot if
-ops->stop() runs before ops->start() enables the hardware.
-
->  		trace_watchdog_start(wdd, err);
->  		if (err =3D=3D 0) {
->  			set_bit(WDOG_ACTIVE, &wdd->status);
-> -			set_bit(WDOG_HW_RUNNING, &wdd->status);
->  			wd_data->last_keepalive =3D started_at;
->  			wd_data->last_hw_keepalive =3D started_at;
->  			watchdog_update_worker(wdd);
->  			watchdog_hrtimer_pretimeout_start(wdd);
-> +		} else {
-> +			clear_bit(WDOG_HW_RUNNING, &wdd->status);
->  		}
+> @@ -207,15 +311,24 @@ static void watchdog_hardlockup_kick(void)
+>  void watchdog_hardlockup_check(unsigned int cpu, struct pt_regs *regs)
+>  {
+>  	int hardlockup_all_cpu_backtrace;
+> +	bool budget_exhausted =3D false;
+>  	unsigned int this_cpu;
+>  	unsigned long flags;
+> =20
+> -	if (per_cpu(watchdog_hardlockup_touched, cpu)) {
+> +	if (READ_ONCE(per_cpu(watchdog_hardlockup_buddy_grace, cpu))) {
+> +		WRITE_ONCE(per_cpu(watchdog_hardlockup_buddy_grace, cpu), false);
+> +		WRITE_ONCE(per_cpu(watchdog_hardlockup_touched, cpu), false);
+> +		WRITE_ONCE(per_cpu(watchdog_hardlockup_touch_consec, cpu), 0);
+> +		per_cpu(watchdog_hardlockup_warned, cpu) =3D false;
+>  		watchdog_hardlockup_update_reset(cpu);
+> -		per_cpu(watchdog_hardlockup_touched, cpu) =3D false;
+>  		return;
 >  	}
 
 [Severity: Medium]
-Can this clear a pre-existing WDOG_HW_RUNNING bit when ops->start()
-fails?
+Should the watchdog_hardlockup_buddy_grace branch reset
+watchdog_hardlockup_touch_consec and watchdog_hardlockup_warned?
 
-Drivers without ops->ping (such as it87_wdt) enter this else branch even
-when the watchdog is already running from boot.  If ops->start() fails,
-clearing WDOG_HW_RUNNING stops kernel keepalives while hardware is still
-armed and leaks module and wd_data->dev refs on unregister.
+In kernel/watchdog_buddy.c, watchdog_hardlockup_enable() and
+watchdog_hardlockup_disable() call watchdog_hardlockup_touch_cpu() on an
+already-online next_cpu.  Zeroing watchdog_hardlockup_touch_consec here
+gives a livelocked next_cpu a fresh touch budget on every neighbor
+hotplug event without any hrtimer progress and clears its warned state.
+A newly onlined CPU already resets its own state in watchdog_enable().
 
-Preserving the prior state with test_and_set_bit() and only clearing
-WDOG_HW_RUNNING if it was previously clear would avoid this.  Also, this
-change to watchdog_start() is not mentioned in the commit message.
+[Severity: Medium]
+Can clearing watchdog_hardlockup_buddy_grace and
+watchdog_hardlockup_touched before watchdog_hardlockup_update_reset()
+trigger a spurious hardlockup during buddy hotplug?
+
+watchdog_disable() calls watchdog_hardlockup_disable() before
+hrtimer_cancel(), and watchdog_buddy_check_hardlockup() does not verify
+that smp_processor_id() is still in watchdog_cpus, so the offlining CPU
+and its predecessor can check next_cpu concurrently:
+
+CPU0 (predecessor)                CPU1 (offlining)
+                                  watchdog_disable()
+                                    watchdog_hardlockup_disable()
+                                      watchdog_hardlockup_touch_cpu(next)
+                                      cpumask_clear_cpu(...)
+                                    <hardirq>
+                                      watchdog_hardlockup_check(next)
+                                        buddy_grace =3D false
+                                        touched =3D false
+watchdog_buddy_check_hardlockup()
+  watchdog_hardlockup_check(next)
+    is_hardlockup(next)  <-- stale hrtimer_interrupts_saved
+                                        watchdog_hardlockup_update_reset()
+
+Because this reverses the pre-patch order of resetting before clearing
+the flag, CPU0 can see both flags false before
+watchdog_hardlockup_update_reset() runs and report a false hardlockup
+warning or panic.  In the same window, WRITE_ONCE() on
+watchdog_hardlockup_touch_consec also data-races with the plain accesses
+in is_hardlockup(), watchdog_hardlockup_consume_touch(), and
+watchdog_touch_budget_allow().
+
+[ ... ]
+
+> @@ -246,6 +359,11 @@ void watchdog_hardlockup_check(unsigned int cpu, str=
+uct pt_regs *regs)
+>  	if (per_cpu(watchdog_hardlockup_warned, cpu))
+>  		return;
+> =20
+> +	if (budget_exhausted)
+> +		pr_emerg("CPU%u: Watchdog touch budget (%u) exhausted on cpu %u\n",
+> +			 smp_processor_id(),
+> +			 READ_ONCE(sysctl_watchdog_touch_budget), cpu);
+> +
+
+[Severity: Low]
+Can this second READ_ONCE(sysctl_watchdog_touch_budget) log a stale or
+contradictory budget value?
+
+watchdog_hardlockup_consume_touch() already snapshots
+sysctl_watchdog_touch_budget to decide exhaustion, while
+proc_douintvec_minmax can update it concurrently from another CPU.  A
+write (including setting it to 0) between the two reads causes
+pr_emerg() to print the new value instead of the budget that was
+exhausted; passing the snapshotted value out of
+watchdog_hardlockup_consume_touch() avoids the double read.
+
+[Severity: Low]
+Should this pr_emerg() be placed after the hard_lockup_nmi_warn gate and
+console_verbose()?
+
+With hardlockup_all_cpu_backtrace enabled, CPUs that fail
+test_and_set_bit_lock(0, &hard_lockup_nmi_warn) return early before
+setting watchdog_hardlockup_warned, so they interleave unserialized
+exhaustion lines into the active backtrace dump and repeat them on later
+intervals.  On a silent console with hardlockup_panic enabled, logging
+before console_verbose() can also suppress the exhaustion message.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228112309.7172=
-6-1-xiehongyu1@kylinos.cn?part=3D3
+6-1-xiehongyu1@kylinos.cn?part=3D1
