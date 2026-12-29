@@ -1,61 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798534789;
-	b=zkIDE7Nq7JwproJTpwwXV48Lve7BQJPj7MLTet9cEV/Ct0wI+tJr8uN75Z+OvQOpLxzG
-	 N/IrzFUr+hNGKPgzyP6nfFqs5AED3iSFoaXA7fE8IykVr9TQsv1HIOvLwEgQsWjf6NpEi
-	 VyjO7eFQC52wO9o/4R5E5mCuzZqSSbMD19o/j9f5QaIKrR/5gNIFU/AdQFkk3UPgD2/vA
-	 578rJ2W6hBZH/tE26kFczAo+D9NrtHM0iGKTg32e3l/q0C/U4H3sLwO5w35E7xA87+uj7
-	 VyyEPloMvVKv8jlBaToyEYDkh7+HkWqFkBWuS/rszqgSCnT+PehgG1HQD2ENSjpzcFA==
+	t=1798536648;
+	b=vZIEja4fW2xXSWa0BlzULtq7EcHqtkP4oQFxpsCTqRe+vsLzyROWSg25w4qQotOvyUda
+	 cVLL9uicQo/WCAza5Ryhtc8l2cpkxfYewzvZ5nPRPn5BtoWlNJl833uBeIzLjX/wZVfd1
+	 Tp7cxy9B+jXIK55g0B3x0pGLjIMlqJi7n4Cavr9gC0pBKDi2tnNsnBY7D/9y5FjCMIgE1
+	 p9+S/Cl4+xLlyJQmZF8+OPlZIVpakrtC9n3AgsV52IkeILDu4DUVNPScjI2iVosO5r+LH
+	 omhS1h90VzAm03Bw7jMWgXkC+u5uDWzymTSLz4XZ0EUQwOlhUzafDy03uhd6rZf9oyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798534789;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798536648;
 	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
 	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
 	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
 	 X-SA-Exim-Scanned;
-	bh=8GLbscpqP7ouGPsavhB1se0bXiE5RegYwgPGVJKG5a4=;
-	b=xcwJvITyjyAux/SpbUxNwe+zwwGC/nNr6+8k74liyZkWYIF6Odn5p26g3Cnv71GjllqM
-	 oysblnusoDhD1cYDq+H2jDhjTYxa0j9dNb7BLlMDTtm6459voi9GWSfvqhrCTw1GDlijf
-	 R/NAQ5qkEsKxSxCTYzffIMh639tJKqKAFpL4A0560WZmKUDNaX+C+CD+Q/iAKXaNf3Ks8
-	 Xp2iyFB5z0I+ME+njmwH5DEEaRrfLEGK2gNXDjwhcpmCJjFnlMVhCj/ukpgShcrw8DSbt
-	 Q0P8yEtCKs86GOd9h1uKEfmhkLd8cnu7WlUXhNJ+1pWGnzUxwsPV278vau33LgW9zDQ==
+	bh=hJwN+fhhCf1NlqsFnrFNSgdiPTEN8bHMOhkCsYyWX1g=;
+	b=0R+Zfr/3wq8UMWGCiQOrtNndjzbIv0OK6UnY28rp62SeOm1XUI6VfCMwAHY9/Z8v8xmw
+	 ZZaN1//DULABavVbRt4P/cfY/q4aF0Uf1JnpKdLkBI/TdNn5dKeK2DusPq0DPdozdUlET
+	 X/2ZQ4W6F5Swp0pfcWGwpQKQJVWkg9E6/Q/r70gzThJVvKt8P5u4a6sMOk3s3QmYKD5U0
+	 3K+l1QgiVwYFlyBTgRYOm39wlEMFcZ1qHYOrC849wTjuITfKOeu8g97UNxS7dmzcEsygg
+	 7Ugkdb86QR+VvKecqaS6bZkYIxxfZ5qzmy2Fhi0Epn7AEgyAxzuyh1B9PkgQFp8tpSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PUz+QZBk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SGhaY0Li;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35C52606A31F
-	for <kvmarm@lists.linux.dev>; Tue, 29 Dec 2026 08:59:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3DA1606A31F
+	for <kvmarm@lists.linux.dev>; Tue, 29 Dec 2026 09:30:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PUz+QZBk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 08CC11F000D9;
-	Tue, 29 Dec 2026 08:59:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SGhaY0Li
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 599731F000D9;
+	Tue, 29 Dec 2026 09:30:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798534789;
-	bh=8GLbscpqP7ouGPsavhB1se0bXiE5RegYwgPGVJKG5a4=;
+	s=k20260515; t=1798536648;
+	bh=hJwN+fhhCf1NlqsFnrFNSgdiPTEN8bHMOhkCsYyWX1g=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=PUz+QZBkPJEMqD8Vc0yC16Bdcjc8+PfV6bNb+gPEtReuHBESD8Ehhj6vYqCuDqvq1
-	 lozfwFqXdDAtmilIeAoB1lwLgJXlMoKmG+V3BPLFNh2sZtgWA8A1xa1J+Vx8CzMfrp
-	 TuiFUh/DSeWPjNzNDr2fOBREQiDUOWoFyCs/3H/8jwjt/ev7kEqMtrqyvdfX39AyLd
-	 ukBmRB65x1Nmor7cbvc7r9I2NrJBCLpgnG9uh7UgO9mq/XJvz9isk7slb1IgicWNqQ
-	 +y4CQaqfookvCdsXZyRfVNbs4d3cbGW0BVk70y+4xCWIdRTBiKkPvpw4yckvQqOqWW
-	 Y9Y4PzHLJDbVA==
+	b=SGhaY0Li400B/lQquhfbb5zsDPqA0H4pLq+ZknI09vxcah6otm7wqVjx0C2Cjetmi
+	 15LqWiF99pguedODI0Znx3s/wLklDBn3PqIfLmXhJClcmV7jOUhZokLP6FQb7BDJit
+	 Po8ofgYjTztjv7cIxBJ6INWXSvLNn1GrIZ6AY7wnxAXCuHEc1p6uLys66j5pGT0dCx
+	 qm35Fk2wLmfXMjuinbu6t7JC386N2HUWHzvIv51NkT4MCtAZxZY6uVrOTTCJUSGe0d
+	 o37HxHI7IieXtRc6QiNJbzRH5b5EbAUGVZkbKNXdql/811sSBpHLwkmaQ0eR3umbRm
+	 NSM9BpAj9RiLQ==
 Received: from sofa.misterjones.org ([185.219.108.64] helo=lobster-girl.misterjones.org)
 	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.98.2)
 	(envelope-from <maz@kernel.org>)
-	id 1xiT3a-0000000G8ZI-3olB;
-	Tue, 29 Dec 2026 08:59:47 +0000
-Date: Tue, 29 Dec 2026 09:02:04 +0000
-Message-ID: <87jyksmpdf.wl-maz@kernel.org>
+	id 1xiTXa-0000000G8x2-2fPf;
+	Tue, 29 Dec 2026 09:30:46 +0000
+Date: Tue, 29 Dec 2026 09:33:04 +0000
+Message-ID: <87ik0cmnxr.wl-maz@kernel.org>
 From: Marc Zyngier <maz@kernel.org>
 To: Haseeb Ashraf <haseebashraf091@gmail.com>
 Cc: kvmarm@lists.linux.dev
-Subject: Re: [PATCH v2 1/5] KVM: arm64: timer: Make the cycles to ns conversion overflow safe
-In-Reply-To: <20261229072232.175956-1-haseebashraf091@gmail.com>
-References: <87mrppmjvu.wl-maz@kernel.org>
-	<20261229072232.175956-1-haseebashraf091@gmail.com>
+Subject: Re: [PATCH v2 0/5] KVM: arm64: Work around AmpereOne timer erratum AC04_CPU_14
+In-Reply-To: <20261229072211.175494-1-haseebashraf091@gmail.com>
+References: <87o6a5mled.wl-maz@kernel.org>
+	<20261229072211.175494-1-haseebashraf091@gmail.com>
 User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
  FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
  (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
@@ -74,40 +74,68 @@ X-SA-Exim-Rcpt-To: haseebashraf091@gmail.com, kvmarm@lists.linux.dev
 X-SA-Exim-Mail-From: maz@kernel.org
 X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-On Tue, 29 Dec 2026 07:22:32 +0000,
+Please don't trim the Cc list.
+
+On Tue, 29 Dec 2026 07:22:11 +0000,
 Haseeb Ashraf <haseebashraf091@gmail.com> wrote:
 > 
-> On Mon, 28 Dec 2026 16:48:21 +0000, Marc Zyngier <maz@kernel.org> wrote:
+> On Mon, 28 Dec 2026 16:15:38 +0000, Marc Zyngier <maz@kernel.org> wrote:
 > >
-> > Why do you think it is OK to get rid of the fractional ns that we
-> > carefully preserve in the non-overflowing case? What of the value left
-> > in the previous round?
-> >
-> > This feels pretty broken to me.
+> > AmpereOne always have ECV, doesn't it? So why do we need to care about
+> > non-ECV boxes for the purpose of this workaround?
 > 
-> You are right, it was wrong, and your questions made me look at the
-> problem again. The patch does not fix anything in practice, so I will
-> drop it from the next version.
+> Okay, this is not required. I will drop the non-ECV handling.
+>
+> > More importantly, we already have full timer emulation for the purpose
+> > of both QC's braindead virtual counter, and the lack of CNTPOFF on
+> > most machines. Why can't these workarounds be forced on A1? Why do we
+> > need something new?
 > 
-> The 64-bit product in cyc2ns() wraps, so the result is the true
-> remaining time modulo 2^(64 - shift) ns. That is only ever early, never
-> late,
+> Do you mean to re-use the existing broken CNTVOFF and the !CNTPOFF
+> paths? The series mostly does the same, but as a separate code path
+> instead of hooking into those. It differs in three ways: it traps with a
+> zero offset too, as the guest's CVAL must be kept in the vcpu whatever
+> the offset; it does not need the virtual counter trapped, as CNTVOFF_EL2
+> works on this CPU; and it limits the distance of the hardware CVAL to
+> the counter, which the existing paths do not do, but this erratum needs.
 
-What do "early" and "late" mean here?
+Trapping on zero offset is easy, you just have to gate it behind
+something erratum specific. Not trapping the counter is an
+optimisation, and we're way past optimising for this machine.
 
-> and both kvm_hrtimer_expire() and kvm_bg_timer_expire() already
-> check the deadline again and rearm the timer. After one early expiry
-> the next timeout is just under the wrap period (about 36 minutes with a
-> 1GHz counter).
+So the *only* thing that needs doing is this "distance" thing, which I
+haven't wrapped my head around yet as it is buried amongst the rest of
+the gunk.
 
-The wrap period of the 1GHz counter is in *years*, as per the
-architecture. How do you end-up with a 31 bit counter?
+The other requirement is that all the workarounds are handled in the
+L0 hypervisor, so that a guest hypervisor doesn't have to do anything
+and can rely on the architected behaviour.
 
-> The timer would only be wrongly seen as expired if the
-> result happened to be exactly 0, which I do not expect in practice.
+>
+> For the next version I will fold it into the existing paths, with one
+> predicate used where has_broken_cntvoff() and has_cntpoff() are tested
+> today, so that the new logic is limited to that condition and the clamp,
+> which goes into timer_apply_offset().
+> 
+> If you meant pure hrtimer emulation instead, please say so.
 
-Not sure I get what you mean here. A timer that is sometimes wrong is
-always wrong, so if you think anything needs fixing, please say so.
+No, that'd be a whole lot of new code for no good reason.
+
+> 
+> The pKVM patch is still needed. A protected guest always has a zero
+> offset, so the CNTVOFF workaround never applies to it and its virtual
+> timer registers are never trapped. It is affected by this erratum like
+> any other guest, and the scheme needs the registers trapped and the
+> guest's CVAL kept in the vcpu. For a protected guest that state belongs
+> to EL2 and the host cannot touch it, so the host-side handlers cannot be
+> reused. The patch handles the trapped registers in EL2 instead, and is
+> otherwise self-contained.
+
+Of course it can be reused. None of the timer stuff is part of the
+protected register set, and can be fully emulated. Otherwise, how do
+you think WFI would be emulated?
+
+So no, no new code for this either.
 
 Thanks,
 
