@@ -1,64 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.26.1.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798536648;
-	b=vZIEja4fW2xXSWa0BlzULtq7EcHqtkP4oQFxpsCTqRe+vsLzyROWSg25w4qQotOvyUda
-	 cVLL9uicQo/WCAza5Ryhtc8l2cpkxfYewzvZ5nPRPn5BtoWlNJl833uBeIzLjX/wZVfd1
-	 Tp7cxy9B+jXIK55g0B3x0pGLjIMlqJi7n4Cavr9gC0pBKDi2tnNsnBY7D/9y5FjCMIgE1
-	 p9+S/Cl4+xLlyJQmZF8+OPlZIVpakrtC9n3AgsV52IkeILDu4DUVNPScjI2iVosO5r+LH
-	 omhS1h90VzAm03Bw7jMWgXkC+u5uDWzymTSLz4XZ0EUQwOlhUzafDy03uhd6rZf9oyg==
+	t=1798543180;
+	b=HhQOt6U6VYUZq1lybZo5l/WQ+ZPRz2HAjkbAGkfUQOq/cjaeRB/qkHOCnZzFFwnmGUp9
+	 1p3XaygRF4l4JShFOAPHIRHS5EnOPqGmwi6/zCo1r0uU5VaS35qEiJBkSVtpugnqfLUxB
+	 qqcxJBKNRgFSpUQAQInmWlW2+Pin7TM7mV0NM5n2gfkYsxrQ+gP2GENj+SS+Bz157oCar
+	 ruoOOQuD5W3pQCRHS3z+IeG7JfifR5JuZ8goGJNaesi0IVef0BwT2Dk3ivUQxEtNVD0T+
+	 KIFjoGs+r9uyBkRRz8k9nPD8TEp9Y0PbLlSKj1xhlTCTV+XbjNygd3uQiWwP59XF34w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798536648;
-	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
-	 X-SA-Exim-Scanned;
-	bh=hJwN+fhhCf1NlqsFnrFNSgdiPTEN8bHMOhkCsYyWX1g=;
-	b=0R+Zfr/3wq8UMWGCiQOrtNndjzbIv0OK6UnY28rp62SeOm1XUI6VfCMwAHY9/Z8v8xmw
-	 ZZaN1//DULABavVbRt4P/cfY/q4aF0Uf1JnpKdLkBI/TdNn5dKeK2DusPq0DPdozdUlET
-	 X/2ZQ4W6F5Swp0pfcWGwpQKQJVWkg9E6/Q/r70gzThJVvKt8P5u4a6sMOk3s3QmYKD5U0
-	 3K+l1QgiVwYFlyBTgRYOm39wlEMFcZ1qHYOrC849wTjuITfKOeu8g97UNxS7dmzcEsygg
-	 7Ugkdb86QR+VvKecqaS6bZkYIxxfZ5qzmy2Fhi0Epn7AEgyAxzuyh1B9PkgQFp8tpSg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798543180;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=3FjY5Pa3BW/M4faD8mCN2Ztrpnt852D7mktMvyKduaM=;
+	b=Y3hnuf0k6ZvfsEvQVE8dWoEoMM53w132XropoePja6Oo+5lxhcf4oHIACyjYCrC0qlu4
+	 K/ppADnwIKaCv5+C5nIiqiBNt/GfADAf+9T2TudO+rfNfYKBh+oka6t9gMIxuTUAL8anm
+	 6Kxahp8wW7r1p39w+2kO/e/XfMBdErgxpvPACYp/lBENy+ndVr/fJLeuRgqfmdZ+R5yTS
+	 D1q+HvG8NLN44Y7Odx0WcS/Krmwyt1+FlgniE8W0NlpU9M/jBTMF1qMNuA9jhGhLC/810
+	 Wy5uyF1+DZqhDsOyr6fkxVl9fZoCyW1MjU+O4IwpEziOTRixSM0xLY3kDoiCmF9sMbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SGhaY0Li;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=amazon.de;
+	spf=pass smtp.mailfrom=amazon.de;
+	dkim=pass header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=NkyP+DyY;
+	arc=none smtp.remote-ip=52.26.1.71
+Received: from pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.26.1.71])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3DA1606A31F
-	for <kvmarm@lists.linux.dev>; Tue, 29 Dec 2026 09:30:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A29B606A330
+	for <kvmarm@lists.linux.dev>; Tue, 29 Dec 2026 11:19:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A29B606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SGhaY0Li
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 599731F000D9;
-	Tue, 29 Dec 2026 09:30:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798536648;
-	bh=hJwN+fhhCf1NlqsFnrFNSgdiPTEN8bHMOhkCsYyWX1g=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=SGhaY0Li400B/lQquhfbb5zsDPqA0H4pLq+ZknI09vxcah6otm7wqVjx0C2Cjetmi
-	 15LqWiF99pguedODI0Znx3s/wLklDBn3PqIfLmXhJClcmV7jOUhZokLP6FQb7BDJit
-	 Po8ofgYjTztjv7cIxBJ6INWXSvLNn1GrIZ6AY7wnxAXCuHEc1p6uLys66j5pGT0dCx
-	 qm35Fk2wLmfXMjuinbu6t7JC386N2HUWHzvIv51NkT4MCtAZxZY6uVrOTTCJUSGe0d
-	 o37HxHI7IieXtRc6QiNJbzRH5b5EbAUGVZkbKNXdql/811sSBpHLwkmaQ0eR3umbRm
-	 NSM9BpAj9RiLQ==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=lobster-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xiTXa-0000000G8x2-2fPf;
-	Tue, 29 Dec 2026 09:30:46 +0000
-Date: Tue, 29 Dec 2026 09:33:04 +0000
-Message-ID: <87ik0cmnxr.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Haseeb Ashraf <haseebashraf091@gmail.com>
-Cc: kvmarm@lists.linux.dev
-Subject: Re: [PATCH v2 0/5] KVM: arm64: Work around AmpereOne timer erratum AC04_CPU_14
-In-Reply-To: <20261229072211.175494-1-haseebashraf091@gmail.com>
-References: <87o6a5mled.wl-maz@kernel.org>
-	<20261229072211.175494-1-haseebashraf091@gmail.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=NkyP+DyY
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=amazon.de; i=@amazon.de; q=dns/txt; s=amazoncorp2;
+  t=1798543179; x=1830079179;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=3FjY5Pa3BW/M4faD8mCN2Ztrpnt852D7mktMvyKduaM=;
+  b=NkyP+DyYWKp90E3nZKKTYv/Hn1ceGg6wx3+KPj9w2yL5AG6qf4eaZAhS
+   9rsokiaW0MxFa0ZI5ZSPGXh1wq3+O/gBMpO84UcuSNoKQTj3FzV7GZmZQ
+   lb99yG0eXkC08S6okmYea/bNrKEMQ4/kPP28JDfazJVeQdytbfjvVrLSU
+   q+QI2s1IsyYndiaktvXOw+RtAgT4cPJP6BlhUbQKeUkAOTVe4FpA8SxG8
+   WPddCtVzsIE5q8PeAgwoS6WjwfrxUsWlIGnT3Yqxbo6NnBSzuOwihS3c3
+   B23cy04N8ozS+rACHremhWbNhuj9OW+1bQYI1xtr3GTfgMb8XjvRbSBLb
+   g==;
+X-CSE-ConnectionGUID: 5kbMS+LvRTa9LAZdPv+Ucg==
+X-CSE-MsgGUID: j3NcsS3URj6jkEvO0Yt/zQ==
+X-IronPort-AV: E=Sophos;i="6.29,133,1794873600"; 
+   d="scan'208";a="38415403"
+Received: from ip-10-5-9-48.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.9.48])
+  by internal-pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 11:19:36 +0000
+Received: from EX19MTAUWC001.ant.amazon.com [205.251.233.53:13182]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.2.79:2525] with esmtp (Farcaster)
+ id 103828e5-f8df-42a9-9eec-54c9a3a0778f; Tue, 29 Dec 2026 11:19:36 +0000 (UTC)
+X-Farcaster-Flow-ID: 103828e5-f8df-42a9-9eec-54c9a3a0778f
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWC001.ant.amazon.com (10.250.64.174) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58;
+ Tue, 29 Dec 2026 11:19:36 +0000
+Received: from dev-dsk-epetron-n-1c-c320696c.eu-west-1.amazon.com
+ (172.19.87.150) by EX19D001UWA001.ant.amazon.com (10.13.138.214) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58; Tue, 29 Dec 2026
+ 11:19:32 +0000
+From: Evangelos Petrongonas <epetron@amazon.de>
+To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>
+CC: Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>, Suzuki K Poulose
+	<suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, Will Deacon
+	<will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, Catalin Marinas
+	<catalin.marinas@arm.com>, Peter Zijlstra <peterz@infradead.org>, Kan Liang
+	<kan.liang@linux.intel.com>, Paolo Bonzini <pbonzini@redhat.com>, "Sean
+ Christopherson" <seanjc@google.com>, Shuah Khan <shuah@kernel.org>,
+	<kvmarm@lists.linux.dev>, <linux-arm-kernel@lists.infradead.org>,
+	<kvm@vger.kernel.org>, <linux-perf-users@vger.kernel.org>,
+	<linux-kselftest@vger.kernel.org>, <nh-open-source@amazon.com>, "Evangelos
+ Petrongonas" <epetron@amazon.de>
+Subject: [PATCH 0/6] KVM: arm64: PMU: Reuse the perf event across guest counter writes
+Date: Tue, 29 Dec 2026 11:18:35 +0000
+Message-ID: <20261229111841.1900768-1-epetron@amazon.de>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -67,79 +91,77 @@ List-Subscribe: <mailto:kvmarm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: haseebashraf091@gmail.com, kvmarm@lists.linux.dev
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWA003.ant.amazon.com (10.13.139.47) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-Please don't trim the Cc list.
+A Linux guest with a sampling perf event writes the counter in every PMU
+interrupt, and with a frequency-mode event it writes the counter and its
+unchanged event type on every tick. We release the perf event behind the
+counter and create a new one on each of these writes, which takes the
+PMU's events_lock twice. With 180 vCPUs doing this at the same moment on
+a 192-core machine in VHE mode, the PMU accesses of a tick take 110us to
+330us instead of 10us.
 
-On Tue, 29 Dec 2026 07:22:11 +0000,
-Haseeb Ashraf <haseebashraf091@gmail.com> wrote:
-> 
-> On Mon, 28 Dec 2026 16:15:38 +0000, Marc Zyngier <maz@kernel.org> wrote:
-> >
-> > AmpereOne always have ECV, doesn't it? So why do we need to care about
-> > non-ECV boxes for the purpose of this workaround?
-> 
-> Okay, this is not required. I will drop the non-ECV handling.
->
-> > More importantly, we already have full timer emulation for the purpose
-> > of both QC's braindead virtual counter, and the lack of CNTPOFF on
-> > most machines. Why can't these workarounds be forced on A1? Why do we
-> > need something new?
-> 
-> Do you mean to re-use the existing broken CNTVOFF and the !CNTPOFF
-> paths? The series mostly does the same, but as a separate code path
-> instead of hooking into those. It differs in three ways: it traps with a
-> zero offset too, as the guest's CVAL must be kept in the vcpu whatever
-> the offset; it does not need the virtual counter trapped, as CNTVOFF_EL2
-> works on this CPU; and it limits the distance of the hardware CVAL to
-> the counter, which the existing paths do not do, but this erratum needs.
+Patch 4 keeps the event and only sets its period, as x86 and riscv do.
+The rest follows from that. A counter write used to move the event to
+the current vCPU thread, so patch 1 does that when the thread changes.
+Patch 2, in drivers/perf, fixes a loss of counts when perf throttles an
+event that KVM starts again, which a kept event runs into more easily.
+Patch 3 moves code, and patches 5 and 6 extend the vpmu_counter_access
+selftest.
 
-Trapping on zero offset is easy, you just have to gate it behind
-something erratum specific. Not trapping the counter is an
-optimisation, and we're way past optimising for this machine.
+Tested with kvm-unit-tests arm/pmu and the vpmu_counter_access selftest,
+under QEMU and on a 192-core Neoverse V2 machine, in VHE, nVHE and
+protected mode. The results are below the --- of patches 1, 2, 4 and 6.
 
-So the *only* thing that needs doing is this "distance" thing, which I
-haven't wrapped my head around yet as it is buried amongst the rest of
-the gunk.
+This is based on mainline tree, as the selftest code
+that patches 5 and 6 build on is not in a tagged release yet. It applies
+on top of "KVM: arm64: Pile of fixes for the vPMU" [1], and patch 1 uses
+kvm_pmu_invalidate_event_mask() from it. The sample period fixes in [2]
+do not conflict: a counter is still its register plus the count of its
+event. The partitioned PMU [3] avoids these events for VMs that opt in,
+and other VMs stay on this path.
 
-The other requirement is that all the workarounds are handled in the
-L0 hypervisor, so that a guest hypervisor doesn't have to do anything
-and can rely on the architected behaviour.
+The series, with [1] applied below it, is also at:
 
->
-> For the next version I will fold it into the existing paths, with one
-> predicate used where has_broken_cntvoff() and has_cntpoff() are tested
-> today, so that the new logic is limited to that condition and the clamp,
-> which goes into timer_apply_offset().
-> 
-> If you meant pure hrtimer emulation instead, please say so.
+https://git.infradead.org/users/vpetrog/linux.git/shortlog/refs/heads/kvm-arm64-pmu-reuse-v1
 
-No, that'd be a whole lot of new code for no good reason.
+[1] https://lore.kernel.org/all/20261218084411.1798759-1-oupton@kernel.org/
+[2] https://lore.kernel.org/all/20261211-pmu-overflow-period-v1-0-2e2438774a54@gmail.com/
+[3] https://lore.kernel.org/all/20261211182238.2460233-1-coltonlewis@google.com/
 
-> 
-> The pKVM patch is still needed. A protected guest always has a zero
-> offset, so the CNTVOFF workaround never applies to it and its virtual
-> timer registers are never trapped. It is affected by this erratum like
-> any other guest, and the scheme needs the registers trapped and the
-> guest's CVAL kept in the vcpu. For a protected guest that state belongs
-> to EL2 and the host cannot touch it, so the host-side handlers cannot be
-> reused. The patch handles the trapped registers in EL2 instead, and is
-> otherwise self-contained.
 
-Of course it can be reused. None of the timer stuff is part of the
-protected register set, and can be fully emulated. Otherwise, how do
-you think WFI would be emulated?
+Evangelos Petrongonas (6):
+  KVM: arm64: PMU: Invalidate perf events when the vCPU thread changes
+  perf: arm_pmu: Do not reprogram a running counter
+  KVM: arm64: PMU: Factor out perf event attribute setup
+  KVM: arm64: PMU: Reuse the perf event on counter and event type writes
+  KVM: arm64: selftests: Test PMU counters across a vCPU thread change
+  KVM: arm64: selftests: Test PMU counter restarts in
+    vpmu_counter_access
 
-So no, no new code for this either.
+ arch/arm64/kvm/arm.c                          |   4 +
+ arch/arm64/kvm/pmu-emul.c                     | 142 +++++++++++++-----
+ drivers/perf/arm_pmu.c                        |   4 +
+ .../selftests/kvm/arm64/vpmu_counter_access.c | 135 ++++++++++++++++-
+ 4 files changed, 243 insertions(+), 42 deletions(-)
 
-Thanks,
 
-	M.
-
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+prerequisite-patch-id: adef96d7e2411f190c4905363f92da7afc0f8cfc
+prerequisite-patch-id: 95606040b12619581d43a8c2b912ad08d8f2e285
+prerequisite-patch-id: 97c031b813b62f81cab03f533666adb9d080b4bf
+prerequisite-patch-id: 173577dfcd1b5fda60286fbd6b871889612705c4
+prerequisite-patch-id: a692ee28f039cc6d643347ff2c46e0980c8285ba
+prerequisite-patch-id: 7c951a9dcb805a4d45f74149bb2eeb53d0852ac0
+prerequisite-patch-id: a24973c7b17e28f0b4cd878a6a249e7388e1e33b
+prerequisite-patch-id: 6dc656bb390f523b3799ed9351084a3007ae8e11
+prerequisite-patch-id: 0d8daabf5dd76ae6d3a47190798b7b3a3dfef19b
+prerequisite-patch-id: c1025e9990861e59d5a0a3ba7f7d5756e4293b67
+prerequisite-patch-id: b13faf473da046ce1c9587cce812f846ba20e242
 -- 
-Jazz isn't dead. It just smells funny.
+2.53.0
+
