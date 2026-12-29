@@ -1,71 +1,71 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.246.77.92
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798543367;
-	b=LUx+kvenVTxzUqwgmit8YHHodY8kEc0Ow/KmBZtgHPp3J/wvT5T+rEFw+SCQNG1QdaNt
-	 Wb90fs1iCYn2tiR0bwX8xTaRS66hYnyWz2wwfInbbwLGIJfdzjSrtBuaz3r615Czp6n/4
-	 j0+Tr1k5vjRTtIs9BPRALc84tb317yubLEfIckYMIcJfIYAIlJ1ipnAB3fExAAowlyC4s
-	 3l1RUeUVJO+T0IBfh5k2nCxBgSoaLDSg6tMLw5DuTj97QmIj3XmBRkF8IO0jpye1e3+CF
-	 ExrtVp2Ch88eT/h+TejXPj0w8EQotALn4UZCIopvKX22aMf9lSh9rMNP4xlHV+TpmkQ==
+	t=1798543396;
+	b=qtBNVT0l7r93Vn2bvQMAsTkSUq7iq2s39ddlj2zjpBsM/7RvYOR6bRPPHjcLOLuJsoUI
+	 Kd5Va41UazNkeyFiisAFfLQExVmNJRaj1dslmRecGDNPpG3xYiqBmmHcPdtotGkSTvnyE
+	 +dm2L+iskWmP+XeTAoTrc2zaXqjcZh0IO1TH0wtsbeAea7tIR6+/zPJ7boFI/eD99N0bl
+	 bM6RGXaURteGFoygZN7TtXC2uygHOIknRU5fS3V+KjLKRbYYhdzMOj4QjUWEDaGwsJAqt
+	 i4SEqhIHKzcfebSw1Kp2niywV8P99ouS7KATJmW/GpLk/sCxx17nMye9WuI8p36t2jA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798543367;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798543396;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
 	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=xAB05rmspJlZBTwIVnhsNR+1kvMVXLuGgEPQg3hxPfY=;
-	b=h0c1b6ST7uqbcI3T8+MnSrAg/wrYXO0mH1Oemvm9jKOIKkol8E8YDERke1p/bDBqa0qp
-	 wNKgHFs3cp47EIywUzBG1Fd/BKrNzQ9jPQs0fU4PvEWO3PY5T2kC+BgXuaR/gb/VZAHcs
-	 g1WxDmJZB/+ZtquLiPcQNjp8eTflMdrOhqi/AiTH5JbdFCQDdcN/PPw4G29Eyh+aipQL4
-	 hTUxN9jDBt4WDnwD39fBtVxQ601SGnt7tVCQ2ahK0Ao4q+WUYggmkmb6c7f5U7n3c4zdT
-	 f32eyQWG5kTYitI1xqZBuyjBf9G8Is9D2RdNiihMPCfGmu8S6eOrhC2E4BnDy5w33PQ==
+	bh=umJ38f82QkTkz5XUWjXHMGws67EjIbbv9+6AZO6VBmE=;
+	b=gvyLlTDPVCI6cb7kG9HTRzq+cMs9mrKYAbnnLGjY5u9OLMTL6lWWK1JtEp4QM398JkV9
+	 v0QsKD02p0TnhlLZKm1+3y3sUDI9c6yViZo3I7jT6fk/y/xV83Scn2zEX9yAlYUjlz96M
+	 EVxnHoOLZB29nj8iRd4esYr1T9F6KaI4iZ1eVMA9EjZlf7tv5BTpa6jX1j1MPMpMZ3lq4
+	 0yaJj3GJWa8siNU16NqUVBNCjoQFg4DYD5CNtgN/UAmYqXyLV20EzeUNrvvkV+W4dFD0S
+	 T39Ur1EUeTh0G2r6eKqwUQXCSv+scAbZNL52mbRla5pol+TrVTs3uDcgx+eT2D34UpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amazon.de;
 	spf=pass smtp.mailfrom=amazon.de;
-	dkim=pass header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=hnjPZbkA;
+	dkim=pass header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=nrqmTkhV;
 	arc=none smtp.remote-ip=44.246.77.92
 Received: from pdx-out-004.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-004.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.246.77.92])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 340A7606A31F
-	for <kvmarm@lists.linux.dev>; Tue, 29 Dec 2026 11:22:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 340A7606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8756F606A330
+	for <kvmarm@lists.linux.dev>; Tue, 29 Dec 2026 11:23:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8756F606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=hnjPZbkA
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=nrqmTkhV
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=amazon.de; i=@amazon.de; q=dns/txt; s=amazoncorp2;
-  t=1798543366; x=1830079366;
+  t=1798543396; x=1830079396;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=xAB05rmspJlZBTwIVnhsNR+1kvMVXLuGgEPQg3hxPfY=;
-  b=hnjPZbkAW1oq58R3JrgU7Ty101qnMXXG+Y6ROx1rUP4KfTvFv3zj7dRR
-   L8PraqspV43dzY+HgNqcwjZx4eLhD9o2MpGgkCqA29Yx0QHDkIRdfOvLe
-   90MJ2miNcu6U6qg/6hvd+Wkg7RnSo/tfZxE8vk/y+un9tPF8lKFsYlaOn
-   FPNLcZ/RlrnRqsxnn1cm+jS4ETM5+WAEL2eMMV6uDPCeIvCAil9Wsrh60
-   ma5MzgKIqO1ATfNvXqgm0+LzJot58vvbkmgB5WEMGcj/fXnw0QfNmupyI
-   zV9DPifKtaUb+5S10GOhmg3IzjHxNY6G4zI/6dT3w9bl7V4+ODXTW/SAf
+  bh=umJ38f82QkTkz5XUWjXHMGws67EjIbbv9+6AZO6VBmE=;
+  b=nrqmTkhV1Pj4/qK/hd353S+nXdogeenMYBZStzl4pbu3qZk46e2D/mk7
+   0WlbQKwo2YAPlGTLCNKRvIngcOPQChSLpIdoLkbG8cZJiIg80DBHtsM0M
+   hsx5NthdIF0u5PAGQFWJHmo+gPLsh/mRl4pkcHwmxhL+t/Aw1ayQPa2PA
+   RXYjxw7pD8DQ7Ct9uK5pfd9PbSD1+gttaGnkDotdZKIAnTeyS3TDlbRXA
+   GdrIrdrVYV6c1QkWZoWtU1DX0iMHLX/yg6admyZ8nL6RQJ3GsOjg1F38A
+   z4m69wl952Bdj71lci9n7efNg2LAh4SQb+JOVSCqX/Fn+UANKmrMDvs1M
    w==;
-X-CSE-ConnectionGUID: zDpaFqfKTricA06xzSRJXw==
-X-CSE-MsgGUID: hwkrfkI3RryWNfny+Z2Pfg==
+X-CSE-ConnectionGUID: EaXgPStRRli3MRloZIlfMg==
+X-CSE-MsgGUID: HX8uSxOlQq2OQ7sy24XeXg==
 X-IronPort-AV: E=Sophos;i="6.29,133,1794873600"; 
-   d="scan'208";a="38297988"
-Received: from ip-10-5-0-115.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.0.115])
-  by internal-pdx-out-004.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 11:22:43 +0000
-Received: from EX19MTAUWB001.ant.amazon.com [205.251.233.104:14436]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.54.169:2525] with esmtp (Farcaster)
- id 3f21aa5a-d472-4bc5-83a5-a00f94f8aa54; Tue, 29 Dec 2026 11:22:43 +0000 (UTC)
-X-Farcaster-Flow-ID: 3f21aa5a-d472-4bc5-83a5-a00f94f8aa54
+   d="scan'208";a="38298045"
+Received: from ip-10-5-9-48.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.9.48])
+  by internal-pdx-out-004.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 11:23:15 +0000
+Received: from EX19MTAUWA001.ant.amazon.com [205.251.233.182:12661]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.34.141:2525] with esmtp (Farcaster)
+ id c9f2f92f-d4fc-4004-8696-aca1f142b1b4; Tue, 29 Dec 2026 11:23:15 +0000 (UTC)
+X-Farcaster-Flow-ID: c9f2f92f-d4fc-4004-8696-aca1f142b1b4
 Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWB001.ant.amazon.com (10.250.64.248) with Microsoft SMTP Server
+ EX19MTAUWA001.ant.amazon.com (10.250.64.204) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58;
- Tue, 29 Dec 2026 11:22:43 +0000
+ Tue, 29 Dec 2026 11:23:15 +0000
 Received: from dev-dsk-epetron-n-1c-c320696c.eu-west-1.amazon.com
  (172.19.87.150) by EX19D001UWA001.ant.amazon.com (10.13.138.214) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58; Tue, 29 Dec 2026
- 11:22:39 +0000
+ 11:23:11 +0000
 From: Evangelos Petrongonas <epetron@amazon.de>
 To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>
 CC: Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>,
@@ -79,9 +79,9 @@ CC: Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>,
 	<kvm@vger.kernel.org>, <linux-perf-users@vger.kernel.org>,
 	<linux-kselftest@vger.kernel.org>, <nh-open-source@amazon.com>, "Evangelos
  Petrongonas" <epetron@amazon.de>
-Subject: [PATCH 5/6] KVM: arm64: selftests: Test PMU counters across a vCPU thread change
-Date: Tue, 29 Dec 2026 11:18:40 +0000
-Message-ID: <20261229111841.1900768-6-epetron@amazon.de>
+Subject: [PATCH 6/6] KVM: arm64: selftests: Test PMU counter restarts in vpmu_counter_access
+Date: Tue, 29 Dec 2026 11:18:41 +0000
+Message-ID: <20261229111841.1900768-7-epetron@amazon.de>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20261229111841.1900768-1-epetron@amazon.de>
 References: <20261229111841.1900768-1-epetron@amazon.de>
@@ -96,126 +96,102 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWA002.ant.amazon.com (10.13.139.96) To
+X-ClientProxiedBy: EX19D031UWC004.ant.amazon.com (10.13.139.246) To
  EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-Run the vCPU from a second thread and check that the guest's cycle
-counter keeps its value and goes on counting.
+Linux restarts a counter by writing its value and then its event type.
+Do that with the cycle counter in the overflow test, and check that the
+written value reads back and that the interrupt arrives once the new
+value has overflowed. Check that a write to a running counter moves its
+overflow too, that writing the same type leaves a running counter alone,
+and that a filter which excludes the guest's exception level stops it.
 
 Signed-off-by: Evangelos Petrongonas <epetron@amazon.de>
 ---
+The restart cases pass with and without the series, under QEMU (TCG with
+EL2) and on a 192-core Neoverse V2 machine, in VHE, nVHE and protected
+mode.
+
 An LLM coding assistant was used for the investigation and to draft this
 patch, its tests and its changelog under my guidance. I have signed off
 the output.
 
- .../selftests/kvm/arm64/vpmu_counter_access.c | 80 ++++++++++++++++++-
- 1 file changed, 79 insertions(+), 1 deletion(-)
+ .../selftests/kvm/arm64/vpmu_counter_access.c | 55 +++++++++++++++++++
+ 1 file changed, 55 insertions(+)
 
 diff --git a/tools/testing/selftests/kvm/arm64/vpmu_counter_access.c b/tools/testing/selftests/kvm/arm64/vpmu_counter_access.c
-index 2bae8591f67a..e898cf4f5c36 100644
+index e898cf4f5c36..3b46dc45600f 100644
 --- a/tools/testing/selftests/kvm/arm64/vpmu_counter_access.c
 +++ b/tools/testing/selftests/kvm/arm64/vpmu_counter_access.c
-@@ -10,7 +10,8 @@
-  * other counters.
-  * It also checks if the userspace accesses to the PMU regsisters honor the
-  * PMCR.N value that's set for the guest.
-- * Finally, it checks the overflow status and interrupt on a counter overflow.
-+ * Finally, it checks the overflow status and interrupt on a counter overflow,
-+ * and that the cycle counter keeps counting when another thread runs the vCPU.
-  * This test runs only when KVM_CAP_ARM_PMU_V3 is supported on the host.
-  */
- #include <arch_timer.h>
-@@ -806,6 +807,82 @@ static void run_overflow_test(void)
- 	destroy_vpmu_vm();
+@@ -685,6 +685,59 @@ static void test_cycle_counter_overflow(enum overflow_wait wait)
+ 	overflow_stop(CYCLE_COUNTER);
  }
  
-+#define NR_ROUNDS		3
-+
-+static void guest_count_cycles_code(void)
-+{
-+	int i;
-+
-+	/* The bits for implemented counters are reset to UNKNOWN. */
-+	write_sysreg(~0ul, pmcntenclr_el0);
-+	write_sysreg(~0ul, pmintenclr_el1);
-+
-+	/* On a host with NV, the guest runs at EL2, where a counter doesn't count by default. */
-+	write_sysreg(ARMV8_PMU_INCLUDE_EL2, pmccfiltr_el0);
-+	write_sysreg(CYCLE_COUNTER, pmcntenset_el0);
-+	write_sysreg(ARMV8_PMU_PMCR_E | ARMV8_PMU_PMCR_LC | ARMV8_PMU_PMCR_C, pmcr_el0);
-+	isb();
-+
-+	for (;;) {
-+		for (i = 0; i < 100000; i++)
-+			cpu_relax();
-+		GUEST_SYNC(read_sysreg(pmccntr_el0));
-+	}
-+}
-+
-+static void *run_counting_rounds(void *arg)
-+{
-+	u64 *cycles = arg;
-+	struct ucall uc;
-+	int i;
-+
-+	for (i = 0; i < NR_ROUNDS; i++) {
-+		vcpu_run(vpmu_vm.vcpu);
-+		switch (get_ucall(vpmu_vm.vcpu, &uc)) {
-+		case UCALL_ABORT:
-+			REPORT_GUEST_ASSERT(uc);
-+			break;
-+		case UCALL_SYNC:
-+			cycles[i] = uc.args[1];
-+			break;
-+		default:
-+			TEST_FAIL("Unknown ucall %lu", uc.cmd);
-+			break;
-+		}
-+	}
-+
-+	return NULL;
-+}
-+
 +/*
-+ * Run the vCPU from this thread and then from another one, and check that the
-+ * cycle counter keeps its value and goes on counting.
++ * Restart the cycle counter the way Linux does, by writing its value and then
++ * its event type, and check that it counts and overflows from the new value.
 + */
-+static void run_thread_change_test(void)
++static void test_cycle_counter_restart(enum overflow_wait wait)
 +{
-+	u64 first[NR_ROUNDS], second[NR_ROUNDS];
-+	pthread_t thread;
++	const u64 start = -CYCLES_TO_OVERFLOW;
++	u64 type = read_sysreg(pmccfiltr_el0);
++	u64 val;
 +	int i;
 +
-+	create_vpmu_vm(guest_count_cycles_code);
-+	vcpu_device_attr_set(vpmu_vm.vcpu, KVM_ARM_VCPU_PMU_V3_CTRL,
-+			     KVM_ARM_VCPU_PMU_V3_INIT, NULL);
++	for (i = 0; i < NR_OVERFLOWS; i++) {
++		overflow_stop(CYCLE_COUNTER);
++		write_sysreg(start, pmccntr_el0);
++		write_sysreg(type, pmccfiltr_el0);
++		isb();
++		GUEST_ASSERT_EQ(read_sysreg(pmccntr_el0), start);
 +
-+	run_counting_rounds(first);
-+	kvm_pthread_create(&thread, NULL, run_counting_rounds, second);
-+	kvm_pthread_join(thread, NULL);
-+
-+	TEST_ASSERT(second[0] >= first[NR_ROUNDS - 1],
-+		    "The cycle counter lost its value when the vCPU changed thread");
-+	for (i = 1; i < NR_ROUNDS; i++) {
-+		TEST_ASSERT(first[i] > first[i - 1], "The cycle counter doesn't count");
-+		TEST_ASSERT(second[i] > second[i - 1],
-+			    "The cycle counter stopped when the vCPU changed thread");
++		overflow_start(CYCLE_COUNTER, CYCLE_COUNTER);
++		wait_for_overflow(wait, CYCLE_COUNTER);
++		/* The counter has wrapped by the time of its interrupt. */
++		GUEST_ASSERT(read_sysreg(pmccntr_el0) < start);
 +	}
 +
-+	destroy_vpmu_vm();
++	/* Writing the same type leaves a running counter alone. */
++	val = read_sysreg(pmccntr_el0);
++	write_sysreg(type, pmccfiltr_el0);
++	isb();
++	GUEST_ASSERT(read_sysreg(pmccntr_el0) > val);
++	GUEST_ASSERT(read_sysreg(pmccntr_el0) < start);
++
++	/* A write to a running counter moves its overflow as well. */
++	WRITE_ONCE(irq_count, 0);
++	WRITE_ONCE(irq_ovs, 0);
++	write_sysreg(start, pmccntr_el0);
++	isb();
++	wait_for_overflow(wait, CYCLE_COUNTER);
++	GUEST_ASSERT(read_sysreg(pmccntr_el0) < start);
++
++	/* The counter stops when its filter excludes the guest's exception level. */
++	write_sysreg(ARMV8_PMU_EXCLUDE_EL1, pmccfiltr_el0);
++	isb();
++	val = read_sysreg(pmccntr_el0);
++	for (i = 0; i < 10000; i++)
++		cpu_relax();
++	GUEST_ASSERT_EQ(read_sysreg(pmccntr_el0), val);
++	write_sysreg(type, pmccfiltr_el0);
++	isb();
++	GUEST_ASSERT(read_sysreg(pmccntr_el0) > val);
++
++	overflow_stop(CYCLE_COUNTER);
 +}
 +
- /*
-  * Return the default number of implemented PMU event counters excluding
-  * the cycle counter (i.e. PMCR_EL0.N value) for the guest.
-@@ -853,6 +930,7 @@ int main(void)
- 		run_error_test(i);
+ static void test_overflow_irq_disabled(void)
+ {
+ 	u64 deadline, ovs;
+@@ -758,6 +811,8 @@ static void guest_overflow_code(void)
  
- 	run_overflow_test();
-+	run_thread_change_test();
+ 	test_cycle_counter_overflow(WAIT_QUIET);
+ 	test_cycle_counter_overflow(WAIT_TRAPPING);
++	test_cycle_counter_restart(WAIT_QUIET);
++	test_cycle_counter_restart(WAIT_TRAPPING);
+ 	test_overflow_irq_disabled();
  
- 	return 0;
- }
+ 	if (get_pmcr_n(read_sysreg(pmcr_el0)) >= 2 &&
 -- 
 2.53.0
 
