@@ -1,75 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798548891;
-	b=fsHpyTUD8iUVuILmZpoutD0izlWqYUyk0GLhhVTM7EKi8jLC2qdg5LlCA3iqQRXtVPFE
-	 l3eMbpE+byfkVv+0Z5EIeCgb14VktT1vI2KxGjvXtxa+G1hw+hgmZrLHXtXhL/qlg2I/U
-	 k2OJxQzUmmXVaEVllOe2DZpoyv/PtvTYFTG1XjLUl88x0xrnqfglTcRVbDvTrMDMehSxf
-	 cM1bpPSjtFEFAawzxDj7ZdukLyJYg2pq+M+aQnaQAnR1XhZEQxugvuDfRLXa6NKIIsPwc
-	 8VNeOPkqS2e8mCM+0Wts7LKyghHzmz5XxkQNbHI+tHlznek6joHme2fh07Ubw1U4sVQ==
+	t=1798549671;
+	b=sbm3x4pGOzqwg6TqT8p08O3GOrikV2Wf3MYtgYGWu/yh/ODY6zoj5duBtKziAODLixuf
+	 3FXyCDv/+DL97CUXUTkD5H9y2vVWn3R9AdImELvZfDz+uc5o2AFxHhY9WACMEKT6X7I6Z
+	 B1E/9SZsZi2v2esUPucrCHFZX3VogxmoUaiBZlc4lmYldTPZjVpWHr25gnuCdyevYsSCZ
+	 DOGeSSt8MOuZyQHC9NvSPV3fgfGIGSB6KgTbJHgOd3bJCl/VuAvWcC1G2g23KaLL8rwoJ
+	 h8WzvC1o0W26pX7CHHGnQwcgyh3nxBzUVtukOwxzCcQ4pDsaT+oRByCZLgj/DXdhbcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798548891;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=QeD4O+fRxAOQdZVzuxcHNAS8Iyxhec+9+0AUH5F2JQI=;
-	b=Tp/mICXWBRBV/c3GQHLzB56k7gNTyCmGphELkcovzVvrbuyjKtED+WhW4WliRBfxThgU
-	 TCZRdkmoWC+hQa8/IsljbkFp8EiT9U23vqlQiGnLgQx0mKg9kDaTkWT4vxcsX8nUhJFXK
-	 AdH3kqqWRWY9cS6pMoTZrNjr/KWNU/2b+zyzsyCwD5RXa+8RNhtd6k5BOuuOpvJddLIc0
-	 xIYcilr3SmreKgcgrFiCoqy8DVT2raxolSGi8R8kLxOOTNYNoY+r6JueKGaqnaok++U/O
-	 vHyiyUhrXOwf4vBivB2CqYaA3YqMK+zzEcIQqUyiSCtPrKkr0xDwZ4ClFru3yFDlFcA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798549671;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=BJNLYuIZJGGMWxXFvvb/5eETPOpycz2JfcWagO6L8pk=;
+	b=zlGfSyXtktJYSpC68zmNNpGSWKXI5zAf9RkwKdaW1DrBXKcgLvL9B4t6j2gJLzGV4jph
+	 5kboUxqH3Kn4vHuMo2E+0mpDGFhxDKzmFgEsN4uWosHwYaHbv/xEywA1J+3kLHWT/cYfD
+	 pM0au5VglQh0ptQHFvx+1WdWIn3zUulv9I7eOUt6e1hdRvTOYV6wj+yjsWxQROdJMCfYr
+	 awPoi+wBpd0QhieORhmLEIBHfbRfbw8TDyisWPbbrZv8+ojBaKlgiXlCO7YJcWGbS8ubw
+	 geK5O4oKcFl15u6NyixvXMLVeaNym9wyo3/I9KOrBlc96obtMA7GYYen+2V8vIl18sw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--smostafa.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HYf0M2BM;
-	arc=none smtp.remote-ip=209.85.221.70
-Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com [209.85.221.70])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jcBVNJF6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31BBE606A695
-	for <kvmarm@lists.linux.dev>; Tue, 29 Dec 2026 12:54:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31BBE606A695
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--smostafa.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B38B606A31F
+	for <kvmarm@lists.linux.dev>; Tue, 29 Dec 2026 13:07:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HYf0M2BM
-Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-4f16c88a4c1so1030886f8f.2
-        for <kvmarm@lists.linux.dev>; Tue, 29 Dec 2026 04:54:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798548890; x=1799153690; darn=lists.linux.dev;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=QeD4O+fRxAOQdZVzuxcHNAS8Iyxhec+9+0AUH5F2JQI=;
-        b=HYf0M2BMH8vLeVjSt6yMbzeVLwJXYCpgRkg4f+ll3c1Zo+6F3Ad9n3UuXWxp/Eh3zu
-         PVropom0N8ybQcJ+wBWdN1w5XN58rc5QzcJ80YgbfWBJS03Lx+jNA23nY8ySDIV1y/qN
-         lzd9y64Jw5hSZh5Py/N/JDAtlPBtzzJxtgkNR08IoJMfl0P1awy2Oy006SyYI0srrRQA
-         g+UDTI1LytdPoLJuIXz+zoHPFGdZ8VRfBKKrOm3a2tJMD/RS+SdBN0xiFpH4z5n16FNs
-         3+zAiOxERHgXQL/u44z2l+bsL4MhwGe/7pZP6BHqto+3WTksd05LkOTmM7Xq0P3AHwuw
-         Ndkg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798548890; x=1799153690;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=QeD4O+fRxAOQdZVzuxcHNAS8Iyxhec+9+0AUH5F2JQI=;
-        b=TNBSaDlCOaE5tbzIz/SIAdf+CT0Dwar0GbODDDgkUmYE2UmdGtm70ievm+gm+d5Pn6
-         JuhO6AGFjZXuQvF5r3dQYAanlytbgVNkFJynlO2Zn0kpuvF14D71oYMhUGeRvBMTz2GH
-         tp39W3KbDwzDY8jhFMrtv8miOTL001/sqZ/bzSHmuRRT1V43Wzn4wCCSbmSe6qb4dYnr
-         jQBJWP3hB8tv6db3xwuVU18wdVshDNvrjxysoLFRcOiEtq6DfVjYUrQrRKHWCp4/JkLB
-         ejEV1ors3MalMZi3e/77/f5BghLwsvkGST6pJjVkSh9z5kcgMgmKLGqMqjWv+lEs4UOX
-         BPYQ==
-X-Forwarded-Encrypted: i=1; AL+hErEgYyl9pLM3rP+O+MvHZdSgS1pMfl1l2bYB5SCwF1C4BBWbyQdaALRX5JhVumCxT23niCrqDVc=@lists.linux.dev
-X-Gm-Message-State: AB4q+uHiAGgbNUTJZ2zahJs9mYpK0Cxisca6Jt/I66FGrzinAzvYlobS
-	RWDpqZisn29Bg1jzIWfIYh8h4ET9doxpiR5dMa8ZMHHb7q1byKZZVg8WR6SEEx8BJUAHSpb4udL
-	lZrhDqvLjmOZrCw==
-X-Received: from wrpt10.prod.google.com ([2002:adf:f60a:0:b0:4ea:aa1a:37ee])
- (user=smostafa job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6000:25ca:b0:4f1:5493:5cc5 with SMTP id ffacd0b85a97d-4f15493601emr21007543f8f.46.1798548889475;
- Tue, 29 Dec 2026 04:54:49 -0800 (PST)
-Date: Tue, 29 Dec 2026 12:54:17 +0000
-In-Reply-To: <20261229125417.3639792-1-smostafa@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jcBVNJF6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5270B1F000DA;
+	Tue, 29 Dec 2026 13:07:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798549671;
+	bh=BJNLYuIZJGGMWxXFvvb/5eETPOpycz2JfcWagO6L8pk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=jcBVNJF68m3r6JtLegY34i56wvrF95JuLX1r39LDPYlERS6CQvrnI/0KY8JULuL0j
+	 EA2bQUJGa6cM7vUwxOurHJDuCPDjcMxU8uQfH2diIgDajdOple7epd08meyS7XUFax
+	 T1HZYx4KHI8+nBpwrQld0nfPHWK6vMB/YBxIvBz8pKAJ60z19fxF50ChxHANAzzduB
+	 Dnhf35aykA6ER9pGQ3ro8JGOwp3LS067+A7582O0hW6BsbnkVGF4kQPP3K/pzccTa1
+	 q3V9esNi9A6kXTTKwmaQosqp+2dAfWZOJajDhS7aVbvORrfa26jzFlP6/jiSUuLD7e
+	 iD8veUhCvpVZw==
+Message-ID: <sashiko-outbox-291569@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/2] KVM: arm64: vgic-v3: Notify irqfds on EOI even if
+ not seen active
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Mostafa Saleh" <smostafa@google.com>, kvmarm@lists.linux.dev
+Cc: "Oliver Upton" <oupton@kernel.org>, "Marc Zyngier" <maz@kernel.org>
+In-Reply-To: <20261229125417.3639792-2-smostafa@google.com>
+References: <20261229125417.3639792-1-smostafa@google.com>
+ <20261229125417.3639792-2-smostafa@google.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -78,164 +60,89 @@ List-Subscribe: <mailto:kvmarm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-References: <20261229125417.3639792-1-smostafa@google.com>
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261229125417.3639792-3-smostafa@google.com>
-Subject: [PATCH 2/2] KVM: arm64: selftests: Test irqfd resampling in vgic_irq
-From: Mostafa Saleh <smostafa@google.com>
-To: linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, 
-	linux-kselftest@vger.kernel.org
-Cc: maz@kernel.org, oupton@kernel.org, fuad.tabba@linux.dev, 
-	joey.gouly@arm.com, seiden@linux.ibm.com, yuzenghui@huawei.com, 
-	catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, 
-	suzuki.poulose@arm.com, seanjc@google.com, pbonzini@redhat.com, 
-	shuah@kernel.org, Mostafa Saleh <smostafa@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Date: Tue, 29 Dec 2026 13:07:50 +0000
 
-Add a test that injects a level-triggered SPI through an irqfd with a
-resamplefd, acks and EOIs it without forcing an exit in between, and
-checks for exactly one resample notification. It fails without the
-previous patch.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] KVM: arm64: vgic_v3_deactivate() lock-drop race duplicates
+  EOI notifications
+--
 
-The existing level-sensitive tests cannot catch this: they lower the
-line with a ucall before the EOI, so KVM sees the SPI active, and their
-irqfds have no resamplefd.
+commit 9771e2a62c57d4b0e0ba4ae623fd9a0898766f93
+Author: Mostafa Saleh <smostafa@google.com>
 
-Only run the test without split EOI, as a DIR write can trap while the
-SPI is active. Also drop the claim that wait_for_and_activate_irq() is
-only used by test_inject_preemption().
+KVM: arm64: vgic-v3: Notify irqfds on EOI even if not seen active
 
-Signed-off-by: Mostafa Saleh <smostafa@google.com>
----
- tools/testing/selftests/kvm/arm64/vgic_irq.c | 65 +++++++++++++++++++-
- 1 file changed, 63 insertions(+), 2 deletions(-)
+This commit adds a from_lr parameter to vgic_v3_fold_lr() and treats an
+interrupt as deactivated when an actual LR signals an EOI maintenance
+interrupt, even if irq->active was not previously observed as set.
 
-diff --git a/tools/testing/selftests/kvm/arm64/vgic_irq.c b/tools/testing/selftests/kvm/arm64/vgic_irq.c
-index 3cb85932ee85..cc3169defba4 100644
---- a/tools/testing/selftests/kvm/arm64/vgic_irq.c
-+++ b/tools/testing/selftests/kvm/arm64/vgic_irq.c
-@@ -29,6 +29,7 @@ struct test_args {
- 	bool level_sensitive; /* 1 is level, 0 is edge */
- 	int kvm_max_routes; /* output of KVM_CAP_IRQ_ROUTING */
- 	bool kvm_supports_irqfd; /* output of KVM_CAP_IRQFD */
-+	bool kvm_supports_irqfd_resample; /* output of KVM_CAP_IRQFD_RESAMPLE */
- 	u32 shared_data;
- };
- 
-@@ -58,6 +59,7 @@ typedef enum {
- 	KVM_SET_IRQ_LINE_HIGH,
- 	KVM_SET_LEVEL_INFO_HIGH,
- 	KVM_INJECT_IRQFD,
-+	KVM_INJECT_IRQFD_RESAMPLE,
- 	KVM_WRITE_ISPENDR,
- 	KVM_WRITE_ISACTIVER,
- } kvm_inject_cmd;
-@@ -339,8 +341,7 @@ static void guest_restore_active(struct test_args *args,
- /*
-  * Polls the IAR until it's not a spurious interrupt.
-  *
-- * This function should only be used in test_inject_preemption (with IRQs
-- * masked).
-+ * This function should only be used with IRQs masked.
-  */
- static u32 wait_for_and_activate_irq(void)
- {
-@@ -488,6 +489,22 @@ static void test_restore_active(struct test_args *args, struct kvm_inject_desc *
- 		guest_restore_active(args, MIN_SPI, 31, f->cmd);
- }
- 
-+static void guest_irqfd_resample(void)
-+{
-+	u32 intid;
-+
-+	local_irq_disable();
-+	KVM_INJECT(KVM_INJECT_IRQFD_RESAMPLE, MIN_SPI);
-+
-+	/* KVM must not see the SPI active, so don't exit before the EOI. */
-+	intid = wait_for_and_activate_irq();
-+	GUEST_ASSERT_EQ(intid, MIN_SPI);
-+	gic_set_eoi(intid);
-+	GUEST_SYNC(0);
-+
-+	GUEST_ASSERT_IAR_EMPTY();
-+}
-+
- static void guest_code(struct test_args *args)
- {
- 	u32 i, nr_irqs = args->nr_irqs;
-@@ -507,6 +524,11 @@ static void guest_code(struct test_args *args)
- 	reset_priorities(args);
- 	gic_set_priority_mask(CPU_PRIO_MASK);
- 
-+	/* An EOI write alone doesn't deactivate the SPI with split EOI. */
-+	if (level_sensitive && !args->eoi_split &&
-+	    args->kvm_supports_irqfd_resample)
-+		guest_irqfd_resample();
-+
- 	inject_fns  = level_sensitive ? inject_level_fns
- 				      : inject_edge_fns;
- 
-@@ -663,6 +685,41 @@ static void kvm_routing_and_irqfd_check(struct kvm_vm *vm,
- 		kvm_close(fd[f]);
- }
- 
-+static void test_irqfd_resample(struct kvm_vcpu *vcpu, u32 intid, u32 max_routes)
-+{
-+	struct kvm_vm *vm = vcpu->vm;
-+	struct kvm_irqfd irqfd = {
-+		.fd = kvm_new_eventfd(),
-+		.gsi = intid - MIN_SPI,
-+		.flags = KVM_IRQFD_FLAG_RESAMPLE,
-+	};
-+	int resamplefd, ret;
-+	eventfd_t count;
-+	struct ucall uc;
-+
-+	resamplefd = eventfd(0, EFD_NONBLOCK);
-+	TEST_ASSERT(resamplefd >= 0, __KVM_SYSCALL_ERROR("eventfd()", resamplefd));
-+	irqfd.resamplefd = resamplefd;
-+	kvm_set_gsi_routing_irqchip_check(vm, intid, 1, max_routes, false);
-+	vm_ioctl(vm, KVM_IRQFD, &irqfd);
-+
-+	ret = eventfd_write(irqfd.fd, 1);
-+	TEST_ASSERT(!ret, __KVM_SYSCALL_ERROR("eventfd_write()", ret));
-+
-+	vcpu_run(vcpu);
-+	if (get_ucall(vcpu, &uc) == UCALL_ABORT)
-+		REPORT_GUEST_ASSERT(uc);
-+	TEST_ASSERT_EQ(uc.cmd, UCALL_SYNC);
-+
-+	ret = eventfd_read(resamplefd, &count);
-+	TEST_ASSERT(!ret, "Missing resample notification for SPI %u", intid);
-+	TEST_ASSERT_EQ(count, 1);
-+
-+	kvm_deassign_irqfd(vm, irqfd.gsi, irqfd.fd);
-+	kvm_close(resamplefd);
-+	kvm_close(irqfd.fd);
-+}
-+
- /* handles the valid case: intid=0xffffffff num=1 */
- #define for_each_intid(first, num, tmp, i)					\
- 	for ((tmp) = (i) = (first);						\
-@@ -714,6 +771,9 @@ static void run_guest_cmd(struct kvm_vcpu *vcpu, int gic_fd,
- 					test_args->kvm_max_routes,
- 					expect_failure);
- 		break;
-+	case KVM_INJECT_IRQFD_RESAMPLE:
-+		test_irqfd_resample(vcpu, intid, test_args->kvm_max_routes);
-+		break;
- 	case KVM_WRITE_ISPENDR:
- 		for (i = intid; i < intid + num; i++)
- 			kvm_irq_write_ispendr_check(gic_fd, i, vcpu,
-@@ -761,6 +821,7 @@ static void test_vgic(u32 nr_irqs, bool level_sensitive, bool eoi_split)
- 		.eoi_split = eoi_split,
- 		.kvm_max_routes = kvm_check_cap(KVM_CAP_IRQ_ROUTING),
- 		.kvm_supports_irqfd = kvm_check_cap(KVM_CAP_IRQFD),
-+		.kvm_supports_irqfd_resample = kvm_check_cap(KVM_CAP_IRQFD_RESAMPLE),
- 	};
- 
- 	print_args(&args);
--- 
-2.98.0.rc2.307.g244b56dba8-goog
+> diff --git a/arch/arm64/kvm/vgic/vgic-v3.c b/arch/arm64/kvm/vgic/vgic-v3.c
+> index 65b77fb35be37..38cd21171bcbc 100644
+> --- a/arch/arm64/kvm/vgic/vgic-v3.c
+> +++ b/arch/arm64/kvm/vgic/vgic-v3.c
 
+[ ... ]
+
+> @@ -93,7 +93,13 @@ static void vgic_v3_fold_lr(struct kvm_vcpu *vcpu, u64=
+ val)
+>  		/* Always preserve the active bit for !LPIs, note deactivation */
+>  		if (irq->intid >=3D VGIC_MIN_LPI)
+>  			val &=3D ~ICH_LR_ACTIVE_BIT;
+> -		deactivated =3D irq->active && !(val & ICH_LR_ACTIVE_BIT);
+> +
+> +		/*
+> +		 * The guest can ack and deactivate an IRQ between two folds, so
+> +		 * one that was in an LR may never have been seen active.
+> +		 */
+> +		deactivated =3D (irq->active && !(val & ICH_LR_ACTIVE_BIT)) ||
+> +			      (from_lr && lr_signals_eoi_mi(val));
+>  		irq->active =3D !!(val & ICH_LR_ACTIVE_BIT);
+
+[Severity: Medium]
+Can this race with vgic_v3_deactivate() to fire kvm_notify_acked_irq() and
+decrement active_spis twice for the same level-triggered SPI?
+
+vgic_v3_deactivate() drops irq->irq_lock after checking !irq->on_lr and
+before calling vgic_v3_fold_lr(vcpu, lr, false).  During that window,
+target_vcpu can populate the SPI into a hardware LR:
+
+CPU0 (target_vcpu)                CPU1
+                                  vgic_v3_deactivate()
+                                    lock(&irq->irq_lock)
+                                    check !irq->on_lr
+                                    lr =3D vgic_v3_compute_lr() & ~ACTIVE
+                                    unlock(&irq->irq_lock)
+vgic_v3_populate_lr()
+  lock(&irq->irq_lock)
+  load LR (ACTIVE | EOI)
+  irq->on_lr =3D true
+  unlock(&irq->irq_lock)
+                                    vgic_v3_fold_lr(vcpu, lr, false)
+                                      lock(&irq->irq_lock)
+                                      deactivated =3D true; irq->active =3D=
+ false
+                                      irq->on_lr =3D false
+                                      unlock(&irq->irq_lock)
+                                      kvm_notify_acked_irq()
+                                      atomic_dec_if_positive(&active_spis)
+guest deactivates LR
+vgic_v3_fold_lr(vcpu, val, true)
+  deactivated =3D true              <-- from_lr && lr_signals_eoi_mi(val)
+  kvm_notify_acked_irq()          <-- duplicate notification
+  atomic_dec_if_positive(...)     <-- duplicate decrement
+
+The duplicate kvm_notify_acked_irq() can race with an incoming re-assert and
+drop a VFIO interrupt, and the extra decrement can bring active_spis to zero
+early and turn off ICH_HCR_EL2_TDIR trapping while another SPI is still
+active.  vgic_v3_fold_lr() also clears irq->on_lr unconditionally when
+from_lr is false, clobbering target_vcpu's live LR tracking.
+
+Re-checking irq->on_lr inside vgic_v3_fold_lr() (or holding irq->irq_lock
+across the fold) and only clearing irq->on_lr when from_lr is true would
+close this race.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229125417.3639=
+792-1-smostafa@google.com?part=3D1
