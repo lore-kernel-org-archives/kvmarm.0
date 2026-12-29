@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798527056;
-	b=ebietOvkuDEfPLk5+TmCVcb89eYEvXtd1qDCo98PW6OZ6npVCFfLVhDLwaVp1vZXUnCg
-	 x4RM04AqGzyVa8j1wFIgeVzhzrXazJV6nGAumFI+S/sCaUyMzTUAobeJs10d7yLNTJoQw
-	 HX2TZtmZKlUMLR99my8abT+aFTLyZCYGcUvC8bEK/UiXb7qNwnagpwIyOyUcgrVxv0E/J
-	 FOq3n+6izNklXxewwFgEWRD3rpOFXt3Zsgg5icjqd5k/cRxfHGqHHNfAf3RD7pVxnBfQ+
-	 xfo4fGfUHm2aJMuqdwJLH/dU6vuND9X1bJihAdWj1V25OcbMtZYu/OvwGCCSdhVXCJQ==
+	t=1798527191;
+	b=J4eJzflC9gJs0QRYnKFZA5iagrUX5yTBXNZ+BTSA5BebpaGW6s5wWYi5Lw1fq4J2FRY7
+	 hL+jciXg35kUdVVWhSmkvYr57bOP+6VlibJJQQU5N0CFKM6EIPZsWz8ahAKmn5w9Ix4dH
+	 rUMMbUR1DB4LnKczbQksFq4YQwrujpLfLQe7UFlQqxQ2dB+7NeaI+vMJwy9qJighabqPg
+	 cJGj5aHOl823QdBC18A0ON4qrr5tid4Rw0Z29Q57Ri+uYC+tcDK8BO31GbLQpJOewxKoV
+	 tpMRXXoJk7XzWsE1xsBSqqSNC7epe5NXN3TD1av3Z6SYSr9M0m8UAM3lFyoG5bem4mA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798527056;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798527191;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=N07fQl87J9hhD2382vTCgAXTP45akdrcre/tfKB11QE=;
-	b=vbD+1nnl8zcDQ0/czeCo8d8m46RCIdZZ9+G0p9JDS0NbvvKiQvThwTyO6gT1keyY6/EA
-	 WgsBE4axqIZxoB11DdFTnByC+QdAcnjb0ybkY/DyqPNa9EDxM+4BIYP7bQeds4MzlixBU
-	 PZ6hbh6qwGB40gNMlIUOyNwlHKS142JTZqwtJjpqzn9h3NGnzbfrdFMK0x7iuwqp6CMGO
-	 i3dlB48crEuAjqkRYMMy0viHibLzuB+zWDWFk09FKlcHeKEbjs3SdS1PDPnLAUVOfL8cX
-	 QN3tg0cRB+GQIZze1kJqeYpQ2SrmHLshkBfD0zgody8+I0Z0e7GN5LaQLpl41LyBPGw==
+	bh=srgU1NSsdVSoj/r7pfl1D5z8jdVj7mpjWKZMnjQYk3k=;
+	b=uEDm03tAfldgykWYBcViUvXzAQHCZJQLqcEG0Ng4GTT4SFiQ0plO9tY+1TplE0lEeqWO
+	 zcZ9304Z9CeZOq8A24fcogVkD4vo3MWE5n6aPNciSHz5DtAEN8H4aSNHQebN1Mjnslbud
+	 0Mj1pVp22KodtOs5PEZdk4Duipoh8YujtRQZ9tgzDditpzZ+N8EEJaBnulJdZXTU48zpJ
+	 YUvsrjujCaZwK7/x0dJzQ0YSdGB2PDBmUDqGk2rPIGoQcHSR6fKnJKGAUs8I3QnRW7vy+
+	 0nFa7kzzFMPhUNbkTZiMFUTcyymWJ7NtD9jzDyqsH68DkvG05OTpFbJSXOk9UVebnWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=olt8uI9p;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RxgWMZoc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91F59606A31F;
-	Tue, 29 Dec 2026 06:50:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5A69606A682;
+	Tue, 29 Dec 2026 06:53:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=olt8uI9p
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C4E721F000D9;
-	Tue, 29 Dec 2026 06:50:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RxgWMZoc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1904E1F000D9;
+	Tue, 29 Dec 2026 06:53:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798527056;
-	bh=N07fQl87J9hhD2382vTCgAXTP45akdrcre/tfKB11QE=;
+	s=k20260515; t=1798527190;
+	bh=srgU1NSsdVSoj/r7pfl1D5z8jdVj7mpjWKZMnjQYk3k=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=olt8uI9pykLN7KjfqKXEDcvL00U0RFtccABrGraz1Kil2ZTvoNyL2Lk+yyczjFKpf
-	 CLVnEQSFPsg4RtPQi5SQlBHubxYLApxQvHdPRK3ny0M8s2qOZoGCTkSpN9zzV+R8wM
-	 vA6fhKrUk73jyNCToAtHJhTPLHamIWg0WtvN6xJiprb6yvd3yNbLEWkNXwAENjFzX6
-	 ts1PGi3T3MVg7oYRiVjDBMGr2EGaGlxx2+WLNtm2Qj66KxVkDEuwaKk5dDfHswX0l+
-	 ETiQc2YqVJpHpGI+CAEZzWM8DhSoVD4Ot1wGpl9KntimaQH56mWC8EyLvs7cAkmIzm
-	 m8NrqyR4orsSQ==
-Message-ID: <sashiko-outbox-291214@kernel.org>
+	b=RxgWMZocpGrn/2u+7nSleX3JK/WEAHy5FEJWNAEvLT/NNN0JjWz5NlLht0WNMAJZF
+	 Er5Waztpq1iiieApbn3RLhhvbSm42PLr6QMAHKaweU/AaMqdE0w/6SNcLfK2mvQxkz
+	 jC79yuKcgXKv3BrdZ3du4Jqp39+ghaVu/iHnoiNftQ2RHG0wNR0FAtZDzWbFFBPC3q
+	 5LqJ5ZFUuCWM3Y1Y6Ck1WzREaDjfUXngyBgZeICBEN6mYYaW36RzvhtG2PmMaDm4fs
+	 yJnjksSP7yK21pluo9zBYQCykwifJ+yr5OQtzJzDPhX4ImqXrQ697QpO1ZtTDC95Kx
+	 5QJWZZOSkrSHQ==
+Message-ID: <sashiko-outbox-291216@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 4/7] cpu/hotplug: add AP state transition stall
- timeout and backtrace diagnostics
+Subject: Re: [PATCH v4 1/7] watchdog: add touch budget limit to detect
+ touch_nmi_watchdog() livelocks
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Hongyu Xie" <xiehongyu1@kylinos.cn>
 Cc: linux-watchdog@vger.kernel.org, kvmarm@lists.linux.dev, virtualization@lists.linux.dev, linux-perf-users@vger.kernel.org, "Oliver
  Upton" <oupton@kernel.org>, "Marc Zyngier" <maz@kernel.org>, "Michael S.
  Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <20261229063607.31193-5-xiehongyu1@kylinos.cn>
+In-Reply-To: <20261229063607.31193-2-xiehongyu1@kylinos.cn>
 References: <20261229063607.31193-1-xiehongyu1@kylinos.cn>
- <20261229063607.31193-5-xiehongyu1@kylinos.cn>
+ <20261229063607.31193-2-xiehongyu1@kylinos.cn>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvmarm@lists.linux.dev
@@ -63,111 +63,137 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 06:50:55 +0000
+Date: Tue, 29 Dec 2026 06:53:09 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] cpu/hotplug: wait_for_ap_thread() timeout loop defeats
-  khungtaskd
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] watchdog: double-counted misses collapse touch budget in
+  buddy mode
+- [Low] watchdog: stack-local budget_exhausted lost across buddy check
+  ticks
 --
 
-commit 8de6cd1e2b1388d6866275789739722296dbb2cf
+commit 6479acc61d5f7df222e55a2eb00e216289d16e53
 Author: Hongyu Xie <xiehongyu1@kylinos.cn>
 
-cpu/hotplug: add AP state transition stall timeout and backtrace diagnostics
+watchdog: add touch budget limit to detect touch_nmi_watchdog() livelocks
 
-This commit adds a cpuhp_ap_timeout core parameter and updates
-wait_for_ap_thread() to poll for completion with a timeout, logging the
-stuck hotplug state and capturing task and CPU backtraces when an AP
-stalls.
+This commit adds a configurable per-CPU touch_nmi_watchdog() exemption budg=
+et
+via the watchdog_touch_budget sysctl and boot parameter so loops that
+repeatedly pet the watchdog with interrupts disabled cannot suppress
+hardlockup detection indefinitely.
 
-> diff --git a/kernel/cpu.c b/kernel/cpu.c
-> index cb08b1784f544..0e0da5c4b41a5 100644
-> --- a/kernel/cpu.c
-> +++ b/kernel/cpu.c
-
-[ ... ]
-
-> +static unsigned int cpuhp_ap_timeout =3D 15;
-> +core_param(cpuhp_ap_timeout, cpuhp_ap_timeout, uint, 0644);
+> diff --git a/kernel/watchdog.c b/kernel/watchdog.c
+> index b755642605624..8c668024235bf 100644
+> --- a/kernel/watchdog.c
+> +++ b/kernel/watchdog.c
 
 [ ... ]
 
-> +static inline void wait_for_ap_thread(unsigned int cpu,
-> +				      struct cpuhp_cpu_state *st, bool bringup,
-> +				      bool ap_thread)
->  {
->  	struct completion *done =3D bringup ? &st->done_up : &st->done_down;
-> -	wait_for_completion(done);
-> +	unsigned int bt_count =3D 0, task_dump_count =3D 0;
-> +	ktime_t start =3D ktime_get();
-> +
-> +	for (;;) {
-> +		unsigned long timeout_sec =3D READ_ONCE(cpuhp_ap_timeout);
-> +		enum cpuhp_state state;
-> +		u64 elapsed;
-> +
-> +		if (!timeout_sec) {
-> +			wait_for_completion(done);
-> +			return;
-> +		}
-> +
-> +		timeout_sec =3D min_t(unsigned long, timeout_sec,
-> +				    MAX_JIFFY_OFFSET / HZ);
-> +		if (wait_for_completion_timeout(done,
-> +						secs_to_jiffies(timeout_sec)))
-> +			return;
-> +
-> +		elapsed =3D ktime_divns(ktime_sub(ktime_get(), start),
-> +				      NSEC_PER_SEC);
-> +		state =3D cpuhp_ap_stall_state(READ_ONCE(st->single),
-> +					     READ_ONCE(st->active_state),
-> +					     READ_ONCE(st->cb_state),
-> +					     /* AP updates st->state with plain writes */
-> +					     data_race(READ_ONCE(st->state)));
-> +
-> +		pr_emerg("cpuhp: CPU%u stuck in state %d (%s) during %s for %llus\n",
-> +			 cpu, state, cpuhp_ap_stall_step_name(state),
-> +			 bringup ? "bringup" : "teardown", elapsed);
-> +		if (task_dump_count < 3) {
-> +			struct task_struct *task;
-> +
-> +			task_dump_count++;
-> +			if (ap_thread) {
-> +				task =3D st->thread;
-> +			} else {
-> +				task =3D idle_thread_get(cpu);
-> +				if (IS_ERR_OR_NULL(task))
-> +					task =3D st->thread;
-> +			}
-> +			if (task)
-> +				sched_show_task(task);
-> +		}
-> +		if (cpu_online(cpu) && bt_count < 3) {
-> +			bt_count++;
-> +			trigger_single_cpu_backtrace(cpu);
-> +		}
+> +static bool watchdog_hardlockup_consume_touch(unsigned int cpu,
+> +					      bool *budget_exhausted,
+> +					      unsigned int *exhausted_budget)
+> +{
+
+[ ... ]
+
+> +	if (!advanced && limit && !in_debugger && missed) {
+> +		if (effective_consec > UINT_MAX - missed)
+> +			effective_consec =3D UINT_MAX;
+> +		else
+> +			effective_consec +=3D missed;
 > +	}
->  }
+> +
+> +	if (watchdog_touch_budget_allow(advanced, &effective_consec, limit,
+> +					in_debugger)) {
+> +		WRITE_ONCE(per_cpu(watchdog_hardlockup_touch_consec, cpu),
+> +			   effective_consec);
+> +		if (advanced)
+> +			WRITE_ONCE(per_cpu(watchdog_hardlockup_warned, cpu),
+> +				   false);
+> +		watchdog_hardlockup_update_reset_hrint(cpu, hrint);
+> +		return true;
+> +	}
+> +
+> +	/*
+> +	 * Report budget exhaustion only if at least one touch exemption was
+> +	 * granted prior to rejection, and let is_hardlockup() advance
+> +	 * hrtimer_interrupts_missed at its normal cadence so buddy mode stays
+> +	 * monotonic and preserves full watchdog_thresh intervals.
+> +	 */
+> +	if (consec > 0) {
+> +		*budget_exhausted =3D true;
+> +		*exhausted_budget =3D budget;
+> +	}
+> +	return false;
+> +}
 
 [Severity: Medium]
-Can this unbounded wait_for_completion_timeout() loop prevent khungtaskd
-from detecting a permanently stuck hotplug operation?
+Can adding missed to effective_consec while leaving hrtimer_interrupts_miss=
+ed
+untouched on rejection double-count the same missed checks in buddy mode?
 
-With the default 15-second cpuhp_ap_timeout, the control task wakes up,
-logs, and sleeps again before hung_task_timeout_secs elapses.  Each wakeup
-increments nvcsw, so task_is_hung() in kernel/hung_task.c resets
-last_switch_time and never classifies the task as hung.
+With watchdog_hardlockup_miss_thresh =3D 3 and budget =3D 1 (limit =3D 3), =
+touching
+on check 1, skipping checks 2 and 3 (missed =3D 2), and touching on check 4
+gives effective_consec =3D 3 and rejects the touch.  is_hardlockup() then
+increments missed to 3 and declares a hardlockup on check 4 instead of 6.
 
-On systems with kernel.hung_task_panic enabled, this suppresses
-panic/kdump recovery when no other task blocks on the held locks, such as
-during cpuhp_invoke_ap_callback().
+Checks 2 and 3 are counted both to exhaust the touch budget and to satisfy
+is_hardlockup(), shortening the configured budget by up to
+watchdog_hardlockup_miss_thresh - 1 sample periods and triggering premature
+hardlockup reports or panics when hardlockup_panic is set.
 
-After task_dump_count and bt_count reach their cap of 3, the loop also
-keeps waking up and emitting uncapped pr_emerg() messages.  Falling back
-to wait_for_completion(done) once those attempts finish would stop the
-console flooding and preserve khungtaskd detection.
+[ ... ]
+
+>  void watchdog_hardlockup_check(unsigned int cpu, struct pt_regs *regs)
+>  {
+>  	int hardlockup_all_cpu_backtrace;
+> +	bool budget_exhausted =3D false;
+> +	unsigned int exhausted_budget =3D 0;
+>  	unsigned int this_cpu;
+> +	unsigned long check_flags;
+>  	unsigned long flags;
+
+[ ... ]
+
+> @@ -225,10 +407,16 @@ void watchdog_hardlockup_check(unsigned int cpu, st=
+ruct pt_regs *regs)
+>  	 * then this is a good indication the cpu is stuck
+>  	 */
+>  	if (!is_hardlockup(cpu)) {
+> -		per_cpu(watchdog_hardlockup_warned, cpu) =3D false;
+> +		WRITE_ONCE(per_cpu(watchdog_hardlockup_warned, cpu), false);
+> +		watchdog_hardlockup_check_unlock_irqrestore(cpu, check_flags);
+>  		return;
+>  	}
+
+[ ... ]
+
+> @@ -267,6 +455,9 @@ void watchdog_hardlockup_check(unsigned int cpu, stru=
+ct pt_regs *regs)
+>  	 * get the message about the lockup out.
+>  	 */
+>  	this_cpu =3D smp_processor_id();
+> +	if (budget_exhausted)
+> +		pr_emerg("CPU%u: Watchdog touch budget (%u) exhausted on cpu %u\n",
+> +			 this_cpu, exhausted_budget, cpu);
+>  	pr_emerg("CPU%u: Watchdog detected hard LOCKUP on cpu %u\n", this_cpu, =
+cpu);
+
+[Severity: Low]
+Can budget_exhausted be lost across intermediate buddy checks before
+is_hardlockup() returns true?
+
+budget_exhausted and exhausted_budget are local to
+watchdog_hardlockup_check().  In buddy mode, if a touch is rejected while
+hrtimer_interrupts_missed % watchdog_hardlockup_miss_thresh is non-zero,
+is_hardlockup() returns false and the early return discards the flag.
+
+If no new touch arrives before the check where is_hardlockup() fires, the
+budget exhaustion pr_emerg() message is silently omitted.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229063607.3119=
-3-1-xiehongyu1@kylinos.cn?part=3D4
+3-1-xiehongyu1@kylinos.cn?part=3D1
