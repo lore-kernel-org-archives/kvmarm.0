@@ -1,58 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798544197;
-	b=Vzkhn6m4X01MM4YZpApoVoX5MNwnEjOFHUB54hfD89lRok4nTOEXRmwCbUQdRdaXQrdU
-	 0EFxtlVf48MWambFYgB7HmcXhwWJE85EvtZjT3EcU4LteOKaZXzUT10zAYCfjX5esKEDP
-	 5CuERqCrtiKN+M+AH1ElVo+JMGhKb28+kZl5hhdxhRX4dkzINuoDCTIqnBMFCJpp9htqW
-	 8Nl+Nzw1kyquYwoXpKSQ9qfCJC3zcRbX0oaG2hXwaOzAzT3goDc4tWQNiqap206q17PWj
-	 SCux1unxM/jFubOhRAhBDJL1Neznuq9hMj96KAfwwbCJDftl4qZghthTjk0VWz4b8KQ==
+	t=1798548889;
+	b=5bWb2lAKJJQzxnmGxuNbHlpP1KJOIplWEsqsrm93epZoxN658f+5zckRVRIpsYwon6W4
+	 9xlS0AwXrh138gQWbMi89HaJqd7yytHnCcTo2SMhqaxJe63aP5Cg4bN9LVDkfvALt/R6v
+	 uy8eb30BRLcDyevKj4rM0Ch1yphx3ITyY07L8kG6rAXPtQm55oBaoXFd2ufYW6UPrroe+
+	 qgR0iOYVx40NkeWZC80wT34Ly2SWfRnH9GWmWYn+DM0k+Lnj9Muv92eoTZagASZrYcw0h
+	 UxpKfcrZlVl4SZN8fc5lQjuCIw4cDWYMjwPjiid56plchk0O9rt3uAJeDJC2/ENlnew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798544197;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=3GPFWGQrPsR94aK41ApbAXmgqKz3SiXspEgKdE7zrj8=;
-	b=1/mM2sFMBh49GlX/bqVQxzpDUqUIbQULcKA7qvRPqTdM93zIjtoF/qOYein24T7mgDVu
-	 nz5G3vVKemDhPnob0Mmkj6YKYdAtE8pvvq+xu/aEeUNrKEiVdQWFj4bc1YkqDFwo5pAVs
-	 LzOGOhV+ZOG2GKBEpfzqsRJ85CBy3TTGOWszY+HVzIAUbWOSOLrNNuiWlPHBBBlWzakhl
-	 cO4ZDMyXcC4f+vhyVQ8pgAGio3QnGKWr/vEPyCi1pNQzmw/Eeb32XOFkITiSBUmmxv5kH
-	 5MWu/7SRaRHcmzStolbzJTOx8oHZukZ7bX108i09oQxDQc9UiVOm5B9ZQnGFIKVQIFQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798548889;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=RxBVR4PtF5GgO2/vT+GR9clXrohqqv0Bl5SVPDyx+2s=;
+	b=wwHb1q2/NMMeP5lcdlmpNRGPA+VpcFXpbGMkDaYzM7gg3qfu5ZOMctvJEAPjmPxS3AY3
+	 hq7ahbdriBJDL22crRjwC7CF+Rqx+Dc8VihaoxGGziZfpMnjpc+aTANSa8snZbRTDgJN9
+	 ZAixk4dZhB+cEZWO+oFDu6HhUuAe4zV3rYeKeRsHvx6bCcZyF1Oa41GloEqaW2vkdBogf
+	 TJEYz9T8xAKdKaqSd0ucZeIlYgqGo/P5vvkc3qLoLf1cIDqNXY1p79JILj03DwcQbc0Yo
+	 fOwka8GTXaAwV6Isp1p+MC8IixX/K2weqrr0SeK6NNZVQcXsLnreL5HpI16OLZM4kyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mut+uGvM;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--smostafa.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ibj0fQLi;
+	arc=none smtp.remote-ip=209.85.128.71
+Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com [209.85.128.71])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B859606A31F;
-	Tue, 29 Dec 2026 11:36:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDF65606A330
+	for <kvmarm@lists.linux.dev>; Tue, 29 Dec 2026 12:54:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BDF65606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--smostafa.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mut+uGvM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 558531F000D9;
-	Tue, 29 Dec 2026 11:36:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798544196;
-	bh=3GPFWGQrPsR94aK41ApbAXmgqKz3SiXspEgKdE7zrj8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Mut+uGvMqVvStS241gbe9r7KoI9DShl7GSX3TIW06HcA27Q/lkjHKVqup59HzVur5
-	 ymD9J7eTQuGuhAIMFJb+e+esTEWZvvgyyqnGMh5OxhqxgiXOB7PPTbcmClNCQ7nTcS
-	 pYfCbQT1lKPfunM8thPeJBDr91LyrkD/Ty9T3PuABT381nJosX1G72w+A1c09lJcp2
-	 WxcfJ7QkEynbylWl4sPIUteNOSLxCmNe3ytddNpcDNQtTqyh1wi4L+HW2y9YXMqjub
-	 45vEsT6hOhd0kXlVP4UA0XQ6TPLeLfTWBrRM3bZbKhJ1z2ICbb6R8DbF4ADfBRUFfH
-	 2YGtraIx5UYkw==
-Message-ID: <sashiko-outbox-291424@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 6/6] KVM: arm64: selftests: Test PMU counter restarts in
- vpmu_counter_access
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Evangelos Petrongonas" <epetron@amazon.de>
-Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, linux-perf-users@vger.kernel.org, "Oliver
- Upton" <oupton@kernel.org>, "Marc Zyngier" <maz@kernel.org>
-In-Reply-To: <20261229111841.1900768-7-epetron@amazon.de>
-References: <20261229111841.1900768-1-epetron@amazon.de>
- <20261229111841.1900768-7-epetron@amazon.de>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ibj0fQLi
+Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4bd82aa052aso50709675e9.3
+        for <kvmarm@lists.linux.dev>; Tue, 29 Dec 2026 04:54:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1798548887; x=1799153687; darn=lists.linux.dev;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=RxBVR4PtF5GgO2/vT+GR9clXrohqqv0Bl5SVPDyx+2s=;
+        b=Ibj0fQLiLokij3MYxGsHsFSrtMsyR9xF5zJwV5Ncs9KZBVUj5uz6Xqsa6Pepm6LZbo
+         FYfB7opOHf/psQEr7gt4qKY9iZh7hgauItbmEx2BsVegfg6kiSTe44jtLV/P3CQ5RNvg
+         TdTJvnhRmUAnNBMzJpHsHHw3huektlO5s371ar/ttBvYdehgGZOWj16EQ7kA/W1/kNw6
+         eKR6UbsUf7dgjD44id3Qf2LHTiyTSYF8cptMF9UyglSPR9i9StIGi5iqEHH8g7cVFE/U
+         V8IY4iYjmPSffO7sPVw34hez6NTo6DGHpEjfbwhMFNfVLw4OkgPKGTGMz+YLEgreMIyn
+         L6Lg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798548887; x=1799153687;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=RxBVR4PtF5GgO2/vT+GR9clXrohqqv0Bl5SVPDyx+2s=;
+        b=dSQb4E6BFN3oj5PyEyKbh0W5/EaQjga2UTJR9SoZjDk5aHRKT9Kcvo1ib8BUtUmG6I
+         vnEqjfYCLImQ7LvYe0QpkEv+pAXOIDRlb33pq0V6S5urxJMSiiilxnulMR1BRpnsqYV5
+         GiTr/7HkArAbxVlcjn3iGV4zfEcaNsxxiB6zw/ujvYqu4UwZd8n9YYoACVNE96hBEko4
+         P6+PUK9Cyv9DugnD4fztcd8opz1bncoGoflkFdk84IeqISJQycCT+ciTmVHTdUZ8Kjv7
+         exyrdG8iVVC4lo9JunYchvtkJWwiVBlii5GM2J1Nj3lNGR29HeULFkN9zq7dz0OAKeyB
+         S71A==
+X-Forwarded-Encrypted: i=1; AL+hErGOIq9IndK+A9gHDFIQkX6StdNs2idF51F89mmu1ZWtFbznLDrSX+JwGAFEcpllxBBoDUMo/F4=@lists.linux.dev
+X-Gm-Message-State: AB4q+uGk3zmQTjNqbZYZAYyoe5DsWwB5aoiyGK6Fyf8p4VYtQjtcaAm4
+	9ehhwFlXRoSH8KOwahuejmKKdy6v7r9U+8dLUAVrKxafdwalueff+I+dfV8cY8iAAerstZq4mWY
+	Mjh52ejMV3ghkgQ==
+X-Received: from wrvs8.prod.google.com ([2002:a5d:4ec8:0:b0:4ef:6c6f:22f])
+ (user=smostafa job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:600c:4ecd:b0:4bb:5c92:ce22 with SMTP id 5b1f17b1804b1-4bdcf8b9332mr398408185e9.8.1798548886984;
+ Tue, 29 Dec 2026 04:54:46 -0800 (PST)
+Date: Tue, 29 Dec 2026 12:54:15 +0000
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -61,89 +75,45 @@ List-Subscribe: <mailto:kvmarm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 11:36:35 +0000
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+Message-ID: <20261229125417.3639792-1-smostafa@google.com>
+Subject: [PATCH 0/2] KVM: arm64: vgic-v3: Fix missed irqfd resample notifications
+From: Mostafa Saleh <smostafa@google.com>
+To: linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, 
+	linux-kselftest@vger.kernel.org
+Cc: maz@kernel.org, oupton@kernel.org, fuad.tabba@linux.dev, 
+	joey.gouly@arm.com, seiden@linux.ibm.com, yuzenghui@huawei.com, 
+	catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, 
+	suzuki.poulose@arm.com, seanjc@google.com, pbonzini@redhat.com, 
+	shuah@kernel.org, Mostafa Saleh <smostafa@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] KVM: arm64: selftests: running-counter same-type write misses
-  event reuse
-- [Low] KVM: arm64: selftests: pmccntr_el0 > val check without delay
-  loop
---
+Punit reports that level interrupt latency in VMs for VFIO-platform
+has regressed after
+1c3b3cadcd69 ("KVM: arm64: GICv3: Add SPI tracking to handle asymmetric deactivation")
+due to the new deactivation logic.
 
-commit 989610f01aef2d4b80f157c28c64db0508d44dbb
-Author: Evangelos Petrongonas <epetron@amazon.de>
+To keep this short, patch#1 has the details and the fix.
+Patch#2 adds a test for level interrupt resampling that would have
+caught this issue.
 
-KVM: arm64: selftests: Test PMU counter restarts in vpmu_counter_access
+With the test and without patch#1 it fails:
 
-This commit adds test_cycle_counter_restart() to the arm64 KVM
-vpmu_counter_access selftest to exercise cycle counter restarts, writes
-to a running counter, same-type filter writes, and exception-level
-filtering.
+$ ./vgic_irq -l 1 -e 0
+==== Test Assertion Failure ====
+  arm64/vgic_irq.c:715: !ret
+  pid=292 tid=292 errno=11 - Resource temporarily unavailable
+  Missing resample notification for SPI 32
 
-> diff --git a/tools/testing/selftests/kvm/arm64/vpmu_counter_access.c b/to=
-ols/testing/selftests/kvm/arm64/vpmu_counter_access.c
-> index e898cf4f5c36c..3b46dc45600f0 100644
-> --- a/tools/testing/selftests/kvm/arm64/vpmu_counter_access.c
-> +++ b/tools/testing/selftests/kvm/arm64/vpmu_counter_access.c
-> @@ -685,6 +685,59 @@ static void test_cycle_counter_overflow(enum overflo=
-w_wait wait)
+Mostafa Saleh (2):
+  KVM: arm64: vgic-v3: Notify irqfds on EOI even if not seen active
+  KVM: arm64: selftests: Test irqfd resampling in vgic_irq
 
-[ ... ]
+ arch/arm64/kvm/vgic/vgic-v3.c                | 16 +++--
+ tools/testing/selftests/kvm/arm64/vgic_irq.c | 65 +++++++++++++++++++-
+ 2 files changed, 74 insertions(+), 7 deletions(-)
 
-> +		overflow_start(CYCLE_COUNTER, CYCLE_COUNTER);
-> +		wait_for_overflow(wait, CYCLE_COUNTER);
-> +		/* The counter has wrapped by the time of its interrupt. */
-> +		GUEST_ASSERT(read_sysreg(pmccntr_el0) < start);
-> +	}
-> +
-> +	/* Writing the same type leaves a running counter alone. */
-> +	val =3D read_sysreg(pmccntr_el0);
-> +	write_sysreg(type, pmccfiltr_el0);
-> +	isb();
-> +	GUEST_ASSERT(read_sysreg(pmccntr_el0) > val);
-> +	GUEST_ASSERT(read_sysreg(pmccntr_el0) < start);
+-- 
+2.98.0.rc2.307.g244b56dba8-goog
 
-[Severity: Low]
-Does this same-type write to pmccfiltr_el0 miss the perf-event reuse
-path added by commit "KVM: arm64: PMU: Reuse the perf event on counter
-and event type writes"?
-
-Right after the overflow loop, pmccntr_el0 is a small value (< 2^63).
-With PMCR_EL0.LC set, compute_period() yields a period with bit 63 set,
-which _perf_event_period() rejects with -EINVAL, so
-kvm_pmu_resume_perf_event() always falls back to recreating the event.
-
-Writing a value with bit 63 set (and headroom before overflow) to
-pmccntr_el0 before writing type to pmccfiltr_el0 would exercise the
-running-counter reuse path.
-
-[ ... ]
-
-> +	/* The counter stops when its filter excludes the guest's exception lev=
-el. */
-> +	write_sysreg(ARMV8_PMU_EXCLUDE_EL1, pmccfiltr_el0);
-> +	isb();
-> +	val =3D read_sysreg(pmccntr_el0);
-> +	for (i =3D 0; i < 10000; i++)
-> +		cpu_relax();
-> +	GUEST_ASSERT_EQ(read_sysreg(pmccntr_el0), val);
-> +	write_sysreg(type, pmccfiltr_el0);
-> +	isb();
-> +	GUEST_ASSERT(read_sysreg(pmccntr_el0) > val);
-
-[Severity: Low]
-Can a compliant PMUv3 implementation or virtualized PMU count zero
-guest cycles across just isb() and the trapping mrs of pmccntr_el0 when
-KVM traps PMU accesses via MDCR_EL2_TPM and excludes host/EL2 cycles on
-the backing perf event?
-
-This rests on an ARM64 PMUv3 architectural detail that could not be
-confirmed from the kernel source.  If so, both this assertion and the
-earlier GUEST_ASSERT(read_sysreg(pmccntr_el0) > val) can fail
-spuriously without a cpu_relax() spin loop first.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229111841.1900=
-768-1-epetron@amazon.de?part=3D6
