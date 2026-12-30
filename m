@@ -1,57 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798624151;
-	b=Pw0gzNbCY2grcnrCywManG6LHnmVyIBIxmLqnrxGmJ8R7QSi/tBIP+8J0lNzAvPUTwi0
-	 uAm74mL0/j/OWAByWHl+BbS9yZGVGVLjtYDahwPQGlI+cy4ufqPzlAiSZCTB4RI3zZJ24
-	 ASabblzNn0qv57/PcmmFWo5mDLhANP1YKm5xr3nbtZkgx5Ta7QVE71FB+H154d8uVsqQv
-	 AESy/bOlrJAQKwv4F2V2GncBYYnwS2Xg0QYQw89BdskRabAFA/zov1gQTmZvjb8AfSUB3
-	 zwGJSEuj5YCeriGL1ljYE0F1tNfrmj33WyeioY9pyuB8knR9oX/xUH2OX/UAMQeJ2pw==
+	t=1798628304;
+	b=Q2tUYjXnJO/3RULi3eNLEsvynM6np7qQfBz0Q0kVRq1QqdsT47Ie0VhYpqgrFvpM4jPi
+	 zLkLpPwXv96bnWV5/mye5ftdFKYmyqtzVSYm8XJkYnPGXMs6rN2fLsOtueg8yKhoVJ/sS
+	 qeyz6srDijQnDWNpmOJjlABbiMhWBcgmyI8y32CWJ+2iqhFr0/wiHAk52JXKbXQsM8EKE
+	 H9I35RjAEIJGz1tIiSuwovgUAUVFcdjoCgw87gyxIuftnYYzsnzjEH91xjE/WZtkdY6eL
+	 CgRs8XsxrQ+vYDB7PTYKTVjvpARTqLPnh6nNHARWjZ3Wm9ag5C4XuRIZuGLbgdfGs6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798624151;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=XMia+T/pTxmDgodKqvl0fHKnW3Ave+r5qlkG0fAD7P0=;
-	b=CJu2dqn2iZfsl+z9H5dhR19kSkOlw7+xl/oEDdVQbjxiv5LLaEusLw/Nl3KEdyzkbrse
-	 fa2n+EJXlP7e6flWE+QU8c3z7FscRtGpvKei++DcI5pret/HMhnLqdVx9jWueTpnpJ5kx
-	 3XwOctm+1xFAP45rbwlxQ4RM9nv6EF+hVURiGSTPqxwcNjM09t2z0RoJy4azw1+XegB9F
-	 eB3X3ucCDWsDXaAUGGSckOrH86fRgG8+gJjaEC+MKkhk/0MJQ6PTC1IDv/JvLunds9lFJ
-	 rHpxIhZ8JQDpR5v2CwMbrgGG4+dB8jYoehrI5Jpn6AvBJoBPTxZH88Ry8ithZKAJFDA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798628304;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:
+	 X-SA-Exim-Mail-From:X-SA-Exim-Scanned;
+	bh=Yv4MO/GmpmYqvZ5nXg6bSPBifG+sFW+5xmCS41Rdipw=;
+	b=FUxK7616HVRRNPe8jE4REo85i6oZIdKCuOndZZn6NyFkOtsGXvccOJcx/ISFNKD+ORJb
+	 gbjalnA8nkQ756FUJ6kus2gRvO3C6eF34jjvBYsgHDQXjrBIiVHypnomrWMXWhC2E1NPS
+	 HcPBcikJUixO8PBeb6aYyRg0SNHyKXhCnGX1eXe0LgSEZ/jcL5ChI2tKrzROcPiMwodp/
+	 AoNLjNV9CsNVwMuVnA+S/7s+WCEsNYch04Ht2rD7tVHPVwikAC/sPBsIMkOgdfmX8rAcR
+	 3WKkQQHCeI2ILHvmSEap2m9mEuiULVp7RhYpcTGhcMCX2uOXpLl4b0FE27hbBEV71JA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c3gGtAGP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EENiXeZX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89B53606A31F
-	for <kvmarm@lists.linux.dev>; Wed, 30 Dec 2026 09:49:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 783E9606A31F
+	for <kvmarm@lists.linux.dev>; Wed, 30 Dec 2026 10:58:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c3gGtAGP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E8E41F000DE;
-	Wed, 30 Dec 2026 09:49:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EENiXeZX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52B921F000DA;
+	Wed, 30 Dec 2026 10:58:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798624151;
-	bh=XMia+T/pTxmDgodKqvl0fHKnW3Ave+r5qlkG0fAD7P0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=c3gGtAGPYxxkYzAos0VamtNZfKTB5SCtX63V9bLqytRv8LQZnBBPkDBq26zrSP+kW
-	 ZLugrg2ry1XSk513XlIyeJZnzRe86sdIFddGMclPHilCJ/dcOHM63kHs3SL0X3DcQh
-	 be1wxL7iNcff0qdCH8A/jRQqaD5dGtK2KjqWYFNKsgcmhGvdJmvyfdeRY5sBj5+6AL
-	 XcXBoHPj3CLm2/BaGGrVEiDJnWkF3U+jDsl9XP74uoLVZbtqKZIWu2WhxRBER00vAd
-	 +g8wwMVaemDhCifdLQY5RfmMjKrhcwdc7TJ4l8fFjMjeKs+1Szm6/MbtB140d5NlTr
-	 eb0I6m7XoJ5ew==
-Message-ID: <sashiko-outbox-292638@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] KVM: arm64: Validate the host vCPU's VM in
- ctxt_has_mte()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Minhong He" <heminhong@kylinos.cn>
-Cc: kvmarm@lists.linux.dev, "Oliver Upton" <oupton@kernel.org>, "Marc
- Zyngier" <maz@kernel.org>
-In-Reply-To: <20261230093929.528614-1-heminhong@kylinos.cn>
-References: <20261230093929.528614-1-heminhong@kylinos.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798628304;
+	bh=Yv4MO/GmpmYqvZ5nXg6bSPBifG+sFW+5xmCS41Rdipw=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=EENiXeZXxpH5iZ7iS4BBb7ViZsJA0i+7hV79twGsRAEjPXmUL4Of+PeZZqJza9buf
+	 9yJPg7TCNz0KDlB4Pt4qCIqz9NIWwpjdyVP4Z66hz6FGesLSE/Ue3WOKnX8JeOq9/S
+	 fnaVDtDakyLoU5AlU//WM7xq/P2RRyyIVPMNslwcNUdRH+DiuXPNn49P/6vgv21SQE
+	 uEipquINN9R9SpDu2Fihy22CaSJ4rLc48mc92JMPqU1QDtDFVqgs39g1pHhi/aCiN3
+	 TBntFpispGx/hnMuC+VUZ8ziYNfk2fYBW+udqp18g+Ss2rh6GenAqpAxYM9WOfJeRb
+	 MqQ2HZw7og2tA==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=lobster-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xirNt-0000000GRHb-1Ury;
+	Wed, 30 Dec 2026 10:58:21 +0000
+Date: Wed, 30 Dec 2026 11:00:32 +0000
+Message-ID: <87bj63823z.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: dhyun.cha@samsung.com
+Cc: "kvmarm@lists.linux.dev" <kvmarm@lists.linux.dev>,	"oupton@kernel.org" <oupton@kernel.org>,	"linux-arm-kernel@lists.infradead.org"	<linux-arm-kernel@lists.infradead.org>,	"catalin.marinas@arm.com"	<catalin.marinas@arm.com>,	"will@kernel.org" <will@kernel.org>,	"mark.rutland@arm.com" <mark.rutland@arm.com>,	"fuad.tabba@linux.dev"	<fuad.tabba@linux.dev>,	"joey.gouly@arm.com" <joey.gouly@arm.com>,	"seiden@linux.ibm.com" <seiden@linux.ibm.com>,	"suzuki.poulose@arm.com"	<suzuki.poulose@arm.com>,	"yuzenghui@huawei.com" <yuzenghui@huawei.com>,	"qperret@google.com" <qperret@google.com>
+Subject: Re: [PATCH RFC 0/3] KVM: arm64: Speed up the hVHE CPU_ON/CPU_SUSPEND entry path
+In-Reply-To: <20261230085532epcms1p2dca588f65dfbb082cfc662187a816715@epcms1p2>
+References: <CGME20261230085532epcms1p2dca588f65dfbb082cfc662187a816715@epcms1p2>
+	<20261230085532epcms1p2dca588f65dfbb082cfc662187a816715@epcms1p2>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -60,115 +67,83 @@ List-Subscribe: <mailto:kvmarm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 09:49:10 +0000
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: dhyun.cha@samsung.com, kvmarm@lists.linux.dev, oupton@kernel.org, linux-arm-kernel@lists.infradead.org, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, qperret@google.com
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] KVM: arm64: ctxt_has_mte() pKVM host-vCPU premise is
-  unreachable
-- [Medium] KVM: arm64: ctxt_has_mte() drops system_supports_mte() fast
-  path
-- [Low] KVM: arm64: Fixes trailer cites wrong commit for ctxt_has_mte()
---
-
-commit f35118bc4ad048b2739812f887a955edd3310381
-Author: Minhong He <heminhong@kylinos.cn>
-
-> KVM: arm64: Validate the host vCPU's VM in ctxt_has_mte()
+On Wed, 30 Dec 2026 08:55:32 +0000,
+=EC=B0=A8=EB=8F=99=ED=98=84 <dhyun.cha@samsung.com> wrote:
+>=20
+> When a CPU enters pKVM through CPU_ON or through a deep CPU_SUSPEND, EL2 =
+starts
+> with the MMU and the caches off, as PSCI requires. On a hVHE system the e=
+ntry
+> path then runs __kvm_init_el2_state() twice in that state: once with
+> HCR_EL2.E2H clear, and once more as a "replay" in ___kvm_hyp_init() after=
+ the
+> E2H bit has been written. Each run is a long sequence of system register
+> accesses executed one instruction at a time from DRAM.
+>=20
+> This RFC has three small changes, mainly for the hVHE case:
+>=20
+>  1. Use the E2H bit of the init params to tell hVHE from nVHE, set E2H be=
+fore
+>     the first run and skip the replay, so that __kvm_init_el2_state() runs
+>     once. nVHE keeps the existing sequence.
+>  2. Turn the MMU and the caches on first and run __kvm_init_el2_state() f=
+rom
+>     the hyp mapping, with VTTBR_EL2 saved and restored around it since
+>     init_el2_state resets it.
+>  3. Enable the EL2 I-cache at the start of the entry path, as it does not
+>     depend on the MMU.
 >
-> Under pKVM, a host vCPU's ->kvm is host-writable, while ctxt_has_mte()
-> follows it through kern_hyp_va() and dereferences kvm->arch.flags via
-> kvm_has_mte() without validating it first.
->
-> A malicious host can therefore point ->kvm at any address in the hyp
-> linear map: an unmapped one faults at EL2 and panics the hypervisor,
-> taking every protected VM down with it, while a mapped one lets the
-> host probe bit 1 of an arbitrary word indirectly through the TFSR_EL1
-> save/restore decision.
->
-> Resolve the VM through vcpu_get_kvm()/vcpu_put_kvm(), as already done
-> for enter_exception64() by commit cf533b4d3630 ("KVM: arm64: Validate the
-> host vCPU's VM before reading it under pKVM"). A loaded (protected)
-> vCPU resolves to the hyp VM directly; an unloaded host vCPU's ->kvm
-> is read once and pinned, and a pointer the host never shared leaves
-> TFSR handling disabled, matching the enter_exception64() behaviour.
->
-> Note that this helper runs on both the host and guest save/restore
-> paths, so a non-protected VM pays one pin/unpin pair per call, whereas
-> protected VMs take the hyp VM fast path and are unaffected. The sibling
-> ctxt_has_*() helpers share the same pattern and will be addressed
-> separately.
->
-> Fixes: ea7fc1bb1cd1b ("KVM: arm64: Introduce MTE VM feature")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Minhong He <heminhong@kylinos.cn>
+> Results: on an arm64 SoC running an Android based kernel, fewer instructi=
+ons
+> are executed in the NS-EL2 part of a CPU_SUSPEND wakeup with these change=
+s,
+> and that part takes less time.
+>=20
+> Open questions:
+>  - Is it safe to rely on the I-cache holding no stale lines at this point=
+, or
+>    should an IC IALLU precede enabling it?
+>  - Is it acceptable to rely on the E2H bit of kvm_nvhe_init_params->hcr_e=
+l2
+>    to decide hVHE here?
+>  - Running init_el2_state with the MMU on changes the order of the entry
+>    path. Is there anything in init_el2_state that must run with the MMU o=
+ff?
+>=20
+> Testing: built arm64 defconfig with clang and booted on QEMU (virt,
+> virtualization=3Don, gic-version=3D3, -cpu max, 4 CPUs) as protected hVHE=
+ and as
+> protected nVHE. In both modes, 20 rounds of offlining and onlining CPU1-3
+> passed, which takes the CPU_ON entry path. QEMU does not model the caches=
+, so
+> this says nothing about the cache related safety of patches 2 and 3. The
+> power-down CPU_SUSPEND resume path was not exercised on this tree, as QEM=
+U's
+> PSCI does not power the CPU down.
 
-[Severity: Low]
-Does the Fixes tag point to the wrong commit?  Commit ea7fc1bb1cd1
-("KVM: arm64: Introduce MTE VM feature") did not touch sysreg-sr.h or
-add ctxt_has_mte(); that helper was introduced by commit e1f358b50464
-("KVM: arm64: Save/restore MTE registers").
+Please read:
 
-> diff --git a/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h b/arch/arm64/kvm/=
-hyp/include/hyp/sysreg-sr.h
-> index f033b6ff077b8..7ab3b6df23b7d 100644
-> --- a/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
-> +++ b/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
+https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/Doc=
+umentation/process/maintainer-kvm-arm64.rst#n117
 
-[ ... ]
+No data (no even a count of the "skipped" instructions), no HW
+results, for something that is supposed to be a performance
+optimisation. How do you expect us to evaluate your work?
 
-> @@ -79,8 +81,14 @@ static inline void __sysreg_save_user_state(struct kvm=
-_cpu_context *ctxt)
->  static inline bool ctxt_has_mte(struct kvm_cpu_context *ctxt)
->  {
->  	struct kvm_vcpu *vcpu =3D ctxt_to_vcpu(ctxt);
-> +	struct kvm *kvm;
-> +	bool has_mte;
-> +
-> +	kvm =3D vcpu_get_kvm(vcpu);
-> +	has_mte =3D kvm && kvm_has_mte(kvm);
-> +	vcpu_put_kvm(vcpu, kvm);
-> =20
-> -	return kvm_has_mte(kern_hyp_va(vcpu->kvm));
-> +	return has_mte;
->  }
+Please come back once you have actual numbers that can be reproduced
+on common HW.
 
-[Severity: Medium]
-Can ctxt_has_mte() ever see an unloaded or host-writable vcpu->kvm under
-pKVM?
+Thanks,
 
-In nVHE/pKVM, ctxt_has_mte() is only called from __kvm_vcpu_run() (and
-hyp_panic() while __hyp_running_vcpu is set there).  Under pKVM,
-__get_host_hyp_vcpus() in handle___kvm_vcpu_run() requires a loaded
-hyp_vcpu for both protected and non-protected VMs.
-
-__kvm_vcpu_run() therefore always runs on &hyp_vcpu->vcpu, whose kvm field
-is initialized to &hyp_vm->kvm in EL2-private memory by
-init_pkvm_hyp_vcpu().  Unlike enter_exception64() via
-handle___kvm_adjust_pc(), no unloaded host_vcpu can reach ctxt_has_mte().
-
-As a result, both protected and non-protected pKVM VMs hit
-pkvm_get_loaded_hyp_vm() rather than the pin/unpin fallback described in
-the commit message, adding redundant lookups just to return the
-&hyp_vm->kvm pointer already in vcpu->kvm.
-
-[Severity: Medium]
-Does calling vcpu_get_kvm() unconditionally drop the system_supports_mte()
-fast path on non-MTE hardware?
-
-Previously, kvm_has_mte() checked system_supports_mte() first, so
-short-circuit evaluation skipped loading vcpu->kvm when MTE was absent.
-
-Because __kvm_vcpu_run() invokes ctxt_has_mte() four times per
-VM-entry/VM-exit round-trip, this adds eight out-of-line calls to
-pkvm_vcpu_get_kvm() and pkvm_vcpu_put_kvm() per world switch under pKVM,
-even on non-MTE CPUs and for protected VMs.
-
-If vcpu_get_kvm() is kept, an early if (!system_supports_mte()) return
-false; before ctxt_to_vcpu() would preserve the fast path and match the
-sibling ctxt_has_*() helpers.
+	M.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230093929.5286=
-14-1-heminhong@kylinos.cn?part=3D1
+Jazz isn't dead. It just smells funny.
