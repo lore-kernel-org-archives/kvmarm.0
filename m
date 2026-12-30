@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798621827;
-	b=R8SSUSMfKpyV4i6gdBDHY0oAMjUPF3tx90S6Z7KkSftreNXpo38puLfL41EZ1rk3UUuO
-	 i6Id1yXzAuTg6oCBBmQMLPojQIMIB3MReA5uNn3RjxREQRkOXsDvhFaHEzUHFkOVeqyHv
-	 Rk+9OwohgXfDgFDOlMbFfp7PdDDyRoVhHb9s+XPEyl7Tzn/QfscCUv33AlGGc+2MTRaDV
-	 63Q4XRMJ8LX1zMLR+zj1OfJi4JbmKT+rk3IpSFC2dBihXTY4W9YtdkwXNACbs+uys+dby
-	 XqejV30x/W9SblOlZbLGwdYzATqRx8lZnmg7QolJuHvAzh+bA+fpSydtN/sGlFC7mwQ==
+	t=1798621926;
+	b=frAnJJ824zD35HD5xVVfcHsm4eWfiR01V2TyhEphgY5FVrNMsgXh/IsitII06YD7qWCM
+	 j53ujwRsOdaJMvcdMao5j6VF+ed5QjSkb0AePGBWDBRbRTKc5xRMSpULeslrwsSoSrVog
+	 EX5vV0BnhIk6L8olQVQ8xEPPS3ETUgY+vY+KRzW4zxmGaKXjEUsu/Jv+7OEeV50HeCOGr
+	 K/PJ0/FWG2qxGzUMvzoWdQkApMFfdfbIMXo5GWZjVovcRNmZo1WtKv8TDL3NLrMF2FsC9
+	 QSpvfkFuE/BAtXpl3C+jMLSnVDXSZh6R9UqxG0gytSp+tVs1Vk8t8mGxQ87JD+aRw4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798621827;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798621926;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=LSIZC7wP+N//VAbjERK+wCIX3L3fY7ObMyNjshiWFVs=;
-	b=16MUk2bFmrYcONWiN+aDRixDJ5ScLsCMD63gpMeZTWuoxA3EveENU81RNj7g5S3g43EH
-	 PLB6mX5zVHI3MRrGK4+ewmyiCoJVrjm/iKqhbD051HCB67Vi3RGFYtX0bTwBhXyVtHUXN
-	 FQSpzPt+EKwms70dJu99hXOZ2+/3CippFo8fdbBHIt8un+enfhN+LXCPtEmA0I8exJ901
-	 FerjDGx98Bh5M211oXedt6aonOudJdcKe8kkztThVYKfio4RDCm8L7vGS7Qeg8NCQI6nK
-	 Q8BeduoMy6aCVDZqQ84Hy4R+DuesJJA7guxw6XwcwzKrlVVvxKo3h5FLuYdFNGd8arw==
+	bh=GmtbHZI/LQMHZPlLCIRJ8mH2O0mUlqghs+XjMoreAB4=;
+	b=e+zaGCXztWKKvoN+s/XlwtqocwaxQykConrQWopJ3C363RD5FnPGrFngxVxqkfYWysp4
+	 97JMXUNCSq7bzq33s5HlX4rcvWkpIjucWeXDoBSxdBdW3rHz5p9WCWPk6OyQNQd+W6LAl
+	 3lGwuqX4kqjv88I1LalZPcV8RMUt8xIisgKkD6/o18kCXPXl1hBm2UTO0HdBk7sGMoUEm
+	 MW42w0q3xYP/tAdavG0u0jSuHyvEdB8word2Km1DQgFnP1KmT3H7jyQyFoCHdgx2HXKIK
+	 sktZEzkcMhqHNWBjjyjsvYISschuc17nj94MMea8/jnN+a/xZHvM7wcToNm21C86ZGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B394zdcf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hyHrTckd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3D89606A682
-	for <kvmarm@lists.linux.dev>; Wed, 30 Dec 2026 09:10:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 732A9606A31F
+	for <kvmarm@lists.linux.dev>; Wed, 30 Dec 2026 09:12:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B394zdcf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2EDE01F000D9;
-	Wed, 30 Dec 2026 09:10:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hyHrTckd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB8871F000DA;
+	Wed, 30 Dec 2026 09:12:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798621827;
-	bh=LSIZC7wP+N//VAbjERK+wCIX3L3fY7ObMyNjshiWFVs=;
+	s=k20260515; t=1798621926;
+	bh=GmtbHZI/LQMHZPlLCIRJ8mH2O0mUlqghs+XjMoreAB4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=B394zdcfkQGWksoHpKCjCN01uWWPteXBSK6xr98wLbgBbdkkqfYhjRRxiiv32dYJ6
-	 WxL4E+uXo7MB960C9Vdt+tZGUA2KS0TYcoTMtfBrJLrhrsiKKRDgBabTYZgURRnVq7
-	 8/5Zi8nupBZmMLKQh8jBcO5eA6X2Nqam3H8zciEBVhelpRr8atoHRidZBBrSW8Rrvc
-	 ppmobrTgAe6jVjqkg6RKkMdCIlYhOK8UBEdaPSHgycYV20Ctj9ZV0qwgCEwWMVvauU
-	 O+KaUTeFbN+xKjZW6oTacOLWGw4cU5Qo/bKkZ1t8w/xI4b+GEm9LEmqGC2U3cBj9nn
-	 WyjQH8Cej01Fw==
-Message-ID: <sashiko-outbox-292554@kernel.org>
+	b=hyHrTckdmSnY4iypP+yYQSTuCbcypr2abC2l9eWMpEmjlQZVVBs3QSp9zJuNjhubO
+	 Yugfv+Hdjbj0jMgj2kmF563z4zfc9ed0/Ha7vd7XigO63NfxEJ/nZpcLS1/Sf8F2dK
+	 dXXYW0V0wEmcaX5nYEGd32echS9Wj15tuziSxwxReXAG9L6Lmg8TUYIociBJmEgMfC
+	 azUT3AcGY0ZnoE9LJwZF7HLdO3frRSaoE7+QaNAS0ScTEhCB75UQxSSoReY+gtVnyr
+	 iLqTlotMsYipO5126CkZPrCDLPMS9SodAApoivjGcrdleYqTAObx/kCKxj5oa9ZxXu
+	 d7NDyf3pyLMGQ==
+Message-ID: <sashiko-outbox-292559@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC 1/3] KVM: arm64: Skip the hVHE replay on CPU_ON and
- CPU_SUSPEND entry
+Subject: Re: [PATCH RFC 2/3] KVM: arm64: Run __kvm_init_el2_state() with the
+ MMU on on hVHE CPU entry
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?7LCo64+Z7ZiE?= <dhyun.cha@samsung.com>, =?utf-8?b?a3ZtYXJt?=
  =?utf-8?b?QGxpc3RzLmxpbnV4LmRldg==?= <kvmarm@lists.linux.dev>
 Cc: "Oliver Upton" <oupton@kernel.org>, "Marc Zyngier" <maz@kernel.org>
-In-Reply-To: <20261230085800epcms1p29d209a0db5ae2eb7c1df310b6ae5c1aa@epcms1p2>
+In-Reply-To: <20261230085915epcms1p2981f5054c7c5cae4fdde1ee0947860e3@epcms1p2>
 References: <20261230085532epcms1p2dca588f65dfbb082cfc662187a816715@epcms1p2>
  <CGME20261230085532epcms1p2dca588f65dfbb082cfc662187a816715@epcms1p2>
- <20261230085800epcms1p29d209a0db5ae2eb7c1df310b6ae5c1aa@epcms1p2>
+ <20261230085915epcms1p2981f5054c7c5cae4fdde1ee0947860e3@epcms1p2>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvmarm@lists.linux.dev
@@ -63,117 +63,89 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 09:10:26 +0000
+Date: Wed, 30 Dec 2026 09:12:05 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [High] KVM: arm64: host GCSCR_EL1 left uninitialized on hVHE CPU entry
-- [Low] KVM: arm64: duplicate prologue in ___kvm_hyp_init_hvhe_resume()
-  in idmap
+- [High] KVM: arm64: __kvm_init_el2_state_late() zeroes live VTTBR_EL2
+  without TLBI
+- [Low] KVM: arm64: dead msr_hcr_el2 write and stale comments in
+  __kvm_hyp_init_cpu()
 --
 
-commit 6b220574191ae4ed3188b44b211dccb4b2296fbd
+commit b9dd3a2ef222886ab9f86cd4ad352bb0ff9d601f
 Author: Donghyun Cha <dhyun.cha@samsung.com>
 
-KVM: arm64: Skip the hVHE replay on CPU_ON and CPU_SUSPEND entry
+KVM: arm64: Run __kvm_init_el2_state() with the MMU on on hVHE CPU entry
 
-On hVHE systems, this patch sets HCR_EL2.E2H before the first call to
-__kvm_init_el2_state() on PSCI CPU_ON and CPU_SUSPEND entry and adds
-___kvm_hyp_init_hvhe_resume() to skip the second EL2 setup pass in
-___kvm_hyp_init().
+This commit defers EL2 state initialization on hVHE PSCI CPU_ON and
+CPU_SUSPEND entry until after ___kvm_hyp_init_hvhe_resume() enables the
+MMU, invoking a new __kvm_init_el2_state_late() helper that skips
+__init_el2_sctlr and saving/restoring VTTBR_EL2 across the call.
 
 > diff --git a/arch/arm64/kvm/hyp/nvhe/hyp-init.S b/arch/arm64/kvm/hyp/nvhe=
 /hyp-init.S
-> index 49127e03cf93e..318598e41f3ae 100644
+> index 318598e41f3ae..d7c3245b57cee 100644
 > --- a/arch/arm64/kvm/hyp/nvhe/hyp-init.S
 > +++ b/arch/arm64/kvm/hyp/nvhe/hyp-init.S
-
-[ ... ]
-
-> @@ -170,6 +170,23 @@ alternative_else_nop_endif
->  	ret
->  SYM_CODE_END(___kvm_hyp_init)
+> @@ -226,11 +226,24 @@ SYM_INNER_LABEL(__kvm_hyp_init_cpu, SYM_L_LOCAL)
+>  	b.eq	.Lhyp_init_cpu_nvhe
 > =20
-> +/*
-> + * Same as ___kvm_hyp_init, for a CPU whose __kvm_init_el2_state() alrea=
-dy ran
-> + * with HCR_EL2.E2H set. The hVHE replay is not needed.
-> + */
-> +SYM_CODE_START_LOCAL(___kvm_hyp_init_hvhe_resume)
-> +	ldr	x1, [x0, #NVHE_INIT_STACK_HYP_VA]
-> +	mov	sp, x1
-> +
-> +	ldr	x1, [x0, #NVHE_INIT_MAIR_EL2]
-> +	msr	mair_el2, x1
-> +
-> +	ldr	x1, [x0, #NVHE_INIT_HCR_EL2]
-> +	msr_hcr_el2 x1
-> +
-> +	b	.Lhyp_init_after_replay
-> +SYM_CODE_END(___kvm_hyp_init_hvhe_resume)
+>  	msr_hcr_el2 x0
+> -	bl	__kvm_init_el2_state
 
 [Severity: Low]
-Is ___kvm_hyp_init_hvhe_resume() needed here?  It duplicates the prologue of
-___kvm_hyp_init() verbatim inside the single-page .hyp.idmap.text section
-(enforced by vmlinux.lds.S) and branches across function boundaries into
-.Lhyp_init_after_replay.
+Is this msr_hcr_el2 write now dead code?
 
-Reading the previous hcr_el2 into x2 before msr_hcr_el2 x1 in
-___kvm_hyp_init() and only replaying when HCR_EL2.E2H transitions from 0 to
-1 (e.g. via bic x2, x1, x2) would let both paths share ___kvm_hyp_init() and
-avoid the duplicate code.
+Now that __kvm_init_el2_state() no longer runs here, nothing reads
+HCR_EL2 before ___kvm_hyp_init_hvhe_resume() overwrites it with
+NVHE_INIT_HCR_EL2, which already has HCR_EL2_E2H set.  This leaves an
+unused HCR_EL2 write and barrier executing with the MMU and caches off.
 
-[ ... ]
+The comments above ___kvm_hyp_init_hvhe_resume() and in
+__kvm_hyp_init_cpu() also still state that __kvm_init_el2_state() runs
+with E2H set before ___kvm_hyp_init_hvhe_resume(), which no longer
+matches the code.
 
-> @@ -197,6 +214,26 @@ SYM_INNER_LABEL(__kvm_hyp_init_cpu, SYM_L_LOCAL)
-> =20
->  	msr	SPsel, #1			// We want to use SP_EL2
-> =20
+> +
 > +	/*
-> +	 * On a hVHE system E2H must be set before running
-> +	 * __kvm_init_el2_state(), or the replay in ___kvm_hyp_init() is needed.
-> +	 * The init params already tell whether this is hVHE, so use them
-> +	 * instead of probing the CPU.
+> +	 * Run __kvm_init_el2_state() with the MMU and the caches on. It
+> +	 * overwrites VTTBR_EL2, which ___kvm_hyp_init_hvhe_resume() sets from
+> +	 * the init params, so keep the value in x24 (free on this path) and
+> +	 * write it back afterwards.
 > +	 */
-> +	ldr	x1, [x28, #NVHE_INIT_HCR_EL2]
-> +	mov	x0, #HCR_EL2_E2H
-> +	tst	x1, x0
-> +	b.eq	.Lhyp_init_cpu_nvhe
+> +	ldr	x24, [x28, #NVHE_INIT_VTTBR]
+> =20
+>  	/* Enable MMU, set vectors and stack. */
+>  	mov	x0, x28
+>  	bl	___kvm_hyp_init_hvhe_resume	// Clobbers x0..x2
 > +
-> +	msr_hcr_el2 x0
-> +	bl	__kvm_init_el2_state
+> +	/* The init code reads hyp data, so run it from the hyp mapping. */
+> +	ldr	x1, =3D__kvm_init_el2_state_late
+> +	blr	x1				// Clobbers x0..x2
 > +
-> +	/* Enable MMU, set vectors and stack. */
-> +	mov	x0, x28
-> +	bl	___kvm_hyp_init_hvhe_resume	// Clobbers x0..x2
-> +	b	.Lhyp_init_cpu_leave
+> +	msr	vttbr_el2, x24
+>  	b	.Lhyp_init_cpu_leave
 
 [Severity: High]
-Does this leave host GCSCR_EL1 uninitialized on hVHE systems with FEAT_GCS
-and FEAT_E2H0?
+Can zeroing VTTBR_EL2 while HCR_EL2.VM is already enabled risk
+speculative Stage-2 walks to physical address 0 and stale VMID 0 TLB
+entries?
 
-finalise_el2_state in arch/arm64/include/asm/el2_setup.h clears
-SYS_GCSCR_EL1 unconditionally without checking HCR_EL2.E2H or writing
-SYS_GCSCR_EL12:
+On pKVM with hVHE, ___kvm_hyp_init_hvhe_resume() enables HCR_EL2.VM,
+installs host_mmu's VTTBR_EL2 (VMID 0), and runs tlbi alle1 while EL1
+Stage-1 registers are still uninitialized.  __kvm_init_el2_state_late()
+then runs __init_el2_stage2 (msr vttbr_el2, xzr) followed by isb.
 
-arch/arm64/include/asm/el2_setup.h:finalise_el2_state {
-    ...
-	msr_s	SYS_GCSCR_EL1, xzr
-	msr_s	SYS_GCSCRE0_EL1, xzr
-    ...
-}
+Restoring VTTBR_EL2 from x24 has no preceding dsb nsh, no subsequent
+isb, and no Stage-2 TLB invalidation before entering EL1.  On CPUs with
+ARM64_WORKAROUND_SPECULATIVE_AT, this can speculatively allocate VMID 0
+TLB entries from PA 0x0, risking external aborts or isolation breaks.
 
-When HCR_EL2.E2H is set, writing SYS_GCSCR_EL1 from EL2 redirects to
-GCSCR_EL2 instead of host EL1's GCSCR_EL1.  Previously, the first E2H=3D0 p=
-ass
-cleared host GCSCR_EL1 and the replay cleared GCSCR_EL2.
-
-With only the E2H=3D1 pass left, PSCI CPU_ON or deep CPU_SUSPEND returns to
-host EL1 with HCRX_EL2.GCSEn enabled and GCSCR_EL1 still in its unknown
-reset or firmware state (neither __kvm_host_psci_cpu_entry() nor
-cpu_do_resume() initializes it), risking immediate faults on host EL1
-function calls or returns.
+Omitting __init_el2_stage2 from __init_el2_state_no_sctlr alongside
+__init_el2_sctlr would leave VTTBR_EL2 intact and drop the x24
+save/restore altogether.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230085532epcms=
-1p2dca588f65dfbb082cfc662187a816715@epcms1p2?part=3D1
+1p2dca588f65dfbb082cfc662187a816715@epcms1p2?part=3D2
