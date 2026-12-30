@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798622059;
-	b=FiMboXFCJTwCV+1rNZIn/k9mtC1FSE9Io/Li1Zf+FEb/v+PywFS2wQOfdgrFbrJI2oR5
-	 GHgLddJl4vSiXXjQHrXHrYDy+UtZMYgmd4ywFjDu4RlmcvgcrDsexa1IUXgwHvbPqQ8ng
-	 84qBZS06ZCkyLUslDGGwJ/OPgg1zFv/AdKBMv/PfKA1lQ47An8/PZzIkTUttd0gFVIekP
-	 6NMq06lMdx0wjBnM+qBffLbARXGhtUNvf3D2NxpcuZJ4F4ithevG99yv9mVV9XIddUDHv
-	 mKXRm7fsF9fVl+Aa83gvrnzqdM6rhsbjhGGd0IOcUK9olnKobJu6AwLBlpVSuT78j3g==
+	t=1798622065;
+	b=jfFFd/pR7qPtz7NjpT3lr+MT1swdye3DTidnW/fMTCTGXQIs/IUpgDA8aqIHenjDjnRW
+	 r5BWULH71pv6MTzSqQohirnI43eb8aXLdgDE6ionqKfuAWMUdAi3T8nSXmJ1rKPa9kzfw
+	 A8FcwPQfZK0aF/lHKXbfLHKPdo0fKIl+rLZprh0u58BwT+HOoe2jy4Up+8VhQVl78jtJj
+	 G6+/LI1hrlPVFy01MwcgVzS72Ajgpm78VeDMLkHYq4aELP7rCn7vJThpYzN3owVx7WXvJ
+	 dkRky99I0/mHobVHq98+y2rogNCQGtYr+GCZG3cizfd0uZ8mx1Tn/HDaK6KOCIvfscw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798622059;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798622065;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=hfZknyn4UM65tZMo8xyDKWpP9juAxMjn8e1KW63NGpE=;
-	b=tTrwRIrVzr3c/zCpwQgZ1NXgeHyNfuNNQtuC9gpmBkkkpOdGxsKAyRkp5JHoUujfj6y9
-	 zRLl6gqyjuKyYjxAZPmUr+wo4i3ZDq+WxKjWvsVjTahfORwPno3TpEvBOGH4ymBovOILy
-	 lXJOb/veyYJWbqcZ18JZkNTZM4uI0KKK0SCooJZw24p0ifwUdpUoIQyJAD3NaEbVU0CQW
-	 5M9RsJmMVNliv5GAEeLo5RqLXI329YdxnhGI8eXfhGdJTGoQxYlfOdA18s+BQybIlwujV
-	 hVIHwg0Vu0mX0tFIz6hppO936oyHI/mdfUByF2pDhrN8e7G6CZFynIilkrksK5t3PRw==
+	bh=bubXTICFrrHQFox4pPHzvBCwF7XbaAp6BCMy8OSRJk0=;
+	b=vZVT7cxBeuMjNHtwAGxhcefO25ZOA+DtpujTZxDi5tHD+EFp9PXtP8IP5y8ruFhPcmSM
+	 anwpCgRCHKJQ7ddDf334Nh7bp3Pw8Ll0ohEVV5FyFRpebEPlHQbzY/gYsuWBYblYBE8dp
+	 N8IqvZFtqU4gtJq7cwb3di5vkButuT4etzWB8g9iiDdSAI91w2b8S/iz1k2WtC7MKFt78
+	 zgoVp8QwDSFMMbHeuXye97aKKe3tRQIfb6R9J39dVWTd5+3hwFqF+6sEFsgknk7zDpUSa
+	 tDh0ULK2+Rr9aNC4wPf9x0XiJY5DoQbuCG0zF68isBL16P/WC1l8ncz5DVBYhdj9y7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zsbeuzSJ;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=otGwgbeG;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A24E3606A31F
-	for <kvmarm@lists.linux.dev>; Wed, 30 Dec 2026 09:14:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A24E3606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95435606A335
+	for <kvmarm@lists.linux.dev>; Wed, 30 Dec 2026 09:14:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95435606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zsbeuzSJ
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bdb7bf1054so45513915e9.1
-        for <kvmarm@lists.linux.dev>; Wed, 30 Dec 2026 01:14:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=otGwgbeG
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bdbf05de88so50634705e9.2
+        for <kvmarm@lists.linux.dev>; Wed, 30 Dec 2026 01:14:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798622057; x=1799226857; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1798622064; x=1799226864; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=hfZknyn4UM65tZMo8xyDKWpP9juAxMjn8e1KW63NGpE=;
-        b=zsbeuzSJ13KRASbGIFQqAMYllxKrFDNgVzKD68dk9+ALRkq3NzECIYRbW2qBO9mJ2p
-         6qw7E1RRVkMpCOOO2Mp6g5NpbQzl94j8zm1F1jjeYzG5wdMevW/ZN/1Bv5x2m1U1T3U+
-         taZHKzZWNlbRIiLbh00HZgsb+JGGwVxrvrehKb+xmPWBaDdKZ13bm0HonGB9xzxlQj03
-         2NABLNXQwaJltlWchNFdP+k3Og6DqXV1hzk3vYNEDFOlyfS714Iv07S9Ka5Og79LHUqy
-         xsZwsXVDoV2RdYw3et9UQrI2PMd8raftiB0Q4qJshJAR5Szd/YHHA/nmU27MgxzpkLhm
-         Vlww==
+        bh=bubXTICFrrHQFox4pPHzvBCwF7XbaAp6BCMy8OSRJk0=;
+        b=otGwgbeGrn/QXioRLuGrhSpeviY9JU2+DssHQI2MKvgJLGnvS8iMbj4mXiYHD9OXZP
+         +Wr0uLmWjvDDhBm0aE9baujfLtXW/R1BptWjscExiutZLk0wK0WiRzRKJIq8nayIsj8H
+         xGjoqDpS8zXaZWQGdID/Mh1ApyJlleScWLL92IqMtsPkzoCMwMAF5sXVl8PuUyj7vR1B
+         ddpa4qA4aK4WVSjzLJrp9VMV+DM/onmEkVYjtLS9b/61pv+SjiL6hUphXrzsdoPX/l0t
+         YneSJjfAhS2jcPZAnpmjJ7XhCEdP+0+Z/AEHjijiiinz+dKH++mQWUaj0Y8lRXXJu5Sv
+         WnJg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798622057; x=1799226857;
+        d=1e100.net; s=20260707; t=1798622064; x=1799226864;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hfZknyn4UM65tZMo8xyDKWpP9juAxMjn8e1KW63NGpE=;
-        b=IgjwoAXSmhOTl9Mt1sruHPIzUUIk5B1OrpiPdoxnWCFOaNGExCU5m29huglzFMhfsb
-         CWBDe3I/tHUyuyT8S7sRnRoZG0UUoHqf50JhSvD985+NeaQBNcUozQx0rohNZMXUlqH5
-         utSVjoftMvn4F6utPw+U3XxqsVIeVi7CpLryUuIMnfjInxkg9TAPso2ao6Cpi2b+uzRT
-         ZAV+baYq8vLks2NEz4/zUIi/0sfcCsGMo0AZc25pXfq3NubThLCzUdmkmePs7N4dZfcV
-         Xi87gG9IL6qJJ2Xmxsy3G9js4euSuwhS2Owt86Y0MGKCUJd/xP36/cpLFFEDGtmo0BHL
-         aNqA==
-X-Forwarded-Encrypted: i=1; AL+hErEaAnkd9NAZAnnHueyRrdOHCtWccKSt47Flbsxqb/s4jItooAXS62x/qmmWOLzEhRgI1vBPBgM=@lists.linux.dev
-X-Gm-Message-State: AB4q+uGK1kHKNxNrHxosGg0Z+nteRJ5rdvPjBJRyYJ73EbAgbXiRMCM2
-	af0emK0hw4Sy5YDkVou7RLfX/S68p71ZFPcgUlR2grR9gjeUXPuc49xV
-X-Gm-Gg: AZFdTZf3qLzv6iotdqAFTtHJeM43l/N54f4Kr74Vz1C4O2Z9MRD3dSwbOf5CwBTXGsw
-	aLQBGENHhReZTWaGDN6wiLa/m41KomLdogtEjxfeT0qOiLs2fD2Qbk6tSwqpbF3Apt6IrHT03an
-	fWiCIkE3Ua7EdqS1ORgGetms0GGCR0NE+ULzGiWy02RwFXrUUdLnGgysYgIRL2akE7JUHcJaRgf
-	31B+XRX0uGHFEoLZUpBvD3y4VfXvR+MLwIeGisha+mQixy4+1O1MInWykKpBhA3TKRr/1vFtq3x
-	vfm6FYtJGDINkvEqyWh62ehI9KDMML9xJaGgGuoytkwb8zUELWI3+HFE/QVG/fTj7ZOBMQ4f9Um
-	2l0dwGDFEGmyEtiVLrkCJJa/916saDCtiW6332ZJkIzW+E0Q5XOv1u/KhxzJtqpsMNgK2wcxu2h
-	7PocrEu6P3fgJnAfQzAGM/my31hajWy6+h0/O9hh0UuI1VGX9al92caOe5psmakVfYIh3mZ6qsM
-	QRW2hXV1RilFOeYo5Hi7yKh3llkOmBY+aliyl0IqA8Mt2KCbWHelpJa4zHIxnRw5kCHuyHoNUyJ
-	qHjW78ihowbrFpnMD3b+ycgaBjJYgu+bQDHcalwqt7jrYUTt9MyFElMPN694BqqXt3uqnQIGBpM
-	TmUABDj6KZLA4mg==
-X-Received: by 2002:a05:600c:474f:b0:4bd:c336:88d2 with SMTP id 5b1f17b1804b1-4bdcf8bff47mr417535695e9.34.1798622056909;
-        Wed, 30 Dec 2026 01:14:16 -0800 (PST)
+        bh=bubXTICFrrHQFox4pPHzvBCwF7XbaAp6BCMy8OSRJk0=;
+        b=ARkGgA309votW37feDRAcfbLjZj/2787NzyzZD7XiKAaVW/+LPQVe7uO5oLx5Hh0bu
+         bsRgBG/MHdSyv7U/KVioZt+qAUrr5oq6r0qRIj3Ty7/qtqZoT63YzjQWCL28av2ZtUNY
+         a6u1D/R74B/Y02FoJELWwTVh79/yjfjpfsPpWDCI75nI+EhwzoZbwzshmza+0P4Im6q8
+         O8xeIUsAYQiZnFO214wUYCWbJPjl6e46fb/JGfkgHI+bpBNTGZUbYwelEYK7KmTKbB1q
+         R/9Ip5ws3C++1ikNXnROOu2ZcUYWWsVEKkw7TUVtmmx+8atkHLvqonE3nO1nPQexGd0I
+         OTLA==
+X-Forwarded-Encrypted: i=1; AL+hErGUbOPDAJQBredsZh3IX0ltzcCEf4IefnJ/Wz4KvKo5ThCC3KAHkcL/aEQjCIvqUZimiohWrtw=@lists.linux.dev
+X-Gm-Message-State: AB4q+uFXzLNUsMW6d7JA+Q7CGmZ7WZdTyfA6R+F97pPVqLqZGu8LUAnc
+	u6CeB0JqhcgXbCDPGt2UyXNTampM5DXNqyZmDPnrQju+GnFa/dRlXSwF
+X-Gm-Gg: AZFdTZf5cKzpE/u8LbRHDbPdL8KBC8VLnC25NKK3QQC71ETMRN/eOSREdIPy8j4P0de
+	lA5/uCIRJ0OfDCYivtj9Ry46WvDFC8FG8mYHqnq5+XHvRq5KAw/edto3ed1jwkKD8Ycx2TZloc3
+	KtZ4fcZUwv3WZhtri810aOqJfcF2gcMxjkOBSS5xJHREfh/LzW6CijxrNKypUWbcFCnmaObGfXS
+	sLsCuT4rMiX7Ozr3pL5+GWXMymiX8Tjz6jzzjx+7kkX1BAI74uUjbbtr5ujgas0gulm9EdvfWey
+	LnFQ0fzzjPSjP4tWUyra1jcTfqC+JcGykdCkium6JYTDaQtOZK8YNZAkUxhugBCiHxUBmyJUY3l
+	wHRHhsXr9y9XmrkI2cA3qtlu0reW4W/DVDeA0HJWrk9Ev/G/OGJiiFAMkdup6xeabDZ1AuxmX06
+	SvmRpuxEP0h0jfxML8Qx83iHRA5cHYN//4rA4hPAJj/QjZHiT6/z2atlHnOfyaKy5AGvfTp1+qE
+	xVsyguYxDKpqSOmMhB6ZwNLO3Cuo/PooFPbOV8JgImv9M20MbBZnl87z6oCfmvwhZv0GSUDlWUa
+	OFwET3D8DWlSqe6NTMFUO6oCW9dYYfLa+5Z2hH8x0dUctGQr4Q8mbiwJsFY8b9m0IcKFpetz35c
+	NsqrsFgYS6akYVUU=
+X-Received: by 2002:a05:600c:474c:b0:4bd:9564:39cc with SMTP id 5b1f17b1804b1-4bdcf8b197emr386911975e9.20.1798622063920;
+        Wed, 30 Dec 2026 01:14:23 -0800 (PST)
 Received: from PKL-HASEEBA-LT.. ([39.36.39.253])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bddfe1fc2fsm346351305e9.0.2026.12.30.01.14.10
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bddfe1fc2fsm346351305e9.0.2026.12.30.01.14.17
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 01:14:15 -0800 (PST)
+        Wed, 30 Dec 2026 01:14:22 -0800 (PST)
 From: Haseeb Ashraf <haseebashraf091@gmail.com>
 To: linux-arm-kernel@lists.infradead.org,
 	Marc Zyngier <maz@kernel.org>,
@@ -105,9 +105,9 @@ Cc: Haseeb Ashraf <haseeb.ashraf@siemens.com>,
 	linux-doc@vger.kernel.org,
 	kvm@vger.kernel.org,
 	linux-kselftest@vger.kernel.org
-Subject: [PATCH v3 3/4] KVM: arm64: pkvm: Let the host emulate the vtimer registers
-Date: Wed, 30 Dec 2026 14:13:46 +0500
-Message-ID: <20261230091347.346701-4-haseebashraf091@gmail.com>
+Subject: [PATCH v3 4/4] KVM: selftests: arm64: Test timer deadlines 2^63 counts ahead
+Date: Wed, 30 Dec 2026 14:13:47 +0500
+Message-ID: <20261230091347.346701-5-haseebashraf091@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261230091347.346701-1-haseebashraf091@gmail.com>
 References: <20261230091347.346701-1-haseebashraf091@gmail.com>
@@ -124,92 +124,102 @@ Content-Transfer-Encoding: 8bit
 
 From: Haseeb Ashraf <haseeb.ashraf@siemens.com>
 
-The timer registers of a protected guest are not part of the protected
-register set: the host already emulates its physical timer, and relies
-on the virtual timer to emulate WFI. The AC04_CPU_14 workaround traps
-the virtual timer registers, which pKVM turns into an UNDEF as it does
-for any register that is not listed.
+CVAL is compared with the counter as an unsigned 64-bit value, so a
+deadline is not met before the counter reaches it, however far away it
+is. AmpereOne erratum AC04_CPU_14 inverts the condition when CVAL is
+2^63 or more counts ahead, so that, for example, an all-ones CVAL fires
+at once.
 
-Hand these traps to the host, as is done for the physical timer, and
-allow the workaround in protected mode. EL2 must then stop writing its
-own copy of CVAL and CTL back to the hardware on each entry, which
-would undo the emulation. Nothing changes without the erratum, as the
-registers are not trapped.
+Program enabled, unmasked timers just below and above 2^63 counts ahead
+and at all ones, with the counter at 0 and at 2^55. Check that CVAL
+reads back, that ISTATUS stays clear, and that no interrupt is taken
+when the vCPU is migrated to another physical CPU and reloaded. The
+condition is evaluated as soon as the timer is enabled, so the test
+does not wait.
+
+When the host supports NV, the selftest library runs the guest at EL2,
+so this also covers the timers of a guest hypervisor.
 
 Signed-off-by: Haseeb Ashraf <haseeb.ashraf@siemens.com>
 ---
- arch/arm64/kvm/arch_timer.c        | 3 ---
- arch/arm64/kvm/hyp/nvhe/hyp-main.c | 9 +++++++++
- arch/arm64/kvm/hyp/nvhe/sys_regs.c | 3 +++
- include/kvm/arm_arch_timer.h       | 1 -
- 4 files changed, 12 insertions(+), 4 deletions(-)
+ .../kvm/arm64/arch_timer_edge_cases.c         | 58 +++++++++++++++++++
+ 1 file changed, 58 insertions(+)
 
-diff --git a/arch/arm64/kvm/arch_timer.c b/arch/arm64/kvm/arch_timer.c
-index 67afbcc..c5a51f4 100644
---- a/arch/arm64/kvm/arch_timer.c
-+++ b/arch/arm64/kvm/arch_timer.c
-@@ -1471,9 +1471,6 @@ static void kvm_timer_handle_errata(void)
- 	if (has_broken_timer_cval()) {
- 		static_branch_enable(&broken_cntvoff_key);
- 		kvm_info("AmpereOne AC04_CPU_14, trapping the timers\n");
--	} else if (IS_ENABLED(CONFIG_AMPERE_ERRATUM_AC04_CPU_14) &&
--		   cpus_have_final_cap(ARM64_WORKAROUND_AMPERE_AC04_CPU_14)) {
--		kvm_err("AmpereOne AC04_CPU_14: workaround not available in protected mode\n");
- 	}
+diff --git a/tools/testing/selftests/kvm/arm64/arch_timer_edge_cases.c b/tools/testing/selftests/kvm/arm64/arch_timer_edge_cases.c
+index d46799f..0681e8d 100644
+--- a/tools/testing/selftests/kvm/arm64/arch_timer_edge_cases.c
++++ b/tools/testing/selftests/kvm/arm64/arch_timer_edge_cases.c
+@@ -605,6 +605,63 @@ static void test_set_cnt_after_tval_max(enum arch_timer timer, irq_wait_method_t
+ 	local_irq_enable();
  }
  
-diff --git a/arch/arm64/kvm/hyp/nvhe/hyp-main.c b/arch/arm64/kvm/hyp/nvhe/hyp-main.c
-index 0c023ee..9f24916 100644
---- a/arch/arm64/kvm/hyp/nvhe/hyp-main.c
-+++ b/arch/arm64/kvm/hyp/nvhe/hyp-main.c
-@@ -594,6 +594,11 @@ static void flush_hyp_timer_state(struct pkvm_hyp_vcpu *hyp_vcpu)
- 
- 	/* A hyp vcpu has no offset, and sees vtime == ptime. */
- 	write_sysreg(0, cntvoff_el2);
++/* Enable the timer with 'cval', which must not be met, and check it holds */
++static void check_cval_unmet(enum arch_timer timer, u64 cval)
++{
++	set_cval_irq(timer, cval, CTL_ENABLE);
++	isb();
++	GUEST_ASSERT_EQ(timer_get_cval(timer), cval);
++	GUEST_ASSERT(!(timer_get_ctl(timer) & CTL_ISTATUS));
 +
-+	/* AC04_CPU_14: the host emulates the vtimer and owns its HW state */
-+	if (has_broken_timer_cval())
-+		return;
++	/*
++	 * Exit and reload the timer on another physical CPU. A HW timer that
++	 * wrongly fired is injected on the way back, and taken as soon as IRQs
++	 * are unmasked.
++	 */
++	local_irq_enable();
++	userspace_migrate_vcpu();
++	isb();
++	assert_irqs_handled(0);
++	GUEST_ASSERT_EQ(timer_get_cval(timer), cval);
++	GUEST_ASSERT(!(timer_get_ctl(timer) & CTL_ISTATUS));
++	timer_set_ctl(timer, CTL_IMASK);
++}
 +
- 	write_sysreg_el0(__vcpu_sys_reg(vcpu, CNTV_CVAL_EL0), SYS_CNTV_CVAL);
- 	isb();
- 	write_sysreg_el0(__vcpu_sys_reg(vcpu, CNTV_CTL_EL0), SYS_CNTV_CTL);
-@@ -606,6 +611,10 @@ static void sync_hyp_timer_state(struct pkvm_hyp_vcpu *hyp_vcpu)
- 	if (!pkvm_hyp_vcpu_is_protected(hyp_vcpu))
- 		return;
- 
-+	/* AC04_CPU_14: the host emulates the vtimer and owns its HW state */
-+	if (has_broken_timer_cval())
-+		return;
++/*
++ * CVAL is compared with the counter as an unsigned 64-bit value, so a
++ * deadline is not met before the counter reaches it, however far away it
++ * is. Some HW (AmpereOne AC04_CPU_14) inverts the condition when CVAL is
++ * 2^63 or more counts ahead. That is visible as soon as the timer is
++ * enabled, so nothing needs to wait here.
++ */
++static void test_timers_far_ahead(enum arch_timer timer)
++{
++	u64 margin = msec_to_cycles(1000);
++	/* Valid counter values for any counter width */
++	u64 cnts[] = { 0, BIT_ULL(55) };
++	u64 cval;
++	int i;
 +
- 	/*
- 	 * Preserve the vtimer state so that it is always correct,
- 	 * even if the host tries to make a mess.
-diff --git a/arch/arm64/kvm/hyp/nvhe/sys_regs.c b/arch/arm64/kvm/hyp/nvhe/sys_regs.c
-index e5502d5..40fbb51 100644
---- a/arch/arm64/kvm/hyp/nvhe/sys_regs.c
-+++ b/arch/arm64/kvm/hyp/nvhe/sys_regs.c
-@@ -524,6 +524,9 @@ static const struct sys_reg_desc pvm_sys_reg_descs[] = {
- 	HOST_HANDLED(SYS_CNTP_TVAL_EL0),
- 	HOST_HANDLED(SYS_CNTP_CTL_EL0),
- 	HOST_HANDLED(SYS_CNTP_CVAL_EL0),
-+	HOST_HANDLED(SYS_CNTV_TVAL_EL0),
-+	HOST_HANDLED(SYS_CNTV_CTL_EL0),
-+	HOST_HANDLED(SYS_CNTV_CVAL_EL0),
- 
- 	/* Performance Monitoring Registers are restricted. */
- };
-diff --git a/include/kvm/arm_arch_timer.h b/include/kvm/arm_arch_timer.h
-index 97f7768..8a1bf35 100644
---- a/include/kvm/arm_arch_timer.h
-+++ b/include/kvm/arm_arch_timer.h
-@@ -167,7 +167,6 @@ static inline bool has_broken_cntvoff(void)
- static inline bool has_broken_timer_cval(void)
++	for (i = 0; i < ARRAY_SIZE(cnts); i++) {
++		/* Just below 2^63 counts ahead */
++		local_irq_disable();
++		reset_timer_state(timer, cnts[i]);
++		cval = timer_get_cntct(timer) + BIT_ULL(63) - margin;
++		check_cval_unmet(timer, cval);
++
++		/* Just above */
++		local_irq_disable();
++		reset_timer_state(timer, cnts[i]);
++		cval = timer_get_cntct(timer) + BIT_ULL(63) + margin;
++		check_cval_unmet(timer, cval);
++
++		/* All ones */
++		local_irq_disable();
++		reset_timer_state(timer, cnts[i]);
++		check_cval_unmet(timer, UINT64_MAX);
++	}
++}
++
+ /* Test timers set for: cval = now + TVAL_MAX + wait_ms / 2 */
+ static void test_timers_above_tval_max(enum arch_timer timer)
  {
- 	return IS_ENABLED(CONFIG_AMPERE_ERRATUM_AC04_CPU_14) &&
--	       !is_protected_kvm_enabled() &&
- 	       cpus_have_final_cap(ARM64_WORKAROUND_AMPERE_AC04_CPU_14);
- }
+@@ -831,6 +888,7 @@ static void guest_run_iteration(enum arch_timer timer)
+ 	test_timers_sanity_checks(timer);
+ 
+ 	test_timers_past_counter_wrap(timer);
++	test_timers_far_ahead(timer);
+ 	test_timers_above_tval_max(timer);
+ 	test_timers_in_the_past(timer);
  
 -- 
 2.43.0
