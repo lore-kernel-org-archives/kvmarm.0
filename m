@@ -1,58 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.254.224.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798621219;
-	b=ibaD7bbBn2dP5tsy0PjwUO4JWWzrTzwC2iLq9CjmCPiKmtFIhzmJJa+mnNvCQM17MjsG
-	 oVDQegcjuG82SZYBsgEfseskdfcw7vbWv9lh/+YrUnZNZOxOkB4TpuvaJQK94EhZmOaWQ
-	 Egt5nXGwuOHjuTJlYUljqHl2i3N0cRhdI5nvoDiAr4ayDv7sT5D+BLMkT/qS0dIGjEuMe
-	 h9kzxvL/YaXhLZmcHS27xB/o2a3k8ZLUldjC1v+koIy7PLEoHkMJNB7iYSFJsSMV1/I99
-	 bKFmEPz4+SkhanP782oLSk4hNlgiu+dfvVWTtcsxIcFovn4nHQVd7mrruTyqRMWiwlg==
+	t=1798621826;
+	b=dcszhRLaYOn1LZmXkef0lmSMdX06PgHtTXNxHpLOMwkb+47cOWnq/GXoKyKdbHtUXAkh
+	 jZ3zR6M73PaaG2z6T3jaRUkUoyWZCMnvG5G5u/4/jV9b4oYqndkO7xDQDPz7jophm8L9q
+	 rjHfUcuVxalIlUqJNj6EBf5Wjjg3JLNaH+vr7sLuSsr0OMKjk0SmhxbGqd9VkkVXux6or
+	 guSxwbCuphbL7kpc9PpEYrtfwAonVPaJg4kbmIDsfX74rVZYz6TrAsf0Ci1zecXpR/pVW
+	 JZVlbSFsEFj/+t5GSQeuhjzlfaF7EhI0pyT8UQMtwuG/tRx/uOinnlAPAq6gbZ0g51g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798621219;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 Mime-Version:Subject:Reply-To:Sender:From:To:CC:X-Priority:
-	 X-Content-Kind-Code:In-Reply-To:X-CPGS-Detection:X-Drm-Type:
-	 X-Msg-Generator:X-Msg-Type:X-Reply-Demand:Message-ID:Date:
-	 X-CMS-MailID:Content-Transfer-Encoding:Content-Type:X-Sendblock-Type:
-	 CMS-TYPE:cpgsPolicy:X-CFilter-Loop:X-CMS-RootMailID:References;
-	bh=x3XfGeZg5yuFqY0yfLhQRDVBwvXwVuEpUJpohDCc0ZI=;
-	b=2lTB1n5KPh9AWEK3FV0G8juDoVsK9onpWLOx5a8mQTejCvebtpGgC2L3H9Fp2Odw627T
-	 rFnJ27kV/Vo7TdQzu++lrJueSZs4OPY8J2eqa9Wy709z6HNABn10zXRONV74pTRHAtUn/
-	 kdMN9IzbG8ZcJWIeh4l+C3+DviiV0W0a8Rf98LB44ECgBrskUgsSMQIKxko1309jze0Pu
-	 0DzOqO5+qznLTDcXLcD8WCoPRH1v9MjxNRQNFTeO8YK2XposFpwmBTgFVY3mmY2+TlPj9
-	 0oRhKhTHoeYY5YgrAQEFjBvnlIXcSUJuGJFZ5CxAzGAqF9qthjsj5+kzG6M9n4sYQCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798621826;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=lpz6vORrqHDk9a9zw56/+x8hSSu5+4Z8sS162VlFWK4=;
+	b=FoSJkaFwfJWFuS3F6mxi3e8+fT2BTk5EYtVYwMw+e3EPDMxLuqpkFx9DX57cbu7pAHn4
+	 fOs21q2Vbiy0r1UHlI/6A06RwSuhvRzzx8t6b+HoNfPWojBY2FElNMIZVwzM6ZSJ2SLRL
+	 sk5tGaNS8J4fyCuFe4j+RGUzz1ReyQA2o7XJjC0uZhUykGi9WTCc9HTpyzPrHgM+y+ws3
+	 D3znnE1lW4UizIXY1CiiUTQfOn/aRrl27EMQ+x0Nx/qKZc6GpPLcDlF3OizXUBGhNeN5o
+	 kkqSCvyqVlgvoAKA3XSEf6NkjxQWKyiZftwHH+stYjKl+4ZVGAXI/AjFx3K/KEHNzig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=iREWyh7w;
-	arc=none smtp.remote-ip=203.254.224.34
-Received: from mailout4.samsung.com (mailout4.samsung.com [203.254.224.34])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="i/pbiVFv";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 042E1606A31F
-	for <kvmarm@lists.linux.dev>; Wed, 30 Dec 2026 09:00:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 042E1606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7140606A31F
+	for <kvmarm@lists.linux.dev>; Wed, 30 Dec 2026 09:10:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=iREWyh7w
-Received: from epcas1p1.samsung.com (unknown [182.195.41.45])
-	by mailout4.samsung.com (KnoxPortal) with ESMTP id 20261230090011epoutp040286e9c24b10dea0da3f3900f9b867e8~1-HZJ9mTx0832808328epoutp04U
-	for <kvmarm@lists.linux.dev>; Wed, 30 Dec 2026 09:00:11 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout4.samsung.com 20261230090011epoutp040286e9c24b10dea0da3f3900f9b867e8~1-HZJ9mTx0832808328epoutp04U
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1798621211;
-	bh=x3XfGeZg5yuFqY0yfLhQRDVBwvXwVuEpUJpohDCc0ZI=;
-	h=Subject:Reply-To:From:To:CC:In-Reply-To:Date:References:From;
-	b=iREWyh7wq0DYvhXy9nNFfetLjt3uhLPCRvlBnjNBTHVx1GRY5K9YiH8qrgsNXLHp0
-	 lrDHaPo/L93aA79HQTmx6LR9bmUZ9k7oWVxTI8l8Wu+FqdD1rCaWLosey2mzX7KwZQ
-	 T/hjS6ndQG1iwmJp7e3GgqafaJShmd1D8NCj2y1U=
-Received: from epsnrtp03.localdomain (unknown [182.195.42.155]) by
-	epcas1p1.samsung.com (KnoxPortal) with ESMTPS id
-	20261230090010epcas1p1336890dc5418b2134230b30c1a766571~1-HYMw04Z2137421374epcas1p1I;
-	Wed, 30 Dec 2026 09:00:10 +0000 (GMT)
-Received: from epcas1p2.samsung.com (unknown [182.195.38.207]) by
-	epsnrtp03.localdomain (Postfix) with ESMTP id 4jzkYP5jlCz3hhTH; Wed, 30 Dec
-	2026 09:00:09 +0000 (GMT)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i/pbiVFv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8ACCF1F000D9;
+	Wed, 30 Dec 2026 09:10:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798621826;
+	bh=lpz6vORrqHDk9a9zw56/+x8hSSu5+4Z8sS162VlFWK4=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=i/pbiVFvjqbA6z19EWhAnpKolsemfWDIm7fKHolePUlHr9qshiDJcPVptaI/zMV2P
+	 40py2huvN8bmB3g45xeQ7UTWaN5uwjdCA0cHFR7FZDArupyDYa/6C1h4FA2H3ogniu
+	 jul+byxnSOmlMESCr8oCOwvd248U1da+x2xkY702m5A407ZSHDNrAe6btuohqsKUQ4
+	 8f2Y5iDuIiJnFjlRNqmQs6YNnMWX7eztWmKteQ3x+9BefK6Cbww7cm51FJceF6BIpB
+	 wCBCAfQVWU7EU3Sc39kM2c8mngx1vP4z89O0ShXuCzwNkvfMLi/LpRzzWmJiXMAvIK
+	 J1pdDJl9gHOzw==
+Message-ID: <sashiko-outbox-292553@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH RFC 3/3] KVM: arm64: Enable the EL2 I-cache early on CPU
+ entry
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?7LCo64+Z7ZiE?= <dhyun.cha@samsung.com>, =?utf-8?b?a3ZtYXJt?=
+ =?utf-8?b?QGxpc3RzLmxpbnV4LmRldg==?= <kvmarm@lists.linux.dev>
+Cc: "Oliver Upton" <oupton@kernel.org>, "Marc Zyngier" <maz@kernel.org>
+In-Reply-To: <20261230090009epcms1p5a14f25fcebfeee773979b116a2d14e9b@epcms1p5>
+References: <20261230085532epcms1p2dca588f65dfbb082cfc662187a816715@epcms1p2>
+ <CGME20261230085532epcms1p2dca588f65dfbb082cfc662187a816715@epcms1p5>
+ <20261230090009epcms1p5a14f25fcebfeee773979b116a2d14e9b@epcms1p5>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -61,81 +62,61 @@ List-Subscribe: <mailto:kvmarm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-Subject: [PATCH RFC 3/3] KVM: arm64: Enable the EL2 I-cache early on CPU
- entry
-Reply-To: dhyun.cha@samsung.com
-Sender: =?UTF-8?B?7LCo64+Z7ZiE?= <dhyun.cha@samsung.com>
-From: =?UTF-8?B?7LCo64+Z7ZiE?= <dhyun.cha@samsung.com>
-To: "kvmarm@lists.linux.dev" <kvmarm@lists.linux.dev>, "maz@kernel.org"
-	<maz@kernel.org>, "oupton@kernel.org" <oupton@kernel.org>
-CC: "linux-arm-kernel@lists.infradead.org"
-	<linux-arm-kernel@lists.infradead.org>, "catalin.marinas@arm.com"
-	<catalin.marinas@arm.com>, "will@kernel.org" <will@kernel.org>,
-	"mark.rutland@arm.com" <mark.rutland@arm.com>, "fuad.tabba@linux.dev"
-	<fuad.tabba@linux.dev>, "joey.gouly@arm.com" <joey.gouly@arm.com>,
-	"seiden@linux.ibm.com" <seiden@linux.ibm.com>, "suzuki.poulose@arm.com"
-	<suzuki.poulose@arm.com>, "yuzenghui@huawei.com" <yuzenghui@huawei.com>,
-	"qperret@google.com" <qperret@google.com>, =?UTF-8?B?7LCo64+Z7ZiE?=
-	<dhyun.cha@samsung.com>
-X-Priority: 3
-X-Content-Kind-Code: NORMAL
-In-Reply-To: <20261230085532epcms1p2dca588f65dfbb082cfc662187a816715@epcms1p2>
-X-CPGS-Detection: blocking_info_exchange
-X-Drm-Type: N,general
-X-Msg-Generator: Mail
-X-Msg-Type: PERSONAL
-X-Reply-Demand: N
-Message-ID: <20261230090009epcms1p5a14f25fcebfeee773979b116a2d14e9b@epcms1p5>
-Date: Wed, 30 Dec 2026 18:00:09 +0900
-X-CMS-MailID: 20261230090009epcms1p5a14f25fcebfeee773979b116a2d14e9b
-Content-Transfer-Encoding: 7bit
-Content-Type: text/plain; charset="utf-8"
-X-Sendblock-Type: AUTO_CONFIDENTIAL
-CMS-TYPE: 101P
-cpgsPolicy: CPGSC10-234,Y
-X-CFilter-Loop: Reflected
-X-CMS-RootMailID: 20261230085532epcms1p2dca588f65dfbb082cfc662187a816715
-References: <20261230085532epcms1p2dca588f65dfbb082cfc662187a816715@epcms1p2>
-	<CGME20261230085532epcms1p2dca588f65dfbb082cfc662187a816715@epcms1p5>
+MIME-Version: 1.0
+Date: Wed, 30 Dec 2026 09:10:26 +0000
 
-From: Donghyun Cha <dhyun.cha@samsung.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] KVM: arm64: missing ic iallu in ___kvm_hyp_init() after early
+  I-cache enable
+--
 
-CPU_ON and CPU_SUSPEND enter EL2 with the MMU off, and the I-cache stays
-disabled until ___kvm_hyp_init() turns it on together with the MMU. The
-I-cache does not depend on the MMU, so enable it as soon as the CPU has
-been checked to be at EL2.
+commit 411af619765d27895856b1b4eafef51cfa656bd7
+Author: Donghyun Cha <dhyun.cha@samsung.com>
 
-On the hVHE path nothing rewrites SCTLR_EL2 before the MMU is enabled, so
-the I-cache stays on. On nVHE, init_el2_state still resets SCTLR_EL2 and
-turns it off again.
+KVM: arm64: Enable the EL2 I-cache early on CPU entry
 
-Assisted-by: LLM
-Signed-off-by: Donghyun Cha <dhyun.cha@samsung.com>
----
- arch/arm64/kvm/hyp/nvhe/hyp-init.S | 9 +++++++++
- 1 file changed, 9 insertions(+)
+This commit enables SCTLR_EL2.I in __kvm_hyp_init_cpu() right after checking
+that the CPU entered at EL2, before the EL2 MMU is enabled.
 
-diff --git a/arch/arm64/kvm/hyp/nvhe/hyp-init.S b/arch/arm64/kvm/hyp/nvhe/hyp-init.S
-index d7c3245b57ce..0ab97ec9b0dc 100644
---- a/arch/arm64/kvm/hyp/nvhe/hyp-init.S
-+++ b/arch/arm64/kvm/hyp/nvhe/hyp-init.S
-@@ -214,6 +214,15 @@ SYM_INNER_LABEL(__kvm_hyp_init_cpu, SYM_L_LOCAL)
- 
- 	msr	SPsel, #1			// We want to use SP_EL2
- 
-+	/*
-+	 * The I-cache does not need the MMU, so turn it on for the rest of the
-+	 * MMU-off part of this path.
-+	 */
-+	mrs	x0, sctlr_el2
-+	orr	x0, x0, #SCTLR_ELx_I
-+	msr	sctlr_el2, x0
-+	isb
-+
- 	/*
- 	 * On a hVHE system E2H must be set before running
- 	 * __kvm_init_el2_state(), or the replay in ___kvm_hyp_init() is needed.
--- 
-2.34.1
+> diff --git a/arch/arm64/kvm/hyp/nvhe/hyp-init.S b/arch/arm64/kvm/hyp/nvhe=
+/hyp-init.S
+> index d7c3245b57cee..0ab97ec9b0dc8 100644
+> --- a/arch/arm64/kvm/hyp/nvhe/hyp-init.S
+> +++ b/arch/arm64/kvm/hyp/nvhe/hyp-init.S
+> @@ -214,6 +214,15 @@ SYM_INNER_LABEL(__kvm_hyp_init_cpu, SYM_L_LOCAL)
+> =20
+>  	msr	SPsel, #1			// We want to use SP_EL2
+> =20
+> +	/*
+> +	 * The I-cache does not need the MMU, so turn it on for the rest of the
+> +	 * MMU-off part of this path.
+> +	 */
+> +	mrs	x0, sctlr_el2
+> +	orr	x0, x0, #SCTLR_ELx_I
+> +	msr	sctlr_el2, x0
+> +	isb
 
+[Severity: High]
+Does enabling SCTLR_EL2.I while the MMU is off leave stale PoC instructions=
+ in
+the local I-cache across the MMU enable in ___kvm_hyp_init()?
+
+___kvm_hyp_init() enables the EL2 MMU with a bare "msr sctlr_el2, x0" and
+"isb", without invalidating the local I-cache.  Because .hyp.text sits
+immediately after .hyp.idmap.text with no page boundary, speculative fetches
+while the MMU is off can cache stale PoC instructions from .hyp.text.
+
+Runtime jump-label patching, such as enabling kvm_protected_mode_initialize=
+d,
+cleans only to the PoU via caches_clean_inval_pou().  On a CPU_ON or
+CPU_SUSPEND wakeup, executing stale unpatched instructions can corrupt EL2
+control flow or bypass kvm_protected_mode_initialized checks under pKVM.
+
+Using set_sctlr_el2 in ___kvm_hyp_init() (as __pkvm_init_switch_pgd already
+does) would issue "ic iallu; dsb nsh; isb" and discard any PoC-fetched lines
+before branching into .hyp.text.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230085532epcms=
+1p2dca588f65dfbb082cfc662187a816715@epcms1p2?part=3D3
