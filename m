@@ -1,59 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798621926;
-	b=frAnJJ824zD35HD5xVVfcHsm4eWfiR01V2TyhEphgY5FVrNMsgXh/IsitII06YD7qWCM
-	 j53ujwRsOdaJMvcdMao5j6VF+ed5QjSkb0AePGBWDBRbRTKc5xRMSpULeslrwsSoSrVog
-	 EX5vV0BnhIk6L8olQVQ8xEPPS3ETUgY+vY+KRzW4zxmGaKXjEUsu/Jv+7OEeV50HeCOGr
-	 K/PJ0/FWG2qxGzUMvzoWdQkApMFfdfbIMXo5GWZjVovcRNmZo1WtKv8TDL3NLrMF2FsC9
-	 QSpvfkFuE/BAtXpl3C+jMLSnVDXSZh6R9UqxG0gytSp+tVs1Vk8t8mGxQ87JD+aRw4g==
+	t=1798622038;
+	b=T1jg+6TAK0rrQdgojCDkIU54tVvPRnYiVUYZeMzM95SR80WMYrRIZ/St88a5SihTySiW
+	 nWsexYUvPvkjjYKDx0zb2Cc/o0qMMUlmTzV/Z2B5L8YFfaTJhkfnBwwWX85SjE9+UaPiw
+	 BwckTOyWItlnQE1eJrCiYq7VQegQlAU7w35U0rdeP9MC0TkUw+FLSvSkklZ8hUTE1+6Ef
+	 lg/YbCTxWQFelEg7uIJ+ZBpyw8ikFfhGUJvvUG47ymtDm3J8OFU3MFFPys7/MgEbBi4zh
+	 fZ5WyLa3nLSl8Km9Tdopc4Wt9Jxv3rXFi4//d2Pe9Cx358rVC6q7bkFWK8uZYrSCiiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798621926;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=GmtbHZI/LQMHZPlLCIRJ8mH2O0mUlqghs+XjMoreAB4=;
-	b=e+zaGCXztWKKvoN+s/XlwtqocwaxQykConrQWopJ3C363RD5FnPGrFngxVxqkfYWysp4
-	 97JMXUNCSq7bzq33s5HlX4rcvWkpIjucWeXDoBSxdBdW3rHz5p9WCWPk6OyQNQd+W6LAl
-	 3lGwuqX4kqjv88I1LalZPcV8RMUt8xIisgKkD6/o18kCXPXl1hBm2UTO0HdBk7sGMoUEm
-	 MW42w0q3xYP/tAdavG0u0jSuHyvEdB8word2Km1DQgFnP1KmT3H7jyQyFoCHdgx2HXKIK
-	 sktZEzkcMhqHNWBjjyjsvYISschuc17nj94MMea8/jnN+a/xZHvM7wcToNm21C86ZGQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798622038;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=GAKD/7vPn70n84CVgCJd8SKbzcB2MVTc2baWDoseZLM=;
+	b=TsVLfmMmSw+R9tWVA6izNE0dv6cVirX933S5JB+ybW2KEKKyndqRI/A2OTJnMqPzBbhm
+	 GjIy4aLKhvwlIteGOoKVAQwIisZR5CNrepT0bpPVl+VvA/hfPvuEHyIYuJp9qbjGpDuRR
+	 Ktfd76RNynO5t94zeQJK3fAstB7ABUEQQigFlHZye9NimYoHQ06nki3//Fqfhqgp7mnNK
+	 CvOmiL5bw+ZPqOj2g8J7cTURXQj/8V+sWN4/d3qAY+Q4U5RmjRk2398Kc5UyAQ86a5yB8
+	 ZmKn6S7CxMG/FruVqODaOMN7DD4PDLlYEMsNUQl9EFD3gHGKJlzGL6fDeAJSAYsUXhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hyHrTckd;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XvLTxhyP;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 732A9606A31F
-	for <kvmarm@lists.linux.dev>; Wed, 30 Dec 2026 09:12:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9AC9606A689
+	for <kvmarm@lists.linux.dev>; Wed, 30 Dec 2026 09:13:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9AC9606A689
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hyHrTckd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB8871F000DA;
-	Wed, 30 Dec 2026 09:12:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798621926;
-	bh=GmtbHZI/LQMHZPlLCIRJ8mH2O0mUlqghs+XjMoreAB4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hyHrTckdmSnY4iypP+yYQSTuCbcypr2abC2l9eWMpEmjlQZVVBs3QSp9zJuNjhubO
-	 Yugfv+Hdjbj0jMgj2kmF563z4zfc9ed0/Ha7vd7XigO63NfxEJ/nZpcLS1/Sf8F2dK
-	 dXXYW0V0wEmcaX5nYEGd32echS9Wj15tuziSxwxReXAG9L6Lmg8TUYIociBJmEgMfC
-	 azUT3AcGY0ZnoE9LJwZF7HLdO3frRSaoE7+QaNAS0ScTEhCB75UQxSSoReY+gtVnyr
-	 iLqTlotMsYipO5126CkZPrCDLPMS9SodAApoivjGcrdleYqTAObx/kCKxj5oa9ZxXu
-	 d7NDyf3pyLMGQ==
-Message-ID: <sashiko-outbox-292559@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC 2/3] KVM: arm64: Run __kvm_init_el2_state() with the
- MMU on on hVHE CPU entry
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?7LCo64+Z7ZiE?= <dhyun.cha@samsung.com>, =?utf-8?b?a3ZtYXJt?=
- =?utf-8?b?QGxpc3RzLmxpbnV4LmRldg==?= <kvmarm@lists.linux.dev>
-Cc: "Oliver Upton" <oupton@kernel.org>, "Marc Zyngier" <maz@kernel.org>
-In-Reply-To: <20261230085915epcms1p2981f5054c7c5cae4fdde1ee0947860e3@epcms1p2>
-References: <20261230085532epcms1p2dca588f65dfbb082cfc662187a816715@epcms1p2>
- <CGME20261230085532epcms1p2dca588f65dfbb082cfc662187a816715@epcms1p2>
- <20261230085915epcms1p2981f5054c7c5cae4fdde1ee0947860e3@epcms1p2>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XvLTxhyP
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bdc22dc8efso67194645e9.1
+        for <kvmarm@lists.linux.dev>; Wed, 30 Dec 2026 01:13:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798622036; x=1799226836; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=GAKD/7vPn70n84CVgCJd8SKbzcB2MVTc2baWDoseZLM=;
+        b=XvLTxhyP2hLuHJKsBbAaW+KE4WDg2F6wCzXsj8VBUjJDowAgufBkod8vPHWrlKYP1u
+         VboJltLmN4fj16kOi4pEQ2L0wuMMtsE0Ie4DwI8mDwPrvufiZYPV5jYWFRn/2ubEJX7V
+         jsOufMIdRrL+tStGxfc++5Wlks1PCY1UsJz67RGosS84ycnq4oXih7WZBZ3aO+n/r1oZ
+         6CdtMOnu/119Pv8KKqHJ9uroDTeJVuFvvHemwf2tdCYSF5aOkx8uGEYdgl4idaUMO1Cl
+         RLmEExQ+P7fDn0Qn1BVUXRe1NnQ7QaxzF0N0MYWPKZR90iGJnJxJ+NcG6tOtyDoFiFIf
+         guDA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798622036; x=1799226836;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=GAKD/7vPn70n84CVgCJd8SKbzcB2MVTc2baWDoseZLM=;
+        b=182UhFUhyBmNEHFKBPTyMy+Pb4X4StqFgID/3edxW+zGW+ihdicq7dWPEyjO6ogIuE
+         Q0upQ8P8L/mfAiBD/EHM1ak9BNTlPrKdExTEvYaKlB1k10+e9ljv1Y1Bn/27vpoK0Vl8
+         46gBaPGXDUbbr2XNwPV/EpwJVQqJKyDyAkzg6skgChgHQ+HHsGBAOfY3YDHfDOQXxsFT
+         eanm0puqSdjTdQDNH0GYW4BUvbenCQFtBNB27P4Y9msoKFfQaarsMmOQVrbxsIIcm3P/
+         TK3Cj4Irc4e/Mr8HCj3eWV22t8xDCtVp5hy79IQLRDqsg7dePKyTxo0HBEAIOX9xLcJU
+         U6eg==
+X-Forwarded-Encrypted: i=1; AL+hErFodxxiBxvIr7xE8b35SqXTjVpzTXAIg7n4i6eECs7x/onCkZiwSotM3waVlFx6nF3BVnS02oQ=@lists.linux.dev
+X-Gm-Message-State: AB4q+uGLHX8EfsRTpvSOZC66ZPHIleuizsz8uFzeV5idyorcnpilJwP6
+	8JgSqpo9FmMWOm+r4IR9KONX1Kh7NRad7tIHKUwtdHMsn+7r3afMQLaN
+X-Gm-Gg: AZFdTZeqqiVPjzgDtVeHza0Yf/y2ZQTFEF+LV7uYR4IHVN8jYYoDnuBzklDjqxESe+f
+	s1IVX7q8WBss6ZMfCf3qRo9hn6qzCE99EYU0r9uKQxqh8NeTj5NQKzW97cnIKqD1v0qhL/LDomr
+	QewcuOmEIN+XFxoYtY2hbPFUNE8Tl/JoffmEJVyw9FXlDP5nRTceXM0rU0/cezoVf2DHJyHIBMX
+	P47hSHOtNNPiOZRzx5Le1KulB9A3cTfpJmmA2zoOCig2ytdh/5I/compcCpU8A8i3/fU94y9mIQ
+	DoPmpgNOeBqRJFX5szo+DhVcch7NC1jdgxSmHCoZ+004FFGd7GUH6ahJ6owKi9w5UT6j/G5KXJI
+	GmgiyAazxCkfLigde7Qs2pJmrZh7vHI7+jcsjlicxktOByh3iQbKdqxbwjWx98eSi2oQC8QgcNO
+	4l+SpJYAJpris8Nly1n5RMhXvoPthizgd2C969vjnfBSTDFuZ1YBh+xt7d0P6qW3tV349v5yCrn
+	4yH+hJs/XjUm7cz5EujJegsosvCe75bPyksbIiGBVogpmXdUKUSIkMMvESZotNcLKud+2rXnPKN
+	bOOSY48dXdY56F90ICUByXriicGF4eWMmDugQqar5Obw6/FDuH2tLfBc0Qdys6jjXTVOyJWPC/N
+	K4VRaIrpjThieYw==
+X-Received: by 2002:a05:600c:3509:b0:4bf:3937:a99 with SMTP id 5b1f17b1804b1-4bf39370d84mr121370125e9.11.1798622035897;
+        Wed, 30 Dec 2026 01:13:55 -0800 (PST)
+Received: from PKL-HASEEBA-LT.. ([39.36.39.253])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bddfe1fc2fsm346351305e9.0.2026.12.30.01.13.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 01:13:55 -0800 (PST)
+From: Haseeb Ashraf <haseebashraf091@gmail.com>
+To: linux-arm-kernel@lists.infradead.org,
+	Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>,
+	kvmarm@lists.linux.dev
+Cc: Haseeb Ashraf <haseeb.ashraf@siemens.com>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Quentin Perret <qperret@google.com>,
+	Mark Rutland <mark.rutland@arm.com>,
+	D Scott Phillips <scott@os.amperecomputing.com>,
+	Zaid Alali <zaidal@os.amperecomputing.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Sean Christopherson <seanjc@google.com>,
+	linux-doc@vger.kernel.org,
+	kvm@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH v3 0/4] KVM: arm64: Work around AmpereOne timer erratum AC04_CPU_14
+Date: Wed, 30 Dec 2026 14:13:43 +0500
+Message-ID: <20261230091347.346701-1-haseebashraf091@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -63,89 +117,119 @@ List-Unsubscribe: <mailto:kvmarm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kvmarm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 09:12:05 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] KVM: arm64: __kvm_init_el2_state_late() zeroes live VTTBR_EL2
-  without TLBI
-- [Low] KVM: arm64: dead msr_hcr_el2 write and stale comments in
-  __kvm_hyp_init_cpu()
---
+From: Haseeb Ashraf <haseeb.ashraf@siemens.com>
 
-commit b9dd3a2ef222886ab9f86cd4ad352bb0ff9d601f
-Author: Donghyun Cha <dhyun.cha@samsung.com>
+AmpereOne AC04 and AC04_1 r0p0 are affected by erratum AC04_CPU_14:
+when a timer compare value is at least 2^63 counts away from the
+counter, the timer condition can be inverted. An enabled virtual timer
+with CVAL set to all ones can therefore assert ISTATUS and deliver an
+interrupt that does not clear, which can leave the guest stalled. Such
+a CVAL is a valid deadline that any guest may program, and the
+architecture requires that the timer does not fire before it.
 
-KVM: arm64: Run __kvm_init_el2_state() with the MMU on on hVHE CPU entry
+KVM already emulates the timers for a broken CNTVOFF_EL2 and for a
+missing CNTPOFF_EL2: the registers trap, the vCPU holds the guest's
+CVAL, and the hardware gets a value derived from it. Patch 2 forces
+that emulation on the affected CPUs, with a zero offset too and for any
+host mode, and adds the only new logic: a limit on the distance between
+the CVAL given to the hardware and the counter, in timer_apply_offset().
+As for the broken CNTVOFF_EL2, a guest hypervisor leaves the erratum to
+L0.
 
-This commit defers EL2 state initialization on hVHE PSCI CPU_ON and
-CPU_SUSPEND entry until after ___kvm_hyp_init_hvhe_resume() enables the
-MMU, invoking a new __kvm_init_el2_state_late() helper that skips
-__init_el2_sctlr and saving/restoring VTTBR_EL2 across the call.
+Patch 1 is a separate fix: kvm_counter_compute_delta() can return 0,
+which means expired, for a timer that is far from its deadline, and the
+workaround relies on it for every trapped CTL read. Patch 3 lets the
+host emulate the virtual timer registers of protected guests, as it
+does for the physical timer. Patch 4 adds a selftest for deadlines 2^63
+counts ahead.
 
-> diff --git a/arch/arm64/kvm/hyp/nvhe/hyp-init.S b/arch/arm64/kvm/hyp/nvhe=
-/hyp-init.S
-> index 318598e41f3ae..d7c3245b57cee 100644
-> --- a/arch/arm64/kvm/hyp/nvhe/hyp-init.S
-> +++ b/arch/arm64/kvm/hyp/nvhe/hyp-init.S
-> @@ -226,11 +226,24 @@ SYM_INNER_LABEL(__kvm_hyp_init_cpu, SYM_L_LOCAL)
->  	b.eq	.Lhyp_init_cpu_nvhe
-> =20
->  	msr_hcr_el2 x0
-> -	bl	__kvm_init_el2_state
+Testing
+=======
 
-[Severity: Low]
-Is this msr_hcr_el2 write now dead code?
+The problem was first seen on AmpereOne with QNX as an L1 guest
+hypervisor and as an L2 guest: both stalled on a timer interrupt that
+never cleared. Both stalls reproduce without this series and are
+resolved with it.
 
-Now that __kvm_init_el2_state() no longer runs here, nothing reads
-HCR_EL2 before ___kvm_hyp_init_hvhe_resume() overwrites it with
-NVHE_INIT_HCR_EL2, which already has HCR_EL2_E2H set.  This leaves an
-unused HCR_EL2 write and barrier executing with the MMU and caches off.
+Under QEMU TCG, with a test-only CPU property that makes the generic
+timers compare signed, as the erratum does, and the AmpereOne MIDR (TCG
+checks the behaviour, not the timing or the performance):
 
-The comments above ___kvm_hyp_init_hvhe_resume() and in
-__kvm_hyp_init_cpu() also still state that __kvm_init_el2_state() runs
-with E2H set before ___kvm_hyp_init_hvhe_resume(), which no longer
-matches the code.
+ - Without the series, the existing arch_timer_edge_cases test fails in
+   VHE and protected nVHE mode, and the plain and protected WFI tests
+   reproduce the all-ones deadline failure.
+ - With the series, arch_timer, arch_timer_edge_cases (including the new
+   far-deadline check) and the WFI tests pass in VHE, nested (VHE+NV2),
+   nVHE, protected nVHE and protected hVHE. hello_el2 passes in nested
+   mode, and both protected modes pass the protected WFI test.
+ - With correct timers, the same tests pass in VHE and protected nVHE,
+   with the AmpereOne MIDR (workaround active) and with a stock CPU
+   (workaround inactive).
 
-> +
-> +	/*
-> +	 * Run __kvm_init_el2_state() with the MMU and the caches on. It
-> +	 * overwrites VTTBR_EL2, which ___kvm_hyp_init_hvhe_resume() sets from
-> +	 * the init params, so keep the value in x24 (free on this path) and
-> +	 * write it back afterwards.
-> +	 */
-> +	ldr	x24, [x28, #NVHE_INIT_VTTBR]
-> =20
->  	/* Enable MMU, set vectors and stack. */
->  	mov	x0, x28
->  	bl	___kvm_hyp_init_hvhe_resume	// Clobbers x0..x2
-> +
-> +	/* The init code reads hyp data, so run it from the hyp mapping. */
-> +	ldr	x1, =3D__kvm_init_el2_state_late
-> +	blr	x1				// Clobbers x0..x2
-> +
-> +	msr	vttbr_el2, x24
->  	b	.Lhyp_init_cpu_leave
+The QEMU change and the protected-guest WFI test are available on
+request.
 
-[Severity: High]
-Can zeroing VTTBR_EL2 while HCR_EL2.VM is already enabled risk
-speculative Stage-2 walks to physical address 0 and stale VMID 0 TLB
-entries?
+The series applies on top of 87b69755cfd3.
 
-On pKVM with hVHE, ___kvm_hyp_init_hvhe_resume() enables HCR_EL2.VM,
-installs host_mmu's VTTBR_EL2 (VMID 0), and runs tlbi alle1 while EL1
-Stage-1 registers are still uninitialized.  __kvm_init_el2_state_late()
-then runs __init_el2_stage2 (msr vttbr_el2, xzr) followed by isb.
+Changes since v2:
 
-Restoring VTTBR_EL2 from x24 has no preceding dsb nsh, no subsequent
-isb, and no Stage-2 TLB invalidation before entering EL1.  On CPUs with
-ARM64_WORKAROUND_SPECULATIVE_AT, this can speculatively allocate VMID 0
-TLB entries from PA 0x0, risking external aborts or isolation breaks.
+ - Reuse the broken CNTVOFF_EL2 and missing CNTPOFF_EL2 emulation as it
+   is, forced on the affected CPUs and also with a zero offset, instead
+   of a separate code path. This is one patch, and has no host mode
+   restriction (nVHE is covered too). The counter is trapped with an
+   offset only, as before.
+ - Drop the handling of missing FEAT_ECV: these CPUs always have it.
+ - Do not apply the workaround in a guest hypervisor: only match CPUs
+   that implement both FEAT_VHE and FEAT_E2H0, so that L0 alone handles
+   the erratum.
+ - pKVM: do not emulate the registers in EL2, let the host do it as for
+   the physical timer. With the erratum, EL2 no longer writes its own
+   copy of the vtimer state back to the hardware.
+ - Drop the KUnit test and use counter values valid for any counter
+   width in the selftest.
+ - Replace the patch that made the cycles to ns conversion overflow safe
+   with a smaller one: do not return 0 when the conversion wraps for a
+   far away deadline.
 
-Omitting __init_el2_stage2 from __init_el2_state_no_sctlr alongside
-__init_el2_sctlr would leave VTTBR_EL2 intact and drop the x24
-save/restore altogether.
+Changes since v1:
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230085532epcms=
-1p2dca588f65dfbb082cfc662187a816715@epcms1p2?part=3D2
+ - Add a Fixes tag to the cycle-to-nanosecond conversion fix.
+ - Remove the AArch32 virtual timer register additions and correct the
+   hardware CVAL translation when the CNTVOFF workaround is active.
+ - Handle the virtual timer accesses of protected guests in EL2 rather
+   than forwarding them to the host, in a separate patch.
+ - Require KUNIT=y and make the KUnit tests table-driven boundary
+   checks.
+ - Replace the far-deadline and nested selftests with one short check
+   in arch_timer_edge_cases that does not wait.
+ - Update the testing results.
+
+v2: https://lore.kernel.org/kvmarm/cover.1798440271.git.haseeb.ashraf@siemens.com/
+v1: https://lore.kernel.org/kvmarm/cover.1796901286.git.haseeb.ashraf@siemens.com/
+
+Haseeb Ashraf (4):
+  KVM: arm64: timer: Don't report an unexpired timer as expired
+  KVM: arm64: Work around AmpereOne timer erratum AC04_CPU_14
+  KVM: arm64: pkvm: Let the host emulate the vtimer registers
+  KVM: selftests: arm64: Test timer deadlines 2^63 counts ahead
+
+ Documentation/arch/arm64/silicon-errata.rst   |  2 +
+ arch/arm64/Kconfig                            | 20 +++++++
+ arch/arm64/kernel/cpu_errata.c                | 34 +++++++++++
+ arch/arm64/kvm/arch_timer.c                   | 51 +++++++++++++---
+ arch/arm64/kvm/hyp/nvhe/hyp-main.c            |  9 +++
+ arch/arm64/kvm/hyp/nvhe/sys_regs.c            |  3 +
+ arch/arm64/kvm/hyp/nvhe/timer-sr.c            |  7 ++-
+ arch/arm64/kvm/hyp/vhe/switch.c               |  8 ++-
+ arch/arm64/tools/cpucaps                      |  1 +
+ include/kvm/arm_arch_timer.h                  | 58 ++++++++++++++++++-
+ .../kvm/arm64/arch_timer_edge_cases.c         | 58 +++++++++++++++++++
+ 11 files changed, 235 insertions(+), 16 deletions(-)
+
+
+base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+-- 
+2.43.0
+
