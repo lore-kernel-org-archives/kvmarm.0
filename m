@@ -1,72 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798800143;
-	b=5CWdCPwEnUQEPuUfJQbtk1tTySCcB2HZUdINnDdhNhkBVvgMLb4fqD2J7/1HZJ7SxEmG
-	 6YAzqUNyQEpTah1ou2TaQL8hwM7jog6Pl5La5wkhTt+xjNEHIbat8FZ0/t3BUciOp6ZZs
-	 6l2lNw1PSg8/hvyhigWzW10YEwSi64PaiOsLJZEb1F9W1feb1WqkCKxXXQoPqxYe3Up7+
-	 YqbNAdbMvfqwj44bdqCpXqdgS8Tl2UKnX/sT1IhShLSnkajqmYcMqeMafRJOJr602awuF
-	 ub9FVNVW6ZFCUR3SUbdCUSDJjdQi4Suvlin1NK52UfZs4qktlzRCUwouML7ZxWbJikg==
+	t=1798802333;
+	b=jfTOArBOYIDZjbhSXjzlFi7lTCsS1pHXvyrqFRhfCpy4fWgLuq6gy2IL0apHc7INLMD+
+	 inAugNLVUio5y9ZD28nwhazlGleNBqOXGp9qfwTWqBnT0kDoMbTziXU1+bDMc/Psr/1Kx
+	 +HvAVw8kL56y8gEmV2Wj1XE4J7qQsFPpJ+6Nyvf04bTzSVpdz5O4hjsRxe6hE2Gu9KWuc
+	 JY4tz65NhQsGHv1MyHP93fKGNMJYV4rASM9xugCXnazpA/5IDefG05587IhNPcVcPxr1+
+	 CihurGH1ktmCj6nAKKGnLIWKGCAO9oacaeLGGucDP8sgSmdz7yyRObIzHE3vvUrkVSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798800143;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798802333;
 	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
 	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
 	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
 	 X-SA-Exim-Scanned;
-	bh=wK1Mkc7CXh3DCKcJ+Mndbqfayj0uT1Ut/ZhFVY4nGm4=;
-	b=1+J6y7kGNjR8pJzueoBWot8Du4wunyRmybUsZs2tnP3BwDLrp61OeNo4ogcGGbBWeGnE
-	 FRzWT4Lgu+uAPfWAuxp8GBq2Xgm4RrvHBYdVucAM3FTrM7OP1RF7/19bEW5dVCXW+qzct
-	 W20da6G7u0/LiPEv+HSA6Me6WMyFKqXpS9AQCFv5QTjfLwQtoe8QaAcFx0XpNI2bYxeO3
-	 MsnSwzXV0iQj9xGoOkwZWR2DRqC4dLFlWMYqqPSe2QnlFvs6LxgTAQa9KURH1Grab+c59
-	 6YBwD8vl+H6Pq5b0mVYky9OE/XNVPRWbCpPVHusmuxA8JBfOfOjy5N0FJW+MLyWYA6A==
+	bh=4Q4mxzCCvValuJ1hUOJGYnPuMsbx+GG/0pYbZzHgy4g=;
+	b=ZrQHHdhSlzOl2Sg+gxwep9q7eThVLorLLXdJs0T8e8VMoRTx0TnuJ1UvqW57MsK0il0V
+	 uAzaMGoxlku3c4mfrqtfRd1rGlj7ERrwogw/XN0rzA3CtOjm9HFqvstUF2dTk6YS8ZUXS
+	 BtnRIemQXrOGUCsO5QZpwXyj1OyTfq3VasYSL5Lz82RHkwt5lwcsbJderApSMkHw2yO9D
+	 g7X0cN0IiXsQhFfWH8NKd/r2oKzA7o0hVBPxTDqYW6umOjyLZocnIcrvl7KvXrBly1nRS
+	 UwTRf+rwmpaIHGiHo+r41hAMcD6bekDtWz+eaEQufOk+6d0IPYw79f3c74SsN248lUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="XInK0/o6";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ecK0446+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08662606A31F;
-	Fri,  1 Jan 2027 10:42:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D884606A31F;
+	Fri,  1 Jan 2027 11:18:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XInK0/o6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 71AB91F000C4;
-	Fri,  1 Jan 2027 10:42:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ecK0446+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B7A451F000CA;
+	Fri,  1 Jan 2027 11:18:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798800142;
-	bh=wK1Mkc7CXh3DCKcJ+Mndbqfayj0uT1Ut/ZhFVY4nGm4=;
+	s=k20260515; t=1798802332;
+	bh=4Q4mxzCCvValuJ1hUOJGYnPuMsbx+GG/0pYbZzHgy4g=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=XInK0/o6N51xPN7MFXbdtdKOlx9uzTZrdcAz+7vSN7IJpwg0DUrXX5e0P5svJ0tGn
-	 l+Ka8G750PwkqL8Hz1NkD5FKiw0eZlaq951IF3lDO+rVnE5CMROa19BNofwe1SJeje
-	 UHaq1hzqlAjHBVeUdAeM3kpc1GFF2vZfoegnKAlM9EQUTG84ApxKCzM1eEEJrcl97R
-	 WiJp2lQOf5Ky3CgOgW2LwL/XUSxWa+pLKbvlgrc6pta0uyhuLxNfR604Aehxk+tTnp
-	 VKkbq/xjSHbxUh+czo6s189R6JfoISl5QhTqzCwL3PdUadEHyKth51pQXUrhVjIGJI
-	 fSQ9emQBh/J1A==
+	b=ecK0446+bX+3+lPeEJrocmzxGUZ0ytcrPLMwo/j+msK8ChWvM8kzGbvtSsthLMZWe
+	 U9ko5EjjUrE2wBxefVnZ5Fr8I+4De2/RG8oxeAw3KKsSbyEXrFpMnb2Wyzks5CtSE9
+	 swdXN4Qubup0vFEUuT8ox+E6TfexITZXMMmLrHcgWzpM13naHDCmxdNf8+Qe/zOMSE
+	 /Q/9OEBZNEQPVKBCyr2BTIRhtK/VqKw9hQZ2HDDtDf2zUKleVc32sp/VkhrVRBguvN
+	 IasEbqpyC6jbGQuh9mt7MLiXL3BUDsZsxU6MNeA0uQhyzQ7Kb6B8DjAbdAQq/p/29U
+	 ZYYHYb303FmMg==
 Received: from sofa.misterjones.org ([185.219.108.64] helo=lobster-girl.misterjones.org)
 	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.98.2)
 	(envelope-from <maz@kernel.org>)
-	id 1xja5P-0000000GqzG-486C;
-	Fri, 01 Jan 2027 10:42:20 +0000
-Date: Fri, 01 Jan 2027 10:44:15 +0000
-Message-ID: <87ld54fm2o.wl-maz@kernel.org>
+	id 1xjaen-0000000GrDu-3dxm;
+	Fri, 01 Jan 2027 11:18:50 +0000
+Date: Fri, 01 Jan 2027 11:20:59 +0000
+Message-ID: <87jykofkdg.wl-maz@kernel.org>
 From: Marc Zyngier <maz@kernel.org>
-To: Wei-Lin Chang <weilin.chang@arm.com>
-Cc: kvmarm@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	kvm@vger.kernel.org,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Oliver Upton <oupton@kernel.org>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Sascha Bischoff <sascha.bischoff@arm.com>,
-	Jia He <justin.he@arm.com>
-Subject: Re: [PATCH 1/8] KVM: arm64: Move timer PPI unmasking to GICv3 load on GICv5 hosts
-In-Reply-To: <lrt2v23tr2xexbo2gwdie5pturoi3fols75diqbppom4wlypid@fqmg45esztqh>
-References: <20261218145455.3631025-1-maz@kernel.org>
-	<20261218145455.3631025-2-maz@kernel.org>
-	<lrt2v23tr2xexbo2gwdie5pturoi3fols75diqbppom4wlypid@fqmg45esztqh>
+To: Mostafa Saleh <smostafa@google.com>
+Cc: linux-arm-kernel@lists.infradead.org,
+	kvmarm@lists.linux.dev,
+	linux-kselftest@vger.kernel.org,
+	oupton@kernel.org,
+	fuad.tabba@linux.dev,
+	joey.gouly@arm.com,
+	seiden@linux.ibm.com,
+	yuzenghui@huawei.com,
+	catalin.marinas@arm.com,
+	will@kernel.org,
+	mark.rutland@arm.com,
+	suzuki.poulose@arm.com,
+	seanjc@google.com,
+	pbonzini@redhat.com,
+	shuah@kernel.org,
+	Punit Sharma <punitsharmas@google.com>
+Subject: Re: [PATCH 1/2] KVM: arm64: vgic-v3: Notify irqfds on EOI even if not seen active
+In-Reply-To: <azafAQ32iHoLMS6M@google.com>
+References: <20261229125417.3639792-1-smostafa@google.com>
+	<20261229125417.3639792-2-smostafa@google.com>
+	<87pkuhfsn6.wl-maz@kernel.org>
+	<azafAQ32iHoLMS6M@google.com>
 User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
  FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
  (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
@@ -81,162 +87,275 @@ Precedence: list
 MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
 Content-Type: text/plain; charset=US-ASCII
 X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: weilin.chang@arm.com, kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org, kvm@vger.kernel.org, seiden@linux.ibm.com, joey.gouly@arm.com, suzuki.poulose@arm.com, oupton@kernel.org, yuzenghui@huawei.com, fuad.tabba@linux.dev, sascha.bischoff@arm.com, justin.he@arm.com
+X-SA-Exim-Rcpt-To: smostafa@google.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, linux-kselftest@vger.kernel.org, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, suzuki.poulose@arm.com, seanjc@google.com, pbonzini@redhat.com, shuah@kernel.org, punitsharmas@google.com
 X-SA-Exim-Mail-From: maz@kernel.org
 X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-On Mon, 28 Dec 2026 23:19:38 +0000,
-Wei-Lin Chang <weilin.chang@arm.com> wrote:
+On Thu, 31 Dec 2026 18:29:21 +0000,
+Mostafa Saleh <smostafa@google.com> wrote:
 > 
-> Hi Marc and Sascha,
-> 
-> On Fri, Dec 18, 2026 at 02:54:47PM +0000, Marc Zyngier wrote:
-> > From: Sascha Bischoff <sascha.bischoff@arm.com>
+> On Thu, Dec 31, 2026 at 02:10:05PM +0000, Marc Zyngier wrote:
+> > On Tue, 29 Dec 2026 12:54:16 +0000,
+> > Mostafa Saleh <smostafa@google.com> wrote:
+> > > 
+> > > When a level-triggered SPI is injected into a VM, the guest can ack and
+> > > deactivate it within the same vCPU run. This raises a maintenance
+> > > interrupt, which exits the guest. kvm_vgic_sync_hwstate() then calls
+> > > vgic_fold_state() and vgic_v3_fold_lr_state(), which inspects each LR
+> > > in vgic_v3_fold_lr(). If the guest has handled the interrupt, this
+> > > calls kvm_notify_acked_irq() to lower the virtual line and trigger
+> > > resampling, so that VFIO unmasks the physical interrupt.
+> > > 
+> > > KVM decides whether the interrupt was deactivated with:
+> > > 
+> > >   deactivated = irq->active && !(val & ICH_LR_ACTIVE_BIT);
+> > > 
+> > > However, the LR state is only copied to irq->active when the LRs are
+> > > folded, so KVM misses that the interrupt was briefly active during the
+> > > last vCPU run. The notification is then skipped, so the virtual line
+> > > stays asserted and KVM injects the same interrupt again after each EOI.
+> > > This repeats until an unrelated exit, such as a host timer tick, lands
+> > > between the guest's ack and EOI and lets KVM see the interrupt active.
+> > > Until then, VFIO keeps the physical interrupt masked, so the next
+> > > device interrupt is delayed.
+> > > 
+> > > Also treat an interrupt as deactivated if it was in an LR that now
+> > > signals an EOI maintenance interrupt. Emulated deactivations, such as a
+> > > trapped DIR write, still check irq->active. Add an argument to
+> > > vgic_v3_fold_lr() to tell the two apart, as checking irq->on_lr instead
+> > > is racy: vgic_v3_deactivate() drops irq->irq_lock before folding, so
+> > > another vCPU can load the interrupt into an LR in between and cause a
+> > > spurious notification.
+> > > 
+> > > Fixes: 1c3b3cadcd69 ("KVM: arm64: GICv3: Add SPI tracking to handle asymmetric deactivation")
+> > > Reported-by: Punit Sharma <punitsharmas@google.com>
+> > > Signed-off-by: Mostafa Saleh <smostafa@google.com>
+> > > ---
+> > >  arch/arm64/kvm/vgic/vgic-v3.c | 16 +++++++++++-----
+> > >  1 file changed, 11 insertions(+), 5 deletions(-)
+> > > 
+> > > diff --git a/arch/arm64/kvm/vgic/vgic-v3.c b/arch/arm64/kvm/vgic/vgic-v3.c
+> > > index 65b77fb35be3..38cd21171bcb 100644
+> > > --- a/arch/arm64/kvm/vgic/vgic-v3.c
+> > > +++ b/arch/arm64/kvm/vgic/vgic-v3.c
+> > > @@ -71,7 +71,7 @@ static bool lr_signals_eoi_mi(u64 lr_val)
+> > >  	       !(lr_val & ICH_LR_HW);
+> > >  }
+> > >  
+> > > -static void vgic_v3_fold_lr(struct kvm_vcpu *vcpu, u64 val)
+> > > +static void vgic_v3_fold_lr(struct kvm_vcpu *vcpu, u64 val, bool from_lr)
+> > >  {
+> > >  	struct vgic_irq *irq;
+> > >  	bool is_v2_sgi = false;
+> > > @@ -93,7 +93,13 @@ static void vgic_v3_fold_lr(struct kvm_vcpu *vcpu, u64 val)
+> > >  		/* Always preserve the active bit for !LPIs, note deactivation */
+> > >  		if (irq->intid >= VGIC_MIN_LPI)
+> > >  			val &= ~ICH_LR_ACTIVE_BIT;
+> > > -		deactivated = irq->active && !(val & ICH_LR_ACTIVE_BIT);
+> > > +
+> > > +		/*
+> > > +		 * The guest can ack and deactivate an IRQ between two folds, so
+> > > +		 * one that was in an LR may never have been seen active.
+> > > +		 */
+> > > +		deactivated = (irq->active && !(val & ICH_LR_ACTIVE_BIT)) ||
+> > > +			      (from_lr && lr_signals_eoi_mi(val));
+> > >  		irq->active = !!(val & ICH_LR_ACTIVE_BIT);
+> > >  
+> > >  		/* Edge is the only case where we preserve the pending bit */
+> > > @@ -153,7 +159,7 @@ void vgic_v3_fold_lr_state(struct kvm_vcpu *vcpu)
+> > >  	DEBUG_SPINLOCK_BUG_ON(!irqs_disabled());
+> > >  
+> > >  	for (int lr = 0; lr < cpuif->used_lrs; lr++)
+> > > -		vgic_v3_fold_lr(vcpu, cpuif->vgic_lr[lr]);
+> > > +		vgic_v3_fold_lr(vcpu, cpuif->vgic_lr[lr], true);
+> > >  
+> > >  	cpuif->used_lrs = 0;
+> > >  	if (!irq)
+> > > @@ -189,7 +195,7 @@ void vgic_v3_fold_lr_state(struct kvm_vcpu *vcpu)
+> > >  		if (lr & ICH_LR_HW)
+> > >  			vgic_v3_deactivate_phys(FIELD_GET(ICH_LR_PHYS_ID_MASK, lr));
+> > >  
+> > > -		vgic_v3_fold_lr(vcpu, lr);
+> > > +		vgic_v3_fold_lr(vcpu, lr, false);
+> > >  		eoicount--;
+> > >  	}
+> > >  }
+> > > @@ -286,7 +292,7 @@ void vgic_v3_deactivate(struct kvm_vcpu *vcpu, u64 val)
+> > >  	if ((lr & ICH_LR_HW) && !vgic_state_is_nested(vcpu))
+> > >  		vgic_v3_deactivate_phys(FIELD_GET(ICH_LR_PHYS_ID_MASK, lr));
+> > >  
+> > > -	vgic_v3_fold_lr(vcpu, lr);
+> > > +	vgic_v3_fold_lr(vcpu, lr, false);
+> > >  
+> > >  put:
+> > >  	vgic_put_irq(vcpu->kvm, irq);
 > > 
-> > KVM masks host delivery of the timer PPIs when it loads a vCPU on a
-> > vGICv5 platform so that the timers can signal the guest directly using
-> > DVI. It unmasks the PPIs when putting the vCPU, which can take the IRQ
-> > descriptor lock while the scheduler holds the runqueue lock. Lockdep
-> > can combine this with the opposite dependency from a device IRQ's
-> > affinity notifier because the two descriptors share a lock class.
+> > This doesn't feel quite right. There is no reason why the folding
+> > process should be any different based on how we deactivate an IRQ, be
+> > it by trapping or normal handling.
 > > 
-> > The guest's hardware timers are already disabled in timer_save_state()
-> > and the host uses a separate PPI for its timer. Therefore, we can
-> > leave the guest timer PPIs masked on vGICv5 put.
-> > 
-> > A GICv3 guest on the same host needs its timer PPIs enabled for host
-> > delivery, and thus we unmask them again when entering a vGICv3-based
-> > guest. The existing Active update leaves the Enable bit alone, so
-> > unmask each PPI after restoring its Active state on GICv3 vCPU load.
-> > This removes the timer descriptor lock acquisition from schedule-out.
-> > 
-> > Fixes: 9491c63b6cd7 ("KVM: arm64: gic-v5: Enlighten arch timer for GICv5")
-> > Reported-by: Jia He <justin.he@arm.com>
-> > Link: https://lore.kernel.org/all/AS2PR08MB97869EA200D80B59F3939235F75F2@AS2PR08MB9786.eurprd08.prod.outlook.com/
-> > Signed-off-by: Sascha Bischoff <sascha.bischoff@arm.com>
-> > Signed-off-by: Marc Zyngier <maz@kernel.org>
-> > ---
-> >  arch/arm64/kvm/arch_timer.c | 36 ++++++++++++++++++++++++------------
-> >  1 file changed, 24 insertions(+), 12 deletions(-)
-> > 
-> > diff --git a/arch/arm64/kvm/arch_timer.c b/arch/arm64/kvm/arch_timer.c
-> > index b2c5ba499aa5a..93111161b7d39 100644
-> > --- a/arch/arm64/kvm/arch_timer.c
-> > +++ b/arch/arm64/kvm/arch_timer.c
-> > @@ -948,12 +948,6 @@ void kvm_timer_vcpu_put(struct kvm_vcpu *vcpu)
-> >  
-> >  	if (kvm_vcpu_is_blocking(vcpu))
-> >  		kvm_timer_blocking(vcpu);
-> > -
-> > -	if (vgic_is_v5(vcpu->kvm)) {
-> > -		set_timer_irq_phys_active(map.direct_vtimer, false);
-> > -		if (map.direct_ptimer)
-> > -			set_timer_irq_phys_active(map.direct_ptimer, false);
-> > -	}
-> >  }
-> >  
-> >  void kvm_timer_sync_nested(struct kvm_vcpu *vcpu)
-> > @@ -1293,14 +1287,32 @@ static int timer_irq_set_vcpu_affinity(struct irq_data *d, void *vcpu)
-> >  static int timer_irq_set_irqchip_state(struct irq_data *d,
-> >  				       enum irqchip_irq_state which, bool val)
-> >  {
-> > -	bool passthrough = which != IRQCHIP_STATE_ACTIVE ||
-> > -		!irqd_is_forwarded_to_vcpu(d) ||
-> > -		(kvm_vgic_global_state.type == VGIC_V5 &&
-> > -		 vgic_is_v3(kvm_get_running_vcpu()->kvm));
-> > -
-> > -	if (passthrough)
-> > +	if (which != IRQCHIP_STATE_ACTIVE || !irqd_is_forwarded_to_vcpu(d))
-> >  		return irq_chip_set_parent_state(d, which, val);
-> >  
-> > +	if (kvm_vgic_global_state.type == VGIC_V5 &&
-> > +	    vgic_is_v3(kvm_get_running_vcpu()->kvm)) {
-> > +		int ret;
-> > +
-> > +		/*
-> > +		 * A GICv5 guest may have left the PPI disabled on
-> > +		 * this CPU. Set its Active bit to val before setting
-> > +		 * the enable bit (unmask) so the host can receive
-> > +		 * timer interrupts for the GICv3 guest.
-> > +		 */
-> > +		ret = irq_chip_set_parent_state(d, which, val);
-> > +		if (ret)
-> > +			return ret;
-> > +
-> > +		irq_chip_unmask_parent(d);
-> > +		return 0;
-> > +	}
-> > +
-> > +	/*
-> > +	 * Use the IRQ mask to emulate Active for the remaining
-> > +	 * forwarded timers. This also suppresses host delivery for
-> > +	 * timers using DVI on GICv5.
-> > +	 */
-> >  	if (val)
-> >  		irq_chip_mask_parent(d);
-> >  	else
+> > I think the correct way to deal with this is to not take the
+> > transition into account at all when it comes to performing the
+> > notification. After all, having the LR in an invalid state with the
+> > EOI bit set is a clear indication of the need for notification.
+> > Funnily enough, this is exactly what GICv2 does already. In this case,
+> > it is the handling of active_spi that is totally wrong. See below for
+> > what I think is the correct approach.
 > 
-> As a person new to this part of the code, it took me a very long time
-> to understand this change. In particular I saw:
-> 
-> phys_active |= vgic_is_v5(vcpu->kvm);
-> 
-> And wondered why we would want to unconditionally set active when doing
-> vGICv5. Only to find out later it's for masking physical DVI'd PPI.
-> 
-> Like this comment describes, while it's the same piece of code, its
-> meaning changes base on the calling context (sw active state emulation
-> vs GICv5), and this patch is adding more complexity.
-> 
-> You already know all the above :), but IIUC the original idea of the
-> extra timer domain is to hide the active state emulation from other
-> parts of KVM, whereas disabling physical DVI'd PPIs before entering the
-> guest is what KVM explicity wants to do. So I'm wondering if this could
-> be a good opportunity to reconsider the original proposal ([1]) of
-> having a set_timer_irq_phys_masked(), and leave the extra timer domain
-> solely for sw active state emulation. If that's done this fix can become
-> very straightforward.
+> Thanks Marc! And sorry for the mess before the new year.
 
-I really don't think reusing the old design is the right thing to do.
+No worries. I'm trying to pick the dregs in my 2026 inbox before
+archiving it and not looking back...
 
-The whole point of using irq domains is to introduce an abstraction
-that allows the overall handling of the timer state machine to be the
-same irrespective of the underlying irqchip.
+> 
+> That fixes the regression here. I had looked into the same approach,
+> but Sashiko reported locally that a duplicate DIR write for an SPI that
+> is already inactive, but still on an ap_list, sends a spurious
+> notification. That is why I added the bool argument.
+> 
+> Here the exact report:
+>   Can removing the deactivated check here cause vgic_v3_deactivate() to
+>   deliver spurious ack notifications for an already-inactive level SPI?
+>   Under irq->irq_lock, vgic_v3_deactivate() checks irq->vcpu and !irq->on_lr
+>   but not irq->active.  If a non-HW level SPI is still on target_vcpu's
+>   ap_list after a prior deactivation (before target_vcpu processes
+>   KVM_REQ_VGIC_PROCESS_UPDATE to prune it), a duplicate ICC_DIR_EL1 write
+>   synthesizes an LR via vgic_v3_compute_lr() & ~ICH_LR_ACTIVE_BIT.
+>   Because vgic_v3_compute_lr() always sets ICH_LR_EOI for non-HW level
+>   interrupts, lr_signals_eoi_mi() returns true and vgic_v3_fold_lr() calls
+>   kvm_notify_acked_irq() -> irqfd_resampler_ack().  That extra line
+>   de-assertion can race with a device re-asserting the line and drop a real
+>   interrupt.
+
+I don't think this is relevant. Signalling a level SPI implies that
+the guest has to interact with the provider of the interrupt to lower
+the level before deactivating it. Therefore the provider always know
+whether the level is high or not when receiving the notification, and
+already has all the tools to know whether it needs to signal a new
+interrupt or not. The key insight is that deactivation doesn't mean
+the level is low.
+
+> 
+> Sashiko also flagged on:
+> 
+> > +		if (deactivated)
+> > +			atomic_dec_if_positive(&vcpu->kvm->arch.vgic.active_spis);
+> 
+> With an edge SPI that is raised again while
+> active, a DIR write from another vCPU no longer deactivates the second
+> instance. I haven't repro this one though, but I can look into it
+> further:
+> 
+> Here is the exact report:
+>   Can decrementing active_spis on every deactivated SPI fold drop the
+>   refcount prematurely and clear ICH_HCR_EL2_TDIR while SPIs are still
+>   active?
+>   vgic_queue_irq_unlock() only increments active_spis when an SPI is first
+>   added to a vCPU's ap_list (when irq->vcpu is NULL).  Re-injecting an SPI
+>   already on an ap_list returns early without incrementing active_spis
+>   again.
+>   If an edge-triggered SPI is activated and re-triggered while still on the
+>   ap_list, vgic_v3_compute_lr() loads it as Pending+Active.  When the guest
+>   deactivates the first instance, vgic_v3_fold_lr() sees deactivated == true
+>   with ICH_LR_PENDING_BIT still set and decrements active_spis even though
+>   the SPI stays on the ap_list.
+>   Repeated cycles while on the ap_list decrement active_spis multiple times
+>   for a single increment, which can drive active_spis to 0 while this or
+>   another SPI is still active.  Other vCPUs in vgic_v3_configure_hcr() then
+>   clear ICH_HCR_EL2_TDIR, so asymmetric ICC_DIR_EL1 deactivations in
+>   EOIMode=1 stop trapping to EL2 and leave SPIs stuck active.  Pairing the
+>   decrement with ap_list removal under the same
+>   vgic_model_needs_bcst_kick() && vgic_valid_spi() predicate would keep the
+>   refcount balanced.
+
+This is an interesting one. We could either be checking for the state
+of the pending_latch together with the deactivate signal, or bump the
+active_spi counter on the injection path. I reckon the former is
+simpler.
 
 >
-> If you think this is worth doing, I'm happy to do the work.
+> 
+> > 
+> > Additionally, the use of MMIO-based deactivation should result in the
+> > same notification process.
+> 
+> Sashiko reports an out-of-bound access in:
+> KVM: arm64: vgic: Notify deactivation from a write to GICD_ICACTIVER
+> notify is only masked in the last branch of vgic_mmio_change_active(),
+> so it stays set for the HW-mapped timer PPI, and kvm_notify_acked_irq()
+> is called with pin = 27 - 32.
+> 
+> Which I can repro by running a VM:
+> [  309.584079] Unable to handle kernel paging request at virtual address fff00004c1453fec
+> [  309.584140] Mem abort info:
+> [  309.584150]   ESR = 0x0000000096000005
+> [...]
+> [  309.594203] pstate: 21402005 (nzCv daif +PAN -UAO -TCO +DIT -SSBS BTYPE=--)
+> [  309.594759] pc : kvm_irq_map_chip_pin+0xc/0x14
+> [  309.595719] lr : kvm_notify_acked_irq+0x3c/0xa8
+> [  309.596072] sp : ffff8000848eb800
+> [  309.596352] x29: ffff8000848eb800 x28: 0000000008040000 x27: 0000000090000000
+> [  309.596959] x26: fff00000cb99e9b8 x25: 0000000000000001 x24: fff00000c145a360
+> [  309.597503] x23: 0000000000000000 x22: 0000000000000000 x21: 00000000fffffffb
+> [  309.598074] x20: 0000000000000001 x19: fff00000cb99e000 x18: 000000000000002d
+> [  309.598786] x17: 000000000000002e x16: 000000000000000c x15: 000000000000000f
+> [  309.599396] x14: 0000000000000000 x13: fff00000c11f5880 x12: fff0800172fe3000
+> [  309.599999] x11: ffffc1ffbf757c50 x10: 0000000000000001 x9 : 0000000000000000
+> [  309.600581] x8 : fff00000c1454000 x7 : 0000000000000000 x6 : 0000000000000008
+> [  309.601162] x5 : fff00000c145c270 x4 : ffff8000800b1fb4 x3 : 0000000000000000
+> [  309.601739] x2 : 00000000fffffffb x1 : 0000000000000000 x0 : fff00000cb99e000
+> [  309.602485] Call trace:
+> [  309.602844]  kvm_irq_map_chip_pin+0xc/0x14 (P)
+> [  309.603602]  vgic_mmio_change_active+0x178/0x190
+> [  309.604071]  vgic_mmio_write_cactive+0xc8/0x158
+> [  309.604458]  dispatch_mmio_write+0x14c/0x188
+> [  309.604828]  __kvm_io_bus_write+0x16c/0x1b4
+> 
+> This diff fixes it:
+> 
+> diff --git a/arch/arm64/kvm/vgic/vgic-mmio.c b/arch/arm64/kvm/vgic/vgic-mmio.c
+> index f9b5c4a2615c..c7c37bdb547c 100644
+> --- a/arch/arm64/kvm/vgic/vgic-mmio.c
+> +++ b/arch/arm64/kvm/vgic/vgic-mmio.c
+> @@ -551,6 +551,8 @@ static void vgic_mmio_change_active(struct kvm_vcpu *vcpu, struct vgic_irq *irq,
+> 
+>         raw_spin_lock_irqsave(&irq->irq_lock, flags);
+> 
+> +       notify &= !active && irq->active && vgic_valid_spi(vcpu->kvm, irq->intid);
+> +
+>         if (irq->hw && !vgic_irq_is_sgi(irq->intid)) {
+>                 vgic_hw_irq_change_active(vcpu, irq, active, !requester_vcpu);
+>         } else if (irq->hw && vgic_irq_is_sgi(irq->intid)) {
+> @@ -564,7 +566,6 @@ static void vgic_mmio_change_active(struct kvm_vcpu *vcpu, struct vgic_irq *irq,
+>                 u32 model = vcpu->kvm->arch.vgic.vgic_model;
+>                 u8 active_source;
+> 
+> -               notify &= !active && irq->active && vgic_valid_spi(vcpu->kvm, irq->intid);
+>                 irq->active = active;
+> 
+>                 /*
+>
 
-If you think the abstraction isn't the correct one, I'm more than
-happy to entertain something else. But something that peppers GICv5
-checks all over the place like [1] did is not something I'm prepared
-to entertain.
+Duh, yes. The joys of writing stuff, changing it last minute, and not
+really testing much. Thanks for spotting it.
 
 > 
-> (PS: besides the original enable/disable_percpu_irq() implementation, I
-> find implementing IRQCHIP_STATE_MASKED for
-> gicv5_ppi_irq_set_irqchip_state() and using that pretty clean too.)
+> > 
+> > I've pushed out a branch at [1] with both fixes. It'd be great if you
+> > could update the test to deal with both deactivation paths.
+> 
+> Sure. The test is already on the branch, do you want the other case on
+> top or folded into the existing patch?
 
-The problem is that we have multiple ways of masking the host
-interrupt. MASKED and ACTIVE both "mask" the physical interrupt, but
-ACTIVE also deals with HW deactivation, something that we heavily rely
-on for v2/v3.
+Probably a single patch testing both cases would be better. In any
+case, I'll update the branch with the above fixes, and we can sync-up
+again in a few days.
 
-In any case, if you want to see something different, please post a
-patch.  Just be aware that this is both complex and fragile.
+Happy new year!
 
 Thanks,
 
 	M.
-
-> Thanks,
-> Wei-Lin Chang
-> 
-> [1]: https://lore.kernel.org/all/20260317113949.2548118-30-sascha.bischoff@arm.com/
-> 
-> > -- 
-> > 2.47.3
-> > 
-> 
 
 -- 
 Jazz isn't dead. It just smells funny.
