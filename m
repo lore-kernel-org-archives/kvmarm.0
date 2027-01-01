@@ -1,78 +1,84 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798802333;
-	b=jfTOArBOYIDZjbhSXjzlFi7lTCsS1pHXvyrqFRhfCpy4fWgLuq6gy2IL0apHc7INLMD+
-	 inAugNLVUio5y9ZD28nwhazlGleNBqOXGp9qfwTWqBnT0kDoMbTziXU1+bDMc/Psr/1Kx
-	 +HvAVw8kL56y8gEmV2Wj1XE4J7qQsFPpJ+6Nyvf04bTzSVpdz5O4hjsRxe6hE2Gu9KWuc
-	 JY4tz65NhQsGHv1MyHP93fKGNMJYV4rASM9xugCXnazpA/5IDefG05587IhNPcVcPxr1+
-	 CihurGH1ktmCj6nAKKGnLIWKGCAO9oacaeLGGucDP8sgSmdz7yyRObIzHE3vvUrkVSQ==
+	t=1798816872;
+	b=s6SUxfROd52caW8KO2gfwxP12z0vzRcDRQh7iwtxNo6VwCbXxJd+kyU8oWl8xdQY+qOW
+	 KrKvpkjSlh1nvyx4tlWGVNZL9ubYjOK4OIeQvd/nlMdh2mvw9d+Pcbd/K3774ZznyIRMY
+	 fpGSrvS/7M3QOsMoc8JrDa5+iWb2b2Uc/xrOKvrJHsESGGLA0FaNHyafDXwxHZXwHu3M9
+	 KiP/9U42DxGTU520CYdmmGO4OWlsr8a6zJb4VnuCy897cHq1PVLsKtAsqBaEhq2y1uSUE
+	 +E44GjZw6ObcppVDVhag4KqXiaES7b8vkVBw0GryGf7AuwoCpcP1OkarR/7GVIj8h7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798802333;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798816872;
 	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
 	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
 	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
 	 X-SA-Exim-Scanned;
-	bh=4Q4mxzCCvValuJ1hUOJGYnPuMsbx+GG/0pYbZzHgy4g=;
-	b=ZrQHHdhSlzOl2Sg+gxwep9q7eThVLorLLXdJs0T8e8VMoRTx0TnuJ1UvqW57MsK0il0V
-	 uAzaMGoxlku3c4mfrqtfRd1rGlj7ERrwogw/XN0rzA3CtOjm9HFqvstUF2dTk6YS8ZUXS
-	 BtnRIemQXrOGUCsO5QZpwXyj1OyTfq3VasYSL5Lz82RHkwt5lwcsbJderApSMkHw2yO9D
-	 g7X0cN0IiXsQhFfWH8NKd/r2oKzA7o0hVBPxTDqYW6umOjyLZocnIcrvl7KvXrBly1nRS
-	 UwTRf+rwmpaIHGiHo+r41hAMcD6bekDtWz+eaEQufOk+6d0IPYw79f3c74SsN248lUg==
+	bh=6VzCKz/Nxu/wKBBFnZD8PhCMQHTz1SiUcPFJco9oaJM=;
+	b=LkMtBkswL87IOaOkZrsJlIdxh8bI6qk7z095zET96BwNVTiR9feb3tEN1uUuzC8dk+gE
+	 bTiTI8/XIxSpoFW8mtnDs8x5onhPWwNmYN4bih8QtMbl7UvknbRhkiQR8w7QditPkQcNL
+	 JjAZdMRsa4LxvNicvXOindj8C001/Y9FoikQq561nUorlTrRF5xM67HjXyz3vCV1aUZS3
+	 n5GdYrwhJFZWce3TBfXL/6JxOmynXFRXOZfqiB+ZpzTm8L4LWNIVofXj99d665b/DIxKk
+	 vQ02vpGdINjL8fqUmgRuHzcZ24FY2OEeo++ffuRni6pTObQOVQJs2mqBvpm43YE3Z5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ecK0446+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZzoW75xL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D884606A31F;
-	Fri,  1 Jan 2027 11:18:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A4C3606A31F;
+	Fri,  1 Jan 2027 15:21:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ecK0446+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B7A451F000CA;
-	Fri,  1 Jan 2027 11:18:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZzoW75xL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1AAD61F000C4;
+	Fri,  1 Jan 2027 15:21:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798802332;
-	bh=4Q4mxzCCvValuJ1hUOJGYnPuMsbx+GG/0pYbZzHgy4g=;
+	s=k20260515; t=1798816872;
+	bh=6VzCKz/Nxu/wKBBFnZD8PhCMQHTz1SiUcPFJco9oaJM=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=ecK0446+bX+3+lPeEJrocmzxGUZ0ytcrPLMwo/j+msK8ChWvM8kzGbvtSsthLMZWe
-	 U9ko5EjjUrE2wBxefVnZ5Fr8I+4De2/RG8oxeAw3KKsSbyEXrFpMnb2Wyzks5CtSE9
-	 swdXN4Qubup0vFEUuT8ox+E6TfexITZXMMmLrHcgWzpM13naHDCmxdNf8+Qe/zOMSE
-	 /Q/9OEBZNEQPVKBCyr2BTIRhtK/VqKw9hQZ2HDDtDf2zUKleVc32sp/VkhrVRBguvN
-	 IasEbqpyC6jbGQuh9mt7MLiXL3BUDsZsxU6MNeA0uQhyzQ7Kb6B8DjAbdAQq/p/29U
-	 ZYYHYb303FmMg==
+	b=ZzoW75xLluKlCAfoUDuvCHYNFB1ELMtrZtNRwY2s/6H3UZmk9UNB441Zm742nlryq
+	 lU2VFlCQUf7fv6BdpmLKfySjdREqfko7m/mCjAuWJvSNhCvEdV1nZj26P26vYhIhu/
+	 yiQP55k/uhXl6Xxe9TfCY+PUQhbVzKZB25P6NjS0Uw+VbQAnWBVeeRUhepyPLNxfbn
+	 axPiLvljVnkhWiJoEylN0ut1Elipi4GaAH5E1mx2rCppF+oNwdiWbrH2aMlRbwP3TG
+	 PPrDPWIgbCNZoY/v6qhQXHHwaoqDBtV7WlGwxze02YueIX+7XZl1c5V6pvHKFD5XNG
+	 4/Rcni+K4rJkQ==
 Received: from sofa.misterjones.org ([185.219.108.64] helo=lobster-girl.misterjones.org)
 	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.98.2)
 	(envelope-from <maz@kernel.org>)
-	id 1xjaen-0000000GrDu-3dxm;
-	Fri, 01 Jan 2027 11:18:50 +0000
-Date: Fri, 01 Jan 2027 11:20:59 +0000
-Message-ID: <87jykofkdg.wl-maz@kernel.org>
+	id 1xjeRJ-0000000GssJ-2n5G;
+	Fri, 01 Jan 2027 15:21:09 +0000
+Date: Fri, 01 Jan 2027 15:23:26 +0000
+Message-ID: <87h5fsf95d.wl-maz@kernel.org>
 From: Marc Zyngier <maz@kernel.org>
-To: Mostafa Saleh <smostafa@google.com>
+To: Haseeb Ashraf <haseebashraf091@gmail.com>
 Cc: linux-arm-kernel@lists.infradead.org,
+	Oliver Upton <oupton@kernel.org>,
 	kvmarm@lists.linux.dev,
-	linux-kselftest@vger.kernel.org,
-	oupton@kernel.org,
-	fuad.tabba@linux.dev,
-	joey.gouly@arm.com,
-	seiden@linux.ibm.com,
-	yuzenghui@huawei.com,
-	catalin.marinas@arm.com,
-	will@kernel.org,
-	mark.rutland@arm.com,
-	suzuki.poulose@arm.com,
-	seanjc@google.com,
-	pbonzini@redhat.com,
-	shuah@kernel.org,
-	Punit Sharma <punitsharmas@google.com>
-Subject: Re: [PATCH 1/2] KVM: arm64: vgic-v3: Notify irqfds on EOI even if not seen active
-In-Reply-To: <azafAQ32iHoLMS6M@google.com>
-References: <20261229125417.3639792-1-smostafa@google.com>
-	<20261229125417.3639792-2-smostafa@google.com>
-	<87pkuhfsn6.wl-maz@kernel.org>
-	<azafAQ32iHoLMS6M@google.com>
+	Haseeb Ashraf <haseeb.ashraf@siemens.com>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Quentin Perret <qperret@google.com>,
+	Mark Rutland <mark.rutland@arm.com>,
+	D Scott Phillips <scott@os.amperecomputing.com>,
+	Zaid Alali <zaidal@os.amperecomputing.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Sean Christopherson <seanjc@google.com>,
+	linux-doc@vger.kernel.org,
+	kvm@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH v3 1/4] KVM: arm64: timer: Don't report an unexpired timer as expired
+In-Reply-To: <20261230091347.346701-2-haseebashraf091@gmail.com>
+References: <20261230091347.346701-1-haseebashraf091@gmail.com>
+	<20261230091347.346701-2-haseebashraf091@gmail.com>
 User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
  FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
  (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
@@ -87,275 +93,129 @@ Precedence: list
 MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
 Content-Type: text/plain; charset=US-ASCII
 X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: smostafa@google.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, linux-kselftest@vger.kernel.org, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, suzuki.poulose@arm.com, seanjc@google.com, pbonzini@redhat.com, shuah@kernel.org, punitsharmas@google.com
+X-SA-Exim-Rcpt-To: haseebashraf091@gmail.com, linux-arm-kernel@lists.infradead.org, oupton@kernel.org, kvmarm@lists.linux.dev, haseeb.ashraf@siemens.com, joey.gouly@arm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, fuad.tabba@linux.dev, qperret@google.com, mark.rutland@arm.com, scott@os.amperecomputing.com, zaidal@os.amperecomputing.com, seiden@linux.ibm.com, corbet@lwn.net, pbonzini@redhat.com, shuah@kernel.org, skhan@linuxfoundation.org, rdunlap@infradead.org, seanjc@google.com, linux-doc@vger.kernel.org, kvm@vger.kernel.org, linux-kselftest@vger.kernel.org
 X-SA-Exim-Mail-From: maz@kernel.org
 X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-On Thu, 31 Dec 2026 18:29:21 +0000,
-Mostafa Saleh <smostafa@google.com> wrote:
+On Wed, 30 Dec 2026 09:13:44 +0000,
+Haseeb Ashraf <haseebashraf091@gmail.com> wrote:
 > 
-> On Thu, Dec 31, 2026 at 02:10:05PM +0000, Marc Zyngier wrote:
-> > On Tue, 29 Dec 2026 12:54:16 +0000,
-> > Mostafa Saleh <smostafa@google.com> wrote:
-> > > 
-> > > When a level-triggered SPI is injected into a VM, the guest can ack and
-> > > deactivate it within the same vCPU run. This raises a maintenance
-> > > interrupt, which exits the guest. kvm_vgic_sync_hwstate() then calls
-> > > vgic_fold_state() and vgic_v3_fold_lr_state(), which inspects each LR
-> > > in vgic_v3_fold_lr(). If the guest has handled the interrupt, this
-> > > calls kvm_notify_acked_irq() to lower the virtual line and trigger
-> > > resampling, so that VFIO unmasks the physical interrupt.
-> > > 
-> > > KVM decides whether the interrupt was deactivated with:
-> > > 
-> > >   deactivated = irq->active && !(val & ICH_LR_ACTIVE_BIT);
-> > > 
-> > > However, the LR state is only copied to irq->active when the LRs are
-> > > folded, so KVM misses that the interrupt was briefly active during the
-> > > last vCPU run. The notification is then skipped, so the virtual line
-> > > stays asserted and KVM injects the same interrupt again after each EOI.
-> > > This repeats until an unrelated exit, such as a host timer tick, lands
-> > > between the guest's ack and EOI and lets KVM see the interrupt active.
-> > > Until then, VFIO keeps the physical interrupt masked, so the next
-> > > device interrupt is delayed.
-> > > 
-> > > Also treat an interrupt as deactivated if it was in an LR that now
-> > > signals an EOI maintenance interrupt. Emulated deactivations, such as a
-> > > trapped DIR write, still check irq->active. Add an argument to
-> > > vgic_v3_fold_lr() to tell the two apart, as checking irq->on_lr instead
-> > > is racy: vgic_v3_deactivate() drops irq->irq_lock before folding, so
-> > > another vCPU can load the interrupt into an LR in between and cause a
-> > > spurious notification.
-> > > 
-> > > Fixes: 1c3b3cadcd69 ("KVM: arm64: GICv3: Add SPI tracking to handle asymmetric deactivation")
-> > > Reported-by: Punit Sharma <punitsharmas@google.com>
-> > > Signed-off-by: Mostafa Saleh <smostafa@google.com>
-> > > ---
-> > >  arch/arm64/kvm/vgic/vgic-v3.c | 16 +++++++++++-----
-> > >  1 file changed, 11 insertions(+), 5 deletions(-)
-> > > 
-> > > diff --git a/arch/arm64/kvm/vgic/vgic-v3.c b/arch/arm64/kvm/vgic/vgic-v3.c
-> > > index 65b77fb35be3..38cd21171bcb 100644
-> > > --- a/arch/arm64/kvm/vgic/vgic-v3.c
-> > > +++ b/arch/arm64/kvm/vgic/vgic-v3.c
-> > > @@ -71,7 +71,7 @@ static bool lr_signals_eoi_mi(u64 lr_val)
-> > >  	       !(lr_val & ICH_LR_HW);
-> > >  }
-> > >  
-> > > -static void vgic_v3_fold_lr(struct kvm_vcpu *vcpu, u64 val)
-> > > +static void vgic_v3_fold_lr(struct kvm_vcpu *vcpu, u64 val, bool from_lr)
-> > >  {
-> > >  	struct vgic_irq *irq;
-> > >  	bool is_v2_sgi = false;
-> > > @@ -93,7 +93,13 @@ static void vgic_v3_fold_lr(struct kvm_vcpu *vcpu, u64 val)
-> > >  		/* Always preserve the active bit for !LPIs, note deactivation */
-> > >  		if (irq->intid >= VGIC_MIN_LPI)
-> > >  			val &= ~ICH_LR_ACTIVE_BIT;
-> > > -		deactivated = irq->active && !(val & ICH_LR_ACTIVE_BIT);
-> > > +
-> > > +		/*
-> > > +		 * The guest can ack and deactivate an IRQ between two folds, so
-> > > +		 * one that was in an LR may never have been seen active.
-> > > +		 */
-> > > +		deactivated = (irq->active && !(val & ICH_LR_ACTIVE_BIT)) ||
-> > > +			      (from_lr && lr_signals_eoi_mi(val));
-> > >  		irq->active = !!(val & ICH_LR_ACTIVE_BIT);
-> > >  
-> > >  		/* Edge is the only case where we preserve the pending bit */
-> > > @@ -153,7 +159,7 @@ void vgic_v3_fold_lr_state(struct kvm_vcpu *vcpu)
-> > >  	DEBUG_SPINLOCK_BUG_ON(!irqs_disabled());
-> > >  
-> > >  	for (int lr = 0; lr < cpuif->used_lrs; lr++)
-> > > -		vgic_v3_fold_lr(vcpu, cpuif->vgic_lr[lr]);
-> > > +		vgic_v3_fold_lr(vcpu, cpuif->vgic_lr[lr], true);
-> > >  
-> > >  	cpuif->used_lrs = 0;
-> > >  	if (!irq)
-> > > @@ -189,7 +195,7 @@ void vgic_v3_fold_lr_state(struct kvm_vcpu *vcpu)
-> > >  		if (lr & ICH_LR_HW)
-> > >  			vgic_v3_deactivate_phys(FIELD_GET(ICH_LR_PHYS_ID_MASK, lr));
-> > >  
-> > > -		vgic_v3_fold_lr(vcpu, lr);
-> > > +		vgic_v3_fold_lr(vcpu, lr, false);
-> > >  		eoicount--;
-> > >  	}
-> > >  }
-> > > @@ -286,7 +292,7 @@ void vgic_v3_deactivate(struct kvm_vcpu *vcpu, u64 val)
-> > >  	if ((lr & ICH_LR_HW) && !vgic_state_is_nested(vcpu))
-> > >  		vgic_v3_deactivate_phys(FIELD_GET(ICH_LR_PHYS_ID_MASK, lr));
-> > >  
-> > > -	vgic_v3_fold_lr(vcpu, lr);
-> > > +	vgic_v3_fold_lr(vcpu, lr, false);
-> > >  
-> > >  put:
-> > >  	vgic_put_irq(vcpu->kvm, irq);
-> > 
-> > This doesn't feel quite right. There is no reason why the folding
-> > process should be any different based on how we deactivate an IRQ, be
-> > it by trapping or normal handling.
-> > 
-> > I think the correct way to deal with this is to not take the
-> > transition into account at all when it comes to performing the
-> > notification. After all, having the LR in an invalid state with the
-> > EOI bit set is a clear indication of the need for notification.
-> > Funnily enough, this is exactly what GICv2 does already. In this case,
-> > it is the handling of active_spi that is totally wrong. See below for
-> > what I think is the correct approach.
+> From: Haseeb Ashraf <haseeb.ashraf@siemens.com>
 > 
-> Thanks Marc! And sorry for the mess before the new year.
-
-No worries. I'm trying to pick the dregs in my 2026 inbox before
-archiving it and not looking back...
-
+> kvm_counter_compute_delta() returns the time left before a guest
+> deadline in ns, and 0 means that the timer has expired:
+> kvm_hrtimer_expire() raises the interrupt, read_timer_ctl() sets
+> ISTATUS, and kvm_bg_timer_expire() wakes the vCPU.
 > 
-> That fixes the regression here. I had looked into the same approach,
-> but Sashiko reported locally that a duplicate DIR write for an SPI that
-> is already inactive, but still on an ap_list, sends a spurious
-> notification. That is why I added the bool argument.
+> cyclecounter_cyc2ns() multiplies the distance by mult in 64 bits. When
+> the deadline is further than 2^(64 - shift) ns away (about 37 minutes
+> with a 1GHz counter), such as an all-ones CVAL, the product wraps and
+> the result is the remaining time modulo that period. This is only ever
+> too short, and the callers cope by checking the deadline again and
+> rearming the timer. But it is 0 when the distance is a multiple of the
+> period, and the timer is then taken for expired. With a 1GHz counter
+> and an all-ones CVAL this happens for one counter tick every 2^41
+> ticks.
 > 
-> Here the exact report:
->   Can removing the deactivated check here cause vgic_v3_deactivate() to
->   deliver spurious ack notifications for an already-inactive level SPI?
->   Under irq->irq_lock, vgic_v3_deactivate() checks irq->vcpu and !irq->on_lr
->   but not irq->active.  If a non-HW level SPI is still on target_vcpu's
->   ap_list after a prior deactivation (before target_vcpu processes
->   KVM_REQ_VGIC_PROCESS_UPDATE to prune it), a duplicate ICC_DIR_EL1 write
->   synthesizes an LR via vgic_v3_compute_lr() & ~ICH_LR_ACTIVE_BIT.
->   Because vgic_v3_compute_lr() always sets ICH_LR_EOI for non-HW level
->   interrupts, lr_signals_eoi_mi() returns true and vgic_v3_fold_lr() calls
->   kvm_notify_acked_irq() -> irqfd_resampler_ack().  That extra line
->   de-assertion can race with a device re-asserting the line and drop a real
->   interrupt.
-
-I don't think this is relevant. Signalling a level SPI implies that
-the guest has to interact with the provider of the interrupt to lower
-the level before deactivating it. Therefore the provider always know
-whether the level is high or not when receiving the notification, and
-already has all the tools to know whether it needs to signal a new
-interrupt or not. The key insight is that deactivation doesn't mean
-the level is low.
-
-> 
-> Sashiko also flagged on:
-> 
-> > +		if (deactivated)
-> > +			atomic_dec_if_positive(&vcpu->kvm->arch.vgic.active_spis);
-> 
-> With an edge SPI that is raised again while
-> active, a DIR write from another vCPU no longer deactivates the second
-> instance. I haven't repro this one though, but I can look into it
-> further:
-> 
-> Here is the exact report:
->   Can decrementing active_spis on every deactivated SPI fold drop the
->   refcount prematurely and clear ICH_HCR_EL2_TDIR while SPIs are still
->   active?
->   vgic_queue_irq_unlock() only increments active_spis when an SPI is first
->   added to a vCPU's ap_list (when irq->vcpu is NULL).  Re-injecting an SPI
->   already on an ap_list returns early without incrementing active_spis
->   again.
->   If an edge-triggered SPI is activated and re-triggered while still on the
->   ap_list, vgic_v3_compute_lr() loads it as Pending+Active.  When the guest
->   deactivates the first instance, vgic_v3_fold_lr() sees deactivated == true
->   with ICH_LR_PENDING_BIT still set and decrements active_spis even though
->   the SPI stays on the ap_list.
->   Repeated cycles while on the ap_list decrement active_spis multiple times
->   for a single increment, which can drive active_spis to 0 while this or
->   another SPI is still active.  Other vCPUs in vgic_v3_configure_hcr() then
->   clear ICH_HCR_EL2_TDIR, so asymmetric ICC_DIR_EL1 deactivations in
->   EOIMode=1 stop trapping to EL2 and leave SPIs stuck active.  Pairing the
->   decrement with ap_list removal under the same
->   vgic_model_needs_bcst_kick() && vgic_valid_spi() predicate would keep the
->   refcount balanced.
-
-This is an interesting one. We could either be checking for the state
-of the pending_latch together with the deactivate signal, or bump the
-active_spi counter on the injection path. I reckon the former is
-simpler.
-
+> Without a wrap, a distance of 2^32 cycles or more cannot convert to 0
+> ns, so a 0 for such a distance is a wrap. Return the longest delay
+> cyc2ns() can express instead. The timer then fires early, as it already
+> does for any other far away deadline, and the callers check again. Every
+> other result, and the fractional ns carried in ns_frac, is unchanged.
 >
+> Fixes: 1c5631c73fc2 ("KVM: arm/arm64: Handle forward time correction gracefully")
+> Signed-off-by: Haseeb Ashraf <haseeb.ashraf@siemens.com>
+> ---
+>  arch/arm64/kvm/arch_timer.c | 17 ++++++++++++++++-
+>  1 file changed, 16 insertions(+), 1 deletion(-)
 > 
-> > 
-> > Additionally, the use of MMIO-based deactivation should result in the
-> > same notification process.
-> 
-> Sashiko reports an out-of-bound access in:
-> KVM: arm64: vgic: Notify deactivation from a write to GICD_ICACTIVER
-> notify is only masked in the last branch of vgic_mmio_change_active(),
-> so it stays set for the HW-mapped timer PPI, and kvm_notify_acked_irq()
-> is called with pin = 27 - 32.
-> 
-> Which I can repro by running a VM:
-> [  309.584079] Unable to handle kernel paging request at virtual address fff00004c1453fec
-> [  309.584140] Mem abort info:
-> [  309.584150]   ESR = 0x0000000096000005
-> [...]
-> [  309.594203] pstate: 21402005 (nzCv daif +PAN -UAO -TCO +DIT -SSBS BTYPE=--)
-> [  309.594759] pc : kvm_irq_map_chip_pin+0xc/0x14
-> [  309.595719] lr : kvm_notify_acked_irq+0x3c/0xa8
-> [  309.596072] sp : ffff8000848eb800
-> [  309.596352] x29: ffff8000848eb800 x28: 0000000008040000 x27: 0000000090000000
-> [  309.596959] x26: fff00000cb99e9b8 x25: 0000000000000001 x24: fff00000c145a360
-> [  309.597503] x23: 0000000000000000 x22: 0000000000000000 x21: 00000000fffffffb
-> [  309.598074] x20: 0000000000000001 x19: fff00000cb99e000 x18: 000000000000002d
-> [  309.598786] x17: 000000000000002e x16: 000000000000000c x15: 000000000000000f
-> [  309.599396] x14: 0000000000000000 x13: fff00000c11f5880 x12: fff0800172fe3000
-> [  309.599999] x11: ffffc1ffbf757c50 x10: 0000000000000001 x9 : 0000000000000000
-> [  309.600581] x8 : fff00000c1454000 x7 : 0000000000000000 x6 : 0000000000000008
-> [  309.601162] x5 : fff00000c145c270 x4 : ffff8000800b1fb4 x3 : 0000000000000000
-> [  309.601739] x2 : 00000000fffffffb x1 : 0000000000000000 x0 : fff00000cb99e000
-> [  309.602485] Call trace:
-> [  309.602844]  kvm_irq_map_chip_pin+0xc/0x14 (P)
-> [  309.603602]  vgic_mmio_change_active+0x178/0x190
-> [  309.604071]  vgic_mmio_write_cactive+0xc8/0x158
-> [  309.604458]  dispatch_mmio_write+0x14c/0x188
-> [  309.604828]  __kvm_io_bus_write+0x16c/0x1b4
-> 
-> This diff fixes it:
-> 
-> diff --git a/arch/arm64/kvm/vgic/vgic-mmio.c b/arch/arm64/kvm/vgic/vgic-mmio.c
-> index f9b5c4a2615c..c7c37bdb547c 100644
-> --- a/arch/arm64/kvm/vgic/vgic-mmio.c
-> +++ b/arch/arm64/kvm/vgic/vgic-mmio.c
-> @@ -551,6 +551,8 @@ static void vgic_mmio_change_active(struct kvm_vcpu *vcpu, struct vgic_irq *irq,
-> 
->         raw_spin_lock_irqsave(&irq->irq_lock, flags);
-> 
-> +       notify &= !active && irq->active && vgic_valid_spi(vcpu->kvm, irq->intid);
+> diff --git a/arch/arm64/kvm/arch_timer.c b/arch/arm64/kvm/arch_timer.c
+> index b2c5ba4..f18c0f1 100644
+> --- a/arch/arm64/kvm/arch_timer.c
+> +++ b/arch/arm64/kvm/arch_timer.c
+> @@ -245,12 +245,27 @@ static u64 kvm_counter_compute_delta(struct arch_timer_context *timer_ctx,
+>  	u64 now = kvm_phys_timer_read() - timer_get_offset(timer_ctx);
+>  
+>  	if (now < val) {
+> +		u64 cycles = val - now;
+>  		u64 ns;
+>  
+>  		ns = cyclecounter_cyc2ns(timecounter->cc,
+> -					 val - now,
+> +					 cycles,
+>  					 timecounter->mask,
+>  					 &timer_ctx->ns_frac);
 > +
->         if (irq->hw && !vgic_irq_is_sgi(irq->intid)) {
->                 vgic_hw_irq_change_active(vcpu, irq, active, !requester_vcpu);
->         } else if (irq->hw && vgic_irq_is_sgi(irq->intid)) {
-> @@ -564,7 +566,6 @@ static void vgic_mmio_change_active(struct kvm_vcpu *vcpu, struct vgic_irq *irq,
->                 u32 model = vcpu->kvm->arch.vgic.vgic_model;
->                 u8 active_source;
-> 
-> -               notify &= !active && irq->active && vgic_valid_spi(vcpu->kvm, irq->intid);
->                 irq->active = active;
-> 
->                 /*
->
+> +		/*
+> +		 * 0 means "expired", but cyc2ns() can also return 0 for a
+> +		 * timer that is far from its deadline: it multiplies in 64
+> +		 * bits, and the product wraps for a very distant deadline.
+> +		 *
+> +		 * A distance of 2^32 cycles or more cannot convert to 0 ns
+> +		 * otherwise, so 0 here is a wrap. Return the longest delay
+> +		 * cyc2ns() can express instead. It is shorter than needed,
+> +		 * but the callers check again when it expires.
+> +		 */
+> +		if (ns == 0 && (cycles >> 32))
+> +			ns = U64_MAX >> timecounter->cc->shift;
+> +
+>  		return ns;
+>  	}
+>  
 
-Duh, yes. The joys of writing stuff, changing it last minute, and not
-really testing much. Thanks for spotting it.
+If 64bit arithmetic is the issue, why can't we just use 128bit? It's
+not like it is a new thing, nor that it is so costly on any
+architecture from the past 20 years. Even the VDSO uses 128bit
+arithmetic for this exact purpose...
 
-> 
-> > 
-> > I've pushed out a branch at [1] with both fixes. It'd be great if you
-> > could update the test to deal with both deactivation paths.
-> 
-> Sure. The test is already on the branch, do you want the other case on
-> top or folded into the existing patch?
-
-Probably a single patch testing both cases would be better. In any
-case, I'll update the branch with the above fixes, and we can sync-up
-again in a few days.
-
-Happy new year!
-
-Thanks,
+My intuition is that the following hack should solve this particular
+problem more elegantly.
 
 	M.
+
+diff --git a/arch/arm64/kvm/arch_timer.c b/arch/arm64/kvm/arch_timer.c
+index 93111161b7d39..82b2065110d95 100644
+--- a/arch/arm64/kvm/arch_timer.c
++++ b/arch/arm64/kvm/arch_timer.c
+@@ -239,19 +239,32 @@ static irqreturn_t kvm_arch_timer_handler(int irq, void *dev_id)
+ 	return IRQ_HANDLED;
+ }
+ 
++/* Yes, this is a copy of cyclecounter_cyc2ns(), using 128bit math */
++static u128 cyclecounter_cyc2ns_u128(const struct cyclecounter *cc,
++				     u64 cycles, u64 mask, u64 *frac)
++{
++	u128 ns = cycles;
++
++	ns = (ns * cc->mult) + *frac;
++	*frac = ns & mask;
++	return ns >> cc->shift;
++}
++
+ static u64 kvm_counter_compute_delta(struct arch_timer_context *timer_ctx,
+ 				     u64 val)
+ {
+ 	u64 now = kvm_phys_timer_read() - timer_get_offset(timer_ctx);
+ 
+ 	if (now < val) {
+-		u64 ns;
++		u128 ns;
++
++		ns = cyclecounter_cyc2ns_u128(timecounter->cc,
++					      val - now,
++					      timecounter->mask,
++					      &timer_ctx->ns_frac);
+ 
+-		ns = cyclecounter_cyc2ns(timecounter->cc,
+-					 val - now,
+-					 timecounter->mask,
+-					 &timer_ctx->ns_frac);
+-		return ns;
++		/* Cap the delta to the largest ns range we handle */
++		return (u64)min_t(u128, ns, S64_MAX);
+ 	}
+ 
+ 	return 0;
 
 -- 
 Jazz isn't dead. It just smells funny.
