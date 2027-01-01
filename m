@@ -1,84 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798816872;
-	b=s6SUxfROd52caW8KO2gfwxP12z0vzRcDRQh7iwtxNo6VwCbXxJd+kyU8oWl8xdQY+qOW
-	 KrKvpkjSlh1nvyx4tlWGVNZL9ubYjOK4OIeQvd/nlMdh2mvw9d+Pcbd/K3774ZznyIRMY
-	 fpGSrvS/7M3QOsMoc8JrDa5+iWb2b2Uc/xrOKvrJHsESGGLA0FaNHyafDXwxHZXwHu3M9
-	 KiP/9U42DxGTU520CYdmmGO4OWlsr8a6zJb4VnuCy897cHq1PVLsKtAsqBaEhq2y1uSUE
-	 +E44GjZw6ObcppVDVhag4KqXiaES7b8vkVBw0GryGf7AuwoCpcP1OkarR/7GVIj8h7w==
+	t=1798817221;
+	b=R7aAGsSy2iGsQwjwTwpOI/jlMwfO2OK+4Je+PXS3Y3sVULK/k3S1VnDkdxUZsKVLSoKz
+	 T/qwPojIt9s/YYFiAVEx54EiHP4vZ/Ypffer0FQIc5VehOriUv2K2EUoN//qryKCPRILL
+	 XYB/V4zld153u4JMABl6VdISEDgPXKpo56L7aliWOv+RuvLqkaYLFSXUNwpsiCmWa1yvK
+	 baUxaGwcXLh0XxJLK7puP3Jb14QN6nsJmhoTNuqtQFQAgKBqk+6orJP0f1nBm6oSHNsDW
+	 +H0bFMk5bqwRHt9jv8lJYYptjZOC1n7Z/xTRCAE4nXpiv2loT1q2Gkl3leosZ0+ML0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798816872;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798817221;
 	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
 	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
 	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
 	 X-SA-Exim-Scanned;
-	bh=6VzCKz/Nxu/wKBBFnZD8PhCMQHTz1SiUcPFJco9oaJM=;
-	b=LkMtBkswL87IOaOkZrsJlIdxh8bI6qk7z095zET96BwNVTiR9feb3tEN1uUuzC8dk+gE
-	 bTiTI8/XIxSpoFW8mtnDs8x5onhPWwNmYN4bih8QtMbl7UvknbRhkiQR8w7QditPkQcNL
-	 JjAZdMRsa4LxvNicvXOindj8C001/Y9FoikQq561nUorlTrRF5xM67HjXyz3vCV1aUZS3
-	 n5GdYrwhJFZWce3TBfXL/6JxOmynXFRXOZfqiB+ZpzTm8L4LWNIVofXj99d665b/DIxKk
-	 vQ02vpGdINjL8fqUmgRuHzcZ24FY2OEeo++ffuRni6pTObQOVQJs2mqBvpm43YE3Z5w==
+	bh=RneJY0Dm+0K8kh1pfwVgu+OEUp6CxWC5Y/UTPyjEvr0=;
+	b=hCrvV77SBtr0/3+bD5J5yKDVQHMCiFikNbObt243MhWN+awulu6PsbirNlce1m+enQuV
+	 Zlhs7XX7I9SBHC1/XIQqtySUaFZgxRA58s1JjilegM4QfxVh2f68We5WFPpUHp8KKFski
+	 nH9fyE3sY/M1f3v9xl5xiVEJALsjO/ws2+VbMWkkvB9dkD//AQvIa/pCixntceoaETsjS
+	 Vtv5Pi2dmDzyE9pWU+0ODw5dKSNoCVLWdSisKJWg7mQBB6d2ianqjCg9PPdtjSZkPml20
+	 ajLDj+Fg3FCnDZGNou6Q6gGCGBk01ZCxS9ctCrRVVbzm7O0+Qs+PWl73/l+g2P3+XdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZzoW75xL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eFM4jGkx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A4C3606A31F;
-	Fri,  1 Jan 2027 15:21:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A84A9606A31F;
+	Fri,  1 Jan 2027 15:27:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZzoW75xL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1AAD61F000C4;
-	Fri,  1 Jan 2027 15:21:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eFM4jGkx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 455DF1F000CA;
+	Fri,  1 Jan 2027 15:27:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798816872;
-	bh=6VzCKz/Nxu/wKBBFnZD8PhCMQHTz1SiUcPFJco9oaJM=;
+	s=k20260515; t=1798817221;
+	bh=RneJY0Dm+0K8kh1pfwVgu+OEUp6CxWC5Y/UTPyjEvr0=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=ZzoW75xLluKlCAfoUDuvCHYNFB1ELMtrZtNRwY2s/6H3UZmk9UNB441Zm742nlryq
-	 lU2VFlCQUf7fv6BdpmLKfySjdREqfko7m/mCjAuWJvSNhCvEdV1nZj26P26vYhIhu/
-	 yiQP55k/uhXl6Xxe9TfCY+PUQhbVzKZB25P6NjS0Uw+VbQAnWBVeeRUhepyPLNxfbn
-	 axPiLvljVnkhWiJoEylN0ut1Elipi4GaAH5E1mx2rCppF+oNwdiWbrH2aMlRbwP3TG
-	 PPrDPWIgbCNZoY/v6qhQXHHwaoqDBtV7WlGwxze02YueIX+7XZl1c5V6pvHKFD5XNG
-	 4/Rcni+K4rJkQ==
+	b=eFM4jGkx5aAG+3z4H1AJcYgx+xluTvCCBSFrCfDFB9Duo8q0ghh27NrG+yDake+za
+	 clIlZ/f2rhChDisn+YroBnOqrXdNMRRmyGngLEpuYhwEbQ1LFw/sW0qlMPTGO0Myt3
+	 zZ3u/vSxKA7YqASddOXAZAi+fUf7gSuacY1na2BtwjZcA7dAYG70+BFF5lXW2SKDJN
+	 PnLKg33LeA+ph0MWnRlvWhJsE0blIN503GwCMG9g+DYynMnOtXfcTbepXVNsUIT70o
+	 i299uliWRzzUYUMaOLdTeCy2WCUKMaxlas2/WXnDJpKGifkvyqRovXwXPMB2mi9r3R
+	 MjbIz49Fhq8YA==
 Received: from sofa.misterjones.org ([185.219.108.64] helo=lobster-girl.misterjones.org)
 	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.98.2)
 	(envelope-from <maz@kernel.org>)
-	id 1xjeRJ-0000000GssJ-2n5G;
-	Fri, 01 Jan 2027 15:21:09 +0000
-Date: Fri, 01 Jan 2027 15:23:26 +0000
-Message-ID: <87h5fsf95d.wl-maz@kernel.org>
+	id 1xjeWx-0000000GswF-0CfX;
+	Fri, 01 Jan 2027 15:26:59 +0000
+Date: Fri, 01 Jan 2027 15:29:08 +0000
+Message-ID: <87fqvcf8vv.wl-maz@kernel.org>
 From: Marc Zyngier <maz@kernel.org>
-To: Haseeb Ashraf <haseebashraf091@gmail.com>
-Cc: linux-arm-kernel@lists.infradead.org,
-	Oliver Upton <oupton@kernel.org>,
-	kvmarm@lists.linux.dev,
-	Haseeb Ashraf <haseeb.ashraf@siemens.com>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Quentin Perret <qperret@google.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	D Scott Phillips <scott@os.amperecomputing.com>,
-	Zaid Alali <zaidal@os.amperecomputing.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Sean Christopherson <seanjc@google.com>,
-	linux-doc@vger.kernel.org,
-	kvm@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH v3 1/4] KVM: arm64: timer: Don't report an unexpired timer as expired
-In-Reply-To: <20261230091347.346701-2-haseebashraf091@gmail.com>
-References: <20261230091347.346701-1-haseebashraf091@gmail.com>
-	<20261230091347.346701-2-haseebashraf091@gmail.com>
+To: zengwenzheng <zengwenzheng@ncti-gba.cn>
+Cc: kvmarm@lists.linux.dev,
+	oupton@kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	llvm@lists.linux.dev,
+	fuad.tabba@linux.dev,
+	joey.gouly@arm.com,
+	seiden@linux.ibm.com,
+	suzuki.poulose@arm.com,
+	yuzenghui@huawei.com,
+	Sascha.Bischoff@arm.com,
+	jic23@kernel.org,
+	nathan@kernel.org,
+	ndesaulniers@google.com,
+	morbo@google.com,
+	justinstitt@google.com,
+	catalin.marinas@arm.com,
+	will@kernel.org,
+	mark.rutland@arm.com,
+	lkp@intel.com,
+	julia.lawall@inria.fr
+Subject: Re: [PATCH 1/2] KVM: arm64: vgic: Define struct vgic_irq before struct irq_ops
+In-Reply-To: <20261229021809.1852928-1-zengwenzheng@ncti-gba.cn>
+References: <20261228210719.1808973-1-zengwenzheng@ncti-gba.cn>
+	<20261229021809.1852928-1-zengwenzheng@ncti-gba.cn>
 User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
  FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
  (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
@@ -93,129 +89,32 @@ Precedence: list
 MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
 Content-Type: text/plain; charset=US-ASCII
 X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: haseebashraf091@gmail.com, linux-arm-kernel@lists.infradead.org, oupton@kernel.org, kvmarm@lists.linux.dev, haseeb.ashraf@siemens.com, joey.gouly@arm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, fuad.tabba@linux.dev, qperret@google.com, mark.rutland@arm.com, scott@os.amperecomputing.com, zaidal@os.amperecomputing.com, seiden@linux.ibm.com, corbet@lwn.net, pbonzini@redhat.com, shuah@kernel.org, skhan@linuxfoundation.org, rdunlap@infradead.org, seanjc@google.com, linux-doc@vger.kernel.org, kvm@vger.kernel.org, linux-kselftest@vger.kernel.org
+X-SA-Exim-Rcpt-To: zengwenzheng@ncti-gba.cn, kvmarm@lists.linux.dev, oupton@kernel.org, linux-arm-kernel@lists.infradead.org, llvm@lists.linux.dev, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, Sascha.Bischoff@arm.com, jic23@kernel.org, nathan@kernel.org, ndesaulniers@google.com, morbo@google.com, justinstitt@google.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, lkp@intel.com, julia.lawall@inria.fr
 X-SA-Exim-Mail-From: maz@kernel.org
 X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-On Wed, 30 Dec 2026 09:13:44 +0000,
-Haseeb Ashraf <haseebashraf091@gmail.com> wrote:
+On Tue, 29 Dec 2026 02:18:08 +0000,
+zengwenzheng <zengwenzheng@ncti-gba.cn> wrote:
 > 
-> From: Haseeb Ashraf <haseeb.ashraf@siemens.com>
+> With Clang context analysis enabled for vgic-v5.o, the build fails
+> when parsing the __releases(&irq->irq_lock) annotation on the
+> queue_irq_unlock callback:
 > 
-> kvm_counter_compute_delta() returns the time left before a guest
-> deadline in ns, and 0 means that the timer has expired:
-> kvm_hrtimer_expire() raises the interrupt, read_timer_ctl() sets
-> ISTATUS, and kvm_bg_timer_expire() wakes the vCPU.
+>   include/kvm/arm_vgic.h:259:41: error: incomplete definition of type
+>   'struct vgic_irq'
 > 
-> cyclecounter_cyc2ns() multiplies the distance by mult in 64 bits. When
-> the deadline is further than 2^(64 - shift) ns away (about 37 minutes
-> with a 1GHz counter), such as an all-ones CVAL, the product wraps and
-> the result is the remaining time modulo that period. This is only ever
-> too short, and the callers cope by checking the deadline again and
-> rearming the timer. But it is 0 when the distance is a multiple of the
-> period, and the timer is then taken for expired. With a 1GHz counter
-> and an all-ones CVAL this happens for one counter tick every 2^41
-> ticks.
+> Only a forward declaration of struct vgic_irq is visible at that
+> point.  Move struct irq_ops below the definition of struct vgic_irq
+> so Clang can resolve irq_lock.  The reverse dependency only needs
+> a pointer to struct irq_ops.
 > 
-> Without a wrap, a distance of 2^32 cycles or more cannot convert to 0
-> ns, so a 0 for such a distance is a wrap. Return the longest delay
-> cyc2ns() can express instead. The timer then fires early, as it already
-> does for any other far away deadline, and the callers check again. Every
-> other result, and the fractional ns carried in ns_frac, is unchanged.
->
-> Fixes: 1c5631c73fc2 ("KVM: arm/arm64: Handle forward time correction gracefully")
-> Signed-off-by: Haseeb Ashraf <haseeb.ashraf@siemens.com>
-> ---
->  arch/arm64/kvm/arch_timer.c | 17 ++++++++++++++++-
->  1 file changed, 16 insertions(+), 1 deletion(-)
+> Developed with assistance from OpenAI Codex.
 > 
-> diff --git a/arch/arm64/kvm/arch_timer.c b/arch/arm64/kvm/arch_timer.c
-> index b2c5ba4..f18c0f1 100644
-> --- a/arch/arm64/kvm/arch_timer.c
-> +++ b/arch/arm64/kvm/arch_timer.c
-> @@ -245,12 +245,27 @@ static u64 kvm_counter_compute_delta(struct arch_timer_context *timer_ctx,
->  	u64 now = kvm_phys_timer_read() - timer_get_offset(timer_ctx);
->  
->  	if (now < val) {
-> +		u64 cycles = val - now;
->  		u64 ns;
->  
->  		ns = cyclecounter_cyc2ns(timecounter->cc,
-> -					 val - now,
-> +					 cycles,
->  					 timecounter->mask,
->  					 &timer_ctx->ns_frac);
-> +
-> +		/*
-> +		 * 0 means "expired", but cyc2ns() can also return 0 for a
-> +		 * timer that is far from its deadline: it multiplies in 64
-> +		 * bits, and the product wraps for a very distant deadline.
-> +		 *
-> +		 * A distance of 2^32 cycles or more cannot convert to 0 ns
-> +		 * otherwise, so 0 here is a wrap. Return the longest delay
-> +		 * cyc2ns() can express instead. It is shorter than needed,
-> +		 * but the callers check again when it expires.
-> +		 */
-> +		if (ns == 0 && (cycles >> 32))
-> +			ns = U64_MAX >> timecounter->cc->shift;
-> +
->  		return ns;
->  	}
->  
+> Fixes: 4a9a32d3538a ("KVM: arm64: gic: Introduce queue_irq_unlock to irq_ops")
 
-If 64bit arithmetic is the issue, why can't we just use 128bit? It's
-not like it is a new thing, nor that it is so costly on any
-architecture from the past 20 years. Even the VDSO uses 128bit
-arithmetic for this exact purpose...
-
-My intuition is that the following hack should solve this particular
-problem more elegantly.
+This isn't a fix. Nothing is broken. You are *adding* functionality.
 
 	M.
-
-diff --git a/arch/arm64/kvm/arch_timer.c b/arch/arm64/kvm/arch_timer.c
-index 93111161b7d39..82b2065110d95 100644
---- a/arch/arm64/kvm/arch_timer.c
-+++ b/arch/arm64/kvm/arch_timer.c
-@@ -239,19 +239,32 @@ static irqreturn_t kvm_arch_timer_handler(int irq, void *dev_id)
- 	return IRQ_HANDLED;
- }
- 
-+/* Yes, this is a copy of cyclecounter_cyc2ns(), using 128bit math */
-+static u128 cyclecounter_cyc2ns_u128(const struct cyclecounter *cc,
-+				     u64 cycles, u64 mask, u64 *frac)
-+{
-+	u128 ns = cycles;
-+
-+	ns = (ns * cc->mult) + *frac;
-+	*frac = ns & mask;
-+	return ns >> cc->shift;
-+}
-+
- static u64 kvm_counter_compute_delta(struct arch_timer_context *timer_ctx,
- 				     u64 val)
- {
- 	u64 now = kvm_phys_timer_read() - timer_get_offset(timer_ctx);
- 
- 	if (now < val) {
--		u64 ns;
-+		u128 ns;
-+
-+		ns = cyclecounter_cyc2ns_u128(timecounter->cc,
-+					      val - now,
-+					      timecounter->mask,
-+					      &timer_ctx->ns_frac);
- 
--		ns = cyclecounter_cyc2ns(timecounter->cc,
--					 val - now,
--					 timecounter->mask,
--					 &timer_ctx->ns_frac);
--		return ns;
-+		/* Cap the delta to the largest ns range we handle */
-+		return (u64)min_t(u128, ns, S64_MAX);
- 	}
- 
- 	return 0;
 
 -- 
 Jazz isn't dead. It just smells funny.
