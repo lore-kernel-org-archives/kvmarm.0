@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798873930;
-	b=uyi3colFQVk6ezVC9hebt8AzzvJVMz7TtVbKiKTVDhOwjAh4QAmXKNoko9A2WCsLTw+k
-	 WRSYUVqfUirWau1ZhRL9nz/Kt41iZQb+XTJAgfa7+eOaklgR1C0LkKRlIw6knRzkTEtLJ
-	 Gw+09eVvkzs6IicnIChL0gUk/H0cmE53qGWb6YNcw8VD/nwZgd6Xlw/1irFW25Xh6CuLR
-	 OZci9LHBPUhWJxwIrTDgeCjS/1foih0cLKI8oqMpTXnDIsKON0nk1JoBjNvJzYwRlc1ZG
-	 0/L9oDc/tPH9opkwWRw6EFd06nFDoiAc0yrS+OjHXiSBbUVBO1R9WcBADPWo/B69zAA==
+	t=1798873936;
+	b=LNogsllJDyIDJrwgTT3IxlzD+QIBMAKbAA5l3xjC4uOUCiGgvPSyjieupIZVV5tJAzti
+	 mDu7Q1kicinU2tH1LUY28nzK3BCOuZemoTfXuW0VUi5EP4rZBbcKqFZyMEQe8W2ofxx/q
+	 yLZuwhSN0as05Xuui6bNysHn/JbzghO3sGdCcSU3nWvBxzfPkYefDslk0VDUkAhsxIEaw
+	 nF/cDqs9qHo5ntrBQrwWm77WPIP50W5L6E0zhkFQDIl36onY7SD+ztcjgFJg6YABOblrC
+	 R3D1sAor3HUrn1M62Id7tqhYOWbcTDLbNmFLcF/v/a15FN6DzcJ4QQ6rYUjYRvWgyXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798873930;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798873936;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=aRn10yknUGFwt1eySlMJ2w/N6MwMKWgJZmWTOgcfLGg=;
-	b=P0NRJqlwI2J6BvqzrbJUhddEB5va2KgIodOFPXTLbtt4kNhOS0DjTXqyUptC5i5vYulc
-	 vMWEd3zYpcq6tVtfCar/nCEJdan0zqDmvvoa9oqGIneBlpIg6mv7Ep8uMmbqi/Ro5eXq+
-	 XAtHZaHZpp5vvK+i1x1CaoSkLYOWltxP1UZC1/kl/5QvxIkmiAdK8hj+l+MH8h1NQBooe
-	 0LbLPU+hGRM9zyS0jplQIf9QihU4YJ6nD+RKTxGDh5Ol6Yk7D0rlb094LHRKzx0JIHTQW
-	 De7alZI3Y0VFPFvpabIfg++aHka3MbSxrwAlTY4+489V/BX94fiSSRZDffMblneXgDg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=RjihZdbaVMKhDztLw0lJZU+ft3XjFxKGYBRzVY5jmMM=;
+	b=RNmxBSYsbySqq9yWufzysqN0itJJG5fcEoms6lQjslnLeU+53uBsR8Yn8LKs+u9Kcsr7
+	 vw1SGz9L2ms+aZTD9HIGGwuN8oj3r2nt+D0hXpW7p3g4APKazQXoRQWvMIFv02zWtIgEy
+	 PjXuFma9q1bEQg95sAi9hSIf9YuHOYbrzZn8dEHM2FKzHas67N/HOBr2l7YudWOUtaSf8
+	 ZsOL2LRJt+4LwfSDZOL75JeJe4zpkHznkWtdADmCxkHskzq/nwZ/W11DJ1k8GslMZCL89
+	 rCOYDISFlB57369e9D9CbixuHWg+mLDwsBFa2lpKRVmVnZ0E5rfM0NDRpbxUIUq8vPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vTRWm0i2;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Wvq7j57q;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D41B606A683
-	for <kvmarm@lists.linux.dev>; Sat,  2 Jan 2027 07:12:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D41B606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FD29606A685
+	for <kvmarm@lists.linux.dev>; Sat,  2 Jan 2027 07:12:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FD29606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vTRWm0i2
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bdd1aca78bso60268475e9.3
-        for <kvmarm@lists.linux.dev>; Fri, 01 Jan 2027 23:12:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Wvq7j57q
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bf3a271d7aso39964475e9.3
+        for <kvmarm@lists.linux.dev>; Fri, 01 Jan 2027 23:12:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798873928; x=1799478728; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=aRn10yknUGFwt1eySlMJ2w/N6MwMKWgJZmWTOgcfLGg=;
-        b=vTRWm0i2KXUb9BKNpqyUE4GXtcUvOxwDHsKd69X8QYTrpOxlv/7IyBf9cenRgIvnFV
-         4azHmr94HFvukgv7pQSDtZoZ+mWFeHMw20qkirqYpcGCCPcyxRsZ05X3VK1HR1Gb1hVx
-         Tr8AxGhtz7lnn5LB4VZdbzp0zdBzZEvrOGlYZ2/RbGLfGrSaeoUkWz/Xjm6Co5B9qNWi
-         6aa4IMa0EjeuJL5jYNr7TIPndcrvbdO4nP5/gP76zNsuIdHQd5bcvVq+3axe6cdkwwgo
-         /A5sLKyCxASqj6+mcCk5bcfQELzK8P56PhPl2jZLfl1XZT5sBzpnSuQUMEga8uNSNbmd
-         mG/g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798873928; x=1799478728;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798873935; x=1799478735; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=aRn10yknUGFwt1eySlMJ2w/N6MwMKWgJZmWTOgcfLGg=;
-        b=ikioEJHW8n/m7iEoXChYDoTdTcrGQ5lBe0Eq54Tl4GIWi1NOC6NjAIOIc+Z8Jp9Wmt
-         EF4eA43HSNKhcJl7UOdqnCjiaNfWWo7SSKYRLQp5B5pthPWo931a84HFbjhAtY1N9wIK
-         DzCWv9oV3vOP9FZX5QMOLCcZlSuV5p82P0yEEzyW9z81xJQlWSNLQlYxnIUVTCcsZ0Dp
-         T+mZIoMqNpoX1aORvtHp5wRbDYFSt7ZwkYYoO+l/BW3p2mOEkOsKVao/boIDnW/gP63D
-         VnmE2vxvSEo8b8oUeqKPtY4PVq5W4XACLVnW/En2GTwqNeg/S8rPA8fDIgVYFUbWvyxS
-         3TYg==
-X-Forwarded-Encrypted: i=1; AL+hErHm4SUbSsPUcf1eYRPOzxjJFpy+SsEXg99Gh6ZkBfRue8HEr4e63117pSrJ3azr5/c0eTcpNzY=@lists.linux.dev
-X-Gm-Message-State: AB4q+uErQZ89yOuLNGRwsLbsXZob9i7CgoXA+OJuGjjVpEogRH1vI5dS
-	/tCk0m32npxD7y1xhirdZ6NJobycKvFb7IclA/IEy2jmWI/GhjvlXu64
-X-Gm-Gg: AZFdTZfXWSV5SKJfmEdFFL3J5g63xTlLJt8oIg3qOuwoYkf8Hprqh4YPRtrl/wm+0tW
-	Bth7YextNSZ6ejzLBp0H4hXtXdqySGnXng5pbohgIpZWlVXwVzoPZRhQEozZPhzy77stJysJkhY
-	xyoeg3Lq11JssL4tPogORTA9/d2MhqRm5XOkvpIIHDPy8MQfAX9iRwMyKdXnHCDRVFJyvuANab8
-	oyWYdvgBBQVOlxJOuysfO0g+GfN5Ts4KGKsVUaiw+PSd4jD832cSAL8oeLnOplGONdPAac+kChi
-	5oU45DRnP/KY6uXlICcCqee0izVR8JE4vWsB6uvBX1iLzyOWktDr8N4lSnwYBRH2h9ih5TkrTzV
-	+744ZLq+OhbcyNeMn7qxkXsIfLaQpl+ML61AKIzJ8RnrXghPpxONJSXnBnQ1bJqz3qSNVRQ7W22
-	Y8N4xqry0xMVZT8QZa9vGrUF9EMU8JLupPFYiQGvpTEveIzQ8pOmT1r5S+2ab8SxzXUkLIHFIkP
-	VOh5VVPDpRHV3VWz+ld1/yZlajAgClR9vsSFR/1rGXykn/fEb1zarTbZWlaq6jhs9Jn/usYlgMX
-	DaXNYEcFaCqjGaskg8UDAqfr9duHS82juJszKIeWdOLKRXweQWe6XBa4w5LQzzdwX/s4WX1eRIf
-	tOn9ZyVGCdUmSBw==
-X-Received: by 2002:a05:600c:34c6:b0:4bb:e992:1ddc with SMTP id 5b1f17b1804b1-4bdcf8e36d6mr484609845e9.31.1798873927263;
-        Fri, 01 Jan 2027 23:12:07 -0800 (PST)
+        bh=RjihZdbaVMKhDztLw0lJZU+ft3XjFxKGYBRzVY5jmMM=;
+        b=Wvq7j57q7MNLPKbYRGrGTtwVXwXpktkCPUM3UfcS+4KCyxgYm57B47rouqkcUgDEFd
+         z2mrbV9NjEWc5ivrBPdVUUzviHfyxNcIeC88JadQ8V79qdRSTyxYCADLd8ReBM63P6PE
+         ++2AB/x8Qxk6mA7rmW5g4nsTe7bECSlSJSejD42qKc33wjSBmf7dVRGBnmKsLYU/Th2i
+         MT0m/ilxAaySTcvdx5LlojeGQM9IAVTuXK4Llbx14NkVIkmBql7A+Gy2i0hjNM8sNdxZ
+         x1SU3QMsTuGpW0WK3ktpR3rxQv4rvrO/yBkBcdGeGF+SFUss2JuWDOE9Ajl0ts0kmoqQ
+         9QMA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798873935; x=1799478735;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=RjihZdbaVMKhDztLw0lJZU+ft3XjFxKGYBRzVY5jmMM=;
+        b=1IwJ8JZxAY4VcRHKJuIEjRsLB7X0DaKbFh18NNkAF3ullwHkBtKQHHPuX2FF2uD1jC
+         lVcaXJq5WJZ4r95/FmPWR3pZmZAFw9V9RJUYEoX9zLMabZiAHVF44kG/7GvIiBm1XD1D
+         f+9vm8sghYCbR1/5yW0xDdZSacOolFeM5cexVDKxSZfnEBHLA+tfepJAQo1pcBIV17eG
+         46mzmy+YqwVzhS2/006JnJUnAscy5Ya3Sok+IuuhdG/FQR7+eRxaCZTz5hn4EfzmO5Ny
+         ynBeyLKwvrSv7sE2a1GbgdbRyt77GPprNdeMoWRtgZ3fhaNr8GIi6VF2MIzQYDc0X2F8
+         X6qA==
+X-Forwarded-Encrypted: i=1; AL+hErHPyMvSaqZXaLfmyt4xGnHUFw4cVXabFYjWYQeHF50jQr2/aMwpfgnsJVzPRF9rk0pTjU7VE/c=@lists.linux.dev
+X-Gm-Message-State: AB4q+uEnYMimMRzw677/MFVInopEAZfYP2P5FiEnANk0mpuevjrdiik9
+	S7yccrfp6ORb0MRI7IqhN8GVkeOaXHgZ9kfySSOQIAVPlHxCdaKOZqJ+
+X-Gm-Gg: AZFdTZd1JGlBOT3dKm1QS9j21jsQKX2nljRCFXn/oJaoIDubba/mLuwJaogyzffhBoW
+	YkV+EwLtOZuPqOpV514eHsBiwZWJyQ/prfo6FMY4tlUuuDhlx7UAkg8Vu2NcV97g5E/ukZorDMd
+	+uveHfuWwLmFEImnuBg0fZ8OFt+paJgTMrBjQVAcbREK1qTcXEDX/30MnW6x4ncj+boDK3m2e0v
+	8OasVOD6jN9ZoHRpcVH+WvJ5SkL2FPTeLedPVHjhP5YwVUpNC1H9tDwrA254HoXBNquGsg0/xoe
+	5eIM8m8IGZ6Y9F4WoGWZ94/DT1BD0kB7AxzSeMNyvU6fzHQoYOqpJyNnuxk8qgWNDauXGmZg2Wo
+	GQ9tl7z4c7mu4gpnhvO9ZSuftHum7vPOWtOPu4E4JDNIcLdm2FcnGf0tDgWR8tTK00Ywq1Xn6Rj
+	qehBKz4hrRqTmo/ZDeWo8MuU3va3gvQbqwAeEEGqTXcX+JeB1lHZ0wjKT/FRK2SyxXT7lZglva2
+	qSf7yJfs+4S+du7q82tEcJC3lA7+SqV/M9cM7slMD2RzyDzArZrEjnr0luzfhsi5tBM2i99fgqT
+	qgORwzU9F9Zp5X7D2pzhsBNWApli6Djuy4ZIuR0AacO6PlEkBeaX+kUkoYGEavwLog43bAxmHL3
+	QcQwmHgzdAWNQMg==
+X-Received: by 2002:a05:600c:e546:b0:4bd:ad09:abff with SMTP id 5b1f17b1804b1-4bdcf8b0943mr380434625e9.19.1798873934640;
+        Fri, 01 Jan 2027 23:12:14 -0800 (PST)
 Received: from PKL-HASEEBA-LT.. ([39.36.16.242])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bf2a0125d5sm728456775e9.0.2027.01.01.23.12.01
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bf2a0125d5sm728456775e9.0.2027.01.01.23.12.07
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 23:12:06 -0800 (PST)
+        Fri, 01 Jan 2027 23:12:14 -0800 (PST)
 From: Haseeb Ashraf <haseebashraf091@gmail.com>
 To: linux-arm-kernel@lists.infradead.org,
 	Marc Zyngier <maz@kernel.org>,
@@ -104,10 +105,12 @@ Cc: Haseeb Ashraf <haseeb.ashraf@siemens.com>,
 	linux-doc@vger.kernel.org,
 	kvm@vger.kernel.org,
 	linux-kselftest@vger.kernel.org
-Subject: [PATCH v4 0/4] KVM: arm64: Work around AmpereOne timer erratum AC04_CPU_14
-Date: Sat,  2 Jan 2027 12:11:54 +0500
-Message-ID: <20270102071158.347246-1-haseebashraf091@gmail.com>
+Subject: [PATCH v4 1/4] KVM: arm64: timer: Don't report an unexpired timer as expired
+Date: Sat,  2 Jan 2027 12:11:55 +0500
+Message-ID: <20270102071158.347246-2-haseebashraf091@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20270102071158.347246-1-haseebashraf091@gmail.com>
+References: <20270102071158.347246-1-haseebashraf091@gmail.com>
 X-Mailing-List: kvmarm@lists.linux.dev
 List-Id: <kvmarm.lists.linux.dev>
 List-Post: <mailto:kvmarm@lists.linux.dev>
@@ -121,139 +124,86 @@ Content-Transfer-Encoding: 8bit
 
 From: Haseeb Ashraf <haseeb.ashraf@siemens.com>
 
-AmpereOne AC04 and AC04_1 r0p0 are affected by erratum AC04_CPU_14:
-when a timer compare value is at least 2^63 counts away from the
-counter, the timer condition can be inverted. An enabled virtual timer
-with CVAL set to all ones can therefore assert ISTATUS and deliver an
-interrupt that does not clear, which can leave the guest stalled. Such
-a CVAL is a valid deadline that any guest may program, and the
-architecture requires that the timer does not fire before it.
+kvm_counter_compute_delta() returns the time left before a guest
+deadline in ns, and 0 means that the timer has expired:
+kvm_hrtimer_expire() raises the interrupt, read_timer_ctl() sets
+ISTATUS, and kvm_bg_timer_expire() wakes the vCPU.
 
-KVM already emulates the timers for a broken CNTVOFF_EL2 and for a
-missing CNTPOFF_EL2: the registers trap, the vCPU holds the guest's
-CVAL, and the hardware gets a value derived from it. Patch 2 forces
-that emulation on the affected CPUs, with a zero offset too and for any
-host mode, and adds the only new logic: a limit on the distance between
-the CVAL given to the hardware and the counter, in timer_apply_offset().
-As for the broken CNTVOFF_EL2, a guest hypervisor leaves the erratum to
-L0.
+cyclecounter_cyc2ns() multiplies the distance by mult in 64 bits. When
+the deadline is further than 2^(64 - shift) ns away (about 37 minutes
+with a 1GHz counter), such as an all-ones CVAL, the product wraps and
+the result is the remaining time modulo that period. This is only ever
+too short, and the callers cope by checking the deadline again and
+rearming the timer. But it is 0 when the distance is a multiple of the
+period, and the timer is then taken for expired. With a 1GHz counter
+and an all-ones CVAL this happens for one counter tick every 2^41
+ticks.
 
-Patch 1 is a separate fix: kvm_counter_compute_delta() can return 0,
-which means expired, for a timer that is far from its deadline, and the
-workaround relies on it for every trapped CTL read. Patch 3 lets the
-host emulate the virtual timer registers of protected guests, as it
-does for the physical timer. Patch 4 adds a selftest for deadlines 2^63
-counts ahead.
+Do the conversion in 128 bits, so that it cannot wrap, and keep the
+fractional ns carried in ns_frac as before. Limit the result to
+S64_MAX, and make soft_timer_start() saturate when it adds the delay to
+the current time: an all-ones CVAL is further away than a ktime_t can
+hold. A result that did not wrap is unchanged.
 
-Testing
-=======
+Fixes: 1c5631c73fc2 ("KVM: arm/arm64: Handle forward time correction gracefully")
+Suggested-by: Marc Zyngier <maz@kernel.org>
+Signed-off-by: Haseeb Ashraf <haseeb.ashraf@siemens.com>
+---
+ arch/arm64/kvm/arch_timer.c | 27 ++++++++++++++++++++-------
+ 1 file changed, 20 insertions(+), 7 deletions(-)
 
-The problem was first seen on AmpereOne with QNX as an L1 guest
-hypervisor and as an L2 guest: both stalled on a timer interrupt that
-never cleared. Both stalls reproduce without this series and are
-resolved with it.
-
-Under QEMU TCG, with a test-only CPU property that makes the generic
-timers compare signed, as the erratum does, and the AmpereOne MIDR (TCG
-checks the behaviour, not the timing or the performance):
-
- - Without the series, the existing arch_timer_edge_cases test fails in
-   VHE and protected nVHE mode, and the plain and protected WFI tests
-   reproduce the all-ones deadline failure.
- - With the series, arch_timer, arch_timer_edge_cases (including the new
-   far-deadline check) and the WFI tests pass in VHE, nested (VHE+NV2),
-   nVHE, protected nVHE and protected hVHE. hello_el2 passes in nested
-   mode, and both protected modes pass the protected WFI test.
- - With correct timers, the same tests pass in VHE and protected nVHE,
-   with the AmpereOne MIDR (workaround active) and with a stock CPU
-   (workaround inactive).
-
-The QEMU change and the protected-guest WFI test are available on
-request.
-
-Architecture details (trap priorities, register fields and encodings)
-were first confirmed with Arm's "The Architecture Speaks" chatbot
-(https://support.arm.com/architectures/tools/the-architecture-speaks)
-and then reviewed by me against the Arm ARM (DDI 0487 N.a).
-
-The series applies on top of 87b69755cfd3.
-
-Changes since v3:
-
- - Patch 1: do the conversion in 128 bits so that it cannot wrap, as
-   suggested by Marc, instead of special-casing a zero result.
- - Read each timer offset once in timer_set_traps() and
-   __timer_enable_traps(), so that the timer and counter trap bits come
-   from the same value.
- - Fix the comments and the Kconfig help about what AC04_CPU_14 traps:
-   the counter is also trapped with a non-zero offset, as for a broken
-   CNTVOFF_EL2.
- - Saturate the value given to the hardware to all ones when adding the
-   distance to the counter would wrap, as in the other path.
- - Selftest: also run the far-deadline check in a VM whose counter
-   offsets are set to zero with KVM_ARM_SET_COUNTER_OFFSET. The virtual
-   offset is not zero by default.
- - Selftest: skip the far-deadline check if CVAL is narrower than 64
-   bits, which the architecture permits for a narrower counter.
-
-Changes since v2:
-
- - Reuse the broken CNTVOFF_EL2 and missing CNTPOFF_EL2 emulation as it
-   is, forced on the affected CPUs and also with a zero offset, instead
-   of a separate code path. This is one patch, and has no host mode
-   restriction (nVHE is covered too). The counter is trapped with an
-   offset only, as before.
- - Drop the handling of missing FEAT_ECV: these CPUs always have it.
- - Do not apply the workaround in a guest hypervisor: only match CPUs
-   that implement both FEAT_VHE and FEAT_E2H0, so that L0 alone handles
-   the erratum.
- - pKVM: do not emulate the registers in EL2, let the host do it as for
-   the physical timer. With the erratum, EL2 no longer writes its own
-   copy of the vtimer state back to the hardware.
- - Drop the KUnit test and use counter values valid for any counter
-   width in the selftest.
- - Replace the patch that made the cycles to ns conversion overflow safe
-   with a smaller one: do not return 0 when the conversion wraps for a
-   far away deadline.
-
-Changes since v1:
-
- - Add a Fixes tag to the cycle-to-nanosecond conversion fix.
- - Remove the AArch32 virtual timer register additions and correct the
-   hardware CVAL translation when the CNTVOFF workaround is active.
- - Handle the virtual timer accesses of protected guests in EL2 rather
-   than forwarding them to the host, in a separate patch.
- - Require KUNIT=y and make the KUnit tests table-driven boundary
-   checks.
- - Replace the far-deadline and nested selftests with one short check
-   in arch_timer_edge_cases that does not wait.
- - Update the testing results.
-
-v3: https://lore.kernel.org/kvmarm/20261230091347.346701-1-haseebashraf091@gmail.com/
-v2: https://lore.kernel.org/kvmarm/cover.1798440271.git.haseeb.ashraf@siemens.com/
-v1: https://lore.kernel.org/kvmarm/cover.1796901286.git.haseeb.ashraf@siemens.com/
-
-Haseeb Ashraf (4):
-  KVM: arm64: timer: Don't report an unexpired timer as expired
-  KVM: arm64: Work around AmpereOne timer erratum AC04_CPU_14
-  KVM: arm64: pkvm: Let the host emulate the vtimer registers
-  KVM: selftests: arm64: Test timer deadlines 2^63 counts ahead
-
- Documentation/arch/arm64/silicon-errata.rst   |   2 +
- arch/arm64/Kconfig                            |  21 ++++
- arch/arm64/kernel/cpu_errata.c                |  34 ++++++
- arch/arm64/kvm/arch_timer.c                   |  70 ++++++++---
- arch/arm64/kvm/hyp/nvhe/hyp-main.c            |   9 ++
- arch/arm64/kvm/hyp/nvhe/sys_regs.c            |   3 +
- arch/arm64/kvm/hyp/nvhe/timer-sr.c            |  12 +-
- arch/arm64/kvm/hyp/vhe/switch.c               |   8 +-
- arch/arm64/tools/cpucaps                      |   1 +
- include/kvm/arm_arch_timer.h                  |  62 +++++++++-
- .../kvm/arm64/arch_timer_edge_cases.c         | 114 ++++++++++++++++--
- 11 files changed, 302 insertions(+), 34 deletions(-)
-
-
-base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+diff --git a/arch/arm64/kvm/arch_timer.c b/arch/arm64/kvm/arch_timer.c
+index b2c5ba4..942720e 100644
+--- a/arch/arm64/kvm/arch_timer.c
++++ b/arch/arm64/kvm/arch_timer.c
+@@ -198,7 +198,7 @@ static inline bool userspace_irqchip(struct kvm *kvm)
+ 
+ static void soft_timer_start(struct hrtimer *hrt, u64 ns)
+ {
+-	hrtimer_start(hrt, ktime_add_ns(ktime_get(), ns),
++	hrtimer_start(hrt, ktime_add_safe(ktime_get(), ns_to_ktime(ns)),
+ 		      HRTIMER_MODE_ABS_HARD);
+ }
+ 
+@@ -239,19 +239,32 @@ static irqreturn_t kvm_arch_timer_handler(int irq, void *dev_id)
+ 	return IRQ_HANDLED;
+ }
+ 
++/* A copy of cyclecounter_cyc2ns() that cannot wrap, using 128bit math */
++static u128 cyclecounter_cyc2ns_u128(const struct cyclecounter *cc,
++				     u64 cycles, u64 mask, u64 *frac)
++{
++	u128 ns = cycles;
++
++	ns = (ns * cc->mult) + *frac;
++	*frac = ns & mask;
++	return ns >> cc->shift;
++}
++
+ static u64 kvm_counter_compute_delta(struct arch_timer_context *timer_ctx,
+ 				     u64 val)
+ {
+ 	u64 now = kvm_phys_timer_read() - timer_get_offset(timer_ctx);
+ 
+ 	if (now < val) {
+-		u64 ns;
++		u128 ns;
++
++		ns = cyclecounter_cyc2ns_u128(timecounter->cc,
++					      val - now,
++					      timecounter->mask,
++					      &timer_ctx->ns_frac);
+ 
+-		ns = cyclecounter_cyc2ns(timecounter->cc,
+-					 val - now,
+-					 timecounter->mask,
+-					 &timer_ctx->ns_frac);
+-		return ns;
++		/* Cap the delta to the largest ns range we handle */
++		return (u64)min_t(u128, ns, S64_MAX);
+ 	}
+ 
+ 	return 0;
 -- 
 2.43.0
 
